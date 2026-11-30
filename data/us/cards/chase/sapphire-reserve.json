@@ -1,22 +1,1019 @@
 {
   "$schema": "https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0/schema/v0/card.schema.json",
   "id": "us/cards/chase/sapphire-reserve",
-  "events": [],
+  "events": [
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 100000,
+                    "program": "us/programs/chase-ur",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 400000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 50000,
+                    "program": "us/programs/chase-ur",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 400000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2017-04-06",
+        "not_before": "2017-01-11"
+      },
+      "key": "2017-04-offers-public",
+      "note": "First shown in the Wayback snapshot of 20170406050055; the snapshot of 20170111015005 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-11-30",
+          "archive_url": "https://web.archive.org/web/20170406050055/https://creditcards.chase.com/credit-cards/chase-sapphire-reserve",
+          "kind": "official-page",
+          "quote": "50,000 Bonus Points after you spend $4,000 on purchases in the first 3 months from account opening",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/credit-cards/chase-sapphire-reserve"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "amount": 45000,
+            "currency": "USD",
+            "first_year_waived": false,
+            "tax_included": null,
+            "waiver_condition": null
+          },
+          "op": "set",
+          "path": "/annual_fee",
+          "to": {
+            "amount": 55000,
+            "currency": "USD",
+            "first_year_waived": false,
+            "tax_included": null,
+            "waiver_condition": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2020-01-14",
+        "not_before": "2020-01-13"
+      },
+      "key": "2020-01-annual-fee",
+      "note": "First shown in the Wayback snapshot of 20200114181737; the snapshot of 20200113102446 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-11-30",
+          "archive_url": "https://web.archive.org/web/20200114181737/https://creditcards.chase.com/rewards-credit-cards/sapphire/reserve",
+          "kind": "official-page",
+          "quote": "$550 annual fee",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/rewards-credit-cards/sapphire/reserve"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 50000,
+                    "program": "us/programs/chase-ur",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 400000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 60000,
+                    "program": "us/programs/chase-ur",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 400000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2021-03-25",
+        "not_before": "2021-02-24"
+      },
+      "key": "2021-03-offers-public",
+      "note": "First shown in the Wayback snapshot of 20210325153822; the snapshot of 20210224212619 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-11-30",
+          "archive_url": "https://web.archive.org/web/20210325153822/https://creditcards.chase.com/rewards-credit-cards/sapphire/reserve",
+          "kind": "official-page",
+          "quote": "60,000 Bonus Points After You Spend $4,000 On Purchases In The First 3 Months From Account Opening",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/rewards-credit-cards/sapphire/reserve"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "op": "add",
+          "path": "/earn/dining-portal",
+          "to": {
+            "auto_top_category": false,
+            "cap": null,
+            "category": "dining",
+            "channel": "portal",
+            "label": "10x total points on Chase Dining purchases with Ultimate Rewards",
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 10,
+            "rotating": false,
+            "rounding": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2021-08-18",
+        "not_before": "2021-08-14"
+      },
+      "key": "2021-08-earn-dining-portal",
+      "note": "First shown in the Wayback snapshot of 20210818004135; the snapshot of 20210814180630 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-11-30",
+          "archive_url": "https://web.archive.org/web/20210818004135/https://creditcards.chase.com/rewards-credit-cards/sapphire/reserve",
+          "kind": "official-page",
+          "quote": "Earn 10x total points on Chase Dining purchases with Ultimate Rewards ®",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/rewards-credit-cards/sapphire/reserve"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "op": "add",
+          "path": "/earn/flights-portal",
+          "to": {
+            "auto_top_category": false,
+            "cap": null,
+            "category": "flights",
+            "channel": "portal",
+            "label": "5x total points on flights when you purchase travel through Chase Ultimate Rewards",
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 5,
+            "rotating": false,
+            "rounding": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2021-08-18",
+        "not_before": "2021-08-14"
+      },
+      "key": "2021-08-earn-flights-portal",
+      "note": "First shown in the Wayback snapshot of 20210818004135; the snapshot of 20210814180630 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-11-30",
+          "archive_url": "https://web.archive.org/web/20210818004135/https://creditcards.chase.com/rewards-credit-cards/sapphire/reserve",
+          "kind": "official-page",
+          "quote": "New! Earn 5x total points on flights when you purchase travel through Chase Ultimate Rewards ®",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/rewards-credit-cards/sapphire/reserve"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "op": "add",
+          "path": "/earn/hotels-portal",
+          "to": {
+            "auto_top_category": false,
+            "cap": null,
+            "category": "hotels",
+            "channel": "portal",
+            "label": "10x total points on hotels and car rentals when you purchase travel through Chase Ultimate Rewards",
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 10,
+            "rotating": false,
+            "rounding": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2021-08-18",
+        "not_before": "2021-08-14"
+      },
+      "key": "2021-08-earn-hotels-portal",
+      "note": "First shown in the Wayback snapshot of 20210818004135; the snapshot of 20210814180630 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-11-30",
+          "archive_url": "https://web.archive.org/web/20210818004135/https://creditcards.chase.com/rewards-credit-cards/sapphire/reserve",
+          "kind": "official-page",
+          "quote": "Earn 10x total points on hotels and car rentals when you purchase travel through Chase Ultimate Rewards ®",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/rewards-credit-cards/sapphire/reserve"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 60000,
+                    "program": "us/programs/chase-ur",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 400000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 50000,
+                    "program": "us/programs/chase-ur",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 400000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2021-10-22",
+        "not_before": "2021-10-02"
+      },
+      "key": "2021-10-offers-public",
+      "note": "First shown in the Wayback snapshot of 20211022090624; the snapshot of 20211002000622 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-11-30",
+          "archive_url": "https://web.archive.org/web/20211022090624/https://creditcards.chase.com/rewards-credit-cards/sapphire/reserve",
+          "kind": "official-page",
+          "quote": "50,000 Bonus Points After You Spend $4,000 On Purchases In The First 3 Months From Account Opening",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/rewards-credit-cards/sapphire/reserve"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 50000,
+                    "program": "us/programs/chase-ur",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 400000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 60000,
+                    "program": "us/programs/chase-ur",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 400000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2022-06-19",
+        "not_before": "2022-06-12"
+      },
+      "key": "2022-06-offers-public",
+      "note": "First shown in the Wayback snapshot of 20220619090651; the snapshot of 20220612084816 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-11-30",
+          "archive_url": "https://web.archive.org/web/20220619090651/https://creditcards.chase.com/rewards-credit-cards/sapphire/reserve",
+          "kind": "official-page",
+          "quote": "60,000 Bonus Points After You Spend $4,000 On Purchases In The First 3 Months From Account Opening",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/rewards-credit-cards/sapphire/reserve"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "auto_top_category": false,
+            "cap": null,
+            "category": "dining",
+            "channel": "portal",
+            "label": "10x total points on Chase Dining purchases with Ultimate Rewards",
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 10,
+            "rotating": false,
+            "rounding": null
+          },
+          "op": "remove",
+          "path": "/earn/dining-portal"
+        }
+      ],
+      "effective": {
+        "not_after": "2024-01-06",
+        "not_before": "2023-12-08"
+      },
+      "key": "2024-01-earn-dining-portal",
+      "note": "First shown in the Wayback snapshot of 20240106213633; the snapshot of 20231208100451 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-11-30",
+          "archive_url": "https://web.archive.org/web/20240106213633/https://creditcards.chase.com/rewards-credit-cards/sapphire/reserve",
+          "kind": "official-page",
+          "quote": null,
+          "type": "primary",
+          "url": "https://creditcards.chase.com/rewards-credit-cards/sapphire/reserve"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "op": "add",
+          "path": "/earn/dining-portal",
+          "to": {
+            "auto_top_category": false,
+            "cap": null,
+            "category": "dining",
+            "channel": "portal",
+            "label": "10x total points on Chase Dining purchases with Ultimate Rewards",
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 10,
+            "rotating": false,
+            "rounding": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2024-06-02",
+        "not_before": "2024-05-29"
+      },
+      "key": "2024-06-earn-dining-portal",
+      "note": "First shown in the Wayback snapshot of 20240602013941; the snapshot of 20240529040428 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-11-30",
+          "archive_url": "https://web.archive.org/web/20240602013941/https://creditcards.chase.com/rewards-credit-cards/sapphire/reserve",
+          "kind": "official-page",
+          "quote": "Earn 10x total points on Chase Dining purchases with Ultimate Rewards ® .",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/rewards-credit-cards/sapphire/reserve"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "auto_top_category": false,
+            "cap": null,
+            "category": "dining",
+            "channel": "portal",
+            "label": "10x total points on Chase Dining purchases with Ultimate Rewards",
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 10,
+            "rotating": false,
+            "rounding": null
+          },
+          "op": "remove",
+          "path": "/earn/dining-portal"
+        }
+      ],
+      "effective": {
+        "not_after": "2025-03-19",
+        "not_before": "2025-03-03"
+      },
+      "key": "2025-03-earn-dining-portal",
+      "note": "First shown in the Wayback snapshot of 20250319151753; the snapshot of 20250303203724 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-11-30",
+          "archive_url": "https://web.archive.org/web/20250319151753/https://creditcards.chase.com/rewards-credit-cards/sapphire/reserve",
+          "kind": "official-page",
+          "quote": null,
+          "type": "primary",
+          "url": "https://creditcards.chase.com/rewards-credit-cards/sapphire/reserve"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 60000,
+                    "program": "us/programs/chase-ur",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 400000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 125000,
+                    "program": "us/programs/chase-ur",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 600000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2025-10-02",
+        "not_before": "2025-04-03"
+      },
+      "key": "2025-10-offers-public",
+      "note": "First shown in the Wayback snapshot of 20251002215258; the snapshot of 20250403095710 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-11-30",
+          "archive_url": "https://web.archive.org/web/20251002215258/https://creditcards.chase.com/rewards-credit-cards/sapphire/reserve",
+          "kind": "official-page",
+          "quote": "125,000 Bonus Points After You Spend $6,000 On Purchases In The First 3 Months From Account Opening",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/rewards-credit-cards/sapphire/reserve"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "amount": 55000,
+            "currency": "USD",
+            "first_year_waived": false,
+            "tax_included": null,
+            "waiver_condition": null
+          },
+          "op": "set",
+          "path": "/annual_fee",
+          "to": {
+            "amount": 79500,
+            "currency": "USD",
+            "first_year_waived": false,
+            "tax_included": null,
+            "waiver_condition": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2025-06-25",
+        "not_before": "2025-06-13"
+      },
+      "key": "2025-06-annual-fee",
+      "note": "First shown in the Wayback snapshot of 20250625184051; the snapshot of 20250613042253 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-11-30",
+          "archive_url": "https://web.archive.org/web/20250625184051/https://creditcards.chase.com/rewards-credit-cards/sapphire/reserve",
+          "kind": "official-page",
+          "quote": "$795 annual fee",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/rewards-credit-cards/sapphire/reserve"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "op": "add",
+          "path": "/earn/flights",
+          "to": {
+            "auto_top_category": false,
+            "cap": null,
+            "category": "flights",
+            "channel": "direct",
+            "label": "4x points on flights booked direct",
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 4,
+            "rotating": false,
+            "rounding": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2025-06-25",
+        "not_before": "2025-06-13"
+      },
+      "key": "2025-06-earn-flights",
+      "note": "First shown in the Wayback snapshot of 20250625184051; the snapshot of 20250613042253 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-11-30",
+          "archive_url": "https://web.archive.org/web/20250625184051/https://creditcards.chase.com/rewards-credit-cards/sapphire/reserve",
+          "kind": "official-page",
+          "quote": "4 points (“4X points”) on flights and hotels booked direct",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/rewards-credit-cards/sapphire/reserve"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "auto_top_category": false,
+            "cap": null,
+            "category": "flights",
+            "channel": "portal",
+            "label": "5x total points on flights when you purchase travel through Chase Ultimate Rewards",
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 5,
+            "rotating": false,
+            "rounding": null
+          },
+          "op": "remove",
+          "path": "/earn/flights-portal"
+        }
+      ],
+      "effective": {
+        "not_after": "2025-06-25",
+        "not_before": "2025-06-13"
+      },
+      "key": "2025-06-earn-flights-portal",
+      "note": "First shown in the Wayback snapshot of 20250625184051; the snapshot of 20250613042253 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-11-30",
+          "archive_url": "https://web.archive.org/web/20250625184051/https://creditcards.chase.com/rewards-credit-cards/sapphire/reserve",
+          "kind": "official-page",
+          "quote": null,
+          "type": "primary",
+          "url": "https://creditcards.chase.com/rewards-credit-cards/sapphire/reserve"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "op": "add",
+          "path": "/earn/hotels",
+          "to": {
+            "auto_top_category": false,
+            "cap": null,
+            "category": "hotels",
+            "channel": "direct",
+            "label": "4x points on hotels booked direct",
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 4,
+            "rotating": false,
+            "rounding": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2025-06-25",
+        "not_before": "2025-06-13"
+      },
+      "key": "2025-06-earn-hotels",
+      "note": "First shown in the Wayback snapshot of 20250625184051; the snapshot of 20250613042253 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-11-30",
+          "archive_url": "https://web.archive.org/web/20250625184051/https://creditcards.chase.com/rewards-credit-cards/sapphire/reserve",
+          "kind": "official-page",
+          "quote": "4 points (“4X points”) on flights and hotels booked direct",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/rewards-credit-cards/sapphire/reserve"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "auto_top_category": false,
+            "cap": null,
+            "category": "hotels",
+            "channel": "portal",
+            "label": "10x total points on hotels and car rentals when you purchase travel through Chase Ultimate Rewards",
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 10,
+            "rotating": false,
+            "rounding": null
+          },
+          "op": "remove",
+          "path": "/earn/hotels-portal"
+        }
+      ],
+      "effective": {
+        "not_after": "2025-06-25",
+        "not_before": "2025-06-13"
+      },
+      "key": "2025-06-earn-hotels-portal",
+      "note": "First shown in the Wayback snapshot of 20250625184051; the snapshot of 20250613042253 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-11-30",
+          "archive_url": "https://web.archive.org/web/20250625184051/https://creditcards.chase.com/rewards-credit-cards/sapphire/reserve",
+          "kind": "official-page",
+          "quote": null,
+          "type": "primary",
+          "url": "https://creditcards.chase.com/rewards-credit-cards/sapphire/reserve"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "auto_top_category": false,
+            "cap": null,
+            "category": "travel",
+            "channel": "any",
+            "label": "3 points for each $1 spent on travel",
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 3,
+            "rotating": false,
+            "rounding": null
+          },
+          "op": "remove",
+          "path": "/earn/travel"
+        }
+      ],
+      "effective": {
+        "not_after": "2025-06-25",
+        "not_before": "2025-06-13"
+      },
+      "key": "2025-06-earn-travel",
+      "note": "First shown in the Wayback snapshot of 20250625184051; the snapshot of 20250613042253 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-11-30",
+          "archive_url": "https://web.archive.org/web/20250625184051/https://creditcards.chase.com/rewards-credit-cards/sapphire/reserve",
+          "kind": "official-page",
+          "quote": null,
+          "type": "primary",
+          "url": "https://creditcards.chase.com/rewards-credit-cards/sapphire/reserve"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "op": "add",
+          "path": "/earn/travel-portal",
+          "to": {
+            "auto_top_category": false,
+            "cap": null,
+            "category": "travel",
+            "channel": "portal",
+            "label": "8x points on all purchases through Chase Travel",
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 8,
+            "rotating": false,
+            "rounding": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2025-06-25",
+        "not_before": "2025-06-13"
+      },
+      "key": "2025-06-earn-travel-portal",
+      "note": "First shown in the Wayback snapshot of 20250625184051; the snapshot of 20250613042253 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-11-30",
+          "archive_url": "https://web.archive.org/web/20250625184051/https://creditcards.chase.com/rewards-credit-cards/sapphire/reserve",
+          "kind": "official-page",
+          "quote": "You’ll earn 8 points for each $1 spent on purchases made using your card through Chase Travel.",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/rewards-credit-cards/sapphire/reserve"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 125000,
+                    "program": "us/programs/chase-ur",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 600000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 100000,
+                    "program": "us/programs/chase-ur",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 600000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2026-06-16",
+        "not_before": "2026-04-20"
+      },
+      "key": "2026-06-offers-public",
+      "note": "First shown in the Wayback snapshot of 20260616022203; the snapshot of 20260420031816 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-11-30",
+          "archive_url": "https://web.archive.org/web/20260616022203/https://creditcards.chase.com/rewards-credit-cards/sapphire/reserve",
+          "kind": "official-page",
+          "quote": "Earn 100,000 points after you spend $6,000 in purchases in the first 3 months from account opening",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/rewards-credit-cards/sapphire/reserve"
+        }
+      ]
+    }
+  ],
   "initial": {
-    "effective": "2026-11-29",
+    "effective": "2016-10-14",
     "sources": [
       {
-        "accessed": "2026-11-29",
-        "archive_url": null,
+        "accessed": "2026-11-30",
+        "archive_url": "https://web.archive.org/web/20170406050055/https://creditcards.chase.com/credit-cards/chase-sapphire-reserve",
         "kind": "official-page",
-        "quote": "$795 annual fee",
+        "quote": "booked directly through Avis by using the Visa Infinite code",
         "type": "primary",
-        "url": "https://creditcards.chase.com/rewards-credit-cards/sapphire/reserve"
+        "url": "https://creditcards.chase.com/credit-cards/chase-sapphire-reserve"
+      },
+      {
+        "accessed": "2026-11-30",
+        "archive_url": "https://web.archive.org/web/20161014122521/https://creditcards.chase.com/credit-cards/chase-sapphire-reserve",
+        "kind": "official-page",
+        "quote": "$450",
+        "type": "primary",
+        "url": "https://creditcards.chase.com/credit-cards/chase-sapphire-reserve"
+      },
+      {
+        "accessed": "2026-11-30",
+        "archive_url": "https://web.archive.org/web/20161014122521/https://creditcards.chase.com/credit-cards/chase-sapphire-reserve",
+        "kind": "official-page",
+        "quote": "No foreign transaction fees",
+        "type": "primary",
+        "url": "https://creditcards.chase.com/credit-cards/chase-sapphire-reserve"
+      },
+      {
+        "accessed": "2026-11-30",
+        "archive_url": "https://web.archive.org/web/20161014122521/https://creditcards.chase.com/credit-cards/chase-sapphire-reserve",
+        "kind": "official-page",
+        "quote": "100,000 Bonus Points after you spend $4,000 on purchases in the first 3 months from account opening",
+        "type": "primary",
+        "url": "https://creditcards.chase.com/credit-cards/chase-sapphire-reserve"
+      },
+      {
+        "accessed": "2026-11-30",
+        "archive_url": "https://web.archive.org/web/20161014122521/https://creditcards.chase.com/credit-cards/chase-sapphire-reserve",
+        "kind": "official-page",
+        "quote": "You'll earn 3 points for each $1 spent when your card is used for purchases in the travel category or the dining at restaurants category.",
+        "type": "primary",
+        "url": "https://creditcards.chase.com/credit-cards/chase-sapphire-reserve"
+      },
+      {
+        "accessed": "2026-11-30",
+        "archive_url": "https://web.archive.org/web/20161014122521/https://creditcards.chase.com/credit-cards/chase-sapphire-reserve",
+        "kind": "official-page",
+        "quote": "1 point per dollar on all other purchases",
+        "type": "primary",
+        "url": "https://creditcards.chase.com/credit-cards/chase-sapphire-reserve"
       }
     ],
     "state": {
       "annual_fee": {
-        "amount": 79500,
+        "amount": 45000,
         "currency": "USD",
         "first_year_waived": false,
         "tax_included": null,
@@ -25,7 +1022,50 @@
       "benefits": null,
       "business": "none",
       "credits": null,
-      "earn": null,
+      "earn": {
+        "dining": {
+          "auto_top_category": false,
+          "cap": null,
+          "category": "dining",
+          "channel": "any",
+          "label": "3 points for each $1 spent on dining at restaurants",
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 3,
+          "rotating": false,
+          "rounding": null
+        },
+        "other": {
+          "auto_top_category": false,
+          "cap": null,
+          "category": "other",
+          "channel": "any",
+          "label": "1 point per dollar on all other purchases",
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 1,
+          "rotating": false,
+          "rounding": null
+        },
+        "travel": {
+          "auto_top_category": false,
+          "cap": null,
+          "category": "travel",
+          "channel": "any",
+          "label": "3 points for each $1 spent on travel",
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 3,
+          "rotating": false,
+          "rounding": null
+        }
+      },
       "family": "sapphire",
       "fx_fee_bps": 0,
       "issuer": "us/issuers/chase",
@@ -37,7 +1077,28 @@
         "en": "Chase Sapphire Reserve"
       },
       "network": "visa",
-      "offers": null,
+      "offers": {
+        "public": {
+          "eligibility_text": null,
+          "tiers": [
+            {
+              "months": 3,
+              "rewards": [
+                {
+                  "points": 100000,
+                  "program": "us/programs/chase-ur",
+                  "type": "points"
+                }
+              ],
+              "spend": {
+                "amount": 400000,
+                "currency": "USD"
+              }
+            }
+          ],
+          "via": null
+        }
+      },
       "predecessor": "none",
       "program": "us/programs/chase-ur",
       "requires_local_credit_history": null,
