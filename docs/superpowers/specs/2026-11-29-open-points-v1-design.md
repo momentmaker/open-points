@@ -314,7 +314,7 @@ Runs on the maintainer's machine, one card at a time, and opens one PR per card.
 
 ### 5.3 Watcher
 
-Runs daily on GitHub Actions.
+Runs on GitHub Actions: steps 1–2 (pages) once a week, step 3 (feeds) every day. Card terms change a few times a year, so a weekly check is enough; transfer bonuses and short welcome offers can last only weeks, so leads are read daily.
 
 1. **Pages.** Fetch, render and normalize each card's `links.official` and `links.terms`, plus each bank program's transfer-partner page. Normalizing removes dates, tracking parameters and rotating promotional blocks. Hash the result. If the hash is unchanged, record the verification and stop.
 2. **On a hash change:**
@@ -327,7 +327,7 @@ Runs daily on GitHub Actions.
 
 **Review:** a human merges every PR. Nothing auto-merges in v1.
 
-**Freshness:** each successful check writes `last_verified` per card to `last-verified.json` on a separate `status` branch, in one commit per day. A card not verified for 7 days opens an issue.
+**Freshness:** each successful check writes `last_verified` per card to `last-verified.json` on a separate `status` branch, in one commit per run. A card not verified for 14 days opens an issue.
 
 **Failures:** schema violations, replay mismatches and fetch errors fail loudly in the PR or in an issue. Nothing is skipped silently.
 
@@ -386,7 +386,7 @@ Runs daily on GitHub Actions.
 - Every in-scope US card is present with backfilled history, and every event has at least one source.
 - 10–15 cards each for Canada and Japan are present with backfilled history.
 - All programs, transfers, carriers, alliances and bookable rules reachable from those cards are present.
-- The watcher has run daily for at least 14 days with no open staleness issues.
+- The watcher has run for at least 3 weeks (weekly pages, daily feeds) with no open staleness issues.
 - CDN, npm package, docs site and `llms.txt` are live.
 - `1.0.0` is tagged together with the iexj essay launch.
 
