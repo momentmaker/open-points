@@ -24,7 +24,7 @@
 |---|---|
 | 1. Core | Done |
 | 2a. Extraction | Done (eval passed: precision 0.982, recall 0.835) |
-| **2b. Wayback backfill (this plan)** | Plan 2a carry-overs, extraction store, URL discovery, observations, change detection, bisect, assembly, evidence, PRs, flagship targets, Sapphire Reserve acceptance run |
+| **2b. Wayback backfill (this plan)** | Plan 2a carry-overs, extraction store, URL discovery, observations, change detection, bisect, assembly, evidence, PRs, flagship targets, cost reporting and estimates, Sapphire Reserve acceptance run |
 | 2c. Leads and agreements | Secondary-source leads (blogs), CFPB card agreements, events for existing cardholders, cards whose pages are JavaScript-only in the archive (Amex, Capital One) |
 | 3. Watcher + feeds | As before |
 | 4. Distribution + release | As before |
@@ -68,8 +68,10 @@ pipelines/
   backfill/evidence.ts           evidenceMarkdown
   backfill/pr.ts                 ensureCleanBase, openPullRequest, branchFor
   backfill/targets.json          per-card URLs and static fields
+  cost/cost.ts                   cost report, cost log, estimate, summary
 scripts/backfill.ts              npm run backfill -- <id> [--dry-run] [--max-usd N]
 scripts/as-of.ts                 npm run as-of -- <id> <YYYY-MM-DD> [new|existing]
+scripts/costs.ts                 npm run costs (spend per card and per call)
 ```
 
 ---
@@ -2140,14 +2142,329 @@ as-of lookup is how its result is checked against known history.
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
 ```
 
+---
+
+### Task 10: Cost reporting and estimates
+
+The maintainer wants to see what inference costs before and after every paid run, and to project the cost of the full US backfill.
+
+**Files:**
+- Create: `pipelines/cost/cost.ts`, `pipelines/cost/cost.test.ts`, `scripts/costs.ts`
+- Modify: `pipelines/extract/budget.ts`, `pipelines/extract/budget.test.ts`, `pipelines/extract/claude.ts`, `pipelines/extract/claude.test.ts`, `scripts/eval-accuracy.ts`, `scripts/backfill.ts`, `package.json`
+
+**Interfaces:**
+- Consumes: `Budget` (Plan 2a), `ClaudeExtractor` with its store (Task 2), the backfill CLI (Task 8)
+- Produces:
+  - `interface CostReport { calls: number; inputTokens: number; outputTokens: number; usd: number }` and `Budget.report(): CostReport`
+  - `ClaudeExtractor.storeHits: number` and `ClaudeExtractor.isStored(pageText, ctx): boolean`
+  - `DEFAULT_CALL_USD = 0.07`
+  - `interface CostEntry extends CostReport { date: string; command: string; subject: string; storeHits: number }`
+  - `formatCost(r: CostReport & { storeHits: number }): string`
+  - `appendCostLog(file: string, entry: CostEntry): void` and `readCostLog(file: string): CostEntry[]`
+  - `averageCallUsd(entries: CostEntry[]): number` (`DEFAULT_CALL_USD` when the log is empty)
+  - `estimateText(e: { sampleReads: number; storedReads: number; perCallUsd: number; maxProbesPerChange: number }): string`
+  - `summarizeLog(entries: CostEntry[]): string[]`
+  - CLIs: `npm run backfill -- <id> --estimate` (Wayback only, no API calls) and `npm run costs`
+
+The log lives in `.cache/costs.jsonl`. It is git-ignored because it is per machine.
+
+- [ ] **Step 1: Write the failing tests**
+
+Append to `pipelines/extract/budget.test.ts`:
+
+```ts
+test("the report counts calls, tokens and dollars", () => {
+  const budget = new Budget(10);
+  budget.charge("claude-opus-5-5", { input_tokens: 10_000, output_tokens: 2_000, cache_read_input_tokens: 5_000 });
+  budget.charge("claude-opus-5-5", { input_tokens: 20_000, output_tokens: 1_000 });
+  const report = budget.report();
+  assert.deepEqual([report.calls, report.inputTokens, report.outputTokens], [2, 35_000, 3_000]);
+  assert.equal(report.usd, budget.spent);
+});
+```
+
+Append to `pipelines/extract/claude.test.ts`:
+
+```ts
+test("isStored tells whether a page would be served without an API call", async () => {
+  const { client, requests } = stubClient(OK);
+  const extractor = new ClaudeExtractor(client, new Budget(5), new MemoryExtractionStore());
+  assert.equal(extractor.isStored(PAGE, CTX), false);
+  await extractor.extract(PAGE, CTX);
+  assert.equal(extractor.isStored(PAGE, CTX), true);
+  await extractor.extract(PAGE, CTX);
+  assert.equal(extractor.storeHits, 1);
+  assert.equal(requests.length, 1);
+});
+```
+
+`pipelines/cost/cost.test.ts`:
+
+```ts
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { mkdtempSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { appendCostLog, averageCallUsd, DEFAULT_CALL_USD, estimateText, formatCost, readCostLog, summarizeLog, type CostEntry } from "./cost.js";
+
+const entry = (subject: string, command: string, calls: number, usd: number): CostEntry => ({
+  date: "2026-12-01",
+  command,
+  subject,
+  calls,
+  storeHits: 0,
+  inputTokens: calls * 15_000,
+  outputTokens: calls * 2_000,
+  usd,
+});
+
+test("a cost line shows calls, store hits, tokens, dollars and the per-call average", () => {
+  const line = formatCost({ calls: 40, storeHits: 12, inputTokens: 600_000, outputTokens: 80_000, usd: 4 });
+  assert.equal(line, "API calls 40 (12 served from the store), 600k input and 80k output tokens, $4.00 ($0.100 per call)");
+});
+
+test("the cost log round-trips and averages per call", () => {
+  const file = join(mkdtempSync(join(tmpdir(), "op-cost-")), "costs.jsonl");
+  assert.equal(averageCallUsd(readCostLog(file)), DEFAULT_CALL_USD);
+  appendCostLog(file, entry("accuracy-set", "eval", 20, 1.4));
+  appendCostLog(file, entry("us/cards/chase/sapphire-reserve", "backfill", 60, 4.6));
+  assert.equal(readCostLog(file).length, 2);
+  assert.equal(averageCallUsd(readCostLog(file)), 0.075);
+});
+
+test("an estimate separates reading the samples from bisecting changes", () => {
+  assert.equal(
+    estimateText({ sampleReads: 40, storedReads: 10, perCallUsd: 0.075, maxProbesPerChange: 4 }),
+    "40 quarterly reads, 10 already stored: about $2.25 to read them, plus up to $0.30 for each change found.",
+  );
+});
+
+test("the summary totals each card and averages backfill cost per card", () => {
+  const lines = summarizeLog([
+    entry("us/cards/chase/sapphire-reserve", "backfill", 50, 4),
+    entry("us/cards/chase/sapphire-reserve", "backfill", 10, 0.5),
+    entry("us/cards/chase/sapphire-preferred", "backfill", 30, 2.5),
+    entry("accuracy-set", "eval", 20, 1.4),
+  ]);
+  assert.ok(lines.includes("backfill us/cards/chase/sapphire-reserve: 2 runs, 60 calls, $4.50"));
+  assert.ok(lines.includes("Average backfill cost per card: $3.50 over 2 cards"));
+  assert.ok(lines.includes("Total: 110 calls, $8.40 ($0.076 per call)"));
+});
+```
+
+- [ ] **Step 2: Run the tests to verify they fail**
+
+Run: `npm test 2>&1 | grep -E "^ℹ (pass|fail)|^✖|ERR_MODULE_NOT_FOUND" | sort -u`
+Expected:
+- `cost.test.ts` fails on a missing module
+- the `report` test fails (`budget.report is not a function`)
+- the `isStored` test fails (`extractor.isStored is not a function`)
+
+- [ ] **Step 3: Implement**
+
+In `pipelines/extract/budget.ts`:
+- Add:
+
+```ts
+export interface CostReport {
+  calls: number;
+  inputTokens: number;
+  outputTokens: number;
+  usd: number;
+}
+```
+
+- In the class, add three counters next to `spentUsd`: `private calls = 0;`, `private inputTokens = 0;` and `private outputTokens = 0;`.
+- In `charge`, before `this.spentUsd += cost;`, add:
+
+```ts
+    this.calls += 1;
+    this.inputTokens += usage.input_tokens + (usage.cache_creation_input_tokens ?? 0) + (usage.cache_read_input_tokens ?? 0);
+    this.outputTokens += usage.output_tokens;
+```
+
+- Add the method:
+
+```ts
+  report(): CostReport {
+    return { calls: this.calls, inputTokens: this.inputTokens, outputTokens: this.outputTokens, usd: this.spentUsd };
+  }
+```
+
+In `pipelines/extract/claude.ts`:
+- Add a public counter `storeHits = 0;` to the class.
+- Move the `extractionKey({ … })` call into `private keyFor(pageText: string, ctx: ExtractionContext): string`.
+- Add:
+
+```ts
+  isStored(pageText: string, ctx: ExtractionContext): boolean {
+    return this.store.get(this.keyFor(pageText, ctx)) !== null;
+  }
+```
+
+- In `extract`, use `const key = this.keyFor(pageText, ctx);` and increment `this.storeHits += 1;` just before returning a stored result.
+
+`pipelines/cost/cost.ts`:
+
+```ts
+import { appendFileSync, existsSync, mkdirSync, readFileSync } from "node:fs";
+import { dirname } from "node:path";
+import type { CostReport } from "../extract/budget.js";
+
+export const DEFAULT_CALL_USD = 0.07;
+
+export interface CostEntry extends CostReport {
+  date: string;
+  command: string;
+  subject: string;
+  storeHits: number;
+}
+
+const kTokens = (n: number): string => `${Math.round(n / 1000)}k`;
+
+export function formatCost(r: CostReport & { storeHits: number }): string {
+  const average = r.calls > 0 ? ` ($${(r.usd / r.calls).toFixed(3)} per call)` : "";
+  return `API calls ${r.calls} (${r.storeHits} served from the store), ${kTokens(r.inputTokens)} input and ${kTokens(r.outputTokens)} output tokens, $${r.usd.toFixed(2)}${average}`;
+}
+
+export function appendCostLog(file: string, entry: CostEntry): void {
+  mkdirSync(dirname(file), { recursive: true });
+  appendFileSync(file, `${JSON.stringify(entry)}\n`);
+}
+
+export function readCostLog(file: string): CostEntry[] {
+  if (!existsSync(file)) return [];
+  return readFileSync(file, "utf-8")
+    .split("\n")
+    .filter((line) => line.trim() !== "")
+    .map((line) => JSON.parse(line) as CostEntry);
+}
+
+export function averageCallUsd(entries: CostEntry[]): number {
+  const calls = entries.reduce((n, e) => n + e.calls, 0);
+  return calls > 0 ? entries.reduce((n, e) => n + e.usd, 0) / calls : DEFAULT_CALL_USD;
+}
+
+export function estimateText(e: { sampleReads: number; storedReads: number; perCallUsd: number; maxProbesPerChange: number }): string {
+  const reads = (e.sampleReads - e.storedReads) * e.perCallUsd;
+  const perChange = e.maxProbesPerChange * e.perCallUsd;
+  return `${e.sampleReads} quarterly reads, ${e.storedReads} already stored: about $${reads.toFixed(2)} to read them, plus up to $${perChange.toFixed(2)} for each change found.`;
+}
+
+export function summarizeLog(entries: CostEntry[]): string[] {
+  const groups = new Map<string, { runs: number; calls: number; usd: number }>();
+  for (const e of entries) {
+    const key = `${e.command} ${e.subject}`;
+    const group = groups.get(key) ?? { runs: 0, calls: 0, usd: 0 };
+    groups.set(key, { runs: group.runs + 1, calls: group.calls + e.calls, usd: group.usd + e.usd });
+  }
+  const lines = [...groups.entries()]
+    .sort(([a], [b]) => a.localeCompare(b))
+    .map(([key, g]) => `${key}: ${g.runs} run${g.runs === 1 ? "" : "s"}, ${g.calls} calls, $${g.usd.toFixed(2)}`);
+  const cards = [...groups.entries()].filter(([key]) => key.startsWith("backfill "));
+  if (cards.length > 0) {
+    const perCard = cards.reduce((n, [, g]) => n + g.usd, 0) / cards.length;
+    lines.push(`Average backfill cost per card: $${perCard.toFixed(2)} over ${cards.length} card${cards.length === 1 ? "" : "s"}`);
+  }
+  const calls = entries.reduce((n, e) => n + e.calls, 0);
+  const usd = entries.reduce((n, e) => n + e.usd, 0);
+  lines.push(`Total: ${calls} calls, $${usd.toFixed(2)} ($${averageCallUsd(entries).toFixed(3)} per call)`);
+  return lines;
+}
+```
+
+`scripts/costs.ts`:
+
+```ts
+import { join } from "node:path";
+import { readCostLog, summarizeLog } from "../pipelines/cost/cost.js";
+
+const entries = readCostLog(join(import.meta.dirname, "..", ".cache", "costs.jsonl"));
+if (entries.length === 0) {
+  console.log("No paid runs recorded yet (.cache/costs.jsonl is empty).");
+} else {
+  for (const line of summarizeLog(entries)) console.log(line);
+}
+```
+
+In `scripts/eval-accuracy.ts`, after the precision/recall line:
+
+```ts
+const cost = { ...budget.report(), storeHits: extractor.storeHits };
+console.log(formatCost(cost));
+appendCostLog(join(root, ".cache", "costs.jsonl"), {
+  ...cost,
+  date: new Date().toISOString().slice(0, 10),
+  command: "eval",
+  subject: "accuracy-set",
+});
+```
+
+It imports `appendCostLog` and `formatCost` from `../pipelines/cost/cost.js`.
+
+In `scripts/backfill.ts`:
+- Import `htmlToText` and `looksBlank` from `../pipelines/text/text.js`, `snapshotDate` and `snapshotUrl` from the Wayback module, and `appendCostLog`, `averageCallUsd`, `estimateText`, `formatCost` and `readCostLog` from `../pipelines/cost/cost.js`.
+- Add `const estimate = args.includes("--estimate");`.
+- Skip `ensureCleanBase` when `estimate` is set: `if (!dryRun && !estimate) await ensureCleanBase(run);`.
+- Define `const costLog = join(cacheDir, "costs.jsonl");`.
+- Right after the line that prints the snapshot counts, add:
+
+```ts
+  if (estimate) {
+    let stored = 0;
+    for (const snapshot of sample) {
+      const response = await fetcher.get(snapshotUrl(snapshot));
+      const text = response.status === 200 ? htmlToText(response.body) : "";
+      const ctx = { cardName: target.card, pageUrl: snapshot.original, snapshotDate: snapshotDate(snapshot), categories };
+      if (looksBlank(text) || extractor.isStored(text, ctx)) stored += 1;
+    }
+    console.log(estimateText({ sampleReads: sample.length, storedReads: stored, perCallUsd: averageCallUsd(readCostLog(costLog)), maxProbesPerChange: 4 }));
+    process.exit(0);
+  }
+```
+
+Blank pages are counted as stored because they cost nothing.
+
+- After the `Wrote …` line, and also in the `BudgetExceededError` branch before `fail(…)`, record the run:
+
+```ts
+  const cost = { ...budget.report(), storeHits: extractor.storeHits };
+  console.log(formatCost(cost));
+  appendCostLog(costLog, { ...cost, date: today, command: "backfill", subject: id });
+```
+
+In `package.json` `scripts`, add `"costs": "tsx scripts/costs.ts"`.
+
+- [ ] **Step 4: Run everything**
+
+Run: `npm test 2>&1 | grep -E "^ℹ (pass|fail)" && npm run typecheck && npm run -s costs`
+Expected: all pass, typecheck silent, then a summary.
+
+The summary shows `No paid runs recorded yet …` on a fresh machine. On this machine, where the two Plan 2a eval runs happened before the log existed, it shows the same line, since those runs weren't logged.
+
+- [ ] **Step 5: Commit**
+
+```bash
+git add pipelines/cost pipelines/extract scripts package.json
+git commit -m "feat: show what inference costs before and after every paid run
+
+An estimate from the Wayback listing and the extraction store comes
+before any spend; each run then logs calls, tokens and dollars, and
+npm run costs averages them per card to project the full backfill.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
+```
+
 - [ ] **Step 6: Stop for the live runs**
 
-These steps call the Anthropic API or push to GitHub, so they need the maintainer's go-ahead. Stop here and report the following. The key is loaded with `--env-file=../iexj/.env`.
+These steps call the Anthropic API or push to GitHub, so they need the maintainer's go-ahead. Stop here and report the following, including the free estimate from item 2. The key is loaded with `--env-file=../iexj/.env`.
 
 1. **Accuracy set again.** Task 1 changed the prompt, and the spec requires a rerun after any prompt change. About $1.50.
    `npx tsx --env-file=../iexj/.env scripts/eval-accuracy.ts --max-usd 3`
-2. **Sapphire Reserve dry run.** Expect roughly 40 quarterly reads plus up to 4 probes per change, at about $0.07 each, so $4–8.
-   `npx tsx --env-file=../iexj/.env scripts/backfill.ts us/cards/chase/sapphire-reserve --dry-run --max-usd 10`
+2. **Sapphire Reserve estimate, then dry run.** The estimate is free and should be run and reported before the stop.
+   - `npm run -s backfill -- us/cards/chase/sapphire-reserve --estimate`
+   - `npx tsx --env-file=../iexj/.env scripts/backfill.ts us/cards/chase/sapphire-reserve --dry-run --max-usd 10`
 3. **Acceptance check** (free):
    `npm run -s validate`, then `npm run -s as-of -- us/cards/chase/sapphire-reserve <date>` for these dates:
    - `2017-06-01` → `45000`
