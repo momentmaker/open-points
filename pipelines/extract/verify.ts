@@ -16,11 +16,18 @@ export interface Rejected {
 }
 
 const TRADEMARKS = /[®™℠]/g;
+const CONTEXT_CHARS = 24;
 
 function statesNumber(quote: string, value: number): boolean {
   const digits = quote.replace(/(\d),(?=\d{3})/g, "$1");
   const number = String(value).replace(".", "\\.");
   return new RegExp(`(^|[^\\d.])${number}(?![\\d])`).test(digits);
+}
+
+function statesNumberNearby(context: string, value: number): boolean {
+  const digits = context.replace(/(\d),(?=\d{3})/g, "$1");
+  const number = String(value).replace(".", "\\.");
+  return new RegExp(`(^|\\D)${number}(?!\\d|\\.\\d)`).test(digits);
 }
 
 function statesFxFee(quote: string, bps: number): boolean {
@@ -32,6 +39,11 @@ export function verifyQuotes(extracted: ExtractedCard, pageText: string): { extr
   const page = compactForMatch(pageText);
   const onPage = (quote: string | null): quote is string =>
     quote !== null && quote.trim() !== "" && page.includes(compactForMatch(quote));
+  const withContext = (quote: string): string => {
+    const compact = compactForMatch(quote);
+    const at = page.indexOf(compact);
+    return at < 0 ? quote : page.slice(Math.max(0, at - CONTEXT_CHARS), at + compact.length);
+  };
   const result = structuredClone(extracted);
   const dropped: string[] = [];
   const rejected: Rejected[] = [];
@@ -61,10 +73,10 @@ export function verifyQuotes(extracted: ExtractedCard, pageText: string): { extr
   }
   if (offer.value !== null) {
     const { points } = offer.value;
-    check("public_offer", offer.quote, onPage(offer.quote) && statesNumber(offer.quote, points), () => (offer.value = null));
+    check("public_offer", offer.quote, onPage(offer.quote) && (statesNumber(offer.quote, points) || statesNumberNearby(withContext(offer.quote), points)), () => (offer.value = null));
   }
   result.earn = result.earn.filter((rate) => {
-    if (onPage(rate.quote) && statesNumber(rate.quote, rate.points)) return true;
+    if (onPage(rate.quote) && (statesNumber(rate.quote, rate.points) || statesNumberNearby(withContext(rate.quote), rate.points))) return true;
     dropped.push(`earn:${rate.label}`);
     rejected.push({ field: `earn:${rate.label}`, quote: rate.quote });
     return false;

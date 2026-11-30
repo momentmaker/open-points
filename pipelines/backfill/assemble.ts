@@ -22,7 +22,7 @@ export interface DatedChange extends DetectedChange {
   quote: string | null;
 }
 
-const TRACKED_PATHS = ["/name", "/network", "/annual_fee", "/fx_fee_bps", "/offers/public"];
+const TRACKED_PATHS = ["/network", "/annual_fee", "/fx_fee_bps", "/offers/public"];
 
 export function baseState(target: BackfillTarget): Record<string, unknown> {
   return {

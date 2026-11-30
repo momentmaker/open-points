@@ -29,17 +29,8 @@ export interface ObserverDeps {
   log?: (message: string) => void;
 }
 
-function plainName(name: string): string {
-  return name
-    .replace(/[®™℠]/g, "")
-    .replace(/\s(SM|TM)\b/g, "")
-    .replace(/\s+/g, " ")
-    .trim();
-}
-
 export function trackedValues(facts: CardFacts): TrackedValues {
   const values: TrackedValues = new Map();
-  if (facts.name) values.set("/name", { en: plainName(facts.name.en) });
   if (facts.network) values.set("/network", facts.network);
   if (facts.annual_fee) values.set("/annual_fee", facts.annual_fee);
   if (facts.fx_fee_bps !== undefined) values.set("/fx_fee_bps", facts.fx_fee_bps);

@@ -19,9 +19,15 @@ interface Reading {
 
 const isEarn = (path: string): boolean => path.startsWith("/earn/");
 
+function withoutWording(value: unknown): unknown {
+  if (value === null || typeof value !== "object" || !("label" in value)) return value;
+  const { label: _label, ...rest } = value as Record<string, unknown>;
+  return rest;
+}
+
 function same(a: unknown, b: unknown): boolean {
   if (a === ABSENT || b === ABSENT) return a === b;
-  return deepEqual(a, b);
+  return deepEqual(withoutWording(a), withoutWording(b));
 }
 
 function readingOf(observation: Observation, path: string): unknown {
@@ -72,7 +78,7 @@ export function detectChanges(observations: Observation[]): DetectedChange[] {
     for (let i = start + 1; i < series.length; i += 1) {
       const next = series[i];
       if (same(next.value, current.value)) {
-        current = next;
+        current = { index: next.index, value: current.value };
         continue;
       }
       const lasting = i === series.length - 1 || same(series[i + 1].value, next.value);

@@ -73,10 +73,7 @@ test("a snapshot whose extraction fails is skipped, but a spent budget still sto
   await assert.rejects(failing(new BudgetExceededError("cap")).observe(snap("20200114181737")), BudgetExceededError);
 });
 
-test("trademark marks don't make the card name look changed", async () => {
-  const marked = (name: string) => harness(CARD_PAGE, { ...sampleExtraction(), name: { value: name, quote: name } }).observer;
-  const a = await marked("Chase Sapphire Reserve℠").observe(snap("20170101000000"));
-  const b = await marked("Chase Sapphire Reserve ®").observe(snap("20200101000000"));
-  assert.deepEqual(a?.values.get("/name"), { en: "Chase Sapphire Reserve" });
-  assert.deepEqual(b?.values.get("/name"), { en: "Chase Sapphire Reserve" });
+test("the card name is not tracked from pages", async () => {
+  const { observer } = harness(CARD_PAGE);
+  assert.equal((await observer.observe(snap("20200114181737")))?.values.has("/name"), false);
 });

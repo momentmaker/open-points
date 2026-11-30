@@ -81,6 +81,7 @@ test("an offer quote must state the points", () => {
 
 test("an earn quote must state the rate", () => {
   const extraction = sampleExtraction();
+  extraction.earn[0].points = 5;
   extraction.earn[0].quote = "on dining";
   assert.deepEqual(verifyQuotes(extraction, PAGE).extracted.earn, []);
 });
@@ -104,4 +105,18 @@ test("a rejected value keeps the quote that failed, for debugging", () => {
   const extraction = sampleExtraction();
   extraction.annual_fee.quote = "Annual Fee";
   assert.deepEqual(verifyQuotes(extraction, PAGE).rejected, [{ field: "annual_fee", quote: "Annual Fee" }]);
+});
+
+test("a rate whose number sits on the line just before its quote is kept", () => {
+  const page = "Reward your lifestyle\n8x points\non all purchases through Chase Travel *\n4x points\non flights booked direct *";
+  const extraction = sampleExtraction();
+  extraction.earn = [{ ...extraction.earn[0], label: "8x on Chase Travel", category: "travel", channel: "portal", points: 8, quote: "on all purchases through Chase Travel" }];
+  assert.deepEqual(verifyQuotes(extraction, page).dropped.filter((d) => d.startsWith("earn")), []);
+});
+
+test("a number far from the quote still doesn't count", () => {
+  const page = `8x points\n${"filler text about the card ".repeat(5)}\non all purchases through Chase Travel`;
+  const extraction = sampleExtraction();
+  extraction.earn = [{ ...extraction.earn[0], points: 8, quote: "on all purchases through Chase Travel" }];
+  assert.deepEqual(verifyQuotes(extraction, page).extracted.earn, []);
 });

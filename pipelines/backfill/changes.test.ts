@@ -87,3 +87,17 @@ test("an earn rate missed on the first page that lists rates is not an add", () 
   ];
   assert.deepEqual(detectChanges(series), []);
 });
+
+test("a reworded earn rate that pays the same is not a change", () => {
+  const reworded = { ...rate("dining", 3), label: "3x points on dining worldwide" };
+  const series = [
+    obs(T[0], { "/earn/dining": rate("dining", 3) }),
+    obs(T[1], { "/earn/dining": reworded }),
+    obs(T[2], { "/earn/dining": reworded }),
+    obs(T[3], { "/earn/dining": { ...rate("dining", 4), label: "4x on dining" } }),
+    obs(T[4], { "/earn/dining": { ...rate("dining", 4), label: "4x on dining" } }),
+  ];
+  const changes = detectChanges(series);
+  assert.equal(changes.length, 1);
+  assert.deepEqual(changes[0].from, rate("dining", 3));
+});
