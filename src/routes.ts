@@ -1,0 +1,129 @@
+import { stateOf, type Dataset } from "./dataset.js";
+import type { Kind } from "./kinds.js";
+
+type Money = { amount: number; currency: string };
+type Optional<T> = T | "none" | null;
+
+export interface TransferState {
+  from: string;
+  to: string;
+  ratio: { from: number; to: number };
+  block_bonus: Optional<{ every: number; bonus: number }>;
+  minimum: Optional<number>;
+  increment: Optional<number>;
+  fee: Optional<{ per_points: number; amount: Money; cap: Optional<Money> } | { annual: Money }>;
+  annual_cap: Optional<number>;
+  transfer_time: { min_hours: number; max_hours: number } | null;
+  requires_any_card: string[] | null;
+  status: "active" | "ended";
+}
+
+export interface Hop extends TransferState {
+  transfer: string;
+}
+
+export interface Route {
+  hops: Hop[];
+  bookWith: string;
+}
+
+export interface RouteOptions {
+  asOf?: string;
+  holding?: string[];
+  maxHops?: number;
+}
+
+interface ProgramState {
+  type: string;
+  operator: string;
+  bookable:
+    | "none"
+    | { default: "alliance" | "none"; exclude: Record<string, unknown> | null; include: Record<string, unknown> | null };
+}
+
+interface AllianceState {
+  members: Record<string, true>;
+}
+
+const slugOf = (id: string): string => id.slice(id.lastIndexOf("/") + 1);
+const routeKey = (route: Route): string => route.hops.map((h) => h.transfer).join(">");
+
+function requireKind(dataset: Dataset, id: string, kind: Kind): void {
+  const entity = dataset.entities.get(id);
+  if (!entity || entity.kind !== kind) throw new Error(`Unknown ${kind} "${id}"`);
+}
+
+export function routes(dataset: Dataset, fromProgram: string, toCarrier: string, opts: RouteOptions = {}): Route[] {
+  requireKind(dataset, fromProgram, "program");
+  requireKind(dataset, toCarrier, "carrier");
+  const at = { asOf: opts.asOf, audience: "new" as const };
+  const targetSlug = slugOf(toCarrier);
+  const entities = [...dataset.entities.values()].sort((a, b) => a.id.localeCompare(b.id));
+
+  const alliances = entities
+    .filter((e) => e.kind === "alliance")
+    .map((e) => stateOf(e, at) as AllianceState | null)
+    .filter((a): a is AllianceState => a !== null);
+
+  const outgoing = new Map<string, Hop[]>();
+  for (const entity of entities.filter((e) => e.kind === "transfer")) {
+    const state = stateOf(entity, at) as TransferState | null;
+    if (!state || state.status !== "active") continue;
+    const list = outgoing.get(state.from) ?? [];
+    list.push({ transfer: entity.id, ...state });
+    outgoing.set(state.from, list);
+  }
+
+  const canBook = (programId: string): boolean => {
+    const entity = dataset.entities.get(programId);
+    const program = entity ? (stateOf(entity, at) as ProgramState | null) : null;
+    if (!program || program.type !== "airline" || program.bookable === "none") return false;
+    const { include, exclude } = program.bookable;
+    if (include && Object.hasOwn(include, targetSlug)) return true;
+    if (exclude && Object.hasOwn(exclude, targetSlug)) return false;
+    if (program.operator === toCarrier) return true;
+    if (program.bookable.default !== "alliance") return false;
+    const operatorSlug = slugOf(program.operator);
+    return alliances.some((a) => Object.hasOwn(a.members, operatorSlug) && Object.hasOwn(a.members, targetSlug));
+  };
+
+  const allowed = (hop: Hop): boolean =>
+    !opts.holding ||
+    hop.requires_any_card === null ||
+    hop.requires_any_card.length === 0 ||
+    hop.requires_any_card.some((card) => opts.holding?.includes(card));
+
+  const maxHops = opts.maxHops ?? 3;
+  const found: Route[] = [];
+  const visited = new Set([fromProgram]);
+  const walk = (program: string, hops: Hop[]): void => {
+    if (canBook(program)) found.push({ hops, bookWith: program });
+    if (hops.length >= maxHops) return;
+    for (const hop of outgoing.get(program) ?? []) {
+      if (visited.has(hop.to) || !allowed(hop)) continue;
+      visited.add(hop.to);
+      walk(hop.to, [...hops, hop]);
+      visited.delete(hop.to);
+    }
+  };
+  walk(fromProgram, []);
+
+  return found.sort(
+    (a, b) => a.hops.length - b.hops.length || a.bookWith.localeCompare(b.bookWith) || routeKey(a).localeCompare(routeKey(b)),
+  );
+}
+
+export function convert(points: number, hops: Hop[]): number {
+  let amount = points;
+  for (const hop of hops) {
+    if (typeof hop.minimum === "number" && amount < hop.minimum) return 0;
+    if (typeof hop.increment === "number") amount = Math.floor(amount / hop.increment) * hop.increment;
+    const base = Math.floor(amount / hop.ratio.from) * hop.ratio.to;
+    const bonus =
+      hop.block_bonus !== null && typeof hop.block_bonus === "object"
+        ? Math.floor(amount / hop.block_bonus.every) * hop.block_bonus.bonus
+        : 0;
+    amount = base + bonus;
+  }
+  return amount;
+}
