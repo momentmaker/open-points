@@ -1,0 +1,56 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { earnKey, flattenFacts, toCardFacts } from "./facts.js";
+import { sampleExtraction } from "./fixtures.js";
+
+const PROGRAM = "us/programs/chase-ur";
+
+test("extracted values become card-state fragments in the dataset's shape", () => {
+  const facts = toCardFacts(sampleExtraction(), PROGRAM);
+  assert.deepEqual(facts.annual_fee, {
+    amount: 55000,
+    currency: "USD",
+    tax_included: null,
+    first_year_waived: false,
+    waiver_condition: null,
+  });
+  assert.deepEqual(facts.earn?.dining, {
+    label: "3X points on dining",
+    category: "dining",
+    points: 3,
+    per: { amount: 100, currency: "USD" },
+    rounding: null,
+    cap: null,
+    channel: "any",
+    rotating: false,
+    auto_top_category: false,
+  });
+  assert.deepEqual(facts.offers?.public.tiers[0].rewards, [{ type: "points", points: 50000, program: PROGRAM }]);
+});
+
+test("unknown values are left out rather than written as null", () => {
+  const extraction = sampleExtraction();
+  extraction.fx_fee_bps.value = null;
+  extraction.earn = [];
+  const facts = toCardFacts(extraction, PROGRAM);
+  assert.equal("fx_fee_bps" in facts, false);
+  assert.equal("earn" in facts, false);
+});
+
+test("portal-only rates get their own key", () => {
+  assert.equal(earnKey("travel", "portal"), "travel-portal");
+  assert.equal(earnKey("travel", "any"), "travel");
+});
+
+test("flattenFacts produces comparable scalar values", () => {
+  assert.deepEqual(flattenFacts(toCardFacts(sampleExtraction(), PROGRAM)), {
+    name: "Chase Sapphire Reserve",
+    network: "visa",
+    "annual_fee.amount": 55000,
+    fx_fee_bps: 0,
+    "earn.dining": 3,
+    "offer.public.points": 50000,
+    "offer.public.spend": 400000,
+    "offer.public.months": 3,
+  });
+});

@@ -1,0 +1,102 @@
+import type { ExtractedCard } from "./schema.js";
+
+type Money = { amount: number; currency: string };
+
+export interface EarnState {
+  label: string;
+  category: string;
+  points: number;
+  per: Money;
+  rounding: null;
+  cap: null;
+  channel: string;
+  rotating: boolean;
+  auto_top_category: boolean;
+}
+
+export interface OfferState {
+  tiers: { spend: Money; months: number; rewards: { type: "points"; points: number; program: string }[] }[];
+  eligibility_text: null;
+  via: null;
+}
+
+export interface CardFacts {
+  name?: { en: string };
+  network?: string;
+  annual_fee?: { amount: number; currency: string; tax_included: null; first_year_waived: boolean; waiver_condition: null };
+  fx_fee_bps?: number;
+  earn?: Record<string, EarnState>;
+  offers?: { public: OfferState };
+}
+
+export function earnKey(category: string, channel: string): string {
+  return channel === "portal" ? `${category}-portal` : category;
+}
+
+export function toCardFacts(e: ExtractedCard, programId: string): CardFacts {
+  const facts: CardFacts = {};
+  if (e.name.value !== null) facts.name = { en: e.name.value };
+  if (e.network.value !== null) facts.network = e.network.value;
+  if (e.annual_fee.value !== null) {
+    facts.annual_fee = {
+      amount: e.annual_fee.value.amount_minor,
+      currency: e.annual_fee.value.currency,
+      tax_included: null,
+      first_year_waived: e.annual_fee.value.first_year_waived,
+      waiver_condition: null,
+    };
+  }
+  if (e.fx_fee_bps.value !== null) facts.fx_fee_bps = e.fx_fee_bps.value;
+  if (e.earn.length > 0) {
+    const earn: Record<string, EarnState> = {};
+    for (const rate of e.earn) {
+      const key = earnKey(rate.category, rate.channel);
+      if (key in earn) continue;
+      earn[key] = {
+        label: rate.label,
+        category: rate.category,
+        points: rate.points,
+        per: { amount: rate.per_amount_minor, currency: rate.currency },
+        rounding: null,
+        cap: null,
+        channel: rate.channel,
+        rotating: rate.rotating,
+        auto_top_category: rate.auto_top_category,
+      };
+    }
+    facts.earn = earn;
+  }
+  if (e.public_offer.value !== null) {
+    const offer = e.public_offer.value;
+    facts.offers = {
+      public: {
+        tiers: [
+          {
+            spend: { amount: offer.spend_minor, currency: offer.currency },
+            months: offer.months,
+            rewards: [{ type: "points", points: offer.points, program: programId }],
+          },
+        ],
+        eligibility_text: null,
+        via: null,
+      },
+    };
+  }
+  return facts;
+}
+
+export function flattenFacts(f: CardFacts): Record<string, string | number> {
+  const flat: Record<string, string | number> = {};
+  if (f.name) flat.name = f.name.en;
+  if (f.network) flat.network = f.network;
+  if (f.annual_fee) flat["annual_fee.amount"] = f.annual_fee.amount;
+  if (f.fx_fee_bps !== undefined) flat.fx_fee_bps = f.fx_fee_bps;
+  for (const [key, rate] of Object.entries(f.earn ?? {})) flat[`earn.${key}`] = rate.points;
+  const tier = f.offers?.public.tiers[0];
+  if (tier) {
+    flat["offer.public.points"] = tier.rewards[0].points;
+    flat["offer.public.spend"] = tier.spend.amount;
+    flat["offer.public.months"] = tier.months;
+  }
+  return flat;
+}

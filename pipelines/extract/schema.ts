@@ -1,0 +1,51 @@
+import { z } from "zod";
+
+const quote = z.string().nullable().describe("The exact text from the page that states this value, or null if the page does not state it");
+
+export function extractedCardSchema(categories: [string, ...string[]]) {
+  return z.object({
+    is_card_page: z.boolean().describe("True if the page describes this card's terms"),
+    name: z.object({ value: z.string().nullable(), quote }),
+    network: z.object({ value: z.enum(["visa", "mastercard", "amex", "discover", "jcb", "diners"]).nullable(), quote }),
+    annual_fee: z.object({
+      value: z
+        .object({
+          amount_minor: z.number().int().describe("Fee in minor units: $95 is 9500; ¥11,000 is 11000"),
+          currency: z.string().describe("ISO 4217 code, e.g. USD"),
+          first_year_waived: z.boolean(),
+        })
+        .nullable(),
+      quote,
+    }),
+    fx_fee_bps: z.object({
+      value: z.number().int().nullable().describe("Foreign transaction fee in basis points: 3% is 300; none is 0"),
+      quote,
+    }),
+    earn: z.array(
+      z.object({
+        label: z.string().describe("The page's wording for this rate"),
+        category: z.enum(categories),
+        points: z.number().describe("Points earned per `per_amount_minor` of spend"),
+        per_amount_minor: z.number().int().describe("Spend that earns `points`, in minor units: per $1 is 100"),
+        currency: z.string(),
+        channel: z.enum(["direct", "portal", "any"]).describe("portal = only when booked through the issuer's travel site"),
+        rotating: z.boolean(),
+        auto_top_category: z.boolean(),
+        quote: z.string(),
+      }),
+    ),
+    public_offer: z.object({
+      value: z
+        .object({
+          points: z.number().int(),
+          spend_minor: z.number().int(),
+          currency: z.string(),
+          months: z.number().int(),
+        })
+        .nullable(),
+      quote,
+    }),
+  });
+}
+
+export type ExtractedCard = z.infer<ReturnType<typeof extractedCardSchema>>;
