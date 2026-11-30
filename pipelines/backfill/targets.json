@@ -1,1 +1,54 @@
-{}
+{
+  "us/cards/chase/sapphire-preferred": {
+    "card": "Chase Sapphire Preferred",
+    "urls": [
+      "https://creditcards.chase.com/credit-cards/chase-sapphire-preferred",
+      "https://creditcards.chase.com/rewards-credit-cards/chase-sapphire-preferred",
+      "https://creditcards.chase.com/rewards-credit-cards/sapphire/preferred"
+    ],
+    "static": {
+      "name": {
+        "en": "Chase Sapphire Preferred"
+      },
+      "issuer": "us/issuers/chase",
+      "network": "visa",
+      "segment": "personal",
+      "family": "sapphire",
+      "status": "active",
+      "predecessor": "none",
+      "program": "us/programs/chase-ur",
+      "business": "none",
+      "requires_local_credit_history": null,
+      "links": {
+        "official": "https://creditcards.chase.com/rewards-credit-cards/sapphire/preferred",
+        "terms": null
+      }
+    }
+  },
+  "us/cards/chase/sapphire-reserve": {
+    "card": "Chase Sapphire Reserve",
+    "urls": [
+      "https://creditcards.chase.com/credit-cards/chase-sapphire-reserve",
+      "https://creditcards.chase.com/rewards-credit-cards/chase-sapphire-reserve",
+      "https://creditcards.chase.com/rewards-credit-cards/sapphire/reserve"
+    ],
+    "static": {
+      "name": {
+        "en": "Chase Sapphire Reserve"
+      },
+      "issuer": "us/issuers/chase",
+      "network": "visa",
+      "segment": "personal",
+      "family": "sapphire",
+      "status": "active",
+      "predecessor": "none",
+      "program": "us/programs/chase-ur",
+      "business": "none",
+      "requires_local_credit_history": null,
+      "links": {
+        "official": "https://creditcards.chase.com/rewards-credit-cards/sapphire/reserve",
+        "terms": null
+      }
+    }
+  }
+}

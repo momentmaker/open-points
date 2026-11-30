@@ -15,7 +15,8 @@
     "build": "tsx scripts/build.ts",
     "snapshot": "tsx scripts/snapshot.ts",
     "eval:accuracy": "tsx scripts/eval-accuracy.ts",
-    "backfill": "tsx scripts/backfill.ts"
+    "backfill": "tsx scripts/backfill.ts",
+    "as-of": "tsx scripts/as-of.ts"
   },
   "devDependencies": {
     "@anthropic-ai/sdk": "^1.14.0",
