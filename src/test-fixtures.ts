@@ -1,3 +1,7 @@
+import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { dirname, join } from "node:path";
+import { formatJson } from "./canonical.js";
 import { SCHEMA_BASE } from "./schema.js";
 
 export type TimelineJson = {
@@ -169,4 +173,17 @@ export function tl(world: Record<string, unknown>, id: string): TimelineJson {
   const found = world[id];
   if (!found) throw new Error(`smallWorld has no entity "${id}"`);
   return found as TimelineJson;
+}
+
+function writeFile(path: string, text: string): void {
+  mkdirSync(dirname(path), { recursive: true });
+  writeFileSync(path, text);
+}
+
+export function writeData(files: Record<string, unknown>, raw: Record<string, string> = {}): string {
+  const dataDir = join(mkdtempSync(join(tmpdir(), "open-points-")), "data");
+  mkdirSync(dataDir, { recursive: true });
+  for (const [id, json] of Object.entries(files)) writeFile(join(dataDir, `${id}.json`), formatJson(json));
+  for (const [rel, text] of Object.entries(raw)) writeFile(join(dataDir, rel), text);
+  return dataDir;
 }
