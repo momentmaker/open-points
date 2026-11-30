@@ -194,7 +194,7 @@
           "accessed": "2026-11-30",
           "archive_url": "https://web.archive.org/web/20230401003931/https://creditcards.chase.com/business-credit-cards/ink/cash",
           "kind": "official-page",
-          "quote": "You will receive 75,000 bonus points with this bonus offer, which can be redeemed for $750 cash back. To qualify and receive your bonus, you must make Purchases totaling $6,000 or more during the",
+          "quote": "You will receive 75,000 bonus points with this bonus offer, which can be redeemed for $750 cash back.",
           "type": "primary",
           "url": "https://creditcards.chase.com/business-credit-cards/ink/cash"
         }
@@ -326,7 +326,7 @@
           "accessed": "2026-11-30",
           "archive_url": "https://web.archive.org/web/20240402043807/https://creditcards.chase.com/business-credit-cards/ink/cash",
           "kind": "official-page",
-          "quote": "You will qualify for 40,000 bonus points if you make a total of $6,000 in Purchases within 6 months of account opening (for a possible total of 75,000 bonus points",
+          "quote": "You will qualify for 40,000 bonus points if you make a total of $6,000 in Purchases within 6 months of account opening (for a possible total of 75,000 bonus points, which can be redeemed for $750",
           "type": "primary",
           "url": "https://creditcards.chase.com/business-credit-cards/ink/cash"
         }
@@ -383,10 +383,10 @@
       ],
       "effective": {
         "not_after": "2025-11-21",
-        "not_before": "2025-08-28"
+        "not_before": "2025-07-28"
       },
       "key": "2025-11-offers-public",
-      "note": "First shown in the Wayback snapshot of 20251121161806; the snapshot of 20250828230724 still showed the previous value.",
+      "note": "First shown in the Wayback snapshot of 20251121161806; the snapshot of 20250728230527 still showed the previous value.",
       "sources": [
         {
           "accessed": "2026-11-30",
@@ -414,7 +414,7 @@
         "accessed": "2026-11-30",
         "archive_url": "https://web.archive.org/web/20161014115345/https://creditcards.chase.com/credit-cards/small-business/ink-cash",
         "kind": "official-page",
-        "quote": "You will receive 30,000 bonus points with this bonus offer, which can be redeemed for $300 cash back. To qualify and receive your bonus, you must make Purchases totaling $3,000 or more during the",
+        "quote": "You will receive 30,000 bonus points with this bonus offer, which can be redeemed for $300 cash back.",
         "type": "primary",
         "url": "https://creditcards.chase.com/credit-cards/small-business/ink-cash"
       },
@@ -423,6 +423,14 @@
         "archive_url": "https://web.archive.org/web/20161014115345/https://creditcards.chase.com/credit-cards/small-business/ink-cash",
         "kind": "official-page",
         "quote": "Earn 2% cash back on the first $25,000 spent in combined purchases at gas stations and restaurants each account anniversary year.",
+        "type": "primary",
+        "url": "https://creditcards.chase.com/credit-cards/small-business/ink-cash"
+      },
+      {
+        "accessed": "2026-11-30",
+        "archive_url": "https://web.archive.org/web/20161014115345/https://creditcards.chase.com/credit-cards/small-business/ink-cash",
+        "kind": "official-page",
+        "quote": "Earn 5% cash back on the first $25,000 spent in combined purchases at office supply stores and on cellular phone, landline, internet and cable TV services each account anniversary year.",
         "type": "primary",
         "url": "https://creditcards.chase.com/credit-cards/small-business/ink-cash"
       },
@@ -449,10 +457,16 @@
       "earn": {
         "dining": {
           "auto_top_category": false,
-          "cap": null,
+          "cap": {
+            "amount": {
+              "amount": 2500000,
+              "currency": "USD"
+            },
+            "period": "cardmember-year"
+          },
           "category": "dining",
           "channel": "any",
-          "label": "2% cash back at gas stations and restaurants (first $25,000 each account anniversary year)",
+          "label": "2% cash back at restaurants",
           "per": {
             "amount": 100,
             "currency": "USD"
@@ -463,15 +477,61 @@
         },
         "gas": {
           "auto_top_category": false,
-          "cap": null,
+          "cap": {
+            "amount": {
+              "amount": 2500000,
+              "currency": "USD"
+            },
+            "period": "cardmember-year"
+          },
           "category": "gas",
           "channel": "any",
-          "label": "2% cash back at gas stations and restaurants (first $25,000 each account anniversary year)",
+          "label": "2% cash back at gas stations",
           "per": {
             "amount": 100,
             "currency": "USD"
           },
           "points": 2,
+          "rotating": false,
+          "rounding": null
+        },
+        "internet-cable-phone": {
+          "auto_top_category": false,
+          "cap": {
+            "amount": {
+              "amount": 2500000,
+              "currency": "USD"
+            },
+            "period": "cardmember-year"
+          },
+          "category": "internet-cable-phone",
+          "channel": "any",
+          "label": "5% cash back on cellular phone, landline, internet and cable TV services",
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 5,
+          "rotating": false,
+          "rounding": null
+        },
+        "office-supplies": {
+          "auto_top_category": false,
+          "cap": {
+            "amount": {
+              "amount": 2500000,
+              "currency": "USD"
+            },
+            "period": "cardmember-year"
+          },
+          "category": "office-supplies",
+          "channel": "any",
+          "label": "5% cash back at office supply stores",
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 5,
           "rotating": false,
           "rounding": null
         },
