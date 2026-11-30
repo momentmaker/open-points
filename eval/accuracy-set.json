@@ -1,3 +1,415 @@
 {
-  "cases": []
+  "cases": [
+    {
+      "id": "csr-2020-01",
+      "card": "Chase Sapphire Reserve",
+      "program": "us/programs/chase-ur",
+      "page": "https://creditcards.chase.com/rewards-credit-cards/sapphire/reserve",
+      "timestamp": "20200114181737",
+      "expected": {
+        "name": "Chase Sapphire Reserve",
+        "network": null,
+        "annual_fee.amount": 55000,
+        "fx_fee_bps": 0,
+        "earn.travel": 3,
+        "earn.dining": 3,
+        "earn.other": 1,
+        "offer.public.points": 50000,
+        "offer.public.spend": 400000,
+        "offer.public.months": 3
+      }
+    },
+    {
+      "id": "csr-2021-10",
+      "card": "Chase Sapphire Reserve",
+      "program": "us/programs/chase-ur",
+      "page": "https://creditcards.chase.com/rewards-credit-cards/sapphire/reserve",
+      "timestamp": "20211001215330",
+      "expected": {
+        "name": "Chase Sapphire Reserve",
+        "network": null,
+        "annual_fee.amount": 55000,
+        "fx_fee_bps": 0,
+        "earn.flights-portal": 5,
+        "earn.hotels-portal": 10,
+        "earn.travel": 3,
+        "earn.dining-portal": 10,
+        "earn.dining": 3,
+        "earn.other": 1,
+        "offer.public.points": 60000,
+        "offer.public.spend": 400000,
+        "offer.public.months": 3
+      }
+    },
+    {
+      "id": "csr-2023-04",
+      "card": "Chase Sapphire Reserve",
+      "program": "us/programs/chase-ur",
+      "page": "https://creditcards.chase.com/rewards-credit-cards/sapphire/reserve",
+      "timestamp": "20230401163304",
+      "expected": {
+        "name": "Chase Sapphire Reserve",
+        "network": null,
+        "annual_fee.amount": 55000,
+        "fx_fee_bps": 0,
+        "earn.flights-portal": 5,
+        "earn.hotels-portal": 10,
+        "earn.travel": 3,
+        "earn.dining-portal": 10,
+        "earn.dining": 3,
+        "earn.other": 1,
+        "offer.public.points": 60000,
+        "offer.public.spend": 400000,
+        "offer.public.months": 3
+      }
+    },
+    {
+      "id": "csr-2025-01",
+      "card": "Chase Sapphire Reserve",
+      "program": "us/programs/chase-ur",
+      "page": "https://creditcards.chase.com/rewards-credit-cards/sapphire/reserve",
+      "timestamp": "20250106221518",
+      "expected": {
+        "name": "Chase Sapphire Reserve",
+        "network": "visa",
+        "annual_fee.amount": 55000,
+        "fx_fee_bps": 0,
+        "earn.flights-portal": 5,
+        "earn.hotels-portal": 10,
+        "earn.travel": 3,
+        "earn.dining-portal": 10,
+        "earn.dining": 3,
+        "offer.public.points": 60000,
+        "offer.public.spend": 400000,
+        "offer.public.months": 3
+      }
+    },
+    {
+      "id": "csr-2025-10",
+      "card": "Chase Sapphire Reserve",
+      "program": "us/programs/chase-ur",
+      "page": "https://creditcards.chase.com/rewards-credit-cards/sapphire/reserve",
+      "timestamp": "20251002215258",
+      "expected": {
+        "name": "Chase Sapphire Reserve",
+        "network": null,
+        "annual_fee.amount": 79500,
+        "fx_fee_bps": 0,
+        "earn.travel-portal": 8,
+        "earn.flights": 4,
+        "earn.hotels": 4,
+        "earn.dining": 3,
+        "earn.other": 1,
+        "offer.public.points": 125000,
+        "offer.public.spend": 600000,
+        "offer.public.months": 3
+      }
+    },
+    {
+      "id": "csp-2020-01",
+      "card": "Chase Sapphire Preferred",
+      "program": "us/programs/chase-ur",
+      "page": "https://creditcards.chase.com/rewards-credit-cards/sapphire/preferred",
+      "timestamp": "20200114200440",
+      "expected": {
+        "name": "Chase Sapphire Preferred",
+        "network": null,
+        "annual_fee.amount": 9500,
+        "fx_fee_bps": 0,
+        "earn.travel": 2,
+        "earn.dining": 2,
+        "earn.other": 1,
+        "offer.public.points": 60000,
+        "offer.public.spend": 400000,
+        "offer.public.months": 3
+      }
+    },
+    {
+      "id": "csp-2021-07",
+      "card": "Chase Sapphire Preferred",
+      "program": "us/programs/chase-ur",
+      "page": "https://creditcards.chase.com/rewards-credit-cards/sapphire/preferred",
+      "timestamp": "20210705010631",
+      "expected": {
+        "name": "Chase Sapphire Preferred",
+        "network": null,
+        "annual_fee.amount": 9500,
+        "fx_fee_bps": 0,
+        "earn.travel": 2,
+        "earn.dining": 2,
+        "earn.other": 1,
+        "offer.public.points": 100000,
+        "offer.public.spend": 400000,
+        "offer.public.months": 3
+      }
+    },
+    {
+      "id": "csp-2023-01",
+      "card": "Chase Sapphire Preferred",
+      "program": "us/programs/chase-ur",
+      "page": "https://creditcards.chase.com/rewards-credit-cards/sapphire/preferred",
+      "timestamp": "20230103152337",
+      "expected": {
+        "name": "Chase Sapphire Preferred",
+        "network": null,
+        "annual_fee.amount": 9500,
+        "fx_fee_bps": 0,
+        "earn.travel-portal": 5,
+        "earn.travel": 2,
+        "earn.dining": 3,
+        "earn.groceries": 3,
+        "earn.other": 1,
+        "offer.public.points": 60000,
+        "offer.public.spend": 400000,
+        "offer.public.months": 3
+      }
+    },
+    {
+      "id": "csp-2024-07",
+      "card": "Chase Sapphire Preferred",
+      "program": "us/programs/chase-ur",
+      "page": "https://creditcards.chase.com/rewards-credit-cards/sapphire/preferred",
+      "timestamp": "20240705021650",
+      "expected": {
+        "name": "Chase Sapphire Preferred",
+        "network": null,
+        "annual_fee.amount": 9500,
+        "fx_fee_bps": 0,
+        "earn.travel-portal": 5,
+        "earn.travel": 2,
+        "earn.dining": 3,
+        "earn.groceries": 3,
+        "earn.other": 1,
+        "offer.public.points": 60000,
+        "offer.public.spend": 400000,
+        "offer.public.months": 3
+      }
+    },
+    {
+      "id": "csp-2026-04",
+      "card": "Chase Sapphire Preferred",
+      "program": "us/programs/chase-ur",
+      "page": "https://creditcards.chase.com/rewards-credit-cards/sapphire/preferred",
+      "timestamp": "20260409151058",
+      "expected": {
+        "name": "Chase Sapphire Preferred",
+        "network": null,
+        "annual_fee.amount": 9500,
+        "fx_fee_bps": 0,
+        "earn.travel-portal": 5,
+        "earn.travel": 2,
+        "earn.dining": 3,
+        "earn.groceries": 3,
+        "earn.other": 1,
+        "offer.public.points": 75000,
+        "offer.public.spend": 500000,
+        "offer.public.months": 3
+      }
+    },
+    {
+      "id": "citi-strata-premier-2024-07",
+      "card": "Citi Strata Premier Card",
+      "program": "us/programs/citi-thankyou",
+      "page": "https://www.citi.com/credit-cards/citi-strata-premier-credit-card",
+      "timestamp": "20240701162308",
+      "expected": {
+        "name": "Citi Strata Premier Card",
+        "network": "mastercard",
+        "annual_fee.amount": 9500,
+        "fx_fee_bps": 0,
+        "earn.hotels-portal": 10,
+        "earn.flights": 3,
+        "earn.hotels": 3,
+        "earn.dining": 3,
+        "earn.groceries": 3,
+        "earn.gas": 3,
+        "earn.other": 1,
+        "offer.public.points": null,
+        "offer.public.spend": null,
+        "offer.public.months": null
+      }
+    },
+    {
+      "id": "citi-strata-premier-2025-01",
+      "card": "Citi Strata Premier Card",
+      "program": "us/programs/citi-thankyou",
+      "page": "https://www.citi.com/credit-cards/citi-strata-premier-credit-card",
+      "timestamp": "20250106064746",
+      "expected": {
+        "name": "Citi Strata Premier Card",
+        "network": "mastercard",
+        "annual_fee.amount": 9500,
+        "fx_fee_bps": 0,
+        "earn.hotels-portal": 10,
+        "earn.flights": 3,
+        "earn.hotels": 3,
+        "earn.dining": 3,
+        "earn.groceries": 3,
+        "earn.gas": 3,
+        "earn.other": 1,
+        "offer.public.points": null,
+        "offer.public.spend": null,
+        "offer.public.months": null
+      }
+    },
+    {
+      "id": "citi-strata-premier-2025-07",
+      "card": "Citi Strata Premier Card",
+      "program": "us/programs/citi-thankyou",
+      "page": "https://www.citi.com/credit-cards/citi-strata-premier-credit-card",
+      "timestamp": "20250723221232",
+      "expected": {
+        "name": "Citi Strata Premier Card",
+        "network": "mastercard",
+        "annual_fee.amount": null,
+        "fx_fee_bps": 0,
+        "earn.hotels-portal": 10,
+        "earn.flights": 3,
+        "earn.hotels": 3,
+        "earn.dining": 3,
+        "earn.groceries": 3,
+        "earn.gas": 3,
+        "earn.other": 1,
+        "offer.public.points": null,
+        "offer.public.spend": null,
+        "offer.public.months": null
+      }
+    },
+    {
+      "id": "citi-strata-premier-2026-01",
+      "card": "Citi Strata Premier Card",
+      "program": "us/programs/citi-thankyou",
+      "page": "https://www.citi.com/credit-cards/citi-strata-premier-credit-card",
+      "timestamp": "20260109052430",
+      "expected": {
+        "name": "Citi Strata Premier Card",
+        "network": "mastercard",
+        "annual_fee.amount": null,
+        "fx_fee_bps": 0,
+        "earn.hotels-portal": 10,
+        "earn.flights": 3,
+        "earn.hotels": 3,
+        "earn.dining": 3,
+        "earn.groceries": 3,
+        "earn.gas": 3,
+        "earn.other": 1,
+        "offer.public.points": null,
+        "offer.public.spend": null,
+        "offer.public.months": null
+      }
+    },
+    {
+      "id": "citi-strata-premier-2026-07",
+      "card": "Citi Strata Premier Card",
+      "program": "us/programs/citi-thankyou",
+      "page": "https://www.citi.com/credit-cards/citi-strata-premier-credit-card",
+      "timestamp": "20260716223213",
+      "expected": {
+        "name": "Citi Strata Premier Card",
+        "network": "mastercard",
+        "annual_fee.amount": null,
+        "fx_fee_bps": 0,
+        "earn.hotels-portal": 10,
+        "earn.flights": 3,
+        "earn.hotels": 3,
+        "earn.dining": 3,
+        "earn.groceries": 3,
+        "earn.gas": 3,
+        "earn.other": 1,
+        "offer.public.points": null,
+        "offer.public.spend": null,
+        "offer.public.months": null
+      }
+    },
+    {
+      "id": "ink-preferred-2020-01",
+      "card": "Ink Business Preferred",
+      "program": "us/programs/chase-ur",
+      "page": "https://creditcards.chase.com/business-credit-cards/ink/business-preferred",
+      "timestamp": "20200114200501",
+      "expected": {
+        "name": "Ink Business Preferred",
+        "network": null,
+        "annual_fee.amount": 9500,
+        "fx_fee_bps": 0,
+        "earn.travel": 3,
+        "earn.other": 1,
+        "offer.public.points": 80000,
+        "offer.public.spend": 500000,
+        "offer.public.months": 3
+      }
+    },
+    {
+      "id": "ink-preferred-2021-07",
+      "card": "Ink Business Preferred",
+      "program": "us/programs/chase-ur",
+      "page": "https://creditcards.chase.com/business-credit-cards/ink/business-preferred",
+      "timestamp": "20210725192215",
+      "expected": {
+        "name": "Ink Business Preferred",
+        "network": null,
+        "annual_fee.amount": 9500,
+        "fx_fee_bps": 0,
+        "earn.travel": 3,
+        "earn.other": 1,
+        "offer.public.points": 100000,
+        "offer.public.spend": 1500000,
+        "offer.public.months": 3
+      }
+    },
+    {
+      "id": "ink-preferred-2023-01",
+      "card": "Ink Business Preferred",
+      "program": "us/programs/chase-ur",
+      "page": "https://creditcards.chase.com/business-credit-cards/ink/business-preferred",
+      "timestamp": "20230107134945",
+      "expected": {
+        "name": "Ink Business Preferred",
+        "network": null,
+        "annual_fee.amount": 9500,
+        "fx_fee_bps": 0,
+        "earn.travel": 3,
+        "earn.other": 1,
+        "offer.public.points": 100000,
+        "offer.public.spend": 1500000,
+        "offer.public.months": 3
+      }
+    },
+    {
+      "id": "ink-preferred-2024-07",
+      "card": "Ink Business Preferred",
+      "program": "us/programs/chase-ur",
+      "page": "https://creditcards.chase.com/business-credit-cards/ink/business-preferred",
+      "timestamp": "20240705162308",
+      "expected": {
+        "name": "Ink Business Preferred",
+        "network": null,
+        "annual_fee.amount": 9500,
+        "fx_fee_bps": 0,
+        "earn.travel": 3,
+        "earn.other": 1,
+        "offer.public.points": 100000,
+        "offer.public.spend": 800000,
+        "offer.public.months": 3
+      }
+    },
+    {
+      "id": "ink-preferred-2026-04",
+      "card": "Ink Business Preferred",
+      "program": "us/programs/chase-ur",
+      "page": "https://creditcards.chase.com/business-credit-cards/ink/business-preferred",
+      "timestamp": "20260402120936",
+      "expected": {
+        "name": "Ink Business Preferred",
+        "network": null,
+        "annual_fee.amount": 9500,
+        "fx_fee_bps": 0,
+        "earn.travel": 3,
+        "earn.other": 1,
+        "offer.public.points": 100000,
+        "offer.public.spend": 800000,
+        "offer.public.months": 3
+      }
+    }
+  ]
 }
