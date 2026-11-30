@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { mkdtempSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { appendCostLog, averageCallUsd, DEFAULT_CALL_USD, estimateText, formatCost, readCostLog, summarizeLog, type CostEntry } from "./cost.js";
+import { appendCostLog, averageCallUsd, DEFAULT_CALL_USD, estimateText, formatCost, readCostLog, recordRun, summarizeLog, type CostEntry } from "./cost.js";
 
 const entry = (subject: string, command: string, calls: number, usd: number): CostEntry => ({
   date: "2026-12-01",
@@ -47,4 +47,12 @@ test("the summary totals each card and averages backfill cost per card", () => {
   assert.ok(lines.includes("backfill us/cards/chase/sapphire-reserve: 2 runs, 60 calls, $4.50"));
   assert.ok(lines.includes("Average backfill cost per card: $3.50 over 2 cards"));
   assert.ok(lines.includes("Total: 110 calls, $8.40 ($0.076 per call)"));
+});
+
+test("a run is logged when it made calls or used the store, and skipped when it did nothing", () => {
+  const file = join(mkdtempSync(join(tmpdir(), "op-cost-")), "costs.jsonl");
+  assert.equal(recordRun(file, { ...entry("x", "backfill", 0, 0), storeHits: 0 }), false);
+  assert.equal(recordRun(file, { ...entry("x", "backfill", 0, 0), storeHits: 3 }), true);
+  assert.equal(recordRun(file, entry("x", "backfill", 2, 0.15)), true);
+  assert.equal(readCostLog(file).length, 2);
 });

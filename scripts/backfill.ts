@@ -12,7 +12,7 @@ import { evidenceMarkdown } from "../pipelines/backfill/evidence.js";
 import { SnapshotObserver, type Observation } from "../pipelines/backfill/observe.js";
 import { ensureCleanBase, openPullRequest, type Run } from "../pipelines/backfill/pr.js";
 import { numberFlag } from "../pipelines/cli/args.js";
-import { appendCostLog, averageCallUsd, estimateText, formatCost, readCostLog } from "../pipelines/cost/cost.js";
+import { averageCallUsd, estimateText, formatCost, readCostLog, recordRun } from "../pipelines/cost/cost.js";
 import { Budget, BudgetExceededError } from "../pipelines/extract/budget.js";
 import { ClaudeExtractor } from "../pipelines/extract/claude.js";
 import { DiskExtractionStore } from "../pipelines/extract/store.js";
@@ -63,10 +63,11 @@ const slug = id.replace(/\//g, "-");
 const outDir = join(cacheDir, "backfill");
 const costLog = join(cacheDir, "costs.jsonl");
 
+class BackfillStop extends Error {}
+
 function recordCost(): void {
   const cost = { ...budget.report(), storeHits: extractor.storeHits };
-  console.log(formatCost(cost));
-  appendCostLog(costLog, { ...cost, date: today, command: "backfill", subject: id });
+  if (recordRun(costLog, { ...cost, date: today, command: "backfill", subject: id })) console.log(formatCost(cost));
 }
 
 try {
@@ -113,12 +114,15 @@ try {
   }
   dated.sort((a, b) => windowStart(a.window).localeCompare(windowStart(b.window)) || a.path.localeCompare(b.path));
 
+  if (observations.length === 0) {
+    throw new BackfillStop("No readable snapshots: every sampled page was blank, unreadable or not about this card.");
+  }
   const timeline = assembleTimeline(id, target, observations, dated, today);
   mkdirSync(outDir, { recursive: true });
   const issues = checkTimeline(createSchemaValidator(), timeline);
   if (issues.length > 0) {
     writeFileSync(join(outDir, `${slug}.json`), formatJson(timeline));
-    fail(`The assembled timeline fails the dataset checks (saved to .cache/backfill/${slug}.json):\n  - ${issues.join("\n  - ")}`);
+    throw new BackfillStop(`The assembled timeline fails the dataset checks (saved to .cache/backfill/${slug}.json):\n  - ${issues.join("\n  - ")}`);
   }
 
   const file = join("data", `${id}.json`);
@@ -127,12 +131,17 @@ try {
   const bodyFile = join(outDir, `${slug}.md`);
   writeFileSync(bodyFile, evidenceMarkdown(timeline, dated, { snapshots: observations.length, spentUsd: budget.spent }));
   console.log(`Wrote ${file} with ${timeline.events.length} event(s). Evidence: .cache/backfill/${slug}.md. Spent $${budget.spent.toFixed(2)}.`);
-  recordCost();
   if (!dryRun) console.log(`Opened ${await openPullRequest(run, { id, file, bodyFile })}`);
 } catch (error) {
   if (error instanceof BudgetExceededError) {
-    recordCost();
-    fail(`${error.message}. Nothing was written. Extractions so far are stored, so a rerun with a higher --max-usd resumes where this one stopped.`);
+    console.error(`${error.message}. Nothing was written. Extractions so far are stored, so a rerun with a higher --max-usd resumes where this one stopped.`);
+    process.exitCode = 1;
+  } else if (error instanceof BackfillStop) {
+    console.error(error.message);
+    process.exitCode = 1;
+  } else {
+    throw error;
   }
-  throw error;
+} finally {
+  recordCost();
 }

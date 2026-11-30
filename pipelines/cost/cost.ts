@@ -23,6 +23,12 @@ export function appendCostLog(file: string, entry: CostEntry): void {
   appendFileSync(file, `${JSON.stringify(entry)}\n`);
 }
 
+export function recordRun(file: string, entry: CostEntry): boolean {
+  if (entry.calls === 0 && entry.storeHits === 0) return false;
+  appendCostLog(file, entry);
+  return true;
+}
+
 export function readCostLog(file: string): CostEntry[] {
   if (!existsSync(file)) return [];
   return readFileSync(file, "utf-8")
