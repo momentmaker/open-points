@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import type { Change } from "./pointer.js";
-import { asOf, replay, type Timeline, type TimelineEvent } from "./replay.js";
+import { asOf, findOverlaps, replay, replaySteps, type Timeline, type TimelineEvent } from "./replay.js";
 
 function ev(key: string, effective: TimelineEvent["effective"], audience: TimelineEvent["audience"], changes: Change[]): TimelineEvent {
   return { key, announced: null, effective, audience, changes, sources: [], note: null };
@@ -98,4 +98,36 @@ test("an impossible event date is reported instead of crashing", () => {
 
 test("asOf rejects a malformed query date", () => {
   assert.throws(() => asOf(reserveHistory, "2020-1-1", "new"), /must be a real YYYY-MM-DD date/);
+});
+
+test("replaySteps records the state after each applied event", () => {
+  const { steps } = replaySteps(reserveHistory, "existing");
+  assert.deepEqual(
+    steps.map((s) => [s.key, s.state.fee]),
+    [
+      ["initial", 450],
+      ["fee-2020", 550],
+      ["fee-2025-existing", 795],
+    ],
+  );
+});
+
+test("findOverlaps flags a coarse window that ends after a later exact event on the same field", () => {
+  const timeline = feeTimeline([
+    ev("year", "2021", "all", [{ op: "set", path: "/fee", from: 450, to: 500 }]),
+    ev("march", "2021-03-01", "all", [{ op: "set", path: "/fee", from: 500, to: 600 }]),
+  ]);
+  assert.deepEqual(findOverlaps(timeline), [{ first: "year", second: "march", path: "/fee" }]);
+});
+
+test("findOverlaps ignores other fields, other audiences and windows that end in time", () => {
+  const timeline = feeTimeline([
+    ev("year-new", "2021", "new", [{ op: "set", path: "/fee", from: 450, to: 500 }]),
+    ev("march-existing", "2021-03-01", "existing", [{ op: "set", path: "/fee", from: 450, to: 600 }]),
+    ev("year-other", "2022", "all", [{ op: "set", path: "/other", from: 1, to: 2 }]),
+    ev("march-fee", "2022-03-01", "all", [{ op: "set", path: "/fee", from: 500, to: 700 }]),
+    ev("q1", { not_before: "2023-01-01", not_after: "2023-02-01" }, "all", [{ op: "set", path: "/fee", from: 700, to: 750 }]),
+    ev("feb", "2023-02-15", "all", [{ op: "set", path: "/fee", from: 750, to: 800 }]),
+  ]);
+  assert.deepEqual(findOverlaps(timeline), []);
 });

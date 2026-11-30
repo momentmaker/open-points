@@ -1,9 +1,9 @@
 import { existsSync } from "node:fs";
 import { formatJson } from "./canonical.js";
-import { checkIdentity, checkReferences, checkScope } from "./checks.js";
+import { checkDates, checkIdentity, checkReferences, checkScope } from "./checks.js";
 import { loadDataset, type Entity, type Issue } from "./dataset.js";
 import { TIMELINE_KINDS } from "./kinds.js";
-import { replay, type Audience, type Timeline } from "./replay.js";
+import { findOverlaps, replaySteps, type Audience, type Timeline } from "./replay.js";
 import { createSchemaValidator, type SchemaValidator } from "./schema.js";
 
 const AUDIENCES: Audience[] = ["new", "existing"];
@@ -14,12 +14,24 @@ function structuralIssues(entity: Entity, schemas: SchemaValidator): Issue[] {
   if (fileIssues.length > 0) return fileIssues.map((i) => at(`schema: ${i.path} ${i.message}`));
   if (!TIMELINE_KINDS.has(entity.kind)) return [];
 
+  const timeline = entity.json as Timeline;
   const issues: Issue[] = [];
   for (const audience of AUDIENCES) {
-    const result = replay(entity.json as Timeline, audience);
-    issues.push(...result.errors.map((e) => at(`replay (${audience}): event "${e.eventKey}": ${e.message}`)));
+    const { steps, errors } = replaySteps(timeline, audience);
+    issues.push(...errors.map((e) => at(`replay (${audience}): event "${e.eventKey}": ${e.message}`)));
+    for (const step of steps.slice(1)) {
+      issues.push(
+        ...schemas
+          .validateState(entity.kind, step.state)
+          .map((i) => at(`state after event "${step.key}" (${audience}): ${i.path} ${i.message}`)),
+      );
+    }
+  }
+  for (const overlap of findOverlaps(timeline)) {
     issues.push(
-      ...schemas.validateState(entity.kind, result.state).map((i) => at(`state after replay (${audience}): ${i.path} ${i.message}`)),
+      at(
+        `event "${overlap.first}" can still be pending when event "${overlap.second}" is in effect on ${overlap.path}; narrow "${overlap.first}"'s window so it ends by "${overlap.second}"`,
+      ),
     );
   }
   return issues;
@@ -41,6 +53,8 @@ export function validate(dataDir: string): Issue[] {
   }
 
   const checked = { entities: sound };
-  issues.push(...checkIdentity(checked), ...checkReferences(checked), ...checkScope(checked));
+  issues.push(...checkIdentity(checked), ...checkDates(checked), ...checkReferences(checked, dataset));
+  const graphIsSound = [...dataset.entities.values()].every((e) => (e.kind !== "program" && e.kind !== "transfer") || sound.has(e.id));
+  if (graphIsSound) issues.push(...checkScope(checked));
   return issues.sort((a, b) => a.file.localeCompare(b.file) || a.message.localeCompare(b.message));
 }

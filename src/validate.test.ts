@@ -1,6 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { event, smallWorld, tl, writeData } from "./test-fixtures.js";
+import { SCHEMA_BASE } from "./schema.js";
+import { event, smallWorld, source, tl, writeData } from "./test-fixtures.js";
 import { validate } from "./validate.js";
 
 const CARD = "us/cards/test-bank/test-card";
@@ -39,7 +40,7 @@ test("a missing history event is reported with the event key", () => {
 test("a state that becomes invalid after replay is reported", () => {
   const world = smallWorld();
   tl(world, CARD).events = [event("bad", "2021-01-01", [{ op: "set", path: "/network", from: "visa", to: "unknown-network" }])];
-  assert.match(messages(world), /state after replay \(new\): \/network/);
+  assert.match(messages(world), /state after event "bad" \(new\): \/network/);
 });
 
 test("integrity problems are included", () => {
@@ -59,4 +60,64 @@ test("a missing data directory is reported", () => {
   assert.deepEqual(validate("/nonexistent/open-points/data"), [
     { file: "/nonexistent/open-points/data", message: "data directory not found" },
   ]);
+});
+
+test("impossible dates outside effective are reported", () => {
+  const world = smallWorld();
+  tl(world, CARD).initial.sources = [source({ accessed: "2023-02-30" })];
+  tl(world, CARD).events = [
+    event("fx", "2021-01-01", [{ op: "set", path: "/fx_fee_bps", from: 0, to: 300 }], { announced: "2020-13" }),
+  ];
+  const text = messages(world);
+  assert.match(text, /accessed "2023-02-30" is not a real date/);
+  assert.match(text, /announced "2020-13" is not a real date/);
+});
+
+test("a transfer bonus that ends before it starts is reported", () => {
+  const world = smallWorld();
+  world["us/transfer-bonuses/2026-test"] = {
+    $schema: `${SCHEMA_BASE}transfer-bonus.schema.json`,
+    id: "us/transfer-bonuses/2026-test",
+    transfer: "us/transfers/test-points/xa-miles",
+    percent: 30,
+    start: "2026-03-01",
+    end: "2026-02-01",
+    targeted: false,
+    sources: [source()],
+  };
+  assert.match(messages(world), /ends before it starts/);
+});
+
+test("one broken file does not make references to it look missing", () => {
+  const world = smallWorld();
+  tl(world, "us/programs/test-points").initial.state.pooling = "everyone";
+  const files = new Set(validate(writeData(world)).map((i) => i.file));
+  assert.deepEqual([...files], ["data/us/programs/test-points.json"]);
+});
+
+test("an invalid state in the middle of a history is reported even if a later event repairs it", () => {
+  const world = smallWorld();
+  tl(world, CARD).events = [
+    event("drop", "2021-01-01", [{ op: "remove", path: "/network", from: "visa" }]),
+    event("restore", "2022-01-01", [{ op: "add", path: "/network", to: "visa" }]),
+  ];
+  assert.match(messages(world), /state after event "drop" \(new\): .*must have required property 'network'/);
+});
+
+test("a missing reference in the middle of a history is reported", () => {
+  const world = smallWorld();
+  tl(world, CARD).events = [
+    event("moved", "2021-01-01", [{ op: "set", path: "/program", from: "us/programs/test-points", to: "us/programs/gone" }]),
+    event("back", "2022-01-01", [{ op: "set", path: "/program", from: "us/programs/gone", to: "us/programs/test-points" }]),
+  ];
+  assert.match(messages(world), /no such program/);
+});
+
+test("a coarse window that can still be pending after a later event on the same field is reported", () => {
+  const world = smallWorld();
+  tl(world, CARD).events = [
+    event("year", "2021", [{ op: "set", path: "/annual_fee/amount", from: 9500, to: 15000 }]),
+    event("march", "2021-03-01", [{ op: "set", path: "/annual_fee/amount", from: 15000, to: 20000 }]),
+  ];
+  assert.match(messages(world), /event "year" .*event "march" .*\/annual_fee\/amount/);
 });

@@ -86,15 +86,60 @@ function applyEvent(state: State, event: TimelineEvent, errors: ReplayError[]): 
   return next;
 }
 
-export function replay(timeline: Timeline, audience: Audience): { state: State; errors: ReplayError[] } {
+export interface Step {
+  key: string;
+  state: State;
+}
+
+export function replaySteps(timeline: Timeline, audience: Audience): { steps: Step[]; errors: ReplayError[] } {
   const errors: ReplayError[] = [];
   let state = structuredClone(timeline.initial.state);
+  const steps: Step[] = [{ key: "initial", state }];
   const initial = initialWindow(timeline, errors);
-  if (!initial) return { state, errors };
+  if (!initial) return { steps, errors };
   for (const { event } of placeEvents(timeline, initial.start, errors)) {
-    if (appliesTo(event, audience)) state = applyEvent(state, event, errors);
+    if (!appliesTo(event, audience)) continue;
+    const next = applyEvent(state, event, errors);
+    if (next === state) continue;
+    state = next;
+    steps.push({ key: event.key, state });
   }
-  return { state, errors };
+  return { steps, errors };
+}
+
+export function replay(timeline: Timeline, audience: Audience): { state: State; errors: ReplayError[] } {
+  const { steps, errors } = replaySteps(timeline, audience);
+  return { state: steps[steps.length - 1].state, errors };
+}
+
+export interface Overlap {
+  first: string;
+  second: string;
+  path: string;
+}
+
+function pathsTouch(a: string, b: string): boolean {
+  return a === b || a.startsWith(`${b}/`) || b.startsWith(`${a}/`);
+}
+
+function audiencesMeet(a: TimelineEvent, b: TimelineEvent): boolean {
+  return a.audience === "all" || b.audience === "all" || a.audience === b.audience;
+}
+
+export function findOverlaps(timeline: Timeline): Overlap[] {
+  const errors: ReplayError[] = [];
+  const initial = initialWindow(timeline, errors);
+  if (!initial) return [];
+  const placed = placeEvents(timeline, initial.start, errors);
+  const found: Overlap[] = [];
+  placed.forEach((a, i) => {
+    for (const b of placed.slice(i + 1)) {
+      if (a.window.end <= b.window.end || !audiencesMeet(a.event, b.event)) continue;
+      const shared = a.event.changes.flatMap((x) => b.event.changes.filter((y) => pathsTouch(x.path, y.path)).map(() => x.path));
+      if (shared.length > 0) found.push({ first: a.event.key, second: b.event.key, path: shared[0] });
+    }
+  });
+  return found;
 }
 
 export function asOf(

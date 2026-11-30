@@ -1,6 +1,7 @@
 import type { Dataset, Entity, Issue } from "./dataset.js";
 import { TIMELINE_KINDS, type Kind } from "./kinds.js";
-import { replay, type Timeline } from "./replay.js";
+import { isValidFullDate, toWindow } from "./dates.js";
+import { replaySteps, type Timeline } from "./replay.js";
 
 type State = Record<string, unknown>;
 
@@ -15,7 +16,7 @@ const CATEGORIES_ID = "global/taxonomy/categories";
 function statesOf(entity: Entity): State[] {
   if (!TIMELINE_KINDS.has(entity.kind)) return [entity.json as State];
   const timeline = entity.json as Timeline;
-  return [timeline.initial.state, replay(timeline, "new").state, replay(timeline, "existing").state];
+  return [timeline.initial.state, ...(["new", "existing"] as const).flatMap((a) => replaySteps(timeline, a).steps.map((s) => s.state))];
 }
 
 function isRef(value: unknown): value is string {
@@ -97,16 +98,16 @@ export function checkIdentity(dataset: Dataset): Issue[] {
   return issues;
 }
 
-export function checkReferences(dataset: Dataset): Issue[] {
+export function checkReferences(dataset: Dataset, targets: Dataset = dataset): Issue[] {
   const issues = new Map<string, Issue>();
   const report = (file: string, message: string) => issues.set(`${file}\u0000${message}`, { file, message });
-  const categories = dataset.entities.get(CATEGORIES_ID)?.json as { categories?: unknown } | undefined;
+  const categories = targets.entities.get(CATEGORIES_ID)?.json as { categories?: unknown } | undefined;
   const categoryIds = new Set(keysOf(categories?.categories));
 
   for (const entity of dataset.entities.values()) {
     for (const state of statesOf(entity)) {
       for (const ref of refsOf(entity.kind, state)) {
-        const target = dataset.entities.get(ref.id);
+        const target = targets.entities.get(ref.id);
         if (!target) report(entity.file, `${ref.field} → "${ref.id}": no such ${ref.kind}`);
         else if (target.kind !== ref.kind) report(entity.file, `${ref.field} → "${ref.id}" is a ${target.kind}, expected a ${ref.kind}`);
       }
@@ -117,6 +118,44 @@ export function checkReferences(dataset: Dataset): Issue[] {
     }
   }
   return [...issues.values()];
+}
+
+type Dated = { accessed: string };
+
+export function checkDates(dataset: Dataset): Issue[] {
+  const issues: Issue[] = [];
+  for (const entity of dataset.entities.values()) {
+    const report = (message: string) => issues.push({ file: entity.file, message });
+    const checkSources = (sources: Dated[] | undefined, where: string) => {
+      for (const { accessed } of sources ?? []) {
+        if (!isValidFullDate(accessed)) report(`${where}: source accessed "${accessed}" is not a real date`);
+      }
+    };
+    if (TIMELINE_KINDS.has(entity.kind)) {
+      const timeline = entity.json as Timeline;
+      checkSources(timeline.initial.sources, "initial");
+      for (const event of timeline.events) {
+        checkSources(event.sources, `event "${event.key}"`);
+        if (event.announced === null) continue;
+        try {
+          toWindow(event.announced);
+        } catch {
+          report(`event "${event.key}": announced "${event.announced}" is not a real date`);
+        }
+      }
+    }
+    if (entity.kind === "transfer-bonus") {
+      const bonus = entity.json as { start: string; end: string; sources: Dated[] };
+      checkSources(bonus.sources, "bonus");
+      for (const [name, value] of [["start", bonus.start], ["end", bonus.end]]) {
+        if (!isValidFullDate(value)) report(`${name} "${value}" is not a real date`);
+      }
+      if (isValidFullDate(bonus.start) && isValidFullDate(bonus.end) && bonus.start > bonus.end) {
+        report(`ends before it starts (${bonus.start} → ${bonus.end})`);
+      }
+    }
+  }
+  return issues;
 }
 
 function reachesAirline(start: string, edges: Map<string, Set<string>>, airline: Set<string>): boolean {
