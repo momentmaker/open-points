@@ -120,3 +120,10 @@ test("a number far from the quote still doesn't count", () => {
   extraction.earn = [{ ...extraction.earn[0], points: 8, quote: "on all purchases through Chase Travel" }];
   assert.deepEqual(verifyQuotes(extraction, page).extracted.earn, []);
 });
+
+test("an offer's points can't be backed by a dollar amount", () => {
+  const page = "Earn $750 bonus cash back after you spend $6,000 on purchases in the first 3 months";
+  const extraction = sampleExtraction();
+  extraction.public_offer = { value: { points: 750, spend_minor: 600000, currency: "USD", months: 3 }, quote: "Earn $750 bonus cash back" };
+  assert.equal(verifyQuotes(extraction, page).extracted.public_offer.value, null);
+});

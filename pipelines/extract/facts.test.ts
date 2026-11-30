@@ -54,3 +54,11 @@ test("flattenFacts produces comparable scalar values", () => {
     "offer.public.months": 3,
   });
 });
+
+test("a rotating bonus is not taken as the card's base rate", () => {
+  const extraction = sampleExtraction();
+  const base = { ...extraction.earn[0], label: "1% on all other purchases", category: "other", points: 1, quote: "1% on all other purchases" };
+  extraction.earn = [{ ...base, label: "5% in rotating categories", points: 5, rotating: true, quote: "5% in rotating categories" }, base];
+  assert.deepEqual(Object.keys(toCardFacts(extraction, PROGRAM).earn ?? {}), ["other"]);
+  assert.equal(toCardFacts(extraction, PROGRAM).earn?.other.points, 1);
+});

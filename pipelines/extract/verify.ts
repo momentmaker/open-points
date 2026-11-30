@@ -18,16 +18,18 @@ export interface Rejected {
 const TRADEMARKS = /[®™℠]/g;
 const CONTEXT_CHARS = 24;
 
-function statesNumber(quote: string, value: number): boolean {
+function statesNumber(quote: string, value: number, notDollars = false): boolean {
   const digits = quote.replace(/(\d),(?=\d{3})/g, "$1");
   const number = String(value).replace(".", "\\.");
-  return new RegExp(`(^|[^\\d.])${number}(?![\\d])`).test(digits);
+  const before = notDollars ? "[^\\d.$]" : "[^\\d.]";
+  return new RegExp(`(^|${before})${number}(?![\\d])`).test(digits);
 }
 
-function statesNumberNearby(context: string, value: number): boolean {
+function statesNumberNearby(context: string, value: number, notDollars = false): boolean {
   const digits = context.replace(/(\d),(?=\d{3})/g, "$1");
   const number = String(value).replace(".", "\\.");
-  return new RegExp(`(^|\\D)${number}(?!\\d|\\.\\d)`).test(digits);
+  const before = notDollars ? "[^\\d$]" : "\\D";
+  return new RegExp(`(^|${before})${number}(?!\\d|\\.\\d)`).test(digits);
 }
 
 function statesFxFee(quote: string, bps: number): boolean {
@@ -73,7 +75,7 @@ export function verifyQuotes(extracted: ExtractedCard, pageText: string): { extr
   }
   if (offer.value !== null) {
     const { points } = offer.value;
-    check("public_offer", offer.quote, onPage(offer.quote) && (statesNumber(offer.quote, points) || statesNumberNearby(withContext(offer.quote), points)), () => (offer.value = null));
+    check("public_offer", offer.quote, onPage(offer.quote) && (statesNumber(offer.quote, points, true) || statesNumberNearby(withContext(offer.quote), points, true)), () => (offer.value = null));
   }
   result.earn = result.earn.filter((rate) => {
     if (onPage(rate.quote) && (statesNumber(rate.quote, rate.points) || statesNumberNearby(withContext(rate.quote), rate.points))) return true;

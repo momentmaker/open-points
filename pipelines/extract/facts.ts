@@ -47,9 +47,10 @@ export function toCardFacts(e: ExtractedCard, programId: string): CardFacts {
     };
   }
   if (e.fx_fee_bps.value !== null) facts.fx_fee_bps = e.fx_fee_bps.value;
-  if (e.earn.length > 0) {
+  const rates = e.earn.filter((rate) => !rate.rotating);
+  if (rates.length > 0) {
     const earn: Record<string, EarnState> = {};
-    for (const rate of e.earn) {
+    for (const rate of rates) {
       const key = earnKey(rate.category, rate.channel);
       if (key in earn) continue;
       earn[key] = {

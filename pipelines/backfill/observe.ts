@@ -49,7 +49,7 @@ export function factQuotes(e: ExtractedCard): Map<string, string> {
   put("/annual_fee", e.annual_fee.value, e.annual_fee.quote);
   put("/fx_fee_bps", e.fx_fee_bps.value, e.fx_fee_bps.quote);
   put("/offers/public", e.public_offer.value, e.public_offer.quote);
-  for (const rate of e.earn) {
+  for (const rate of e.earn.filter((r) => !r.rotating)) {
     const path = `/earn/${earnKey(rate.category, rate.channel)}`;
     if (!quotes.has(path)) quotes.set(path, rate.quote);
   }

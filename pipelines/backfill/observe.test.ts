@@ -4,7 +4,7 @@ import { BudgetExceededError } from "../extract/budget.js";
 import { sampleExtraction } from "../extract/fixtures.js";
 import type { ExtractedCard } from "../extract/schema.js";
 import { snap } from "./fixtures.js";
-import { SnapshotObserver, type Extractor } from "./observe.js";
+import { factQuotes, SnapshotObserver, type Extractor } from "./observe.js";
 
 const CARD_PAGE = `<p>${"Chase Sapphire Reserve card terms. ".repeat(20)}</p>`;
 
@@ -76,4 +76,11 @@ test("a snapshot whose extraction fails is skipped, but a spent budget still sto
 test("the card name is not tracked from pages", async () => {
   const { observer } = harness(CARD_PAGE);
   assert.equal((await observer.observe(snap("20200114181737")))?.values.has("/name"), false);
+});
+
+test("a rotating bonus's quote isn't used for the base rate", () => {
+  const extraction = sampleExtraction();
+  const base = { ...extraction.earn[0], category: "other", points: 1, quote: "1% on all other purchases" };
+  extraction.earn = [{ ...base, points: 5, rotating: true, quote: "5% in rotating categories" }, base];
+  assert.equal(factQuotes(extraction).get("/earn/other"), "1% on all other purchases");
 });
