@@ -1,0 +1,52 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { archiveUrl, cdxUrl, listSnapshots, parseCdx, quarterlySample, snapshotDate, snapshotUrl } from "./wayback.js";
+
+const PAGE = "https://creditcards.chase.com/rewards-credit-cards/sapphire/reserve";
+const CDX = JSON.stringify([
+  ["timestamp", "original", "statuscode", "digest"],
+  ["20170302120000", PAGE, "200", "B"],
+  ["20160901080000", PAGE, "200", "A"],
+  ["20170115000000", PAGE, "200", "C"],
+  ["20170420000000", PAGE, "200", "D"],
+]);
+
+test("cdxUrl asks for de-duplicated 200 snapshots as JSON", () => {
+  const url = new URL(cdxUrl(PAGE));
+  assert.equal(url.origin + url.pathname, "https://web.archive.org/cdx/search/cdx");
+  assert.equal(url.searchParams.get("url"), PAGE);
+  assert.equal(url.searchParams.get("output"), "json");
+  assert.equal(url.searchParams.get("filter"), "statuscode:200");
+  assert.equal(url.searchParams.get("collapse"), "digest");
+});
+
+test("parseCdx reads rows by header name and sorts by time", () => {
+  assert.deepEqual(
+    parseCdx(CDX).map((s) => s.digest),
+    ["A", "C", "B", "D"],
+  );
+});
+
+test("an empty CDX answer is an empty list", () => {
+  assert.deepEqual(parseCdx(""), []);
+  assert.deepEqual(parseCdx("[]"), []);
+});
+
+test("quarterlySample keeps the first snapshot of each quarter", () => {
+  assert.deepEqual(
+    quarterlySample(parseCdx(CDX)).map((s) => s.digest),
+    ["A", "C", "D"],
+  );
+});
+
+test("snapshot URLs point at the raw page and the viewer page", () => {
+  const s = { timestamp: "20200112093000", original: PAGE };
+  assert.equal(snapshotUrl(s), `https://web.archive.org/web/20200112093000id_/${PAGE}`);
+  assert.equal(archiveUrl(s), `https://web.archive.org/web/20200112093000/${PAGE}`);
+  assert.equal(snapshotDate(s), "2020-01-12");
+});
+
+test("listSnapshots fails loudly when the CDX query fails", async () => {
+  const fetcher = { get: async (url: string) => ({ url, status: 503, fetchedAt: "", body: "" }) };
+  await assert.rejects(listSnapshots(fetcher, PAGE), /CDX query failed \(503\)/);
+});
