@@ -1,0 +1,34 @@
+{
+  "$schema": "https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0/schema/v0/transfer.schema.json",
+  "id": "us/transfers/chase-ur/united-mileageplus",
+  "events": [],
+  "initial": {
+    "effective": "2026-11-30",
+    "sources": [
+      {
+        "accessed": "2026-11-30",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "Points need to be transferred in increments of 1,000.",
+        "type": "primary",
+        "url": "https://www.chase.com/personal/credit-cards/education/basics/how-to-transfer-chase-ultimate-rewards-points"
+      }
+    ],
+    "state": {
+      "annual_cap": "none",
+      "block_bonus": "none",
+      "fee": "none",
+      "from": "us/programs/chase-ur",
+      "increment": 1000,
+      "minimum": 1000,
+      "ratio": {
+        "from": 1,
+        "to": 1
+      },
+      "requires_any_card": null,
+      "status": "active",
+      "to": "global/programs/united-mileageplus",
+      "transfer_time": null
+    }
+  }
+}

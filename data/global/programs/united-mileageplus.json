@@ -1,0 +1,34 @@
+{
+  "$schema": "https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0/schema/v0/program.schema.json",
+  "id": "global/programs/united-mileageplus",
+  "events": [],
+  "initial": {
+    "effective": "2026-11-30",
+    "sources": [
+      {
+        "accessed": "2026-11-30",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": null,
+        "type": "primary",
+        "url": "https://www.united.com/en/us/fly/mileageplus.html"
+      }
+    ],
+    "state": {
+      "bookable": {
+        "default": "alliance",
+        "exclude": null,
+        "include": null
+      },
+      "links": {
+        "official": "https://www.united.com/en/us/fly/mileageplus.html"
+      },
+      "name": {
+        "en": "MileagePlus"
+      },
+      "operator": "global/carriers/ua",
+      "pooling": null,
+      "type": "airline"
+    }
+  }
+}

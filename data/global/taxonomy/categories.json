@@ -1,0 +1,48 @@
+{
+  "$schema": "https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0/schema/v0/categories.schema.json",
+  "id": "global/taxonomy/categories",
+  "categories": {
+    "dining": {
+      "name": {
+        "en": "Dining",
+        "ja": "飲食"
+      }
+    },
+    "flights": {
+      "name": {
+        "en": "Flights",
+        "ja": "航空券"
+      }
+    },
+    "gas": {
+      "name": {
+        "en": "Gas",
+        "ja": "ガソリン"
+      }
+    },
+    "groceries": {
+      "name": {
+        "en": "Groceries",
+        "ja": "スーパー"
+      }
+    },
+    "hotels": {
+      "name": {
+        "en": "Hotels",
+        "ja": "ホテル"
+      }
+    },
+    "other": {
+      "name": {
+        "en": "Everything else",
+        "ja": "その他"
+      }
+    },
+    "travel": {
+      "name": {
+        "en": "Travel",
+        "ja": "旅行"
+      }
+    }
+  }
+}

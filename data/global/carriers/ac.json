@@ -1,0 +1,26 @@
+{
+  "$schema": "https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0/schema/v0/carrier.schema.json",
+  "id": "global/carriers/ac",
+  "events": [],
+  "initial": {
+    "effective": "2026-11-30",
+    "sources": [
+      {
+        "accessed": "2026-11-30",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": null,
+        "type": "primary",
+        "url": "https://www.aircanada.com"
+      }
+    ],
+    "state": {
+      "iata": "AC",
+      "name": {
+        "en": "Air Canada",
+        "fr": "Air Canada"
+      },
+      "program": "global/programs/aeroplan"
+    }
+  }
+}

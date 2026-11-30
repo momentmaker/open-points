@@ -1,0 +1,35 @@
+{
+  "$schema": "https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0/schema/v0/program.schema.json",
+  "id": "global/programs/ana-mileage-club",
+  "events": [],
+  "initial": {
+    "effective": "2026-11-30",
+    "sources": [
+      {
+        "accessed": "2026-11-30",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": null,
+        "type": "primary",
+        "url": "https://www.ana.co.jp/en/us/amc/"
+      }
+    ],
+    "state": {
+      "bookable": {
+        "default": "alliance",
+        "exclude": null,
+        "include": null
+      },
+      "links": {
+        "official": "https://www.ana.co.jp/en/us/amc/"
+      },
+      "name": {
+        "en": "ANA Mileage Club",
+        "ja": "ANAマイレージクラブ"
+      },
+      "operator": "global/carriers/nh",
+      "pooling": null,
+      "type": "airline"
+    }
+  }
+}

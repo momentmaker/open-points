@@ -1,0 +1,48 @@
+{
+  "$schema": "https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0/schema/v0/card.schema.json",
+  "id": "us/cards/chase/sapphire-reserve",
+  "events": [],
+  "initial": {
+    "effective": "2026-11-30",
+    "sources": [
+      {
+        "accessed": "2026-11-30",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "$795 annual fee",
+        "type": "primary",
+        "url": "https://creditcards.chase.com/rewards-credit-cards/sapphire/reserve"
+      }
+    ],
+    "state": {
+      "annual_fee": {
+        "amount": 79500,
+        "currency": "USD",
+        "first_year_waived": false,
+        "tax_included": null,
+        "waiver_condition": null
+      },
+      "benefits": null,
+      "business": "none",
+      "credits": null,
+      "earn": null,
+      "family": "sapphire",
+      "fx_fee_bps": 0,
+      "issuer": "us/issuers/chase",
+      "links": {
+        "official": "https://creditcards.chase.com/rewards-credit-cards/sapphire/reserve",
+        "terms": null
+      },
+      "name": {
+        "en": "Chase Sapphire Reserve"
+      },
+      "network": "visa",
+      "offers": null,
+      "predecessor": "none",
+      "program": "us/programs/chase-ur",
+      "requires_local_credit_history": null,
+      "segment": "personal",
+      "status": "active"
+    }
+  }
+}

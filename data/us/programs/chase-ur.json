@@ -1,0 +1,30 @@
+{
+  "$schema": "https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0/schema/v0/program.schema.json",
+  "id": "us/programs/chase-ur",
+  "events": [],
+  "initial": {
+    "effective": "2026-11-30",
+    "sources": [
+      {
+        "accessed": "2026-11-30",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "you may be able to transfer points to a spouse or somebody else in your household.",
+        "type": "primary",
+        "url": "https://www.chase.com/personal/credit-cards/education/basics/how-to-transfer-chase-ultimate-rewards-points"
+      }
+    ],
+    "state": {
+      "bookable": "none",
+      "links": {
+        "official": "https://www.chase.com/personal/credit-cards/ultimate-rewards"
+      },
+      "name": {
+        "en": "Chase Ultimate Rewards"
+      },
+      "operator": "none",
+      "pooling": "household",
+      "type": "bank"
+    }
+  }
+}
