@@ -3,10 +3,10 @@
   "id": "global/carriers/ua",
   "events": [],
   "initial": {
-    "effective": "2026-11-30",
+    "effective": "2026-11-29",
     "sources": [
       {
-        "accessed": "2026-11-30",
+        "accessed": "2026-11-29",
         "archive_url": null,
         "kind": "official-page",
         "quote": null,

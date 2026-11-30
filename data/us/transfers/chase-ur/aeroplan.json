@@ -3,10 +3,10 @@
   "id": "us/transfers/chase-ur/aeroplan",
   "events": [],
   "initial": {
-    "effective": "2026-11-30",
+    "effective": "2026-11-29",
     "sources": [
       {
-        "accessed": "2026-11-30",
+        "accessed": "2026-11-29",
         "archive_url": null,
         "kind": "press-release",
         "quote": "can now transfer Ultimate Rewards points to their Aeroplan account in increments of 1,000 at full 1:1 value",
@@ -14,7 +14,7 @@
         "url": "https://media.chase.com/news/chase-ultimate-rewards"
       },
       {
-        "accessed": "2026-11-30",
+        "accessed": "2026-11-29",
         "archive_url": null,
         "kind": "official-page",
         "quote": "Points need to be transferred in increments of 1,000.",
