@@ -109,11 +109,11 @@ function flakyHarness(failures: number, maxRetries = 3) {
   return { fetcher, sleeps, calls: () => calls };
 }
 
-test("a refused connection is retried with backoff", async () => {
-  const { fetcher, sleeps, calls } = flakyHarness(1);
+test("a refused connection waits a minute, then longer, before retrying", async () => {
+  const { fetcher, sleeps, calls } = flakyHarness(2);
   assert.equal((await fetcher.get("https://a.test/x")).body, "ok");
-  assert.equal(calls(), 2);
-  assert.deepEqual(sleeps, [4000]);
+  assert.equal(calls(), 3);
+  assert.deepEqual(sleeps, [60_000, 120_000]);
 });
 
 test("a connection that keeps failing throws after the last retry", async () => {

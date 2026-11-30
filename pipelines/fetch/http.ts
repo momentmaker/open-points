@@ -54,6 +54,7 @@ export interface PoliteFetcherOptions {
   fetch?: FetchLike;
   minIntervalMs?: number;
   maxRetries?: number;
+  connectionBackoffMs?: number;
   hostClock?: HostClock;
   sleep?: (ms: number) => Promise<void>;
   now?: () => number;
@@ -65,6 +66,7 @@ export class PoliteFetcher implements Fetcher {
   private readonly fetchFn: FetchLike;
   private readonly minIntervalMs: number;
   private readonly maxRetries: number;
+  private readonly connectionBackoffMs: number;
   private readonly sleep: (ms: number) => Promise<void>;
   private readonly now: () => number;
 
@@ -72,6 +74,7 @@ export class PoliteFetcher implements Fetcher {
     this.fetchFn = opts.fetch ?? ((url, init) => fetch(url, init));
     this.minIntervalMs = opts.minIntervalMs ?? 5000;
     this.maxRetries = opts.maxRetries ?? 3;
+    this.connectionBackoffMs = opts.connectionBackoffMs ?? 60_000;
     this.hostClock = opts.hostClock ?? new MemoryHostClock();
     this.sleep = opts.sleep ?? ((ms) => new Promise((resolve) => setTimeout(resolve, ms)));
     this.now = opts.now ?? (() => Date.now());
@@ -88,7 +91,7 @@ export class PoliteFetcher implements Fetcher {
         response = await this.fetchFn(url, { headers: { "user-agent": USER_AGENT } });
       } catch (error) {
         if (attempt >= this.maxRetries) throw error;
-        await this.backOff(attempt);
+        await this.sleep(this.connectionBackoffMs * 2 ** attempt);
         continue;
       }
       const retryable = response.status === 429 || response.status >= 500;
