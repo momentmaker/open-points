@@ -1,23 +1,63 @@
-import { normalizeForMatch } from "../text/text.js";
+import { compactForMatch } from "../text/text.js";
 import type { ExtractedCard } from "./schema.js";
 
-const QUOTED_FIELDS = ["name", "network", "annual_fee", "fx_fee_bps", "public_offer"] as const;
+const NETWORK_WORDS: Record<string, RegExp> = {
+  visa: /visa/i,
+  mastercard: /master\s*card/i,
+  amex: /american\s*express|amex/i,
+  discover: /discover/i,
+  jcb: /jcb/i,
+  diners: /diners/i,
+};
+
+const TRADEMARKS = /[®™℠]/g;
+
+function statesNumber(quote: string, value: number): boolean {
+  const digits = quote.replace(/(\d),(?=\d{3})/g, "$1");
+  const number = String(value).replace(".", "\\.");
+  return new RegExp(`(^|[^\\d.])${number}(?![\\d])`).test(digits);
+}
+
+function statesFxFee(quote: string, bps: number): boolean {
+  if (bps === 0) return /\bno\b|\bnone\b|(^|[^\d.])0\s*%|\$0(?!\d)/i.test(quote);
+  return statesNumber(quote, bps / 100);
+}
 
 export function verifyQuotes(extracted: ExtractedCard, pageText: string): { extracted: ExtractedCard; dropped: string[] } {
-  const page = normalizeForMatch(pageText);
-  const onPage = (quote: string | null): boolean => quote !== null && quote.trim() !== "" && page.includes(normalizeForMatch(quote));
+  const page = compactForMatch(pageText);
+  const onPage = (quote: string | null): quote is string =>
+    quote !== null && quote.trim() !== "" && page.includes(compactForMatch(quote));
   const result = structuredClone(extracted);
   const dropped: string[] = [];
+  const check = (field: string, ok: boolean, clear: () => void) => {
+    if (ok) return;
+    clear();
+    dropped.push(field);
+  };
 
-  for (const field of QUOTED_FIELDS) {
-    const entry = result[field] as { value: unknown; quote: string | null };
-    if (entry.value !== null && !onPage(entry.quote)) {
-      entry.value = null;
-      dropped.push(field);
-    }
+  const { name, network, annual_fee: fee, fx_fee_bps: fx, public_offer: offer } = result;
+  if (name.value !== null) {
+    const value = name.value;
+    check("name", onPage(name.quote) && compactForMatch(name.quote.replace(TRADEMARKS, "")).includes(compactForMatch(value.replace(TRADEMARKS, ""))), () => (name.value = null));
+  }
+  if (network.value !== null) {
+    const words = NETWORK_WORDS[network.value];
+    check("network", onPage(network.quote) && words.test(network.quote), () => (network.value = null));
+  }
+  if (fee.value !== null) {
+    const { amount_minor } = fee.value;
+    check("annual_fee", onPage(fee.quote) && (statesNumber(fee.quote, amount_minor / 100) || statesNumber(fee.quote, amount_minor)), () => (fee.value = null));
+  }
+  if (fx.value !== null) {
+    const bps = fx.value;
+    check("fx_fee_bps", onPage(fx.quote) && statesFxFee(fx.quote, bps), () => (fx.value = null));
+  }
+  if (offer.value !== null) {
+    const { points } = offer.value;
+    check("public_offer", onPage(offer.quote) && statesNumber(offer.quote, points), () => (offer.value = null));
   }
   result.earn = result.earn.filter((rate) => {
-    if (onPage(rate.quote)) return true;
+    if (onPage(rate.quote) && statesNumber(rate.quote, rate.points)) return true;
     dropped.push(`earn:${rate.label}`);
     return false;
   });

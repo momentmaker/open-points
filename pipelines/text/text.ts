@@ -53,3 +53,7 @@ export function looksBlank(text: string): boolean {
 export function normalizeForMatch(text: string): string {
   return text.replace(/\s+/g, " ").trim().toLowerCase();
 }
+
+export function compactForMatch(text: string): string {
+  return text.replace(/\s+/g, "").toLowerCase();
+}

@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { decodeEntities, htmlToText, looksBlank, normalizeForMatch } from "./text.js";
+import { compactForMatch, decodeEntities, htmlToText, looksBlank, normalizeForMatch } from "./text.js";
 
 test("scripts, styles and comments are removed", () => {
   const html = "<p>Fee</p><script>var x = '$1';</script><style>p{}</style><!-- $2 --><p>$795</p>";
@@ -26,4 +26,8 @@ test("a page with almost no text looks blank", () => {
 
 test("normalizeForMatch ignores whitespace and case differences", () => {
   assert.equal(normalizeForMatch("  $795\n Annual FEE "), "$795 annual fee");
+});
+
+test("compactForMatch ignores spaces that inline tags insert", () => {
+  assert.equal(compactForMatch(htmlToText("Reserve<sup>&reg;</sup> <span>5</span><span>X</span>")), compactForMatch("Reserve® 5X"));
 });

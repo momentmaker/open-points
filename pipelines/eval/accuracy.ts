@@ -14,6 +14,7 @@ function comparable(key: string, value: string | number): string | number {
   if (key !== "name" || typeof value !== "string") return value;
   return value
     .replace(/[®™℠]/g, "")
+    .replace(/\b(sm|tm)\b/gi, "")
     .replace(/\s+/g, " ")
     .trim()
     .toLowerCase()

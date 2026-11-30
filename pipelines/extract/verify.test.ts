@@ -45,3 +45,57 @@ test("an earn rate whose quote is missing is removed", () => {
   assert.deepEqual(extracted.earn, []);
   assert.deepEqual(dropped, ["earn:3X points on dining"]);
 });
+
+const TAGGED_PAGE = "Chase Sapphire Reserve ®\nEarn 5 X\npoints on travel\nAnnual Fee\nVisa (32)\n$ 95";
+
+function travelRate(quote: string) {
+  return { label: "5X on travel", category: "travel", points: 5, per_amount_minor: 100, currency: "USD", channel: "any" as const, rotating: false, auto_top_category: false, quote };
+}
+
+test("a quote that only lacks the spaces inline tags add still matches", () => {
+  const extraction = sampleExtraction();
+  extraction.name = { value: "Chase Sapphire Reserve", quote: "Chase Sapphire Reserve®" };
+  extraction.earn = [travelRate("Earn 5X points on travel")];
+  const { dropped } = verifyQuotes(extraction, TAGGED_PAGE);
+  assert.equal(dropped.includes("name"), false);
+  assert.equal(dropped.includes("earn:5X on travel"), false);
+});
+
+test("a fee quote that doesn't state the amount is dropped", () => {
+  const extraction = sampleExtraction();
+  extraction.annual_fee = { value: { amount_minor: 9500, currency: "USD", first_year_waived: false }, quote: "Annual Fee" };
+  assert.equal(verifyQuotes(extraction, TAGGED_PAGE).extracted.annual_fee.value, null);
+});
+
+test("a network quote must name the network", () => {
+  const extraction = sampleExtraction();
+  extraction.network = { value: "visa", quote: "e" };
+  assert.equal(verifyQuotes(extraction, PAGE).extracted.network.value, null);
+});
+
+test("an offer quote must state the points", () => {
+  const extraction = sampleExtraction();
+  extraction.public_offer.quote = "$";
+  assert.equal(verifyQuotes(extraction, PAGE).extracted.public_offer.value, null);
+});
+
+test("an earn quote must state the rate", () => {
+  const extraction = sampleExtraction();
+  extraction.earn[0].quote = "on dining";
+  assert.deepEqual(verifyQuotes(extraction, PAGE).extracted.earn, []);
+});
+
+test("a foreign fee of zero needs a 'no fee' quote and a percentage needs its number", () => {
+  const zero = sampleExtraction();
+  zero.fx_fee_bps = { value: 0, quote: "foreign transaction fees" };
+  assert.equal(verifyQuotes(zero, PAGE).extracted.fx_fee_bps.value, null);
+  const three = sampleExtraction();
+  three.fx_fee_bps = { value: 300, quote: "3% of each transaction" };
+  assert.equal(verifyQuotes(three, PAGE + "\n3% of each transaction").extracted.fx_fee_bps.value, 300);
+});
+
+test("a name quote must contain the name", () => {
+  const extraction = sampleExtraction();
+  extraction.name = { value: "Chase Sapphire Preferred", quote: "Chase Sapphire Reserve" };
+  assert.equal(verifyQuotes(extraction, PAGE).extracted.name.value, null);
+});

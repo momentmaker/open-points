@@ -47,3 +47,7 @@ test("names match despite trademark marks, case and a trailing 'card'", () => {
 test("different names still differ", () => {
   assert.equal(scoreCase({ name: "Chase Sapphire Reserve" }, { name: "Chase Sapphire Preferred" }).wrong, 1);
 });
+
+test("a service mark written as text is ignored in names", () => {
+  assert.equal(scoreCase({ name: "Ink Business Preferred" }, { name: "Ink Business Preferred SM credit card" }).correct, 1);
+});
