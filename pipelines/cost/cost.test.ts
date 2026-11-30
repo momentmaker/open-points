@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { mkdtempSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { appendCostLog, averageCallUsd, DEFAULT_CALL_USD, estimateText, formatCost, readCostLog, recordRun, summarizeLog, type CostEntry } from "./cost.js";
+import { appendCostLog, averageCallUsd, DEFAULT_CALL_USD, estimateText, formatCost, readCostLog, recordRun, sessionEstimateText, summarizeLog, type CostEntry } from "./cost.js";
 
 const entry = (subject: string, command: string, calls: number, usd: number): CostEntry => ({
   date: "2026-12-01",
@@ -55,4 +55,23 @@ test("a run is logged when it made calls or used the store, and skipped when it 
   assert.equal(recordRun(file, { ...entry("x", "backfill", 0, 0), storeHits: 3 }), true);
   assert.equal(recordRun(file, entry("x", "backfill", 2, 0.15)), true);
   assert.equal(readCostLog(file).length, 2);
+});
+
+test("a session cost line shows what the same calls would cost on the API", () => {
+  const line = formatCost({ calls: 40, storeHits: 0, inputTokens: 600_000, outputTokens: 80_000, usd: 0, apiEquivalentUsd: 4.2 });
+  assert.match(line, /\$0\.00 \(\$0\.000 per call\); the API would have charged \$4\.20$/);
+});
+
+test("a session estimate counts calls instead of dollars", () => {
+  assert.equal(
+    sessionEstimateText({ sampleReads: 40, storedReads: 10, maxProbesPerChange: 4 }),
+    "40 quarterly reads, 10 already stored: about 30 calls on your Claude subscription, plus up to 4 for each change found.",
+  );
+});
+
+test("the summary totals session runs separately", () => {
+  const session = { ...entry("us/cards/chase/sapphire-preferred", "backfill", 30, 0), via: "session", apiEquivalentUsd: 2.4 };
+  const lines = summarizeLog([entry("us/cards/chase/sapphire-reserve", "backfill", 50, 4), session]);
+  assert.ok(lines.includes("Session runs: 30 calls, $0.00 spent; the API would have charged $2.40"));
+  assert.ok(lines.includes("Average backfill cost per card: $4.00 over 1 card"));
 });

@@ -1,13 +1,11 @@
-import Anthropic from "@anthropic-ai/sdk";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { meetsThreshold, scoreCase, summarize, THRESHOLD, type Expected, type Score } from "../pipelines/eval/accuracy.js";
 import { runCases } from "../pipelines/eval/run.js";
-import { numberFlag } from "../pipelines/cli/args.js";
+import { choiceFlag, numberFlag } from "../pipelines/cli/args.js";
 import { appendCostLog, formatCost } from "../pipelines/cost/cost.js";
 import { Budget } from "../pipelines/extract/budget.js";
-import { ClaudeExtractor } from "../pipelines/extract/claude.js";
-import { DiskExtractionStore } from "../pipelines/extract/store.js";
+import { makeExtractor, VIA } from "../pipelines/extract/choose.js";
 import { flattenFacts, toCardFacts } from "../pipelines/extract/facts.js";
 import { DiskCache } from "../pipelines/fetch/cache.js";
 import { DiskHostClock, PoliteFetcher } from "../pipelines/fetch/http.js";
@@ -25,6 +23,14 @@ interface AccuracyCase {
 
 const root = join(import.meta.dirname, "..");
 const maxUsd = numberFlag(process.argv, "max-usd", 5);
+const via = (() => {
+  try {
+    return choiceFlag(process.argv, "via", VIA, "api");
+  } catch (error) {
+    console.error((error as Error).message);
+    process.exit(1);
+  }
+})();
 if (!Number.isFinite(maxUsd) || maxUsd <= 0) {
   console.error("--max-usd must be a positive number of dollars");
   process.exit(1);
@@ -44,7 +50,7 @@ const fetcher = new PoliteFetcher({
   hostClock: new DiskHostClock(join(root, ".cache", "hosts")),
 });
 const budget = new Budget(maxUsd);
-const extractor = new ClaudeExtractor(new Anthropic(), budget, new DiskExtractionStore(join(root, ".cache", "extract")));
+const extractor = makeExtractor(via, budget, join(root, ".cache", "extract"));
 const run = await runCases(cases, async (c) => {
   const response = await fetcher.get(snapshotUrl({ timestamp: c.timestamp, original: c.page }));
   const text = response.status === 200 ? htmlToText(response.body) : "";
@@ -76,14 +82,15 @@ if (run.stoppedByBudget) console.log(`\nStopped at the $${maxUsd} cap after ${ru
 
 const summary = summarize(scores);
 console.log(
-  `\nprecision ${summary.precision.toFixed(3)} (need ${THRESHOLD.precision}), recall ${summary.recall.toFixed(3)} (need ${THRESHOLD.recall}), spent $${budget.spent.toFixed(2)}`,
+  `\nprecision ${summary.precision.toFixed(3)} (need ${THRESHOLD.precision}), recall ${summary.recall.toFixed(3)} (need ${THRESHOLD.recall}), via ${via}`,
 );
-const cost = { ...budget.report(), storeHits: extractor.storeHits };
+const cost = { ...extractor.report(), storeHits: extractor.storeHits };
 console.log(formatCost(cost));
 appendCostLog(join(root, ".cache", "costs.jsonl"), {
   ...cost,
   date: new Date().toISOString().slice(0, 10),
   command: "eval",
   subject: "accuracy-set",
+  via,
 });
 if (failed || !meetsThreshold(summary)) process.exit(1);

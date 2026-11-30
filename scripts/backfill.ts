@@ -1,4 +1,3 @@
-import Anthropic from "@anthropic-ai/sdk";
 import { execFile } from "node:child_process";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -11,11 +10,10 @@ import { classify, detectChanges } from "../pipelines/backfill/changes.js";
 import { evidenceMarkdown } from "../pipelines/backfill/evidence.js";
 import { SnapshotObserver, type Observation } from "../pipelines/backfill/observe.js";
 import { ensureCleanBase, openPullRequest, type Run } from "../pipelines/backfill/pr.js";
-import { numberFlag } from "../pipelines/cli/args.js";
-import { averageCallUsd, estimateText, formatCost, readCostLog, recordRun } from "../pipelines/cost/cost.js";
+import { choiceFlag, numberFlag } from "../pipelines/cli/args.js";
+import { averageCallUsd, estimateText, formatCost, readCostLog, recordRun, sessionEstimateText } from "../pipelines/cost/cost.js";
 import { Budget, BudgetExceededError } from "../pipelines/extract/budget.js";
-import { ClaudeExtractor } from "../pipelines/extract/claude.js";
-import { DiskExtractionStore } from "../pipelines/extract/store.js";
+import { makeExtractor, VIA } from "../pipelines/extract/choose.js";
 import { DiskCache } from "../pipelines/fetch/cache.js";
 import { DiskHostClock, PoliteFetcher } from "../pipelines/fetch/http.js";
 import { htmlToText, looksBlank } from "../pipelines/text/text.js";
@@ -29,7 +27,14 @@ function fail(message: string): never {
 const root = join(import.meta.dirname, "..");
 const args = process.argv.slice(2);
 const [id] = args;
-if (!id || id.startsWith("--")) fail("Usage: npm run backfill -- <card-id> [--estimate | --dry-run] [--max-usd N]");
+if (!id || id.startsWith("--")) fail("Usage: npm run backfill -- <card-id> [--estimate | --dry-run] [--via session|api] [--max-usd N]");
+const via = (() => {
+  try {
+    return choiceFlag(args, "via", VIA, "session");
+  } catch (error) {
+    return fail((error as Error).message);
+  }
+})();
 const dryRun = args.includes("--dry-run");
 const estimate = args.includes("--estimate");
 const maxUsd = numberFlag(args, "max-usd", 10);
@@ -49,7 +54,7 @@ const categories = Object.keys(
 const cacheDir = join(root, ".cache");
 const fetcher = new PoliteFetcher({ cache: new DiskCache(join(cacheDir, "fetch")), hostClock: new DiskHostClock(join(cacheDir, "hosts")) });
 const budget = new Budget(maxUsd);
-const extractor = new ClaudeExtractor(new Anthropic(), budget, new DiskExtractionStore(join(cacheDir, "extract")));
+const extractor = makeExtractor(via, budget, join(cacheDir, "extract"));
 const observer = new SnapshotObserver({
   fetcher,
   extractor,
@@ -66,8 +71,8 @@ const costLog = join(cacheDir, "costs.jsonl");
 class BackfillStop extends Error {}
 
 function recordCost(): void {
-  const cost = { ...budget.report(), storeHits: extractor.storeHits };
-  if (recordRun(costLog, { ...cost, date: today, command: "backfill", subject: id })) console.log(formatCost(cost));
+  const cost = { ...extractor.report(), storeHits: extractor.storeHits };
+  if (recordRun(costLog, { ...cost, date: today, command: "backfill", subject: id, via })) console.log(formatCost(cost));
 }
 
 try {
@@ -83,8 +88,11 @@ try {
       const ctx = { cardName: target.card, pageUrl: snapshot.original, snapshotDate: snapshotDate(snapshot), categories };
       if (looksBlank(text) || extractor.isStored(text, ctx)) stored += 1;
     }
+    const counts = { sampleReads: sample.length, storedReads: stored, maxProbesPerChange: 4 };
     console.log(
-      estimateText({ sampleReads: sample.length, storedReads: stored, perCallUsd: averageCallUsd(readCostLog(costLog)), maxProbesPerChange: 4 }),
+      via === "session"
+        ? sessionEstimateText(counts)
+        : estimateText({ ...counts, perCallUsd: averageCallUsd(readCostLog(costLog)) }),
     );
     process.exit(0);
   }
