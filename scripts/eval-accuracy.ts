@@ -1,0 +1,70 @@
+import Anthropic from "@anthropic-ai/sdk";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { meetsThreshold, scoreCase, summarize, THRESHOLD, type Expected, type Score } from "../pipelines/eval/accuracy.js";
+import { Budget } from "../pipelines/extract/budget.js";
+import { ClaudeExtractor } from "../pipelines/extract/claude.js";
+import { flattenFacts, toCardFacts } from "../pipelines/extract/facts.js";
+import { DiskCache } from "../pipelines/fetch/cache.js";
+import { PoliteFetcher } from "../pipelines/fetch/http.js";
+import { htmlToText, looksBlank } from "../pipelines/text/text.js";
+import { snapshotDate, snapshotUrl } from "../pipelines/wayback/wayback.js";
+
+interface AccuracyCase {
+  id: string;
+  card: string;
+  program: string;
+  page: string;
+  timestamp: string;
+  expected: Expected;
+}
+
+const root = join(import.meta.dirname, "..");
+const maxUsdFlag = process.argv.indexOf("--max-usd");
+const maxUsd = maxUsdFlag >= 0 ? Number(process.argv[maxUsdFlag + 1]) : 5;
+if (!Number.isFinite(maxUsd) || maxUsd <= 0) {
+  console.error("--max-usd must be a positive number of dollars");
+  process.exit(1);
+}
+
+const { cases } = JSON.parse(readFileSync(join(root, "eval", "accuracy-set.json"), "utf-8")) as { cases: AccuracyCase[] };
+if (cases.length === 0) {
+  console.error("eval/accuracy-set.json has no cases yet.");
+  process.exit(1);
+}
+const categories = Object.keys(
+  (JSON.parse(readFileSync(join(root, "data", "global", "taxonomy", "categories.json"), "utf-8")) as { categories: object }).categories,
+) as [string, ...string[]];
+
+const fetcher = new PoliteFetcher({ cache: new DiskCache(join(root, ".cache", "fetch")) });
+const budget = new Budget(maxUsd);
+const extractor = new ClaudeExtractor(new Anthropic(), budget);
+const scores: Score[] = [];
+let failed = false;
+
+for (const c of cases) {
+  const response = await fetcher.get(snapshotUrl({ timestamp: c.timestamp, original: c.page }));
+  const text = response.status === 200 ? htmlToText(response.body) : "";
+  if (looksBlank(text)) {
+    console.error(`${c.id}: snapshot is blank or unavailable (status ${response.status}); replace this case`);
+    failed = true;
+    continue;
+  }
+  const { extracted, dropped } = await extractor.extract(text, {
+    cardName: c.card,
+    pageUrl: c.page,
+    snapshotDate: snapshotDate(c),
+    categories,
+  });
+  const score = scoreCase(c.expected, flattenFacts(toCardFacts(extracted, c.program)));
+  scores.push(score);
+  const status = score.mistakes.length === 0 ? "ok" : `${score.mistakes.length} issue(s)`;
+  console.log(`${c.id}: ${status}${dropped.length ? ` (dropped unquoted: ${dropped.join(", ")})` : ""}`);
+  for (const mistake of score.mistakes) console.log(`  - ${mistake}`);
+}
+
+const summary = summarize(scores);
+console.log(
+  `\nprecision ${summary.precision.toFixed(3)} (need ${THRESHOLD.precision}), recall ${summary.recall.toFixed(3)} (need ${THRESHOLD.recall}), spent $${budget.spent.toFixed(2)}`,
+);
+if (failed || !meetsThreshold(summary)) process.exit(1);
