@@ -6,6 +6,7 @@ import { runCases } from "../pipelines/eval/run.js";
 import { numberFlag } from "../pipelines/cli/args.js";
 import { Budget } from "../pipelines/extract/budget.js";
 import { ClaudeExtractor } from "../pipelines/extract/claude.js";
+import { DiskExtractionStore } from "../pipelines/extract/store.js";
 import { flattenFacts, toCardFacts } from "../pipelines/extract/facts.js";
 import { DiskCache } from "../pipelines/fetch/cache.js";
 import { DiskHostClock, PoliteFetcher } from "../pipelines/fetch/http.js";
@@ -42,7 +43,7 @@ const fetcher = new PoliteFetcher({
   hostClock: new DiskHostClock(join(root, ".cache", "hosts")),
 });
 const budget = new Budget(maxUsd);
-const extractor = new ClaudeExtractor(new Anthropic(), budget);
+const extractor = new ClaudeExtractor(new Anthropic(), budget, new DiskExtractionStore(join(root, ".cache", "extract")));
 const run = await runCases(cases, async (c) => {
   const response = await fetcher.get(snapshotUrl({ timestamp: c.timestamp, original: c.page }));
   const text = response.status === 200 ? htmlToText(response.body) : "";

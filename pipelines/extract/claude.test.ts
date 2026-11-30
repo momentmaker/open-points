@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { Budget, BudgetExceededError } from "./budget.js";
 import { ClaudeExtractor, EXTRACTION_MODEL, type ExtractionContext, type ParseClient } from "./claude.js";
 import { sampleExtraction } from "./fixtures.js";
+import { MemoryExtractionStore } from "./store.js";
 
 const CTX: ExtractionContext = {
   cardName: "Chase Sapphire Reserve",
@@ -92,4 +93,32 @@ test("output that doesn't match the schema is charged and reported", async () =>
   const budget = new Budget(5);
   await assert.rejects(new ClaudeExtractor(client, budget).extract(PAGE, CTX), /no parseable output/);
   assert.ok(budget.spent > 0);
+});
+
+test("the same page text is extracted once and then served from the store", async () => {
+  const { client, requests } = stubClient(OK);
+  const budget = new Budget(5);
+  const extractor = new ClaudeExtractor(client, budget, new MemoryExtractionStore());
+  await extractor.extract(PAGE, CTX);
+  const spent = budget.spent;
+  const second = await extractor.extract(PAGE, { ...CTX, snapshotDate: "2021-01-01" });
+  assert.equal(requests.length, 1);
+  assert.equal(budget.spent, spent);
+  assert.equal(second.fromCache, true);
+});
+
+test("a stored extraction is served even when the budget is spent", async () => {
+  const store = new MemoryExtractionStore();
+  const { client } = stubClient(OK);
+  await new ClaudeExtractor(client, new Budget(5), store).extract(PAGE, CTX);
+  const again = await new ClaudeExtractor(client, new Budget(0), store).extract(PAGE, CTX);
+  assert.equal(again.fromCache, true);
+});
+
+test("a different card name is a separate extraction", async () => {
+  const { client, requests } = stubClient(OK);
+  const extractor = new ClaudeExtractor(client, new Budget(5), new MemoryExtractionStore());
+  await extractor.extract(PAGE, CTX);
+  await extractor.extract(PAGE, { ...CTX, cardName: "Chase Sapphire Preferred" });
+  assert.equal(requests.length, 2);
 });

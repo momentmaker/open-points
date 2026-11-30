@@ -2,9 +2,12 @@ import type Anthropic from "@anthropic-ai/sdk";
 import { betaZodOutputFormat } from "@anthropic-ai/sdk/helpers/beta/zod";
 import type { Budget } from "./budget.js";
 import { extractedCardSchema, type ExtractedCard } from "./schema.js";
+import { extractionKey, MemoryExtractionStore, type ExtractionStore } from "./store.js";
 import { verifyQuotes } from "./verify.js";
 
 export const EXTRACTION_MODEL = "claude-opus-5-5";
+
+export type ExtractionResult = ReturnType<typeof verifyQuotes> & { fromCache: boolean };
 
 export type ParseClient = Pick<Anthropic, "beta">;
 
@@ -34,9 +37,19 @@ export class ClaudeExtractor {
   constructor(
     private readonly client: ParseClient,
     private readonly budget: Budget,
+    private readonly store: ExtractionStore = new MemoryExtractionStore(),
   ) {}
 
-  async extract(pageText: string, ctx: ExtractionContext): Promise<ReturnType<typeof verifyQuotes>> {
+  async extract(pageText: string, ctx: ExtractionContext): Promise<ExtractionResult> {
+    const key = extractionKey({
+      model: EXTRACTION_MODEL,
+      prompt: SYSTEM_PROMPT,
+      cardName: ctx.cardName,
+      categories: ctx.categories,
+      pageText,
+    });
+    const stored = this.store.get(key);
+    if (stored) return { ...verifyQuotes(stored, pageText), fromCache: true };
     this.budget.ensureRoom();
     const format = betaZodOutputFormat(extractedCardSchema(ctx.categories));
     const response = await this.client.beta.messages.create({
@@ -74,6 +87,7 @@ export class ClaudeExtractor {
     } catch (error) {
       throw new Error(`Extraction returned no parseable output for ${where}: ${(error as Error).message}`);
     }
-    return verifyQuotes(parsed, pageText);
+    this.store.set(key, parsed);
+    return { ...verifyQuotes(parsed, pageText), fromCache: false };
   }
 }
