@@ -37,3 +37,13 @@ test("precision and recall sum over cases and gate the run", () => {
   assert.equal(meetsThreshold(summary), false);
   assert.equal(meetsThreshold({ precision: 0.98, recall: 0.8 }), true);
 });
+
+test("names match despite trademark marks, case and a trailing 'card'", () => {
+  const s = scoreCase({ name: "Citi Strata Premier Card" }, { name: "Citi Strata Premier ℠" });
+  assert.equal(s.correct, 1);
+  assert.equal(scoreCase({ name: "Chase Sapphire Reserve" }, { name: "chase sapphire reserve® credit card" }).correct, 1);
+});
+
+test("different names still differ", () => {
+  assert.equal(scoreCase({ name: "Chase Sapphire Reserve" }, { name: "Chase Sapphire Preferred" }).wrong, 1);
+});

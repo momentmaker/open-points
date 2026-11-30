@@ -10,6 +10,16 @@ export interface Score {
 
 export const THRESHOLD = { precision: 0.98, recall: 0.8 } as const;
 
+function comparable(key: string, value: string | number): string | number {
+  if (key !== "name" || typeof value !== "string") return value;
+  return value
+    .replace(/[®™℠]/g, "")
+    .replace(/\s+/g, " ")
+    .trim()
+    .toLowerCase()
+    .replace(/( credit)? card$/, "");
+}
+
 export function scoreCase(expected: Expected, actual: Record<string, string | number>): Score {
   const score: Score = { correct: 0, wrong: 0, missed: 0, expectedValues: 0, mistakes: [] };
   for (const [key, want] of Object.entries(expected)) {
@@ -25,7 +35,7 @@ export function scoreCase(expected: Expected, actual: Record<string, string | nu
     if (got === null) {
       score.missed += 1;
       score.mistakes.push(`${key}: missed, expected ${want}`);
-    } else if (got === want) {
+    } else if (comparable(key, got) === comparable(key, want)) {
       score.correct += 1;
     } else {
       score.wrong += 1;
