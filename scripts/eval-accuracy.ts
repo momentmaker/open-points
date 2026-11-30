@@ -9,8 +9,11 @@ import { makeExtractor, VIA } from "../pipelines/extract/choose.js";
 import { flattenFacts, toCardFacts } from "../pipelines/extract/facts.js";
 import { DiskCache } from "../pipelines/fetch/cache.js";
 import { DiskHostClock, PoliteFetcher } from "../pipelines/fetch/http.js";
-import { htmlToText, looksBlank } from "../pipelines/text/text.js";
-import { snapshotDate, snapshotUrl } from "../pipelines/wayback/wayback.js";
+import { RawPageSource, RenderedPageSource } from "../pipelines/backfill/pages.js";
+import { PlaywrightRenderer } from "../pipelines/render/playwright.js";
+import { PacedRenderer } from "../pipelines/render/render.js";
+import { looksBlank } from "../pipelines/text/text.js";
+import { snapshotDate } from "../pipelines/wayback/wayback.js";
 
 interface AccuracyCase {
   id: string;
@@ -18,6 +21,7 @@ interface AccuracyCase {
   program: string;
   page: string;
   timestamp: string;
+  render?: boolean;
   expected: Expected;
 }
 
@@ -51,10 +55,18 @@ const fetcher = new PoliteFetcher({
 });
 const budget = new Budget(maxUsd);
 const extractor = makeExtractor(via, budget, join(root, ".cache", "extract"));
+const raw = new RawPageSource(fetcher);
+const chrome = cases.some((c) => c.render) ? new PlaywrightRenderer() : null;
+const rendered = chrome
+  ? new RenderedPageSource(
+      new PacedRenderer({ inner: chrome, cache: new DiskCache(join(root, ".cache", "render")), hostClock: new DiskHostClock(join(root, ".cache", "hosts")) }),
+    )
+  : null;
 const run = await runCases(cases, async (c) => {
-  const response = await fetcher.get(snapshotUrl({ timestamp: c.timestamp, original: c.page }));
-  const text = response.status === 200 ? htmlToText(response.body) : "";
-  if (looksBlank(text)) throw new Error(`snapshot is blank or unavailable (status ${response.status}); replace this case`);
+  const snapshot = { timestamp: c.timestamp, original: c.page, digest: "" };
+  const page = await (c.render && rendered ? rendered : raw).read(snapshot);
+  const text = page.ok ? page.text : "";
+  if (looksBlank(text)) throw new Error(`snapshot is blank or unavailable (${page.ok ? "blank" : page.reason}); replace this case`);
   const { extracted, dropped, rejected } = await extractor.extract(text, {
     cardName: c.card,
     pageUrl: c.page,
@@ -63,6 +75,8 @@ const run = await runCases(cases, async (c) => {
   });
   return { score: scoreCase(c.expected, flattenFacts(toCardFacts(extracted, c.program))), dropped, rejected };
 });
+
+await chrome?.close();
 
 const scores: Score[] = [];
 for (const outcome of run.outcomes) {

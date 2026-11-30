@@ -2,9 +2,9 @@ import { BudgetExceededError } from "../extract/budget.js";
 import type { ExtractionContext, ExtractionResult } from "../extract/claude.js";
 import { earnKey, isTrackedRate, toCardFacts, type CardFacts } from "../extract/facts.js";
 import type { ExtractedCard } from "../extract/schema.js";
-import type { Fetcher } from "../fetch/http.js";
-import { htmlToText, looksBlank } from "../text/text.js";
-import { snapshotDate, snapshotUrl, type Snapshot } from "../wayback/wayback.js";
+import type { PageSource } from "./pages.js";
+import { looksBlank } from "../text/text.js";
+import { snapshotDate, type Snapshot } from "../wayback/wayback.js";
 
 export type TrackedValues = Map<string, unknown>;
 
@@ -21,7 +21,7 @@ export interface Extractor {
 }
 
 export interface ObserverDeps {
-  fetcher: Fetcher;
+  pages: PageSource;
   extractor: Extractor;
   cardName: string;
   program: string;
@@ -70,12 +70,12 @@ export class SnapshotObserver {
   private async read(snapshot: Snapshot): Promise<Observation | null> {
     const log = this.deps.log ?? (() => undefined);
     const where = `${snapshot.timestamp} ${snapshot.original}`;
-    const response = await this.deps.fetcher.get(snapshotUrl(snapshot));
-    if (response.status !== 200) {
-      log(`skip ${where}: status ${response.status}`);
+    const page = await this.deps.pages.read(snapshot);
+    if (!page.ok) {
+      log(`skip ${where}: ${page.reason}`);
       return null;
     }
-    const text = htmlToText(response.body);
+    const text = page.text;
     if (looksBlank(text)) {
       log(`skip ${where}: blank page`);
       return null;

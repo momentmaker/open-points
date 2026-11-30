@@ -16,8 +16,11 @@ import { Budget, BudgetExceededError } from "../pipelines/extract/budget.js";
 import { makeExtractor, VIA } from "../pipelines/extract/choose.js";
 import { DiskCache } from "../pipelines/fetch/cache.js";
 import { DiskHostClock, PoliteFetcher } from "../pipelines/fetch/http.js";
-import { htmlToText, looksBlank } from "../pipelines/text/text.js";
-import { listSnapshotsForUrls, quarterlySample, snapshotDate, snapshotUrl } from "../pipelines/wayback/wayback.js";
+import { RawPageSource, RenderedPageSource } from "../pipelines/backfill/pages.js";
+import { PlaywrightRenderer } from "../pipelines/render/playwright.js";
+import { PacedRenderer } from "../pipelines/render/render.js";
+import { looksBlank } from "../pipelines/text/text.js";
+import { listSnapshotsForUrls, quarterlySample, snapshotDate } from "../pipelines/wayback/wayback.js";
 
 function fail(message: string): never {
   console.error(message);
@@ -55,8 +58,13 @@ const cacheDir = join(root, ".cache");
 const fetcher = new PoliteFetcher({ cache: new DiskCache(join(cacheDir, "fetch")), hostClock: new DiskHostClock(join(cacheDir, "hosts")) });
 const budget = new Budget(maxUsd);
 const extractor = makeExtractor(via, budget, join(cacheDir, "extract"));
+const chrome = target.render ? new PlaywrightRenderer() : null;
+const renderer = chrome
+  ? new PacedRenderer({ inner: chrome, cache: new DiskCache(join(cacheDir, "render")), hostClock: new DiskHostClock(join(cacheDir, "hosts")) })
+  : null;
+const pages = renderer ? new RenderedPageSource(renderer) : new RawPageSource(fetcher);
 const observer = new SnapshotObserver({
-  fetcher,
+  pages,
   extractor,
   cardName: target.card,
   program: String(target.static.program),
@@ -82,11 +90,21 @@ try {
 
   if (estimate) {
     let stored = 0;
+    let toRender = 0;
     for (const snapshot of sample) {
-      const response = await fetcher.get(snapshotUrl(snapshot));
-      const text = response.status === 200 ? htmlToText(response.body) : "";
+      if (renderer && !renderer.isCached(snapshot)) {
+        toRender += 1;
+        continue;
+      }
+      const page = await pages.read(snapshot);
+      const text = page.ok ? page.text : "";
       const ctx = { cardName: target.card, pageUrl: snapshot.original, snapshotDate: snapshotDate(snapshot), categories };
       if (looksBlank(text) || extractor.isStored(text, ctx)) stored += 1;
+    }
+    if (renderer) {
+      console.log(
+        `${toRender} of ${sample.length} samples still need rendering: about ${toRender} minutes at one render a minute, plus up to 4 renders per change found.`,
+      );
     }
     const counts = { sampleReads: sample.length, storedReads: stored, maxProbesPerChange: 4 };
     console.log(
@@ -94,6 +112,7 @@ try {
         ? sessionEstimateText(counts)
         : estimateText({ ...counts, perCallUsd: averageCallUsd(readCostLog(costLog)) }),
     );
+    await chrome?.close();
     process.exit(0);
   }
 
@@ -152,4 +171,5 @@ try {
   }
 } finally {
   recordCost();
+  await chrome?.close();
 }

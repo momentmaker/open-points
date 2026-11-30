@@ -26,3 +26,9 @@ test("every target's static fields make a valid card state", () => {
     assert.deepEqual(validator.validateState("card", baseState(target)), [], id);
   }
 });
+
+test("a render flag, when present, is a boolean", () => {
+  for (const [id, target] of Object.entries(targets)) {
+    if ("render" in target) assert.equal(typeof target.render, "boolean", id);
+  }
+});

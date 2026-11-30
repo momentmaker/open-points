@@ -13,6 +13,7 @@ export interface BackfillTarget {
   card: string;
   urls: string[];
   static: Record<string, unknown>;
+  render?: boolean;
 }
 
 export interface DatedChange extends DetectedChange {
