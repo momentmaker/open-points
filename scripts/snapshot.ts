@@ -1,11 +1,12 @@
 import { join } from "node:path";
 import { DiskCache } from "../pipelines/fetch/cache.js";
-import { PoliteFetcher } from "../pipelines/fetch/http.js";
+import { DiskHostClock, PoliteFetcher } from "../pipelines/fetch/http.js";
 import { htmlToText, looksBlank } from "../pipelines/text/text.js";
 import { listSnapshots, quarterlySample, snapshotDate, snapshotUrl } from "../pipelines/wayback/wayback.js";
 
 const [command, pageUrl, timestamp] = process.argv.slice(2);
-const fetcher = new PoliteFetcher({ cache: new DiskCache(join(import.meta.dirname, "..", ".cache", "fetch")) });
+const cacheDir = join(import.meta.dirname, "..", ".cache");
+const fetcher = new PoliteFetcher({ cache: new DiskCache(join(cacheDir, "fetch")), hostClock: new DiskHostClock(join(cacheDir, "hosts")) });
 
 if (command === "list" && pageUrl) {
   for (const s of quarterlySample(await listSnapshots(fetcher, pageUrl))) console.log(`${s.timestamp}  ${snapshotDate(s)}`);

@@ -7,7 +7,7 @@ import { Budget } from "../pipelines/extract/budget.js";
 import { ClaudeExtractor } from "../pipelines/extract/claude.js";
 import { flattenFacts, toCardFacts } from "../pipelines/extract/facts.js";
 import { DiskCache } from "../pipelines/fetch/cache.js";
-import { PoliteFetcher } from "../pipelines/fetch/http.js";
+import { DiskHostClock, PoliteFetcher } from "../pipelines/fetch/http.js";
 import { htmlToText, looksBlank } from "../pipelines/text/text.js";
 import { snapshotDate, snapshotUrl } from "../pipelines/wayback/wayback.js";
 
@@ -37,7 +37,10 @@ const categories = Object.keys(
   (JSON.parse(readFileSync(join(root, "data", "global", "taxonomy", "categories.json"), "utf-8")) as { categories: object }).categories,
 ) as [string, ...string[]];
 
-const fetcher = new PoliteFetcher({ cache: new DiskCache(join(root, ".cache", "fetch")) });
+const fetcher = new PoliteFetcher({
+  cache: new DiskCache(join(root, ".cache", "fetch")),
+  hostClock: new DiskHostClock(join(root, ".cache", "hosts")),
+});
 const budget = new Budget(maxUsd);
 const extractor = new ClaudeExtractor(new Anthropic(), budget);
 const run = await runCases(cases, async (c) => {

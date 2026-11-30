@@ -4,7 +4,7 @@ import { mkdtempSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { DiskCache } from "./cache.js";
-import { PoliteFetcher, USER_AGENT, type FetchLike } from "./http.js";
+import { DiskHostClock, MemoryHostClock, PoliteFetcher, USER_AGENT, type FetchLike } from "./http.js";
 
 function harness(statuses: number[], minIntervalMs = 2000, maxRetries = 3) {
   let clock = 0;
@@ -137,4 +137,42 @@ test("the default spacing between requests to one host is five seconds", async (
   await fetcher.get("https://a.test/1");
   await fetcher.get("https://a.test/2");
   assert.deepEqual(sleeps, [5000]);
+});
+
+function clockedFetcher(hostClock: MemoryHostClock | DiskHostClock, time: { now: number }, sleeps: number[]) {
+  return new PoliteFetcher({
+    cache: new DiskCache(mkdtempSync(join(tmpdir(), "op-cache-"))),
+    fetch: async () => ({ status: 200, text: async () => "ok" }),
+    minIntervalMs: 2000,
+    hostClock,
+    now: () => time.now,
+    sleep: async (ms) => {
+      sleeps.push(ms);
+      time.now += ms;
+    },
+  });
+}
+
+test("fetchers that share a host clock keep their spacing", async () => {
+  const time = { now: 0 };
+  const sleeps: number[] = [];
+  const shared = new MemoryHostClock();
+  await clockedFetcher(shared, time, sleeps).get("https://a.test/1");
+  await clockedFetcher(shared, time, sleeps).get("https://a.test/2");
+  assert.deepEqual(sleeps, [2000]);
+});
+
+test("a disk host clock remembers the last request across instances", () => {
+  const dir = mkdtempSync(join(tmpdir(), "op-hosts-"));
+  new DiskHostClock(dir).mark("web.archive.org", 1234);
+  assert.equal(new DiskHostClock(dir).last("web.archive.org"), 1234);
+  assert.equal(new DiskHostClock(dir).last("other.test"), undefined);
+});
+
+test("concurrent requests to one host are spaced one after another", async () => {
+  const time = { now: 0 };
+  const sleeps: number[] = [];
+  const fetcher = clockedFetcher(new MemoryHostClock(), time, sleeps);
+  await Promise.all(["1", "2", "3"].map((n) => fetcher.get(`https://a.test/${n}`)));
+  assert.deepEqual(sleeps, [2000, 2000]);
 });
