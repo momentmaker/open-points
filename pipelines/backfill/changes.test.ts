@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { classify, detectChanges } from "./changes.js";
+import { classify, detectChanges, firstEstablished } from "./changes.js";
 import { fee, obs, rate } from "./fixtures.js";
 
 const T = ["20190101000000", "20190401000000", "20190701000000", "20191001000000", "20200101000000"];
@@ -71,4 +71,19 @@ test("classify treats a missing rate on a page that lists rates as the old side 
   const change = { path: "/earn/travel", op: "add" as const, to: rate("travel", 3), before: 0, after: 1 };
   assert.equal(classify(obs(T[0], { "/earn/dining": rate("dining", 2) }), change), "old");
   assert.equal(classify(obs(T[0], { "/annual_fee": fee(1) }, false), change), "unknown");
+});
+
+test("a misread first reading is not taken as the starting value", () => {
+  const series = [99900, 45000, 45000].map((amount, i) => obs(T[i], { "/annual_fee": fee(amount) }));
+  assert.deepEqual(detectChanges(series), []);
+  assert.deepEqual(firstEstablished(series, "/annual_fee"), { index: 1, value: fee(45000), present: true });
+});
+
+test("an earn rate missed on the first page that lists rates is not an add", () => {
+  const series = [
+    obs(T[0], { "/earn/dining": rate("dining", 3) }),
+    obs(T[1], { "/earn/dining": rate("dining", 3), "/earn/travel": rate("travel", 3) }),
+    obs(T[2], { "/earn/dining": rate("dining", 3), "/earn/travel": rate("travel", 3) }),
+  ];
+  assert.deepEqual(detectChanges(series), []);
 });

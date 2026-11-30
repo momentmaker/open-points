@@ -1,5 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { BudgetExceededError } from "../extract/budget.js";
 import { sampleExtraction } from "../extract/fixtures.js";
 import type { ExtractedCard } from "../extract/schema.js";
 import { snap } from "./fixtures.js";
@@ -57,4 +58,25 @@ test("a snapshot is fetched and read only once", async () => {
   await observer.observe(snap("20200114181737"));
   await observer.observe(snap("20200114181737"));
   assert.deepEqual(counts, { fetches: 1, extractions: 1 });
+});
+
+test("a snapshot whose extraction fails is skipped, but a spent budget still stops the run", async () => {
+  const failing = (error: Error) =>
+    new SnapshotObserver({
+      fetcher: { get: async (url: string) => ({ url, status: 200, fetchedAt: "", body: CARD_PAGE }) },
+      extractor: { extract: async () => Promise.reject(error) },
+      cardName: "Chase Sapphire Reserve",
+      program: "us/programs/chase-ur",
+      categories: ["dining"],
+    });
+  assert.equal(await failing(new Error("Extraction refused for x")).observe(snap("20200114181737")), null);
+  await assert.rejects(failing(new BudgetExceededError("cap")).observe(snap("20200114181737")), BudgetExceededError);
+});
+
+test("trademark marks don't make the card name look changed", async () => {
+  const marked = (name: string) => harness(CARD_PAGE, { ...sampleExtraction(), name: { value: name, quote: name } }).observer;
+  const a = await marked("Chase Sapphire Reserve℠").observe(snap("20170101000000"));
+  const b = await marked("Chase Sapphire Reserve ®").observe(snap("20200101000000"));
+  assert.deepEqual(a?.values.get("/name"), { en: "Chase Sapphire Reserve" });
+  assert.deepEqual(b?.values.get("/name"), { en: "Chase Sapphire Reserve" });
 });

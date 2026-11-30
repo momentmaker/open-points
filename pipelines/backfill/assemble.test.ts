@@ -100,3 +100,16 @@ test("two changes to one field in one month get distinct keys", () => {
   assert.equal(eventKey("2020-01-12", "/annual_fee", used), "2020-01-annual-fee");
   assert.equal(eventKey({ not_before: "2020-01-13", not_after: "2020-01-20" }, "/annual_fee", used), "2020-01-annual-fee-2");
 });
+
+test("the initial state uses each field's first confirmed reading", () => {
+  const series = [
+    obs("20190301000000", { "/annual_fee": fee(99900), "/earn/dining": rate("dining", 3) }),
+    obs("20190601000000", { "/annual_fee": fee(45000), "/earn/dining": rate("dining", 3), "/earn/travel": rate("travel", 3) }),
+    obs("20190901000000", { "/annual_fee": fee(45000), "/earn/dining": rate("dining", 3), "/earn/travel": rate("travel", 3) }),
+  ];
+  const timeline = assembleTimeline(ID, TARGET, series, [], "2026-12-01");
+  const state = timeline.initial.state as { annual_fee: { amount: number }; earn: Record<string, unknown> };
+  assert.equal(state.annual_fee.amount, 45000);
+  assert.deepEqual(Object.keys(state.earn), ["dining", "travel"]);
+  assert.deepEqual(checkTimeline(createSchemaValidator(), timeline), []);
+});

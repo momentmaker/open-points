@@ -32,6 +32,29 @@ function counts(observation: Observation, path: string): boolean {
   return isEarn(path) ? observation.earnKnown : observation.values.has(path);
 }
 
+function readings(observations: Observation[], path: string): Reading[] {
+  return observations.flatMap((o, index) => (counts(o, path) ? [{ index, value: readingOf(o, path) }] : []));
+}
+
+function establishedAt(series: Reading[]): number {
+  const index = series.findIndex((r, i) => i === series.length - 1 || same(series[i + 1].value, r.value));
+  return Math.max(index, 0);
+}
+
+export interface Established {
+  index: number;
+  value: unknown;
+  present: boolean;
+}
+
+export function firstEstablished(observations: Observation[], path: string): Established | undefined {
+  const series = readings(observations, path);
+  if (series.length === 0) return undefined;
+  const reading = series[establishedAt(series)];
+  const present = reading.value !== ABSENT;
+  return { index: reading.index, value: present ? reading.value : undefined, present };
+}
+
 function toChange(path: string, old: Reading, next: Reading): DetectedChange {
   const base = { path, before: old.index, after: next.index };
   if (old.value === ABSENT) return { ...base, op: "add", to: next.value };
@@ -43,11 +66,10 @@ export function detectChanges(observations: Observation[]): DetectedChange[] {
   const paths = [...new Set(observations.flatMap((o) => [...o.values.keys()]))].sort();
   const changes: DetectedChange[] = [];
   for (const path of paths) {
-    const series: Reading[] = observations.flatMap((o, index) =>
-      counts(o, path) ? [{ index, value: readingOf(o, path) }] : [],
-    );
-    let current = series[0];
-    for (let i = 1; i < series.length; i += 1) {
+    const series = readings(observations, path);
+    const start = establishedAt(series);
+    let current = series[start];
+    for (let i = start + 1; i < series.length; i += 1) {
       const next = series[i];
       if (same(next.value, current.value)) {
         current = next;

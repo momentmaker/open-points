@@ -3,7 +3,7 @@ import type { Change } from "../../src/pointer.js";
 import { findOverlaps, replaySteps, type Source, type Timeline, type TimelineEvent } from "../../src/replay.js";
 import type { SchemaValidator } from "../../src/schema.js";
 import { archiveUrl, type Snapshot } from "../wayback/wayback.js";
-import type { DetectedChange } from "./changes.js";
+import { firstEstablished, type DetectedChange } from "./changes.js";
 import type { Observation } from "./observe.js";
 
 export const CARD_SCHEMA = "https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0/schema/v0/card.schema.json";
@@ -79,18 +79,22 @@ function initial(target: BackfillTarget, observations: Observation[], accessed: 
     sources.set(`${s.archive_url} ${s.quote}`, s);
   };
   for (const path of TRACKED_PATHS) {
-    const first = observations.find((o) => o.values.has(path));
-    if (!first) continue;
-    const value = first.values.get(path);
-    if (path === "/offers/public") state.offers = { public: value };
-    else state[path.slice(1)] = value;
-    cite(first, path);
+    const first = firstEstablished(observations, path);
+    if (!first?.present) continue;
+    if (path === "/offers/public") state.offers = { public: first.value };
+    else state[path.slice(1)] = first.value;
+    cite(observations[first.index], path);
   }
-  const firstEarn = observations.find((o) => o.earnKnown);
-  if (firstEarn) {
-    const earnPaths = [...firstEarn.values.keys()].filter((path) => path.startsWith("/earn/"));
-    state.earn = Object.fromEntries(earnPaths.map((path) => [path.slice("/earn/".length), firstEarn.values.get(path)]));
-    for (const path of earnPaths) cite(firstEarn, path);
+  if (observations.some((o) => o.earnKnown)) {
+    const earnPaths = [...new Set(observations.flatMap((o) => [...o.values.keys()]))].filter((p) => p.startsWith("/earn/")).sort();
+    const earn: Record<string, unknown> = {};
+    for (const path of earnPaths) {
+      const first = firstEstablished(observations, path);
+      if (!first?.present) continue;
+      earn[path.slice("/earn/".length)] = first.value;
+      cite(observations[first.index], path);
+    }
+    state.earn = earn;
   }
   if (sources.size === 0) cite(observations[0], "");
   return { effective: observations[0].date, state, sources: [...sources.values()] };

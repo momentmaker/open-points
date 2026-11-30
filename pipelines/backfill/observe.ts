@@ -1,3 +1,4 @@
+import { BudgetExceededError } from "../extract/budget.js";
 import type { ExtractionContext, ExtractionResult } from "../extract/claude.js";
 import { earnKey, toCardFacts, type CardFacts } from "../extract/facts.js";
 import type { ExtractedCard } from "../extract/schema.js";
@@ -28,9 +29,17 @@ export interface ObserverDeps {
   log?: (message: string) => void;
 }
 
+function plainName(name: string): string {
+  return name
+    .replace(/[®™℠]/g, "")
+    .replace(/\s(SM|TM)\b/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
 export function trackedValues(facts: CardFacts): TrackedValues {
   const values: TrackedValues = new Map();
-  if (facts.name) values.set("/name", facts.name);
+  if (facts.name) values.set("/name", { en: plainName(facts.name.en) });
   if (facts.network) values.set("/network", facts.network);
   if (facts.annual_fee) values.set("/annual_fee", facts.annual_fee);
   if (facts.fx_fee_bps !== undefined) values.set("/fx_fee_bps", facts.fx_fee_bps);
@@ -80,12 +89,19 @@ export class SnapshotObserver {
       log(`skip ${where}: blank page`);
       return null;
     }
-    const { extracted } = await this.deps.extractor.extract(text, {
-      cardName: this.deps.cardName,
-      pageUrl: snapshot.original,
-      snapshotDate: snapshotDate(snapshot),
-      categories: this.deps.categories,
-    });
+    let extracted: ExtractedCard;
+    try {
+      ({ extracted } = await this.deps.extractor.extract(text, {
+        cardName: this.deps.cardName,
+        pageUrl: snapshot.original,
+        snapshotDate: snapshotDate(snapshot),
+        categories: this.deps.categories,
+      }));
+    } catch (error) {
+      if (error instanceof BudgetExceededError) throw error;
+      log(`skip ${where}: extraction failed (${(error as Error).message})`);
+      return null;
+    }
     if (!extracted.is_card_page) {
       log(`skip ${where}: not a page about this card`);
       return null;
