@@ -1,0 +1,395 @@
+{
+  "$schema": "https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0/schema/v0/card.schema.json",
+  "id": "us/cards/chase/ink-business-preferred",
+  "events": [
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 80000,
+                    "program": "us/programs/chase-ur",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 500000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 100000,
+                    "program": "us/programs/chase-ur",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 1500000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2020-04-06",
+        "not_before": "2020-03-16"
+      },
+      "key": "2020-04-offers-public",
+      "note": "First shown in the Wayback snapshot of 20200406235350; the snapshot of 20200316014108 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-11-30",
+          "archive_url": "https://web.archive.org/web/20200406235350/https://creditcards.chase.com/business-credit-cards/ink/business-preferred",
+          "kind": "official-page",
+          "quote": "100,000 bonus points after you spend $15,000 on purchases in the first 3 months after account opening.",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/business-credit-cards/ink/business-preferred"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 100000,
+                    "program": "us/programs/chase-ur",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 1500000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 100000,
+                    "program": "us/programs/chase-ur",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 800000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2023-07-14",
+        "not_before": "2023-06-15"
+      },
+      "key": "2023-07-offers-public",
+      "note": "First shown in the Wayback snapshot of 20230714064124; the snapshot of 20230615081725 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-11-30",
+          "archive_url": "https://web.archive.org/web/20230714064124/https://creditcards.chase.com/business-credit-cards/ink/business-preferred",
+          "kind": "official-page",
+          "quote": "100,000 bonus points after you spend $8,000 on purchases in the first 3 months after account opening.",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/business-credit-cards/ink/business-preferred"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 100000,
+                    "program": "us/programs/chase-ur",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 800000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 90000,
+                    "program": "us/programs/chase-ur",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 800000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2024-10-05",
+        "not_before": "2024-07-05"
+      },
+      "key": "2024-10-offers-public",
+      "note": "First shown in the Wayback snapshot of 20241005064004; the snapshot of 20240705162308 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-11-30",
+          "archive_url": "https://web.archive.org/web/20241005064004/https://creditcards.chase.com/business-credit-cards/ink/business-preferred",
+          "kind": "official-page",
+          "quote": "90,000 bonus points after you spend $8,000 on purchases in the first 3 months after account opening.",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/business-credit-cards/ink/business-preferred"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 90000,
+                    "program": "us/programs/chase-ur",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 800000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 100000,
+                    "program": "us/programs/chase-ur",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 800000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2025-12-04",
+        "not_before": "2025-10-27"
+      },
+      "key": "2025-12-offers-public",
+      "note": "First shown in the Wayback snapshot of 20251204042254; the snapshot of 20251027143127 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-11-30",
+          "archive_url": "https://web.archive.org/web/20251204042254/https://creditcards.chase.com/business-credit-cards/ink/business-preferred",
+          "kind": "official-page",
+          "quote": "100,000 Bonus Points After You Spend $8,000 On Purchases In The First 3 Months From Account Opening",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/business-credit-cards/ink/business-preferred"
+        }
+      ]
+    }
+  ],
+  "initial": {
+    "effective": "2016-11-14",
+    "sources": [
+      {
+        "accessed": "2026-11-30",
+        "archive_url": "https://web.archive.org/web/20161114174019/https://creditcards.chase.com/credit-cards/small-business/ink-business-preferred",
+        "kind": "official-page",
+        "quote": "$95",
+        "type": "primary",
+        "url": "https://creditcards.chase.com/credit-cards/small-business/ink-business-preferred"
+      },
+      {
+        "accessed": "2026-11-30",
+        "archive_url": "https://web.archive.org/web/20161114174019/https://creditcards.chase.com/credit-cards/small-business/ink-business-preferred",
+        "kind": "official-page",
+        "quote": "No foreign transaction fees",
+        "type": "primary",
+        "url": "https://creditcards.chase.com/credit-cards/small-business/ink-business-preferred"
+      },
+      {
+        "accessed": "2026-11-30",
+        "archive_url": "https://web.archive.org/web/20161114174019/https://creditcards.chase.com/credit-cards/small-business/ink-business-preferred",
+        "kind": "official-page",
+        "quote": "Earn 80,000 Bonus Points",
+        "type": "primary",
+        "url": "https://creditcards.chase.com/credit-cards/small-business/ink-business-preferred"
+      },
+      {
+        "accessed": "2026-11-30",
+        "archive_url": "https://web.archive.org/web/20161114174019/https://creditcards.chase.com/credit-cards/small-business/ink-business-preferred",
+        "kind": "official-page",
+        "quote": "Earn unlimited 1 Point Per $1 spent on all other purchases.",
+        "type": "primary",
+        "url": "https://creditcards.chase.com/credit-cards/small-business/ink-business-preferred"
+      },
+      {
+        "accessed": "2026-11-30",
+        "archive_url": "https://web.archive.org/web/20161114174019/https://creditcards.chase.com/credit-cards/small-business/ink-business-preferred",
+        "kind": "official-page",
+        "quote": "Earn 3 points per $1 on the first $150,000 spent in combined purchases on travel",
+        "type": "primary",
+        "url": "https://creditcards.chase.com/credit-cards/small-business/ink-business-preferred"
+      }
+    ],
+    "state": {
+      "annual_fee": {
+        "amount": 9500,
+        "currency": "USD",
+        "first_year_waived": false,
+        "tax_included": null,
+        "waiver_condition": null
+      },
+      "benefits": null,
+      "business": null,
+      "credits": null,
+      "earn": {
+        "other": {
+          "auto_top_category": false,
+          "cap": null,
+          "category": "other",
+          "channel": "any",
+          "label": "1 point per $1 on all other purchases",
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 1,
+          "rotating": false,
+          "rounding": null
+        },
+        "travel": {
+          "auto_top_category": false,
+          "cap": null,
+          "category": "travel",
+          "channel": "any",
+          "label": "3 points per $1 on travel (first $150,000 combined each account anniversary year)",
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 3,
+          "rotating": false,
+          "rounding": null
+        }
+      },
+      "family": "ink",
+      "fx_fee_bps": 0,
+      "issuer": "us/issuers/chase",
+      "links": {
+        "official": "https://creditcards.chase.com/business-credit-cards/ink/business-preferred",
+        "terms": null
+      },
+      "name": {
+        "en": "Ink Business Preferred"
+      },
+      "network": "visa",
+      "offers": {
+        "public": {
+          "eligibility_text": null,
+          "tiers": [
+            {
+              "months": 3,
+              "rewards": [
+                {
+                  "points": 80000,
+                  "program": "us/programs/chase-ur",
+                  "type": "points"
+                }
+              ],
+              "spend": {
+                "amount": 500000,
+                "currency": "USD"
+              }
+            }
+          ],
+          "via": null
+        }
+      },
+      "predecessor": null,
+      "program": "us/programs/chase-ur",
+      "requires_local_credit_history": null,
+      "segment": "business",
+      "status": "active"
+    }
+  }
+}
