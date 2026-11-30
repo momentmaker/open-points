@@ -62,3 +62,19 @@ test("a rotating bonus is not taken as the card's base rate", () => {
   assert.deepEqual(Object.keys(toCardFacts(extraction, PROGRAM).earn ?? {}), ["other"]);
   assert.equal(toCardFacts(extraction, PROGRAM).earn?.other.points, 1);
 });
+
+test("a rate's spending cap is kept with its period", () => {
+  const extraction = sampleExtraction();
+  extraction.earn = [{ ...extraction.earn[0], category: "travel", cap: { amount_minor: 15_000_000, period: "cardmember-year" } }];
+  assert.deepEqual(toCardFacts(extraction, PROGRAM).earn?.travel.cap, {
+    amount: { amount: 15_000_000, currency: "USD" },
+    period: "cardmember-year",
+  });
+});
+
+test("a rotating bonus is kept as one 'rotating' rate", () => {
+  const extraction = sampleExtraction();
+  const base = { ...extraction.earn[0], category: "other", points: 1, quote: "1% on all other purchases" };
+  extraction.earn = [{ ...base, category: "rotating", points: 5, rotating: true, quote: "5% in rotating categories" }, base];
+  assert.deepEqual(Object.keys(toCardFacts(extraction, PROGRAM).earn ?? {}).sort(), ["other", "rotating"]);
+});

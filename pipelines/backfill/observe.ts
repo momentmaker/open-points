@@ -1,6 +1,6 @@
 import { BudgetExceededError } from "../extract/budget.js";
 import type { ExtractionContext, ExtractionResult } from "../extract/claude.js";
-import { earnKey, toCardFacts, type CardFacts } from "../extract/facts.js";
+import { earnKey, isTrackedRate, toCardFacts, type CardFacts } from "../extract/facts.js";
 import type { ExtractedCard } from "../extract/schema.js";
 import type { Fetcher } from "../fetch/http.js";
 import { htmlToText, looksBlank } from "../text/text.js";
@@ -49,7 +49,7 @@ export function factQuotes(e: ExtractedCard): Map<string, string> {
   put("/annual_fee", e.annual_fee.value, e.annual_fee.quote);
   put("/fx_fee_bps", e.fx_fee_bps.value, e.fx_fee_bps.quote);
   put("/offers/public", e.public_offer.value, e.public_offer.quote);
-  for (const rate of e.earn.filter((r) => !r.rotating)) {
+  for (const rate of e.earn.filter(isTrackedRate)) {
     const path = `/earn/${earnKey(rate.category, rate.channel)}`;
     if (!quotes.has(path)) quotes.set(path, rate.quote);
   }

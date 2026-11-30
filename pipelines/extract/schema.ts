@@ -31,6 +31,13 @@ export function extractedCardSchema(categories: [string, ...string[]]) {
         channel: z.enum(["direct", "portal", "any"]).describe("portal = only when booked through the issuer's travel site"),
         rotating: z.boolean(),
         auto_top_category: z.boolean(),
+        cap: z
+          .object({
+            amount_minor: z.number().int().describe("Most spend the rate applies to, in minor units: $1,500 is 150000"),
+            period: z.enum(["month", "quarter", "year", "cardmember-year"]),
+          })
+          .nullable()
+          .describe("The spending limit the rate applies to, or null if the page states none"),
         quote: z.string(),
       }),
     ),

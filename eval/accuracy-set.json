@@ -39,7 +39,8 @@
         "earn.other": 1,
         "offer.public.points": 60000,
         "offer.public.spend": 400000,
-        "offer.public.months": 3
+        "offer.public.months": 3,
+        "earn.car-rentals-portal": 10
       }
     },
     {
@@ -61,7 +62,8 @@
         "earn.other": 1,
         "offer.public.points": 60000,
         "offer.public.spend": 400000,
-        "offer.public.months": 3
+        "offer.public.months": 3,
+        "earn.car-rentals-portal": 10
       }
     },
     {
@@ -83,7 +85,8 @@
         "offer.public.points": 60000,
         "offer.public.spend": 400000,
         "offer.public.months": 3,
-        "earn.other": 1
+        "earn.other": 1,
+        "earn.car-rentals-portal": 10
       }
     },
     {
@@ -163,7 +166,8 @@
         "earn.other": 1,
         "offer.public.points": 60000,
         "offer.public.spend": 400000,
-        "offer.public.months": 3
+        "offer.public.months": 3,
+        "earn.streaming": 3
       }
     },
     {
@@ -184,7 +188,8 @@
         "earn.other": 1,
         "offer.public.points": 60000,
         "offer.public.spend": 400000,
-        "offer.public.months": 3
+        "offer.public.months": 3,
+        "earn.streaming": 3
       }
     },
     {
@@ -205,7 +210,8 @@
         "earn.other": 1,
         "offer.public.points": 75000,
         "offer.public.spend": 500000,
-        "offer.public.months": 3
+        "offer.public.months": 3,
+        "earn.streaming": 3
       }
     },
     {
@@ -228,7 +234,8 @@
         "earn.other": 1,
         "offer.public.points": null,
         "offer.public.spend": null,
-        "offer.public.months": null
+        "offer.public.months": null,
+        "earn.car-rentals-portal": 10
       }
     },
     {
@@ -251,7 +258,8 @@
         "earn.other": 1,
         "offer.public.points": null,
         "offer.public.spend": null,
-        "offer.public.months": null
+        "offer.public.months": null,
+        "earn.car-rentals-portal": 10
       }
     },
     {
@@ -274,7 +282,8 @@
         "earn.other": 1,
         "offer.public.points": null,
         "offer.public.spend": null,
-        "offer.public.months": null
+        "offer.public.months": null,
+        "earn.car-rentals-portal": 10
       }
     },
     {
@@ -297,7 +306,8 @@
         "earn.other": 1,
         "offer.public.points": null,
         "offer.public.spend": null,
-        "offer.public.months": null
+        "offer.public.months": null,
+        "earn.car-rentals-portal": 10
       }
     },
     {
@@ -320,7 +330,8 @@
         "earn.other": 1,
         "offer.public.points": null,
         "offer.public.spend": null,
-        "offer.public.months": null
+        "offer.public.months": null,
+        "earn.car-rentals-portal": 10
       }
     },
     {
@@ -338,7 +349,10 @@
         "earn.other": 1,
         "offer.public.points": 80000,
         "offer.public.spend": 500000,
-        "offer.public.months": 3
+        "offer.public.months": 3,
+        "earn.shipping": 3,
+        "earn.advertising": 3,
+        "earn.internet-cable-phone": 3
       }
     },
     {
@@ -356,7 +370,10 @@
         "earn.other": 1,
         "offer.public.points": 100000,
         "offer.public.spend": 1500000,
-        "offer.public.months": 3
+        "offer.public.months": 3,
+        "earn.shipping": 3,
+        "earn.advertising": 3,
+        "earn.internet-cable-phone": 3
       }
     },
     {
@@ -374,7 +391,10 @@
         "earn.other": 1,
         "offer.public.points": 100000,
         "offer.public.spend": 1500000,
-        "offer.public.months": 3
+        "offer.public.months": 3,
+        "earn.shipping": 3,
+        "earn.advertising": 3,
+        "earn.internet-cable-phone": 3
       }
     },
     {
@@ -392,7 +412,10 @@
         "earn.other": 1,
         "offer.public.points": 100000,
         "offer.public.spend": 800000,
-        "offer.public.months": 3
+        "offer.public.months": 3,
+        "earn.shipping": 3,
+        "earn.advertising": 3,
+        "earn.internet-cable-phone": 3
       }
     },
     {
@@ -410,7 +433,10 @@
         "earn.other": 1,
         "offer.public.points": 100000,
         "offer.public.spend": 800000,
-        "offer.public.months": 3
+        "offer.public.months": 3,
+        "earn.shipping": 3,
+        "earn.advertising": 3,
+        "earn.internet-cable-phone": 3
       }
     }
   ]

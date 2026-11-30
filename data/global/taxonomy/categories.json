@@ -2,10 +2,28 @@
   "$schema": "https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0/schema/v0/categories.schema.json",
   "id": "global/taxonomy/categories",
   "categories": {
+    "advertising": {
+      "name": {
+        "en": "Online advertising",
+        "ja": "オンライン広告"
+      }
+    },
+    "car-rentals": {
+      "name": {
+        "en": "Car rentals",
+        "ja": "レンタカー"
+      }
+    },
     "dining": {
       "name": {
         "en": "Dining",
         "ja": "飲食"
+      }
+    },
+    "drugstores": {
+      "name": {
+        "en": "Drugstores",
+        "ja": "ドラッグストア"
       }
     },
     "flights": {
@@ -32,10 +50,46 @@
         "ja": "ホテル"
       }
     },
+    "internet-cable-phone": {
+      "name": {
+        "en": "Internet, cable and phone",
+        "ja": "インターネット・ケーブル・電話"
+      }
+    },
+    "office-supplies": {
+      "name": {
+        "en": "Office supply stores",
+        "ja": "事務用品店"
+      }
+    },
     "other": {
       "name": {
         "en": "Everything else",
         "ja": "その他"
+      }
+    },
+    "rotating": {
+      "name": {
+        "en": "Rotating bonus categories",
+        "ja": "四半期ごとのボーナスカテゴリー"
+      }
+    },
+    "shipping": {
+      "name": {
+        "en": "Shipping",
+        "ja": "配送"
+      }
+    },
+    "streaming": {
+      "name": {
+        "en": "Streaming services",
+        "ja": "動画・音楽配信"
+      }
+    },
+    "transit": {
+      "name": {
+        "en": "Transit",
+        "ja": "公共交通機関"
       }
     },
     "travel": {

@@ -8,7 +8,7 @@ export interface EarnState {
   points: number;
   per: Money;
   rounding: null;
-  cap: null;
+  cap: { amount: Money; period: string } | null;
   channel: string;
   rotating: boolean;
   auto_top_category: boolean;
@@ -33,6 +33,10 @@ export function earnKey(category: string, channel: string): string {
   return channel === "portal" ? `${category}-portal` : category;
 }
 
+export function isTrackedRate(rate: { category: string; rotating: boolean }): boolean {
+  return !rate.rotating || rate.category === "rotating";
+}
+
 export function toCardFacts(e: ExtractedCard, programId: string): CardFacts {
   const facts: CardFacts = {};
   if (e.name.value !== null) facts.name = { en: e.name.value };
@@ -47,7 +51,7 @@ export function toCardFacts(e: ExtractedCard, programId: string): CardFacts {
     };
   }
   if (e.fx_fee_bps.value !== null) facts.fx_fee_bps = e.fx_fee_bps.value;
-  const rates = e.earn.filter((rate) => !rate.rotating);
+  const rates = e.earn.filter(isTrackedRate);
   if (rates.length > 0) {
     const earn: Record<string, EarnState> = {};
     for (const rate of rates) {
@@ -59,7 +63,7 @@ export function toCardFacts(e: ExtractedCard, programId: string): CardFacts {
         points: rate.points,
         per: { amount: rate.per_amount_minor, currency: rate.currency },
         rounding: null,
-        cap: null,
+        cap: rate.cap ? { amount: { amount: rate.cap.amount_minor, currency: rate.currency }, period: rate.cap.period } : null,
         channel: rate.channel,
         rotating: rate.rotating,
         auto_top_category: rate.auto_top_category,

@@ -17,6 +17,7 @@ export function sampleExtraction(): ExtractedCard {
         channel: "any",
         rotating: false,
         auto_top_category: false,
+        cap: null,
         quote: "3X points on dining",
       },
     ],

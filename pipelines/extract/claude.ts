@@ -27,8 +27,11 @@ Copy quotes character for character, keeping words such as "points" and the page
 
 Money is in minor units: $95 is 9500, $4,000 is 400000, ¥11,000 is 11000 (yen has no minor unit).
 Earn rates: one entry per rate the page lists. "3X points per $1 on dining" is points 3, per_amount_minor 100, category dining. Use category "other" for the base rate on everything else. Mark channel "portal" only when the rate applies only to bookings through the issuer's travel site.
-Leave out rates whose category is not in the allowed list (for example shipping, streaming or rideshare), and limited-time promotions that end on a stated date. Never file them under "other"; "other" is only the base rate on everything else.
+Leave out rates whose category is not in the allowed list (for example rideshare or attractions), and limited-time promotions that end on a stated date. Never file them under "other"; "other" is only the base rate on everything else.
 Use "travel" only for a rate on travel in general. A rate on airfare is "flights" and a rate on hotels is "hotels"; do not also list it as "travel".
+A rate on several categories ("3X on shipping, advertising and travel", "10x on hotels and car rentals") is one entry per category, each with the same points, channel and cap.
+A rotating quarterly bonus ("5% in bonus categories that change each quarter") is one entry with category "rotating" and rotating true. Do not list that quarter's specific categories as separate rates.
+cap is the most spend the rate applies to when the page states one: "on the first $150,000 spent each account anniversary year" is 15000000 per cardmember-year; "on up to $1,500 each quarter" is 150000 per quarter. Otherwise cap is null.
 Foreign transaction fee: "no foreign transaction fees" is 0; "3% of each transaction" is 300.
 public_offer is the welcome bonus shown to the general public on this page.
 If this is not a page about this card's terms (an error page, a sign-in page, a list of many cards), set is_card_page to false and every value to null.`;
