@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0/schema/v0/carrier.state.schema.json",
+  "type": "object",
+  "required": ["name", "iata", "program"],
+  "properties": {
+    "name": { "$ref": "common.schema.json#/$defs/localizedName" },
+    "iata": { "type": "string", "pattern": "^[A-Z0-9]{2}$" },
+    "program": {
+      "anyOf": [{ "$ref": "common.schema.json#/$defs/id" }, { "$ref": "common.schema.json#/$defs/none" }, { "type": "null" }]
+    }
+  },
+  "additionalProperties": false
+}

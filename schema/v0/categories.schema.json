@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0/schema/v0/categories.schema.json",
+  "type": "object",
+  "required": ["$schema", "id", "categories"],
+  "properties": {
+    "$schema": { "const": "https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0/schema/v0/categories.schema.json" },
+    "id": { "const": "global/taxonomy/categories" },
+    "categories": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": { "$ref": "common.schema.json#/$defs/slug" },
+      "additionalProperties": {
+        "type": "object",
+        "required": ["name"],
+        "properties": { "name": { "$ref": "common.schema.json#/$defs/localizedName" } },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

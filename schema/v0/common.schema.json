@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0/schema/v0/common.schema.json",
+  "$defs": {
+    "id": { "type": "string", "pattern": "^(global|[a-z]{2})(/[a-z0-9][a-z0-9-]*)+$" },
+    "slug": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+    "none": { "const": "none" },
+    "date": { "type": "string", "pattern": "^[0-9]{4}(-[0-9]{2}(-[0-9]{2})?)?$" },
+    "fullDate": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+    "dateSpec": {
+      "anyOf": [
+        { "$ref": "#/$defs/date" },
+        {
+          "type": "object",
+          "required": ["not_before", "not_after"],
+          "properties": {
+            "not_before": { "$ref": "#/$defs/fullDate" },
+            "not_after": { "$ref": "#/$defs/fullDate" }
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "money": {
+      "type": "object",
+      "required": ["amount", "currency"],
+      "properties": {
+        "amount": { "type": "integer" },
+        "currency": { "type": "string", "pattern": "^[A-Z]{3}$" }
+      },
+      "additionalProperties": false
+    },
+    "localizedName": {
+      "type": "object",
+      "required": ["en"],
+      "propertyNames": { "pattern": "^[a-z]{2,3}(-[A-Za-z0-9]+)*$" },
+      "additionalProperties": { "type": "string", "minLength": 1 }
+    },
+    "url": { "type": "string", "format": "uri", "pattern": "^https?://" },
+    "optionalUrl": { "anyOf": [{ "$ref": "#/$defs/url" }, { "type": "null" }] },
+    "source": {
+      "type": "object",
+      "required": ["url", "archive_url", "type", "kind", "accessed", "quote"],
+      "properties": {
+        "url": { "$ref": "#/$defs/url" },
+        "archive_url": { "$ref": "#/$defs/optionalUrl" },
+        "type": { "enum": ["primary", "secondary"] },
+        "kind": {
+          "enum": ["official-page", "terms", "cfpb-agreement", "press-release", "program-announcement", "blog", "forum"]
+        },
+        "accessed": { "$ref": "#/$defs/fullDate" },
+        "quote": { "anyOf": [{ "type": "string", "minLength": 1, "maxLength": 200 }, { "type": "null" }] }
+      },
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": { "properties": { "type": { "const": "secondary" } }, "required": ["type"] },
+          "then": { "properties": { "quote": { "type": "null" }, "kind": { "enum": ["blog", "forum"] } } }
+        },
+        {
+          "if": { "properties": { "type": { "const": "primary" } }, "required": ["type"] },
+          "then": {
+            "properties": {
+              "kind": { "enum": ["official-page", "terms", "cfpb-agreement", "press-release", "program-announcement"] }
+            }
+          }
+        }
+      ]
+    },
+    "sources": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/source" } },
+    "links": {
+      "type": "object",
+      "required": ["official"],
+      "properties": { "official": { "$ref": "#/$defs/optionalUrl" } },
+      "additionalProperties": false
+    }
+  }
+}

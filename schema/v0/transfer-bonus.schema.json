@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0/schema/v0/transfer-bonus.schema.json",
+  "type": "object",
+  "required": ["$schema", "id", "transfer", "percent", "start", "end", "targeted", "sources"],
+  "properties": {
+    "$schema": { "const": "https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0/schema/v0/transfer-bonus.schema.json" },
+    "id": { "$ref": "common.schema.json#/$defs/id" },
+    "transfer": { "$ref": "common.schema.json#/$defs/id" },
+    "percent": { "type": "number", "exclusiveMinimum": 0 },
+    "start": { "$ref": "common.schema.json#/$defs/fullDate" },
+    "end": { "$ref": "common.schema.json#/$defs/fullDate" },
+    "targeted": { "type": "boolean" },
+    "sources": { "$ref": "common.schema.json#/$defs/sources" }
+  },
+  "additionalProperties": false
+}

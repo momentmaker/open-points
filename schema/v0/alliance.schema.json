@@ -1,0 +1,9 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0/schema/v0/alliance.schema.json",
+  "$ref": "timeline.schema.json",
+  "properties": {
+    "$schema": { "const": "https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0/schema/v0/alliance.schema.json" },
+    "initial": { "properties": { "state": { "$ref": "alliance.state.schema.json" } } }
+  }
+}

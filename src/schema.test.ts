@@ -1,0 +1,118 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { kindOfId } from "./kinds.js";
+import { createSchemaValidator, SCHEMA_BASE } from "./schema.js";
+import { airlineProgramState, cardState, event, programState, smallWorld, source, timeline, tl, transferState } from "./test-fixtures.js";
+
+const validator = createSchemaValidator();
+const CARD = "us/cards/test-bank/test-card";
+
+function cardWith(overrides: Record<string, unknown>) {
+  return timeline("card", CARD, cardState(overrides));
+}
+
+function assertRejected(kind: Parameters<typeof validator.validateFile>[0], json: unknown) {
+  assert.notDeepEqual(validator.validateFile(kind, json), [], "expected at least one schema issue");
+}
+
+test("every smallWorld file passes its schema", () => {
+  for (const [id, json] of Object.entries(smallWorld())) {
+    const kind = kindOfId(id);
+    assert.ok(kind, `no kind for ${id}`);
+    assert.deepEqual(validator.validateFile(kind, json), [], id);
+  }
+});
+
+test("a secondary source may not carry a quote", () => {
+  const json = cardWith({});
+  json.initial.sources = [source({ type: "secondary", kind: "blog", quote: "copied text" })];
+  assertRejected("card", json);
+});
+
+test("a secondary source must be a blog or forum", () => {
+  const json = cardWith({});
+  json.initial.sources = [source({ type: "secondary", kind: "official-page", quote: null })];
+  assertRejected("card", json);
+});
+
+test("a secondary blog source without a quote is accepted", () => {
+  const json = cardWith({});
+  json.initial.sources = [source({ type: "secondary", kind: "blog", quote: null })];
+  assert.deepEqual(validator.validateFile("card", json), []);
+});
+
+test("a file must declare its own kind's schema", () => {
+  const json = cardWith({});
+  json.$schema = `${SCHEMA_BASE}program.schema.json`;
+  assertRejected("card", json);
+});
+
+test("a personal card cannot have business terms", () => {
+  assertRejected("card", cardWith({ business: { reports_to_personal_credit: false, personal_guarantee: true, sole_proprietor_ok: true } }));
+});
+
+test("a business card can have business terms", () => {
+  const json = cardWith({
+    segment: "business",
+    business: { reports_to_personal_credit: false, personal_guarantee: true, sole_proprietor_ok: true },
+  });
+  assert.deepEqual(validator.validateFile("card", json), []);
+});
+
+test("an every-n-years credit needs every_years", () => {
+  const credit = {
+    label: "Global Entry",
+    amount: { amount: 12000, currency: "USD" },
+    frequency: "every-n-years",
+    every_years: null,
+    reset: "cardmember",
+    enrollment_required: false,
+    merchants: null,
+  };
+  assertRejected("card", cardWith({ credits: { "global-entry": credit } }));
+  assert.deepEqual(validator.validateFile("card", cardWith({ credits: { "global-entry": { ...credit, every_years: 4 } } })), []);
+});
+
+test("a bank program cannot list bookable partners", () => {
+  const json = timeline("program", "us/programs/test-points", programState({ bookable: { default: "alliance", exclude: null, include: null } }));
+  assertRejected("program", json);
+});
+
+test("an airline program must describe what it can book", () => {
+  const json = timeline("program", "global/programs/xa-miles", airlineProgramState("global/carriers/xa", { bookable: "none" }));
+  assertRejected("program", json);
+});
+
+test("a set change must include from", () => {
+  const json = cardWith({});
+  json.events = [event("fee-up", "2021-01-01", [{ op: "set", path: "/fx_fee_bps", to: 300 }])];
+  assertRejected("card", json);
+});
+
+test("a fee priced per block of points is accepted", () => {
+  const state = transferState("us/programs/test-points", "global/programs/xa-miles", {
+    fee: { per_points: 1000, amount: { amount: 60, currency: "USD" }, cap: { amount: 9900, currency: "USD" } },
+  });
+  assert.deepEqual(validator.validateState("transfer", state), []);
+});
+
+test("a negative annual fee is rejected", () => {
+  const world = smallWorld();
+  tl(world, CARD).initial.state.annual_fee.amount = -1;
+  assertRejected("card", world[CARD]);
+});
+
+test("an earn cap is a limit, \"none\" or null, and nothing else", () => {
+  const withCap = (cap: unknown) => {
+    const state = cardState();
+    state.earn.dining.cap = cap as never;
+    return timeline("card", CARD, state);
+  };
+  assert.deepEqual(validator.validateFile("card", withCap("none")), []);
+  assert.deepEqual(validator.validateFile("card", withCap(null)), []);
+  assertRejected("card", withCap("unknown"));
+});
+
+test("record kinds have no state schema", () => {
+  assert.throws(() => validator.validateState("transfer-bonus", {}), /records, not timelines/);
+});

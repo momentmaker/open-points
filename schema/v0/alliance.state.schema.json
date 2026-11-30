@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0/schema/v0/alliance.state.schema.json",
+  "type": "object",
+  "required": ["name", "members"],
+  "properties": {
+    "name": { "$ref": "common.schema.json#/$defs/localizedName" },
+    "members": {
+      "type": "object",
+      "propertyNames": { "$ref": "common.schema.json#/$defs/slug" },
+      "additionalProperties": { "const": true }
+    }
+  },
+  "additionalProperties": false
+}

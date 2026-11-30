@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0/schema/v0/issuer.state.schema.json",
+  "type": "object",
+  "required": ["name", "parent", "links"],
+  "properties": {
+    "name": { "$ref": "common.schema.json#/$defs/localizedName" },
+    "parent": {
+      "anyOf": [{ "$ref": "common.schema.json#/$defs/id" }, { "$ref": "common.schema.json#/$defs/none" }, { "type": "null" }]
+    },
+    "links": { "$ref": "common.schema.json#/$defs/links" }
+  },
+  "additionalProperties": false
+}

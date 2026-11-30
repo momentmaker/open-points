@@ -1,0 +1,172 @@
+import { SCHEMA_BASE } from "./schema.js";
+
+export type TimelineJson = {
+  $schema: string;
+  id: string;
+  initial: { effective: unknown; state: Record<string, any>; sources: unknown[] };
+  events: unknown[];
+};
+
+export function source(overrides: Record<string, unknown> = {}) {
+  return {
+    url: "https://example.com/card",
+    archive_url: null,
+    type: "primary",
+    kind: "official-page",
+    accessed: "2026-11-30",
+    quote: "Annual fee: $95",
+    ...overrides,
+  };
+}
+
+export function event(key: string, effective: unknown, changes: unknown[], overrides: Record<string, unknown> = {}) {
+  return { key, announced: null, effective, audience: "all", changes, sources: [source()], note: null, ...overrides };
+}
+
+export function timeline(kind: string, id: string, state: Record<string, unknown>, events: unknown[] = []): TimelineJson {
+  return {
+    $schema: `${SCHEMA_BASE}${kind}.schema.json`,
+    id,
+    initial: { effective: "2020-01-01", state, sources: [source()] },
+    events,
+  };
+}
+
+export function cardState(overrides: Record<string, unknown> = {}) {
+  return {
+    name: { en: "Test Card" },
+    issuer: "us/issuers/test-bank",
+    network: "visa",
+    segment: "personal",
+    family: "none",
+    status: "active",
+    predecessor: "none",
+    program: "us/programs/test-points",
+    annual_fee: { amount: 9500, currency: "USD", tax_included: null, first_year_waived: false, waiver_condition: null },
+    fx_fee_bps: 0,
+    earn: {
+      dining: {
+        label: "3x points on dining",
+        category: "dining",
+        points: 3,
+        per: { amount: 100, currency: "USD" },
+        rounding: null,
+        cap: "none",
+        channel: "any",
+        rotating: false,
+        auto_top_category: false,
+      },
+    },
+    credits: null,
+    benefits: null,
+    business: "none",
+    requires_local_credit_history: null,
+    offers: null,
+    links: { official: "https://example.com/card", terms: null },
+    ...overrides,
+  };
+}
+
+export function programState(overrides: Record<string, unknown> = {}) {
+  return {
+    name: { en: "Test Points" },
+    type: "bank",
+    operator: "none",
+    pooling: "own-cards",
+    bookable: "none",
+    links: { official: null },
+    ...overrides,
+  };
+}
+
+export function airlineProgramState(operator: string, overrides: Record<string, unknown> = {}) {
+  return programState({
+    name: { en: "Test Air Miles" },
+    type: "airline",
+    operator,
+    pooling: null,
+    bookable: { default: "alliance", exclude: null, include: null },
+    ...overrides,
+  });
+}
+
+export function transferState(from: string, to: string, overrides: Record<string, unknown> = {}) {
+  return {
+    from,
+    to,
+    ratio: { from: 1, to: 1 },
+    block_bonus: "none",
+    minimum: "none",
+    increment: "none",
+    fee: "none",
+    annual_cap: "none",
+    transfer_time: null,
+    requires_any_card: [],
+    status: "active",
+    ...overrides,
+  };
+}
+
+export function carrierState(iata: string, overrides: Record<string, unknown> = {}) {
+  return { name: { en: `Carrier ${iata}` }, iata, program: "none", ...overrides };
+}
+
+export function allianceState(members: string[]) {
+  return { name: { en: "Test Alliance" }, members: Object.fromEntries(members.map((slug) => [slug, true])) };
+}
+
+export function issuerState(overrides: Record<string, unknown> = {}) {
+  return { name: { en: "Test Bank" }, parent: "none", links: { official: null }, ...overrides };
+}
+
+export function categoriesFile() {
+  return {
+    $schema: `${SCHEMA_BASE}categories.schema.json`,
+    id: "global/taxonomy/categories",
+    categories: { dining: { name: { en: "Dining" } }, other: { name: { en: "Everything else" } } },
+  };
+}
+
+export function smallWorld(): Record<string, unknown> {
+  return {
+    "global/taxonomy/categories": categoriesFile(),
+    "global/carriers/xa": timeline("carrier", "global/carriers/xa", carrierState("XA", { program: "global/programs/xa-miles" })),
+    "global/carriers/xb": timeline("carrier", "global/carriers/xb", carrierState("XB")),
+    "global/carriers/xc": timeline("carrier", "global/carriers/xc", carrierState("XC", { program: "global/programs/xc-miles" })),
+    "global/alliances/test-alliance": timeline("alliance", "global/alliances/test-alliance", allianceState(["xa", "xb"])),
+    "global/programs/xa-miles": timeline("program", "global/programs/xa-miles", airlineProgramState("global/carriers/xa")),
+    "global/programs/xc-miles": timeline("program", "global/programs/xc-miles", airlineProgramState("global/carriers/xc")),
+    "global/programs/hotel-points": timeline(
+      "program",
+      "global/programs/hotel-points",
+      programState({ name: { en: "Hotel Points" }, type: "hotel" }),
+    ),
+    "global/transfers/hotel-points/xa-miles": timeline(
+      "transfer",
+      "global/transfers/hotel-points/xa-miles",
+      transferState("global/programs/hotel-points", "global/programs/xa-miles", {
+        ratio: { from: 3, to: 1 },
+        block_bonus: { every: 60000, bonus: 5000 },
+      }),
+    ),
+    "us/issuers/test-bank": timeline("issuer", "us/issuers/test-bank", issuerState()),
+    "us/programs/test-points": timeline("program", "us/programs/test-points", programState()),
+    "us/transfers/test-points/xa-miles": timeline(
+      "transfer",
+      "us/transfers/test-points/xa-miles",
+      transferState("us/programs/test-points", "global/programs/xa-miles", { minimum: 1000, increment: 1000 }),
+    ),
+    "us/transfers/test-points/hotel-points": timeline(
+      "transfer",
+      "us/transfers/test-points/hotel-points",
+      transferState("us/programs/test-points", "global/programs/hotel-points", { ratio: { from: 1, to: 2 } }),
+    ),
+    "us/cards/test-bank/test-card": timeline("card", "us/cards/test-bank/test-card", cardState()),
+  };
+}
+
+export function tl(world: Record<string, unknown>, id: string): TimelineJson {
+  const found = world[id];
+  if (!found) throw new Error(`smallWorld has no entity "${id}"`);
+  return found as TimelineJson;
+}

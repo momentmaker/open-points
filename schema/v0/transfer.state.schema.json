@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0/schema/v0/transfer.state.schema.json",
+  "type": "object",
+  "required": [
+    "from", "to", "ratio", "block_bonus", "minimum", "increment", "fee", "annual_cap", "transfer_time", "requires_any_card", "status"
+  ],
+  "properties": {
+    "from": { "$ref": "common.schema.json#/$defs/id" },
+    "to": { "$ref": "common.schema.json#/$defs/id" },
+    "ratio": {
+      "type": "object",
+      "required": ["from", "to"],
+      "properties": { "from": { "type": "integer", "minimum": 1 }, "to": { "type": "integer", "minimum": 1 } },
+      "additionalProperties": false
+    },
+    "block_bonus": {
+      "anyOf": [
+        {
+          "type": "object",
+          "required": ["every", "bonus"],
+          "properties": { "every": { "type": "integer", "minimum": 1 }, "bonus": { "type": "integer", "minimum": 1 } },
+          "additionalProperties": false
+        },
+        { "$ref": "common.schema.json#/$defs/none" },
+        { "type": "null" }
+      ]
+    },
+    "minimum": { "$ref": "#/$defs/optionalCount" },
+    "increment": { "$ref": "#/$defs/optionalCount" },
+    "fee": {
+      "anyOf": [
+        { "$ref": "common.schema.json#/$defs/none" },
+        { "type": "null" },
+        {
+          "type": "object",
+          "required": ["per_points", "amount", "cap"],
+          "properties": {
+            "per_points": { "type": "integer", "minimum": 1 },
+            "amount": { "$ref": "common.schema.json#/$defs/money" },
+            "cap": {
+              "anyOf": [{ "$ref": "common.schema.json#/$defs/money" }, { "$ref": "common.schema.json#/$defs/none" }, { "type": "null" }]
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": ["annual"],
+          "properties": { "annual": { "$ref": "common.schema.json#/$defs/money" } },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "annual_cap": { "$ref": "#/$defs/optionalCount" },
+    "transfer_time": {
+      "anyOf": [
+        {
+          "type": "object",
+          "required": ["min_hours", "max_hours"],
+          "properties": { "min_hours": { "type": "integer", "minimum": 0 }, "max_hours": { "type": "integer", "minimum": 0 } },
+          "additionalProperties": false
+        },
+        { "type": "null" }
+      ]
+    },
+    "requires_any_card": {
+      "anyOf": [{ "type": "array", "items": { "$ref": "common.schema.json#/$defs/id" } }, { "type": "null" }]
+    },
+    "status": { "enum": ["active", "ended"] }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "optionalCount": {
+      "anyOf": [{ "type": "integer", "minimum": 1 }, { "$ref": "common.schema.json#/$defs/none" }, { "type": "null" }]
+    }
+  }
+}

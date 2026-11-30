@@ -1,0 +1,199 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0/schema/v0/card.state.schema.json",
+  "type": "object",
+  "required": [
+    "name", "issuer", "network", "segment", "family", "status", "predecessor", "program", "annual_fee",
+    "fx_fee_bps", "earn", "credits", "benefits", "business", "requires_local_credit_history", "offers", "links"
+  ],
+  "properties": {
+    "name": { "$ref": "common.schema.json#/$defs/localizedName" },
+    "issuer": { "$ref": "common.schema.json#/$defs/id" },
+    "network": { "enum": ["visa", "mastercard", "amex", "discover", "jcb", "diners"] },
+    "segment": { "enum": ["personal", "business", "corporate"] },
+    "family": {
+      "anyOf": [{ "$ref": "common.schema.json#/$defs/slug" }, { "$ref": "common.schema.json#/$defs/none" }, { "type": "null" }]
+    },
+    "status": { "enum": ["active", "closed-to-new", "product-change-only", "discontinued"] },
+    "predecessor": {
+      "anyOf": [{ "$ref": "common.schema.json#/$defs/id" }, { "$ref": "common.schema.json#/$defs/none" }, { "type": "null" }]
+    },
+    "program": { "$ref": "common.schema.json#/$defs/id" },
+    "annual_fee": { "anyOf": [{ "$ref": "#/$defs/annualFee" }, { "type": "null" }] },
+    "fx_fee_bps": { "anyOf": [{ "type": "integer", "minimum": 0 }, { "type": "null" }] },
+    "earn": { "anyOf": [{ "$ref": "#/$defs/earnMap" }, { "type": "null" }] },
+    "credits": { "anyOf": [{ "$ref": "#/$defs/creditMap" }, { "type": "null" }] },
+    "benefits": { "anyOf": [{ "$ref": "#/$defs/benefitMap" }, { "type": "null" }] },
+    "business": { "anyOf": [{ "$ref": "#/$defs/business" }, { "$ref": "common.schema.json#/$defs/none" }, { "type": "null" }] },
+    "requires_local_credit_history": { "type": ["boolean", "null"] },
+    "offers": { "anyOf": [{ "$ref": "#/$defs/offerMap" }, { "type": "null" }] },
+    "links": {
+      "type": "object",
+      "required": ["official", "terms"],
+      "properties": {
+        "official": { "$ref": "common.schema.json#/$defs/optionalUrl" },
+        "terms": { "$ref": "common.schema.json#/$defs/optionalUrl" }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": { "properties": { "segment": { "const": "personal" } }, "required": ["segment"] },
+      "then": { "properties": { "business": { "const": "none" } } },
+      "else": { "properties": { "business": { "anyOf": [{ "$ref": "#/$defs/business" }, { "type": "null" }] } } }
+    }
+  ],
+  "$defs": {
+    "annualFee": {
+      "type": "object",
+      "required": ["amount", "currency", "tax_included", "first_year_waived", "waiver_condition"],
+      "properties": {
+        "amount": { "type": "integer", "minimum": 0 },
+        "currency": { "type": "string", "pattern": "^[A-Z]{3}$" },
+        "tax_included": { "type": ["boolean", "null"] },
+        "first_year_waived": { "type": "boolean" },
+        "waiver_condition": { "type": ["string", "null"] }
+      },
+      "additionalProperties": false
+    },
+    "earnMap": {
+      "type": "object",
+      "propertyNames": { "$ref": "common.schema.json#/$defs/slug" },
+      "additionalProperties": { "$ref": "#/$defs/earn" }
+    },
+    "earn": {
+      "type": "object",
+      "required": ["label", "category", "points", "per", "rounding", "cap", "channel", "rotating", "auto_top_category"],
+      "properties": {
+        "label": { "type": "string", "minLength": 1 },
+        "category": { "$ref": "common.schema.json#/$defs/slug" },
+        "points": { "type": "number", "exclusiveMinimum": 0 },
+        "per": { "$ref": "common.schema.json#/$defs/money" },
+        "rounding": { "enum": ["per-transaction", "per-statement", null] },
+        "cap": {
+          "anyOf": [
+            {
+              "type": "object",
+              "required": ["amount", "period"],
+              "properties": {
+                "amount": { "$ref": "common.schema.json#/$defs/money" },
+                "period": { "enum": ["month", "quarter", "year", "cardmember-year"] }
+              },
+              "additionalProperties": false
+            },
+            { "$ref": "common.schema.json#/$defs/none" },
+            { "type": "null" }
+          ]
+        },
+        "channel": { "enum": ["direct", "portal", "any"] },
+        "rotating": { "type": "boolean" },
+        "auto_top_category": { "type": "boolean" }
+      },
+      "additionalProperties": false
+    },
+    "creditMap": {
+      "type": "object",
+      "propertyNames": { "$ref": "common.schema.json#/$defs/slug" },
+      "additionalProperties": { "$ref": "#/$defs/credit" }
+    },
+    "credit": {
+      "type": "object",
+      "required": ["label", "amount", "frequency", "every_years", "reset", "enrollment_required", "merchants"],
+      "properties": {
+        "label": { "type": "string", "minLength": 1 },
+        "amount": { "$ref": "common.schema.json#/$defs/money" },
+        "frequency": { "enum": ["monthly", "quarterly", "semiannual", "annual", "every-n-years"] },
+        "every_years": { "anyOf": [{ "type": "integer", "minimum": 2 }, { "type": "null" }] },
+        "reset": { "enum": ["calendar", "cardmember"] },
+        "enrollment_required": { "type": "boolean" },
+        "merchants": { "anyOf": [{ "type": "array", "items": { "type": "string", "minLength": 1 } }, { "type": "null" }] }
+      },
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": { "properties": { "frequency": { "const": "every-n-years" } }, "required": ["frequency"] },
+          "then": { "properties": { "every_years": { "type": "integer" } } },
+          "else": { "properties": { "every_years": { "type": "null" } } }
+        }
+      ]
+    },
+    "benefitMap": {
+      "type": "object",
+      "propertyNames": { "$ref": "common.schema.json#/$defs/slug" },
+      "additionalProperties": { "$ref": "#/$defs/benefit" }
+    },
+    "benefit": {
+      "type": "object",
+      "required": ["label", "kind", "detail"],
+      "properties": {
+        "label": { "type": "string", "minLength": 1 },
+        "kind": { "enum": ["lounge", "status", "companion-certificate", "free-bag", "insurance", "other"] },
+        "detail": { "type": ["string", "null"] }
+      },
+      "additionalProperties": false
+    },
+    "business": {
+      "type": "object",
+      "required": ["reports_to_personal_credit", "personal_guarantee", "sole_proprietor_ok"],
+      "properties": {
+        "reports_to_personal_credit": { "type": ["boolean", "null"] },
+        "personal_guarantee": { "type": ["boolean", "null"] },
+        "sole_proprietor_ok": { "type": ["boolean", "null"] }
+      },
+      "additionalProperties": false
+    },
+    "offerMap": {
+      "type": "object",
+      "propertyNames": { "enum": ["public", "targeted", "referral", "point-site", "in-branch"] },
+      "additionalProperties": { "$ref": "#/$defs/offer" }
+    },
+    "offer": {
+      "type": "object",
+      "required": ["tiers", "eligibility_text", "via"],
+      "properties": {
+        "tiers": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/tier" } },
+        "eligibility_text": { "type": ["string", "null"] },
+        "via": { "type": ["string", "null"] }
+      },
+      "additionalProperties": false
+    },
+    "tier": {
+      "type": "object",
+      "required": ["spend", "months", "rewards"],
+      "properties": {
+        "spend": { "$ref": "common.schema.json#/$defs/money" },
+        "months": { "type": "integer", "minimum": 1 },
+        "rewards": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/reward" } }
+      },
+      "additionalProperties": false
+    },
+    "reward": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": ["type", "points", "program"],
+          "properties": {
+            "type": { "const": "points" },
+            "points": { "type": "integer", "minimum": 1 },
+            "program": { "$ref": "common.schema.json#/$defs/id" }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": ["type", "amount"],
+          "properties": { "type": { "const": "statement-credit" }, "amount": { "$ref": "common.schema.json#/$defs/money" } },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": ["type", "label"],
+          "properties": { "type": { "const": "certificate" }, "label": { "type": "string", "minLength": 1 } },
+          "additionalProperties": false
+        }
+      ]
+    }
+  }
+}

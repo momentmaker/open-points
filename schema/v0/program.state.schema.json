@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0/schema/v0/program.state.schema.json",
+  "type": "object",
+  "required": ["name", "type", "operator", "pooling", "bookable", "links"],
+  "properties": {
+    "name": { "$ref": "common.schema.json#/$defs/localizedName" },
+    "type": { "enum": ["bank", "airline", "hotel", "retail"] },
+    "operator": { "anyOf": [{ "$ref": "common.schema.json#/$defs/id" }, { "$ref": "common.schema.json#/$defs/none" }] },
+    "pooling": { "enum": ["own-cards", "household", "anyone", "none", null] },
+    "bookable": { "anyOf": [{ "$ref": "#/$defs/bookable" }, { "$ref": "common.schema.json#/$defs/none" }] },
+    "links": { "$ref": "common.schema.json#/$defs/links" }
+  },
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": { "properties": { "type": { "const": "airline" } }, "required": ["type"] },
+      "then": {
+        "properties": {
+          "operator": { "$ref": "common.schema.json#/$defs/id" },
+          "bookable": { "$ref": "#/$defs/bookable" }
+        }
+      },
+      "else": {
+        "properties": {
+          "operator": { "$ref": "common.schema.json#/$defs/none" },
+          "bookable": { "$ref": "common.schema.json#/$defs/none" }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "partners": {
+      "anyOf": [
+        {
+          "type": "object",
+          "propertyNames": { "$ref": "common.schema.json#/$defs/slug" },
+          "additionalProperties": {
+            "type": "object",
+            "required": ["note"],
+            "properties": { "note": { "type": ["string", "null"] } },
+            "additionalProperties": false
+          }
+        },
+        { "type": "null" }
+      ]
+    },
+    "bookable": {
+      "type": "object",
+      "required": ["default", "exclude", "include"],
+      "properties": {
+        "default": { "enum": ["alliance", "none"] },
+        "exclude": { "$ref": "#/$defs/partners" },
+        "include": { "$ref": "#/$defs/partners" }
+      },
+      "additionalProperties": false
+    }
+  }
+}
