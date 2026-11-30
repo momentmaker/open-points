@@ -1,4 +1,308 @@
 {
+  "us/cards/amex/blue-business-plus": {
+    "card": "The Blue Business Plus Credit Card from American Express",
+    "render": true,
+    "urls": [
+      "https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/american-express-blue-business-plus-credit-card-amex/"
+    ],
+    "static": {
+      "name": {
+        "en": "The Blue Business Plus Credit Card from American Express"
+      },
+      "issuer": "us/issuers/amex",
+      "network": "amex",
+      "segment": "business",
+      "family": "blue-business",
+      "status": "active",
+      "predecessor": null,
+      "program": "us/programs/amex-mr",
+      "business": null,
+      "requires_local_credit_history": null,
+      "links": {
+        "official": "https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/american-express-blue-business-plus-credit-card-amex/",
+        "terms": null
+      }
+    }
+  },
+  "us/cards/amex/business-gold": {
+    "card": "American Express Business Gold Card",
+    "render": true,
+    "urls": [
+      "https://www.americanexpress.com/us/small-business/credit-cards/business-gold-rewards/",
+      "https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/american-express-business-gold-card-amex/"
+    ],
+    "static": {
+      "name": {
+        "en": "American Express Business Gold Card"
+      },
+      "issuer": "us/issuers/amex",
+      "network": "amex",
+      "segment": "business",
+      "family": "gold",
+      "status": "active",
+      "predecessor": null,
+      "program": "us/programs/amex-mr",
+      "business": null,
+      "requires_local_credit_history": null,
+      "links": {
+        "official": "https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/american-express-business-gold-card-amex/",
+        "terms": null
+      }
+    }
+  },
+  "us/cards/amex/business-platinum": {
+    "card": "The Business Platinum Card from American Express",
+    "render": true,
+    "urls": [
+      "https://www.americanexpress.com/us/small-business/credit-cards/business-platinum/",
+      "https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/american-express-business-platinum-credit-card-amex/"
+    ],
+    "static": {
+      "name": {
+        "en": "The Business Platinum Card from American Express"
+      },
+      "issuer": "us/issuers/amex",
+      "network": "amex",
+      "segment": "business",
+      "family": "platinum",
+      "status": "active",
+      "predecessor": null,
+      "program": "us/programs/amex-mr",
+      "business": null,
+      "requires_local_credit_history": null,
+      "links": {
+        "official": "https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/american-express-business-platinum-credit-card-amex/",
+        "terms": null
+      }
+    }
+  },
+  "us/cards/amex/gold": {
+    "card": "American Express Gold Card",
+    "render": true,
+    "urls": [
+      "https://www.americanexpress.com/us/credit-cards/card/gold-card/"
+    ],
+    "static": {
+      "name": {
+        "en": "American Express Gold Card"
+      },
+      "issuer": "us/issuers/amex",
+      "network": "amex",
+      "segment": "personal",
+      "family": "gold",
+      "status": "active",
+      "predecessor": null,
+      "program": "us/programs/amex-mr",
+      "business": "none",
+      "requires_local_credit_history": null,
+      "links": {
+        "official": "https://www.americanexpress.com/us/credit-cards/card/gold-card/",
+        "terms": null
+      }
+    }
+  },
+  "us/cards/amex/green": {
+    "card": "American Express Green Card",
+    "render": true,
+    "urls": [
+      "https://www.americanexpress.com/us/credit-cards/card/green/"
+    ],
+    "static": {
+      "name": {
+        "en": "American Express Green Card"
+      },
+      "issuer": "us/issuers/amex",
+      "network": "amex",
+      "segment": "personal",
+      "family": "green",
+      "status": "active",
+      "predecessor": null,
+      "program": "us/programs/amex-mr",
+      "business": "none",
+      "requires_local_credit_history": null,
+      "links": {
+        "official": "https://www.americanexpress.com/us/credit-cards/card/green/",
+        "terms": null
+      }
+    }
+  },
+  "us/cards/amex/platinum": {
+    "card": "The Platinum Card from American Express",
+    "render": true,
+    "urls": [
+      "https://www.americanexpress.com/us/credit-cards/card/platinum/"
+    ],
+    "static": {
+      "name": {
+        "en": "The Platinum Card from American Express"
+      },
+      "issuer": "us/issuers/amex",
+      "network": "amex",
+      "segment": "personal",
+      "family": "platinum",
+      "status": "active",
+      "predecessor": null,
+      "program": "us/programs/amex-mr",
+      "business": "none",
+      "requires_local_credit_history": null,
+      "links": {
+        "official": "https://www.americanexpress.com/us/credit-cards/card/platinum/",
+        "terms": null
+      }
+    }
+  },
+  "us/cards/capital-one/spark-miles": {
+    "card": "Capital One Spark Miles for Business",
+    "render": true,
+    "urls": [
+      "https://www.capitalone.com/small-business/credit-cards/spark-miles/"
+    ],
+    "static": {
+      "name": {
+        "en": "Capital One Spark Miles for Business"
+      },
+      "issuer": "us/issuers/capital-one",
+      "network": "visa",
+      "segment": "business",
+      "family": "spark",
+      "status": "active",
+      "predecessor": null,
+      "program": "us/programs/capital-one-miles",
+      "business": null,
+      "requires_local_credit_history": null,
+      "links": {
+        "official": "https://www.capitalone.com/small-business/credit-cards/spark-miles/",
+        "terms": null
+      }
+    }
+  },
+  "us/cards/capital-one/spark-miles-select": {
+    "card": "Capital One Spark Miles Select for Business",
+    "render": true,
+    "urls": [
+      "https://www.capitalone.com/small-business/credit-cards/spark-miles-select/"
+    ],
+    "static": {
+      "name": {
+        "en": "Capital One Spark Miles Select for Business"
+      },
+      "issuer": "us/issuers/capital-one",
+      "network": "visa",
+      "segment": "business",
+      "family": "spark",
+      "status": "active",
+      "predecessor": null,
+      "program": "us/programs/capital-one-miles",
+      "business": null,
+      "requires_local_credit_history": null,
+      "links": {
+        "official": "https://www.capitalone.com/small-business/credit-cards/spark-miles-select/",
+        "terms": null
+      }
+    }
+  },
+  "us/cards/capital-one/venture": {
+    "card": "Capital One Venture Rewards Credit Card",
+    "render": true,
+    "urls": [
+      "https://www.capitalone.com/credit-cards/venture-rewards/",
+      "https://www.capitalone.com/credit-cards/venture/"
+    ],
+    "static": {
+      "name": {
+        "en": "Capital One Venture Rewards Credit Card"
+      },
+      "issuer": "us/issuers/capital-one",
+      "network": "visa",
+      "segment": "personal",
+      "family": "venture",
+      "status": "active",
+      "predecessor": null,
+      "program": "us/programs/capital-one-miles",
+      "business": "none",
+      "requires_local_credit_history": null,
+      "links": {
+        "official": "https://www.capitalone.com/credit-cards/venture/",
+        "terms": null
+      }
+    }
+  },
+  "us/cards/capital-one/venture-x": {
+    "card": "Capital One Venture X Rewards Credit Card",
+    "render": true,
+    "urls": [
+      "https://www.capitalone.com/credit-cards/venture-x/"
+    ],
+    "static": {
+      "name": {
+        "en": "Capital One Venture X Rewards Credit Card"
+      },
+      "issuer": "us/issuers/capital-one",
+      "network": "visa",
+      "segment": "personal",
+      "family": "venture",
+      "status": "active",
+      "predecessor": null,
+      "program": "us/programs/capital-one-miles",
+      "business": "none",
+      "requires_local_credit_history": null,
+      "links": {
+        "official": "https://www.capitalone.com/credit-cards/venture-x/",
+        "terms": null
+      }
+    }
+  },
+  "us/cards/capital-one/venture-x-business": {
+    "card": "Capital One Venture X Business",
+    "render": true,
+    "urls": [
+      "https://www.capitalone.com/small-business/credit-cards/venture-x-business/"
+    ],
+    "static": {
+      "name": {
+        "en": "Capital One Venture X Business"
+      },
+      "issuer": "us/issuers/capital-one",
+      "network": "visa",
+      "segment": "business",
+      "family": "venture",
+      "status": "active",
+      "predecessor": null,
+      "program": "us/programs/capital-one-miles",
+      "business": null,
+      "requires_local_credit_history": null,
+      "links": {
+        "official": "https://www.capitalone.com/small-business/credit-cards/venture-x-business/",
+        "terms": null
+      }
+    }
+  },
+  "us/cards/capital-one/ventureone": {
+    "card": "Capital One VentureOne Rewards Credit Card",
+    "render": true,
+    "urls": [
+      "https://www.capitalone.com/credit-cards/venture-one-rewards/",
+      "https://www.capitalone.com/credit-cards/ventureone/"
+    ],
+    "static": {
+      "name": {
+        "en": "Capital One VentureOne Rewards Credit Card"
+      },
+      "issuer": "us/issuers/capital-one",
+      "network": "visa",
+      "segment": "personal",
+      "family": "venture",
+      "status": "active",
+      "predecessor": null,
+      "program": "us/programs/capital-one-miles",
+      "business": "none",
+      "requires_local_credit_history": null,
+      "links": {
+        "official": "https://www.capitalone.com/credit-cards/ventureone/",
+        "terms": null
+      }
+    }
+  },
   "us/cards/chase/freedom-flex": {
     "card": "Chase Freedom Flex",
     "urls": [
