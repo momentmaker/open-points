@@ -1,4 +1,131 @@
 {
+  "us/cards/chase/freedom-flex": {
+    "card": "Chase Freedom Flex",
+    "urls": [
+      "https://creditcards.chase.com/cash-back-credit-cards/freedom/flex"
+    ],
+    "static": {
+      "name": {
+        "en": "Chase Freedom Flex"
+      },
+      "issuer": "us/issuers/chase",
+      "network": "mastercard",
+      "segment": "personal",
+      "family": "freedom",
+      "status": "active",
+      "predecessor": null,
+      "program": "us/programs/chase-ur",
+      "business": "none",
+      "requires_local_credit_history": null,
+      "links": {
+        "official": "https://creditcards.chase.com/cash-back-credit-cards/freedom/flex",
+        "terms": null
+      }
+    }
+  },
+  "us/cards/chase/freedom-unlimited": {
+    "card": "Chase Freedom Unlimited",
+    "urls": [
+      "https://creditcards.chase.com/credit-cards/chase-freedom-unlimited",
+      "https://creditcards.chase.com/cash-back-credit-cards/chase-freedom-unlimited",
+      "https://creditcards.chase.com/cash-back-credit-cards/freedom/unlimited"
+    ],
+    "static": {
+      "name": {
+        "en": "Chase Freedom Unlimited"
+      },
+      "issuer": "us/issuers/chase",
+      "network": "visa",
+      "segment": "personal",
+      "family": "freedom",
+      "status": "active",
+      "predecessor": "none",
+      "program": "us/programs/chase-ur",
+      "business": "none",
+      "requires_local_credit_history": null,
+      "links": {
+        "official": "https://creditcards.chase.com/cash-back-credit-cards/freedom/unlimited",
+        "terms": null
+      }
+    }
+  },
+  "us/cards/chase/ink-business-cash": {
+    "card": "Ink Business Cash",
+    "urls": [
+      "https://creditcards.chase.com/credit-cards/small-business/ink-cash",
+      "https://creditcards.chase.com/small-business-credit-cards/ink-cash",
+      "https://creditcards.chase.com/business-credit-cards/ink/cash"
+    ],
+    "static": {
+      "name": {
+        "en": "Ink Business Cash"
+      },
+      "issuer": "us/issuers/chase",
+      "network": "visa",
+      "segment": "business",
+      "family": "ink",
+      "status": "active",
+      "predecessor": "none",
+      "program": "us/programs/chase-ur",
+      "business": null,
+      "requires_local_credit_history": null,
+      "links": {
+        "official": "https://creditcards.chase.com/business-credit-cards/ink/cash",
+        "terms": null
+      }
+    }
+  },
+  "us/cards/chase/ink-business-preferred": {
+    "card": "Ink Business Preferred",
+    "urls": [
+      "https://creditcards.chase.com/credit-cards/small-business/ink-business-preferred",
+      "https://creditcards.chase.com/small-business-credit-cards/ink-business-preferred",
+      "https://creditcards.chase.com/business-credit-cards/ink/business-preferred"
+    ],
+    "static": {
+      "name": {
+        "en": "Ink Business Preferred"
+      },
+      "issuer": "us/issuers/chase",
+      "network": "visa",
+      "segment": "business",
+      "family": "ink",
+      "status": "active",
+      "predecessor": null,
+      "program": "us/programs/chase-ur",
+      "business": null,
+      "requires_local_credit_history": null,
+      "links": {
+        "official": "https://creditcards.chase.com/business-credit-cards/ink/business-preferred",
+        "terms": null
+      }
+    }
+  },
+  "us/cards/chase/ink-business-unlimited": {
+    "card": "Ink Business Unlimited",
+    "urls": [
+      "https://creditcards.chase.com/small-business-credit-cards/ink-unlimited",
+      "https://creditcards.chase.com/business-credit-cards/ink/unlimited"
+    ],
+    "static": {
+      "name": {
+        "en": "Ink Business Unlimited"
+      },
+      "issuer": "us/issuers/chase",
+      "network": "visa",
+      "segment": "business",
+      "family": "ink",
+      "status": "active",
+      "predecessor": "none",
+      "program": "us/programs/chase-ur",
+      "business": null,
+      "requires_local_credit_history": null,
+      "links": {
+        "official": "https://creditcards.chase.com/business-credit-cards/ink/unlimited",
+        "terms": null
+      }
+    }
+  },
   "us/cards/chase/sapphire-preferred": {
     "card": "Chase Sapphire Preferred",
     "urls": [
