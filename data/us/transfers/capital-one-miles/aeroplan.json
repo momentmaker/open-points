@@ -1,0 +1,42 @@
+{
+  "$schema": "https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0/schema/v0/transfer.schema.json",
+  "id": "us/transfers/capital-one-miles/aeroplan",
+  "events": [],
+  "initial": {
+    "effective": "2026-11-30",
+    "sources": [
+      {
+        "accessed": "2026-11-30",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "1 Capital One mile = 1 Aeroplan point",
+        "type": "primary",
+        "url": "https://www.aircanada.com/us/en/aco/home/aeroplan/your-aeroplan/conversion-programs.html"
+      },
+      {
+        "accessed": "2026-11-30",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "you must have at least 1,000 Capital One rewards miles",
+        "type": "primary",
+        "url": "https://www.capitalone.com/learn-grow/money-management/venture-miles-transfer-partnerships/"
+      }
+    ],
+    "state": {
+      "annual_cap": null,
+      "block_bonus": null,
+      "fee": null,
+      "from": "us/programs/capital-one-miles",
+      "increment": null,
+      "minimum": 1000,
+      "ratio": {
+        "from": 1,
+        "to": 1
+      },
+      "requires_any_card": null,
+      "status": "active",
+      "to": "global/programs/aeroplan",
+      "transfer_time": null
+    }
+  }
+}

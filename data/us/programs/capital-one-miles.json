@@ -1,0 +1,30 @@
+{
+  "$schema": "https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0/schema/v0/program.schema.json",
+  "id": "us/programs/capital-one-miles",
+  "events": [],
+  "initial": {
+    "effective": "2026-11-30",
+    "sources": [
+      {
+        "accessed": "2026-11-30",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "Capital One miles transfer partners include select hotels and airlines, with most converting at a 1:1 ratio.",
+        "type": "primary",
+        "url": "https://www.capitalone.com/learn-grow/money-management/venture-miles-transfer-partnerships/"
+      }
+    ],
+    "state": {
+      "bookable": "none",
+      "links": {
+        "official": "https://www.capitalone.com/learn-grow/money-management/venture-miles-transfer-partnerships/"
+      },
+      "name": {
+        "en": "Capital One Miles"
+      },
+      "operator": "none",
+      "pooling": null,
+      "type": "bank"
+    }
+  }
+}
