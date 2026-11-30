@@ -50,3 +50,12 @@ test("listSnapshots fails loudly when the CDX query fails", async () => {
   const fetcher = { get: async (url: string) => ({ url, status: 503, fetchedAt: "", body: "" }) };
   await assert.rejects(listSnapshots(fetcher, PAGE), /CDX query failed \(503\)/);
 });
+
+test("cdxUrl can bound the query to a day so the cached answer refreshes", () => {
+  assert.equal(new URL(cdxUrl(PAGE, "20261130")).searchParams.get("to"), "20261130");
+  assert.equal(new URL(cdxUrl(PAGE)).searchParams.has("to"), false);
+});
+
+test("a CDX answer that isn't JSON fails with a clear message", () => {
+  assert.throws(() => parseCdx("<html>Too many requests</html>"), /CDX response is not JSON/);
+});

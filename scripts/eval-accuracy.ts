@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { meetsThreshold, scoreCase, summarize, THRESHOLD, type Expected, type Score } from "../pipelines/eval/accuracy.js";
 import { runCases } from "../pipelines/eval/run.js";
+import { numberFlag } from "../pipelines/cli/args.js";
 import { Budget } from "../pipelines/extract/budget.js";
 import { ClaudeExtractor } from "../pipelines/extract/claude.js";
 import { flattenFacts, toCardFacts } from "../pipelines/extract/facts.js";
@@ -21,8 +22,7 @@ interface AccuracyCase {
 }
 
 const root = join(import.meta.dirname, "..");
-const maxUsdFlag = process.argv.indexOf("--max-usd");
-const maxUsd = maxUsdFlag >= 0 ? Number(process.argv[maxUsdFlag + 1]) : 5;
+const maxUsd = numberFlag(process.argv, "max-usd", 5);
 if (!Number.isFinite(maxUsd) || maxUsd <= 0) {
   console.error("--max-usd must be a positive number of dollars");
   process.exit(1);
@@ -47,13 +47,13 @@ const run = await runCases(cases, async (c) => {
   const response = await fetcher.get(snapshotUrl({ timestamp: c.timestamp, original: c.page }));
   const text = response.status === 200 ? htmlToText(response.body) : "";
   if (looksBlank(text)) throw new Error(`snapshot is blank or unavailable (status ${response.status}); replace this case`);
-  const { extracted, dropped } = await extractor.extract(text, {
+  const { extracted, dropped, rejected } = await extractor.extract(text, {
     cardName: c.card,
     pageUrl: c.page,
     snapshotDate: snapshotDate(c),
     categories,
   });
-  return { score: scoreCase(c.expected, flattenFacts(toCardFacts(extracted, c.program))), dropped };
+  return { score: scoreCase(c.expected, flattenFacts(toCardFacts(extracted, c.program))), dropped, rejected };
 });
 
 const scores: Score[] = [];
@@ -67,6 +67,7 @@ for (const outcome of run.outcomes) {
   const dropped = outcome.dropped?.length ? ` (dropped unquoted: ${outcome.dropped.join(", ")})` : "";
   console.log(`${outcome.id}: ${status}${dropped}`);
   for (const mistake of outcome.score.mistakes) console.log(`  - ${mistake}`);
+  for (const r of outcome.rejected ?? []) console.log(`  rejected ${r.field}: ${JSON.stringify(r.quote)}`);
 }
 const failed = scores.length < cases.length;
 if (run.stoppedByBudget) console.log(`\nStopped at the $${maxUsd} cap after ${run.outcomes.length} of ${cases.length} cases.`);

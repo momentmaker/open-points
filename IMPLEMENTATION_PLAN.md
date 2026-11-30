@@ -12,12 +12,18 @@ Spec: `docs/superpowers/specs/2026-11-29-open-points-v1-design.md`
 **Goal**: Format fixes, fetch layer, Wayback, page text, Claude extractor, accuracy set and runner.
 **Success Criteria**: All tests pass; `npm run eval:accuracy` meets precision ≥ 0.98 and recall ≥ 0.80 on the hand-verified set.
 **Tests**: fetch, wayback, text, verify, facts, budget, extractor (stubbed client), accuracy scoring. Details in `docs/superpowers/plans/2026-11-29-open-points-extraction.md`.
+**Status**: Complete (gate met 2026-11-30; the accuracy set still needs a human review)
+
+## Stage 2b: Wayback backfill
+**Goal**: URL discovery, observations, change detection, bisect, assembly, evidence and PRs, one card at a time.
+**Success Criteria**: A dry run for the Sapphire Reserve reproduces $450 → $550 (January 2020) → $795 (June 2025) for new applicants, and its file passes `npm run validate`.
+**Tests**: observe, changes, bisect, assemble, evidence, pr, targets. Details in `docs/superpowers/plans/2026-11-30-open-points-backfill.md`.
 **Status**: In Progress
 
-## Stage 2b: Backfill
-**Goal**: Bisect, leads, CFPB agreements, timeline assembly, backfill CLI, PRs.
-**Success Criteria**: Flagship cards reproduce known histories (e.g. Sapphire Reserve $450 → $550 → $795).
-**Tests**: bisect, assembly, dry-run PRs.
+## Stage 2c: Leads and agreements
+**Goal**: Blog leads, CFPB card agreements, existing-cardholder events, issuers whose archived pages are JavaScript-only.
+**Success Criteria**: Amex Platinum history with sourced events; Sapphire Reserve existing-cardholder fee dates.
+**Tests**: To be planned.
 **Status**: Not Started
 
 ## Stage 3: Watcher + feeds

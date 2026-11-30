@@ -99,3 +99,9 @@ test("a name quote must contain the name", () => {
   extraction.name = { value: "Chase Sapphire Preferred", quote: "Chase Sapphire Reserve" };
   assert.equal(verifyQuotes(extraction, PAGE).extracted.name.value, null);
 });
+
+test("a rejected value keeps the quote that failed, for debugging", () => {
+  const extraction = sampleExtraction();
+  extraction.annual_fee.quote = "Annual Fee";
+  assert.deepEqual(verifyQuotes(extraction, PAGE).rejected, [{ field: "annual_fee", quote: "Annual Fee" }]);
+});
