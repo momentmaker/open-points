@@ -14,14 +14,17 @@ function recorder(answers: Record<string, string> = {}) {
 
 test("a PR is opened from a branch named after the card", async () => {
   const { run, calls } = recorder({
+    "git diff --cached --name-only": "data/us/cards/chase/sapphire-reserve.json\n",
     "gh pr create --base main --head backfill/us-cards-chase-sapphire-reserve --title backfill: us/cards/chase/sapphire-reserve --body-file /tmp/b.md":
       "https://github.com/momentmaker/open-points/pull/7\n",
   });
   const url = await openPullRequest(run, { id: "us/cards/chase/sapphire-reserve", file: "data/us/cards/chase/sapphire-reserve.json", bodyFile: "/tmp/b.md" });
   assert.equal(url, "https://github.com/momentmaker/open-points/pull/7");
   assert.deepEqual(calls, [
+    "git branch --list backfill/us-cards-chase-sapphire-reserve",
     "git switch -c backfill/us-cards-chase-sapphire-reserve",
     "git add data/us/cards/chase/sapphire-reserve.json",
+    "git diff --cached --name-only",
     "git commit -m backfill: us/cards/chase/sapphire-reserve",
     "git push -u origin backfill/us-cards-chase-sapphire-reserve",
     "gh pr create --base main --head backfill/us-cards-chase-sapphire-reserve --title backfill: us/cards/chase/sapphire-reserve --body-file /tmp/b.md",
@@ -40,4 +43,31 @@ test("a PR run refuses to start from a dirty tree or another branch", async () =
 
 test("branch names replace path separators", () => {
   assert.equal(branchFor("jp/cards/saison/amex-platinum"), "backfill/jp-cards-saison-amex-platinum");
+});
+
+const OPTS = { id: "us/cards/chase/sapphire-reserve", file: "data/us/cards/chase/sapphire-reserve.json", bodyFile: "/tmp/b.md" };
+
+test("a failed push still returns to main", async () => {
+  const calls: string[] = [];
+  const run: Run = async (command, args) => {
+    const line = [command, ...args].join(" ");
+    calls.push(line);
+    if (line.startsWith("git push")) throw new Error("permission denied");
+    return line === "git diff --cached --name-only" ? OPTS.file : "";
+  };
+  await assert.rejects(openPullRequest(run, OPTS), /permission denied/);
+  assert.equal(calls.at(-1), "git switch main");
+});
+
+test("an unchanged file opens no PR and returns to main", async () => {
+  const { run, calls } = recorder();
+  await assert.rejects(openPullRequest(run, OPTS), /unchanged/);
+  assert.equal(calls.some((c) => c.startsWith("git commit")), false);
+  assert.deepEqual(calls.slice(-2), ["git switch main", "git branch -D backfill/us-cards-chase-sapphire-reserve"]);
+});
+
+test("a leftover branch from an earlier attempt stops the run before anything changes", async () => {
+  const { run, calls } = recorder({ "git branch --list backfill/us-cards-chase-sapphire-reserve": "  backfill/us-cards-chase-sapphire-reserve\n" });
+  await assert.rejects(openPullRequest(run, OPTS), /already exists/);
+  assert.deepEqual(calls, ["git branch --list backfill/us-cards-chase-sapphire-reserve"]);
 });

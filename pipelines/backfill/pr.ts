@@ -19,11 +19,23 @@ export async function openPullRequest(
   const base = opts.base ?? "main";
   const branch = branchFor(opts.id);
   const title = `backfill: ${opts.id}`;
+  if ((await run("git", ["branch", "--list", branch])).trim() !== "") {
+    throw new Error(`Branch ${branch} already exists from an earlier attempt; merge or delete it, then rerun`);
+  }
   await run("git", ["switch", "-c", branch]);
-  await run("git", ["add", opts.file]);
-  await run("git", ["commit", "-m", title]);
-  await run("git", ["push", "-u", "origin", branch]);
-  const url = await run("gh", ["pr", "create", "--base", base, "--head", branch, "--title", title, "--body-file", opts.bodyFile]);
-  await run("git", ["switch", base]);
-  return url.trim();
+  let committed = false;
+  try {
+    await run("git", ["add", opts.file]);
+    if ((await run("git", ["diff", "--cached", "--name-only"])).trim() === "") {
+      throw new Error(`${opts.file} is unchanged from ${base}; there is nothing to open a PR for`);
+    }
+    await run("git", ["commit", "-m", title]);
+    committed = true;
+    await run("git", ["push", "-u", "origin", branch]);
+    const url = await run("gh", ["pr", "create", "--base", base, "--head", branch, "--title", title, "--body-file", opts.bodyFile]);
+    return url.trim();
+  } finally {
+    await run("git", ["switch", base]);
+    if (!committed) await run("git", ["branch", "-D", branch]);
+  }
 }
