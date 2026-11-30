@@ -122,3 +122,14 @@ test("a different card name is a separate extraction", async () => {
   await extractor.extract(PAGE, { ...CTX, cardName: "Chase Sapphire Preferred" });
   assert.equal(requests.length, 2);
 });
+
+test("isStored tells whether a page would be served without an API call", async () => {
+  const { client, requests } = stubClient(OK);
+  const extractor = new ClaudeExtractor(client, new Budget(5), new MemoryExtractionStore());
+  assert.equal(extractor.isStored(PAGE, CTX), false);
+  await extractor.extract(PAGE, CTX);
+  assert.equal(extractor.isStored(PAGE, CTX), true);
+  await extractor.extract(PAGE, CTX);
+  assert.equal(extractor.storeHits, 1);
+  assert.equal(requests.length, 1);
+});

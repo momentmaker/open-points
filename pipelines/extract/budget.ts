@@ -13,10 +13,20 @@ export interface UsageLike {
   cache_read_input_tokens?: number | null;
 }
 
+export interface CostReport {
+  calls: number;
+  inputTokens: number;
+  outputTokens: number;
+  usd: number;
+}
+
 export class BudgetExceededError extends Error {}
 
 export class Budget {
   private spentUsd = 0;
+  private calls = 0;
+  private inputTokens = 0;
+  private outputTokens = 0;
 
   constructor(private readonly maxUsd: number) {}
 
@@ -31,8 +41,15 @@ export class Budget {
       CACHE_WRITE_MULTIPLIER * (usage.cache_creation_input_tokens ?? 0) +
       CACHE_READ_MULTIPLIER * (usage.cache_read_input_tokens ?? 0);
     const cost = (inputTokens * price.input + usage.output_tokens * price.output) / 1_000_000;
+    this.calls += 1;
+    this.inputTokens += usage.input_tokens + (usage.cache_creation_input_tokens ?? 0) + (usage.cache_read_input_tokens ?? 0);
+    this.outputTokens += usage.output_tokens;
     this.spentUsd += cost;
     return cost;
+  }
+
+  report(): CostReport {
+    return { calls: this.calls, inputTokens: this.inputTokens, outputTokens: this.outputTokens, usd: this.spentUsd };
   }
 
   ensureRoom(): void {

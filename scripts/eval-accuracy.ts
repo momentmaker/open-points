@@ -4,6 +4,7 @@ import { join } from "node:path";
 import { meetsThreshold, scoreCase, summarize, THRESHOLD, type Expected, type Score } from "../pipelines/eval/accuracy.js";
 import { runCases } from "../pipelines/eval/run.js";
 import { numberFlag } from "../pipelines/cli/args.js";
+import { appendCostLog, formatCost } from "../pipelines/cost/cost.js";
 import { Budget } from "../pipelines/extract/budget.js";
 import { ClaudeExtractor } from "../pipelines/extract/claude.js";
 import { DiskExtractionStore } from "../pipelines/extract/store.js";
@@ -77,4 +78,12 @@ const summary = summarize(scores);
 console.log(
   `\nprecision ${summary.precision.toFixed(3)} (need ${THRESHOLD.precision}), recall ${summary.recall.toFixed(3)} (need ${THRESHOLD.recall}), spent $${budget.spent.toFixed(2)}`,
 );
+const cost = { ...budget.report(), storeHits: extractor.storeHits };
+console.log(formatCost(cost));
+appendCostLog(join(root, ".cache", "costs.jsonl"), {
+  ...cost,
+  date: new Date().toISOString().slice(0, 10),
+  command: "eval",
+  subject: "accuracy-set",
+});
 if (failed || !meetsThreshold(summary)) process.exit(1);

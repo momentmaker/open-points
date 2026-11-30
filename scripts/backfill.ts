@@ -12,12 +12,14 @@ import { evidenceMarkdown } from "../pipelines/backfill/evidence.js";
 import { SnapshotObserver, type Observation } from "../pipelines/backfill/observe.js";
 import { ensureCleanBase, openPullRequest, type Run } from "../pipelines/backfill/pr.js";
 import { numberFlag } from "../pipelines/cli/args.js";
+import { appendCostLog, averageCallUsd, estimateText, formatCost, readCostLog } from "../pipelines/cost/cost.js";
 import { Budget, BudgetExceededError } from "../pipelines/extract/budget.js";
 import { ClaudeExtractor } from "../pipelines/extract/claude.js";
 import { DiskExtractionStore } from "../pipelines/extract/store.js";
 import { DiskCache } from "../pipelines/fetch/cache.js";
 import { DiskHostClock, PoliteFetcher } from "../pipelines/fetch/http.js";
-import { listSnapshotsForUrls, quarterlySample } from "../pipelines/wayback/wayback.js";
+import { htmlToText, looksBlank } from "../pipelines/text/text.js";
+import { listSnapshotsForUrls, quarterlySample, snapshotDate, snapshotUrl } from "../pipelines/wayback/wayback.js";
 
 function fail(message: string): never {
   console.error(message);
@@ -27,8 +29,9 @@ function fail(message: string): never {
 const root = join(import.meta.dirname, "..");
 const args = process.argv.slice(2);
 const [id] = args;
-if (!id || id.startsWith("--")) fail("Usage: npm run backfill -- <card-id> [--dry-run] [--max-usd N]");
+if (!id || id.startsWith("--")) fail("Usage: npm run backfill -- <card-id> [--estimate | --dry-run] [--max-usd N]");
 const dryRun = args.includes("--dry-run");
+const estimate = args.includes("--estimate");
 const maxUsd = numberFlag(args, "max-usd", 10);
 if (!Number.isFinite(maxUsd) || maxUsd <= 0) fail("--max-usd must be a positive number of dollars");
 
@@ -38,7 +41,7 @@ if (!target) fail(`No backfill target for ${id} in pipelines/backfill/targets.js
 
 const exec = promisify(execFile);
 const run: Run = async (command, commandArgs) => (await exec(command, commandArgs, { cwd: root })).stdout;
-if (!dryRun) await ensureCleanBase(run);
+if (!dryRun && !estimate) await ensureCleanBase(run);
 
 const categories = Object.keys(
   (JSON.parse(readFileSync(join(root, "data", "global", "taxonomy", "categories.json"), "utf-8")) as { categories: object }).categories,
@@ -58,11 +61,32 @@ const observer = new SnapshotObserver({
 const today = new Date().toISOString().slice(0, 10);
 const slug = id.replace(/\//g, "-");
 const outDir = join(cacheDir, "backfill");
+const costLog = join(cacheDir, "costs.jsonl");
+
+function recordCost(): void {
+  const cost = { ...budget.report(), storeHits: extractor.storeHits };
+  console.log(formatCost(cost));
+  appendCostLog(costLog, { ...cost, date: today, command: "backfill", subject: id });
+}
 
 try {
   const all = await listSnapshotsForUrls(fetcher, target.urls, today.replace(/-/g, ""));
   const sample = quarterlySample(all);
   console.log(`${id}: ${all.length} snapshots across ${target.urls.length} URL(s); reading ${sample.length} quarterly samples`);
+
+  if (estimate) {
+    let stored = 0;
+    for (const snapshot of sample) {
+      const response = await fetcher.get(snapshotUrl(snapshot));
+      const text = response.status === 200 ? htmlToText(response.body) : "";
+      const ctx = { cardName: target.card, pageUrl: snapshot.original, snapshotDate: snapshotDate(snapshot), categories };
+      if (looksBlank(text) || extractor.isStored(text, ctx)) stored += 1;
+    }
+    console.log(
+      estimateText({ sampleReads: sample.length, storedReads: stored, perCallUsd: averageCallUsd(readCostLog(costLog)), maxProbesPerChange: 4 }),
+    );
+    process.exit(0);
+  }
 
   const observations: Observation[] = [];
   for (const snapshot of sample) {
@@ -103,9 +127,11 @@ try {
   const bodyFile = join(outDir, `${slug}.md`);
   writeFileSync(bodyFile, evidenceMarkdown(timeline, dated, { snapshots: observations.length, spentUsd: budget.spent }));
   console.log(`Wrote ${file} with ${timeline.events.length} event(s). Evidence: .cache/backfill/${slug}.md. Spent $${budget.spent.toFixed(2)}.`);
+  recordCost();
   if (!dryRun) console.log(`Opened ${await openPullRequest(run, { id, file, bodyFile })}`);
 } catch (error) {
   if (error instanceof BudgetExceededError) {
+    recordCost();
     fail(`${error.message}. Nothing was written. Extractions so far are stored, so a rerun with a higher --max-usd resumes where this one stopped.`);
   }
   throw error;

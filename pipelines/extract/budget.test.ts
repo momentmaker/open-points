@@ -31,3 +31,12 @@ test("ensureRoom stops work once the cap is reached", () => {
   budget.charge("claude-opus-5-5", { input_tokens: 250_000, output_tokens: 0 });
   assert.throws(() => budget.ensureRoom(), BudgetExceededError);
 });
+
+test("the report counts calls, tokens and dollars", () => {
+  const budget = new Budget(10);
+  budget.charge("claude-opus-5-5", { input_tokens: 10_000, output_tokens: 2_000, cache_read_input_tokens: 5_000 });
+  budget.charge("claude-opus-5-5", { input_tokens: 20_000, output_tokens: 1_000 });
+  const report = budget.report();
+  assert.deepEqual([report.calls, report.inputTokens, report.outputTokens], [2, 35_000, 3_000]);
+  assert.equal(report.usd, budget.spent);
+});

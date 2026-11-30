@@ -34,22 +34,35 @@ public_offer is the welcome bonus shown to the general public on this page.
 If this is not a page about this card's terms (an error page, a sign-in page, a list of many cards), set is_card_page to false and every value to null.`;
 
 export class ClaudeExtractor {
+  storeHits = 0;
+
   constructor(
     private readonly client: ParseClient,
     private readonly budget: Budget,
     private readonly store: ExtractionStore = new MemoryExtractionStore(),
   ) {}
 
-  async extract(pageText: string, ctx: ExtractionContext): Promise<ExtractionResult> {
-    const key = extractionKey({
+  isStored(pageText: string, ctx: ExtractionContext): boolean {
+    return this.store.get(this.keyFor(pageText, ctx)) !== null;
+  }
+
+  private keyFor(pageText: string, ctx: ExtractionContext): string {
+    return extractionKey({
       model: EXTRACTION_MODEL,
       prompt: SYSTEM_PROMPT,
       cardName: ctx.cardName,
       categories: ctx.categories,
       pageText,
     });
+  }
+
+  async extract(pageText: string, ctx: ExtractionContext): Promise<ExtractionResult> {
+    const key = this.keyFor(pageText, ctx);
     const stored = this.store.get(key);
-    if (stored) return { ...verifyQuotes(stored, pageText), fromCache: true };
+    if (stored) {
+      this.storeHits += 1;
+      return { ...verifyQuotes(stored, pageText), fromCache: true };
+    }
     this.budget.ensureRoom();
     const format = betaZodOutputFormat(extractedCardSchema(ctx.categories));
     const response = await this.client.beta.messages.create({
