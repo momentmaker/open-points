@@ -147,31 +147,38 @@ Every entity file except transfer bonuses and the category list is a timeline:
 - A partial date is shorthand for a window. `"2020-01"` means `2020-01-01` to `2020-01-31`.
 - **Ordering** uses `not_before`.
 - **`asOf(D)` applies an event only if `not_after` ≤ D**, meaning only changes known to be in effect by D. When D falls inside an event's window, the library still returns the state but marks the affected fields `uncertain`.
+- **Before the initial state:** `asOf(D)` returns `null` (unknown) when D is earlier than the `not_after` of `initial.effective`.
 - Dates are calendar dates with no time zone. They are local to the program.
 
 ### 4.4 Entity state
 
-Money is always `{ "amount": <integer minor units>, "currency": "<ISO 4217>" }`, so JPY amounts have no decimal part. `null` always means unknown. A known zero is written as zero or `false`.
+Money is always `{ "amount": <integer minor units>, "currency": "<ISO 4217>" }`, so JPY amounts have no decimal part.
 
-**issuer:** `name` (a localized map keyed by BCP 47 language tag; `en` is required), `parent` (issuer id or `null`), `links.official`.
+**Unknown vs. none:**
+- `null` always means **unknown**.
+- A known zero is written as `0` or `false`.
+- An optional thing that is known to be **absent** is the string `"none"`, for example `"block_bonus": "none"` or `"predecessor": "none"`.
+- A keyed object that is known to be empty is `{}`. For example `"credits": {}` means the card has no credits, while `"credits": null` means they haven't been recorded yet.
+
+**issuer:** `name` (a localized map keyed by BCP 47 language tag; `en` is required), `parent` (issuer id, `"none"` or `null`), `links.official`.
 
 **program:**
 - `name`
 - `type`: `bank`, `airline`, `hotel` or `retail`
-- `operator`: carrier id for airline programs, else `null`
-- `pooling`: `own-cards`, `household`, `anyone` or `none`
-- `bookable`, airline programs only:
+- `operator`: carrier id for airline programs; `"none"` for other programs
+- `pooling`: `own-cards`, `household`, `anyone`, `none`, or `null` if unknown
+- `bookable`: `"none"` for non-airline programs. For airline programs:
   - `default`: `alliance` or `none`
-  - `exclude`: alliance members the program cannot book, keyed by carrier id
-  - `include`: non-alliance partners it can book, keyed by carrier id
+  - `exclude`: alliance members the program cannot book, keyed by carrier slug (`nh`), each `{ "note": <text or null> }`; `null` if not yet recorded
+  - `include`: non-alliance partners it can book, same shape; `null` if not yet recorded
 - `links.official`
 
 **card:**
 - `name`, `issuer`, `network` (`visa`, `mastercard`, `amex`, `discover`, `jcb` or `diners`)
 - `segment`: `personal`, `business` or `corporate`
-- `family`: a slug linking related cards, for example personal and business versions of the same card
+- `family`: a slug linking related cards, for example personal and business versions of the same card; `"none"` or `null`
 - `status`: `active`, `closed-to-new`, `product-change-only` or `discontinued`
-- `predecessor`: card id or `null`
+- `predecessor`: card id, `"none"` or `null`
 - `program`: the program id the card earns
 - `annual_fee`: money plus
   - `tax_included` (boolean or `null`)
@@ -183,7 +190,7 @@ Money is always `{ "amount": <integer minor units>, "currency": "<ISO 4217>" }`,
   - `category`: an id from `global/taxonomy/categories.json`
   - `points`, plus `per` (money: the spend amount that earns those points)
   - `rounding`: `per-transaction`, `per-statement` or `null`
-  - `cap`: money plus a `period`, or `null`
+  - `cap`: money plus a `period` (`month`, `quarter`, `year` or `cardmember-year`), `"none"` or `null`
   - `channel`: `direct`, `portal` or `any`
   - `rotating`: boolean
   - `auto_top_category`: boolean
@@ -195,13 +202,16 @@ Money is always `{ "amount": <integer minor units>, "currency": "<ISO 4217>" }`,
   - `enrollment_required`: boolean
   - `merchants`: a list of names, or `null`
 - `benefits`, keyed by slug. Each entry has `label`, `kind` (`lounge`, `status`, `companion-certificate`, `free-bag`, `insurance` or `other`) and `detail`.
-- `business`: `null` for personal cards. For business and corporate cards:
+- `business`: `"none"` for personal cards. For business and corporate cards:
   - `reports_to_personal_credit` (boolean or `null`)
   - `personal_guarantee` (boolean or `null`)
   - `sole_proprietor_ok` (boolean or `null`)
 - `requires_local_credit_history`: boolean or `null`
 - `offers`, keyed by channel (`public`, `targeted`, `referral`, `point-site`, `in-branch`). Each offer has:
-  - `tiers`: a list ordered by tier number. Each tier has a spend amount (money), `months`, and `rewards`. Each reward has a `type` (`points`, `statement-credit` or `certificate`), an `amount`, and a `program` when the type is `points`.
+  - `tiers`: a list ordered by tier number. Each tier has a spend amount (money), `months`, and `rewards`. A reward is one of:
+    - `{ "type": "points", "points": <int>, "program": <program id> }`
+    - `{ "type": "statement-credit", "amount": <money> }`
+    - `{ "type": "certificate", "label": <text> }`
   - `eligibility_text`: the issuer's wording, or `null`
   - `via`: the point site's name for `point-site` offers, else `null`
 
@@ -211,26 +221,26 @@ Money is always `{ "amount": <integer minor units>, "currency": "<ISO 4217>" }`,
 **transfer:** one file per route, in `<country>/transfers/<from-program>/<to-program>.json`. Routes with different card requirements get a suffix: `citi-ty/jetblue--basic.json`.
 - `from`, `to`: program ids
 - `ratio`: `{ "from": <int>, "to": <int> }`
-- `block_bonus`: `{ "every": <int>, "bonus": <int> }` or `null` (Marriott: 5,000 bonus miles per 60,000 points)
-- `minimum`, `increment`: integers or `null`
+- `block_bonus`: `{ "every": <int>, "bonus": <int> }`, `"none"` or `null` (Marriott: 5,000 bonus miles per 60,000 points)
+- `minimum`, `increment`: integers, `"none"` or `null`
 - `fee`, one of:
-  - `null`
-  - `{ "per_point": <money>, "cap": <money or null> }`
+  - `"none"` (free) or `null` (unknown)
+  - `{ "per_points": <int>, "amount": <money>, "cap": <money or null> }` (Amex's US airline fee is 60 cents per 1,000 points, capped at $99; a per-point fee is smaller than one cent, so it is priced per block of points)
   - `{ "annual": <money> }` (Japanese conversion courses)
-- `annual_cap`: integer points or `null`
+- `annual_cap`: integer points, `"none"` or `null`
 - `transfer_time`: `{ "min_hours": <int>, "max_hours": <int> }` or `null`
-- `requires_any_card`: a list of card ids, or `null`
+- `requires_any_card`: a list of card ids. `[]` means no card is required; `null` means unknown
 - `status`: `active` or `ended`
 
 Multi-hop routes, such as Japanese point-site chains, are separate transfers that chain together. When a route closes, the relevant hop gets `status: ended`.
 
-**carrier:** `name`, `iata`, `program` (program id or `null`).
+**carrier:** `name`, `iata`, `program` (program id, `"none"` or `null`).
 
-**alliance:** `name`, and `members` keyed by carrier id. Joining an alliance is an `add` operation; leaving is a `remove`.
+**alliance:** `name`, and `members` keyed by carrier slug (`"nh": true`). Joining an alliance is an `add` operation; leaving is a `remove`.
 
 **transfer-bonus** (a plain dated record, not a timeline): `transfer` (transfer id), `percent`, `start`, `end`, `targeted`, `sources`.
 
-**taxonomy/categories.json:** a flat list of category ids with English and Japanese labels. Changes to it follow the schema versioning rules.
+**taxonomy/categories.json:** an object keyed by category slug, each with a localized `name`. Changes to it follow the schema versioning rules.
 
 ### 4.5 Scope rule
 
@@ -243,7 +253,7 @@ A card is in scope if there is a path from its `program` to any program with `ty
   "url": "https://…",
   "archive_url": "https://web.archive.org/web/…",
   "type": "primary",
-  "kind": "issuer-page",
+  "kind": "official-page",
   "accessed": "2026-12-01",
   "quote": "Annual fee: $550"
 }
@@ -251,7 +261,7 @@ A card is in scope if there is a path from its `program` to any program with `ty
 
 - `type`: `primary` or `secondary`.
 - `kind`:
-  - primary: `issuer-page`, `terms`, `cfpb-agreement`, `press-release`, `program-announcement`
+  - primary: `official-page` (an issuer's, program's, airline's or alliance's own page), `terms`, `cfpb-agreement`, `press-release`, `program-announcement`
   - secondary: `blog`, `forum`
 - `quote`: a short supporting excerpt (at most 200 characters). Allowed only on primary sources. Secondary sources are cited by URL only.
 - **Conflicting sources:** keep all of them on the event and explain the chosen value in `note`.
