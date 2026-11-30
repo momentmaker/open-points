@@ -2,6 +2,7 @@ import Anthropic from "@anthropic-ai/sdk";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { meetsThreshold, scoreCase, summarize, THRESHOLD, type Expected, type Score } from "../pipelines/eval/accuracy.js";
+import { runCases } from "../pipelines/eval/run.js";
 import { Budget } from "../pipelines/extract/budget.js";
 import { ClaudeExtractor } from "../pipelines/extract/claude.js";
 import { flattenFacts, toCardFacts } from "../pipelines/extract/facts.js";
@@ -39,29 +40,33 @@ const categories = Object.keys(
 const fetcher = new PoliteFetcher({ cache: new DiskCache(join(root, ".cache", "fetch")) });
 const budget = new Budget(maxUsd);
 const extractor = new ClaudeExtractor(new Anthropic(), budget);
-const scores: Score[] = [];
-let failed = false;
-
-for (const c of cases) {
+const run = await runCases(cases, async (c) => {
   const response = await fetcher.get(snapshotUrl({ timestamp: c.timestamp, original: c.page }));
   const text = response.status === 200 ? htmlToText(response.body) : "";
-  if (looksBlank(text)) {
-    console.error(`${c.id}: snapshot is blank or unavailable (status ${response.status}); replace this case`);
-    failed = true;
-    continue;
-  }
+  if (looksBlank(text)) throw new Error(`snapshot is blank or unavailable (status ${response.status}); replace this case`);
   const { extracted, dropped } = await extractor.extract(text, {
     cardName: c.card,
     pageUrl: c.page,
     snapshotDate: snapshotDate(c),
     categories,
   });
-  const score = scoreCase(c.expected, flattenFacts(toCardFacts(extracted, c.program)));
-  scores.push(score);
-  const status = score.mistakes.length === 0 ? "ok" : `${score.mistakes.length} issue(s)`;
-  console.log(`${c.id}: ${status}${dropped.length ? ` (dropped unquoted: ${dropped.join(", ")})` : ""}`);
-  for (const mistake of score.mistakes) console.log(`  - ${mistake}`);
+  return { score: scoreCase(c.expected, flattenFacts(toCardFacts(extracted, c.program))), dropped };
+});
+
+const scores: Score[] = [];
+for (const outcome of run.outcomes) {
+  if (!outcome.score) {
+    console.log(`${outcome.id}: FAILED (${outcome.error})`);
+    continue;
+  }
+  scores.push(outcome.score);
+  const status = outcome.score.mistakes.length === 0 ? "ok" : `${outcome.score.mistakes.length} issue(s)`;
+  const dropped = outcome.dropped?.length ? ` (dropped unquoted: ${outcome.dropped.join(", ")})` : "";
+  console.log(`${outcome.id}: ${status}${dropped}`);
+  for (const mistake of outcome.score.mistakes) console.log(`  - ${mistake}`);
 }
+const failed = scores.length < cases.length;
+if (run.stoppedByBudget) console.log(`\nStopped at the $${maxUsd} cap after ${run.outcomes.length} of ${cases.length} cases.`);
 
 const summary = summarize(scores);
 console.log(
