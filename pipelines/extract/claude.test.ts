@@ -18,7 +18,7 @@ function stubClient(response: Record<string, unknown>) {
   const client = {
     beta: {
       messages: {
-        parse: async (params: Record<string, unknown>) => {
+        create: async (params: Record<string, unknown>) => {
           requests.push(params);
           return response;
         },
@@ -32,7 +32,7 @@ const OK = {
   model: EXTRACTION_MODEL,
   stop_reason: "end_turn",
   usage: { input_tokens: 10_000, output_tokens: 1_000 },
-  parsed_output: sampleExtraction(),
+  content: [{ type: "text", text: JSON.stringify(sampleExtraction()) }],
 };
 
 test("the request uses Opus 5.5, medium effort and server-side fallbacks", async () => {
@@ -54,7 +54,7 @@ test("the page text and context reach the model", async () => {
 });
 
 test("extracted values are quote-verified and the call is charged", async () => {
-  const response = { ...OK, parsed_output: { ...sampleExtraction(), fx_fee_bps: { value: 300, quote: "3% foreign fee" } } };
+  const response = { ...OK, content: [{ type: "text", text: JSON.stringify({ ...sampleExtraction(), fx_fee_bps: { value: 300, quote: "3% foreign fee" } }) }] };
   const { client } = stubClient(response);
   const budget = new Budget(5);
   const { extracted, dropped } = await new ClaudeExtractor(client, budget).extract(PAGE, CTX);
@@ -64,12 +64,12 @@ test("extracted values are quote-verified and the call is charged", async () => 
 });
 
 test("a refusal is an error, not an empty extraction", async () => {
-  const { client } = stubClient({ ...OK, stop_reason: "refusal", parsed_output: null });
+  const { client } = stubClient({ ...OK, stop_reason: "refusal", content: [{ type: "text", text: "I can't help with that." }] });
   await assert.rejects(new ClaudeExtractor(client, new Budget(5)).extract(PAGE, CTX), /refused/);
 });
 
 test("no parseable output is an error", async () => {
-  const { client } = stubClient({ ...OK, parsed_output: null });
+  const { client } = stubClient({ ...OK, content: [{ type: "text", text: "{\"is_card_page\": tr" }] });
   await assert.rejects(new ClaudeExtractor(client, new Budget(5)).extract(PAGE, CTX), /no parseable output/);
 });
 
@@ -78,4 +78,18 @@ test("an exhausted budget stops the call before it is made", async () => {
   const budget = new Budget(0);
   await assert.rejects(new ClaudeExtractor(client, budget).extract(PAGE, CTX), BudgetExceededError);
   assert.equal(requests.length, 0);
+});
+
+test("a cut-off response is charged before it fails", async () => {
+  const { client } = stubClient({ ...OK, stop_reason: "max_tokens", content: [{ type: "text", text: "{\"is_card_page\": tr" }] });
+  const budget = new Budget(5);
+  await assert.rejects(new ClaudeExtractor(client, budget).extract(PAGE, CTX), /max_tokens/);
+  assert.ok(budget.spent > 0);
+});
+
+test("output that doesn't match the schema is charged and reported", async () => {
+  const { client } = stubClient({ ...OK, content: [{ type: "text", text: JSON.stringify({ is_card_page: true }) }] });
+  const budget = new Budget(5);
+  await assert.rejects(new ClaudeExtractor(client, budget).extract(PAGE, CTX), /no parseable output/);
+  assert.ok(budget.spent > 0);
 });

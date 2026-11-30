@@ -24,6 +24,7 @@ For every value, copy the exact words from the page that state it into "quote". 
 Money is in minor units: $95 is 9500, $4,000 is 400000, ¥11,000 is 11000 (yen has no minor unit).
 Earn rates: one entry per rate the page lists. "3X points per $1 on dining" is points 3, per_amount_minor 100, category dining. Use category "other" for the base rate on everything else. Mark channel "portal" only when the rate applies only to bookings through the issuer's travel site.
 Leave out rates whose category is not in the allowed list (for example shipping, streaming or rideshare), and limited-time promotions that end on a stated date. Never file them under "other"; "other" is only the base rate on everything else.
+Use "travel" only for a rate on travel in general. A rate on airfare is "flights" and a rate on hotels is "hotels"; do not also list it as "travel".
 Foreign transaction fee: "no foreign transaction fees" is 0; "3% of each transaction" is 300.
 public_offer is the welcome bonus shown to the general public on this page.
 If this is not a page about this card's terms (an error page, a sign-in page, a list of many cards), set is_card_page to false and every value to null.`;
@@ -36,12 +37,13 @@ export class ClaudeExtractor {
 
   async extract(pageText: string, ctx: ExtractionContext): Promise<{ extracted: ExtractedCard; dropped: string[] }> {
     this.budget.ensureRoom();
-    const response = await this.client.beta.messages.parse({
+    const format = betaZodOutputFormat(extractedCardSchema(ctx.categories));
+    const response = await this.client.beta.messages.create({
       model: EXTRACTION_MODEL,
       max_tokens: 16000,
       betas: ["server-side-fallback-2026-07-01"],
       fallbacks: "default",
-      output_config: { effort: "medium", format: betaZodOutputFormat(extractedCardSchema(ctx.categories)) },
+      output_config: { effort: "medium", format },
       system: SYSTEM_PROMPT,
       messages: [
         {
@@ -64,7 +66,13 @@ export class ClaudeExtractor {
     const where = `${ctx.pageUrl} (${ctx.snapshotDate})`;
     if (response.stop_reason === "refusal") throw new Error(`Extraction refused for ${where}`);
     if (response.stop_reason === "max_tokens") throw new Error(`Extraction hit max_tokens for ${where}`);
-    if (!response.parsed_output) throw new Error(`Extraction returned no parseable output for ${where}`);
-    return verifyQuotes(response.parsed_output, pageText);
+    const text = response.content.flatMap((block) => (block.type === "text" ? [block.text] : [])).join("");
+    let parsed: ExtractedCard;
+    try {
+      parsed = format.parse(text);
+    } catch (error) {
+      throw new Error(`Extraction returned no parseable output for ${where}: ${(error as Error).message}`);
+    }
+    return verifyQuotes(parsed, pageText);
   }
 }
