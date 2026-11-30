@@ -286,7 +286,7 @@
       "expected": {
         "name": "Citi Strata Premier Card",
         "network": "mastercard",
-        "annual_fee.amount": null,
+        "annual_fee.amount": 9500,
         "fx_fee_bps": 0,
         "earn.hotels-portal": 10,
         "earn.flights": 3,
@@ -309,7 +309,7 @@
       "expected": {
         "name": "Citi Strata Premier Card",
         "network": "mastercard",
-        "annual_fee.amount": null,
+        "annual_fee.amount": 9500,
         "fx_fee_bps": 0,
         "earn.hotels-portal": 10,
         "earn.flights": 3,
