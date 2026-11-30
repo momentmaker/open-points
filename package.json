@@ -8,17 +8,21 @@
     "node": ">=22"
   },
   "scripts": {
-    "test": "node --import tsx --test \"src/**/*.test.ts\"",
+    "test": "node --import tsx --test \"src/**/*.test.ts\" \"pipelines/**/*.test.ts\"",
     "typecheck": "tsc --noEmit",
     "validate": "tsx scripts/validate.ts",
     "format": "tsx scripts/format.ts",
-    "build": "tsx scripts/build.ts"
+    "build": "tsx scripts/build.ts",
+    "snapshot": "tsx scripts/snapshot.ts",
+    "eval:accuracy": "tsx scripts/eval-accuracy.ts"
   },
   "devDependencies": {
+    "@anthropic-ai/sdk": "^1.14.0",
     "@types/node": "^26.6.11",
     "ajv": "^8.20.0",
     "ajv-formats": "^3.0.1",
     "tsx": "^4.23.15",
-    "typescript": "^7.0.2"
+    "typescript": "^7.0.2",
+    "zod": "^4.6.7"
   }
 }

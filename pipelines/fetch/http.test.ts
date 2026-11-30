@@ -1,0 +1,86 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { mkdtempSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { DiskCache } from "./cache.js";
+import { PoliteFetcher, USER_AGENT, type FetchLike } from "./http.js";
+
+function harness(statuses: number[], minIntervalMs = 2000, maxRetries = 3) {
+  let clock = 0;
+  const sleeps: number[] = [];
+  const calls: { url: string; headers: Record<string, string> }[] = [];
+  const queue = [...statuses];
+  const fetch: FetchLike = async (url, init) => {
+    calls.push({ url, headers: init.headers });
+    const status = queue.shift() ?? 200;
+    return { status, text: async () => `body ${status} for ${url}` };
+  };
+  const cache = new DiskCache(mkdtempSync(join(tmpdir(), "op-cache-")));
+  const fetcher = new PoliteFetcher({
+    cache,
+    fetch,
+    minIntervalMs,
+    maxRetries,
+    now: () => clock,
+    sleep: async (ms) => {
+      sleeps.push(ms);
+      clock += ms;
+    },
+  });
+  return { fetcher, cache, sleeps, calls };
+}
+
+test("a cached URL is returned without a network request", async () => {
+  const { fetcher, cache, calls } = harness([]);
+  cache.set({ url: "https://a.test/x", status: 200, fetchedAt: "2026-01-01T00:00:00.000Z", body: "cached" });
+  assert.equal((await fetcher.get("https://a.test/x")).body, "cached");
+  assert.equal(calls.length, 0);
+});
+
+test("a successful response is cached for the next run", async () => {
+  const { fetcher, cache } = harness([200]);
+  await fetcher.get("https://a.test/x");
+  assert.equal(cache.get("https://a.test/x")?.body, "body 200 for https://a.test/x");
+});
+
+test("requests send the open-points user agent", async () => {
+  const { fetcher, calls } = harness([200]);
+  await fetcher.get("https://a.test/x");
+  assert.equal(calls[0].headers["user-agent"], USER_AGENT);
+});
+
+test("requests to the same host wait the minimum interval", async () => {
+  const { fetcher, sleeps } = harness([200, 200]);
+  await fetcher.get("https://a.test/1");
+  await fetcher.get("https://a.test/2");
+  assert.deepEqual(sleeps, [2000]);
+});
+
+test("requests to different hosts are not delayed", async () => {
+  const { fetcher, sleeps } = harness([200, 200]);
+  await fetcher.get("https://a.test/1");
+  await fetcher.get("https://b.test/1");
+  assert.deepEqual(sleeps, []);
+});
+
+test("a 429 is retried with backoff and then succeeds", async () => {
+  const { fetcher, sleeps, calls } = harness([429, 200]);
+  const response = await fetcher.get("https://a.test/x");
+  assert.equal(response.status, 200);
+  assert.equal(calls.length, 2);
+  assert.deepEqual(sleeps, [4000]);
+});
+
+test("after the last retry the error is returned and not cached", async () => {
+  const { fetcher, cache } = harness([503, 503], 2000, 1);
+  assert.equal((await fetcher.get("https://a.test/x")).status, 503);
+  assert.equal(cache.get("https://a.test/x"), null);
+});
+
+test("a 404 is cached and not retried", async () => {
+  const { fetcher, cache, calls } = harness([404]);
+  assert.equal((await fetcher.get("https://a.test/gone")).status, 404);
+  assert.equal(calls.length, 1);
+  assert.equal(cache.get("https://a.test/gone")?.status, 404);
+});
