@@ -1,0 +1,593 @@
+{
+  "$schema": "https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0/schema/v0/card.schema.json",
+  "id": "us/cards/chase/ink-business-cash",
+  "events": [
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 30000,
+                    "program": "us/programs/chase-ur",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 300000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 50000,
+                    "program": "us/programs/chase-ur",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 300000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2019-10-14",
+        "not_before": "2017-10-04"
+      },
+      "key": "2019-10-offers-public",
+      "note": "First shown in the Wayback snapshot of 20191014174604; the snapshot of 20171004154345 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-11-30",
+          "archive_url": "https://web.archive.org/web/20191014174604/https://creditcards.chase.com/small-business-credit-cards/ink-cash",
+          "kind": "official-page",
+          "quote": "You will receive 50,000 bonus points with this bonus offer, which can be redeemed for $500 cash back. To qualify and receive your bonus, you must make Purchases totaling $3,000 or more during the",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/small-business-credit-cards/ink-cash"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 50000,
+                    "program": "us/programs/chase-ur",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 300000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 75000,
+                    "program": "us/programs/chase-ur",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 750000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2020-11-11",
+        "not_before": "2020-10-19"
+      },
+      "key": "2020-11-offers-public",
+      "note": "First shown in the Wayback snapshot of 20201111211512; the snapshot of 20201019150622 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-11-30",
+          "archive_url": "https://web.archive.org/web/20201111211512/https://creditcards.chase.com/business-credit-cards/ink/cash",
+          "kind": "official-page",
+          "quote": "You will receive 75,000 bonus points with this bonus offer, which can be redeemed for $750 cash back. To qualify and receive your bonus, you must make Purchases totaling $7,500 or more during the",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/business-credit-cards/ink/cash"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 75000,
+                    "program": "us/programs/chase-ur",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 750000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 75000,
+                    "program": "us/programs/chase-ur",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 600000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2023-04-01",
+        "not_before": "2022-10-01"
+      },
+      "key": "2023-04-offers-public",
+      "note": "First shown in the Wayback snapshot of 20230401003931; the snapshot of 20221001011307 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-11-30",
+          "archive_url": "https://web.archive.org/web/20230401003931/https://creditcards.chase.com/business-credit-cards/ink/cash",
+          "kind": "official-page",
+          "quote": "You will receive 75,000 bonus points with this bonus offer, which can be redeemed for $750 cash back.",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/business-credit-cards/ink/cash"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 75000,
+                    "program": "us/programs/chase-ur",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 600000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 90000,
+                    "program": "us/programs/chase-ur",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 600000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2023-09-23",
+        "not_before": "2023-09-16"
+      },
+      "key": "2023-09-offers-public",
+      "note": "First shown in the Wayback snapshot of 20230923191752; the snapshot of 20230916184026 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-11-30",
+          "archive_url": "https://web.archive.org/web/20230923191752/https://creditcards.chase.com/business-credit-cards/ink/cash",
+          "kind": "official-page",
+          "quote": "You will receive 90,000 bonus points with this bonus offer, which can be redeemed for $900 cash back. To qualify and receive your bonus, you must make Purchases totaling $6,000 or more during the",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/business-credit-cards/ink/cash"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 90000,
+                    "program": "us/programs/chase-ur",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 600000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 6,
+                "rewards": [
+                  {
+                    "points": 75000,
+                    "program": "us/programs/chase-ur",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 600000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2024-04-02",
+        "not_before": "2024-01-06"
+      },
+      "key": "2024-04-offers-public",
+      "note": "First shown in the Wayback snapshot of 20240402043807; the snapshot of 20240106030547 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-11-30",
+          "archive_url": "https://web.archive.org/web/20240402043807/https://creditcards.chase.com/business-credit-cards/ink/cash",
+          "kind": "official-page",
+          "quote": "You will qualify for 40,000 bonus points if you make a total of $6,000 in Purchases within 6 months of account opening (for a possible total of 75,000 bonus points, which can be redeemed for $750",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/business-credit-cards/ink/cash"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 6,
+                "rewards": [
+                  {
+                    "points": 75000,
+                    "program": "us/programs/chase-ur",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 600000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 75000,
+                    "program": "us/programs/chase-ur",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 600000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2025-11-21",
+        "not_before": "2025-07-28"
+      },
+      "key": "2025-11-offers-public",
+      "note": "First shown in the Wayback snapshot of 20251121161806; the snapshot of 20250728230527 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-11-30",
+          "archive_url": "https://web.archive.org/web/20251121161806/https://creditcards.chase.com/business-credit-cards/ink/cash",
+          "kind": "official-page",
+          "quote": "You will receive 75,000 bonus points with this bonus offer, which can be redeemed for $750 cash back. To qualify and receive your bonus, you must make Purchases totaling $6,000 or more during the",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/business-credit-cards/ink/cash"
+        }
+      ]
+    }
+  ],
+  "initial": {
+    "effective": "2016-10-14",
+    "sources": [
+      {
+        "accessed": "2026-11-30",
+        "archive_url": "https://web.archive.org/web/20161014115345/https://creditcards.chase.com/credit-cards/small-business/ink-cash",
+        "kind": "official-page",
+        "quote": "$0 &dagger;",
+        "type": "primary",
+        "url": "https://creditcards.chase.com/credit-cards/small-business/ink-cash"
+      },
+      {
+        "accessed": "2026-11-30",
+        "archive_url": "https://web.archive.org/web/20161014115345/https://creditcards.chase.com/credit-cards/small-business/ink-cash",
+        "kind": "official-page",
+        "quote": "You will receive 30,000 bonus points with this bonus offer, which can be redeemed for $300 cash back.",
+        "type": "primary",
+        "url": "https://creditcards.chase.com/credit-cards/small-business/ink-cash"
+      },
+      {
+        "accessed": "2026-11-30",
+        "archive_url": "https://web.archive.org/web/20161014115345/https://creditcards.chase.com/credit-cards/small-business/ink-cash",
+        "kind": "official-page",
+        "quote": "Earn 2% cash back on the first $25,000 spent in combined purchases at gas stations and restaurants each account anniversary year.",
+        "type": "primary",
+        "url": "https://creditcards.chase.com/credit-cards/small-business/ink-cash"
+      },
+      {
+        "accessed": "2026-11-30",
+        "archive_url": "https://web.archive.org/web/20161014115345/https://creditcards.chase.com/credit-cards/small-business/ink-cash",
+        "kind": "official-page",
+        "quote": "Earn 5% cash back on the first $25,000 spent in combined purchases at office supply stores and on cellular phone, landline, internet and cable TV services each account anniversary year.",
+        "type": "primary",
+        "url": "https://creditcards.chase.com/credit-cards/small-business/ink-cash"
+      },
+      {
+        "accessed": "2026-11-30",
+        "archive_url": "https://web.archive.org/web/20161014115345/https://creditcards.chase.com/credit-cards/small-business/ink-cash",
+        "kind": "official-page",
+        "quote": "Earn 1% cash back on all other purchases–with no limit to the amount you can earn.",
+        "type": "primary",
+        "url": "https://creditcards.chase.com/credit-cards/small-business/ink-cash"
+      }
+    ],
+    "state": {
+      "annual_fee": {
+        "amount": 0,
+        "currency": "USD",
+        "first_year_waived": false,
+        "tax_included": null,
+        "waiver_condition": null
+      },
+      "benefits": null,
+      "business": null,
+      "credits": null,
+      "earn": {
+        "dining": {
+          "auto_top_category": false,
+          "cap": {
+            "amount": {
+              "amount": 2500000,
+              "currency": "USD"
+            },
+            "period": "cardmember-year"
+          },
+          "category": "dining",
+          "channel": "any",
+          "label": "2% cash back at restaurants",
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 2,
+          "rotating": false,
+          "rounding": null
+        },
+        "gas": {
+          "auto_top_category": false,
+          "cap": {
+            "amount": {
+              "amount": 2500000,
+              "currency": "USD"
+            },
+            "period": "cardmember-year"
+          },
+          "category": "gas",
+          "channel": "any",
+          "label": "2% cash back at gas stations",
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 2,
+          "rotating": false,
+          "rounding": null
+        },
+        "internet-cable-phone": {
+          "auto_top_category": false,
+          "cap": {
+            "amount": {
+              "amount": 2500000,
+              "currency": "USD"
+            },
+            "period": "cardmember-year"
+          },
+          "category": "internet-cable-phone",
+          "channel": "any",
+          "label": "5% cash back on cellular phone, landline, internet and cable TV services",
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 5,
+          "rotating": false,
+          "rounding": null
+        },
+        "office-supplies": {
+          "auto_top_category": false,
+          "cap": {
+            "amount": {
+              "amount": 2500000,
+              "currency": "USD"
+            },
+            "period": "cardmember-year"
+          },
+          "category": "office-supplies",
+          "channel": "any",
+          "label": "5% cash back at office supply stores",
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 5,
+          "rotating": false,
+          "rounding": null
+        },
+        "other": {
+          "auto_top_category": false,
+          "cap": null,
+          "category": "other",
+          "channel": "any",
+          "label": "1% cash back on all other purchases",
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 1,
+          "rotating": false,
+          "rounding": null
+        }
+      },
+      "family": "ink",
+      "fx_fee_bps": null,
+      "issuer": "us/issuers/chase",
+      "links": {
+        "official": "https://creditcards.chase.com/business-credit-cards/ink/cash",
+        "terms": null
+      },
+      "name": {
+        "en": "Ink Business Cash"
+      },
+      "network": "visa",
+      "offers": {
+        "public": {
+          "eligibility_text": null,
+          "tiers": [
+            {
+              "months": 3,
+              "rewards": [
+                {
+                  "points": 30000,
+                  "program": "us/programs/chase-ur",
+                  "type": "points"
+                }
+              ],
+              "spend": {
+                "amount": 300000,
+                "currency": "USD"
+              }
+            }
+          ],
+          "via": null
+        }
+      },
+      "predecessor": "none",
+      "program": "us/programs/chase-ur",
+      "requires_local_credit_history": null,
+      "segment": "business",
+      "status": "active"
+    }
+  }
+}
