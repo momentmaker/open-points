@@ -1,0 +1,71 @@
+import { deepEqual } from "../../src/pointer.js";
+import type { Observation } from "./observe.js";
+
+export interface DetectedChange {
+  path: string;
+  op: "set" | "add" | "remove";
+  from?: unknown;
+  to?: unknown;
+  before: number;
+  after: number;
+}
+
+const ABSENT = Symbol("absent");
+
+interface Reading {
+  index: number;
+  value: unknown;
+}
+
+const isEarn = (path: string): boolean => path.startsWith("/earn/");
+
+function same(a: unknown, b: unknown): boolean {
+  if (a === ABSENT || b === ABSENT) return a === b;
+  return deepEqual(a, b);
+}
+
+function readingOf(observation: Observation, path: string): unknown {
+  return observation.values.has(path) ? observation.values.get(path) : ABSENT;
+}
+
+function counts(observation: Observation, path: string): boolean {
+  return isEarn(path) ? observation.earnKnown : observation.values.has(path);
+}
+
+function toChange(path: string, old: Reading, next: Reading): DetectedChange {
+  const base = { path, before: old.index, after: next.index };
+  if (old.value === ABSENT) return { ...base, op: "add", to: next.value };
+  if (next.value === ABSENT) return { ...base, op: "remove", from: old.value };
+  return { ...base, op: "set", from: old.value, to: next.value };
+}
+
+export function detectChanges(observations: Observation[]): DetectedChange[] {
+  const paths = [...new Set(observations.flatMap((o) => [...o.values.keys()]))].sort();
+  const changes: DetectedChange[] = [];
+  for (const path of paths) {
+    const series: Reading[] = observations.flatMap((o, index) =>
+      counts(o, path) ? [{ index, value: readingOf(o, path) }] : [],
+    );
+    let current = series[0];
+    for (let i = 1; i < series.length; i += 1) {
+      const next = series[i];
+      if (same(next.value, current.value)) {
+        current = next;
+        continue;
+      }
+      const lasting = i === series.length - 1 || same(series[i + 1].value, next.value);
+      if (!lasting) continue;
+      changes.push(toChange(path, current, next));
+      current = next;
+    }
+  }
+  return changes.sort((a, b) => a.after - b.after || a.path.localeCompare(b.path));
+}
+
+export function classify(observation: Observation | null, change: DetectedChange): "old" | "new" | "unknown" {
+  if (!observation || !counts(observation, change.path)) return "unknown";
+  const value = readingOf(observation, change.path);
+  if (same(value, change.op === "add" ? ABSENT : change.from)) return "old";
+  if (same(value, change.op === "remove" ? ABSENT : change.to)) return "new";
+  return "unknown";
+}

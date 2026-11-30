@@ -1,0 +1,74 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { classify, detectChanges } from "./changes.js";
+import { fee, obs, rate } from "./fixtures.js";
+
+const T = ["20190101000000", "20190401000000", "20190701000000", "20191001000000", "20200101000000"];
+
+test("an unknown reading between two equal values is not a change", () => {
+  const series = [obs(T[0], { "/annual_fee": fee(45000) }), obs(T[1], {}), obs(T[2], { "/annual_fee": fee(45000) })];
+  assert.deepEqual(detectChanges(series), []);
+});
+
+test("a value seen in one snapshot only is noise", () => {
+  const series = [45000, 99900, 45000, 45000].map((amount, i) => obs(T[i], { "/annual_fee": fee(amount) }));
+  assert.deepEqual(detectChanges(series), []);
+});
+
+test("a lasting change is reported between the nearest readings", () => {
+  const series = [
+    obs(T[0], { "/annual_fee": fee(45000) }),
+    obs(T[1], { "/annual_fee": fee(45000) }),
+    obs(T[2], {}),
+    obs(T[3], { "/annual_fee": fee(55000) }),
+    obs(T[4], { "/annual_fee": fee(55000) }),
+  ];
+  assert.deepEqual(detectChanges(series), [
+    { path: "/annual_fee", op: "set", from: fee(45000), to: fee(55000), before: 1, after: 3 },
+  ]);
+});
+
+test("a change in the newest snapshot counts", () => {
+  const series = [55000, 55000, 79500].map((amount, i) => obs(T[i], { "/annual_fee": fee(amount) }));
+  assert.equal(detectChanges(series)[0].after, 2);
+});
+
+test("an earn rate that appears is an add and one that goes away is a remove", () => {
+  const series = [
+    obs(T[0], { "/earn/dining": rate("dining", 2), "/earn/other": rate("other", 1) }),
+    obs(T[1], { "/earn/dining": rate("dining", 2), "/earn/other": rate("other", 1) }),
+    obs(T[2], { "/earn/dining": rate("dining", 2), "/earn/other": rate("other", 1), "/earn/travel": rate("travel", 3) }),
+    obs(T[3], { "/earn/dining": rate("dining", 2), "/earn/travel": rate("travel", 3) }),
+    obs(T[4], { "/earn/dining": rate("dining", 2), "/earn/travel": rate("travel", 3) }),
+  ];
+  assert.deepEqual(
+    detectChanges(series).map((c) => [c.path, c.op, c.before, c.after]),
+    [
+      ["/earn/travel", "add", 1, 2],
+      ["/earn/other", "remove", 2, 3],
+    ],
+  );
+});
+
+test("a snapshot that lists no earn rates doesn't make rates disappear", () => {
+  const series = [
+    obs(T[0], { "/earn/dining": rate("dining", 3) }),
+    obs(T[1], { "/annual_fee": fee(55000) }, false),
+    obs(T[2], { "/earn/dining": rate("dining", 3) }),
+  ];
+  assert.deepEqual(detectChanges(series), []);
+});
+
+test("classify says which side of a change a snapshot is on", () => {
+  const change = { path: "/annual_fee", op: "set" as const, from: fee(45000), to: fee(55000), before: 0, after: 1 };
+  assert.equal(classify(obs(T[0], { "/annual_fee": fee(45000) }), change), "old");
+  assert.equal(classify(obs(T[0], { "/annual_fee": fee(55000) }), change), "new");
+  assert.equal(classify(obs(T[0], {}), change), "unknown");
+  assert.equal(classify(null, change), "unknown");
+});
+
+test("classify treats a missing rate on a page that lists rates as the old side of an add", () => {
+  const change = { path: "/earn/travel", op: "add" as const, to: rate("travel", 3), before: 0, after: 1 };
+  assert.equal(classify(obs(T[0], { "/earn/dining": rate("dining", 2) }), change), "old");
+  assert.equal(classify(obs(T[0], { "/annual_fee": fee(1) }, false), change), "unknown");
+});
