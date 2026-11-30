@@ -180,6 +180,46 @@
       "changes": [
         {
           "op": "add",
+          "path": "/earn/car-rentals-portal",
+          "to": {
+            "auto_top_category": false,
+            "cap": null,
+            "category": "car-rentals",
+            "channel": "portal",
+            "label": "10x total points on car rentals when you purchase travel through Chase Ultimate Rewards",
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 10,
+            "rotating": false,
+            "rounding": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2021-08-18",
+        "not_before": "2021-08-14"
+      },
+      "key": "2021-08-earn-car-rentals-portal",
+      "note": "First shown in the Wayback snapshot of 20210818004135; the snapshot of 20210814180630 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-11-30",
+          "archive_url": "https://web.archive.org/web/20210818004135/https://creditcards.chase.com/rewards-credit-cards/sapphire/reserve",
+          "kind": "official-page",
+          "quote": "New! Earn 10x total points on hotels and car rentals when you purchase travel through Chase Ultimate Rewards ® after the first $300 is spent on travel purchases annually.",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/rewards-credit-cards/sapphire/reserve"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "op": "add",
           "path": "/earn/dining-portal",
           "to": {
             "auto_top_category": false,
@@ -208,7 +248,7 @@
           "accessed": "2026-11-30",
           "archive_url": "https://web.archive.org/web/20210818004135/https://creditcards.chase.com/rewards-credit-cards/sapphire/reserve",
           "kind": "official-page",
-          "quote": "Earn 10x total points on Chase Dining purchases with Ultimate Rewards ®",
+          "quote": "New! Earn 10x total points on Chase Dining purchases with Ultimate Rewards ® .",
           "type": "primary",
           "url": "https://creditcards.chase.com/rewards-credit-cards/sapphire/reserve"
         }
@@ -248,7 +288,7 @@
           "accessed": "2026-11-30",
           "archive_url": "https://web.archive.org/web/20210818004135/https://creditcards.chase.com/rewards-credit-cards/sapphire/reserve",
           "kind": "official-page",
-          "quote": "New! Earn 5x total points on flights when you purchase travel through Chase Ultimate Rewards ®",
+          "quote": "New! Earn 5x total points on flights when you purchase travel through Chase Ultimate Rewards ® after the first $300 is spent on travel purchases annually.",
           "type": "primary",
           "url": "https://creditcards.chase.com/rewards-credit-cards/sapphire/reserve"
         }
@@ -266,7 +306,7 @@
             "cap": null,
             "category": "hotels",
             "channel": "portal",
-            "label": "10x total points on hotels and car rentals when you purchase travel through Chase Ultimate Rewards",
+            "label": "10x total points on hotels when you purchase travel through Chase Ultimate Rewards",
             "per": {
               "amount": 100,
               "currency": "USD"
@@ -288,7 +328,7 @@
           "accessed": "2026-11-30",
           "archive_url": "https://web.archive.org/web/20210818004135/https://creditcards.chase.com/rewards-credit-cards/sapphire/reserve",
           "kind": "official-page",
-          "quote": "Earn 10x total points on hotels and car rentals when you purchase travel through Chase Ultimate Rewards ®",
+          "quote": "New! Earn 10x total points on hotels and car rentals when you purchase travel through Chase Ultimate Rewards ® after the first $300 is spent on travel purchases annually.",
           "type": "primary",
           "url": "https://creditcards.chase.com/rewards-credit-cards/sapphire/reserve"
         }
@@ -432,126 +472,6 @@
       "changes": [
         {
           "from": {
-            "auto_top_category": false,
-            "cap": null,
-            "category": "dining",
-            "channel": "portal",
-            "label": "10x total points on Chase Dining purchases with Ultimate Rewards",
-            "per": {
-              "amount": 100,
-              "currency": "USD"
-            },
-            "points": 10,
-            "rotating": false,
-            "rounding": null
-          },
-          "op": "remove",
-          "path": "/earn/dining-portal"
-        }
-      ],
-      "effective": {
-        "not_after": "2024-01-06",
-        "not_before": "2023-12-08"
-      },
-      "key": "2024-01-earn-dining-portal",
-      "note": "First shown in the Wayback snapshot of 20240106213633; the snapshot of 20231208100451 still showed the previous value.",
-      "sources": [
-        {
-          "accessed": "2026-11-30",
-          "archive_url": "https://web.archive.org/web/20240106213633/https://creditcards.chase.com/rewards-credit-cards/sapphire/reserve",
-          "kind": "official-page",
-          "quote": null,
-          "type": "primary",
-          "url": "https://creditcards.chase.com/rewards-credit-cards/sapphire/reserve"
-        }
-      ]
-    },
-    {
-      "announced": null,
-      "audience": "new",
-      "changes": [
-        {
-          "op": "add",
-          "path": "/earn/dining-portal",
-          "to": {
-            "auto_top_category": false,
-            "cap": null,
-            "category": "dining",
-            "channel": "portal",
-            "label": "10x total points on Chase Dining purchases with Ultimate Rewards",
-            "per": {
-              "amount": 100,
-              "currency": "USD"
-            },
-            "points": 10,
-            "rotating": false,
-            "rounding": null
-          }
-        }
-      ],
-      "effective": {
-        "not_after": "2024-06-02",
-        "not_before": "2024-05-29"
-      },
-      "key": "2024-06-earn-dining-portal",
-      "note": "First shown in the Wayback snapshot of 20240602013941; the snapshot of 20240529040428 still showed the previous value.",
-      "sources": [
-        {
-          "accessed": "2026-11-30",
-          "archive_url": "https://web.archive.org/web/20240602013941/https://creditcards.chase.com/rewards-credit-cards/sapphire/reserve",
-          "kind": "official-page",
-          "quote": "Earn 10x total points on Chase Dining purchases with Ultimate Rewards ® .",
-          "type": "primary",
-          "url": "https://creditcards.chase.com/rewards-credit-cards/sapphire/reserve"
-        }
-      ]
-    },
-    {
-      "announced": null,
-      "audience": "new",
-      "changes": [
-        {
-          "from": {
-            "auto_top_category": false,
-            "cap": null,
-            "category": "dining",
-            "channel": "portal",
-            "label": "10x total points on Chase Dining purchases with Ultimate Rewards",
-            "per": {
-              "amount": 100,
-              "currency": "USD"
-            },
-            "points": 10,
-            "rotating": false,
-            "rounding": null
-          },
-          "op": "remove",
-          "path": "/earn/dining-portal"
-        }
-      ],
-      "effective": {
-        "not_after": "2025-03-19",
-        "not_before": "2025-03-03"
-      },
-      "key": "2025-03-earn-dining-portal",
-      "note": "First shown in the Wayback snapshot of 20250319151753; the snapshot of 20250303203724 still showed the previous value.",
-      "sources": [
-        {
-          "accessed": "2026-11-30",
-          "archive_url": "https://web.archive.org/web/20250319151753/https://creditcards.chase.com/rewards-credit-cards/sapphire/reserve",
-          "kind": "official-page",
-          "quote": null,
-          "type": "primary",
-          "url": "https://creditcards.chase.com/rewards-credit-cards/sapphire/reserve"
-        }
-      ]
-    },
-    {
-      "announced": null,
-      "audience": "new",
-      "changes": [
-        {
-          "from": {
             "eligibility_text": null,
             "tiers": [
               {
@@ -657,6 +577,86 @@
       "audience": "new",
       "changes": [
         {
+          "from": {
+            "auto_top_category": false,
+            "cap": null,
+            "category": "car-rentals",
+            "channel": "portal",
+            "label": "10x total points on car rentals when you purchase travel through Chase Ultimate Rewards",
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 10,
+            "rotating": false,
+            "rounding": null
+          },
+          "op": "remove",
+          "path": "/earn/car-rentals-portal"
+        }
+      ],
+      "effective": {
+        "not_after": "2025-06-25",
+        "not_before": "2025-06-13"
+      },
+      "key": "2025-06-earn-car-rentals-portal",
+      "note": "First shown in the Wayback snapshot of 20250625184051; the snapshot of 20250613042253 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-11-30",
+          "archive_url": "https://web.archive.org/web/20250625184051/https://creditcards.chase.com/rewards-credit-cards/sapphire/reserve",
+          "kind": "official-page",
+          "quote": null,
+          "type": "primary",
+          "url": "https://creditcards.chase.com/rewards-credit-cards/sapphire/reserve"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "auto_top_category": false,
+            "cap": null,
+            "category": "dining",
+            "channel": "portal",
+            "label": "10x total points on Chase Dining purchases with Ultimate Rewards",
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 10,
+            "rotating": false,
+            "rounding": null
+          },
+          "op": "remove",
+          "path": "/earn/dining-portal"
+        }
+      ],
+      "effective": {
+        "not_after": "2025-06-25",
+        "not_before": "2025-06-13"
+      },
+      "key": "2025-06-earn-dining-portal",
+      "note": "First shown in the Wayback snapshot of 20250625184051; the snapshot of 20250613042253 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-11-30",
+          "archive_url": "https://web.archive.org/web/20250625184051/https://creditcards.chase.com/rewards-credit-cards/sapphire/reserve",
+          "kind": "official-page",
+          "quote": null,
+          "type": "primary",
+          "url": "https://creditcards.chase.com/rewards-credit-cards/sapphire/reserve"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
           "op": "add",
           "path": "/earn/flights",
           "to": {
@@ -686,7 +686,7 @@
           "accessed": "2026-11-30",
           "archive_url": "https://web.archive.org/web/20250625184051/https://creditcards.chase.com/rewards-credit-cards/sapphire/reserve",
           "kind": "official-page",
-          "quote": "4 points (“4X points”) on flights and hotels booked direct",
+          "quote": "on flights booked direct",
           "type": "primary",
           "url": "https://creditcards.chase.com/rewards-credit-cards/sapphire/reserve"
         }
@@ -766,7 +766,7 @@
           "accessed": "2026-11-30",
           "archive_url": "https://web.archive.org/web/20250625184051/https://creditcards.chase.com/rewards-credit-cards/sapphire/reserve",
           "kind": "official-page",
-          "quote": "4 points (“4X points”) on flights and hotels booked direct",
+          "quote": "on hotels booked direct",
           "type": "primary",
           "url": "https://creditcards.chase.com/rewards-credit-cards/sapphire/reserve"
         }
@@ -782,7 +782,7 @@
             "cap": null,
             "category": "hotels",
             "channel": "portal",
-            "label": "10x total points on hotels and car rentals when you purchase travel through Chase Ultimate Rewards",
+            "label": "10x total points on hotels when you purchase travel through Chase Ultimate Rewards",
             "per": {
               "amount": 100,
               "currency": "USD"
@@ -822,7 +822,7 @@
             "cap": null,
             "category": "travel",
             "channel": "any",
-            "label": "3 points for each $1 spent on travel",
+            "label": "3X Points on travel",
             "per": {
               "amount": 100,
               "currency": "USD"
@@ -864,7 +864,7 @@
             "cap": null,
             "category": "travel",
             "channel": "portal",
-            "label": "8x points on all purchases through Chase Travel",
+            "label": "8x points on all purchases through Chase Travel, including The Edit",
             "per": {
               "amount": 100,
               "currency": "USD"
@@ -886,7 +886,7 @@
           "accessed": "2026-11-30",
           "archive_url": "https://web.archive.org/web/20250625184051/https://creditcards.chase.com/rewards-credit-cards/sapphire/reserve",
           "kind": "official-page",
-          "quote": "You’ll earn 8 points for each $1 spent on purchases made using your card through Chase Travel.",
+          "quote": "on all purchases through Chase Travel, including The Edit SM",
           "type": "primary",
           "url": "https://creditcards.chase.com/rewards-credit-cards/sapphire/reserve"
         }
@@ -952,7 +952,7 @@
           "accessed": "2026-11-30",
           "archive_url": "https://web.archive.org/web/20260616022203/https://creditcards.chase.com/rewards-credit-cards/sapphire/reserve",
           "kind": "official-page",
-          "quote": "Earn 100,000 points after you spend $6,000 in purchases in the first 3 months from account opening",
+          "quote": "Earn 100,000 points",
           "type": "primary",
           "url": "https://creditcards.chase.com/rewards-credit-cards/sapphire/reserve"
         }
@@ -982,7 +982,7 @@
         "accessed": "2026-11-30",
         "archive_url": "https://web.archive.org/web/20161014122521/https://creditcards.chase.com/credit-cards/chase-sapphire-reserve",
         "kind": "official-page",
-        "quote": "No foreign transaction fees",
+        "quote": "You will pay no foreign transaction fees when you use your card for purchases made outside the United States.",
         "type": "primary",
         "url": "https://creditcards.chase.com/credit-cards/chase-sapphire-reserve"
       },
@@ -1006,7 +1006,7 @@
         "accessed": "2026-11-30",
         "archive_url": "https://web.archive.org/web/20161014122521/https://creditcards.chase.com/credit-cards/chase-sapphire-reserve",
         "kind": "official-page",
-        "quote": "1 point per dollar on all other purchases",
+        "quote": "You'll earn 1 point for each $1 spent on all other purchases.",
         "type": "primary",
         "url": "https://creditcards.chase.com/credit-cards/chase-sapphire-reserve"
       }
@@ -1028,7 +1028,7 @@
           "cap": null,
           "category": "dining",
           "channel": "any",
-          "label": "3 points for each $1 spent on dining at restaurants",
+          "label": "3X Points on dining at restaurants",
           "per": {
             "amount": 100,
             "currency": "USD"
@@ -1056,7 +1056,7 @@
           "cap": null,
           "category": "travel",
           "channel": "any",
-          "label": "3 points for each $1 spent on travel",
+          "label": "3X Points on travel",
           "per": {
             "amount": 100,
             "currency": "USD"
