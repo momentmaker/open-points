@@ -1,0 +1,144 @@
+import type { DateSpec } from "../../src/dates.js";
+import type { Change } from "../../src/pointer.js";
+import { findOverlaps, replaySteps, type Source, type Timeline, type TimelineEvent } from "../../src/replay.js";
+import type { SchemaValidator } from "../../src/schema.js";
+import { archiveUrl, type Snapshot } from "../wayback/wayback.js";
+import type { DetectedChange } from "./changes.js";
+import type { Observation } from "./observe.js";
+
+export const CARD_SCHEMA = "https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0/schema/v0/card.schema.json";
+export const QUOTE_LIMIT = 200;
+
+export interface BackfillTarget {
+  card: string;
+  urls: string[];
+  static: Record<string, unknown>;
+}
+
+export interface DatedChange extends DetectedChange {
+  window: DateSpec;
+  lastOld: Snapshot;
+  firstNew: Snapshot;
+  quote: string | null;
+}
+
+const TRACKED_PATHS = ["/name", "/network", "/annual_fee", "/fx_fee_bps", "/offers/public"];
+
+export function baseState(target: BackfillTarget): Record<string, unknown> {
+  return {
+    annual_fee: null,
+    fx_fee_bps: null,
+    earn: null,
+    credits: null,
+    benefits: null,
+    offers: null,
+    ...target.static,
+  };
+}
+
+export function windowStart(spec: DateSpec): string {
+  return typeof spec === "string" ? spec : spec.not_before;
+}
+
+function windowEnd(spec: DateSpec): string {
+  return typeof spec === "string" ? spec : spec.not_after;
+}
+
+export function shortQuote(quote: string): string {
+  const flat = quote.replace(/\s+/g, " ").trim();
+  if (flat.length <= QUOTE_LIMIT) return flat;
+  const cut = flat.slice(0, QUOTE_LIMIT);
+  const space = cut.lastIndexOf(" ");
+  return space > 0 ? cut.slice(0, space) : cut;
+}
+
+export function eventKey(window: DateSpec, path: string, used: Set<string>): string {
+  const base = `${windowEnd(window).slice(0, 7)}-${path.slice(1).replace(/[^a-z0-9]+/g, "-")}`;
+  let key = base;
+  for (let n = 2; used.has(key); n += 1) key = `${base}-${n}`;
+  used.add(key);
+  return key;
+}
+
+function source(snapshot: Snapshot, quote: string | null, accessed: string): Source {
+  return {
+    url: snapshot.original,
+    archive_url: archiveUrl(snapshot),
+    type: "primary",
+    kind: "official-page",
+    accessed,
+    quote: quote ? shortQuote(quote) : null,
+  };
+}
+
+function initial(target: BackfillTarget, observations: Observation[], accessed: string): Timeline["initial"] {
+  const state = baseState(target);
+  const sources = new Map<string, Source>();
+  const cite = (o: Observation, path: string) => {
+    const s = source(o.snapshot, o.quotes.get(path) ?? null, accessed);
+    sources.set(`${s.archive_url} ${s.quote}`, s);
+  };
+  for (const path of TRACKED_PATHS) {
+    const first = observations.find((o) => o.values.has(path));
+    if (!first) continue;
+    const value = first.values.get(path);
+    if (path === "/offers/public") state.offers = { public: value };
+    else state[path.slice(1)] = value;
+    cite(first, path);
+  }
+  const firstEarn = observations.find((o) => o.earnKnown);
+  if (firstEarn) {
+    const earnPaths = [...firstEarn.values.keys()].filter((path) => path.startsWith("/earn/"));
+    state.earn = Object.fromEntries(earnPaths.map((path) => [path.slice("/earn/".length), firstEarn.values.get(path)]));
+    for (const path of earnPaths) cite(firstEarn, path);
+  }
+  if (sources.size === 0) cite(observations[0], "");
+  return { effective: observations[0].date, state, sources: [...sources.values()] };
+}
+
+function operation(c: DatedChange): Change {
+  if (c.op === "add") return { op: "add", path: c.path, to: c.to };
+  if (c.op === "remove") return { op: "remove", path: c.path, from: c.from };
+  return { op: "set", path: c.path, from: c.from, to: c.to };
+}
+
+export function assembleTimeline(
+  id: string,
+  target: BackfillTarget,
+  observations: Observation[],
+  changes: DatedChange[],
+  accessed: string,
+): Timeline {
+  if (observations.length === 0) throw new Error(`No readable snapshots for ${id}`);
+  const used = new Set<string>();
+  const ordered = [...changes].sort(
+    (a, b) => windowStart(a.window).localeCompare(windowStart(b.window)) || a.path.localeCompare(b.path),
+  );
+  const events: TimelineEvent[] = ordered.map((c) => ({
+    key: eventKey(c.window, c.path, used),
+    announced: null,
+    effective: c.window,
+    audience: "new",
+    changes: [operation(c)],
+    sources: [source(c.firstNew, c.quote, accessed)],
+    note: `First shown in the Wayback snapshot of ${c.firstNew.timestamp}; the snapshot of ${c.lastOld.timestamp} still showed the previous value.`,
+  }));
+  return { $schema: CARD_SCHEMA, id, initial: initial(target, observations, accessed), events };
+}
+
+export function checkTimeline(validator: SchemaValidator, timeline: Timeline): string[] {
+  const issues = validator.validateFile("card", timeline).map((i) => `schema ${i.path}: ${i.message}`);
+  for (const audience of ["new", "existing"] as const) {
+    const { steps, errors } = replaySteps(timeline, audience);
+    issues.push(...errors.map((e) => `replay (${audience}) ${e.eventKey}: ${e.message}`));
+    for (const step of steps) {
+      issues.push(
+        ...validator
+          .validateState("card", step.state)
+          .map((i) => `state after "${step.key}" (${audience}) ${i.path}: ${i.message}`),
+      );
+    }
+  }
+  issues.push(...findOverlaps(timeline).map((o) => `overlapping windows: ${o.first} and ${o.second} at ${o.path}`));
+  return issues;
+}

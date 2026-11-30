@@ -1,0 +1,102 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { createSchemaValidator } from "../../src/schema.js";
+import { assembleTimeline, checkTimeline, eventKey, shortQuote, type BackfillTarget, type DatedChange } from "./assemble.js";
+import { fee, obs, rate, snap } from "./fixtures.js";
+
+const ID = "us/cards/chase/sapphire-reserve";
+const TARGET: BackfillTarget = {
+  card: "Chase Sapphire Reserve",
+  urls: ["https://creditcards.chase.com/rewards-credit-cards/sapphire/reserve"],
+  static: {
+    name: { en: "Chase Sapphire Reserve" },
+    issuer: "us/issuers/chase",
+    network: "visa",
+    segment: "personal",
+    family: "sapphire",
+    status: "active",
+    predecessor: "none",
+    program: "us/programs/chase-ur",
+    business: "none",
+    requires_local_credit_history: null,
+    links: { official: "https://creditcards.chase.com/rewards-credit-cards/sapphire/reserve", terms: null },
+  },
+};
+
+const OBSERVATIONS = [
+  obs("20190301000000", { "/annual_fee": fee(45000), "/earn/dining": rate("dining", 3) }),
+  obs("20190901000000", { "/annual_fee": fee(45000) }),
+  obs("20200301000000", { "/annual_fee": fee(55000), "/earn/dining": rate("dining", 3) }),
+];
+
+const FEE_CHANGE: DatedChange = {
+  path: "/annual_fee",
+  op: "set",
+  from: fee(45000),
+  to: fee(55000),
+  before: 1,
+  after: 2,
+  window: { not_before: "2019-12-20", not_after: "2020-01-12" },
+  lastOld: snap("20191220000000"),
+  firstNew: snap("20200112000000"),
+  quote: "$550 annual fee",
+};
+
+const TRAVEL_ADD: DatedChange = {
+  path: "/earn/travel",
+  op: "add",
+  to: rate("travel", 3),
+  before: 0,
+  after: 2,
+  window: { not_before: "2019-10-01", not_after: "2020-02-01" },
+  lastOld: snap("20191001000000"),
+  firstNew: snap("20200201000000"),
+  quote: "3X on travel",
+};
+
+test("the initial state holds the earliest values on top of the static fields", () => {
+  const timeline = assembleTimeline(ID, TARGET, OBSERVATIONS, [], "2026-12-01");
+  const state = timeline.initial.state as { annual_fee: { amount: number }; issuer: string; earn: Record<string, unknown> };
+  assert.equal(state.annual_fee.amount, 45000);
+  assert.equal(state.issuer, "us/issuers/chase");
+  assert.deepEqual(Object.keys(state.earn), ["dining"]);
+  assert.equal(timeline.initial.effective, "2019-03-01");
+});
+
+test("each lasting change becomes a dated event for new applicants", () => {
+  const [event] = assembleTimeline(ID, TARGET, OBSERVATIONS, [FEE_CHANGE], "2026-12-01").events;
+  assert.equal(event.key, "2020-01-annual-fee");
+  assert.deepEqual(event.effective, FEE_CHANGE.window);
+  assert.equal(event.audience, "new");
+  assert.deepEqual(event.changes, [{ op: "set", path: "/annual_fee", from: fee(45000), to: fee(55000) }]);
+  assert.equal(event.sources[0].archive_url, "https://web.archive.org/web/20200112000000/https://card.test/page");
+  assert.equal(event.sources[0].quote, "$550 annual fee");
+});
+
+test("an earn rate that appears is an add operation without a from value", () => {
+  const [event] = assembleTimeline(ID, TARGET, OBSERVATIONS, [TRAVEL_ADD], "2026-12-01").events;
+  assert.deepEqual(event.changes, [{ op: "add", path: "/earn/travel", to: rate("travel", 3) }]);
+});
+
+test("the assembled timeline passes the dataset's checks", () => {
+  const timeline = assembleTimeline(ID, TARGET, OBSERVATIONS, [FEE_CHANGE, TRAVEL_ADD], "2026-12-01");
+  assert.deepEqual(checkTimeline(createSchemaValidator(), timeline), []);
+});
+
+test("checkTimeline reports a change whose from value doesn't match the replayed state", () => {
+  const wrong = { ...FEE_CHANGE, from: fee(99900) };
+  const issues = checkTimeline(createSchemaValidator(), assembleTimeline(ID, TARGET, OBSERVATIONS, [wrong], "2026-12-01"));
+  assert.ok(issues.some((issue) => issue.startsWith("replay")));
+});
+
+test("quotes longer than 200 characters are cut at a word boundary", () => {
+  const quote = shortQuote("annual fee ".repeat(40));
+  assert.ok(quote.length <= 200);
+  assert.ok(quote.endsWith("fee"));
+});
+
+test("two changes to one field in one month get distinct keys", () => {
+  const used = new Set<string>();
+  assert.equal(eventKey("2020-01-12", "/annual_fee", used), "2020-01-annual-fee");
+  assert.equal(eventKey({ not_before: "2020-01-13", not_after: "2020-01-20" }, "/annual_fee", used), "2020-01-annual-fee-2");
+});
