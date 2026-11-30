@@ -1,0 +1,112 @@
+import Anthropic from "@anthropic-ai/sdk";
+import { execFile } from "node:child_process";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { promisify } from "node:util";
+import { formatJson } from "../src/canonical.js";
+import { createSchemaValidator } from "../src/schema.js";
+import { assembleTimeline, checkTimeline, windowStart, type BackfillTarget, type DatedChange } from "../pipelines/backfill/assemble.js";
+import { bisect, changeWindow } from "../pipelines/backfill/bisect.js";
+import { classify, detectChanges } from "../pipelines/backfill/changes.js";
+import { evidenceMarkdown } from "../pipelines/backfill/evidence.js";
+import { SnapshotObserver, type Observation } from "../pipelines/backfill/observe.js";
+import { ensureCleanBase, openPullRequest, type Run } from "../pipelines/backfill/pr.js";
+import { numberFlag } from "../pipelines/cli/args.js";
+import { Budget, BudgetExceededError } from "../pipelines/extract/budget.js";
+import { ClaudeExtractor } from "../pipelines/extract/claude.js";
+import { DiskExtractionStore } from "../pipelines/extract/store.js";
+import { DiskCache } from "../pipelines/fetch/cache.js";
+import { DiskHostClock, PoliteFetcher } from "../pipelines/fetch/http.js";
+import { listSnapshotsForUrls, quarterlySample } from "../pipelines/wayback/wayback.js";
+
+function fail(message: string): never {
+  console.error(message);
+  process.exit(1);
+}
+
+const root = join(import.meta.dirname, "..");
+const args = process.argv.slice(2);
+const [id] = args;
+if (!id || id.startsWith("--")) fail("Usage: npm run backfill -- <card-id> [--dry-run] [--max-usd N]");
+const dryRun = args.includes("--dry-run");
+const maxUsd = numberFlag(args, "max-usd", 10);
+if (!Number.isFinite(maxUsd) || maxUsd <= 0) fail("--max-usd must be a positive number of dollars");
+
+const targets = JSON.parse(readFileSync(join(root, "pipelines", "backfill", "targets.json"), "utf-8")) as Record<string, BackfillTarget>;
+const target = targets[id];
+if (!target) fail(`No backfill target for ${id} in pipelines/backfill/targets.json`);
+
+const exec = promisify(execFile);
+const run: Run = async (command, commandArgs) => (await exec(command, commandArgs, { cwd: root })).stdout;
+if (!dryRun) await ensureCleanBase(run);
+
+const categories = Object.keys(
+  (JSON.parse(readFileSync(join(root, "data", "global", "taxonomy", "categories.json"), "utf-8")) as { categories: object }).categories,
+) as [string, ...string[]];
+const cacheDir = join(root, ".cache");
+const fetcher = new PoliteFetcher({ cache: new DiskCache(join(cacheDir, "fetch")), hostClock: new DiskHostClock(join(cacheDir, "hosts")) });
+const budget = new Budget(maxUsd);
+const extractor = new ClaudeExtractor(new Anthropic(), budget, new DiskExtractionStore(join(cacheDir, "extract")));
+const observer = new SnapshotObserver({
+  fetcher,
+  extractor,
+  cardName: target.card,
+  program: String(target.static.program),
+  categories,
+  log: (message) => console.log(`  ${message}`),
+});
+const today = new Date().toISOString().slice(0, 10);
+const slug = id.replace(/\//g, "-");
+const outDir = join(cacheDir, "backfill");
+
+try {
+  const all = await listSnapshotsForUrls(fetcher, target.urls, today.replace(/-/g, ""));
+  const sample = quarterlySample(all);
+  console.log(`${id}: ${all.length} snapshots across ${target.urls.length} URL(s); reading ${sample.length} quarterly samples`);
+
+  const observations: Observation[] = [];
+  for (const snapshot of sample) {
+    const observation = await observer.observe(snapshot);
+    if (observation) observations.push(observation);
+  }
+
+  const dated: DatedChange[] = [];
+  for (const change of detectChanges(observations)) {
+    const narrowed = await bisect({
+      all,
+      lastOld: observations[change.before].snapshot,
+      firstNew: observations[change.after].snapshot,
+      probe: async (snapshot) => classify(await observer.observe(snapshot), change),
+    });
+    const after = await observer.observe(narrowed.firstNew);
+    dated.push({
+      ...change,
+      window: changeWindow(narrowed),
+      lastOld: narrowed.lastOld,
+      firstNew: narrowed.firstNew,
+      quote: after?.quotes.get(change.path) ?? null,
+    });
+  }
+  dated.sort((a, b) => windowStart(a.window).localeCompare(windowStart(b.window)) || a.path.localeCompare(b.path));
+
+  const timeline = assembleTimeline(id, target, observations, dated, today);
+  mkdirSync(outDir, { recursive: true });
+  const issues = checkTimeline(createSchemaValidator(), timeline);
+  if (issues.length > 0) {
+    writeFileSync(join(outDir, `${slug}.json`), formatJson(timeline));
+    fail(`The assembled timeline fails the dataset checks (saved to .cache/backfill/${slug}.json):\n  - ${issues.join("\n  - ")}`);
+  }
+
+  const file = join("data", `${id}.json`);
+  mkdirSync(dirname(join(root, file)), { recursive: true });
+  writeFileSync(join(root, file), formatJson(timeline));
+  const bodyFile = join(outDir, `${slug}.md`);
+  writeFileSync(bodyFile, evidenceMarkdown(timeline, dated, { snapshots: observations.length, spentUsd: budget.spent }));
+  console.log(`Wrote ${file} with ${timeline.events.length} event(s). Evidence: .cache/backfill/${slug}.md. Spent $${budget.spent.toFixed(2)}.`);
+  if (!dryRun) console.log(`Opened ${await openPullRequest(run, { id, file, bodyFile })}`);
+} catch (error) {
+  if (error instanceof BudgetExceededError) {
+    fail(`${error.message}. Nothing was written. Extractions so far are stored, so a rerun with a higher --max-usd resumes where this one stopped.`);
+  }
+  throw error;
+}
