@@ -1,6 +1,6 @@
 import type Anthropic from "@anthropic-ai/sdk";
 import { betaZodOutputFormat } from "@anthropic-ai/sdk/helpers/beta/zod";
-import type { Budget } from "./budget.js";
+import type { Budget, CostReport } from "./budget.js";
 import { extractedCardSchema, type ExtractedCard } from "./schema.js";
 import { extractionKey, MemoryExtractionStore, type ExtractionStore } from "./store.js";
 import { verifyQuotes } from "./verify.js";
@@ -18,7 +18,7 @@ export interface ExtractionContext {
   categories: [string, ...string[]];
 }
 
-const SYSTEM_PROMPT = `You extract facts about one credit card from the text of an archived web page.
+export const SYSTEM_PROMPT = `You extract facts about one credit card from the text of an archived web page.
 
 Report only what this page states. If the page does not state a value, return null for it. Do not use outside knowledge or infer from other cards.
 
@@ -33,7 +33,27 @@ Foreign transaction fee: "no foreign transaction fees" is 0; "3% of each transac
 public_offer is the welcome bonus shown to the general public on this page.
 If this is not a page about this card's terms (an error page, a sign-in page, a list of many cards), set is_card_page to false and every value to null.`;
 
-export class ClaudeExtractor {
+export function userMessage(pageText: string, ctx: ExtractionContext): string {
+  return [
+    `Card: ${ctx.cardName}`,
+    `Page: ${ctx.pageUrl}`,
+    `Archived on: ${ctx.snapshotDate}`,
+    `Allowed earn categories: ${ctx.categories.join(", ")}`,
+    "",
+    "<page_text>",
+    pageText,
+    "</page_text>",
+  ].join("\n");
+}
+
+export interface CardExtractor {
+  storeHits: number;
+  extract(pageText: string, ctx: ExtractionContext): Promise<ExtractionResult>;
+  isStored(pageText: string, ctx: ExtractionContext): boolean;
+  report(): CostReport;
+}
+
+export class ClaudeExtractor implements CardExtractor {
   storeHits = 0;
 
   constructor(
@@ -41,6 +61,10 @@ export class ClaudeExtractor {
     private readonly budget: Budget,
     private readonly store: ExtractionStore = new MemoryExtractionStore(),
   ) {}
+
+  report(): CostReport {
+    return this.budget.report();
+  }
 
   isStored(pageText: string, ctx: ExtractionContext): boolean {
     return this.store.get(this.keyFor(pageText, ctx)) !== null;
@@ -75,16 +99,7 @@ export class ClaudeExtractor {
       messages: [
         {
           role: "user",
-          content: [
-            `Card: ${ctx.cardName}`,
-            `Page: ${ctx.pageUrl}`,
-            `Archived on: ${ctx.snapshotDate}`,
-            `Allowed earn categories: ${ctx.categories.join(", ")}`,
-            "",
-            "<page_text>",
-            pageText,
-            "</page_text>",
-          ].join("\n"),
+          content: userMessage(pageText, ctx),
         },
       ],
     });
