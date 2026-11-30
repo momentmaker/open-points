@@ -1,6 +1,7 @@
 import { BudgetExceededError } from "../extract/budget.js";
 import type { DiskCache } from "../fetch/cache.js";
 import type { HostClock } from "../fetch/http.js";
+import { htmlToText, looksBlank } from "../text/text.js";
 import { archiveUrl, type Snapshot } from "../wayback/wayback.js";
 
 export interface Renderer {
@@ -53,7 +54,9 @@ export class PacedRenderer implements Renderer {
       try {
         const html = await this.opts.inner.render(snapshot);
         this.renders += 1;
-        this.opts.cache.set({ url: key, status: 200, fetchedAt: new Date(this.now()).toISOString(), body: html });
+        if (!looksBlank(htmlToText(html))) {
+          this.opts.cache.set({ url: key, status: 200, fetchedAt: new Date(this.now()).toISOString(), body: html });
+        }
         return html;
       } catch (error) {
         if (!REFUSED.test((error as Error).message)) throw error;

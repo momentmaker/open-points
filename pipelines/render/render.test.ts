@@ -8,6 +8,7 @@ import { DiskCache } from "../fetch/cache.js";
 import { MemoryHostClock } from "../fetch/http.js";
 import { ArchiveBlockedError, PacedRenderer, type Renderer } from "./render.js";
 
+const PAGE = `<p>${"Annual Fee: $695. ".repeat(40)}</p>`;
 const snap = (timestamp: string) => ({ timestamp, original: "https://www.americanexpress.com/us/credit-cards/card/platinum/", digest: timestamp });
 
 function harness(results: (string | Error)[], hostClock = new MemoryHostClock(), time = { now: 0 }) {
@@ -16,7 +17,7 @@ function harness(results: (string | Error)[], hostClock = new MemoryHostClock(),
   const inner: Renderer = {
     render: async () => {
       calls += 1;
-      const next = results.shift() ?? "<p>ok</p>";
+      const next = results.shift() ?? PAGE;
       if (next instanceof Error) throw next;
       return next;
     },
@@ -35,9 +36,9 @@ function harness(results: (string | Error)[], hostClock = new MemoryHostClock(),
 }
 
 test("a cached render is returned without rendering or waiting", async () => {
-  const { renderer, sleeps, calls } = harness(["<p>first</p>"]);
+  const { renderer, sleeps, calls } = harness([PAGE]);
   await renderer.render(snap("20231001025500"));
-  assert.equal(await renderer.render(snap("20231001025500")), "<p>first</p>");
+  assert.equal(await renderer.render(snap("20231001025500")), PAGE);
   assert.equal(calls(), 1);
   assert.deepEqual(sleeps, []);
   assert.equal(renderer.isCached(snap("20231001025500")), true);
@@ -63,8 +64,8 @@ test("spacing holds across renderers that share a clock", async () => {
 });
 
 test("a refused connection waits five minutes and retries once", async () => {
-  const { renderer, sleeps, calls } = harness([new Error("page.goto: net::ERR_CONNECTION_REFUSED at https://web.archive.org/web/x"), "<p>later</p>"]);
-  assert.equal(await renderer.render(snap("20231001025500")), "<p>later</p>");
+  const { renderer, sleeps, calls } = harness([new Error("page.goto: net::ERR_CONNECTION_REFUSED at https://web.archive.org/web/x"), PAGE]);
+  assert.equal(await renderer.render(snap("20231001025500")), PAGE);
   assert.equal(calls(), 2);
   assert.ok(sleeps.includes(300_000));
 });
@@ -83,4 +84,13 @@ test("other render errors are passed on without a retry", async () => {
   const { renderer, calls } = harness([new Error("Target page, context or browser has been closed")]);
   await assert.rejects(renderer.render(snap("20231001025500")), /has been closed/);
   assert.equal(calls(), 1);
+});
+
+test("a render that comes back blank is not cached, so the next run tries again", async () => {
+  const { renderer, calls } = harness(["<div id='root'></div>", PAGE]);
+  await renderer.render(snap("20211109142945"));
+  assert.equal(renderer.isCached(snap("20211109142945")), false);
+  await renderer.render(snap("20211109142945"));
+  assert.equal(calls(), 2);
+  assert.equal(renderer.isCached(snap("20211109142945")), true);
 });
