@@ -1,0 +1,163 @@
+import type { Dataset, Entity, Issue } from "./dataset.js";
+import { TIMELINE_KINDS, type Kind } from "./kinds.js";
+import { replay, type Timeline } from "./replay.js";
+
+type State = Record<string, unknown>;
+
+interface Ref {
+  field: string;
+  id: string;
+  kind: Kind;
+}
+
+const CATEGORIES_ID = "global/taxonomy/categories";
+
+function statesOf(entity: Entity): State[] {
+  if (!TIMELINE_KINDS.has(entity.kind)) return [entity.json as State];
+  const timeline = entity.json as Timeline;
+  return [timeline.initial.state, replay(timeline, "new").state, replay(timeline, "existing").state];
+}
+
+function isRef(value: unknown): value is string {
+  return typeof value === "string" && value !== "none";
+}
+
+function keysOf(value: unknown): string[] {
+  return value !== null && typeof value === "object" ? Object.keys(value) : [];
+}
+
+function refsOf(kind: Kind, state: State): Ref[] {
+  const refs: Ref[] = [];
+  const add = (field: string, id: unknown, target: Kind) => {
+    if (isRef(id)) refs.push({ field, id, kind: target });
+  };
+  switch (kind) {
+    case "card": {
+      add("issuer", state.issuer, "issuer");
+      add("program", state.program, "program");
+      add("predecessor", state.predecessor, "card");
+      const offers = (state.offers ?? {}) as Record<string, { tiers: { rewards: { type: string; program?: string }[] }[] }>;
+      for (const [channel, offer] of Object.entries(offers)) {
+        offer.tiers.forEach((tier, i) =>
+          tier.rewards.forEach((reward) => {
+            if (reward.type === "points") add(`offers.${channel}.tiers[${i}].program`, reward.program, "program");
+          }),
+        );
+      }
+      break;
+    }
+    case "program": {
+      add("operator", state.operator, "carrier");
+      const bookable = state.bookable;
+      if (bookable !== null && typeof bookable === "object") {
+        const partners = bookable as { exclude: unknown; include: unknown };
+        for (const list of ["exclude", "include"] as const) {
+          for (const slug of keysOf(partners[list])) add(`bookable.${list}.${slug}`, `global/carriers/${slug}`, "carrier");
+        }
+      }
+      break;
+    }
+    case "issuer":
+      add("parent", state.parent, "issuer");
+      break;
+    case "transfer":
+      add("from", state.from, "program");
+      add("to", state.to, "program");
+      for (const card of Array.isArray(state.requires_any_card) ? state.requires_any_card : []) add("requires_any_card", card, "card");
+      break;
+    case "carrier":
+      add("program", state.program, "program");
+      break;
+    case "alliance":
+      for (const slug of keysOf(state.members)) add(`members.${slug}`, `global/carriers/${slug}`, "carrier");
+      break;
+    case "transfer-bonus":
+      add("transfer", state.transfer, "transfer");
+      break;
+    case "categories":
+      break;
+  }
+  return refs;
+}
+
+export function checkIdentity(dataset: Dataset): Issue[] {
+  const issues: Issue[] = [];
+  for (const entity of dataset.entities.values()) {
+    const json = entity.json as { id?: unknown; events?: { key: string }[] };
+    if (json.id !== entity.id) {
+      issues.push({ file: entity.file, message: `id "${String(json.id)}" does not match its path; expected "${entity.id}"` });
+    }
+    if (!TIMELINE_KINDS.has(entity.kind)) continue;
+    const seen = new Set<string>();
+    for (const { key } of json.events ?? []) {
+      if (seen.has(key)) issues.push({ file: entity.file, message: `event key "${key}" is used more than once` });
+      seen.add(key);
+    }
+  }
+  return issues;
+}
+
+export function checkReferences(dataset: Dataset): Issue[] {
+  const issues = new Map<string, Issue>();
+  const report = (file: string, message: string) => issues.set(`${file}\u0000${message}`, { file, message });
+  const categories = dataset.entities.get(CATEGORIES_ID)?.json as { categories?: unknown } | undefined;
+  const categoryIds = new Set(keysOf(categories?.categories));
+
+  for (const entity of dataset.entities.values()) {
+    for (const state of statesOf(entity)) {
+      for (const ref of refsOf(entity.kind, state)) {
+        const target = dataset.entities.get(ref.id);
+        if (!target) report(entity.file, `${ref.field} → "${ref.id}": no such ${ref.kind}`);
+        else if (target.kind !== ref.kind) report(entity.file, `${ref.field} → "${ref.id}" is a ${target.kind}, expected a ${ref.kind}`);
+      }
+      if (entity.kind !== "card") continue;
+      for (const [slug, rate] of Object.entries((state.earn ?? {}) as Record<string, { category: string }>)) {
+        if (!categoryIds.has(rate.category)) report(entity.file, `earn.${slug}.category "${rate.category}" is not in ${CATEGORIES_ID}`);
+      }
+    }
+  }
+  return [...issues.values()];
+}
+
+function reachesAirline(start: string, edges: Map<string, Set<string>>, airline: Set<string>): boolean {
+  const seen = new Set([start]);
+  const queue = [start];
+  while (queue.length > 0) {
+    const program = queue.shift() as string;
+    if (airline.has(program)) return true;
+    for (const next of edges.get(program) ?? []) {
+      if (!seen.has(next)) {
+        seen.add(next);
+        queue.push(next);
+      }
+    }
+  }
+  return false;
+}
+
+export function checkScope(dataset: Dataset): Issue[] {
+  const entities = [...dataset.entities.values()];
+  const airline = new Set(
+    entities.filter((e) => e.kind === "program" && statesOf(e).some((s) => s.type === "airline")).map((e) => e.id),
+  );
+  const edges = new Map<string, Set<string>>();
+  for (const transfer of entities.filter((e) => e.kind === "transfer")) {
+    for (const state of statesOf(transfer)) {
+      if (state.status !== "active" || typeof state.from !== "string" || typeof state.to !== "string") continue;
+      if (!edges.has(state.from)) edges.set(state.from, new Set());
+      edges.get(state.from)?.add(state.to);
+    }
+  }
+
+  const issues: Issue[] = [];
+  for (const card of entities.filter((e) => e.kind === "card")) {
+    const programs = [...new Set(statesOf(card).map((s) => s.program).filter((p): p is string => typeof p === "string"))];
+    if (!programs.some((p) => reachesAirline(p, edges, airline))) {
+      issues.push({
+        file: card.file,
+        message: `program ${programs.join(", ")} cannot reach any airline program through transfers, so this card is out of scope`,
+      });
+    }
+  }
+  return issues;
+}

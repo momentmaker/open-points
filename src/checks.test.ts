@@ -1,0 +1,99 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { checkIdentity, checkReferences, checkScope } from "./checks.js";
+import { loadDataset } from "./dataset.js";
+import { airlineProgramState, cardState, event, smallWorld, timeline, tl, writeData } from "./test-fixtures.js";
+
+const CARD = "us/cards/test-bank/test-card";
+
+function load(world: Record<string, unknown>) {
+  return loadDataset(writeData(world)).dataset;
+}
+
+function messages(issues: { message: string }[]): string {
+  return issues.map((i) => i.message).join("\n");
+}
+
+test("the small world has no identity, reference or scope issues", () => {
+  const dataset = load(smallWorld());
+  assert.deepEqual([...checkIdentity(dataset), ...checkReferences(dataset), ...checkScope(dataset)], []);
+});
+
+test("an id that does not match the file path is reported", () => {
+  const world = smallWorld();
+  tl(world, CARD).id = "us/cards/test-bank/other";
+  assert.match(messages(checkIdentity(load(world))), /does not match its path/);
+});
+
+test("a repeated event key is reported", () => {
+  const world = smallWorld();
+  tl(world, CARD).events = [
+    event("fx", "2021-01-01", [{ op: "set", path: "/fx_fee_bps", from: 0, to: 300 }]),
+    event("fx", "2022-01-01", [{ op: "set", path: "/fx_fee_bps", from: 300, to: 0 }]),
+  ];
+  assert.match(messages(checkIdentity(load(world))), /event key "fx" is used more than once/);
+});
+
+test("a reference to a missing entity is reported", () => {
+  const world = smallWorld();
+  tl(world, CARD).initial.state.issuer = "us/issuers/nobody";
+  assert.match(messages(checkReferences(load(world))), /issuer → "us\/issuers\/nobody": no such issuer/);
+});
+
+test("a reference to the wrong kind of entity is reported", () => {
+  const world = smallWorld();
+  tl(world, CARD).initial.state.program = "global/carriers/xa";
+  assert.match(messages(checkReferences(load(world))), /is a carrier, expected a program/);
+});
+
+test("an earn category missing from the taxonomy is reported", () => {
+  const world = smallWorld();
+  tl(world, CARD).initial.state.earn.dining.category = "dinner";
+  assert.match(messages(checkReferences(load(world))), /earn\.dining\.category "dinner" is not in global\/taxonomy\/categories/);
+});
+
+test("an alliance member without a carrier file is reported", () => {
+  const world = smallWorld();
+  tl(world, "global/alliances/test-alliance").initial.state.members.zz = true;
+  assert.match(messages(checkReferences(load(world))), /members\.zz → "global\/carriers\/zz": no such carrier/);
+});
+
+test("a reference introduced by a later event is checked too", () => {
+  const world = smallWorld();
+  tl(world, CARD).events = [
+    event("moved", "2022-01-01", [{ op: "set", path: "/program", from: "us/programs/test-points", to: "us/programs/gone" }]),
+  ];
+  assert.match(messages(checkReferences(load(world))), /no such program/);
+});
+
+test("a card whose points cannot reach an airline is out of scope", () => {
+  const world = smallWorld();
+  delete world["us/transfers/test-points/xa-miles"];
+  delete world["us/transfers/test-points/hotel-points"];
+  assert.match(messages(checkScope(load(world))), /out of scope/);
+});
+
+test("a card that earns airline miles directly is in scope", () => {
+  const world = smallWorld();
+  world["us/cards/test-bank/air-card"] = timeline(
+    "card",
+    "us/cards/test-bank/air-card",
+    cardState({ program: "global/programs/xa-miles" }),
+  );
+  assert.deepEqual(checkScope(load(world)), []);
+});
+
+test("a transfer that has ended still counts if it was active earlier", () => {
+  const world = smallWorld();
+  delete world["us/transfers/test-points/hotel-points"];
+  tl(world, "us/transfers/test-points/xa-miles").events = [
+    event("ended", "2024-06-01", [{ op: "set", path: "/status", from: "active", to: "ended" }]),
+  ];
+  assert.deepEqual(checkScope(load(world)), []);
+});
+
+test("an airline program operated by a missing carrier is reported", () => {
+  const world = smallWorld();
+  world["global/programs/zz-miles"] = timeline("program", "global/programs/zz-miles", airlineProgramState("global/carriers/zz"));
+  assert.match(messages(checkReferences(load(world))), /operator → "global\/carriers\/zz": no such carrier/);
+});
