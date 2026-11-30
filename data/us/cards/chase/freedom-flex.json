@@ -1,0 +1,239 @@
+{
+  "$schema": "https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0/schema/v0/card.schema.json",
+  "id": "us/cards/chase/freedom-flex",
+  "events": [
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": 300,
+          "op": "set",
+          "path": "/fx_fee_bps",
+          "to": 0
+        }
+      ],
+      "effective": {
+        "not_after": "2026-10-04",
+        "not_before": "2024-06-21"
+      },
+      "key": "2026-10-fx-fee-bps",
+      "note": "First shown in the Wayback snapshot of 20261004034447; the snapshot of 20240621172446 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-11-30",
+          "archive_url": "https://web.archive.org/web/20261004034447/https://creditcards.chase.com/cash-back-credit-cards/freedom/flex",
+          "kind": "official-page",
+          "quote": "Earn rewards worldwide with no foreign transaction fees.",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/cash-back-credit-cards/freedom/flex"
+        }
+      ]
+    }
+  ],
+  "initial": {
+    "effective": "2020-09-28",
+    "sources": [
+      {
+        "accessed": "2026-11-30",
+        "archive_url": "https://web.archive.org/web/20200928181413/https://creditcards.chase.com/cash-back-credit-cards/freedom/flex",
+        "kind": "official-page",
+        "quote": "Mastercard World Elite ® Benefits",
+        "type": "primary",
+        "url": "https://creditcards.chase.com/cash-back-credit-cards/freedom/flex"
+      },
+      {
+        "accessed": "2026-11-30",
+        "archive_url": "https://web.archive.org/web/20200928181413/https://creditcards.chase.com/cash-back-credit-cards/freedom/flex",
+        "kind": "official-page",
+        "quote": "$0 &dagger; Same page link to Pricing and Terms",
+        "type": "primary",
+        "url": "https://creditcards.chase.com/cash-back-credit-cards/freedom/flex"
+      },
+      {
+        "accessed": "2026-11-30",
+        "archive_url": "https://web.archive.org/web/20201030013035/https://creditcards.chase.com/cash-back-credit-cards/freedom/flex",
+        "kind": "official-page",
+        "quote": "which amounts to 3% on transaction charges made internationally",
+        "type": "primary",
+        "url": "https://creditcards.chase.com/cash-back-credit-cards/freedom/flex"
+      },
+      {
+        "accessed": "2026-11-30",
+        "archive_url": "https://web.archive.org/web/20200928181413/https://creditcards.chase.com/cash-back-credit-cards/freedom/flex",
+        "kind": "official-page",
+        "quote": "You will receive 20,000 bonus points with this bonus offer, which can be redeemed for $200 cash back.",
+        "type": "primary",
+        "url": "https://creditcards.chase.com/cash-back-credit-cards/freedom/flex"
+      },
+      {
+        "accessed": "2026-11-30",
+        "archive_url": "https://web.archive.org/web/20200928181413/https://creditcards.chase.com/cash-back-credit-cards/freedom/flex",
+        "kind": "official-page",
+        "quote": "Earn 3% on dining at restaurants, including takeout and eligible delivery services.",
+        "type": "primary",
+        "url": "https://creditcards.chase.com/cash-back-credit-cards/freedom/flex"
+      },
+      {
+        "accessed": "2026-11-30",
+        "archive_url": "https://web.archive.org/web/20200928181413/https://creditcards.chase.com/cash-back-credit-cards/freedom/flex",
+        "kind": "official-page",
+        "quote": "Earn 3% on drugstore purchases.",
+        "type": "primary",
+        "url": "https://creditcards.chase.com/cash-back-credit-cards/freedom/flex"
+      },
+      {
+        "accessed": "2026-11-30",
+        "archive_url": "https://web.archive.org/web/20200928181413/https://creditcards.chase.com/cash-back-credit-cards/freedom/flex",
+        "kind": "official-page",
+        "quote": "Earn 1% on all other purchases.",
+        "type": "primary",
+        "url": "https://creditcards.chase.com/cash-back-credit-cards/freedom/flex"
+      },
+      {
+        "accessed": "2026-11-30",
+        "archive_url": "https://web.archive.org/web/20200928181413/https://creditcards.chase.com/cash-back-credit-cards/freedom/flex",
+        "kind": "official-page",
+        "quote": "Earn 5% on up to $1,500 on combined purchases in bonus categories each quarter you activate.",
+        "type": "primary",
+        "url": "https://creditcards.chase.com/cash-back-credit-cards/freedom/flex"
+      },
+      {
+        "accessed": "2026-11-30",
+        "archive_url": "https://web.archive.org/web/20200928181413/https://creditcards.chase.com/cash-back-credit-cards/freedom/flex",
+        "kind": "official-page",
+        "quote": "Earn 5% on travel purchased through Chase Ultimate Rewards.",
+        "type": "primary",
+        "url": "https://creditcards.chase.com/cash-back-credit-cards/freedom/flex"
+      }
+    ],
+    "state": {
+      "annual_fee": {
+        "amount": 0,
+        "currency": "USD",
+        "first_year_waived": false,
+        "tax_included": null,
+        "waiver_condition": null
+      },
+      "benefits": null,
+      "business": "none",
+      "credits": null,
+      "earn": {
+        "dining": {
+          "auto_top_category": false,
+          "cap": null,
+          "category": "dining",
+          "channel": "any",
+          "label": "3% on dining at restaurants, including takeout and eligible delivery services",
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 3,
+          "rotating": false,
+          "rounding": null
+        },
+        "drugstores": {
+          "auto_top_category": false,
+          "cap": null,
+          "category": "drugstores",
+          "channel": "any",
+          "label": "3% on drugstore purchases",
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 3,
+          "rotating": false,
+          "rounding": null
+        },
+        "other": {
+          "auto_top_category": false,
+          "cap": null,
+          "category": "other",
+          "channel": "any",
+          "label": "1% on all other purchases",
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 1,
+          "rotating": false,
+          "rounding": null
+        },
+        "rotating": {
+          "auto_top_category": false,
+          "cap": {
+            "amount": {
+              "amount": 150000,
+              "currency": "USD"
+            },
+            "period": "quarter"
+          },
+          "category": "rotating",
+          "channel": "any",
+          "label": "5% on up to $1,500 on combined purchases in bonus categories each quarter you activate",
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 5,
+          "rotating": true,
+          "rounding": null
+        },
+        "travel-portal": {
+          "auto_top_category": false,
+          "cap": null,
+          "category": "travel",
+          "channel": "portal",
+          "label": "5% on travel purchased through Chase Ultimate Rewards",
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 5,
+          "rotating": false,
+          "rounding": null
+        }
+      },
+      "family": "freedom",
+      "fx_fee_bps": 300,
+      "issuer": "us/issuers/chase",
+      "links": {
+        "official": "https://creditcards.chase.com/cash-back-credit-cards/freedom/flex",
+        "terms": null
+      },
+      "name": {
+        "en": "Chase Freedom Flex"
+      },
+      "network": "mastercard",
+      "offers": {
+        "public": {
+          "eligibility_text": null,
+          "tiers": [
+            {
+              "months": 3,
+              "rewards": [
+                {
+                  "points": 20000,
+                  "program": "us/programs/chase-ur",
+                  "type": "points"
+                }
+              ],
+              "spend": {
+                "amount": 50000,
+                "currency": "USD"
+              }
+            }
+          ],
+          "via": null
+        }
+      },
+      "predecessor": null,
+      "program": "us/programs/chase-ur",
+      "requires_local_credit_history": null,
+      "segment": "personal",
+      "status": "active"
+    }
+  }
+}
