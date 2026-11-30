@@ -1,0 +1,8 @@
+node_modules/
+build/
+.cache/
+.env
+.env.*
+.DS_Store
+*.log
+.superpowers/

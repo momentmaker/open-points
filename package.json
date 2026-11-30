@@ -1,0 +1,24 @@
+{
+  "name": "open-points",
+  "version": "0.1.0",
+  "description": "Open dataset of travel credit cards, points programs, transfer partners and airline alliances, with the dated history of every change",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --import tsx --test \"src/**/*.test.ts\"",
+    "typecheck": "tsc --noEmit",
+    "validate": "tsx scripts/validate.ts",
+    "format": "tsx scripts/format.ts",
+    "build": "tsx scripts/build.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "ajv": "^8.20.0",
+    "ajv-formats": "^3.0.1",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  }
+}
