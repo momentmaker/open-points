@@ -31,7 +31,7 @@ export class PoliteFetcher implements Fetcher {
 
   constructor(private readonly opts: PoliteFetcherOptions) {
     this.fetchFn = opts.fetch ?? ((url, init) => fetch(url, init));
-    this.minIntervalMs = opts.minIntervalMs ?? 2000;
+    this.minIntervalMs = opts.minIntervalMs ?? 5000;
     this.maxRetries = opts.maxRetries ?? 3;
     this.sleep = opts.sleep ?? ((ms) => new Promise((resolve) => setTimeout(resolve, ms)));
     this.now = opts.now ?? (() => Date.now());
@@ -43,10 +43,17 @@ export class PoliteFetcher implements Fetcher {
     const host = new URL(url).host;
     for (let attempt = 0; ; attempt += 1) {
       await this.waitForTurn(host);
-      const response = await this.fetchFn(url, { headers: { "user-agent": USER_AGENT } });
+      let response: Awaited<ReturnType<FetchLike>>;
+      try {
+        response = await this.fetchFn(url, { headers: { "user-agent": USER_AGENT } });
+      } catch (error) {
+        if (attempt >= this.maxRetries) throw error;
+        await this.backOff(attempt);
+        continue;
+      }
       const retryable = response.status === 429 || response.status >= 500;
       if (retryable && attempt < this.maxRetries) {
-        await this.sleep(this.minIntervalMs * 2 ** (attempt + 1));
+        await this.backOff(attempt);
         continue;
       }
       const entry: CachedResponse = {
@@ -58,6 +65,10 @@ export class PoliteFetcher implements Fetcher {
       if (DEFINITIVE_STATUSES.has(response.status)) this.opts.cache.set(entry);
       return entry;
     }
+  }
+
+  private backOff(attempt: number): Promise<void> {
+    return this.sleep(this.minIntervalMs * 2 ** (attempt + 1));
   }
 
   private async waitForTurn(host: string): Promise<void> {

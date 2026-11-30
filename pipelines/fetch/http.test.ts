@@ -84,3 +84,57 @@ test("a 404 is cached and not retried", async () => {
   assert.equal(calls.length, 1);
   assert.equal(cache.get("https://a.test/gone")?.status, 404);
 });
+
+function flakyHarness(failures: number, maxRetries = 3) {
+  let clock = 0;
+  let calls = 0;
+  const sleeps: number[] = [];
+  const fetch: FetchLike = async () => {
+    calls += 1;
+    if (calls <= failures) throw new TypeError("fetch failed");
+    return { status: 200, text: async () => "ok" };
+  };
+  const cache = new DiskCache(mkdtempSync(join(tmpdir(), "op-cache-")));
+  const fetcher = new PoliteFetcher({
+    cache,
+    fetch,
+    minIntervalMs: 2000,
+    maxRetries,
+    now: () => clock,
+    sleep: async (ms) => {
+      sleeps.push(ms);
+      clock += ms;
+    },
+  });
+  return { fetcher, sleeps, calls: () => calls };
+}
+
+test("a refused connection is retried with backoff", async () => {
+  const { fetcher, sleeps, calls } = flakyHarness(1);
+  assert.equal((await fetcher.get("https://a.test/x")).body, "ok");
+  assert.equal(calls(), 2);
+  assert.deepEqual(sleeps, [4000]);
+});
+
+test("a connection that keeps failing throws after the last retry", async () => {
+  const { fetcher, calls } = flakyHarness(5, 2);
+  await assert.rejects(fetcher.get("https://a.test/x"), /fetch failed/);
+  assert.equal(calls(), 3);
+});
+
+test("the default spacing between requests to one host is five seconds", async () => {
+  let clock = 0;
+  const sleeps: number[] = [];
+  const fetcher = new PoliteFetcher({
+    cache: new DiskCache(mkdtempSync(join(tmpdir(), "op-cache-"))),
+    fetch: async () => ({ status: 200, text: async () => "ok" }),
+    now: () => clock,
+    sleep: async (ms) => {
+      sleeps.push(ms);
+      clock += ms;
+    },
+  });
+  await fetcher.get("https://a.test/1");
+  await fetcher.get("https://a.test/2");
+  assert.deepEqual(sleeps, [5000]);
+});
