@@ -109,12 +109,13 @@ export class ClaudeCodeExtractor implements CardExtractor {
       return { ...verifyQuotes(stored, pageText), fromCache: true };
     }
     const schema = extractedCardSchema(ctx.categories);
+    const { $schema: _draft, ...jsonSchema } = z.toJSONSchema(schema);
     const args = [
       "-p",
       "--output-format",
       "json",
       "--json-schema",
-      JSON.stringify(z.toJSONSchema(schema)),
+      JSON.stringify(jsonSchema),
       "--system-prompt",
       SYSTEM_PROMPT,
       "--model",

@@ -51,7 +51,9 @@ test("the CLI runs headless with no tools, settings, MCP servers or skills", asy
   assert.equal(flagValue(args, "--model"), "claude-opus-5-5");
   assert.equal(flagValue(args, "--effort"), "medium");
   assert.equal(flagValue(args, "--system-prompt"), SYSTEM_PROMPT);
-  assert.equal(JSON.parse(flagValue(args, "--json-schema") ?? "{}").type, "object");
+  const schema = JSON.parse(flagValue(args, "--json-schema") ?? "{}");
+  assert.equal(schema.type, "object");
+  assert.equal("$schema" in schema, false);
   assert.match(stdin, /Archived on: 2020-01-12/);
 });
 
