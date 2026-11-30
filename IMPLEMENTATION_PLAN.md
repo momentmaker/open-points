@@ -18,7 +18,7 @@ Spec: `docs/superpowers/specs/2026-11-29-open-points-v1-design.md`
 **Goal**: URL discovery, observations, change detection, bisect, assembly, evidence and PRs, one card at a time.
 **Success Criteria**: A dry run for the Sapphire Reserve reproduces $450 → $550 (January 2020) → $795 (June 2025) for new applicants, and its file passes `npm run validate`.
 **Tests**: observe, changes, bisect, assemble, evidence, pr, targets. Details in `docs/superpowers/plans/2026-11-30-open-points-backfill.md`.
-**Status**: In Progress
+**Status**: Complete (Sapphire Reserve backfill merged in PR #1 on 2026-11-30)
 
 ## Stage 2c: Leads and agreements
 **Goal**: Blog leads, CFPB card agreements, existing-cardholder events, issuers whose archived pages are JavaScript-only.
