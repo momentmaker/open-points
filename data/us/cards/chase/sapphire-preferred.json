@@ -274,6 +274,46 @@
       "changes": [
         {
           "op": "add",
+          "path": "/earn/streaming",
+          "to": {
+            "auto_top_category": false,
+            "cap": null,
+            "category": "streaming",
+            "channel": "any",
+            "label": "3x points on select streaming services",
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 3,
+            "rotating": false,
+            "rounding": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2021-08-19",
+        "not_before": "2021-08-16"
+      },
+      "key": "2021-08-earn-streaming",
+      "note": "First shown in the Wayback snapshot of 20210819011347; the snapshot of 20210816055620 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-11-30",
+          "archive_url": "https://web.archive.org/web/20210819011347/https://creditcards.chase.com/rewards-credit-cards/sapphire/preferred",
+          "kind": "official-page",
+          "quote": "New! Earn 3x points on select streaming services.",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/rewards-credit-cards/sapphire/preferred"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "op": "add",
           "path": "/earn/travel-portal",
           "to": {
             "auto_top_category": false,
@@ -302,7 +342,7 @@
           "accessed": "2026-11-30",
           "archive_url": "https://web.archive.org/web/20210819011347/https://creditcards.chase.com/rewards-credit-cards/sapphire/preferred",
           "kind": "official-page",
-          "quote": "New! Earn 5x total points on travel purchased through Chase Ultimate Rewards ® , excluding hotel purchases that qualify for the $50 Anniversary Hotel Credit.",
+          "quote": "Earn 5x total points on travel purchased through Chase Ultimate Rewards ®",
           "type": "primary",
           "url": "https://creditcards.chase.com/rewards-credit-cards/sapphire/preferred"
         }
@@ -474,7 +514,7 @@
           "accessed": "2026-11-30",
           "archive_url": "https://web.archive.org/web/20260616022201/https://creditcards.chase.com/rewards-credit-cards/sapphire/preferred",
           "kind": "official-page",
-          "quote": "3X points",
+          "quote": "3X points on gas stations, EV charging, and vacation homes at top brands",
           "type": "primary",
           "url": "https://creditcards.chase.com/rewards-credit-cards/sapphire/preferred"
         }
