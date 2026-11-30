@@ -1,0 +1,69 @@
+import type Anthropic from "@anthropic-ai/sdk";
+import { betaZodOutputFormat } from "@anthropic-ai/sdk/helpers/beta/zod";
+import type { Budget } from "./budget.js";
+import { extractedCardSchema, type ExtractedCard } from "./schema.js";
+import { verifyQuotes } from "./verify.js";
+
+export const EXTRACTION_MODEL = "claude-opus-5-5";
+
+export type ParseClient = Pick<Anthropic, "beta">;
+
+export interface ExtractionContext {
+  cardName: string;
+  pageUrl: string;
+  snapshotDate: string;
+  categories: [string, ...string[]];
+}
+
+const SYSTEM_PROMPT = `You extract facts about one credit card from the text of an archived web page.
+
+Report only what this page states. If the page does not state a value, return null for it. Do not use outside knowledge or infer from other cards.
+
+For every value, copy the exact words from the page that state it into "quote". Another program checks each quote against the page, and values without a matching quote are discarded.
+
+Money is in minor units: $95 is 9500, $4,000 is 400000, ¥11,000 is 11000 (yen has no minor unit).
+Earn rates: one entry per rate the page lists. "3X points per $1 on dining" is points 3, per_amount_minor 100, category dining. Use category "other" for the base rate on everything else. Mark channel "portal" only when the rate applies only to bookings through the issuer's travel site.
+Foreign transaction fee: "no foreign transaction fees" is 0; "3% of each transaction" is 300.
+public_offer is the welcome bonus shown to the general public on this page.
+If this is not a page about this card's terms (an error page, a sign-in page, a list of many cards), set is_card_page to false and every value to null.`;
+
+export class ClaudeExtractor {
+  constructor(
+    private readonly client: ParseClient,
+    private readonly budget: Budget,
+  ) {}
+
+  async extract(pageText: string, ctx: ExtractionContext): Promise<{ extracted: ExtractedCard; dropped: string[] }> {
+    this.budget.ensureRoom();
+    const response = await this.client.beta.messages.parse({
+      model: EXTRACTION_MODEL,
+      max_tokens: 16000,
+      betas: ["server-side-fallback-2026-07-01"],
+      fallbacks: "default",
+      output_config: { effort: "medium", format: betaZodOutputFormat(extractedCardSchema(ctx.categories)) },
+      system: SYSTEM_PROMPT,
+      messages: [
+        {
+          role: "user",
+          content: [
+            `Card: ${ctx.cardName}`,
+            `Page: ${ctx.pageUrl}`,
+            `Archived on: ${ctx.snapshotDate}`,
+            `Allowed earn categories: ${ctx.categories.join(", ")}`,
+            "",
+            "<page_text>",
+            pageText,
+            "</page_text>",
+          ].join("\n"),
+        },
+      ],
+    });
+    this.budget.charge(response.model, response.usage);
+
+    const where = `${ctx.pageUrl} (${ctx.snapshotDate})`;
+    if (response.stop_reason === "refusal") throw new Error(`Extraction refused for ${where}`);
+    if (response.stop_reason === "max_tokens") throw new Error(`Extraction hit max_tokens for ${where}`);
+    if (!response.parsed_output) throw new Error(`Extraction returned no parseable output for ${where}`);
+    return verifyQuotes(response.parsed_output, pageText);
+  }
+}

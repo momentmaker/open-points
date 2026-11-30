@@ -1,0 +1,81 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { Budget, BudgetExceededError } from "./budget.js";
+import { ClaudeExtractor, EXTRACTION_MODEL, type ExtractionContext, type ParseClient } from "./claude.js";
+import { sampleExtraction } from "./fixtures.js";
+
+const CTX: ExtractionContext = {
+  cardName: "Chase Sapphire Reserve",
+  pageUrl: "https://creditcards.chase.com/rewards-credit-cards/sapphire/reserve",
+  snapshotDate: "2020-01-12",
+  categories: ["dining", "travel", "other"],
+};
+
+const PAGE = "Chase Sapphire Reserve. Visa Infinite. $550 Annual Fee. no foreign transaction fees. 3X points on dining. Earn 50,000 bonus points";
+
+function stubClient(response: Record<string, unknown>) {
+  const requests: Record<string, unknown>[] = [];
+  const client = {
+    beta: {
+      messages: {
+        parse: async (params: Record<string, unknown>) => {
+          requests.push(params);
+          return response;
+        },
+      },
+    },
+  } as unknown as ParseClient;
+  return { client, requests };
+}
+
+const OK = {
+  model: EXTRACTION_MODEL,
+  stop_reason: "end_turn",
+  usage: { input_tokens: 10_000, output_tokens: 1_000 },
+  parsed_output: sampleExtraction(),
+};
+
+test("the request uses Opus 5.5, medium effort and server-side fallbacks", async () => {
+  const { client, requests } = stubClient(OK);
+  await new ClaudeExtractor(client, new Budget(5)).extract(PAGE, CTX);
+  const params = requests[0];
+  assert.equal(params.model, EXTRACTION_MODEL);
+  assert.equal(params.fallbacks, "default");
+  assert.deepEqual(params.betas, ["server-side-fallback-2026-07-01"]);
+  assert.equal((params.output_config as { effort: string }).effort, "medium");
+});
+
+test("the page text and context reach the model", async () => {
+  const { client, requests } = stubClient(OK);
+  await new ClaudeExtractor(client, new Budget(5)).extract(PAGE, CTX);
+  const content = JSON.stringify(requests[0].messages);
+  assert.match(content, /Archived on: 2020-01-12/);
+  assert.match(content, /\$550 Annual Fee/);
+});
+
+test("extracted values are quote-verified and the call is charged", async () => {
+  const response = { ...OK, parsed_output: { ...sampleExtraction(), fx_fee_bps: { value: 300, quote: "3% foreign fee" } } };
+  const { client } = stubClient(response);
+  const budget = new Budget(5);
+  const { extracted, dropped } = await new ClaudeExtractor(client, budget).extract(PAGE, CTX);
+  assert.equal(extracted.fx_fee_bps.value, null);
+  assert.deepEqual(dropped, ["fx_fee_bps"]);
+  assert.ok(budget.spent > 0);
+});
+
+test("a refusal is an error, not an empty extraction", async () => {
+  const { client } = stubClient({ ...OK, stop_reason: "refusal", parsed_output: null });
+  await assert.rejects(new ClaudeExtractor(client, new Budget(5)).extract(PAGE, CTX), /refused/);
+});
+
+test("no parseable output is an error", async () => {
+  const { client } = stubClient({ ...OK, parsed_output: null });
+  await assert.rejects(new ClaudeExtractor(client, new Budget(5)).extract(PAGE, CTX), /no parseable output/);
+});
+
+test("an exhausted budget stops the call before it is made", async () => {
+  const { client, requests } = stubClient(OK);
+  const budget = new Budget(0);
+  await assert.rejects(new ClaudeExtractor(client, budget).extract(PAGE, CTX), BudgetExceededError);
+  assert.equal(requests.length, 0);
+});
