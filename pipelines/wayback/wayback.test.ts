@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { archiveUrl, cdxUrl, listSnapshots, parseCdx, quarterlySample, snapshotDate, snapshotUrl } from "./wayback.js";
+import { archiveUrl, cdxUrl, listSnapshots, listSnapshotsForUrls, parseCdx, parseUrlList, prefixCdxUrl, quarterlySample, snapshotDate, snapshotUrl } from "./wayback.js";
 
 const PAGE = "https://creditcards.chase.com/rewards-credit-cards/sapphire/reserve";
 const CDX = JSON.stringify([
@@ -58,4 +58,37 @@ test("cdxUrl can bound the query to a day so the cached answer refreshes", () =>
 
 test("a CDX answer that isn't JSON fails with a clear message", () => {
   assert.throws(() => parseCdx("<html>Too many requests</html>"), /CDX response is not JSON/);
+});
+
+test("prefixCdxUrl asks for one row per distinct URL under a prefix", () => {
+  const url = new URL(prefixCdxUrl("creditcards.chase.com/rewards-credit-cards/sapphire"));
+  assert.equal(url.searchParams.get("matchType"), "prefix");
+  assert.equal(url.searchParams.get("collapse"), "urlkey");
+  assert.equal(url.searchParams.get("filter"), "statuscode:200");
+});
+
+test("parseUrlList drops assets and sorts by URL", () => {
+  const body = JSON.stringify([
+    ["original", "timestamp"],
+    ["https://x.test/cards/reserve", "20160901000000"],
+    ["https://x.test/cards/app.js", "20160901000000"],
+    ["https://x.test/cards/art.png?v=2", "20160901000000"],
+    ["https://x.test/cards/preferred", "20150101000000"],
+  ]);
+  assert.deepEqual(
+    parseUrlList(body).map((u) => u.original),
+    ["https://x.test/cards/preferred", "https://x.test/cards/reserve"],
+  );
+});
+
+test("snapshots from several URLs are merged in time order", async () => {
+  const answers: Record<string, string> = {
+    "https://x.test/old": JSON.stringify([["timestamp", "original", "statuscode", "digest"], ["20170101000000", "https://x.test/old", "200", "A"]]),
+    "https://x.test/new": JSON.stringify([["timestamp", "original", "statuscode", "digest"], ["20160101000000", "https://x.test/new", "200", "B"], ["20210101000000", "https://x.test/new", "200", "C"]]),
+  };
+  const fetcher = {
+    get: async (url: string) => ({ url, status: 200, fetchedAt: "", body: answers[new URL(url).searchParams.get("url") ?? ""] }),
+  };
+  const merged = await listSnapshotsForUrls(fetcher, ["https://x.test/old", "https://x.test/new"]);
+  assert.deepEqual(merged.map((s) => s.digest), ["B", "A", "C"]);
 });

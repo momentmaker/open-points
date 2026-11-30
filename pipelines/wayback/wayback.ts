@@ -6,7 +6,15 @@ export interface Snapshot {
   digest: string;
 }
 
+export interface CapturedUrl {
+  original: string;
+  firstTimestamp: string;
+}
+
 type Located = Pick<Snapshot, "timestamp" | "original">;
+
+const CDX_ENDPOINT = "https://web.archive.org/cdx/search/cdx";
+const ASSET = /\.(js|css|png|jpe?g|gif|svg|ico|webp|woff2?|ttf|json|xml|pdf)(\?|$)/i;
 
 export function cdxUrl(pageUrl: string, to?: string): string {
   const params = new URLSearchParams({
@@ -17,30 +25,59 @@ export function cdxUrl(pageUrl: string, to?: string): string {
     collapse: "digest",
   });
   if (to) params.set("to", to);
-  return `https://web.archive.org/cdx/search/cdx?${params}`;
+  return `${CDX_ENDPOINT}?${params}`;
 }
 
-export function parseCdx(body: string): Snapshot[] {
-  if (body.trim() === "") return [];
+export function prefixCdxUrl(prefix: string): string {
+  const params = new URLSearchParams({
+    url: prefix,
+    matchType: "prefix",
+    output: "json",
+    fl: "original,timestamp",
+    filter: "statuscode:200",
+    collapse: "urlkey",
+  });
+  return `${CDX_ENDPOINT}?${params}`;
+}
+
+function parseRows(body: string): { header: string[]; data: string[][] } {
+  if (body.trim() === "") return { header: [], data: [] };
   let rows: string[][];
   try {
     rows = JSON.parse(body) as string[][];
   } catch {
     throw new Error(`CDX response is not JSON: ${body.slice(0, 80)}`);
   }
-  if (rows.length === 0) return [];
-  const [header, ...data] = rows;
-  const column = (name: string): number => {
-    const index = header.indexOf(name);
-    if (index === -1) throw new Error(`CDX response has no "${name}" column`);
-    return index;
-  };
-  const t = column("timestamp");
-  const o = column("original");
-  const d = column("digest");
+  const [header = [], ...data] = rows;
+  return { header, data };
+}
+
+function column(header: string[], name: string): number {
+  const index = header.indexOf(name);
+  if (index === -1) throw new Error(`CDX response has no "${name}" column`);
+  return index;
+}
+
+export function parseCdx(body: string): Snapshot[] {
+  const { header, data } = parseRows(body);
+  if (data.length === 0) return [];
+  const t = column(header, "timestamp");
+  const o = column(header, "original");
+  const d = column(header, "digest");
   return data
     .map((row) => ({ timestamp: row[t], original: row[o], digest: row[d] }))
     .sort((a, b) => a.timestamp.localeCompare(b.timestamp));
+}
+
+export function parseUrlList(body: string): CapturedUrl[] {
+  const { header, data } = parseRows(body);
+  if (data.length === 0) return [];
+  const o = column(header, "original");
+  const t = column(header, "timestamp");
+  return data
+    .map((row) => ({ original: row[o], firstTimestamp: row[t] }))
+    .filter((u) => !ASSET.test(u.original))
+    .sort((a, b) => a.original.localeCompare(b.original));
 }
 
 export function quarterlySample(snapshots: Snapshot[]): Snapshot[] {
@@ -72,4 +109,16 @@ export async function listSnapshots(fetcher: Fetcher, pageUrl: string, to?: stri
   const response = await fetcher.get(cdxUrl(pageUrl, to));
   if (response.status !== 200) throw new Error(`CDX query failed (${response.status}) for ${pageUrl}`);
   return parseCdx(response.body);
+}
+
+export async function listSnapshotsForUrls(fetcher: Fetcher, urls: string[], to?: string): Promise<Snapshot[]> {
+  const all: Snapshot[] = [];
+  for (const url of urls) all.push(...(await listSnapshots(fetcher, url, to)));
+  return all.sort((a, b) => a.timestamp.localeCompare(b.timestamp));
+}
+
+export async function listUrls(fetcher: Fetcher, prefix: string): Promise<CapturedUrl[]> {
+  const response = await fetcher.get(prefixCdxUrl(prefix));
+  if (response.status !== 200) throw new Error(`CDX prefix query failed (${response.status}) for ${prefix}`);
+  return parseUrlList(response.body);
 }
