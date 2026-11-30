@@ -115,8 +115,12 @@ export function carrierState(iata: string, overrides: Record<string, unknown> = 
   return { name: { en: `Carrier ${iata}` }, iata, program: "none", ...overrides };
 }
 
-export function allianceState(members: string[]) {
-  return { name: { en: "Test Alliance" }, members: Object.fromEntries(members.map((slug) => [slug, true])) };
+export function allianceState(members: string[], complete = true) {
+  return {
+    name: { en: "Test Alliance" },
+    members: Object.fromEntries(members.map((slug) => [slug, true])),
+    members_complete: complete,
+  };
 }
 
 export function issuerState(overrides: Record<string, unknown> = {}) {

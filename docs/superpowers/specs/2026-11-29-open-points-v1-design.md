@@ -220,7 +220,7 @@ Money is always `{ "amount": <integer minor units>, "currency": "<ISO 4217>" }`,
 
 **transfer:** one file per route, in `<country>/transfers/<from-program>/<to-program>.json`. Routes with different card requirements get a suffix: `citi-ty/jetblue--basic.json`.
 - `from`, `to`: program ids
-- `ratio`: `{ "from": <int>, "to": <int> }`
+- `ratio`: `{ "from": <int>, "to": <int> }`, or `null` if unknown
 - `block_bonus`: `{ "every": <int>, "bonus": <int> }`, `"none"` or `null` (Marriott: 5,000 bonus miles per 60,000 points)
 - `minimum`, `increment`: integers, `"none"` or `null`
 - `fee`, one of:
@@ -236,7 +236,7 @@ Multi-hop routes, such as Japanese point-site chains, are separate transfers tha
 
 **carrier:** `name`, `iata`, `program` (program id, `"none"` or `null`).
 
-**alliance:** `name`, and `members` keyed by carrier slug (`"nh": true`). Joining an alliance is an `add` operation; leaving is a `remove`.
+**alliance:** `name`, `members` keyed by carrier slug (`"nh": true`), and `members_complete` (`false` while the list is known to be partial). Joining an alliance is an `add` operation; leaving is a `remove`.
 
 **transfer-bonus** (a plain dated record, not a timeline): `transfer` (transfer id), `percent`, `start`, `end`, `targeted`, `sources`.
 

@@ -21,10 +21,7 @@
       "from": "us/programs/chase-ur",
       "increment": 1000,
       "minimum": 1000,
-      "ratio": {
-        "from": 1,
-        "to": 1
-      },
+      "ratio": null,
       "requires_any_card": null,
       "status": "active",
       "to": "global/programs/united-mileageplus",

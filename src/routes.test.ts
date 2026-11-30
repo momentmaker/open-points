@@ -102,3 +102,15 @@ test("convert chains hops", () => {
   const toAir = hop(transferState("b", "c", { ratio: { from: 3, to: 1 }, block_bonus: { every: 60000, bonus: 5000 } }));
   assert.equal(convert(30000, [toHotel, toAir]), 25000);
 });
+
+test("convert is unknown when any hop's ratio is unknown", () => {
+  const known = hop(transferState("a", "b"));
+  const unknown = hop(transferState("b", "c", { ratio: null }));
+  assert.equal(convert(1000, [known, unknown]), null);
+});
+
+test("routes still lists a transfer whose ratio is unknown", () => {
+  const world = smallWorld();
+  tl(world, "us/transfers/test-points/xa-miles").initial.state.ratio = null;
+  assert.equal(routes(load(world), POINTS, "global/carriers/xa").length, 2);
+});

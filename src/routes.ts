@@ -7,7 +7,7 @@ type Optional<T> = T | "none" | null;
 export interface TransferState {
   from: string;
   to: string;
-  ratio: { from: number; to: number };
+  ratio: { from: number; to: number } | null;
   block_bonus: Optional<{ every: number; bonus: number }>;
   minimum: Optional<number>;
   increment: Optional<number>;
@@ -113,9 +113,10 @@ export function routes(dataset: Dataset, fromProgram: string, toCarrier: string,
   );
 }
 
-export function convert(points: number, hops: Hop[]): number {
+export function convert(points: number, hops: Hop[]): number | null {
   let amount = points;
   for (const hop of hops) {
+    if (hop.ratio === null) return null;
     if (typeof hop.minimum === "number" && amount < hop.minimum) return 0;
     if (typeof hop.increment === "number") amount = Math.floor(amount / hop.increment) * hop.increment;
     const base = Math.floor(amount / hop.ratio.from) * hop.ratio.to;

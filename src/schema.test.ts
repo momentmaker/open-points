@@ -116,3 +116,14 @@ test("an earn cap is a limit, \"none\" or null, and nothing else", () => {
 test("record kinds have no state schema", () => {
   assert.throws(() => validator.validateState("transfer-bonus", {}), /records, not timelines/);
 });
+
+test("an unknown transfer ratio is null", () => {
+  const state = transferState("us/programs/test-points", "global/programs/xa-miles", { ratio: null });
+  assert.deepEqual(validator.validateState("transfer", state), []);
+});
+
+test("an alliance must say whether its member list is complete", () => {
+  const world = smallWorld();
+  delete tl(world, "global/alliances/test-alliance").initial.state.members_complete;
+  assertRejected("alliance", world["global/alliances/test-alliance"]);
+});
