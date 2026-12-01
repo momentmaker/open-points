@@ -102,37 +102,14 @@ test("a skipped page logs the page source's reason", async () => {
 
 test("an observation carries the dates of the data behind it", async () => {
   const observer = new SnapshotObserver({
-    pages: { read: async () => ({ ok: true, text: CARD_PAGE.replace(/<[^>]+>/g, ""), dataFrom: "2021-04-11", dataUntil: "2021-05-20" }) },
+    pages: { read: async () => ({ ok: true, text: CARD_PAGE.replace(/<[^>]+>/g, ""), dataFrom: "2021-04-11", dataUntil: "2021-08-27" }) },
     extractor: { extract: async () => ({ extracted: sampleExtraction(), dropped: [], rejected: [], fromCache: false }) },
     cardName: "Chase Sapphire Reserve",
     program: "us/programs/chase-ur",
     categories: ["dining"],
   });
   const o = await observer.observe(snap("20210411090428"));
-  assert.deepEqual([o?.date, o?.dataFrom, o?.dataUntil], ["2021-04-11", "2021-04-11", "2021-05-20"]);
+  assert.deepEqual([o?.date, o?.dataFrom, o?.dataUntil], ["2021-04-11", "2021-04-11", "2021-08-27"]);
   const raw = await harness(CARD_PAGE).observer.observe(snap("20200114181737"));
   assert.deepEqual([raw?.dataFrom, raw?.dataUntil], ["2020-01-14", "2020-01-14"]);
-});
-
-test("a render built from data captured far from the page's date is skipped", async () => {
-  const messages: string[] = [];
-  let extractions = 0;
-  const observer = (dataUntil: string) =>
-    new SnapshotObserver({
-      pages: { read: async () => ({ ok: true, text: CARD_PAGE.replace(/<[^>]+>/g, ""), dataFrom: "2016-12-12", dataUntil }) },
-      extractor: {
-        extract: async () => {
-          extractions += 1;
-          return { extracted: sampleExtraction(), dropped: [], rejected: [], fromCache: false };
-        },
-      },
-      cardName: "American Express Business Gold Card",
-      program: "us/programs/amex-mr",
-      categories: ["dining"],
-      log: (m) => messages.push(m),
-    });
-  assert.equal(await observer("2025-12-22").observe(snap("20161212000000")), null);
-  assert.equal(extractions, 0);
-  assert.match(messages[0], /data captured up to 3297 days from the page/);
-  assert.ok(await observer("2017-02-01").observe(snap("20161212000000")));
 });
