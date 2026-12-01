@@ -1,0 +1,197 @@
+{
+  "$schema": "https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0/schema/v0/card.schema.json",
+  "id": "us/cards/capital-one/spark-miles",
+  "events": [
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "op": "add",
+          "path": "/earn/car-rentals-portal",
+          "to": {
+            "auto_top_category": false,
+            "cap": null,
+            "category": "car-rentals",
+            "channel": "portal",
+            "label": "5X miles on rental car bookings through Capital One Travel",
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 5,
+            "rotating": false,
+            "rounding": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2023-07-16",
+        "not_before": "2019-09-06"
+      },
+      "key": "2023-07-earn-car-rentals-portal",
+      "note": "First shown in the Wayback snapshot of 20190927020806; the snapshot of 20190906081224 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-01",
+          "archive_url": "https://web.archive.org/web/20190927020806/https://www.capitalone.com/small-business/credit-cards/spark-miles/",
+          "kind": "official-page",
+          "quote": "You will earn 5 miles per dollar for purchases (hotel and car rental only) made through Capital One Travel",
+          "type": "primary",
+          "url": "https://www.capitalone.com/small-business/credit-cards/spark-miles/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "op": "add",
+          "path": "/earn/hotels-portal",
+          "to": {
+            "auto_top_category": false,
+            "cap": null,
+            "category": "hotels",
+            "channel": "portal",
+            "label": "5X miles on hotel bookings through Capital One Travel",
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 5,
+            "rotating": false,
+            "rounding": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2023-07-16",
+        "not_before": "2019-09-06"
+      },
+      "key": "2023-07-earn-hotels-portal",
+      "note": "First shown in the Wayback snapshot of 20190927020806; the snapshot of 20190906081224 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-01",
+          "archive_url": "https://web.archive.org/web/20190927020806/https://www.capitalone.com/small-business/credit-cards/spark-miles/",
+          "kind": "official-page",
+          "quote": "You will earn 5 miles per dollar for purchases (hotel and car rental only) made through Capital One Travel",
+          "type": "primary",
+          "url": "https://www.capitalone.com/small-business/credit-cards/spark-miles/"
+        }
+      ]
+    }
+  ],
+  "initial": {
+    "effective": "2017-05-05",
+    "sources": [
+      {
+        "accessed": "2026-12-01",
+        "archive_url": "https://web.archive.org/web/20170505022231/https://www.capitalone.com/small-business/credit-cards/spark-miles/",
+        "kind": "official-page",
+        "quote": "Spark® Miles also comes with Visa® Business Benefits",
+        "type": "primary",
+        "url": "https://www.capitalone.com/small-business/credit-cards/spark-miles/"
+      },
+      {
+        "accessed": "2026-12-01",
+        "archive_url": "https://web.archive.org/web/20181003034248/https://www.capitalone.com/small-business/credit-cards/spark-miles/",
+        "kind": "official-page",
+        "quote": "$0 intro for the first year, $95 after that",
+        "type": "primary",
+        "url": "https://www.capitalone.com/small-business/credit-cards/spark-miles/"
+      },
+      {
+        "accessed": "2026-12-01",
+        "archive_url": "https://web.archive.org/web/20170505022231/https://www.capitalone.com/small-business/credit-cards/spark-miles/",
+        "kind": "official-page",
+        "quote": "No foreign transaction fees",
+        "type": "primary",
+        "url": "https://www.capitalone.com/small-business/credit-cards/spark-miles/"
+      },
+      {
+        "accessed": "2026-12-01",
+        "archive_url": "https://web.archive.org/web/20170505022231/https://www.capitalone.com/small-business/credit-cards/spark-miles/",
+        "kind": "official-page",
+        "quote": "Earn a one-time bonus of 50,000 miles—equal to $500 in travel—once you spend $4,500 on purchases within the first 3 months",
+        "type": "primary",
+        "url": "https://www.capitalone.com/small-business/credit-cards/spark-miles/"
+      },
+      {
+        "accessed": "2026-12-01",
+        "archive_url": "https://web.archive.org/web/20170505022231/https://www.capitalone.com/small-business/credit-cards/spark-miles/",
+        "kind": "official-page",
+        "quote": "Earn unlimited 2X miles on every purchase for your business",
+        "type": "primary",
+        "url": "https://www.capitalone.com/small-business/credit-cards/spark-miles/"
+      }
+    ],
+    "state": {
+      "annual_fee": {
+        "amount": 9500,
+        "currency": "USD",
+        "first_year_waived": true,
+        "tax_included": null,
+        "waiver_condition": null
+      },
+      "benefits": null,
+      "business": null,
+      "credits": null,
+      "earn": {
+        "other": {
+          "auto_top_category": false,
+          "cap": null,
+          "category": "other",
+          "channel": "any",
+          "label": "Earn unlimited 2X miles on every purchase for your business",
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 2,
+          "rotating": false,
+          "rounding": null
+        }
+      },
+      "family": "spark",
+      "fx_fee_bps": 0,
+      "issuer": "us/issuers/capital-one",
+      "links": {
+        "official": "https://www.capitalone.com/small-business/credit-cards/spark-miles/",
+        "terms": null
+      },
+      "name": {
+        "en": "Capital One Spark Miles for Business"
+      },
+      "network": "visa",
+      "offers": {
+        "public": {
+          "eligibility_text": null,
+          "tiers": [
+            {
+              "months": 3,
+              "rewards": [
+                {
+                  "points": 50000,
+                  "program": "us/programs/capital-one-miles",
+                  "type": "points"
+                }
+              ],
+              "spend": {
+                "amount": 450000,
+                "currency": "USD"
+              }
+            }
+          ],
+          "via": null
+        }
+      },
+      "predecessor": null,
+      "program": "us/programs/capital-one-miles",
+      "requires_local_credit_history": null,
+      "segment": "business",
+      "status": "active"
+    }
+  }
+}
