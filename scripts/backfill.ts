@@ -140,7 +140,7 @@ try {
       quote: after?.quotes.get(change.path) ?? null,
     });
   }
-  const ordered = orderWindows(dated);
+  const ordered = orderWindows(dated, observations[0]?.date);
   ordered.sort((a, b) => windowStart(a.window).localeCompare(windowStart(b.window)) || a.path.localeCompare(b.path));
 
   if (observations.length === 0) {

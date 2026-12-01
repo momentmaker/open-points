@@ -1,6 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { snap } from "./fixtures.js";
+import { ArchiveBlockedError } from "../render/render.js";
 import { RawPageSource, RenderedPageSource } from "./pages.js";
 
 test("a raw page that isn't a 200 is skipped with its status", async () => {
@@ -35,4 +36,13 @@ test("a rendered page reports the dates of the data it was served", async () => 
     dataFrom: "2021-04-11",
     dataUntil: "2021-08-27",
   });
+});
+
+test("a render that fails is a skipped page, but an archive block still stops the run", async () => {
+  const failing = new RenderedPageSource({ render: async () => Promise.reject(new Error("page.goto: net::ERR_TIMED_OUT")) });
+  const read = await failing.read(snap("20231001025500"));
+  assert.equal(read.ok, false);
+  assert.match(read.ok ? "" : read.reason, /render failed: page.goto: net::ERR_TIMED_OUT/);
+  const blocked = new RenderedPageSource({ render: async () => Promise.reject(new ArchiveBlockedError("refused twice")) });
+  await assert.rejects(blocked.read(snap("20231001025500")), ArchiveBlockedError);
 });

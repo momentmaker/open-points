@@ -30,7 +30,7 @@ export interface RouteLike {
 export interface PageLike {
   route(pattern: string, handler: (route: RouteLike) => Promise<void>): Promise<void>;
   on(event: "response", handler: (response: ResponseLike) => void): void;
-  goto(url: string, options: { waitUntil: "networkidle"; timeout: number }): Promise<unknown>;
+  goto(url: string, options: { waitUntil: "networkidle"; timeout: number }): Promise<{ status(): number } | null | void>;
   content(): Promise<string>;
   close(): Promise<void>;
 }
@@ -71,11 +71,14 @@ export class PlaywrightRenderer implements Renderer {
       await page.route("**/*", (route) =>
         BLOCKED_RESOURCE_TYPES.has(route.request().resourceType()) ? route.abort() : route.continue(),
       );
+      let response: { status(): number } | null | void = null;
       try {
-        await page.goto(archiveUrl(snapshot), { waitUntil: "networkidle", timeout: this.timeoutMs });
+        response = await page.goto(archiveUrl(snapshot), { waitUntil: "networkidle", timeout: this.timeoutMs });
       } catch (error) {
         if (!isTimeout(error)) throw error;
       }
+      const status = response ? response.status() : 200;
+      if (status !== 200) throw new Error(`archive returned HTTP ${status} for ${archiveUrl(snapshot)}`);
       const html = stripToolbar(await page.content());
       const span = captureSpan(dataUrls);
       return span ? `${html}\n<!-- open-points:data-captures ${span.from} ${span.to} -->` : html;
@@ -88,6 +91,12 @@ export class PlaywrightRenderer implements Renderer {
     if (!this.browser) return;
     const browser = this.browser;
     this.browser = null;
-    await (await browser).close();
+    let launched: BrowserLike;
+    try {
+      launched = await browser;
+    } catch {
+      return;
+    }
+    await launched.close();
   }
 }

@@ -1,3 +1,4 @@
+import { BudgetExceededError } from "../extract/budget.js";
 import type { Fetcher } from "../fetch/http.js";
 import type { Renderer } from "../render/render.js";
 import { htmlToText } from "../text/text.js";
@@ -24,7 +25,13 @@ export class RenderedPageSource implements PageSource {
   constructor(private readonly renderer: Renderer) {}
 
   async read(snapshot: Snapshot): Promise<PageRead> {
-    const html = await this.renderer.render(snapshot);
+    let html: string;
+    try {
+      html = await this.renderer.render(snapshot);
+    } catch (error) {
+      if (error instanceof BudgetExceededError) throw error;
+      return { ok: false, reason: `render failed: ${(error as Error).message}` };
+    }
     const span = DATA_CAPTURES.exec(html);
     const text = htmlToText(html);
     if (!span) return { ok: true, text };

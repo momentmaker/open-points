@@ -4,7 +4,7 @@ import { captureSpan, PlaywrightRenderer, stripToolbar, type BrowserLike, type P
 
 const SNAPSHOT = { timestamp: "20231001025500", original: "https://www.americanexpress.com/us/credit-cards/card/platinum/", digest: "d" };
 
-function fakeBrowser(goto: () => Promise<void> = async () => undefined) {
+function fakeBrowser(goto: () => Promise<void> = async () => undefined, status = 200) {
   const log = { launches: 0, gotoUrls: [] as string[], closedPages: 0, closedBrowsers: 0 };
   let handler: ((route: RouteLike) => Promise<void>) | null = null;
   const page: PageLike = {
@@ -14,6 +14,7 @@ function fakeBrowser(goto: () => Promise<void> = async () => undefined) {
     goto: async (url) => {
       log.gotoUrls.push(url);
       await goto();
+      return { status: () => status };
     },
     on: () => undefined,
     content: async () => "<p>Annual Fee: $695</p>",
@@ -152,3 +153,14 @@ function fakeBrowserWithResponses(responses: [string, string][]) {
   const browser: BrowserLike = { newPage: async () => page, close: async () => undefined };
   return { launch: async () => browser, emit };
 }
+
+test("a non-200 archive response is reported as an error", async () => {
+  const { launch } = fakeBrowser(async () => undefined, 429);
+  await assert.rejects(new PlaywrightRenderer(launch).render(SNAPSHOT), /archive returned HTTP 429/);
+});
+
+test("closing after a failed launch doesn't throw", async () => {
+  const renderer = new PlaywrightRenderer(async () => Promise.reject(new Error("Could not start Chrome")));
+  await assert.rejects(renderer.render(SNAPSHOT), /Could not start Chrome/);
+  await renderer.close();
+});

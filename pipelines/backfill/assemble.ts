@@ -148,12 +148,14 @@ export function checkTimeline(validator: SchemaValidator, timeline: Timeline): s
   return issues;
 }
 
-export function orderWindows(changes: DatedChange[]): DatedChange[] {
+export function orderWindows(changes: DatedChange[], floor?: string): DatedChange[] {
   const previous = new Map<string, { start: string; end: string }>();
   return changes.map((change) => {
     const prior = previous.get(change.path);
     let start = windowStart(change.window);
     let end = windowEnd(change.window);
+    if (floor && start < floor) start = floor;
+    if (end < start) end = start;
     if (prior) {
       if (start < prior.start) start = prior.start;
       if (end < prior.end) end = prior.end;

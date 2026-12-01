@@ -94,3 +94,19 @@ test("a render that comes back blank is not cached, so the next run tries again"
   assert.equal(calls(), 2);
   assert.equal(renderer.isCached(snap("20211109142945")), true);
 });
+
+test("a page that rendered blank twice is not rendered again", async () => {
+  const blank = "<div id='root'></div>";
+  const { renderer, calls } = harness([blank, blank, PAGE]);
+  await renderer.render(snap("20231001025500"));
+  await renderer.render(snap("20231001025500"));
+  assert.equal(await renderer.render(snap("20231001025500")), blank);
+  assert.equal(calls(), 2);
+  assert.equal(renderer.isCached(snap("20231001025500")), true);
+});
+
+test("an archive 429 or 5xx is retried like a refused connection", async () => {
+  const { renderer, sleeps } = harness([new Error("archive returned HTTP 429"), PAGE]);
+  assert.equal(await renderer.render(snap("20231001025500")), PAGE);
+  assert.ok(sleeps.includes(300_000));
+});

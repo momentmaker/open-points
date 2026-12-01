@@ -10,7 +10,8 @@ export interface Renderer {
 
 export class ArchiveBlockedError extends BudgetExceededError {}
 
-const REFUSED = /ERR_CONNECTION_REFUSED|ECONNREFUSED|ERR_CONNECTION_RESET|ERR_EMPTY_RESPONSE/;
+const REFUSED = /ERR_CONNECTION_REFUSED|ECONNREFUSED|ERR_CONNECTION_RESET|ERR_EMPTY_RESPONSE|archive returned HTTP (429|5\d\d)/;
+const MAX_BLANK_TRIES = 2;
 const CLOCK_KEY = "web.archive.org render";
 
 export function renderCacheKey(s: Pick<Snapshot, "timestamp" | "original">): string {
@@ -42,20 +43,32 @@ export class PacedRenderer implements Renderer {
   }
 
   isCached(snapshot: Snapshot): boolean {
-    return this.opts.cache.get(renderCacheKey(snapshot)) !== null;
+    const key = renderCacheKey(snapshot);
+    return this.opts.cache.get(key) !== null || (this.blankRecord(key)?.tries ?? 0) >= MAX_BLANK_TRIES;
+  }
+
+  private blankRecord(key: string): { tries: number; html: string } | null {
+    const entry = this.opts.cache.get(`${key}:blank`);
+    return entry ? (JSON.parse(entry.body) as { tries: number; html: string }) : null;
   }
 
   async render(snapshot: Snapshot): Promise<string> {
     const key = renderCacheKey(snapshot);
     const cached = this.opts.cache.get(key);
     if (cached) return cached.body;
+    const blank = this.blankRecord(key);
+    if (blank && blank.tries >= MAX_BLANK_TRIES) return blank.html;
     for (let attempt = 0; ; attempt += 1) {
       await this.waitForTurn();
       try {
         const html = await this.opts.inner.render(snapshot);
         this.renders += 1;
+        const fetchedAt = new Date(this.now()).toISOString();
         if (!looksBlank(htmlToText(html))) {
-          this.opts.cache.set({ url: key, status: 200, fetchedAt: new Date(this.now()).toISOString(), body: html });
+          this.opts.cache.set({ url: key, status: 200, fetchedAt, body: html });
+        } else {
+          const tries = (blank?.tries ?? 0) + 1;
+          this.opts.cache.set({ url: `${key}:blank`, status: 200, fetchedAt, body: JSON.stringify({ tries, html }) });
         }
         return html;
       } catch (error) {

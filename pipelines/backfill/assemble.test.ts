@@ -124,3 +124,8 @@ test("windows of successive changes to one field keep their order and never nest
   assert.deepEqual(b.window, { not_before: "2021-07-29", not_after: "2023-08-27" });
   assert.deepEqual(c.window, other.window);
 });
+
+test("no change starts before the initial state", () => {
+  const early = { ...FEE_CHANGE, window: { not_before: "2020-05-01", not_after: "2021-01-12" } };
+  assert.deepEqual(orderWindows([early], "2020-07-02")[0].window, { not_before: "2020-07-02", not_after: "2021-01-12" });
+});
