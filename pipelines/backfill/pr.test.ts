@@ -71,3 +71,11 @@ test("a leftover branch from an earlier attempt stops the run before anything ch
   await assert.rejects(openPullRequest(run, OPTS), /already exists/);
   assert.deepEqual(calls, ["git branch --list backfill/us-cards-chase-sapphire-reserve"]);
 });
+
+test("a leads PR uses its own branch and title", async () => {
+  const { run, calls } = recorder({ "git diff --cached --name-only": "data/x.json\n", "git branch --list leads/us-cards-amex-platinum": "" });
+  await openPullRequest(run, { id: "us/cards/amex/platinum", file: "data/x.json", bodyFile: "/tmp/b.md", kind: "leads" });
+  assert.ok(calls.includes("git switch -c leads/us-cards-amex-platinum"));
+  assert.ok(calls.some((c) => c.includes("--title leads: us/cards/amex/platinum")));
+  assert.equal(branchFor("us/cards/amex/platinum", "leads"), "leads/us-cards-amex-platinum");
+});
