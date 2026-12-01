@@ -22,6 +22,16 @@ export interface Extractor {
   extract(pageText: string, ctx: ExtractionContext): Promise<ExtractionResult>;
 }
 
+export const MAX_DATA_DRIFT_DAYS = 90;
+
+const DAY_MS = 86_400_000;
+
+function dataDriftDays(date: string, from?: string, until?: string): number {
+  const at = Date.parse(date);
+  const gaps = [from, until].filter((d): d is string => d !== undefined).map((d) => Math.abs(Date.parse(d) - at) / DAY_MS);
+  return Math.round(Math.max(0, ...gaps));
+}
+
 export interface ObserverDeps {
   pages: PageSource;
   extractor: Extractor;
@@ -29,6 +39,7 @@ export interface ObserverDeps {
   program: string;
   categories: [string, ...string[]];
   log?: (message: string) => void;
+  maxDataDriftDays?: number;
 }
 
 export function trackedValues(facts: CardFacts): TrackedValues {
@@ -80,6 +91,11 @@ export class SnapshotObserver {
     const text = page.text;
     if (looksBlank(text)) {
       log(`skip ${where}: blank page`);
+      return null;
+    }
+    const drift = dataDriftDays(snapshotDate(snapshot), page.dataFrom, page.dataUntil);
+    if (drift > (this.deps.maxDataDriftDays ?? MAX_DATA_DRIFT_DAYS)) {
+      log(`skip ${where}: data captured up to ${drift} days from the page`);
       return null;
     }
     let extracted: ExtractedCard;
