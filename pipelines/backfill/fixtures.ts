@@ -13,6 +13,8 @@ export function obs(
   return {
     snapshot: snap(timestamp),
     date: `${timestamp.slice(0, 4)}-${timestamp.slice(4, 6)}-${timestamp.slice(6, 8)}`,
+    dataFrom: `${timestamp.slice(0, 4)}-${timestamp.slice(4, 6)}-${timestamp.slice(6, 8)}`,
+    dataUntil: `${timestamp.slice(0, 4)}-${timestamp.slice(4, 6)}-${timestamp.slice(6, 8)}`,
     values: new Map(Object.entries(values)),
     earnKnown,
     quotes: new Map(Object.keys(values).map((path) => [path, `quote for ${path}`])),

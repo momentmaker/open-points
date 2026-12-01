@@ -8,6 +8,19 @@ export function stripToolbar(html: string): string {
   return html.replace(TOOLBAR, "");
 }
 
+const DATA_TYPES: ReadonlySet<string> = new Set(["xhr", "fetch"]);
+const ARCHIVED = /^https:\/\/web\.archive\.org\/web\/(\d{14})/;
+
+export function captureSpan(urls: string[]): { from: string; to: string } | null {
+  const stamps = urls.flatMap((url) => ARCHIVED.exec(url)?.[1] ?? []).sort();
+  return stamps.length === 0 ? null : { from: stamps[0], to: stamps[stamps.length - 1] };
+}
+
+export interface ResponseLike {
+  url(): string;
+  request(): { resourceType(): string };
+}
+
 export interface RouteLike {
   request(): { resourceType(): string };
   abort(): Promise<void>;
@@ -16,6 +29,7 @@ export interface RouteLike {
 
 export interface PageLike {
   route(pattern: string, handler: (route: RouteLike) => Promise<void>): Promise<void>;
+  on(event: "response", handler: (response: ResponseLike) => void): void;
   goto(url: string, options: { waitUntil: "networkidle"; timeout: number }): Promise<unknown>;
   content(): Promise<string>;
   close(): Promise<void>;
@@ -50,6 +64,10 @@ export class PlaywrightRenderer implements Renderer {
     this.browser ??= this.launch();
     const page = await (await this.browser).newPage();
     try {
+      const dataUrls: string[] = [];
+      page.on("response", (response) => {
+        if (DATA_TYPES.has(response.request().resourceType())) dataUrls.push(response.url());
+      });
       await page.route("**/*", (route) =>
         BLOCKED_RESOURCE_TYPES.has(route.request().resourceType()) ? route.abort() : route.continue(),
       );
@@ -58,7 +76,9 @@ export class PlaywrightRenderer implements Renderer {
       } catch (error) {
         if (!isTimeout(error)) throw error;
       }
-      return stripToolbar(await page.content());
+      const html = stripToolbar(await page.content());
+      const span = captureSpan(dataUrls);
+      return span ? `${html}\n<!-- open-points:data-captures ${span.from} ${span.to} -->` : html;
     } finally {
       await page.close();
     }

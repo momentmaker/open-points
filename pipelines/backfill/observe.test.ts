@@ -99,3 +99,17 @@ test("a skipped page logs the page source's reason", async () => {
   assert.equal(await observer.observe(snap("20200114181737")), null);
   assert.match(messages[0], /status 404/);
 });
+
+test("an observation carries the dates of the data behind it", async () => {
+  const observer = new SnapshotObserver({
+    pages: { read: async () => ({ ok: true, text: CARD_PAGE.replace(/<[^>]+>/g, ""), dataFrom: "2021-04-11", dataUntil: "2021-08-27" }) },
+    extractor: { extract: async () => ({ extracted: sampleExtraction(), dropped: [], rejected: [], fromCache: false }) },
+    cardName: "Chase Sapphire Reserve",
+    program: "us/programs/chase-ur",
+    categories: ["dining"],
+  });
+  const o = await observer.observe(snap("20210411090428"));
+  assert.deepEqual([o?.date, o?.dataFrom, o?.dataUntil], ["2021-04-11", "2021-04-11", "2021-08-27"]);
+  const raw = await harness(CARD_PAGE).observer.observe(snap("20200114181737"));
+  assert.deepEqual([raw?.dataFrom, raw?.dataUntil], ["2020-01-14", "2020-01-14"]);
+});

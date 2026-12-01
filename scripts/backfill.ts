@@ -5,7 +5,7 @@ import { promisify } from "node:util";
 import { formatJson } from "../src/canonical.js";
 import { createSchemaValidator } from "../src/schema.js";
 import { assembleTimeline, checkTimeline, windowStart, type BackfillTarget, type DatedChange } from "../pipelines/backfill/assemble.js";
-import { bisect, changeWindow } from "../pipelines/backfill/bisect.js";
+import { bisect, changeWindow, observedWindow } from "../pipelines/backfill/bisect.js";
 import { classify, detectChanges } from "../pipelines/backfill/changes.js";
 import { evidenceMarkdown } from "../pipelines/backfill/evidence.js";
 import { SnapshotObserver, type Observation } from "../pipelines/backfill/observe.js";
@@ -131,9 +131,10 @@ try {
       probe: async (snapshot) => classify(await observer.observe(snapshot), change),
     });
     const after = await observer.observe(narrowed.firstNew);
+    const before = await observer.observe(narrowed.lastOld);
     dated.push({
       ...change,
-      window: changeWindow(narrowed),
+      window: before && after ? observedWindow(before, after) : changeWindow(narrowed),
       lastOld: narrowed.lastOld,
       firstNew: narrowed.firstNew,
       quote: after?.quotes.get(change.path) ?? null,

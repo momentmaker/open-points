@@ -11,6 +11,8 @@ export type TrackedValues = Map<string, unknown>;
 export interface Observation {
   snapshot: Snapshot;
   date: string;
+  dataFrom: string;
+  dataUntil: string;
   values: TrackedValues;
   earnKnown: boolean;
   quotes: Map<string, string>;
@@ -101,6 +103,8 @@ export class SnapshotObserver {
     return {
       snapshot,
       date: snapshotDate(snapshot),
+      dataFrom: page.dataFrom ?? snapshotDate(snapshot),
+      dataUntil: page.dataUntil ?? snapshotDate(snapshot),
       values: trackedValues(facts),
       earnKnown: facts.earn !== undefined,
       quotes: factQuotes(extracted),

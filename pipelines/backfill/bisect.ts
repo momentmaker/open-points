@@ -43,3 +43,9 @@ export function changeWindow(n: Pick<Narrowed, "lastOld" | "firstNew">): DateSpe
   const notAfter = snapshotDate(n.firstNew);
   return notBefore === notAfter ? notAfter : { not_before: notBefore, not_after: notAfter };
 }
+
+export function observedWindow(lastOld: { date: string; dataFrom: string }, firstNew: { date: string; dataUntil: string }): DateSpec {
+  const notBefore = lastOld.dataFrom < lastOld.date ? lastOld.dataFrom : lastOld.date;
+  const notAfter = firstNew.dataUntil > firstNew.date ? firstNew.dataUntil : firstNew.date;
+  return notBefore === notAfter ? notAfter : { not_before: notBefore, not_after: notAfter };
+}

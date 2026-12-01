@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { PlaywrightRenderer, stripToolbar, type BrowserLike, type PageLike, type RouteLike } from "./playwright.js";
+import { captureSpan, PlaywrightRenderer, stripToolbar, type BrowserLike, type PageLike, type ResponseLike, type RouteLike } from "./playwright.js";
 
 const SNAPSHOT = { timestamp: "20231001025500", original: "https://www.americanexpress.com/us/credit-cards/card/platinum/", digest: "d" };
 
@@ -15,6 +15,7 @@ function fakeBrowser(goto: () => Promise<void> = async () => undefined) {
       log.gotoUrls.push(url);
       await goto();
     },
+    on: () => undefined,
     content: async () => "<p>Annual Fee: $695</p>",
     close: async () => {
       log.closedPages += 1;
@@ -106,3 +107,48 @@ test("the Wayback toolbar is cut out between its markers", () => {
   assert.equal(stripToolbar(html), "<html><body><p>Annual Fee: $695</p></body></html>");
   assert.equal(stripToolbar("<p>no toolbar</p>"), "<p>no toolbar</p>");
 });
+
+test("the capture span covers only the archived data requests", () => {
+  assert.deepEqual(
+    captureSpan([
+      "https://web.archive.org/web/20210411090428/https://acquisition-1.americanexpress.com/api/content",
+      "https://web.archive.org/web/20210827120000/https://icm.aexp-static.com/data.json",
+      "https://wayback-api.archive.org/services/context/notices?url=x",
+    ]),
+    { from: "20210411090428", to: "20210827120000" },
+  );
+  assert.equal(captureSpan([]), null);
+});
+
+test("a render records the span of its data captures in the HTML", async () => {
+  const { launch, emit } = fakeBrowserWithResponses([
+    ["xhr", "https://web.archive.org/web/20210411090428/https://api.test/a"],
+    ["fetch", "https://web.archive.org/web/20210827120000/https://api.test/b"],
+    ["script", "https://web.archive.org/web/20190101000000/https://cdn.test/lib.js"],
+  ]);
+  const html = await new PlaywrightRenderer(launch).render(SNAPSHOT);
+  assert.equal(emit.length, 3);
+  assert.match(html, /<!-- open-points:data-captures 20210411090428 20210827120000 -->$/);
+});
+
+function fakeBrowserWithResponses(responses: [string, string][]) {
+  const emit: ResponseLike[] = [];
+  let listener: ((r: ResponseLike) => void) | null = null;
+  const page: PageLike = {
+    route: async () => undefined,
+    on: (_event, handler) => {
+      listener = handler;
+    },
+    goto: async () => {
+      for (const [type, url] of responses) {
+        const response = { url: () => url, request: () => ({ resourceType: () => type }) };
+        emit.push(response);
+        listener?.(response);
+      }
+    },
+    content: async () => "<p>Annual Fee: $695</p>",
+    close: async () => undefined,
+  };
+  const browser: BrowserLike = { newPage: async () => page, close: async () => undefined };
+  return { launch: async () => browser, emit };
+}

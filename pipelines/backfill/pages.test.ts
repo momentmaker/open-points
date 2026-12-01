@@ -24,3 +24,15 @@ test("a rendered page is read as text from the renderer", async () => {
   const pages = new RenderedPageSource({ render: async () => "<div>Annual Fee: $695</div><script>x()</script>" });
   assert.deepEqual(await pages.read(snap("20231001025500")), { ok: true, text: "Annual Fee: $695" });
 });
+
+test("a rendered page reports the dates of the data it was served", async () => {
+  const pages = new RenderedPageSource({
+    render: async () => "<p>Annual Fee: $695</p>\n<!-- open-points:data-captures 20210411090428 20210827120000 -->",
+  });
+  assert.deepEqual(await pages.read(snap("20210411090428")), {
+    ok: true,
+    text: "Annual Fee: $695",
+    dataFrom: "2021-04-11",
+    dataUntil: "2021-08-27",
+  });
+});
