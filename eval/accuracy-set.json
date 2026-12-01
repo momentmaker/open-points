@@ -438,6 +438,126 @@
         "earn.advertising": 3,
         "earn.internet-cable-phone": 3
       }
+    },
+    {
+      "id": "amex-platinum-2021-07",
+      "card": "The Platinum Card from American Express",
+      "program": "us/programs/amex-mr",
+      "page": "https://www.americanexpress.com/us/credit-cards/card/platinum/",
+      "timestamp": "20210702080351",
+      "render": true,
+      "expected": {
+        "name": "The Platinum Card",
+        "network": "amex",
+        "annual_fee.amount": 69500,
+        "fx_fee_bps": 0,
+        "earn.flights": 5,
+        "earn.hotels-portal": 5,
+        "earn.other": 1,
+        "offer.public.points": 125000,
+        "offer.public.spend": 600000,
+        "offer.public.months": 6
+      }
+    },
+    {
+      "id": "amex-platinum-2023-10",
+      "card": "The Platinum Card from American Express",
+      "program": "us/programs/amex-mr",
+      "page": "https://www.americanexpress.com/us/credit-cards/card/platinum/",
+      "timestamp": "20231001025500",
+      "render": true,
+      "expected": {
+        "name": "The Platinum Card",
+        "network": "amex",
+        "annual_fee.amount": 69500,
+        "fx_fee_bps": null,
+        "earn.flights": 5,
+        "earn.hotels-portal": 5,
+        "earn.other": 1,
+        "offer.public.points": 125000,
+        "offer.public.spend": 800000,
+        "offer.public.months": 6
+      }
+    },
+    {
+      "id": "amex-platinum-2025-10",
+      "card": "The Platinum Card from American Express",
+      "program": "us/programs/amex-mr",
+      "page": "https://www.americanexpress.com/us/credit-cards/card/platinum/",
+      "timestamp": "20251001000147",
+      "render": true,
+      "expected": {
+        "name": "The Platinum Card",
+        "network": "amex",
+        "annual_fee.amount": 89500,
+        "fx_fee_bps": null,
+        "earn.flights": 5,
+        "earn.hotels-portal": 5,
+        "earn.other": 1,
+        "offer.public.points": null,
+        "offer.public.spend": null,
+        "offer.public.months": null
+      }
+    },
+    {
+      "id": "amex-gold-2024-07",
+      "card": "American Express Gold Card",
+      "program": "us/programs/amex-mr",
+      "page": "https://www.americanexpress.com/us/credit-cards/card/gold-card/",
+      "timestamp": "20240701183719",
+      "render": true,
+      "expected": {
+        "name": "American Express Gold Card",
+        "network": "amex",
+        "annual_fee.amount": 25000,
+        "fx_fee_bps": 0,
+        "earn.dining": 4,
+        "earn.groceries": 4,
+        "earn.flights": 3,
+        "earn.other": 1,
+        "offer.public.points": 90000,
+        "offer.public.spend": 600000,
+        "offer.public.months": 6
+      }
+    },
+    {
+      "id": "venture-x-2021-11",
+      "card": "Capital One Venture X Rewards Credit Card",
+      "program": "us/programs/capital-one-miles",
+      "page": "https://www.capitalone.com/credit-cards/venture-x/",
+      "timestamp": "20211109142945",
+      "render": true,
+      "expected": {
+        "name": "Venture X Rewards from Capital One",
+        "network": "visa",
+        "annual_fee.amount": 39500,
+        "fx_fee_bps": 0,
+        "earn.hotels-portal": 10,
+        "earn.car-rentals-portal": 10,
+        "earn.flights-portal": 5,
+        "earn.other": 2,
+        "offer.public.points": 75000,
+        "offer.public.spend": 400000,
+        "offer.public.months": 3
+      }
+    },
+    {
+      "id": "venture-2019-07",
+      "card": "Capital One Venture Rewards Credit Card",
+      "program": "us/programs/capital-one-miles",
+      "page": "https://www.capitalone.com/credit-cards/venture/",
+      "timestamp": "20190709050341",
+      "render": true,
+      "expected": {
+        "name": "Venture from Capital One",
+        "network": null,
+        "annual_fee.amount": 9500,
+        "fx_fee_bps": 0,
+        "earn.other": 2,
+        "offer.public.points": 60000,
+        "offer.public.spend": 300000,
+        "offer.public.months": 3
+      }
     }
   ]
 }
