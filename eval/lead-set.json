@@ -1,0 +1,132 @@
+{
+  "cases": [
+    {
+      "id": "csr-550-new",
+      "card_id": "us/cards/chase/sapphire-reserve",
+      "card": "Chase Sapphire Reserve",
+      "path": "/annual_fee",
+      "audience": "new",
+      "date": "2020-01-12",
+      "to": {
+        "amount_minor": 55000,
+        "points": null,
+        "spend_minor": null,
+        "months": null,
+        "bps": null
+      },
+      "confirm_url": "https://frequentmiler.com/chase-to-increase-sapphire-reserve-annual-fee-to-550/"
+    },
+    {
+      "id": "csr-795-new",
+      "card_id": "us/cards/chase/sapphire-reserve",
+      "card": "Chase Sapphire Reserve",
+      "path": "/annual_fee",
+      "audience": "new",
+      "date": "2025-06-23",
+      "to": {
+        "amount_minor": 79500,
+        "points": null,
+        "spend_minor": null,
+        "months": null,
+        "bps": null
+      },
+      "confirm_url": "https://www.doctorofcredit.com/chase-sapphire-reserve-795-annual-fee-change-existing-cardholders-details/"
+    },
+    {
+      "id": "csr-795-existing",
+      "card_id": "us/cards/chase/sapphire-reserve",
+      "card": "Chase Sapphire Reserve",
+      "path": "/annual_fee",
+      "audience": "existing",
+      "date": "2025-10-26",
+      "to": {
+        "amount_minor": 79500,
+        "points": null,
+        "spend_minor": null,
+        "months": null,
+        "bps": null
+      },
+      "confirm_url": "https://www.doctorofcredit.com/chase-sapphire-reserve-795-annual-fee-change-existing-cardholders-details/"
+    },
+    {
+      "id": "plat-695-new",
+      "card_id": "us/cards/amex/platinum",
+      "card": "The Platinum Card from American Express",
+      "path": "/annual_fee",
+      "audience": "new",
+      "date": "2021-07-01",
+      "to": {
+        "amount_minor": 69500,
+        "points": null,
+        "spend_minor": null,
+        "months": null,
+        "bps": null
+      },
+      "confirm_url": "https://awardwallet.com/news/amex-membership-rewards/amex-platinum-fee-increase/"
+    },
+    {
+      "id": "plat-695-existing",
+      "card_id": "us/cards/amex/platinum",
+      "card": "The Platinum Card from American Express",
+      "path": "/annual_fee",
+      "audience": "existing",
+      "date": "2022-01-01",
+      "to": {
+        "amount_minor": 69500,
+        "points": null,
+        "spend_minor": null,
+        "months": null,
+        "bps": null
+      },
+      "confirm_url": "https://awardwallet.com/news/amex-membership-rewards/amex-platinum-fee-increase/"
+    },
+    {
+      "id": "plat-895-new",
+      "card_id": "us/cards/amex/platinum",
+      "card": "The Platinum Card from American Express",
+      "path": "/annual_fee",
+      "audience": "new",
+      "date": "2025-09-18",
+      "to": {
+        "amount_minor": 89500,
+        "points": null,
+        "spend_minor": null,
+        "months": null,
+        "bps": null
+      },
+      "confirm_url": "https://www.nerdwallet.com/article/credit-cards/amex-platinum-hikes-fee-adds-hundreds-in-credits"
+    },
+    {
+      "id": "plat-895-existing",
+      "card_id": "us/cards/amex/platinum",
+      "card": "The Platinum Card from American Express",
+      "path": "/annual_fee",
+      "audience": "existing",
+      "date": "2026-01-02",
+      "to": {
+        "amount_minor": 89500,
+        "points": null,
+        "spend_minor": null,
+        "months": null,
+        "bps": null
+      },
+      "confirm_url": "https://www.nerdwallet.com/article/credit-cards/amex-platinum-hikes-fee-adds-hundreds-in-credits"
+    },
+    {
+      "id": "gold-325-new",
+      "card_id": "us/cards/amex/gold",
+      "card": "American Express Gold Card",
+      "path": "/annual_fee",
+      "audience": "new",
+      "date": "2024-07-25",
+      "to": {
+        "amount_minor": 32500,
+        "points": null,
+        "spend_minor": null,
+        "months": null,
+        "bps": null
+      },
+      "confirm_url": "https://princeoftravel.com/news/amex-us-implements-changes-to-the-gold-card/"
+    }
+  ]
+}
