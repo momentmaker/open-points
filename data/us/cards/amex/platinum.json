@@ -1,0 +1,777 @@
+{
+  "$schema": "https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0/schema/v0/card.schema.json",
+  "id": "us/cards/amex/platinum",
+  "events": [
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "auto_top_category": false,
+            "cap": null,
+            "category": "flights",
+            "channel": "any",
+            "label": "Earn 5X Points on Flights Booked Directly with Airlines or on amextravel.com",
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 5,
+            "rotating": false,
+            "rounding": null
+          },
+          "op": "set",
+          "path": "/earn/flights",
+          "to": {
+            "auto_top_category": false,
+            "cap": {
+              "amount": {
+                "amount": 50000000,
+                "currency": "USD"
+              },
+              "period": "year"
+            },
+            "category": "flights",
+            "channel": "any",
+            "label": "5X Membership Rewards points for flights booked directly with airlines or with American Express Travel",
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 5,
+            "rotating": false,
+            "rounding": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2020-12-21",
+        "not_before": "2020-08-18"
+      },
+      "key": "2020-12-earn-flights",
+      "note": "First shown in the Wayback snapshot of 20201021065533; the snapshot of 20201003132548 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-01",
+          "archive_url": "https://web.archive.org/web/20201021065533/https://www.americanexpress.com/us/credit-cards/card/platinum/",
+          "kind": "official-page",
+          "quote": "Earn 5X Membership Rewards ® points for flights booked directly with airlines or with American Express Travel. Starting January 1, 2021, earn 5X points on up to $500,000 on these purchases per",
+          "type": "primary",
+          "url": "https://www.americanexpress.com/us/credit-cards/card/platinum/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 75000,
+                    "program": "us/programs/amex-mr",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 500000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 6,
+                "rewards": [
+                  {
+                    "points": 125000,
+                    "program": "us/programs/amex-mr",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 600000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2021-08-27",
+        "not_before": "2020-08-18"
+      },
+      "key": "2021-08-offers-public",
+      "note": "First shown in the Wayback snapshot of 20210411090428; the snapshot of 20201003132548 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-01",
+          "archive_url": "https://web.archive.org/web/20210411090428/https://www.americanexpress.com/us/credit-cards/card/platinum/",
+          "kind": "official-page",
+          "quote": "Earn 125,000 Membership Rewards® Points after you spend $6,000 on purchases on your new Card in your first 6 months of Card Membership.",
+          "type": "primary",
+          "url": "https://www.americanexpress.com/us/credit-cards/card/platinum/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "amount": 55000,
+            "currency": "USD",
+            "first_year_waived": false,
+            "tax_included": null,
+            "waiver_condition": null
+          },
+          "op": "set",
+          "path": "/annual_fee",
+          "to": {
+            "amount": 69500,
+            "currency": "USD",
+            "first_year_waived": false,
+            "tax_included": null,
+            "waiver_condition": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2021-08-27",
+        "not_before": "2020-12-21"
+      },
+      "key": "2021-08-annual-fee",
+      "note": "First shown in the Wayback snapshot of 20210411090428; the snapshot of 20210325153826 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-01",
+          "archive_url": "https://web.archive.org/web/20210411090428/https://www.americanexpress.com/us/credit-cards/card/platinum/",
+          "kind": "official-page",
+          "quote": "Annual Fee: $695",
+          "type": "primary",
+          "url": "https://www.americanexpress.com/us/credit-cards/card/platinum/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "auto_top_category": false,
+            "cap": null,
+            "category": "other",
+            "channel": "any",
+            "label": "Earn 1X Points on All Other Eligible Purchases",
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 1,
+            "rotating": false,
+            "rounding": null
+          },
+          "op": "remove",
+          "path": "/earn/other"
+        }
+      ],
+      "effective": {
+        "not_after": "2021-04-17",
+        "not_before": "2020-12-21"
+      },
+      "key": "2021-04-earn-other",
+      "note": "First shown in the Wayback snapshot of 20210325153826; the snapshot of 20210130083203 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-01",
+          "archive_url": "https://web.archive.org/web/20210325153826/https://www.americanexpress.com/us/credit-cards/card/platinum/",
+          "kind": "official-page",
+          "quote": null,
+          "type": "primary",
+          "url": "https://www.americanexpress.com/us/credit-cards/card/platinum/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 6,
+                "rewards": [
+                  {
+                    "points": 125000,
+                    "program": "us/programs/amex-mr",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 600000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 6,
+                "rewards": [
+                  {
+                    "points": 100000,
+                    "program": "us/programs/amex-mr",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 600000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2022-07-18",
+        "not_before": "2021-07-29"
+      },
+      "key": "2022-07-offers-public",
+      "note": "First shown in the Wayback snapshot of 20220131061403; the snapshot of 20220112131206 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-01",
+          "archive_url": "https://web.archive.org/web/20220131061403/https://www.americanexpress.com/us/credit-cards/card/platinum/",
+          "kind": "official-page",
+          "quote": "Earn 100,000 Membership Rewards ® Points after you spend $6,000 on purchases on your new Card in your first 6 months of Card Membership.",
+          "type": "primary",
+          "url": "https://www.americanexpress.com/us/credit-cards/card/platinum/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "op": "add",
+          "path": "/earn/other",
+          "to": {
+            "auto_top_category": false,
+            "cap": null,
+            "category": "other",
+            "channel": "any",
+            "label": "1X Points On Other Purchases",
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 1,
+            "rotating": false,
+            "rounding": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2023-03-09",
+        "not_before": "2023-01-04"
+      },
+      "key": "2023-03-earn-other",
+      "note": "First shown in the Wayback snapshot of 20230218141605; the snapshot of 20230202223229 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-01",
+          "archive_url": "https://web.archive.org/web/20230218141605/https://www.americanexpress.com/us/credit-cards/card/platinum/",
+          "kind": "official-page",
+          "quote": "1X POINTS On Other Purchases.",
+          "type": "primary",
+          "url": "https://www.americanexpress.com/us/credit-cards/card/platinum/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 6,
+                "rewards": [
+                  {
+                    "points": 100000,
+                    "program": "us/programs/amex-mr",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 600000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 6,
+                "rewards": [
+                  {
+                    "points": 80000,
+                    "program": "us/programs/amex-mr",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 600000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2023-04-18",
+        "not_before": "2023-01-04"
+      },
+      "key": "2023-04-offers-public",
+      "note": "First shown in the Wayback snapshot of 20230306194438; the snapshot of 20230221001000 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-01",
+          "archive_url": "https://web.archive.org/web/20230306194438/https://www.americanexpress.com/us/credit-cards/card/platinum/",
+          "kind": "official-page",
+          "quote": "Earn 80,000 Membership Rewards ® Points after you spend $6,000 on purchases on your new Card in your first 6 months of Card Membership.",
+          "type": "primary",
+          "url": "https://www.americanexpress.com/us/credit-cards/card/platinum/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 6,
+                "rewards": [
+                  {
+                    "points": 80000,
+                    "program": "us/programs/amex-mr",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 600000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 6,
+                "rewards": [
+                  {
+                    "points": 125000,
+                    "program": "us/programs/amex-mr",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 800000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2024-07-12",
+        "not_before": "2023-07-11"
+      },
+      "key": "2024-07-offers-public",
+      "note": "First shown in the Wayback snapshot of 20240401215754; the snapshot of 20230711050807 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-01",
+          "archive_url": "https://web.archive.org/web/20240401215754/https://www.americanexpress.com/us/credit-cards/card/platinum/",
+          "kind": "official-page",
+          "quote": "80,000 125,000 Membership Rewards ® Points after you spend $8,000 on purchases on your new Card in your first 6 months of Card Membership.",
+          "type": "primary",
+          "url": "https://www.americanexpress.com/us/credit-cards/card/platinum/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 6,
+                "rewards": [
+                  {
+                    "points": 125000,
+                    "program": "us/programs/amex-mr",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 800000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 6,
+                "rewards": [
+                  {
+                    "points": 175000,
+                    "program": "us/programs/amex-mr",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 800000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2025-09-05",
+        "not_before": "2024-11-20"
+      },
+      "key": "2025-09-offers-public",
+      "note": "First shown in the Wayback snapshot of 20241223011124; the snapshot of 20241124101751 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-01",
+          "archive_url": "https://web.archive.org/web/20241223011124/https://www.americanexpress.com/us/credit-cards/card/platinum/",
+          "kind": "official-page",
+          "quote": "AS HIGH AS 175,000",
+          "type": "primary",
+          "url": "https://www.americanexpress.com/us/credit-cards/card/platinum/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "amount": 69500,
+            "currency": "USD",
+            "first_year_waived": false,
+            "tax_included": null,
+            "waiver_condition": null
+          },
+          "op": "set",
+          "path": "/annual_fee",
+          "to": {
+            "amount": 89500,
+            "currency": "USD",
+            "first_year_waived": false,
+            "tax_included": null,
+            "waiver_condition": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2025-11-28",
+        "not_before": "2025-05-09"
+      },
+      "key": "2025-11-annual-fee",
+      "note": "First shown in the Wayback snapshot of 20250918115614; the snapshot of 20250809172928 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-01",
+          "archive_url": "https://web.archive.org/web/20250918115614/https://www.americanexpress.com/us/credit-cards/card/platinum/",
+          "kind": "official-page",
+          "quote": "Annual Fee : $895",
+          "type": "primary",
+          "url": "https://www.americanexpress.com/us/credit-cards/card/platinum/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 6,
+                "rewards": [
+                  {
+                    "points": 175000,
+                    "program": "us/programs/amex-mr",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 800000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 6,
+                "rewards": [
+                  {
+                    "points": 175000,
+                    "program": "us/programs/amex-mr",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 1200000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2026-02-08",
+        "not_before": "2025-05-09"
+      },
+      "key": "2026-02-offers-public",
+      "note": "First shown in the Wayback snapshot of 20260101235547; the snapshot of 20250703083641 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-01",
+          "archive_url": "https://web.archive.org/web/20260101235547/https://www.americanexpress.com/us/credit-cards/card/platinum/",
+          "kind": "official-page",
+          "quote": "AS HIGH AS 175,000 Membership Rewards ® points after you spend $12,000 in purchases on your new Card within the first 6 months of Card Membership.",
+          "type": "primary",
+          "url": "https://www.americanexpress.com/us/credit-cards/card/platinum/"
+        }
+      ]
+    }
+  ],
+  "initial": {
+    "effective": "2019-10-01",
+    "sources": [
+      {
+        "accessed": "2026-12-01",
+        "archive_url": "https://web.archive.org/web/20191001090400/https://www.americanexpress.com/us/credit-cards/card/platinum/",
+        "kind": "official-page",
+        "quote": "American Express Platinum Card®",
+        "type": "primary",
+        "url": "https://www.americanexpress.com/us/credit-cards/card/platinum/"
+      },
+      {
+        "accessed": "2026-12-01",
+        "archive_url": "https://web.archive.org/web/20191001090400/https://www.americanexpress.com/us/credit-cards/card/platinum/",
+        "kind": "official-page",
+        "quote": "$550 ¤ †",
+        "type": "primary",
+        "url": "https://www.americanexpress.com/us/credit-cards/card/platinum/"
+      },
+      {
+        "accessed": "2026-12-01",
+        "archive_url": "https://web.archive.org/web/20200501171536/https://www.americanexpress.com/us/credit-cards/card/platinum/",
+        "kind": "official-page",
+        "quote": "Enjoy every trip abroad with no foreign transaction fees from American Express with the Platinum Card.",
+        "type": "primary",
+        "url": "https://www.americanexpress.com/us/credit-cards/card/platinum/"
+      },
+      {
+        "accessed": "2026-12-01",
+        "archive_url": "https://web.archive.org/web/20191001090400/https://www.americanexpress.com/us/credit-cards/card/platinum/",
+        "kind": "official-page",
+        "quote": "Earn 75,000 Membership Rewards ® Points",
+        "type": "primary",
+        "url": "https://www.americanexpress.com/us/credit-cards/card/platinum/"
+      },
+      {
+        "accessed": "2026-12-01",
+        "archive_url": "https://web.archive.org/web/20200501171536/https://www.americanexpress.com/us/credit-cards/card/platinum/",
+        "kind": "official-page",
+        "quote": "Earn 5X Points on Flights Booked Directly with Airlines",
+        "type": "primary",
+        "url": "https://www.americanexpress.com/us/credit-cards/card/platinum/"
+      },
+      {
+        "accessed": "2026-12-01",
+        "archive_url": "https://web.archive.org/web/20191001090400/https://www.americanexpress.com/us/credit-cards/card/platinum/",
+        "kind": "official-page",
+        "quote": "Get more for your travels with 5X Membership Rewards ® points on prepaid hotel (hotel booked and paid in advance) and flight bookings on amextravel.com.",
+        "type": "primary",
+        "url": "https://www.americanexpress.com/us/credit-cards/card/platinum/"
+      },
+      {
+        "accessed": "2026-12-01",
+        "archive_url": "https://web.archive.org/web/20200501171536/https://www.americanexpress.com/us/credit-cards/card/platinum/",
+        "kind": "official-page",
+        "quote": "Earn 1X Points on All Other Eligible Purchases",
+        "type": "primary",
+        "url": "https://www.americanexpress.com/us/credit-cards/card/platinum/"
+      }
+    ],
+    "state": {
+      "annual_fee": {
+        "amount": 55000,
+        "currency": "USD",
+        "first_year_waived": false,
+        "tax_included": null,
+        "waiver_condition": null
+      },
+      "benefits": null,
+      "business": "none",
+      "credits": null,
+      "earn": {
+        "flights": {
+          "auto_top_category": false,
+          "cap": null,
+          "category": "flights",
+          "channel": "any",
+          "label": "Earn 5X Points on Flights Booked Directly with Airlines or on amextravel.com",
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 5,
+          "rotating": false,
+          "rounding": null
+        },
+        "hotels-portal": {
+          "auto_top_category": false,
+          "cap": null,
+          "category": "hotels",
+          "channel": "portal",
+          "label": "5X Membership Rewards points on prepaid hotel bookings on amextravel.com",
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 5,
+          "rotating": false,
+          "rounding": null
+        },
+        "other": {
+          "auto_top_category": false,
+          "cap": null,
+          "category": "other",
+          "channel": "any",
+          "label": "Earn 1X Points on All Other Eligible Purchases",
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 1,
+          "rotating": false,
+          "rounding": null
+        }
+      },
+      "family": "platinum",
+      "fx_fee_bps": 0,
+      "issuer": "us/issuers/amex",
+      "links": {
+        "official": "https://www.americanexpress.com/us/credit-cards/card/platinum/",
+        "terms": null
+      },
+      "name": {
+        "en": "The Platinum Card from American Express"
+      },
+      "network": "amex",
+      "offers": {
+        "public": {
+          "eligibility_text": null,
+          "tiers": [
+            {
+              "months": 3,
+              "rewards": [
+                {
+                  "points": 75000,
+                  "program": "us/programs/amex-mr",
+                  "type": "points"
+                }
+              ],
+              "spend": {
+                "amount": 500000,
+                "currency": "USD"
+              }
+            }
+          ],
+          "via": null
+        }
+      },
+      "predecessor": null,
+      "program": "us/programs/amex-mr",
+      "requires_local_credit_history": null,
+      "segment": "personal",
+      "status": "active"
+    }
+  }
+}
