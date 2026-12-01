@@ -1,0 +1,158 @@
+{
+  "$schema": "https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0/schema/v0/card.schema.json",
+  "id": "us/cards/capital-one/venture-x-business",
+  "events": [],
+  "initial": {
+    "effective": "2026-04-13",
+    "sources": [
+      {
+        "accessed": "2026-12-01",
+        "archive_url": "https://web.archive.org/web/20260413082117/https://www.capitalone.com/small-business/credit-cards/venture-x-business/",
+        "kind": "official-page",
+        "quote": "$395 annual fee",
+        "type": "primary",
+        "url": "https://www.capitalone.com/small-business/credit-cards/venture-x-business/"
+      },
+      {
+        "accessed": "2026-12-01",
+        "archive_url": "https://web.archive.org/web/20260413082117/https://www.capitalone.com/small-business/credit-cards/venture-x-business/",
+        "kind": "official-page",
+        "quote": "No Foreign Transaction Fees",
+        "type": "primary",
+        "url": "https://www.capitalone.com/small-business/credit-cards/venture-x-business/"
+      },
+      {
+        "accessed": "2026-12-01",
+        "archive_url": "https://web.archive.org/web/20260413082117/https://www.capitalone.com/small-business/credit-cards/venture-x-business/",
+        "kind": "official-page",
+        "quote": "Earn 150,000 bonus miles when you spend $30,000 in the first 3 months",
+        "type": "primary",
+        "url": "https://www.capitalone.com/small-business/credit-cards/venture-x-business/"
+      },
+      {
+        "accessed": "2026-12-01",
+        "archive_url": "https://web.archive.org/web/20260413082117/https://www.capitalone.com/small-business/credit-cards/venture-x-business/",
+        "kind": "official-page",
+        "quote": "Book through Capital One Business Travel to earn 10X miles on hotels and rental cars, and 5X miles on flights and vacation rentals.",
+        "type": "primary",
+        "url": "https://www.capitalone.com/small-business/credit-cards/venture-x-business/"
+      },
+      {
+        "accessed": "2026-12-01",
+        "archive_url": "https://web.archive.org/web/20260413082117/https://www.capitalone.com/small-business/credit-cards/venture-x-business/",
+        "kind": "official-page",
+        "quote": "Earn unlimited 2X miles on every purchase.",
+        "type": "primary",
+        "url": "https://www.capitalone.com/small-business/credit-cards/venture-x-business/"
+      }
+    ],
+    "state": {
+      "annual_fee": {
+        "amount": 39500,
+        "currency": "USD",
+        "first_year_waived": false,
+        "tax_included": null,
+        "waiver_condition": null
+      },
+      "benefits": null,
+      "business": null,
+      "credits": null,
+      "earn": {
+        "car-rentals-portal": {
+          "auto_top_category": false,
+          "cap": null,
+          "category": "car-rentals",
+          "channel": "portal",
+          "label": "10X miles on rental cars through Capital One Business Travel",
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 10,
+          "rotating": false,
+          "rounding": null
+        },
+        "flights-portal": {
+          "auto_top_category": false,
+          "cap": null,
+          "category": "flights",
+          "channel": "portal",
+          "label": "5X miles on flights through Capital One Business Travel",
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 5,
+          "rotating": false,
+          "rounding": null
+        },
+        "hotels-portal": {
+          "auto_top_category": false,
+          "cap": null,
+          "category": "hotels",
+          "channel": "portal",
+          "label": "10X miles on hotels through Capital One Business Travel",
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 10,
+          "rotating": false,
+          "rounding": null
+        },
+        "other": {
+          "auto_top_category": false,
+          "cap": null,
+          "category": "other",
+          "channel": "any",
+          "label": "2X miles on every purchase",
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 2,
+          "rotating": false,
+          "rounding": null
+        }
+      },
+      "family": "venture",
+      "fx_fee_bps": 0,
+      "issuer": "us/issuers/capital-one",
+      "links": {
+        "official": "https://www.capitalone.com/small-business/credit-cards/venture-x-business/",
+        "terms": null
+      },
+      "name": {
+        "en": "Capital One Venture X Business"
+      },
+      "network": "visa",
+      "offers": {
+        "public": {
+          "eligibility_text": null,
+          "tiers": [
+            {
+              "months": 3,
+              "rewards": [
+                {
+                  "points": 150000,
+                  "program": "us/programs/capital-one-miles",
+                  "type": "points"
+                }
+              ],
+              "spend": {
+                "amount": 3000000,
+                "currency": "USD"
+              }
+            }
+          ],
+          "via": null
+        }
+      },
+      "predecessor": null,
+      "program": "us/programs/capital-one-miles",
+      "requires_local_credit_history": null,
+      "segment": "business",
+      "status": "active"
+    }
+  }
+}
