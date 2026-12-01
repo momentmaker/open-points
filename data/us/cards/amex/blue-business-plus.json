@@ -1,0 +1,126 @@
+{
+  "$schema": "https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0/schema/v0/card.schema.json",
+  "id": "us/cards/amex/blue-business-plus",
+  "events": [
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "op": "add",
+          "path": "/earn/travel-portal",
+          "to": {
+            "auto_top_category": false,
+            "cap": null,
+            "category": "travel",
+            "channel": "portal",
+            "label": "Eligible purchases on AmexTravel.com also earn 2X points",
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 2,
+            "rotating": false,
+            "rounding": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2026-10-06",
+        "not_before": "2026-01-20"
+      },
+      "key": "2026-10-earn-travel-portal",
+      "note": "First shown in the Wayback snapshot of 20261006232054; the snapshot of 20260401041934 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-01",
+          "archive_url": "https://web.archive.org/web/20261006232054/https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/american-express-blue-business-plus-credit-card-amex/",
+          "kind": "official-page",
+          "quote": "Eligible purchases on AmexTravel.com also earn 2X points and will not count toward the first $50,000.",
+          "type": "primary",
+          "url": "https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/american-express-blue-business-plus-credit-card-amex/"
+        }
+      ]
+    }
+  ],
+  "initial": {
+    "effective": "2018-01-17",
+    "sources": [
+      {
+        "accessed": "2026-12-01",
+        "archive_url": "https://web.archive.org/web/20190401011645/https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/american-express-blue-business-plus-credit-card-amex",
+        "kind": "official-page",
+        "quote": "Blue Business SM Plus Credit Card from American Express",
+        "type": "primary",
+        "url": "https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/american-express-blue-business-plus-credit-card-amex"
+      },
+      {
+        "accessed": "2026-12-01",
+        "archive_url": "https://web.archive.org/web/20180117192723/https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/american-express-blue-business-plus-credit-card-amex",
+        "kind": "official-page",
+        "quote": "$0 annual fee",
+        "type": "primary",
+        "url": "https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/american-express-blue-business-plus-credit-card-amex"
+      },
+      {
+        "accessed": "2026-12-01",
+        "archive_url": "https://web.archive.org/web/20180117192723/https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/american-express-blue-business-plus-credit-card-amex",
+        "kind": "official-page",
+        "quote": "2X points on the first $50,000 in purchases each year",
+        "type": "primary",
+        "url": "https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/american-express-blue-business-plus-credit-card-amex"
+      }
+    ],
+    "state": {
+      "annual_fee": {
+        "amount": 0,
+        "currency": "USD",
+        "first_year_waived": false,
+        "tax_included": null,
+        "waiver_condition": null
+      },
+      "benefits": null,
+      "business": null,
+      "credits": null,
+      "earn": {
+        "other": {
+          "auto_top_category": false,
+          "cap": {
+            "amount": {
+              "amount": 5000000,
+              "currency": "USD"
+            },
+            "period": "year"
+          },
+          "category": "other",
+          "channel": "any",
+          "label": "2X points on the first $50,000 in purchases each year",
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 2,
+          "rotating": false,
+          "rounding": null
+        }
+      },
+      "family": "blue-business",
+      "fx_fee_bps": null,
+      "issuer": "us/issuers/amex",
+      "links": {
+        "official": "https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/american-express-blue-business-plus-credit-card-amex/",
+        "terms": null
+      },
+      "name": {
+        "en": "The Blue Business Plus Credit Card from American Express"
+      },
+      "network": "amex",
+      "offers": null,
+      "predecessor": null,
+      "program": "us/programs/amex-mr",
+      "requires_local_credit_history": null,
+      "segment": "business",
+      "status": "active"
+    }
+  }
+}
