@@ -37,14 +37,17 @@ export function isTrackedRate(rate: { category: string; rotating: boolean }): bo
   return !rate.rotating || rate.category === "rotating";
 }
 
-export function toCardFacts(e: ExtractedCard, programId: string): CardFacts {
+const ISO_CURRENCY = /^[A-Z]{3}$/;
+
+export function toCardFacts(e: ExtractedCard, programId: string, marketCurrency = "USD"): CardFacts {
+  const money = (currency: string): string => (ISO_CURRENCY.test(currency) ? currency : marketCurrency);
   const facts: CardFacts = {};
   if (e.name.value !== null) facts.name = { en: e.name.value };
   if (e.network.value !== null) facts.network = e.network.value;
   if (e.annual_fee.value !== null) {
     facts.annual_fee = {
       amount: e.annual_fee.value.amount_minor,
-      currency: e.annual_fee.value.currency,
+      currency: money(e.annual_fee.value.currency),
       tax_included: null,
       first_year_waived: e.annual_fee.value.first_year_waived,
       waiver_condition: null,
@@ -61,9 +64,9 @@ export function toCardFacts(e: ExtractedCard, programId: string): CardFacts {
         label: rate.label,
         category: rate.category,
         points: rate.points,
-        per: { amount: rate.per_amount_minor, currency: rate.currency },
+        per: { amount: rate.per_amount_minor, currency: money(rate.currency) },
         rounding: null,
-        cap: rate.cap ? { amount: { amount: rate.cap.amount_minor, currency: rate.currency }, period: rate.cap.period } : null,
+        cap: rate.cap ? { amount: { amount: rate.cap.amount_minor, currency: money(rate.currency) }, period: rate.cap.period } : null,
         channel: rate.channel,
         rotating: rate.rotating,
         auto_top_category: rate.auto_top_category,
@@ -77,7 +80,7 @@ export function toCardFacts(e: ExtractedCard, programId: string): CardFacts {
       public: {
         tiers: [
           {
-            spend: { amount: offer.spend_minor, currency: offer.currency },
+            spend: { amount: offer.spend_minor, currency: money(offer.currency) },
             months: offer.months,
             rewards: [{ type: "points", points: offer.points, program: programId }],
           },

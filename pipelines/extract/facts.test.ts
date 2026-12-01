@@ -78,3 +78,13 @@ test("a rotating bonus is kept as one 'rotating' rate", () => {
   extraction.earn = [{ ...base, category: "rotating", points: 5, rotating: true, quote: "5% in rotating categories" }, base];
   assert.deepEqual(Object.keys(toCardFacts(extraction, PROGRAM).earn ?? {}).sort(), ["other", "rotating"]);
 });
+
+test("a points program written where a currency belongs falls back to the market's currency", () => {
+  const extraction = sampleExtraction();
+  extraction.earn = [{ ...extraction.earn[0], currency: "MR" }];
+  extraction.public_offer.value = { points: 125000, spend_minor: 800000, currency: "points", months: 6 };
+  const facts = toCardFacts(extraction, PROGRAM);
+  assert.equal(facts.earn?.dining.per.currency, "USD");
+  assert.equal(facts.offers?.public.tiers[0].spend.currency, "USD");
+  assert.equal(toCardFacts(extraction, PROGRAM, "JPY").earn?.dining.per.currency, "JPY");
+});
