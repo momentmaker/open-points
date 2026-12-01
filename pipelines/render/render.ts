@@ -14,7 +14,7 @@ const REFUSED = /ERR_CONNECTION_REFUSED|ECONNREFUSED|ERR_CONNECTION_RESET|ERR_EM
 const CLOCK_KEY = "web.archive.org render";
 
 export function renderCacheKey(s: Pick<Snapshot, "timestamp" | "original">): string {
-  return `render:${archiveUrl(s)}`;
+  return `render:v2:${archiveUrl(s)}`;
 }
 
 export interface PacedRendererOptions {
