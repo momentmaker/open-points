@@ -147,3 +147,19 @@ export function checkTimeline(validator: SchemaValidator, timeline: Timeline): s
   issues.push(...findOverlaps(timeline).map((o) => `overlapping windows: ${o.first} and ${o.second} at ${o.path}`));
   return issues;
 }
+
+export function orderWindows(changes: DatedChange[]): DatedChange[] {
+  const previous = new Map<string, { start: string; end: string }>();
+  return changes.map((change) => {
+    const prior = previous.get(change.path);
+    let start = windowStart(change.window);
+    let end = windowEnd(change.window);
+    if (prior) {
+      if (start < prior.start) start = prior.start;
+      if (end < prior.end) end = prior.end;
+    }
+    previous.set(change.path, { start, end });
+    const window: DateSpec = start === end ? end : { not_before: start, not_after: end };
+    return { ...change, window };
+  });
+}

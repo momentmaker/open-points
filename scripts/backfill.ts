@@ -4,7 +4,7 @@ import { dirname, join } from "node:path";
 import { promisify } from "node:util";
 import { formatJson } from "../src/canonical.js";
 import { createSchemaValidator } from "../src/schema.js";
-import { assembleTimeline, checkTimeline, windowStart, type BackfillTarget, type DatedChange } from "../pipelines/backfill/assemble.js";
+import { assembleTimeline, checkTimeline, orderWindows, windowStart, type BackfillTarget, type DatedChange } from "../pipelines/backfill/assemble.js";
 import { bisect, changeWindow, observedWindow } from "../pipelines/backfill/bisect.js";
 import { classify, detectChanges } from "../pipelines/backfill/changes.js";
 import { evidenceMarkdown } from "../pipelines/backfill/evidence.js";
@@ -140,12 +140,13 @@ try {
       quote: after?.quotes.get(change.path) ?? null,
     });
   }
-  dated.sort((a, b) => windowStart(a.window).localeCompare(windowStart(b.window)) || a.path.localeCompare(b.path));
+  const ordered = orderWindows(dated);
+  ordered.sort((a, b) => windowStart(a.window).localeCompare(windowStart(b.window)) || a.path.localeCompare(b.path));
 
   if (observations.length === 0) {
     throw new BackfillStop("No readable snapshots: every sampled page was blank, unreadable or not about this card.");
   }
-  const timeline = assembleTimeline(id, target, observations, dated, today);
+  const timeline = assembleTimeline(id, target, observations, ordered, today);
   mkdirSync(outDir, { recursive: true });
   const issues = checkTimeline(createSchemaValidator(), timeline);
   if (issues.length > 0) {
@@ -157,7 +158,7 @@ try {
   mkdirSync(dirname(join(root, file)), { recursive: true });
   writeFileSync(join(root, file), formatJson(timeline));
   const bodyFile = join(outDir, `${slug}.md`);
-  writeFileSync(bodyFile, evidenceMarkdown(timeline, dated, { snapshots: observations.length, spentUsd: budget.spent }));
+  writeFileSync(bodyFile, evidenceMarkdown(timeline, ordered, { snapshots: observations.length, spentUsd: budget.spent }));
   console.log(`Wrote ${file} with ${timeline.events.length} event(s). Evidence: .cache/backfill/${slug}.md. Spent $${budget.spent.toFixed(2)}.`);
   if (!dryRun) console.log(`Opened ${await openPullRequest(run, { id, file, bodyFile })}`);
 } catch (error) {

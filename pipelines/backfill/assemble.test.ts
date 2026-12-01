@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { createSchemaValidator } from "../../src/schema.js";
-import { assembleTimeline, checkTimeline, eventKey, shortQuote, type BackfillTarget, type DatedChange } from "./assemble.js";
+import { assembleTimeline, checkTimeline, eventKey, orderWindows, shortQuote, type BackfillTarget, type DatedChange } from "./assemble.js";
 import { fee, obs, rate, snap } from "./fixtures.js";
 
 const ID = "us/cards/chase/sapphire-reserve";
@@ -112,4 +112,15 @@ test("the initial state uses each field's first confirmed reading", () => {
   assert.equal(state.annual_fee.amount, 45000);
   assert.deepEqual(Object.keys(state.earn), ["dining", "travel"]);
   assert.deepEqual(checkTimeline(createSchemaValidator(), timeline), []);
+});
+
+test("windows of successive changes to one field keep their order and never nest", () => {
+  const offer = (pts: number) => ({ ...FEE_CHANGE, path: "/offers/public", from: pts, to: pts + 1 });
+  const first = { ...offer(1), window: { not_before: "2020-08-18", not_after: "2023-08-27" } };
+  const second = { ...offer(2), window: { not_before: "2021-07-29", not_after: "2022-07-18" } };
+  const other = { ...FEE_CHANGE, window: { not_before: "2019-01-01", not_after: "2019-02-01" } };
+  const [a, b, c] = orderWindows([first, second, other]);
+  assert.deepEqual(a.window, first.window);
+  assert.deepEqual(b.window, { not_before: "2021-07-29", not_after: "2023-08-27" });
+  assert.deepEqual(c.window, other.window);
 });
