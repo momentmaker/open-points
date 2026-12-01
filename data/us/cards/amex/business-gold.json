@@ -1,0 +1,999 @@
+{
+  "$schema": "https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0/schema/v0/card.schema.json",
+  "id": "us/cards/amex/business-gold",
+  "events": [
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "auto_top_category": false,
+            "cap": {
+              "amount": {
+                "amount": 10000000,
+                "currency": "USD"
+              },
+              "period": "year"
+            },
+            "category": "advertising",
+            "channel": "any",
+            "label": "2X points on U.S. purchases for advertising in select media",
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 2,
+            "rotating": false,
+            "rounding": null
+          },
+          "op": "set",
+          "path": "/earn/advertising",
+          "to": {
+            "auto_top_category": false,
+            "cap": {
+              "amount": {
+                "amount": 10000000,
+                "currency": "USD"
+              },
+              "period": "year"
+            },
+            "category": "advertising",
+            "channel": "any",
+            "label": "3X points on U.S. purchases for advertising in select media (category of your choice)",
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 3,
+            "rotating": false,
+            "rounding": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2016-12-12",
+        "not_before": "2014-09-26"
+      },
+      "key": "2016-12-earn-advertising",
+      "note": "First shown in the Wayback snapshot of 20150206164600; the snapshot of 20140926141427 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-01",
+          "archive_url": "https://web.archive.org/web/20150206164600/https://www.americanexpress.com/us/small-business/credit-cards/business-gold-rewards",
+          "kind": "official-page",
+          "quote": "Choose to get 3X points on U.S purchases for advertising in select media.",
+          "type": "primary",
+          "url": "https://www.americanexpress.com/us/small-business/credit-cards/business-gold-rewards"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "auto_top_category": false,
+            "cap": {
+              "amount": {
+                "amount": 10000000,
+                "currency": "USD"
+              },
+              "period": "year"
+            },
+            "category": "gas",
+            "channel": "any",
+            "label": "2X points on U.S. purchases at gas stations",
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 2,
+            "rotating": false,
+            "rounding": null
+          },
+          "op": "set",
+          "path": "/earn/gas",
+          "to": {
+            "auto_top_category": false,
+            "cap": {
+              "amount": {
+                "amount": 10000000,
+                "currency": "USD"
+              },
+              "period": "year"
+            },
+            "category": "gas",
+            "channel": "any",
+            "label": "3X points on U.S. purchases at gas stations (category of your choice)",
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 3,
+            "rotating": false,
+            "rounding": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2016-12-12",
+        "not_before": "2014-09-26"
+      },
+      "key": "2016-12-earn-gas",
+      "note": "First shown in the Wayback snapshot of 20150206164600; the snapshot of 20140926141427 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-01",
+          "archive_url": "https://web.archive.org/web/20150206164600/https://www.americanexpress.com/us/small-business/credit-cards/business-gold-rewards",
+          "kind": "official-page",
+          "quote": "Choose to get 3X points on airfare purchased directly from airlines OR on U.S. purchases at gas stations.",
+          "type": "primary",
+          "url": "https://www.americanexpress.com/us/small-business/credit-cards/business-gold-rewards"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "auto_top_category": false,
+            "cap": {
+              "amount": {
+                "amount": 10000000,
+                "currency": "USD"
+              },
+              "period": "year"
+            },
+            "category": "shipping",
+            "channel": "any",
+            "label": "2X points on U.S. purchases for shipping",
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 2,
+            "rotating": false,
+            "rounding": null
+          },
+          "op": "set",
+          "path": "/earn/shipping",
+          "to": {
+            "auto_top_category": false,
+            "cap": {
+              "amount": {
+                "amount": 10000000,
+                "currency": "USD"
+              },
+              "period": "year"
+            },
+            "category": "shipping",
+            "channel": "any",
+            "label": "3X points on U.S. purchases for shipping (category of your choice)",
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 3,
+            "rotating": false,
+            "rounding": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2016-12-12",
+        "not_before": "2014-09-26"
+      },
+      "key": "2016-12-earn-shipping",
+      "note": "First shown in the Wayback snapshot of 20150206164600; the snapshot of 20140926141427 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-01",
+          "archive_url": "https://web.archive.org/web/20150206164600/https://www.americanexpress.com/us/small-business/credit-cards/business-gold-rewards",
+          "kind": "official-page",
+          "quote": "Choose to get 3X points on U.S purchases for shipping.",
+          "type": "primary",
+          "url": "https://www.americanexpress.com/us/small-business/credit-cards/business-gold-rewards"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 25000,
+                    "program": "us/programs/amex-mr",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 500000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 50000,
+                    "program": "us/programs/amex-mr",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 500000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2016-12-12",
+        "not_before": "2016-09-08"
+      },
+      "key": "2016-12-offers-public",
+      "note": "First shown in the Wayback snapshot of 20160914084559; the snapshot of 20160908200612 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-01",
+          "archive_url": "https://web.archive.org/web/20160914084559/https://www.americanexpress.com/us/small-business/credit-cards/business-gold-rewards",
+          "kind": "official-page",
+          "quote": "Earn 50,000 Membership Rewards ® points after you spend $5,000 in purchases on the Card within your first 3 months of Card Membership.",
+          "type": "primary",
+          "url": "https://www.americanexpress.com/us/small-business/credit-cards/business-gold-rewards"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "auto_top_category": false,
+            "cap": {
+              "amount": {
+                "amount": 10000000,
+                "currency": "USD"
+              },
+              "period": "year"
+            },
+            "category": "advertising",
+            "channel": "any",
+            "label": "3X points on U.S. purchases for advertising in select media (category of your choice)",
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 3,
+            "rotating": false,
+            "rounding": null
+          },
+          "op": "set",
+          "path": "/earn/advertising",
+          "to": {
+            "auto_top_category": true,
+            "cap": {
+              "amount": {
+                "amount": 15000000,
+                "currency": "USD"
+              },
+              "period": "year"
+            },
+            "category": "advertising",
+            "channel": "any",
+            "label": "U.S. purchases for advertising in select media (online, TV, radio)",
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 4,
+            "rotating": false,
+            "rounding": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2019-11-26",
+        "not_before": "2016-12-12"
+      },
+      "key": "2019-11-earn-advertising",
+      "note": "First shown in the Wayback snapshot of 20190318080902; the snapshot of 20171004065613 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-01",
+          "archive_url": "https://web.archive.org/web/20190318080902/https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/american-express-business-gold-card-amex/",
+          "kind": "official-page",
+          "quote": "Earn 4X Membership Rewards ® points on the 2 categories where your business spent the most each billing cycle from the list below",
+          "type": "primary",
+          "url": "https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/american-express-business-gold-card-amex/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "auto_top_category": false,
+            "cap": {
+              "amount": {
+                "amount": 10000000,
+                "currency": "USD"
+              },
+              "period": "year"
+            },
+            "category": "gas",
+            "channel": "any",
+            "label": "3X points on U.S. purchases at gas stations (category of your choice)",
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 3,
+            "rotating": false,
+            "rounding": null
+          },
+          "op": "set",
+          "path": "/earn/gas",
+          "to": {
+            "auto_top_category": true,
+            "cap": {
+              "amount": {
+                "amount": 15000000,
+                "currency": "USD"
+              },
+              "period": "year"
+            },
+            "category": "gas",
+            "channel": "any",
+            "label": "U.S. purchases at gas stations",
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 4,
+            "rotating": false,
+            "rounding": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2019-11-26",
+        "not_before": "2016-12-12"
+      },
+      "key": "2019-11-earn-gas",
+      "note": "First shown in the Wayback snapshot of 20190318080902; the snapshot of 20171004065613 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-01",
+          "archive_url": "https://web.archive.org/web/20190318080902/https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/american-express-business-gold-card-amex/",
+          "kind": "official-page",
+          "quote": "Earn 4X Membership Rewards ® points on the 2 categories where your business spent the most each billing cycle from the list below",
+          "type": "primary",
+          "url": "https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/american-express-business-gold-card-amex/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "auto_top_category": false,
+            "cap": {
+              "amount": {
+                "amount": 10000000,
+                "currency": "USD"
+              },
+              "period": "year"
+            },
+            "category": "shipping",
+            "channel": "any",
+            "label": "3X points on U.S. purchases for shipping (category of your choice)",
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 3,
+            "rotating": false,
+            "rounding": null
+          },
+          "op": "remove",
+          "path": "/earn/shipping"
+        }
+      ],
+      "effective": {
+        "not_after": "2025-12-22",
+        "not_before": "2016-12-12"
+      },
+      "key": "2025-12-earn-shipping",
+      "note": "First shown in the Wayback snapshot of 20250106174115; the snapshot of 20171004065613 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-01",
+          "archive_url": "https://web.archive.org/web/20250106174115/https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/american-express-business-gold-card-amex/",
+          "kind": "official-page",
+          "quote": null,
+          "type": "primary",
+          "url": "https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/american-express-business-gold-card-amex/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "amount": 17500,
+            "currency": "USD",
+            "first_year_waived": true,
+            "tax_included": null,
+            "waiver_condition": null
+          },
+          "op": "set",
+          "path": "/annual_fee",
+          "to": {
+            "amount": 29500,
+            "currency": "USD",
+            "first_year_waived": false,
+            "tax_included": null,
+            "waiver_condition": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2019-11-26",
+        "not_before": "2018-01-17"
+      },
+      "key": "2019-11-annual-fee",
+      "note": "First shown in the Wayback snapshot of 20190401011517; the snapshot of 20180117171453 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-01",
+          "archive_url": "https://web.archive.org/web/20190401011517/https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/american-express-business-gold-card-amex",
+          "kind": "official-page",
+          "quote": "$295 Annual Fee",
+          "type": "primary",
+          "url": "https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/american-express-business-gold-card-amex"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "auto_top_category": false,
+            "cap": {
+              "amount": {
+                "amount": 10000000,
+                "currency": "USD"
+              },
+              "period": "year"
+            },
+            "category": "flights",
+            "channel": "direct",
+            "label": "3X points on airfare purchased directly from airlines",
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 3,
+            "rotating": false,
+            "rounding": null
+          },
+          "op": "remove",
+          "path": "/earn/flights"
+        }
+      ],
+      "effective": {
+        "not_after": "2025-12-22",
+        "not_before": "2018-01-17"
+      },
+      "key": "2025-12-earn-flights",
+      "note": "First shown in the Wayback snapshot of 20250106174115; the snapshot of 20180117171453 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-01",
+          "archive_url": "https://web.archive.org/web/20250106174115/https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/american-express-business-gold-card-amex/",
+          "kind": "official-page",
+          "quote": null,
+          "type": "primary",
+          "url": "https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/american-express-business-gold-card-amex/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "op": "add",
+          "path": "/earn/dining",
+          "to": {
+            "auto_top_category": true,
+            "cap": {
+              "amount": {
+                "amount": 15000000,
+                "currency": "USD"
+              },
+              "period": "year"
+            },
+            "category": "dining",
+            "channel": "any",
+            "label": "U.S. purchases at restaurants",
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 4,
+            "rotating": false,
+            "rounding": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2019-11-26",
+        "not_before": "2019-07-12"
+      },
+      "key": "2019-11-earn-dining",
+      "note": "First shown in the Wayback snapshot of 20190723084918; the snapshot of 20190712171544 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-01",
+          "archive_url": "https://web.archive.org/web/20190723084918/https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/american-express-business-gold-card-amex",
+          "kind": "official-page",
+          "quote": "Earn 4X Membership Rewards ® points on the 2 categories where your business spent the most each billing cycle from the list below",
+          "type": "primary",
+          "url": "https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/american-express-business-gold-card-amex"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "amount": 29500,
+            "currency": "USD",
+            "first_year_waived": false,
+            "tax_included": null,
+            "waiver_condition": null
+          },
+          "op": "set",
+          "path": "/annual_fee",
+          "to": {
+            "amount": 37500,
+            "currency": "USD",
+            "first_year_waived": false,
+            "tax_included": null,
+            "waiver_condition": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2025-12-22",
+        "not_before": "2019-10-01"
+      },
+      "key": "2025-12-annual-fee",
+      "note": "First shown in the Wayback snapshot of 20250106174115; the snapshot of 20191001090536 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-01",
+          "archive_url": "https://web.archive.org/web/20250106174115/https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/american-express-business-gold-card-amex/",
+          "kind": "official-page",
+          "quote": "Annual Fee: $375",
+          "type": "primary",
+          "url": "https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/american-express-business-gold-card-amex/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "op": "add",
+          "path": "/earn/flights-portal",
+          "to": {
+            "auto_top_category": false,
+            "cap": null,
+            "category": "flights",
+            "channel": "portal",
+            "label": "3X POINTS On Flights & Pre-Paid Hotels Booked on AmexTravel.com",
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 3,
+            "rotating": false,
+            "rounding": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2025-12-22",
+        "not_before": "2019-10-01"
+      },
+      "key": "2025-12-earn-flights-portal",
+      "note": "First shown in the Wayback snapshot of 20250106174115; the snapshot of 20191001090536 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-01",
+          "archive_url": "https://web.archive.org/web/20250106174115/https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/american-express-business-gold-card-amex/",
+          "kind": "official-page",
+          "quote": "3X POINTS On Flights & Pre-Paid Hotels",
+          "type": "primary",
+          "url": "https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/american-express-business-gold-card-amex/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "op": "add",
+          "path": "/earn/hotels-portal",
+          "to": {
+            "auto_top_category": false,
+            "cap": null,
+            "category": "hotels",
+            "channel": "portal",
+            "label": "3X POINTS On Flights & Pre-Paid Hotels Booked on AmexTravel.com",
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 3,
+            "rotating": false,
+            "rounding": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2025-12-22",
+        "not_before": "2019-10-01"
+      },
+      "key": "2025-12-earn-hotels-portal",
+      "note": "First shown in the Wayback snapshot of 20250106174115; the snapshot of 20191001090536 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-01",
+          "archive_url": "https://web.archive.org/web/20250106174115/https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/american-express-business-gold-card-amex/",
+          "kind": "official-page",
+          "quote": "3X POINTS On Flights & Pre-Paid Hotels",
+          "type": "primary",
+          "url": "https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/american-express-business-gold-card-amex/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "op": "add",
+          "path": "/earn/internet-cable-phone",
+          "to": {
+            "auto_top_category": true,
+            "cap": {
+              "amount": {
+                "amount": 15000000,
+                "currency": "USD"
+              },
+              "period": "year"
+            },
+            "category": "internet-cable-phone",
+            "channel": "any",
+            "label": "Monthly wireless telephone service charges made directly from a wireless telephone service provider in the U.S.",
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 4,
+            "rotating": false,
+            "rounding": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2025-12-22",
+        "not_before": "2019-10-01"
+      },
+      "key": "2025-12-earn-internet-cable-phone",
+      "note": "First shown in the Wayback snapshot of 20250106174115; the snapshot of 20191001090536 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-01",
+          "archive_url": "https://web.archive.org/web/20250106174115/https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/american-express-business-gold-card-amex/",
+          "kind": "official-page",
+          "quote": "you will earn 4X points on the first $150,000 in combined purchases from these categories each calendar year",
+          "type": "primary",
+          "url": "https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/american-express-business-gold-card-amex/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "op": "add",
+          "path": "/earn/transit",
+          "to": {
+            "auto_top_category": true,
+            "cap": {
+              "amount": {
+                "amount": 15000000,
+                "currency": "USD"
+              },
+              "period": "year"
+            },
+            "category": "transit",
+            "channel": "any",
+            "label": "Transit purchases including trains, taxicabs, rideshare services, ferries, tolls, parking, buses, and subways",
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 4,
+            "rotating": false,
+            "rounding": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2025-12-22",
+        "not_before": "2019-10-01"
+      },
+      "key": "2025-12-earn-transit",
+      "note": "First shown in the Wayback snapshot of 20250106174115; the snapshot of 20191001090536 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-01",
+          "archive_url": "https://web.archive.org/web/20250106174115/https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/american-express-business-gold-card-amex/",
+          "kind": "official-page",
+          "quote": "you will earn 4X points on the first $150,000 in combined purchases from these categories each calendar year",
+          "type": "primary",
+          "url": "https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/american-express-business-gold-card-amex/"
+        }
+      ]
+    }
+  ],
+  "initial": {
+    "effective": "2013-10-28",
+    "sources": [
+      {
+        "accessed": "2026-12-01",
+        "archive_url": "https://web.archive.org/web/20131028110855/https://www.americanexpress.com/us/small-business/credit-cards/business-gold-rewards",
+        "kind": "official-page",
+        "quote": "Business Gold Rewards Card - American Express OPEN",
+        "type": "primary",
+        "url": "https://www.americanexpress.com/us/small-business/credit-cards/business-gold-rewards"
+      },
+      {
+        "accessed": "2026-12-01",
+        "archive_url": "https://web.archive.org/web/20131028110855/https://www.americanexpress.com/us/small-business/credit-cards/business-gold-rewards",
+        "kind": "official-page",
+        "quote": "$0 introductory annual fee for the first year, then $175",
+        "type": "primary",
+        "url": "https://www.americanexpress.com/us/small-business/credit-cards/business-gold-rewards"
+      },
+      {
+        "accessed": "2026-12-01",
+        "archive_url": "https://web.archive.org/web/20160323005413/https://www.americanexpress.com/us/small-business/credit-cards/business-gold-rewards",
+        "kind": "official-page",
+        "quote": "No foreign transaction fees",
+        "type": "primary",
+        "url": "https://www.americanexpress.com/us/small-business/credit-cards/business-gold-rewards"
+      },
+      {
+        "accessed": "2026-12-01",
+        "archive_url": "https://web.archive.org/web/20140422165840/https://www.americanexpress.com/us/small-business/credit-cards/business-gold-rewards",
+        "kind": "official-page",
+        "quote": "Get 25,000 Membership Rewards ® points after you spend $5,000 in purchases on the Card within your first 3 months of Card Membership.",
+        "type": "primary",
+        "url": "https://www.americanexpress.com/us/small-business/credit-cards/business-gold-rewards"
+      },
+      {
+        "accessed": "2026-12-01",
+        "archive_url": "https://web.archive.org/web/20131028110855/https://www.americanexpress.com/us/small-business/credit-cards/business-gold-rewards",
+        "kind": "official-page",
+        "quote": "2X points on U.S. purchases for advertising in select media, shipping, and at gas stations",
+        "type": "primary",
+        "url": "https://www.americanexpress.com/us/small-business/credit-cards/business-gold-rewards"
+      },
+      {
+        "accessed": "2026-12-01",
+        "archive_url": "https://web.archive.org/web/20131028110855/https://www.americanexpress.com/us/small-business/credit-cards/business-gold-rewards",
+        "kind": "official-page",
+        "quote": "3X points on airfare purchased directly from airlines",
+        "type": "primary",
+        "url": "https://www.americanexpress.com/us/small-business/credit-cards/business-gold-rewards"
+      },
+      {
+        "accessed": "2026-12-01",
+        "archive_url": "https://web.archive.org/web/20131028110855/https://www.americanexpress.com/us/small-business/credit-cards/business-gold-rewards",
+        "kind": "official-page",
+        "quote": "1X points on other purchases",
+        "type": "primary",
+        "url": "https://www.americanexpress.com/us/small-business/credit-cards/business-gold-rewards"
+      }
+    ],
+    "state": {
+      "annual_fee": {
+        "amount": 17500,
+        "currency": "USD",
+        "first_year_waived": true,
+        "tax_included": null,
+        "waiver_condition": null
+      },
+      "benefits": null,
+      "business": null,
+      "credits": null,
+      "earn": {
+        "advertising": {
+          "auto_top_category": false,
+          "cap": {
+            "amount": {
+              "amount": 10000000,
+              "currency": "USD"
+            },
+            "period": "year"
+          },
+          "category": "advertising",
+          "channel": "any",
+          "label": "2X points on U.S. purchases for advertising in select media",
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 2,
+          "rotating": false,
+          "rounding": null
+        },
+        "flights": {
+          "auto_top_category": false,
+          "cap": {
+            "amount": {
+              "amount": 10000000,
+              "currency": "USD"
+            },
+            "period": "year"
+          },
+          "category": "flights",
+          "channel": "direct",
+          "label": "3X points on airfare purchased directly from airlines",
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 3,
+          "rotating": false,
+          "rounding": null
+        },
+        "gas": {
+          "auto_top_category": false,
+          "cap": {
+            "amount": {
+              "amount": 10000000,
+              "currency": "USD"
+            },
+            "period": "year"
+          },
+          "category": "gas",
+          "channel": "any",
+          "label": "2X points on U.S. purchases at gas stations",
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 2,
+          "rotating": false,
+          "rounding": null
+        },
+        "other": {
+          "auto_top_category": false,
+          "cap": null,
+          "category": "other",
+          "channel": "any",
+          "label": "1X points on other purchases",
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 1,
+          "rotating": false,
+          "rounding": null
+        },
+        "shipping": {
+          "auto_top_category": false,
+          "cap": {
+            "amount": {
+              "amount": 10000000,
+              "currency": "USD"
+            },
+            "period": "year"
+          },
+          "category": "shipping",
+          "channel": "any",
+          "label": "2X points on U.S. purchases for shipping",
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 2,
+          "rotating": false,
+          "rounding": null
+        }
+      },
+      "family": "gold",
+      "fx_fee_bps": 0,
+      "issuer": "us/issuers/amex",
+      "links": {
+        "official": "https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/american-express-business-gold-card-amex/",
+        "terms": null
+      },
+      "name": {
+        "en": "American Express Business Gold Card"
+      },
+      "network": "amex",
+      "offers": {
+        "public": {
+          "eligibility_text": null,
+          "tiers": [
+            {
+              "months": 3,
+              "rewards": [
+                {
+                  "points": 25000,
+                  "program": "us/programs/amex-mr",
+                  "type": "points"
+                }
+              ],
+              "spend": {
+                "amount": 500000,
+                "currency": "USD"
+              }
+            }
+          ],
+          "via": null
+        }
+      },
+      "predecessor": null,
+      "program": "us/programs/amex-mr",
+      "requires_local_credit_history": null,
+      "segment": "business",
+      "status": "active"
+    }
+  }
+}
