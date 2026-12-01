@@ -1,0 +1,863 @@
+{
+  "$schema": "https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0/schema/v0/card.schema.json",
+  "id": "us/cards/amex/gold",
+  "events": [
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "op": "add",
+          "path": "/earn/other",
+          "to": {
+            "auto_top_category": false,
+            "cap": null,
+            "category": "other",
+            "channel": "any",
+            "label": "Earn 1X Points on All Other Eligible Purchases",
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 1,
+            "rotating": false,
+            "rounding": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2020-08-19",
+        "not_before": "2019-07-10"
+      },
+      "key": "2020-08-earn-other",
+      "note": "First shown in the Wayback snapshot of 20191214191655; the snapshot of 20191110114722 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-01",
+          "archive_url": "https://web.archive.org/web/20191214191655/https://www.americanexpress.com/us/credit-cards/card/gold-card/",
+          "kind": "official-page",
+          "quote": "Earn 1X Points on All Other Eligible Purchases",
+          "type": "primary",
+          "url": "https://www.americanexpress.com/us/credit-cards/card/gold-card/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 50000,
+                    "program": "us/programs/amex-mr",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 400000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 6,
+                "rewards": [
+                  {
+                    "points": 60000,
+                    "program": "us/programs/amex-mr",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 400000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2023-01-03",
+        "not_before": "2020-08-06"
+      },
+      "key": "2023-01-offers-public",
+      "note": "First shown in the Wayback snapshot of 20201014083345; the snapshot of 20200929072309 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-01",
+          "archive_url": "https://web.archive.org/web/20201014083345/https://www.americanexpress.com/us/credit-cards/card/gold-card/",
+          "kind": "official-page",
+          "quote": "Earn 60,000 Membership Rewards® Points after you spend $4,000 on purchases on your new Card in your first 6 months.",
+          "type": "primary",
+          "url": "https://www.americanexpress.com/us/credit-cards/card/gold-card/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 6,
+                "rewards": [
+                  {
+                    "points": 60000,
+                    "program": "us/programs/amex-mr",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 400000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 6,
+                "rewards": [
+                  {
+                    "points": 75000,
+                    "program": "us/programs/amex-mr",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 400000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2023-01-03",
+        "not_before": "2021-01-16"
+      },
+      "key": "2023-01-offers-public-2",
+      "note": "First shown in the Wayback snapshot of 20210210064923; the snapshot of 20210208040510 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-01",
+          "archive_url": "https://web.archive.org/web/20210210064923/https://www.americanexpress.com/us/credit-cards/card/gold-card/",
+          "kind": "official-page",
+          "quote": "Earn 60,000 75,000 Membership Rewards ® Points",
+          "type": "primary",
+          "url": "https://www.americanexpress.com/us/credit-cards/card/gold-card/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "auto_top_category": false,
+            "cap": {
+              "amount": {
+                "amount": 2500000,
+                "currency": "USD"
+              },
+              "period": "year"
+            },
+            "category": "groceries",
+            "channel": "any",
+            "label": "4X Membership Rewards points at US supermarkets",
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 4,
+            "rotating": false,
+            "rounding": null
+          },
+          "op": "remove",
+          "path": "/earn/groceries"
+        }
+      ],
+      "effective": {
+        "not_after": "2021-10-26",
+        "not_before": "2021-04-18"
+      },
+      "key": "2021-10-earn-groceries",
+      "note": "First shown in the Wayback snapshot of 20210809115131; the snapshot of 20210804205637 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-01",
+          "archive_url": "https://web.archive.org/web/20210809115131/https://www.americanexpress.com/us/credit-cards/card/gold-card/",
+          "kind": "official-page",
+          "quote": null,
+          "type": "primary",
+          "url": "https://www.americanexpress.com/us/credit-cards/card/gold-card/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "op": "add",
+          "path": "/earn/groceries",
+          "to": {
+            "auto_top_category": false,
+            "cap": {
+              "amount": {
+                "amount": 2500000,
+                "currency": "USD"
+              },
+              "period": "year"
+            },
+            "category": "groceries",
+            "channel": "any",
+            "label": "4X POINTS On Groceries",
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 4,
+            "rotating": false,
+            "rounding": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2023-02-15",
+        "not_before": "2023-02-05"
+      },
+      "key": "2023-02-earn-groceries",
+      "note": "First shown in the Wayback snapshot of 20230214232253; the snapshot of 20230205233013 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-01",
+          "archive_url": "https://web.archive.org/web/20230214232253/https://www.americanexpress.com/us/credit-cards/card/gold-card/",
+          "kind": "official-page",
+          "quote": "At U.S. supermarkets on up to $25,000 in purchases per year.",
+          "type": "primary",
+          "url": "https://www.americanexpress.com/us/credit-cards/card/gold-card/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 6,
+                "rewards": [
+                  {
+                    "points": 75000,
+                    "program": "us/programs/amex-mr",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 400000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 6,
+                "rewards": [
+                  {
+                    "points": 90000,
+                    "program": "us/programs/amex-mr",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 600000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2024-07-12",
+        "not_before": "2023-04-21"
+      },
+      "key": "2024-07-offers-public",
+      "note": "First shown in the Wayback snapshot of 20240411033813; the snapshot of 20230506110540 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-01",
+          "archive_url": "https://web.archive.org/web/20240411033813/https://www.americanexpress.com/us/credit-cards/card/gold-card/",
+          "kind": "official-page",
+          "quote": "Earn previously 60,000 now 90,000 Membership Rewards ® Points",
+          "type": "primary",
+          "url": "https://www.americanexpress.com/us/credit-cards/card/gold-card/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "amount": 25000,
+            "currency": "USD",
+            "first_year_waived": false,
+            "tax_included": null,
+            "waiver_condition": null
+          },
+          "op": "set",
+          "path": "/annual_fee",
+          "to": {
+            "amount": 32500,
+            "currency": "USD",
+            "first_year_waived": false,
+            "tax_included": null,
+            "waiver_condition": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2024-09-03",
+        "not_before": "2024-06-18"
+      },
+      "key": "2024-09-annual-fee",
+      "note": "First shown in the Wayback snapshot of 20240801232252; the snapshot of 20240726180358 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-01",
+          "archive_url": "https://web.archive.org/web/20240801232252/https://www.americanexpress.com/us/credit-cards/card/gold-card/",
+          "kind": "official-page",
+          "quote": "Annual Fee: $325",
+          "type": "primary",
+          "url": "https://www.americanexpress.com/us/credit-cards/card/gold-card/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "op": "add",
+          "path": "/earn/hotels-portal",
+          "to": {
+            "auto_top_category": false,
+            "cap": null,
+            "category": "hotels",
+            "channel": "portal",
+            "label": "2X Points On Prepaid Hotels",
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 2,
+            "rotating": false,
+            "rounding": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2024-08-05",
+        "not_before": "2024-06-19"
+      },
+      "key": "2024-08-earn-hotels-portal",
+      "note": "First shown in the Wayback snapshot of 20240726180358; the snapshot of 20240721164137 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-01",
+          "archive_url": "https://web.archive.org/web/20240726180358/https://www.americanexpress.com/us/credit-cards/card/gold-card/",
+          "kind": "official-page",
+          "quote": "2X Points On Prepaid Hotels",
+          "type": "primary",
+          "url": "https://www.americanexpress.com/us/credit-cards/card/gold-card/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 6,
+                "rewards": [
+                  {
+                    "points": 90000,
+                    "program": "us/programs/amex-mr",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 600000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 6,
+                "rewards": [
+                  {
+                    "points": 100000,
+                    "program": "us/programs/amex-mr",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 600000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2025-03-18",
+        "not_before": "2024-11-06"
+      },
+      "key": "2025-03-offers-public",
+      "note": "First shown in the Wayback snapshot of 20250309140412; the snapshot of 20250305180430 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-01",
+          "archive_url": "https://web.archive.org/web/20250309140412/https://www.americanexpress.com/us/credit-cards/card/gold-card/",
+          "kind": "official-page",
+          "quote": "Earn previously 60,000 now 100,000 Membership Rewards ® Points",
+          "type": "primary",
+          "url": "https://www.americanexpress.com/us/credit-cards/card/gold-card/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "auto_top_category": false,
+            "cap": null,
+            "category": "dining",
+            "channel": "any",
+            "label": "4X Membership Rewards points at restaurants worldwide",
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 4,
+            "rotating": false,
+            "rounding": null
+          },
+          "op": "set",
+          "path": "/earn/dining",
+          "to": {
+            "auto_top_category": false,
+            "cap": {
+              "amount": {
+                "amount": 5000000,
+                "currency": "USD"
+              },
+              "period": "year"
+            },
+            "category": "dining",
+            "channel": "any",
+            "label": "4X Points At Restaurants",
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 4,
+            "rotating": false,
+            "rounding": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2025-06-18",
+        "not_before": "2025-03-09"
+      },
+      "key": "2025-06-earn-dining",
+      "note": "First shown in the Wayback snapshot of 20250514165647; the snapshot of 20250407170632 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-01",
+          "archive_url": "https://web.archive.org/web/20250514165647/https://www.americanexpress.com/us/credit-cards/card/gold-card/",
+          "kind": "official-page",
+          "quote": "Worldwide, on up to $50K in purchases",
+          "type": "primary",
+          "url": "https://www.americanexpress.com/us/credit-cards/card/gold-card/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 6,
+                "rewards": [
+                  {
+                    "points": 100000,
+                    "program": "us/programs/amex-mr",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 600000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 6,
+                "rewards": [
+                  {
+                    "points": 100000,
+                    "program": "us/programs/amex-mr",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 800000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2026-05-03",
+        "not_before": "2026-02-28"
+      },
+      "key": "2026-05-offers-public",
+      "note": "First shown in the Wayback snapshot of 20260411150501; the snapshot of 20260315002753 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-01",
+          "archive_url": "https://web.archive.org/web/20260411150501/https://www.americanexpress.com/us/credit-cards/card/gold-card/",
+          "kind": "official-page",
+          "quote": "AS HIGH AS 100,000",
+          "type": "primary",
+          "url": "https://www.americanexpress.com/us/credit-cards/card/gold-card/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "op": "add",
+          "path": "/earn/car-rentals-portal",
+          "to": {
+            "auto_top_category": false,
+            "cap": null,
+            "category": "car-rentals",
+            "channel": "portal",
+            "label": "2X Points on Prepaid Car Rentals",
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 2,
+            "rotating": false,
+            "rounding": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2026-06-09",
+        "not_before": "2026-03-31"
+      },
+      "key": "2026-06-earn-car-rentals-portal",
+      "note": "First shown in the Wayback snapshot of 20260603204607; the snapshot of 20260416182825 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-01",
+          "archive_url": "https://web.archive.org/web/20260603204607/https://www.americanexpress.com/us/credit-cards/card/gold-card/",
+          "kind": "official-page",
+          "quote": "2X Membership Rewards ® points per dollar spent on prepaid car rentals booked through AmexTravel.com or the Amex Travel App™",
+          "type": "primary",
+          "url": "https://www.americanexpress.com/us/credit-cards/card/gold-card/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "auto_top_category": false,
+            "cap": null,
+            "category": "hotels",
+            "channel": "portal",
+            "label": "2X Points On Prepaid Hotels",
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 2,
+            "rotating": false,
+            "rounding": null
+          },
+          "op": "set",
+          "path": "/earn/hotels-portal",
+          "to": {
+            "auto_top_category": false,
+            "cap": null,
+            "category": "hotels",
+            "channel": "portal",
+            "label": "5X Points on Prepaid Hotels",
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 5,
+            "rotating": false,
+            "rounding": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2026-06-09",
+        "not_before": "2026-03-31"
+      },
+      "key": "2026-06-earn-hotels-portal",
+      "note": "First shown in the Wayback snapshot of 20260603204607; the snapshot of 20260416182825 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-01",
+          "archive_url": "https://web.archive.org/web/20260603204607/https://www.americanexpress.com/us/credit-cards/card/gold-card/",
+          "kind": "official-page",
+          "quote": "5X Membership Rewards ® points per dollar spent on prepaid hotels booked through AmexTravel.com or the Amex Travel App™.",
+          "type": "primary",
+          "url": "https://www.americanexpress.com/us/credit-cards/card/gold-card/"
+        }
+      ]
+    }
+  ],
+  "initial": {
+    "effective": "2019-07-01",
+    "sources": [
+      {
+        "accessed": "2026-12-01",
+        "archive_url": "https://web.archive.org/web/20190701061058/https://www.americanexpress.com/us/credit-cards/card/gold-card/",
+        "kind": "official-page",
+        "quote": "American Express® Gold Card",
+        "type": "primary",
+        "url": "https://www.americanexpress.com/us/credit-cards/card/gold-card/"
+      },
+      {
+        "accessed": "2026-12-01",
+        "archive_url": "https://web.archive.org/web/20190701061058/https://www.americanexpress.com/us/credit-cards/card/gold-card/",
+        "kind": "official-page",
+        "quote": "$ 250",
+        "type": "primary",
+        "url": "https://www.americanexpress.com/us/credit-cards/card/gold-card/"
+      },
+      {
+        "accessed": "2026-12-01",
+        "archive_url": "https://web.archive.org/web/20190701061058/https://www.americanexpress.com/us/credit-cards/card/gold-card/",
+        "kind": "official-page",
+        "quote": "no foreign transaction fees",
+        "type": "primary",
+        "url": "https://www.americanexpress.com/us/credit-cards/card/gold-card/"
+      },
+      {
+        "accessed": "2026-12-01",
+        "archive_url": "https://web.archive.org/web/20191001090357/https://www.americanexpress.com/us/credit-cards/card/gold-card/",
+        "kind": "official-page",
+        "quote": "Earn 50,000 Membership Rewards ® Points after you spend $4,000 on purchases on your new Card in your first 3 months.",
+        "type": "primary",
+        "url": "https://www.americanexpress.com/us/credit-cards/card/gold-card/"
+      },
+      {
+        "accessed": "2026-12-01",
+        "archive_url": "https://web.archive.org/web/20190701061058/https://www.americanexpress.com/us/credit-cards/card/gold-card/",
+        "kind": "official-page",
+        "quote": "Earn 4X Membership Rewards ® points when you dine at restaurants worldwide.",
+        "type": "primary",
+        "url": "https://www.americanexpress.com/us/credit-cards/card/gold-card/"
+      },
+      {
+        "accessed": "2026-12-01",
+        "archive_url": "https://web.archive.org/web/20190701061058/https://www.americanexpress.com/us/credit-cards/card/gold-card/",
+        "kind": "official-page",
+        "quote": "Earn 3X Membership Rewards ® points on flights booked directly with airlines or on amextravel.com.",
+        "type": "primary",
+        "url": "https://www.americanexpress.com/us/credit-cards/card/gold-card/"
+      },
+      {
+        "accessed": "2026-12-01",
+        "archive_url": "https://web.archive.org/web/20190701061058/https://www.americanexpress.com/us/credit-cards/card/gold-card/",
+        "kind": "official-page",
+        "quote": "Earn 4X Membership Rewards ® points at US supermarkets, on up to $25,000 per year in purchases.",
+        "type": "primary",
+        "url": "https://www.americanexpress.com/us/credit-cards/card/gold-card/"
+      }
+    ],
+    "state": {
+      "annual_fee": {
+        "amount": 25000,
+        "currency": "USD",
+        "first_year_waived": false,
+        "tax_included": null,
+        "waiver_condition": null
+      },
+      "benefits": null,
+      "business": "none",
+      "credits": null,
+      "earn": {
+        "dining": {
+          "auto_top_category": false,
+          "cap": null,
+          "category": "dining",
+          "channel": "any",
+          "label": "4X Membership Rewards points at restaurants worldwide",
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 4,
+          "rotating": false,
+          "rounding": null
+        },
+        "flights": {
+          "auto_top_category": false,
+          "cap": null,
+          "category": "flights",
+          "channel": "any",
+          "label": "3X Membership Rewards points on flights booked directly with airlines or on amextravel.com",
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 3,
+          "rotating": false,
+          "rounding": null
+        },
+        "groceries": {
+          "auto_top_category": false,
+          "cap": {
+            "amount": {
+              "amount": 2500000,
+              "currency": "USD"
+            },
+            "period": "year"
+          },
+          "category": "groceries",
+          "channel": "any",
+          "label": "4X Membership Rewards points at US supermarkets",
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 4,
+          "rotating": false,
+          "rounding": null
+        }
+      },
+      "family": "gold",
+      "fx_fee_bps": 0,
+      "issuer": "us/issuers/amex",
+      "links": {
+        "official": "https://www.americanexpress.com/us/credit-cards/card/gold-card/",
+        "terms": null
+      },
+      "name": {
+        "en": "American Express Gold Card"
+      },
+      "network": "amex",
+      "offers": {
+        "public": {
+          "eligibility_text": null,
+          "tiers": [
+            {
+              "months": 3,
+              "rewards": [
+                {
+                  "points": 50000,
+                  "program": "us/programs/amex-mr",
+                  "type": "points"
+                }
+              ],
+              "spend": {
+                "amount": 400000,
+                "currency": "USD"
+              }
+            }
+          ],
+          "via": null
+        }
+      },
+      "predecessor": null,
+      "program": "us/programs/amex-mr",
+      "requires_local_credit_history": null,
+      "segment": "personal",
+      "status": "active"
+    }
+  }
+}
