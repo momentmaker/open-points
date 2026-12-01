@@ -1,0 +1,381 @@
+{
+  "$schema": "https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0/schema/v0/card.schema.json",
+  "id": "us/cards/amex/green",
+  "events": [
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 30000,
+                    "program": "us/programs/amex-mr",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 200000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 6,
+                "rewards": [
+                  {
+                    "points": 45000,
+                    "program": "us/programs/amex-mr",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 200000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2020-11-21",
+        "not_before": "2020-11-03"
+      },
+      "key": "2020-11-offers-public",
+      "note": "First shown in the Wayback snapshot of 20201105162758; the snapshot of 20201104131537 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-01",
+          "archive_url": "https://web.archive.org/web/20201105162758/https://www.americanexpress.com/us/credit-cards/card/green/",
+          "kind": "official-page",
+          "quote": "Earn 45,000 Membership Rewards® Points",
+          "type": "primary",
+          "url": "https://www.americanexpress.com/us/credit-cards/card/green/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 6,
+                "rewards": [
+                  {
+                    "points": 45000,
+                    "program": "us/programs/amex-mr",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 200000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 6,
+                "rewards": [
+                  {
+                    "points": 60000,
+                    "program": "us/programs/amex-mr",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 300000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2023-06-15",
+        "not_before": "2020-11-03"
+      },
+      "key": "2023-06-offers-public",
+      "note": "First shown in the Wayback snapshot of 20220226073323; the snapshot of 20220125105648 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-01",
+          "archive_url": "https://web.archive.org/web/20220226073323/https://www.americanexpress.com/us/credit-cards/card/green/",
+          "kind": "official-page",
+          "quote": "Earn 60,000 Membership Rewards ® Points",
+          "type": "primary",
+          "url": "https://www.americanexpress.com/us/credit-cards/card/green/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 6,
+                "rewards": [
+                  {
+                    "points": 60000,
+                    "program": "us/programs/amex-mr",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 300000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 6,
+                "rewards": [
+                  {
+                    "points": 40000,
+                    "program": "us/programs/amex-mr",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 300000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2023-12-05",
+        "not_before": "2023-06-17"
+      },
+      "key": "2023-12-offers-public",
+      "note": "First shown in the Wayback snapshot of 20230912224139; the snapshot of 20230812013815 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-01",
+          "archive_url": "https://web.archive.org/web/20230912224139/https://www.americanexpress.com/us/credit-cards/card/green/",
+          "kind": "official-page",
+          "quote": "Earn 40,000 Membership Rewards ® Points after you spend $3,000 in eligible purchases on your American Express ® Green Card within the first 6 months of Card Membership.",
+          "type": "primary",
+          "url": "https://www.americanexpress.com/us/credit-cards/card/green/"
+        }
+      ]
+    }
+  ],
+  "initial": {
+    "effective": "2019-10-02",
+    "sources": [
+      {
+        "accessed": "2026-12-01",
+        "archive_url": "https://web.archive.org/web/20191002132545/https://www.americanexpress.com/us/credit-cards/card/green/",
+        "kind": "official-page",
+        "quote": "American Express® Green Card",
+        "type": "primary",
+        "url": "https://www.americanexpress.com/us/credit-cards/card/green/"
+      },
+      {
+        "accessed": "2026-12-01",
+        "archive_url": "https://web.archive.org/web/20191002132545/https://www.americanexpress.com/us/credit-cards/card/green/",
+        "kind": "official-page",
+        "quote": "$ 150 † ¤",
+        "type": "primary",
+        "url": "https://www.americanexpress.com/us/credit-cards/card/green/"
+      },
+      {
+        "accessed": "2026-12-01",
+        "archive_url": "https://web.archive.org/web/20191002132545/https://www.americanexpress.com/us/credit-cards/card/green/",
+        "kind": "official-page",
+        "quote": "there are no foreign transaction fees",
+        "type": "primary",
+        "url": "https://www.americanexpress.com/us/credit-cards/card/green/"
+      },
+      {
+        "accessed": "2026-12-01",
+        "archive_url": "https://web.archive.org/web/20200702092847/https://www.americanexpress.com/us/credit-cards/card/green",
+        "kind": "official-page",
+        "quote": "Earn 30,000 Membership Rewards® Points after you spend $2,000 on purchases on your new Card in your first 3 months of Card Membership.",
+        "type": "primary",
+        "url": "https://www.americanexpress.com/us/credit-cards/card/green"
+      },
+      {
+        "accessed": "2026-12-01",
+        "archive_url": "https://web.archive.org/web/20191002132545/https://www.americanexpress.com/us/credit-cards/card/green/",
+        "kind": "official-page",
+        "quote": "Earn 3X Points on Restaurants",
+        "type": "primary",
+        "url": "https://www.americanexpress.com/us/credit-cards/card/green/"
+      },
+      {
+        "accessed": "2026-12-01",
+        "archive_url": "https://web.archive.org/web/20200101145828/https://www.americanexpress.com/us/credit-cards/card/green",
+        "kind": "official-page",
+        "quote": "1X Membership Rewards points on other purchases.",
+        "type": "primary",
+        "url": "https://www.americanexpress.com/us/credit-cards/card/green"
+      },
+      {
+        "accessed": "2026-12-01",
+        "archive_url": "https://web.archive.org/web/20200401073918/https://www.americanexpress.com/us/credit-cards/card/green",
+        "kind": "official-page",
+        "quote": "Earn 3X Points on Transit",
+        "type": "primary",
+        "url": "https://www.americanexpress.com/us/credit-cards/card/green"
+      },
+      {
+        "accessed": "2026-12-01",
+        "archive_url": "https://web.archive.org/web/20191002132545/https://www.americanexpress.com/us/credit-cards/card/green/",
+        "kind": "official-page",
+        "quote": "Earn 3X Points on Travel",
+        "type": "primary",
+        "url": "https://www.americanexpress.com/us/credit-cards/card/green/"
+      }
+    ],
+    "state": {
+      "annual_fee": {
+        "amount": 15000,
+        "currency": "USD",
+        "first_year_waived": false,
+        "tax_included": null,
+        "waiver_condition": null
+      },
+      "benefits": null,
+      "business": "none",
+      "credits": null,
+      "earn": {
+        "dining": {
+          "auto_top_category": false,
+          "cap": null,
+          "category": "dining",
+          "channel": "any",
+          "label": "Earn 3X Points on Restaurants including takeout and delivery.",
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 3,
+          "rotating": false,
+          "rounding": null
+        },
+        "other": {
+          "auto_top_category": false,
+          "cap": null,
+          "category": "other",
+          "channel": "any",
+          "label": "1X Membership Rewards points on other purchases",
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 1,
+          "rotating": false,
+          "rounding": null
+        },
+        "transit": {
+          "auto_top_category": false,
+          "cap": null,
+          "category": "transit",
+          "channel": "any",
+          "label": "3X Points on Transit",
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 3,
+          "rotating": false,
+          "rounding": null
+        },
+        "travel": {
+          "auto_top_category": false,
+          "cap": null,
+          "category": "travel",
+          "channel": "any",
+          "label": "Earn 3X Points on Travel",
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 3,
+          "rotating": false,
+          "rounding": null
+        }
+      },
+      "family": "green",
+      "fx_fee_bps": 0,
+      "issuer": "us/issuers/amex",
+      "links": {
+        "official": "https://www.americanexpress.com/us/credit-cards/card/green/",
+        "terms": null
+      },
+      "name": {
+        "en": "American Express Green Card"
+      },
+      "network": "amex",
+      "offers": {
+        "public": {
+          "eligibility_text": null,
+          "tiers": [
+            {
+              "months": 3,
+              "rewards": [
+                {
+                  "points": 30000,
+                  "program": "us/programs/amex-mr",
+                  "type": "points"
+                }
+              ],
+              "spend": {
+                "amount": 200000,
+                "currency": "USD"
+              }
+            }
+          ],
+          "via": null
+        }
+      },
+      "predecessor": null,
+      "program": "us/programs/amex-mr",
+      "requires_local_credit_history": null,
+      "segment": "personal",
+      "status": "active"
+    }
+  }
+}
