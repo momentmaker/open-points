@@ -1,0 +1,927 @@
+{
+  "$schema": "https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0/schema/v0/card.schema.json",
+  "id": "us/cards/capital-one/venture",
+  "events": [
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 10000,
+                    "program": "us/programs/capital-one-miles",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 100000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 20000,
+                    "program": "us/programs/capital-one-miles",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 200000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2013-11-27",
+        "not_before": "2013-11-09"
+      },
+      "key": "2013-11-offers-public",
+      "note": "First shown in the Wayback snapshot of 20131127164011; the snapshot of 20131109083028 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-01",
+          "archive_url": "https://web.archive.org/web/20131127164011/http://www.capitalone.com:80/credit-cards/venture-rewards/",
+          "kind": "official-page",
+          "quote": "One-time bonus of 20,000 miles once you spend $2,000 on purchases within the first 3 months",
+          "type": "primary",
+          "url": "http://www.capitalone.com:80/credit-cards/venture-rewards/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 20000,
+                    "program": "us/programs/capital-one-miles",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 200000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 40000,
+                    "program": "us/programs/capital-one-miles",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 300000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2014-06-20",
+        "not_before": "2014-06-13"
+      },
+      "key": "2014-06-offers-public",
+      "note": "First shown in the Wayback snapshot of 20140620015335; the snapshot of 20140613214143 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-01",
+          "archive_url": "https://web.archive.org/web/20140620015335/http://www.capitalone.com/credit-cards/venture-rewards/",
+          "kind": "official-page",
+          "quote": "One-time bonus of 40,000 miles once you spend $3,000 on purchases within the first 3 months",
+          "type": "primary",
+          "url": "http://www.capitalone.com/credit-cards/venture-rewards/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "amount": 5900,
+            "currency": "USD",
+            "first_year_waived": true,
+            "tax_included": null,
+            "waiver_condition": null
+          },
+          "op": "set",
+          "path": "/annual_fee",
+          "to": {
+            "amount": 9500,
+            "currency": "USD",
+            "first_year_waived": true,
+            "tax_included": null,
+            "waiver_condition": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2018-01-15",
+        "not_before": "2017-02-02"
+      },
+      "key": "2018-01-annual-fee",
+      "note": "First shown in the Wayback snapshot of 20170805003036; the snapshot of 20170213074836 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-01",
+          "archive_url": "https://web.archive.org/web/20170805003036/https://www.capitalone.com/credit-cards/venture/",
+          "kind": "official-page",
+          "quote": "Annual Fee $0 intro for the first year, $95 thereafter.",
+          "type": "primary",
+          "url": "https://www.capitalone.com/credit-cards/venture/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 40000,
+                    "program": "us/programs/capital-one-miles",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 300000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 50000,
+                    "program": "us/programs/capital-one-miles",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 300000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2018-01-15",
+        "not_before": "2017-05-22"
+      },
+      "key": "2018-01-offers-public",
+      "note": "First shown in the Wayback snapshot of 20170805003036; the snapshot of 20170522205522 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-01",
+          "archive_url": "https://web.archive.org/web/20170805003036/https://www.capitalone.com/credit-cards/venture/",
+          "kind": "official-page",
+          "quote": "Earn 50,000 bonus miles once you spend $3,000 on purchases within the first 3 months from account opening",
+          "type": "primary",
+          "url": "https://www.capitalone.com/credit-cards/venture/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "amount": 9500,
+            "currency": "USD",
+            "first_year_waived": true,
+            "tax_included": null,
+            "waiver_condition": null
+          },
+          "op": "set",
+          "path": "/annual_fee",
+          "to": {
+            "amount": 9500,
+            "currency": "USD",
+            "first_year_waived": false,
+            "tax_included": null,
+            "waiver_condition": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2023-02-21",
+        "not_before": "2017-11-10"
+      },
+      "key": "2023-02-annual-fee",
+      "note": "First shown in the Wayback snapshot of 20180816131244; the snapshot of 20180109042509 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-01",
+          "archive_url": "https://web.archive.org/web/20180816131244/https://www.capitalone.com/credit-cards/venture/",
+          "kind": "official-page",
+          "quote": "Annual Fee $95 annually.",
+          "type": "primary",
+          "url": "https://www.capitalone.com/credit-cards/venture/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "op": "add",
+          "path": "/earn/hotels-portal",
+          "to": {
+            "auto_top_category": false,
+            "cap": null,
+            "category": "hotels",
+            "channel": "portal",
+            "label": "Earn 10x miles at hotels.com/venture",
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 10,
+            "rotating": false,
+            "rounding": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2018-04-01",
+        "not_before": "2017-11-10"
+      },
+      "key": "2018-04-earn-hotels-portal",
+      "note": "First shown in the Wayback snapshot of 20180401015644; the snapshot of 20180109042509 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-01",
+          "archive_url": "https://web.archive.org/web/20180401015644/https://www.capitalone.com/credit-cards/venture/",
+          "kind": "official-page",
+          "quote": "Earn 10x miles at hotels.com/venture",
+          "type": "primary",
+          "url": "https://www.capitalone.com/credit-cards/venture/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "auto_top_category": false,
+            "cap": null,
+            "category": "other",
+            "channel": "any",
+            "label": "2 miles per dollar on every purchase",
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 2,
+            "rotating": false,
+            "rounding": null
+          },
+          "op": "remove",
+          "path": "/earn/other"
+        }
+      ],
+      "effective": {
+        "not_after": "2018-04-01",
+        "not_before": "2017-11-10"
+      },
+      "key": "2018-04-earn-other",
+      "note": "First shown in the Wayback snapshot of 20180401015644; the snapshot of 20180109042509 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-01",
+          "archive_url": "https://web.archive.org/web/20180401015644/https://www.capitalone.com/credit-cards/venture/",
+          "kind": "official-page",
+          "quote": null,
+          "type": "primary",
+          "url": "https://www.capitalone.com/credit-cards/venture/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 50000,
+                    "program": "us/programs/capital-one-miles",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 300000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 60000,
+                    "program": "us/programs/capital-one-miles",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 300000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2019-07-10",
+        "not_before": "2017-11-10"
+      },
+      "key": "2019-07-offers-public",
+      "note": "First shown in the Wayback snapshot of 20190709050341; the snapshot of 20180109042509 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-01",
+          "archive_url": "https://web.archive.org/web/20190709050341/https://www.capitalone.com/credit-cards/venture/",
+          "kind": "official-page",
+          "quote": "Earn 60,000 bonus miles once you spend $3,000 on purchases within the first 3 months from account opening",
+          "type": "primary",
+          "url": "https://www.capitalone.com/credit-cards/venture/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "auto_top_category": false,
+            "cap": null,
+            "category": "hotels",
+            "channel": "portal",
+            "label": "Earn 10x miles at hotels.com/venture",
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 10,
+            "rotating": false,
+            "rounding": null
+          },
+          "op": "remove",
+          "path": "/earn/hotels-portal"
+        }
+      ],
+      "effective": {
+        "not_after": "2019-01-24",
+        "not_before": "2019-01-15"
+      },
+      "key": "2019-01-earn-hotels-portal",
+      "note": "First shown in the Wayback snapshot of 20190124143703; the snapshot of 20190115044256 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-01",
+          "archive_url": "https://web.archive.org/web/20190124143703/https://www.capitalone.com/credit-cards/venture/",
+          "kind": "official-page",
+          "quote": null,
+          "type": "primary",
+          "url": "https://www.capitalone.com/credit-cards/venture/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "op": "add",
+          "path": "/earn/other",
+          "to": {
+            "auto_top_category": false,
+            "cap": null,
+            "category": "other",
+            "channel": "any",
+            "label": "Unlimited 2X Miles",
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 2,
+            "rotating": false,
+            "rounding": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2019-01-24",
+        "not_before": "2019-01-15"
+      },
+      "key": "2019-01-earn-other",
+      "note": "First shown in the Wayback snapshot of 20190124143703; the snapshot of 20190115044256 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-01",
+          "archive_url": "https://web.archive.org/web/20190124143703/https://www.capitalone.com/credit-cards/venture/",
+          "kind": "official-page",
+          "quote": "Unlimited 2X Miles with",
+          "type": "primary",
+          "url": "https://www.capitalone.com/credit-cards/venture/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "op": "add",
+          "path": "/earn/car-rentals-portal",
+          "to": {
+            "auto_top_category": false,
+            "cap": null,
+            "category": "car-rentals",
+            "channel": "portal",
+            "label": "5 miles per dollar on rental cars booked through Capital One Travel",
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 5,
+            "rotating": false,
+            "rounding": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2022-11-16",
+        "not_before": "2019-09-18"
+      },
+      "key": "2022-11-earn-car-rentals-portal",
+      "note": "First shown in the Wayback snapshot of 20191001041346; the snapshot of 20190918175526 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-01",
+          "archive_url": "https://web.archive.org/web/20191001041346/https://www.capitalone.com/credit-cards/venture/",
+          "kind": "official-page",
+          "quote": "plus 5 miles per dollar on hotels and rental cars booked through Capital One Travel",
+          "type": "primary",
+          "url": "https://www.capitalone.com/credit-cards/venture/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "op": "add",
+          "path": "/earn/hotels-portal",
+          "to": {
+            "auto_top_category": false,
+            "cap": null,
+            "category": "hotels",
+            "channel": "portal",
+            "label": "5 miles per dollar on hotels booked through Capital One Travel",
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 5,
+            "rotating": false,
+            "rounding": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2022-11-16",
+        "not_before": "2019-09-18"
+      },
+      "key": "2022-11-earn-hotels-portal",
+      "note": "First shown in the Wayback snapshot of 20191001041346; the snapshot of 20190918175526 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-01",
+          "archive_url": "https://web.archive.org/web/20191001041346/https://www.capitalone.com/credit-cards/venture/",
+          "kind": "official-page",
+          "quote": "plus 5 miles per dollar on hotels and rental cars booked through Capital One Travel",
+          "type": "primary",
+          "url": "https://www.capitalone.com/credit-cards/venture/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "auto_top_category": false,
+            "cap": null,
+            "category": "car-rentals",
+            "channel": "portal",
+            "label": "5 miles per dollar on rental cars booked through Capital One Travel",
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 5,
+            "rotating": false,
+            "rounding": null
+          },
+          "op": "remove",
+          "path": "/earn/car-rentals-portal"
+        }
+      ],
+      "effective": {
+        "not_after": "2022-11-16",
+        "not_before": "2020-06-05"
+      },
+      "key": "2022-11-earn-car-rentals-portal-2",
+      "note": "First shown in the Wayback snapshot of 20200818054950; the snapshot of 20200605181544 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-01",
+          "archive_url": "https://web.archive.org/web/20200818054950/https://www.capitalone.com/credit-cards/venture/",
+          "kind": "official-page",
+          "quote": null,
+          "type": "primary",
+          "url": "https://www.capitalone.com/credit-cards/venture/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "auto_top_category": false,
+            "cap": null,
+            "category": "hotels",
+            "channel": "portal",
+            "label": "5 miles per dollar on hotels booked through Capital One Travel",
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 5,
+            "rotating": false,
+            "rounding": null
+          },
+          "op": "remove",
+          "path": "/earn/hotels-portal"
+        }
+      ],
+      "effective": {
+        "not_after": "2022-11-16",
+        "not_before": "2020-06-05"
+      },
+      "key": "2022-11-earn-hotels-portal-2",
+      "note": "First shown in the Wayback snapshot of 20200818054950; the snapshot of 20200605181544 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-01",
+          "archive_url": "https://web.archive.org/web/20200818054950/https://www.capitalone.com/credit-cards/venture/",
+          "kind": "official-page",
+          "quote": null,
+          "type": "primary",
+          "url": "https://www.capitalone.com/credit-cards/venture/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "op": "add",
+          "path": "/earn/car-rentals-portal",
+          "to": {
+            "auto_top_category": false,
+            "cap": null,
+            "category": "car-rentals",
+            "channel": "portal",
+            "label": "Earn unlimited 5 miles per dollar on hotels and rental cars booked through Capital One Travel",
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 5,
+            "rotating": false,
+            "rounding": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2023-07-16",
+        "not_before": "2022-03-31"
+      },
+      "key": "2023-07-earn-car-rentals-portal",
+      "note": "First shown in the Wayback snapshot of 20220507093055; the snapshot of 20220401031959 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-01",
+          "archive_url": "https://web.archive.org/web/20220507093055/https://www.capitalone.com/credit-cards/venture/",
+          "kind": "official-page",
+          "quote": "Earn unlimited 5 miles per dollar on hotels and rental cars booked through Capital One Travel",
+          "type": "primary",
+          "url": "https://www.capitalone.com/credit-cards/venture/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "op": "add",
+          "path": "/earn/hotels-portal",
+          "to": {
+            "auto_top_category": false,
+            "cap": null,
+            "category": "hotels",
+            "channel": "portal",
+            "label": "Earn unlimited 5 miles per dollar on hotels and rental cars booked through Capital One Travel",
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 5,
+            "rotating": false,
+            "rounding": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2023-07-16",
+        "not_before": "2022-03-31"
+      },
+      "key": "2023-07-earn-hotels-portal",
+      "note": "First shown in the Wayback snapshot of 20220507093055; the snapshot of 20220401031959 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-01",
+          "archive_url": "https://web.archive.org/web/20220507093055/https://www.capitalone.com/credit-cards/venture/",
+          "kind": "official-page",
+          "quote": "Earn unlimited 5 miles per dollar on hotels and rental cars booked through Capital One Travel",
+          "type": "primary",
+          "url": "https://www.capitalone.com/credit-cards/venture/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 60000,
+                    "program": "us/programs/capital-one-miles",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 300000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 75000,
+                    "program": "us/programs/capital-one-miles",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 400000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2023-07-16",
+        "not_before": "2022-03-31"
+      },
+      "key": "2023-07-offers-public",
+      "note": "First shown in the Wayback snapshot of 20220507093055; the snapshot of 20220401031959 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-01",
+          "archive_url": "https://web.archive.org/web/20220507093055/https://www.capitalone.com/credit-cards/venture/",
+          "kind": "official-page",
+          "quote": "Earn 75,000 bonus miles once you spend $4,000 on purchases within the first 3 months from account opening",
+          "type": "primary",
+          "url": "https://www.capitalone.com/credit-cards/venture/"
+        }
+      ]
+    }
+  ],
+  "initial": {
+    "effective": "2012-09-08",
+    "sources": [
+      {
+        "accessed": "2026-12-01",
+        "archive_url": "https://web.archive.org/web/20120908081522/http://www.capitalone.com:80/credit-cards/venture-rewards/",
+        "kind": "official-page",
+        "quote": "Visa Signature ® Benefits:",
+        "type": "primary",
+        "url": "http://www.capitalone.com:80/credit-cards/venture-rewards/"
+      },
+      {
+        "accessed": "2026-12-01",
+        "archive_url": "https://web.archive.org/web/20120908081522/http://www.capitalone.com:80/credit-cards/venture-rewards/",
+        "kind": "official-page",
+        "quote": "$0 intro for the first year; $59 after that",
+        "type": "primary",
+        "url": "http://www.capitalone.com:80/credit-cards/venture-rewards/"
+      },
+      {
+        "accessed": "2026-12-01",
+        "archive_url": "https://web.archive.org/web/20120908081522/http://www.capitalone.com:80/credit-cards/venture-rewards/",
+        "kind": "official-page",
+        "quote": "No foreign transaction fees",
+        "type": "primary",
+        "url": "http://www.capitalone.com:80/credit-cards/venture-rewards/"
+      },
+      {
+        "accessed": "2026-12-01",
+        "archive_url": "https://web.archive.org/web/20120908081522/http://www.capitalone.com:80/credit-cards/venture-rewards/",
+        "kind": "official-page",
+        "quote": "One-time bonus of 10,000 miles once you spend $1,000 on purchases within the first 3 months",
+        "type": "primary",
+        "url": "http://www.capitalone.com:80/credit-cards/venture-rewards/"
+      },
+      {
+        "accessed": "2026-12-01",
+        "archive_url": "https://web.archive.org/web/20120908081522/http://www.capitalone.com:80/credit-cards/venture-rewards/",
+        "kind": "official-page",
+        "quote": "2 miles per dollar on every purchase",
+        "type": "primary",
+        "url": "http://www.capitalone.com:80/credit-cards/venture-rewards/"
+      }
+    ],
+    "state": {
+      "annual_fee": {
+        "amount": 5900,
+        "currency": "USD",
+        "first_year_waived": true,
+        "tax_included": null,
+        "waiver_condition": null
+      },
+      "benefits": null,
+      "business": "none",
+      "credits": null,
+      "earn": {
+        "other": {
+          "auto_top_category": false,
+          "cap": null,
+          "category": "other",
+          "channel": "any",
+          "label": "2 miles per dollar on every purchase",
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 2,
+          "rotating": false,
+          "rounding": null
+        }
+      },
+      "family": "venture",
+      "fx_fee_bps": 0,
+      "issuer": "us/issuers/capital-one",
+      "links": {
+        "official": "https://www.capitalone.com/credit-cards/venture/",
+        "terms": null
+      },
+      "name": {
+        "en": "Capital One Venture Rewards Credit Card"
+      },
+      "network": "visa",
+      "offers": {
+        "public": {
+          "eligibility_text": null,
+          "tiers": [
+            {
+              "months": 3,
+              "rewards": [
+                {
+                  "points": 10000,
+                  "program": "us/programs/capital-one-miles",
+                  "type": "points"
+                }
+              ],
+              "spend": {
+                "amount": 100000,
+                "currency": "USD"
+              }
+            }
+          ],
+          "via": null
+        }
+      },
+      "predecessor": null,
+      "program": "us/programs/capital-one-miles",
+      "requires_local_credit_history": null,
+      "segment": "personal",
+      "status": "active"
+    }
+  }
+}
