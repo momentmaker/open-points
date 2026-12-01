@@ -38,3 +38,11 @@ test("each change is a table row with its window and both snapshots", () => {
 test("a backfill without changes says so", () => {
   assert.match(evidenceMarkdown(TIMELINE, [], { snapshots: 3, spentUsd: 0 }), /No changes found\./);
 });
+
+test("a window longer than a year is flagged for the reviewer", () => {
+  const wide = { ...CHANGE, window: { not_before: "2016-12-12", not_after: "2019-11-26" } };
+  const row = evidenceMarkdown(TIMELINE, [wide], { snapshots: 1, spentUsd: 0 }).split("\n").find((l) => l.startsWith("| `/annual_fee`"));
+  assert.match(row ?? "", /2016-12-12 → 2019-11-26 \(wide: 1079 days\)/);
+  const narrow = evidenceMarkdown(TIMELINE, [CHANGE], { snapshots: 1, spentUsd: 0 });
+  assert.doesNotMatch(narrow, /wide:/);
+});

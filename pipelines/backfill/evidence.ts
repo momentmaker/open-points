@@ -12,8 +12,13 @@ function cell(text: string): string {
   return text.replace(/\|/g, "\\|").replace(/\n/g, " ");
 }
 
+const WIDE_WINDOW_DAYS = 365;
+
 function windowText(c: DatedChange): string {
-  return typeof c.window === "string" ? c.window : `${c.window.not_before} → ${c.window.not_after}`;
+  if (typeof c.window === "string") return c.window;
+  const days = Math.round((Date.parse(c.window.not_after) - Date.parse(c.window.not_before)) / 86_400_000);
+  const flag = days > WIDE_WINDOW_DAYS ? ` (wide: ${days} days)` : "";
+  return `${c.window.not_before} → ${c.window.not_after}${flag}`;
 }
 
 export function evidenceMarkdown(timeline: Timeline, changes: DatedChange[], stats: { snapshots: number; spentUsd: number }): string {
