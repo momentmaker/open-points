@@ -120,22 +120,45 @@ export class GhForge implements Forge {
   }
 
   async upsertPr(input: PrInput): Promise<string> {
+    if ((await this.run("git", ["status", "--porcelain"])).trim()) {
+      throw new Error("The working tree has uncommitted changes; the watcher can't open a PR from it");
+    }
     const open = await this.openPr(input.branch);
+    if (!open && (await this.run("git", ["ls-remote", "--heads", "origin", input.branch])).trim()) {
+      throw new Error(`Branch ${input.branch} exists on origin without an open PR; delete it (git push origin --delete ${input.branch}) so the watcher can open a new one`);
+    }
     await this.run("git", ["fetch", "origin", open ? input.branch : this.base]);
     await this.run("git", ["switch", "-C", input.branch, `origin/${open ? input.branch : this.base}`]);
+    let failure: unknown;
     try {
-      this.write(input.file, input.content);
-      await this.run("git", ["add", input.file]);
-      await this.run("git", ["commit", "-m", input.title]);
-      await this.run("git", ["push", "-u", "origin", input.branch]);
-      if (open) {
-        await this.run("gh", ["pr", "comment", String(open.number), "--body", input.body]);
-        return open.url;
-      }
-      const url = await this.run("gh", ["pr", "create", "--draft", "--base", this.base, "--head", input.branch, "--title", input.title, "--body", input.body, "--label", WATCH_LABEL]);
-      return url.trim();
+      return await this.commitAndOpen(input, open);
+    } catch (error) {
+      failure = error;
+      await this.run("git", ["reset", "--hard"]).catch(() => undefined);
+      throw error;
     } finally {
-      await this.run("git", ["switch", this.base]);
+      try {
+        await this.run("git", ["switch", this.base]);
+      } catch (switchError) {
+        if (failure === undefined) throw switchError;
+      }
     }
+  }
+
+  private async commitAndOpen(input: PrInput, open: { number: number; url: string } | null): Promise<string> {
+    this.write(input.file, input.content);
+    await this.run("git", ["add", input.file]);
+    if (!(await this.run("git", ["diff", "--cached", "--name-only"])).trim()) {
+      if (open) return open.url;
+      throw new Error(`${input.file} is unchanged from ${this.base}; there is nothing to open a PR for`);
+    }
+    await this.run("git", ["commit", "-m", input.title]);
+    await this.run("git", ["push", "-u", "origin", input.branch]);
+    if (open) {
+      await this.run("gh", ["pr", "comment", String(open.number), "--body", input.body]);
+      return open.url;
+    }
+    const url = await this.run("gh", ["pr", "create", "--draft", "--base", this.base, "--head", input.branch, "--title", input.title, "--body", input.body, "--label", WATCH_LABEL]);
+    return url.trim();
   }
 }
