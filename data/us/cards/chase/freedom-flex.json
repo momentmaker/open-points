@@ -13,10 +13,7 @@
           "to": 0
         }
       ],
-      "effective": {
-        "not_after": "2026-10-04",
-        "not_before": "2024-06-21"
-      },
+      "effective": "2026-09-21",
       "key": "2026-10-fx-fee-bps",
       "note": "First shown in the Wayback snapshot of 20261004034447; the snapshot of 20240621172446 still showed the previous value.",
       "sources": [
@@ -27,6 +24,14 @@
           "quote": "Earn rewards worldwide with no foreign transaction fees.",
           "type": "primary",
           "url": "https://creditcards.chase.com/cash-back-credit-cards/freedom/flex"
+        },
+        {
+          "accessed": "2026-12-02",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://thriftytraveler.com/news/credit-card/chase-freedom-flex-no-foreign-transaction-fee/"
         }
       ]
     }
