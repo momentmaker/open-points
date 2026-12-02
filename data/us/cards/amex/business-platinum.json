@@ -475,49 +475,6 @@
     },
     {
       "announced": null,
-      "audience": "all",
-      "changes": [
-        {
-          "op": "add",
-          "path": "/earn/shipping",
-          "to": {
-            "auto_top_category": false,
-            "cap": {
-              "amount": {
-                "amount": 200000000,
-                "currency": "USD"
-              },
-              "period": "year"
-            },
-            "category": "shipping",
-            "channel": "any",
-            "label": "2X points on purchases at select U.S. shipping providers, up to $2 million of these purchases per calendar year",
-            "per": {
-              "amount": 100,
-              "currency": "USD"
-            },
-            "points": 2,
-            "rotating": false,
-            "rounding": null
-          }
-        }
-      ],
-      "effective": "2025-09-18",
-      "key": "2025-09-earn-shipping",
-      "note": "The September 18, 2025 refresh raised this rate from 1.5x to 2x for new and existing cardholders; the earlier 1.5x rate isn't recorded yet. The same 2x applies to each purchase of $5,000 or more, which the data model can't express yet. The $2 million cap is shared across the 2x purchases.",
-      "sources": [
-        {
-          "accessed": "2026-12-02",
-          "archive_url": null,
-          "kind": "blog",
-          "quote": null,
-          "type": "secondary",
-          "url": "https://www.doctorofcredit.com/american-express-refreshes-platinum-business-platinum-cards-895-fee-175k-200k-bonus-many-new-credits/"
-        }
-      ]
-    },
-    {
-      "announced": null,
       "audience": "new",
       "changes": [
         {
