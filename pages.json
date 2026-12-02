@@ -1,0 +1,178 @@
+{
+  "https://creditcards.chase.com/business-credit-cards/ink/business-preferred": {
+    "changed": "2026-12-02",
+    "checked": "2026-12-02",
+    "failing": false,
+    "hash": "1cabd31d4b81182c24481c885433affd98a10ad90198756b1971a7f0d63b9bd4",
+    "okStreak": 1,
+    "saved": "2026-12-02"
+  },
+  "https://creditcards.chase.com/business-credit-cards/ink/cash": {
+    "changed": "2026-12-02",
+    "checked": "2026-12-02",
+    "failing": false,
+    "hash": "773c8e8a23c9fa4d6ff22822e5db6f07e9d357f5b8b1fd3ce4d6def8365dd3f4",
+    "okStreak": 1,
+    "saved": "2026-12-02"
+  },
+  "https://creditcards.chase.com/business-credit-cards/ink/unlimited": {
+    "changed": "2026-12-02",
+    "checked": "2026-12-02",
+    "failing": false,
+    "hash": "6dc03182ed8900dd943da17e0e7a9e113a5de954a4dd36ddd787c132cc035aa9",
+    "okStreak": 1,
+    "saved": "2026-12-02"
+  },
+  "https://creditcards.chase.com/cash-back-credit-cards/freedom/flex": {
+    "changed": "2026-12-02",
+    "checked": "2026-12-02",
+    "failing": false,
+    "hash": "a8202a69381c3f96fac2a17d777fce7c1e82142dea81a0d2ad0a3fe1cb05d135",
+    "okStreak": 1,
+    "saved": "2026-12-02"
+  },
+  "https://creditcards.chase.com/cash-back-credit-cards/freedom/unlimited": {
+    "changed": "2026-12-02",
+    "checked": "2026-12-02",
+    "failing": false,
+    "hash": "61f89fe8125ee4f3582fa2acda10b505376b1004dc353ee21f90e0252c15e3e9",
+    "okStreak": 1,
+    "saved": "2026-12-02"
+  },
+  "https://creditcards.chase.com/rewards-credit-cards/sapphire/preferred": {
+    "changed": "2026-12-02",
+    "checked": "2026-12-02",
+    "failing": false,
+    "hash": "9d799b00603ff68f4f4cc9ebedf6024b788b33e7280b49770df17c616bee63be",
+    "okStreak": 1,
+    "saved": null
+  },
+  "https://creditcards.chase.com/rewards-credit-cards/sapphire/reserve": {
+    "changed": "2026-12-02",
+    "checked": "2026-12-02",
+    "failing": false,
+    "hash": "7082f98f143d4909b30b84396acf414c9732052b0d6771c6199884d676ba2f55",
+    "okStreak": 1,
+    "saved": null
+  },
+  "https://www.americanexpress.com/en-us/benefits/rewards/membership-rewards/": {
+    "changed": "2026-12-02",
+    "checked": "2026-12-02",
+    "failing": false,
+    "hash": "69227da4463d452cbf87f001140412eeb4419f9369fffb037e03a3a796f53dc9",
+    "okStreak": 1,
+    "saved": null
+  },
+  "https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/american-express-blue-business-plus-credit-card-amex/": {
+    "changed": "2026-12-02",
+    "checked": "2026-12-02",
+    "failing": false,
+    "hash": "0f06501df411019e57a6b719bab45d7b8a093b4c385d3cc8be19d3c08ed641de",
+    "okStreak": 1,
+    "saved": "2026-12-02"
+  },
+  "https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/american-express-business-gold-card-amex/": {
+    "changed": "2026-12-02",
+    "checked": "2026-12-02",
+    "failing": false,
+    "hash": "69da02ed1478a3353cadfd3af6ed04e2aeeec26e689e06f1f47a0a6789bbb6c3",
+    "okStreak": 1,
+    "saved": "2026-12-02"
+  },
+  "https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/american-express-business-platinum-credit-card-amex/": {
+    "changed": "2026-12-02",
+    "checked": "2026-12-02",
+    "failing": false,
+    "hash": "2d883749d495ec83f6fb15d286f142b4ce12e04441913c3da40dcfe799e796de",
+    "okStreak": 1,
+    "saved": null
+  },
+  "https://www.americanexpress.com/us/credit-cards/card/gold-card/": {
+    "changed": "2026-12-02",
+    "checked": "2026-12-02",
+    "failing": false,
+    "hash": "17eeb1d1d8b670b3a8bd2036941bf961dd6f73105190d5d0878afa99737017c9",
+    "okStreak": 1,
+    "saved": null
+  },
+  "https://www.americanexpress.com/us/credit-cards/card/green/": {
+    "changed": null,
+    "checked": null,
+    "failing": true,
+    "hash": null,
+    "okStreak": 0,
+    "saved": null
+  },
+  "https://www.americanexpress.com/us/credit-cards/card/platinum/": {
+    "changed": "2026-12-02",
+    "checked": "2026-12-02",
+    "failing": false,
+    "hash": "ad9728dfd54952822549b73f4fdf7004b27772080018ffddd40165b38debb53d",
+    "okStreak": 1,
+    "saved": null
+  },
+  "https://www.capitalone.com/credit-cards/venture-x/": {
+    "changed": "2026-12-02",
+    "checked": "2026-12-02",
+    "failing": false,
+    "hash": "53e9a6d760936f79bf0a5e20c6b6a868b4e1d6f9bfec57815746fb3981ce5149",
+    "okStreak": 1,
+    "saved": null
+  },
+  "https://www.capitalone.com/credit-cards/venture/": {
+    "changed": "2026-12-02",
+    "checked": "2026-12-02",
+    "failing": false,
+    "hash": "558201ee6a6931e1cd9b40a4d20e4fc50f6ef321161c79ecc25de2fb2b364378",
+    "okStreak": 1,
+    "saved": null
+  },
+  "https://www.capitalone.com/credit-cards/ventureone/": {
+    "changed": "2026-12-02",
+    "checked": "2026-12-02",
+    "failing": false,
+    "hash": "00aa73723a3d93868e318d3535d967be80082911d0a92c2c103a2d94b68c4472",
+    "okStreak": 1,
+    "saved": "2026-12-02"
+  },
+  "https://www.capitalone.com/learn-grow/money-management/venture-miles-transfer-partnerships/": {
+    "changed": "2026-12-02",
+    "checked": "2026-12-02",
+    "failing": false,
+    "hash": "730bedb03280bf8cfe969dbe839e844253a542997f6b400d85902f58e3a5df86",
+    "okStreak": 1,
+    "saved": null
+  },
+  "https://www.capitalone.com/small-business/credit-cards/spark-miles-select/": {
+    "changed": null,
+    "checked": null,
+    "failing": true,
+    "hash": null,
+    "okStreak": 0,
+    "saved": "2026-12-02"
+  },
+  "https://www.capitalone.com/small-business/credit-cards/spark-miles/": {
+    "changed": null,
+    "checked": null,
+    "failing": true,
+    "hash": null,
+    "okStreak": 0,
+    "saved": "2026-12-02"
+  },
+  "https://www.capitalone.com/small-business/credit-cards/venture-x-business/": {
+    "changed": "2026-12-02",
+    "checked": "2026-12-02",
+    "failing": false,
+    "hash": "2c042950ec7a999dfe3ce344e920d87ac5ae68fa41f191f5bc071eebfe2d0487",
+    "okStreak": 1,
+    "saved": null
+  },
+  "https://www.chase.com/personal/credit-cards/ultimate-rewards": {
+    "changed": "2026-12-02",
+    "checked": "2026-12-02",
+    "failing": false,
+    "hash": "331cbaa2d61634dcb4825a0b41b3f0d6bbb76dda31167fcdcc5ebb73cc82ea7d",
+    "okStreak": 1,
+    "saved": null
+  }
+}
