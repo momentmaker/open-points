@@ -183,6 +183,7 @@ test("a held-back rate that reappears is cleared", async () => {
   assert.equal(await checkPage(CARD, back), "verified");
   assert.equal(d.forge.prs.size, 0);
   assert.equal(d.status.pages[CARD.url].pendingRemovals, undefined);
+  assert.equal(d.status.pages[CARD.url].hash, hashText(normalizePage(NEW_PAGE, "www.americanexpress.com", RULES)));
 });
 
 test("other changes in the same check still open a PR", async () => {
@@ -194,4 +195,36 @@ test("other changes in the same check still open a PR", async () => {
   assert.deepEqual(timeline.events.map((e) => e.changes[0].path), ["/annual_fee"]);
   assert.deepEqual(d.status.pages[CARD.url].pendingRemovals, ["/earn/dining"]);
   assert.equal(d.status.pages[CARD.url].hash, before);
+});
+
+test("a held-back removal is forgotten when the next check finds the stored page unchanged", async () => {
+  const d = earnDeps(withoutDining);
+  await seen(d, OLD_PAGE);
+  await checkPage(CARD, d);
+  const normal = nextWeek(d, { pages: { read: async (): Promise<LiveRead> => ({ ok: true, text: OLD_PAGE }) } });
+  assert.equal(await checkPage(CARD, normal), "unchanged");
+  assert.equal(d.status.pages[CARD.url].pendingRemovals, undefined);
+  assert.equal(await checkPage(CARD, nextWeek(d, { today: "2026-12-21" })), "verified");
+  assert.equal(d.forge.prs.size, 0);
+  assert.deepEqual(d.status.pages[CARD.url].pendingRemovals, ["/earn/dining"]);
+});
+
+test("a held-back removal is forgotten after a cosmetic change", async () => {
+  const d = earnDeps(withoutDining);
+  await seen(d, OLD_PAGE);
+  await checkPage(CARD, d);
+  const cosmetic = nextWeek(d, { triage: new ScriptedTriage([{ verdict: "cosmetic", reason: "a promo banner changed" }]) });
+  assert.equal(await checkPage(CARD, cosmetic), "cosmetic");
+  assert.equal(d.status.pages[CARD.url].pendingRemovals, undefined);
+});
+
+test("a first check holds back a missing earn rate and the next check confirms it", async () => {
+  const d = earnDeps(withoutDining);
+  assert.equal(await checkPage(CARD, d), "baseline");
+  assert.equal(d.status.pages[CARD.url].hash, null);
+  assert.deepEqual(d.status.pages[CARD.url].pendingRemovals, ["/earn/dining"]);
+  assert.equal(d.forge.prs.size, 0);
+  await checkPage(CARD, nextWeek(d, {}));
+  const timeline = JSON.parse(d.forge.prs.get("watch/us-cards-amex-gold")?.content ?? "{}") as Timeline;
+  assert.deepEqual(timeline.events.map((e) => e.changes[0].path), ["/earn/dining"]);
 });

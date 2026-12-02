@@ -112,14 +112,19 @@ async function compareWithData(
     return confirmed.has(change.path);
   });
   const pending = seenMissing.filter((path) => !confirmed.has(path));
-  if (pending.length > 0) {
-    page.pendingRemovals = pending;
-    deps.log(`${target.id}: holding back earn removals until the next check: ${pending.join(", ")}`);
-  } else {
-    delete page.pendingRemovals;
-  }
   const removalsPending = pending.length > 0;
-  if (changes.length === 0) return { outcome: "verified", removalsPending };
+  const recordPending = () => {
+    if (removalsPending) {
+      page.pendingRemovals = pending;
+      deps.log(`${target.id}: holding back earn removals until the next check: ${pending.join(", ")}`);
+    } else {
+      delete page.pendingRemovals;
+    }
+  };
+  if (changes.length === 0) {
+    recordPending();
+    return { outcome: "verified", removalsPending };
+  }
   const baseline = ctx.lastChecked === null;
   const lastChecked = ctx.lastChecked ?? lastRecordedDate(timeline);
   const updated = watchEvents(timeline, changes, { url: target.url, archiveUrl: ctx.archiveUrl, quotes: factQuotes(extracted), lastChecked, today: deps.today, firstCheck: baseline });
@@ -132,6 +137,7 @@ async function compareWithData(
     title: `watch: ${target.id}`,
     body: prBody(target, { ...ctx, lastChecked, baseline, today: deps.today, changes: changes.map(describeChange) }),
   });
+  recordPending();
   deps.log(`${target.id}: change → ${url}`);
   return { outcome: "changed", removalsPending };
 }
@@ -169,6 +175,7 @@ export async function checkPage(target: WatchTarget, deps: PageDeps): Promise<Pa
   };
   try {
     if (page.hash === hash) {
+      delete page.pendingRemovals;
       await markOk(target, deps);
       return "unchanged";
     }
@@ -195,8 +202,10 @@ export async function checkPage(target: WatchTarget, deps: PageDeps): Promise<Pa
     let outcome: PageOutcome;
     let removalsPending = false;
     if (verdict.verdict === "cosmetic") {
+      delete page.pendingRemovals;
       outcome = "cosmetic";
     } else if (target.kind === "program") {
+      delete page.pendingRemovals;
       await upsertIssue(deps.forge, programTitle(target.id), [`${deps.today}: ${verdict.reason}`, "", "```diff", diffExcerpt(diff), "```"].join("\n"));
       outcome = "program-change";
     } else {
