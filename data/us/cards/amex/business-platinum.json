@@ -74,6 +74,46 @@
       "changes": [
         {
           "from": {
+            "auto_top_category": false,
+            "cap": null,
+            "category": "travel",
+            "channel": "portal",
+            "label": "2X points for each dollar of eligible purchases made when you book on the American Express Travel website",
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 2,
+            "rotating": false,
+            "rounding": null
+          },
+          "op": "remove",
+          "path": "/earn/travel-portal"
+        }
+      ],
+      "effective": {
+        "not_after": "2017-04-04",
+        "not_before": "2015-12-22"
+      },
+      "key": "2017-04-earn-travel-portal",
+      "note": "First shown in the Wayback snapshot of 20170404032710; the snapshot of 20170323053345 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-01",
+          "archive_url": "https://web.archive.org/web/20170404032710/https://www.americanexpress.com/us/small-business/credit-cards/business-platinum",
+          "kind": "official-page",
+          "quote": null,
+          "type": "primary",
+          "url": "https://www.americanexpress.com/us/small-business/credit-cards/business-platinum"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
             "eligibility_text": null,
             "tiers": [
               {
@@ -117,10 +157,7 @@
           }
         }
       ],
-      "effective": {
-        "not_after": "2016-11-08",
-        "not_before": "2015-05-26"
-      },
+      "effective": "2016-10-06",
       "key": "2016-11-offers-public",
       "note": "First shown in the Wayback snapshot of 20160331052252; the snapshot of 20150920233640 still showed the previous value.",
       "sources": [
@@ -131,86 +168,14 @@
           "quote": "LIMITED TIME OFFER Earn up to 100,000 Membership Rewards ® points",
           "type": "primary",
           "url": "https://www.americanexpress.com/us/small-business/credit-cards/business-platinum/"
-        }
-      ]
-    },
-    {
-      "announced": null,
-      "audience": "new",
-      "changes": [
+        },
         {
-          "from": {
-            "amount": 45000,
-            "currency": "USD",
-            "first_year_waived": false,
-            "tax_included": null,
-            "waiver_condition": null
-          },
-          "op": "set",
-          "path": "/annual_fee",
-          "to": {
-            "amount": 59500,
-            "currency": "USD",
-            "first_year_waived": false,
-            "tax_included": null,
-            "waiver_condition": null
-          }
-        }
-      ],
-      "effective": {
-        "not_after": "2019-11-26",
-        "not_before": "2015-12-22"
-      },
-      "key": "2019-11-annual-fee",
-      "note": "First shown in the Wayback snapshot of 20190401011515; the snapshot of 20180101222757 still showed the previous value.",
-      "sources": [
-        {
-          "accessed": "2026-12-01",
-          "archive_url": "https://web.archive.org/web/20190401011515/https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/american-express-business-platinum-credit-card-amex",
-          "kind": "official-page",
-          "quote": "$595 annual fee",
-          "type": "primary",
-          "url": "https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/american-express-business-platinum-credit-card-amex"
-        }
-      ]
-    },
-    {
-      "announced": null,
-      "audience": "new",
-      "changes": [
-        {
-          "op": "add",
-          "path": "/earn/flights-portal",
-          "to": {
-            "auto_top_category": false,
-            "cap": null,
-            "category": "flights",
-            "channel": "portal",
-            "label": "5X Membership Rewards points on flights on amextravel.com",
-            "per": {
-              "amount": 100,
-              "currency": "USD"
-            },
-            "points": 5,
-            "rotating": false,
-            "rounding": null
-          }
-        }
-      ],
-      "effective": {
-        "not_after": "2017-04-04",
-        "not_before": "2015-12-22"
-      },
-      "key": "2017-04-earn-flights-portal",
-      "note": "First shown in the Wayback snapshot of 20170404032710; the snapshot of 20170323053345 still showed the previous value.",
-      "sources": [
-        {
-          "accessed": "2026-12-01",
-          "archive_url": "https://web.archive.org/web/20170404032710/https://www.americanexpress.com/us/small-business/credit-cards/business-platinum",
-          "kind": "official-page",
-          "quote": "Get 5X Membership Rewards ® points on flights and prepaid hotels on amextravel.com",
-          "type": "primary",
-          "url": "https://www.americanexpress.com/us/small-business/credit-cards/business-platinum"
+          "accessed": "2026-12-02",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://www.doctorofcredit.com/american-express-business-platinum-100000-point-offer/"
         }
       ]
     },
@@ -237,10 +202,7 @@
           }
         }
       ],
-      "effective": {
-        "not_after": "2017-04-04",
-        "not_before": "2015-12-22"
-      },
+      "effective": "2017-03-30",
       "key": "2017-04-earn-hotels-portal",
       "note": "First shown in the Wayback snapshot of 20170404032710; the snapshot of 20170323053345 still showed the previous value.",
       "sources": [
@@ -251,6 +213,59 @@
           "quote": "Get 5X Membership Rewards ® points on flights and prepaid hotels on amextravel.com",
           "type": "primary",
           "url": "https://www.americanexpress.com/us/small-business/credit-cards/business-platinum"
+        },
+        {
+          "accessed": "2026-12-02",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://thepointsguy.com/news/amex-biz-platinum-card-changes"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "op": "add",
+          "path": "/earn/flights-portal",
+          "to": {
+            "auto_top_category": false,
+            "cap": null,
+            "category": "flights",
+            "channel": "portal",
+            "label": "5X Membership Rewards points on flights on amextravel.com",
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 5,
+            "rotating": false,
+            "rounding": null
+          }
+        }
+      ],
+      "effective": "2017-03-30",
+      "key": "2017-04-earn-flights-portal",
+      "note": "First shown in the Wayback snapshot of 20170404032710; the snapshot of 20170323053345 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-01",
+          "archive_url": "https://web.archive.org/web/20170404032710/https://www.americanexpress.com/us/small-business/credit-cards/business-platinum",
+          "kind": "official-page",
+          "quote": "Get 5X Membership Rewards ® points on flights and prepaid hotels on amextravel.com",
+          "type": "primary",
+          "url": "https://www.americanexpress.com/us/small-business/credit-cards/business-platinum"
+        },
+        {
+          "accessed": "2026-12-02",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://thepointsguy.com/news/amex-biz-platinum-card-changes"
         }
       ]
     },
@@ -260,37 +275,79 @@
       "changes": [
         {
           "from": {
-            "auto_top_category": false,
-            "cap": null,
-            "category": "travel",
-            "channel": "portal",
-            "label": "2X points for each dollar of eligible purchases made when you book on the American Express Travel website",
-            "per": {
-              "amount": 100,
-              "currency": "USD"
-            },
-            "points": 2,
-            "rotating": false,
-            "rounding": null
+            "amount": 45000,
+            "currency": "USD",
+            "first_year_waived": false,
+            "tax_included": null,
+            "waiver_condition": null
           },
-          "op": "remove",
-          "path": "/earn/travel-portal"
+          "op": "set",
+          "path": "/annual_fee",
+          "to": {
+            "amount": 59500,
+            "currency": "USD",
+            "first_year_waived": false,
+            "tax_included": null,
+            "waiver_condition": null
+          }
         }
       ],
-      "effective": {
-        "not_after": "2017-04-04",
-        "not_before": "2015-12-22"
-      },
-      "key": "2017-04-earn-travel-portal",
-      "note": "First shown in the Wayback snapshot of 20170404032710; the snapshot of 20170323053345 still showed the previous value.",
+      "effective": "2019-02",
+      "key": "2019-11-annual-fee",
+      "note": "First shown in the Wayback snapshot of 20190401011515; the snapshot of 20180101222757 still showed the previous value.",
       "sources": [
         {
           "accessed": "2026-12-01",
-          "archive_url": "https://web.archive.org/web/20170404032710/https://www.americanexpress.com/us/small-business/credit-cards/business-platinum",
+          "archive_url": "https://web.archive.org/web/20190401011515/https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/american-express-business-platinum-credit-card-amex",
           "kind": "official-page",
-          "quote": null,
+          "quote": "$595 annual fee",
           "type": "primary",
-          "url": "https://www.americanexpress.com/us/small-business/credit-cards/business-platinum"
+          "url": "https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/american-express-business-platinum-credit-card-amex"
+        },
+        {
+          "accessed": "2026-12-02",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://millionmilesecrets.com/news/american-express-business-platinum-changes-2019/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "existing",
+      "changes": [
+        {
+          "from": {
+            "amount": 45000,
+            "currency": "USD",
+            "first_year_waived": false,
+            "tax_included": null,
+            "waiver_condition": null
+          },
+          "op": "set",
+          "path": "/annual_fee",
+          "to": {
+            "amount": 59500,
+            "currency": "USD",
+            "first_year_waived": false,
+            "tax_included": null,
+            "waiver_condition": null
+          }
+        }
+      ],
+      "effective": "2019-02",
+      "key": "2019-02-annual-fee-existing",
+      "note": "From a lead; no primary source confirms it yet.",
+      "sources": [
+        {
+          "accessed": "2026-12-02",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://frequentmiler.com/changes-coming-to-biz-platinum-2019/"
         }
       ]
     },
@@ -317,10 +374,7 @@
           }
         }
       ],
-      "effective": {
-        "not_after": "2022-10-01",
-        "not_before": "2019-10-01"
-      },
+      "effective": "2022-01-13",
       "key": "2022-10-annual-fee",
       "note": "First shown in the Wayback snapshot of 20221001142621; the snapshot of 20191001090530 still showed the previous value.",
       "sources": [
@@ -331,6 +385,51 @@
           "quote": "Annual Fee: $695",
           "type": "primary",
           "url": "https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/american-express-business-platinum-credit-card-amex/"
+        },
+        {
+          "accessed": "2026-12-02",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://frequentmiler.com/amex-business-platinum-fee-going-up-on-1-13-22-save-yourself-a-benjamin/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "existing",
+      "changes": [
+        {
+          "from": {
+            "amount": 59500,
+            "currency": "USD",
+            "first_year_waived": false,
+            "tax_included": null,
+            "waiver_condition": null
+          },
+          "op": "set",
+          "path": "/annual_fee",
+          "to": {
+            "amount": 69500,
+            "currency": "USD",
+            "first_year_waived": false,
+            "tax_included": null,
+            "waiver_condition": null
+          }
+        }
+      ],
+      "effective": "2022-01-13",
+      "key": "2022-01-annual-fee-existing",
+      "note": "From a lead; no primary source confirms it yet.",
+      "sources": [
+        {
+          "accessed": "2026-12-02",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://www.doctorofcredit.com/new-american-business-platinum-annual-fee-wont-go-into-effect-until-1-13-22-for-renewals/"
         }
       ]
     },
