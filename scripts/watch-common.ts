@@ -81,7 +81,6 @@ export async function openWatch(opts: { runBudgetUsd: (config: WatchConfig) => n
 }
 
 export async function closeWatch(ctx: WatchContext, message: string): Promise<void> {
-  await ctx.renderer.close();
   recordSpend(ctx.status, ctx.today, ctx.budget.spent);
   await ctx.statusStore.save(ctx.status, message);
   const cost = ctx.budget.report();
@@ -91,4 +90,20 @@ export async function closeWatch(ctx: WatchContext, message: string): Promise<vo
     for (const [branch, pr] of ctx.forge.prs) ctx.log(`[dry run] PR ${branch}: ${pr.title}\n${pr.bodies.at(-1)}`);
   }
   if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, `\`\`\`\n${ctx.lines.join("\n")}\n\`\`\`\n`);
+  try {
+    await ctx.renderer.close();
+  } catch (error) {
+    ctx.log(`closing the browser failed: ${(error as Error).message}`);
+  }
+}
+
+export function closeOnce(ctx: WatchContext, message: string): () => Promise<void> {
+  let closing: Promise<void> | undefined;
+  const close = () => (closing ??= closeWatch(ctx, message));
+  for (const signal of ["SIGTERM", "SIGINT"] as const) {
+    process.once(signal, () => {
+      void close().finally(() => process.exit(1));
+    });
+  }
+  return close;
 }

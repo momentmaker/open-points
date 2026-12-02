@@ -44,6 +44,7 @@ test("gh: a new PR is a draft on a fresh branch from the base", async () => {
   assert.ok(calls.includes("git switch -C watch/us-cards-amex-gold origin/main"));
   assert.deepEqual(writes, [["data/us/cards/amex/gold.json", "{}"]]);
   assert.ok(calls.some((c) => c.startsWith("gh pr create --draft --base main --head watch/us-cards-amex-gold")));
+  assert.ok(calls.includes("gh workflow run validate.yml --ref watch/us-cards-amex-gold"));
   assert.equal(calls.at(-1), "git switch main");
 });
 
@@ -61,6 +62,35 @@ test("gh: an open PR gets a new commit on its branch and a comment", async () =>
   assert.ok(calls.includes("git switch -C watch/x origin/watch/x"));
   assert.ok(calls.includes("gh pr comment 7 --body more"));
   assert.equal(calls.some((c) => c.startsWith("gh pr create")), false);
+  assert.ok(calls.includes("gh workflow run validate.yml --ref watch/x"));
+});
+
+test("gh: a failed validate dispatch does not fail the PR", async () => {
+  const run = async (_command: string, args: string[]) => {
+    if (noPrList(args)) return "[]";
+    if (args[0] === "diff") return "data/x.json\n";
+    if (args[0] === "workflow") throw new Error("403");
+    if (args[0] === "pr" && args[1] === "create") return "https://github.com/o/r/pull/9\n";
+    return "";
+  };
+  const forge = new GhForge(run, "main", () => undefined);
+  assert.equal(await forge.upsertPr(input), "https://github.com/o/r/pull/9");
+});
+
+test("gh: a failed PR creation deletes the branch it just pushed and reports the error", async () => {
+  const calls: string[] = [];
+  const run = async (command: string, args: string[]) => {
+    calls.push(`${command} ${args.join(" ")}`);
+    if (noPrList(args)) return "[]";
+    if (args[0] === "diff") return "data/x.json\n";
+    if (args[0] === "pr" && args[1] === "create") throw new Error("create failed");
+    if (args[0] === "push" && args[1] === "origin") throw new Error("delete failed too");
+    return "";
+  };
+  const forge = new GhForge(run, "main", () => undefined);
+  await assert.rejects(forge.upsertPr(input), /create failed/);
+  assert.ok(calls.includes("git push origin --delete watch/x"));
+  assert.equal(calls.at(-1), "git switch main");
 });
 
 const input = { branch: "watch/x", file: "data/x.json", content: "{}", title: "watch: x", body: "b" };

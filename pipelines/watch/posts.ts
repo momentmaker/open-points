@@ -55,7 +55,8 @@ export class ClaudePostLeadExtractor implements PostLeadExtractor {
 }
 
 async function issueFor(item: FeedItem, verdict: Classification, deps: PostDeps, details: string[]): Promise<"issue"> {
-  const body = [`${item.link}`, "", `Kind: ${verdict.kind}`, item.summary ? `\n> ${item.summary.slice(0, 500)}` : "", ...details].join("\n");
+  const excerpt = item.summary.replaceAll("`", "").slice(0, 500);
+  const body = [`${item.link}`, "", `Kind: ${verdict.kind}`, excerpt ? `\n\`\`\`text\n${excerpt}\n\`\`\`` : "", ...details].join("\n");
   await upsertIssue(deps.page.forge, leadIssueTitle(item), body, [WATCH_LABEL, LEAD_LABEL]);
   return "issue";
 }
@@ -63,7 +64,10 @@ async function issueFor(item: FeedItem, verdict: Classification, deps: PostDeps,
 export async function handlePost(item: FeedItem, verdict: Classification, deps: PostDeps): Promise<"ignored" | "pr" | "issue"> {
   if (!verdict.in_scope) return "ignored";
   const cardIds = verdict.card_ids.filter((id) => deps.targets.some((t) => t.kind === "card" && t.id === id));
-  if (verdict.kind !== "card-change" || cardIds.length === 0) return issueFor(item, verdict, deps, []);
+  if (verdict.kind !== "card-change" || cardIds.length === 0) {
+    const tracked = verdict.card_ids.some((id) => deps.targets.some((t) => t.id === id));
+    return verdict.kind === "new-card" || tracked ? issueFor(item, verdict, deps, []) : "ignored";
+  }
   const text = await deps.readPost(item.link);
   const details: string[] = [];
   let opened = false;
@@ -105,7 +109,9 @@ export async function runFeeds(
   config: WatchConfig,
 ): Promise<void> {
   const { status, today, forge, log } = deps.page;
+  const firstRun = Object.keys(status.feedsSeen).length === 0;
   pruneSeen(status, today, config.feeds_seen_days);
+  let baselined = 0;
   for (const feed of feeds) {
     let xml: string | null;
     let reason = "could not be read";
@@ -120,6 +126,11 @@ export async function runFeeds(
       continue;
     }
     for (const item of newItems(parseFeed(xml), status)) {
+      if (firstRun) {
+        status.feedsSeen[item.guid] = today;
+        baselined++;
+        continue;
+      }
       try {
         const verdict = await deps.classifier.classify(item, deps.tracked);
         const result = await handlePost(item, verdict, deps);
@@ -134,4 +145,5 @@ export async function runFeeds(
       }
     }
   }
+  if (firstRun) log(`first feed run: marked ${baselined} posts as seen`);
 }

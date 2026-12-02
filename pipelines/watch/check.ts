@@ -107,7 +107,7 @@ async function compareWithData(
   if (changes.length === 0) return "verified";
   const baseline = ctx.lastChecked === null;
   const lastChecked = ctx.lastChecked ?? lastRecordedDate(timeline);
-  const updated = watchEvents(timeline, changes, { url: target.url, archiveUrl: ctx.archiveUrl, quotes: factQuotes(extracted), lastChecked, today: deps.today });
+  const updated = watchEvents(timeline, changes, { url: target.url, archiveUrl: ctx.archiveUrl, quotes: factQuotes(extracted), lastChecked, today: deps.today, firstCheck: baseline });
   const issues = checkTimeline(deps.validator, updated);
   if (issues.length > 0) throw new PageProblem(`the change would break the timeline: ${issues[0]}`);
   const url = await deps.forge.upsertPr({

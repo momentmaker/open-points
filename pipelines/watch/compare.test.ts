@@ -62,6 +62,11 @@ test("a change becomes an event dated from the last check to today, citing the p
   });
 });
 
+test("a first-check change says so instead of claiming the page was unchanged", () => {
+  const out = watchEvents(TIMELINE, [{ op: "set", path: "/fx_fee_bps", from: 0, to: 300 }], { ...CTX, firstCheck: true });
+  assert.equal(out.events[0].note, "Seen by the watcher's first check on 2026-12-07; our data's last recorded date before that was 2026-11-30.");
+});
+
 test("a change seen the same day as the last check gets a single date", () => {
   const out = watchEvents(TIMELINE, [{ op: "set", path: "/fx_fee_bps", from: 0, to: 300 }], { ...CTX, lastChecked: "2026-12-07" });
   assert.equal(out.events[0].effective, "2026-12-07");

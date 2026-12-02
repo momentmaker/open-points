@@ -108,6 +108,7 @@ test("the first run opens a PR when the live page differs from our data, dated f
   assert.deepEqual(timeline.events[0].effective, { not_before: "2024-07-25", not_after: "2026-12-07" });
   assert.notEqual(timeline.events[0].sources[0].archive_url, null);
   assert.match(pr?.bodies[0] ?? "", /first check/);
+  assert.equal(timeline.events[0].note, "Seen by the watcher's first check on 2026-12-07; our data's last recorded date before that was 2024-07-25.");
 });
 
 test("the first run with matching facts opens no PR", async () => {

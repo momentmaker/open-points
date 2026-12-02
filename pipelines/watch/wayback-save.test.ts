@@ -18,3 +18,12 @@ test("a refused or failed save returns null", async () => {
   assert.equal(await savePage("https://x", async () => response(429, {})), null);
   assert.equal(await savePage("https://x", async () => { throw new Error("timeout"); }), null);
 });
+
+test("a save is given a timeout signal so it cannot hang", async () => {
+  let signal: AbortSignal | undefined;
+  await savePage("https://x", async (_url, init) => {
+    signal = init.signal;
+    return response(302, {});
+  });
+  assert.ok(signal instanceof AbortSignal);
+});

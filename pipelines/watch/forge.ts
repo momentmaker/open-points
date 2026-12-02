@@ -154,11 +154,17 @@ export class GhForge implements Forge {
     }
     await this.run("git", ["commit", "-m", input.title]);
     await this.run("git", ["push", "-u", "origin", input.branch]);
+    await this.run("gh", ["workflow", "run", "validate.yml", "--ref", input.branch]).catch(() => undefined);
     if (open) {
       await this.run("gh", ["pr", "comment", String(open.number), "--body", input.body]);
       return open.url;
     }
-    const url = await this.run("gh", ["pr", "create", "--draft", "--base", this.base, "--head", input.branch, "--title", input.title, "--body", input.body, "--label", WATCH_LABEL]);
-    return url.trim();
+    try {
+      const url = await this.run("gh", ["pr", "create", "--draft", "--base", this.base, "--head", input.branch, "--title", input.title, "--body", input.body, "--label", WATCH_LABEL]);
+      return url.trim();
+    } catch (error) {
+      await this.run("git", ["push", "origin", "--delete", input.branch]).catch(() => undefined);
+      throw error;
+    }
   }
 }

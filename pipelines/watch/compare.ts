@@ -10,6 +10,7 @@ export interface WatchEventContext {
   quotes: Map<string, string>;
   lastChecked: string;
   today: string;
+  firstCheck?: boolean;
 }
 
 const SCALARS = ["/network", "/annual_fee", "/fx_fee_bps"];
@@ -69,7 +70,9 @@ export function watchEvents(timeline: Timeline, changes: Change[], ctx: WatchEve
       audience: "new",
       changes: [change],
       sources: [source],
-      note: `Seen by the watcher on ${ctx.today}; the page was unchanged when last checked on ${ctx.lastChecked}.`,
+      note: ctx.firstCheck
+        ? `Seen by the watcher's first check on ${ctx.today}; our data's last recorded date before that was ${ctx.lastChecked}.`
+        : `Seen by the watcher on ${ctx.today}; the page was unchanged when last checked on ${ctx.lastChecked}.`,
     });
   }
   next.events.sort((a, b) => windowStart(a.effective).localeCompare(windowStart(b.effective)));
