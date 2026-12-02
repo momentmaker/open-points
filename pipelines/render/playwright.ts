@@ -61,6 +61,17 @@ export class PlaywrightRenderer implements Renderer {
   ) {}
 
   async render(snapshot: Snapshot): Promise<string> {
+    const { html, dataUrls } = await this.load(archiveUrl(snapshot), "archive");
+    const span = captureSpan(dataUrls);
+    const stripped = stripToolbar(html);
+    return span ? `${stripped}\n<!-- open-points:data-captures ${span.from} ${span.to} -->` : stripped;
+  }
+
+  async renderUrl(url: string): Promise<string> {
+    return (await this.load(url, "page")).html;
+  }
+
+  private async load(url: string, label: string): Promise<{ html: string; dataUrls: string[] }> {
     this.browser ??= this.launch();
     const page = await (await this.browser).newPage();
     try {
@@ -73,15 +84,13 @@ export class PlaywrightRenderer implements Renderer {
       );
       let response: { status(): number } | null | void = null;
       try {
-        response = await page.goto(archiveUrl(snapshot), { waitUntil: "networkidle", timeout: this.timeoutMs });
+        response = await page.goto(url, { waitUntil: "networkidle", timeout: this.timeoutMs });
       } catch (error) {
         if (!isTimeout(error)) throw error;
       }
       const status = response ? response.status() : 200;
-      if (status !== 200) throw new Error(`archive returned HTTP ${status} for ${archiveUrl(snapshot)}`);
-      const html = stripToolbar(await page.content());
-      const span = captureSpan(dataUrls);
-      return span ? `${html}\n<!-- open-points:data-captures ${span.from} ${span.to} -->` : html;
+      if (status !== 200) throw new Error(`${label} returned HTTP ${status} for ${url}`);
+      return { html: await page.content(), dataUrls };
     } finally {
       await page.close();
     }

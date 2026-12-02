@@ -19,7 +19,8 @@
     "as-of": "tsx scripts/as-of.ts",
     "costs": "tsx scripts/costs.ts",
     "leads": "tsx scripts/leads.ts",
-    "eval:leads": "tsx scripts/eval-leads.ts"
+    "eval:leads": "tsx scripts/eval-leads.ts",
+    "watch:access": "tsx scripts/watch-access.ts"
   },
   "devDependencies": {
     "@anthropic-ai/sdk": "^1.14.0",

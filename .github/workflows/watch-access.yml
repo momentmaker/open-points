@@ -1,0 +1,21 @@
+name: Watch access check
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [watch-access-check]
+
+permissions:
+  contents: read
+
+jobs:
+  access:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run watch:access
