@@ -126,3 +126,20 @@ test("every result passes the dataset checks", () => {
   const { timeline: out } = applyLeads(timeline(), [lead({}), lead({ audience: "existing", date: "2026-01-02", source_url: "https://blog.test/renewal" })], OPTS);
   assert.deepEqual(checkTimeline(createSchemaValidator(), out), []);
 });
+
+test("one article can back several leads", () => {
+  const url = "https://media.test/press";
+  const { outcomes } = applyLeads(timeline(), [lead({ source_url: url }), lead({ audience: "existing", date: "2026-01-02", source_url: url })], OPTS);
+  assert.deepEqual(outcomes.map((o) => o.result), ["narrowed", "added"]);
+});
+
+test("the same transition at different times is two changes, not a disagreement", () => {
+  const first = lead({ date: "2025-09-18" });
+  const later = lead({ date: "2027-03-01", source_url: "https://other.test/x" });
+  assert.equal(applyLeads(timeline(), [first, later], OPTS).outcomes[0].result, "narrowed");
+});
+
+test("leads on the same change a few weeks apart disagree", () => {
+  const { outcomes } = applyLeads(timeline(), [lead({}), lead({ date: "2025-10-20", source_url: "https://other.test/x" })], OPTS);
+  assert.deepEqual(outcomes.map((o) => o.result), ["conflicting", "conflicting"]);
+});

@@ -25,6 +25,9 @@ const { cases } = JSON.parse(readFileSync(join(root, "eval", "lead-set.json"), "
 const fetcher = new PoliteFetcher({ cache: new DiskCache(join(root, ".cache", "fetch")), hostClock: new DiskHostClock(join(root, ".cache", "hosts")) });
 const robots = new RobotsGate(fetcher);
 const finder = new LeadFinder(undefined, new DiskJsonStore(join(root, ".cache", "leads")));
+const categories = Object.keys(
+  (JSON.parse(readFileSync(join(root, "data", "global", "taxonomy", "categories.json"), "utf-8")) as { categories: object }).categories,
+);
 const today = new Date().toISOString().slice(0, 10);
 let found = 0;
 
@@ -39,7 +42,7 @@ for (const c of cases) {
   for (const lead of leads) {
     if (!(await robots.allowed(lead.source_url))) continue;
     const page = await fetcher.get(lead.source_url);
-    const checked = page.status === 200 ? checkLead(lead, htmlToText(page.body)) : null;
+    const checked = page.status === 200 ? checkLead(lead, htmlToText(page.body), categories) : null;
     if (checked?.status === "confirmed") confirmed.push(checked.lead);
   }
   const hit = confirmed.find(

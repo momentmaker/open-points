@@ -49,3 +49,10 @@ test("an offer's points can't be confirmed by a dollar amount", () => {
   const offer = { ...LEAD, path: "/offers/public", to: value({ points: 895 }) };
   assert.equal(checkLead(offer, PAGE).status, "unconfirmed");
 });
+
+test("an earn-rate lead in a category the dataset doesn't have is unconfirmed", () => {
+  const lyft = { ...LEAD, path: "/earn/lyft", to: value({ points: 5 }) };
+  const checked = checkLead(lyft, "Earn 5x on Lyft starting September 18, 2025", ["dining", "travel"]);
+  assert.deepEqual([checked.status, checked.status === "unconfirmed" && checked.reason], ["unconfirmed", "the dataset has no lyft category"]);
+  assert.equal(checkLead({ ...lyft, path: "/earn/travel-portal" }, "Earn 5x on travel booked through the portal starting September 18, 2025", ["travel"]).status, "confirmed");
+});

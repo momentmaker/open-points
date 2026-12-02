@@ -117,9 +117,16 @@ function sameChange(change: Change, lead: Lead): boolean {
   return change.path === lead.path && (lead.from === null || matches(from, lead.from, lead.path)) && matches(to, lead.to, lead.path);
 }
 
+const SAME_CHANGE_DAYS = 90;
+
 function groupKey(lead: Lead): string {
   const audience = lead.audience === "existing" ? "existing" : "new";
-  return `${lead.path}|${audience}|${JSON.stringify(lead.to)}`;
+  return `${lead.path}|${audience}|${JSON.stringify(lead.from)}|${JSON.stringify(lead.to)}`;
+}
+
+function disagrees(lead: Lead, others: Lead[]): boolean {
+  const at = Date.parse(leadStart(lead.date));
+  return others.some((o) => o.date !== lead.date && Math.abs(Date.parse(leadStart(o.date)) - at) <= SAME_CHANGE_DAYS * DAY_MS);
 }
 
 function applyOne(timeline: Timeline, lead: Lead, opts: Options): { timeline: Timeline; outcome: LeadOutcome } {
@@ -132,6 +139,9 @@ function applyOne(timeline: Timeline, lead: Lead, opts: Options): { timeline: Ti
 
   const match = next.events.find((e) => (audience === "existing" ? e.audience === "existing" : e.audience !== "existing") && sameChange(e.changes[0], lead));
   if (match) {
+    if (match.sources.some((s) => s.url === lead.source_url)) {
+      return { timeline, outcome: { lead, result: "already-applied", detail: `${match.key} already cites ${lead.source_url}`, eventKey: match.key } };
+    }
     const w = windowOf(match.effective);
     if (start < w.start || leadEnd(lead.date) > w.end) return conflicting(`the date is outside the archive window ${w.start} – ${w.end}`);
     const narrower = typeof match.effective !== "string" || match.effective.length > lead.date.length;
@@ -140,6 +150,10 @@ function applyOne(timeline: Timeline, lead: Lead, opts: Options): { timeline: Ti
     return { timeline: next, outcome: { lead, result: narrower ? "narrowed" : "sourced", detail: `${match.key} → ${lead.date}`, eventKey: match.key } };
   }
 
+  const cited = next.events.find(
+    (e) => (audience === "existing" ? e.audience === "existing" : e.audience !== "existing") && e.changes[0].path === lead.path && e.sources.some((s) => s.url === lead.source_url),
+  );
+  if (cited) return { timeline, outcome: { lead, result: "already-applied", detail: `${cited.key} already cites ${lead.source_url}`, eventKey: cited.key } };
   const state = asOf(next, dayBefore(start), audience).state as Record<string, unknown> | null;
   if (!state) return conflicting("the card has no known state just before the date");
   const current = valueAt(state, lead.path);
@@ -172,16 +186,12 @@ export function applyLeads(timeline: Timeline, leads: Lead[], opts: Options): { 
   for (const lead of leads) groups.set(groupKey(lead), [...(groups.get(groupKey(lead)) ?? []), lead]);
   for (const lead of leads) {
     const group = groups.get(groupKey(lead)) ?? [lead];
-    if (new Set(group.map((l) => l.date)).size > 1) {
+    if (disagrees(lead, group)) {
       outcomes.push({ lead, result: "conflicting", detail: "sources disagree on the date" });
       continue;
     }
-    if (current.events.some((e) => e.sources.some((s) => s.url === lead.source_url))) {
-      outcomes.push({ lead, result: "already-applied", detail: lead.source_url });
-      continue;
-    }
     const { timeline: candidate, outcome } = applyOne(current, lead, opts);
-    if (outcome.result === "conflicting") {
+    if (outcome.result === "conflicting" || outcome.result === "already-applied") {
       outcomes.push(outcome);
       continue;
     }

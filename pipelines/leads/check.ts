@@ -15,8 +15,12 @@ function statesValue(text: string, lead: Lead): boolean {
   return to.points !== null && statesNumber(text, to.points);
 }
 
-export function checkLead(lead: Lead, pageText: string): LeadCheck {
+export function checkLead(lead: Lead, pageText: string, categories?: readonly string[]): LeadCheck {
   if (!VALID_PATH.test(lead.path)) return { status: "unconfirmed", lead, reason: `the dataset doesn't track ${lead.path}` };
+  if (categories && lead.path.startsWith("/earn/")) {
+    const category = lead.path.slice("/earn/".length).replace(/-portal$/, "");
+    if (!categories.includes(category)) return { status: "unconfirmed", lead, reason: `the dataset has no ${category} category` };
+  }
   if (!statesValue(pageText, lead)) return { status: "unconfirmed", lead, reason: "the page doesn't state the new value" };
   if (!statesDate(pageText, lead.date)) return { status: "unconfirmed", lead, reason: "the page doesn't state the date" };
   if (!isPrimaryKind(lead.source_kind)) return { status: "confirmed", lead: { ...lead, quote: null } };

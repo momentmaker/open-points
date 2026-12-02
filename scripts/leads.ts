@@ -39,6 +39,9 @@ const cacheDir = join(root, ".cache");
 const fetcher = new PoliteFetcher({ cache: new DiskCache(join(cacheDir, "fetch")), hostClock: new DiskHostClock(join(cacheDir, "hosts")) });
 const robots = new RobotsGate(fetcher);
 const finder = new LeadFinder(undefined, new DiskJsonStore(join(cacheDir, "leads")));
+const categories = Object.keys(
+  (JSON.parse(readFileSync(join(root, "data", "global", "taxonomy", "categories.json"), "utf-8")) as { categories: object }).categories,
+);
 const slug = id.replace(/\//g, "-");
 
 try {
@@ -58,7 +61,7 @@ try {
       unconfirmed.push({ lead, reason: `the page couldn't be read (status ${response.status})` });
       continue;
     }
-    const checked = checkLead(lead, text);
+    const checked = checkLead(lead, text, categories);
     if (checked.status === "confirmed") confirmed.push(checked.lead);
     else unconfirmed.push({ lead, reason: checked.reason });
   }
