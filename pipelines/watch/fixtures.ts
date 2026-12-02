@@ -12,6 +12,7 @@ import type { WatchTarget } from "./targets.js";
 import { ScriptedTriage } from "./triage.js";
 
 export const CARD: WatchTarget = { kind: "card", id: "us/cards/amex/gold", file: "data/us/cards/amex/gold.json", name: "American Express Gold Card", url: "https://www.americanexpress.com/gold/", render: false, program: "us/programs/amex-mr" };
+export const CARD2: WatchTarget = { kind: "card", id: "us/cards/amex/green", file: "data/us/cards/amex/green.json", name: "American Express Green Card", url: "https://www.americanexpress.com/green/", render: false, program: "us/programs/amex-mr" };
 export const PROGRAM: WatchTarget = { kind: "program", id: "us/programs/amex-mr", file: "data/us/programs/amex-mr.json", name: "Membership Rewards", url: "https://global.americanexpress.com/rewards", render: false, program: null };
 export const RULES = { drop_lines: {} };
 export const fee = (amount: number) => ({ amount, currency: "USD", tax_included: null, first_year_waived: false, waiver_condition: null });

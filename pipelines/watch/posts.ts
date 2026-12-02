@@ -89,11 +89,14 @@ export async function handlePost(item: FeedItem, verdict: Classification, deps: 
     if (outcomes.some((o) => o.result === "added" || o.result === "narrowed" || o.result === "sourced")) {
       await deps.page.forge.upsertPr({ branch: branchFor(id, "watch"), file: card.file, content: formatJson(updated), title: `watch: ${id}`, body: [`From ${item.link}:`, "", report].join("\n") });
       opened = true;
-    } else {
+    } else if (leads.length === 0) {
+      details.push(`\nno dated change for ${id} was found in the post.`);
+    } else if (unconfirmed.length > 0 || outcomes.some((o) => o.result !== "already-applied")) {
       details.push("", report);
     }
   }
-  return opened ? "pr" : issueFor(item, verdict, deps, details);
+  if (details.length > 0) await issueFor(item, verdict, deps, details);
+  return opened || details.length === 0 ? "pr" : "issue";
 }
 
 export async function runFeeds(
@@ -104,9 +107,16 @@ export async function runFeeds(
   const { status, today, forge, log } = deps.page;
   pruneSeen(status, today, config.feeds_seen_days);
   for (const feed of feeds) {
-    const xml = await deps.fetchFeed(feed.url);
+    let xml: string | null;
+    let reason = "could not be read";
+    try {
+      xml = await deps.fetchFeed(feed.url);
+    } catch (error) {
+      xml = null;
+      reason = `could not be read: ${(error as Error).message}`;
+    }
     if (xml === null) {
-      await upsertIssue(forge, `Feed failure: ${feed.name}`, `${today}: ${feed.url} could not be read.`);
+      await upsertIssue(forge, `Feed failure: ${feed.name}`, `${today}: ${feed.url} ${reason}.`);
       continue;
     }
     for (const item of newItems(parseFeed(xml), status)) {
