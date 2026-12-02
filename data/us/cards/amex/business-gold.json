@@ -16,9 +16,11 @@
               },
               "period": "year"
             },
+            "cap_group": null,
             "category": "advertising",
             "channel": "any",
             "label": "2X points on U.S. purchases for advertising in select media",
+            "min_transaction": null,
             "per": {
               "amount": 100,
               "currency": "USD"
@@ -38,9 +40,11 @@
               },
               "period": "year"
             },
+            "cap_group": null,
             "category": "advertising",
             "channel": "any",
             "label": "3X points on U.S. purchases for advertising in select media (category of your choice)",
+            "min_transaction": null,
             "per": {
               "amount": 100,
               "currency": "USD"
@@ -82,9 +86,11 @@
               },
               "period": "year"
             },
+            "cap_group": null,
             "category": "gas",
             "channel": "any",
             "label": "2X points on U.S. purchases at gas stations",
+            "min_transaction": null,
             "per": {
               "amount": 100,
               "currency": "USD"
@@ -104,9 +110,11 @@
               },
               "period": "year"
             },
+            "cap_group": null,
             "category": "gas",
             "channel": "any",
             "label": "3X points on U.S. purchases at gas stations (category of your choice)",
+            "min_transaction": null,
             "per": {
               "amount": 100,
               "currency": "USD"
@@ -148,9 +156,11 @@
               },
               "period": "year"
             },
+            "cap_group": null,
             "category": "shipping",
             "channel": "any",
             "label": "2X points on U.S. purchases for shipping",
+            "min_transaction": null,
             "per": {
               "amount": 100,
               "currency": "USD"
@@ -170,9 +180,11 @@
               },
               "period": "year"
             },
+            "cap_group": null,
             "category": "shipping",
             "channel": "any",
             "label": "3X points on U.S. purchases for shipping (category of your choice)",
+            "min_transaction": null,
             "per": {
               "amount": 100,
               "currency": "USD"
@@ -280,9 +292,11 @@
               },
               "period": "year"
             },
+            "cap_group": null,
             "category": "shipping",
             "channel": "any",
             "label": "3X points on U.S. purchases for shipping (category of your choice)",
+            "min_transaction": null,
             "per": {
               "amount": 100,
               "currency": "USD"
@@ -326,9 +340,11 @@
               },
               "period": "year"
             },
+            "cap_group": null,
             "category": "flights",
             "channel": "direct",
             "label": "3X points on airfare purchased directly from airlines",
+            "min_transaction": null,
             "per": {
               "amount": 100,
               "currency": "USD"
@@ -417,9 +433,11 @@
               },
               "period": "year"
             },
+            "cap_group": null,
             "category": "gas",
             "channel": "any",
             "label": "3X points on U.S. purchases at gas stations (category of your choice)",
+            "min_transaction": null,
             "per": {
               "amount": 100,
               "currency": "USD"
@@ -439,9 +457,11 @@
               },
               "period": "year"
             },
+            "cap_group": null,
             "category": "gas",
             "channel": "any",
             "label": "U.S. purchases at gas stations",
+            "min_transaction": null,
             "per": {
               "amount": 100,
               "currency": "USD"
@@ -488,9 +508,11 @@
               },
               "period": "year"
             },
+            "cap_group": null,
             "category": "advertising",
             "channel": "any",
             "label": "3X points on U.S. purchases for advertising in select media (category of your choice)",
+            "min_transaction": null,
             "per": {
               "amount": 100,
               "currency": "USD"
@@ -510,9 +532,11 @@
               },
               "period": "year"
             },
+            "cap_group": null,
             "category": "advertising",
             "channel": "any",
             "label": "U.S. purchases for advertising in select media (online, TV, radio)",
+            "min_transaction": null,
             "per": {
               "amount": 100,
               "currency": "USD"
@@ -561,9 +585,11 @@
               },
               "period": "year"
             },
+            "cap_group": null,
             "category": "dining",
             "channel": "any",
             "label": "U.S. purchases at restaurants",
+            "min_transaction": null,
             "per": {
               "amount": 100,
               "currency": "USD"
@@ -607,9 +633,11 @@
               },
               "period": "year"
             },
+            "cap_group": null,
             "category": "transit",
             "channel": "any",
             "label": "Transit purchases including trains, taxicabs, rideshare services, ferries, tolls, parking, buses, and subways",
+            "min_transaction": null,
             "per": {
               "amount": 100,
               "currency": "USD"
@@ -658,9 +686,11 @@
               },
               "period": "year"
             },
+            "cap_group": null,
             "category": "internet-cable-phone",
             "channel": "any",
             "label": "Monthly wireless telephone service charges made directly from a wireless telephone service provider in the U.S.",
+            "min_transaction": null,
             "per": {
               "amount": 100,
               "currency": "USD"
@@ -703,9 +733,11 @@
           "to": {
             "auto_top_category": false,
             "cap": null,
+            "cap_group": null,
             "category": "hotels",
             "channel": "portal",
             "label": "3X POINTS On Flights & Pre-Paid Hotels Booked on AmexTravel.com",
+            "min_transaction": null,
             "per": {
               "amount": 100,
               "currency": "USD"
@@ -748,9 +780,11 @@
           "to": {
             "auto_top_category": false,
             "cap": null,
+            "cap_group": null,
             "category": "flights",
             "channel": "portal",
             "label": "3X POINTS On Flights & Pre-Paid Hotels Booked on AmexTravel.com",
+            "min_transaction": null,
             "per": {
               "amount": 100,
               "currency": "USD"
@@ -976,9 +1010,11 @@
             },
             "period": "year"
           },
+          "cap_group": null,
           "category": "advertising",
           "channel": "any",
           "label": "2X points on U.S. purchases for advertising in select media",
+          "min_transaction": null,
           "per": {
             "amount": 100,
             "currency": "USD"
@@ -996,9 +1032,11 @@
             },
             "period": "year"
           },
+          "cap_group": null,
           "category": "flights",
           "channel": "direct",
           "label": "3X points on airfare purchased directly from airlines",
+          "min_transaction": null,
           "per": {
             "amount": 100,
             "currency": "USD"
@@ -1016,9 +1054,11 @@
             },
             "period": "year"
           },
+          "cap_group": null,
           "category": "gas",
           "channel": "any",
           "label": "2X points on U.S. purchases at gas stations",
+          "min_transaction": null,
           "per": {
             "amount": 100,
             "currency": "USD"
@@ -1030,9 +1070,11 @@
         "other": {
           "auto_top_category": false,
           "cap": null,
+          "cap_group": null,
           "category": "other",
           "channel": "any",
           "label": "1X points on other purchases",
+          "min_transaction": null,
           "per": {
             "amount": 100,
             "currency": "USD"
@@ -1050,9 +1092,11 @@
             },
             "period": "year"
           },
+          "cap_group": null,
           "category": "shipping",
           "channel": "any",
           "label": "2X points on U.S. purchases for shipping",
+          "min_transaction": null,
           "per": {
             "amount": 100,
             "currency": "USD"

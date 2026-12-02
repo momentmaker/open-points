@@ -420,9 +420,11 @@
         "dining": {
           "auto_top_category": false,
           "cap": null,
+          "cap_group": null,
           "category": "dining",
           "channel": "any",
           "label": "Earn 3X Points on Restaurants including takeout and delivery.",
+          "min_transaction": null,
           "per": {
             "amount": 100,
             "currency": "USD"
@@ -434,9 +436,11 @@
         "other": {
           "auto_top_category": false,
           "cap": null,
+          "cap_group": null,
           "category": "other",
           "channel": "any",
           "label": "1X Membership Rewards points on other purchases",
+          "min_transaction": null,
           "per": {
             "amount": 100,
             "currency": "USD"
@@ -448,9 +452,11 @@
         "transit": {
           "auto_top_category": false,
           "cap": null,
+          "cap_group": null,
           "category": "transit",
           "channel": "any",
           "label": "3X Points on Transit",
+          "min_transaction": null,
           "per": {
             "amount": 100,
             "currency": "USD"
@@ -462,9 +468,11 @@
         "travel": {
           "auto_top_category": false,
           "cap": null,
+          "cap_group": null,
           "category": "travel",
           "channel": "any",
           "label": "Earn 3X Points on Travel",
+          "min_transaction": null,
           "per": {
             "amount": 100,
             "currency": "USD"

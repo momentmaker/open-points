@@ -12,9 +12,11 @@
           "to": {
             "auto_top_category": false,
             "cap": null,
+            "cap_group": null,
             "category": "other",
             "channel": "any",
             "label": "Earn 1X Points on All Other Eligible Purchases",
+            "min_transaction": null,
             "per": {
               "amount": 100,
               "currency": "USD"
@@ -188,9 +190,11 @@
               },
               "period": "year"
             },
+            "cap_group": null,
             "category": "groceries",
             "channel": "any",
             "label": "4X Membership Rewards points at US supermarkets",
+            "min_transaction": null,
             "per": {
               "amount": 100,
               "currency": "USD"
@@ -236,9 +240,11 @@
               },
               "period": "year"
             },
+            "cap_group": null,
             "category": "groceries",
             "channel": "any",
             "label": "4X POINTS On Groceries",
+            "min_transaction": null,
             "per": {
               "amount": 100,
               "currency": "USD"
@@ -342,9 +348,11 @@
           "to": {
             "auto_top_category": false,
             "cap": null,
+            "cap_group": null,
             "category": "hotels",
             "channel": "portal",
             "label": "2X Points On Prepaid Hotels",
+            "min_transaction": null,
             "per": {
               "amount": 100,
               "currency": "USD"
@@ -533,9 +541,11 @@
           "from": {
             "auto_top_category": false,
             "cap": null,
+            "cap_group": null,
             "category": "dining",
             "channel": "any",
             "label": "4X Membership Rewards points at restaurants worldwide",
+            "min_transaction": null,
             "per": {
               "amount": 100,
               "currency": "USD"
@@ -555,9 +565,11 @@
               },
               "period": "year"
             },
+            "cap_group": null,
             "category": "dining",
             "channel": "any",
             "label": "4X Points At Restaurants",
+            "min_transaction": null,
             "per": {
               "amount": 100,
               "currency": "USD"
@@ -595,9 +607,11 @@
           "to": {
             "auto_top_category": false,
             "cap": null,
+            "cap_group": null,
             "category": "car-rentals",
             "channel": "portal",
             "label": "2X Points on Prepaid Car Rentals",
+            "min_transaction": null,
             "per": {
               "amount": 100,
               "currency": "USD"
@@ -704,9 +718,11 @@
           "from": {
             "auto_top_category": false,
             "cap": null,
+            "cap_group": null,
             "category": "hotels",
             "channel": "portal",
             "label": "2X Points On Prepaid Hotels",
+            "min_transaction": null,
             "per": {
               "amount": 100,
               "currency": "USD"
@@ -720,9 +736,11 @@
           "to": {
             "auto_top_category": false,
             "cap": null,
+            "cap_group": null,
             "category": "hotels",
             "channel": "portal",
             "label": "5X Points on Prepaid Hotels",
+            "min_transaction": null,
             "per": {
               "amount": 100,
               "currency": "USD"
@@ -831,9 +849,11 @@
         "dining": {
           "auto_top_category": false,
           "cap": null,
+          "cap_group": null,
           "category": "dining",
           "channel": "any",
           "label": "4X Membership Rewards points at restaurants worldwide",
+          "min_transaction": null,
           "per": {
             "amount": 100,
             "currency": "USD"
@@ -845,9 +865,11 @@
         "flights": {
           "auto_top_category": false,
           "cap": null,
+          "cap_group": null,
           "category": "flights",
           "channel": "any",
           "label": "3X Membership Rewards points on flights booked directly with airlines or on amextravel.com",
+          "min_transaction": null,
           "per": {
             "amount": 100,
             "currency": "USD"
@@ -865,9 +887,11 @@
             },
             "period": "year"
           },
+          "cap_group": null,
           "category": "groceries",
           "channel": "any",
           "label": "4X Membership Rewards points at US supermarkets",
+          "min_transaction": null,
           "per": {
             "amount": 100,
             "currency": "USD"
