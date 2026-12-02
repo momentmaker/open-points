@@ -33,13 +33,14 @@ export interface CardFacts {
 
 export function earnKey(category: string, channel: string, minTransactionMinor?: number | null): string {
   let key = category;
-  if (minTransactionMinor) key = category === "other" ? "large-purchases" : `${category}-min-${minTransactionMinor / 100}`;
+  if (minTransactionMinor) key = category === "other" ? "large-purchases" : `${category}-min-${minTransactionMinor}`;
   return channel === "portal" ? `${key}-portal` : key;
 }
 
-function toSlug(text: string | null): string | null {
-  const slug = (text ?? "").trim().toLowerCase().replace(/[^a-z0-9-]+/g, "-").replace(/^-+|-+$/g, "");
-  return slug === "" ? null : slug;
+function capGroupOf(rate: ExtractedCard["earn"][number]): string | null {
+  const label = rate.cap_group?.trim().toLowerCase() ?? "";
+  if (label === "" || label === "none" || !rate.cap) return null;
+  return `cap-${rate.cap.amount_minor}-${rate.cap.period}`;
 }
 
 export function isTrackedRate(rate: { category: string; rotating: boolean }): boolean {
@@ -77,7 +78,7 @@ export function toCardFacts(e: ExtractedCard, programId: string, marketCurrency 
         rounding: null,
         cap: rate.cap ? { amount: { amount: rate.cap.amount_minor, currency: money(rate.currency) }, period: rate.cap.period } : null,
         min_transaction: rate.min_transaction_minor ? { amount: rate.min_transaction_minor, currency: money(rate.currency) } : null,
-        cap_group: toSlug(rate.cap_group),
+        cap_group: capGroupOf(rate),
         channel: rate.channel,
         rotating: rate.rotating,
         auto_top_category: rate.auto_top_category,

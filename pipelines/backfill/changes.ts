@@ -19,11 +19,14 @@ interface Reading {
 
 const isEarn = (path: string): boolean => path.startsWith("/earn/");
 
-function withoutWording(value: unknown): unknown {
+function withoutWording(value: unknown, ignoreCapGroup: boolean): unknown {
   if (value === null || typeof value !== "object" || !("label" in value)) return value;
-  const { label: _label, ...rest } = value as Record<string, unknown>;
-  return rest;
+  const { label: _label, cap_group: _capGroup, ...rest } = value as Record<string, unknown>;
+  return ignoreCapGroup ? rest : { ...rest, cap_group: _capGroup };
 }
+
+const hasUnrecordedCapGroup = (value: unknown): boolean =>
+  value !== null && typeof value === "object" && "cap_group" in value && (value as { cap_group: unknown }).cap_group === null;
 
 function same(a: unknown, b: unknown): boolean {
   if (a === ABSENT || b === ABSENT) return a === b;
@@ -31,7 +34,8 @@ function same(a: unknown, b: unknown): boolean {
 }
 
 export function sameIgnoringWording(a: unknown, b: unknown): boolean {
-  return deepEqual(withoutWording(a), withoutWording(b));
+  const ignoreCapGroup = hasUnrecordedCapGroup(a) || hasUnrecordedCapGroup(b);
+  return deepEqual(withoutWording(a, ignoreCapGroup), withoutWording(b, ignoreCapGroup));
 }
 
 function readingOf(observation: Observation, path: string): unknown {

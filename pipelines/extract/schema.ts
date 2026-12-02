@@ -46,7 +46,7 @@ export function extractedCardSchema(categories: [string, ...string[]]) {
         cap_group: z
           .string()
           .nullable()
-          .describe("Give rates that share one spending cap the same short lowercase slug, e.g. 'bonus-2x'; null when the rate has its own cap or none"),
+          .describe("Give rates that share one spending cap any matching short label, e.g. 'bonus-2x'; null when the rate has its own cap or none"),
         quote: z.string(),
       }),
     ),

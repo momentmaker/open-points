@@ -12,6 +12,11 @@ test("an unchanged page produces no changes", () => {
   assert.deepEqual(diffState(STATE, observed, true), []);
 });
 
+test("an earn rate whose cap group is newly recorded is not a change", () => {
+  const observed = new Map<string, unknown>([["/earn/dining", { ...rate(4), cap_group: "cap-2500000-year" }]]);
+  assert.deepEqual(diffState(STATE, observed, true), []);
+});
+
 test("an earn rate with new wording but the same points is not a change", () => {
   const observed = new Map<string, unknown>([["/earn/dining", rate(4, "4X Membership Rewards points at restaurants")]]);
   assert.deepEqual(diffState(STATE, observed, true), []);

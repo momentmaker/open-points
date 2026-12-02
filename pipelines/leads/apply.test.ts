@@ -194,7 +194,7 @@ test("an existing-cardholder earn rate copies the new-applicant rate it matches"
   base.events.push({ key: "2025-06-earn-flights", announced: null, effective: "2025-06-23", audience: "new", changes: [{ op: "add", path: "/earn/flights", to: direct }], sources: base.events[0].sources, note: null });
   const earnLead = lead({ path: "/earn/flights", audience: "existing", date: "2025-10-26", from: null, to: value({ points: 4 }), source_url: "https://press.test/x" });
   const { outcomes, timeline: out } = applyLeads(base, [earnLead], OPTS);
-  assert.equal(outcomes[0].result, "added", outcomes[0].detail);
+  assert.equal(outcomes[0].result, "added");
   assert.deepEqual(out.events.find((e) => e.audience === "existing")?.changes[0], { op: "add", path: "/earn/flights", to: direct });
 });
 
