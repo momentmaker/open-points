@@ -54,3 +54,14 @@ test("a program no card earns into is not watched", () => {
   const ids = watchTargets(root, { render: [] }).map((t) => t.id);
   assert.deepEqual(ids, ["us/cards/amex/gold", "us/cards/amex/gold", "us/programs/amex-mr"]);
 });
+
+test("a card closed to new applicants is not watched", () => {
+  const root = fixtureRoot();
+  const green = card("us/cards/amex/green", "https://www.americanexpress.com/green/", null);
+  (green.initial.state as Record<string, unknown>).status = "active";
+  (green as { events: unknown[] }).events = [
+    { key: "2026-07-status", announced: null, effective: "2026-07-23", audience: "all", changes: [{ op: "set", path: "/status", from: "active", to: "closed-to-new" }], sources: [], note: null },
+  ];
+  writeFileSync(join(root, "data/us/cards/amex/green.json"), JSON.stringify(green));
+  assert.deepEqual(watchTargets(root, { render: [] }).map((t) => t.id).filter((id) => id.includes("green")), []);
+});
