@@ -3,6 +3,7 @@ import type { Change } from "../../src/pointer.js";
 import { asOf, type Audience, type Source, type Timeline, type TimelineEvent } from "../../src/replay.js";
 import type { SchemaValidator } from "../../src/schema.js";
 import { checkTimeline, eventKey, windowStart } from "../backfill/assemble.js";
+import { describeValue } from "./questions.js";
 import { isPrimaryKind, type Lead, type LeadValue } from "./types.js";
 
 export interface LeadOutcome {
@@ -157,7 +158,10 @@ function applyOne(timeline: Timeline, lead: Lead, opts: Options): { timeline: Ti
   const state = asOf(next, dayBefore(start), audience).state as Record<string, unknown> | null;
   if (!state) return conflicting("the card has no known state just before the date");
   const current = valueAt(state, lead.path);
-  if (lead.from !== null && !matches(current, lead.from, lead.path)) return conflicting("the old value disagrees with the replayed state");
+  if (lead.from !== null && !matches(current, lead.from, lead.path)) {
+    const held = current === undefined ? "nothing" : describeValue(lead.path, current);
+    return conflicting(`the old value disagrees: the replayed state has ${held} for ${audience === "existing" ? "existing cardholders" : "new applicants"} (an earlier change may be missing)`);
+  }
   if (matches(current, lead.to, lead.path)) return conflicting("the card already has the new value at that date");
   const to = toStateValue(current, lead.to, lead.path, opts.program);
   const change: Change = current === undefined ? { op: "add", path: lead.path, to } : { op: "set", path: lead.path, from: current, to };

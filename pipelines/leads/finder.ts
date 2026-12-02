@@ -83,7 +83,7 @@ export class LeadFinder {
 
   async find(cardName: string, questions: string[], today: string): Promise<Lead[]> {
     const message = [`Card: ${cardName}`, `Today: ${today}`, "", "Questions:", ...questions.map((q, i) => `${i + 1}. ${q}`)].join("\n");
-    const key = createHash("sha256").update(JSON.stringify([EXTRACTION_MODEL, LEAD_SYSTEM_PROMPT, message])).digest("hex");
+    const key = createHash("sha256").update(JSON.stringify([EXTRACTION_MODEL, LEAD_SYSTEM_PROMPT, cardName, questions])).digest("hex");
     const stored = this.store.get(key);
     if (stored) {
       this.storeHits += 1;

@@ -58,3 +58,11 @@ test("output that doesn't match the lead schema is an error", async () => {
   const { run } = stubCli({ structured_output: { leads: [{ path: "/annual_fee" }] } });
   await assert.rejects(new LeadFinder(run, new MemoryJsonStore()).find("Card", ["q"], "2026-12-01"), /no parseable leads/);
 });
+
+test("stored leads are reused on a later day", async () => {
+  const { run, calls } = stubCli({ structured_output: { leads: [LEAD] } });
+  const finder = new LeadFinder(run, new MemoryJsonStore());
+  await finder.find("The Platinum Card", ["q"], "2026-12-01");
+  await finder.find("The Platinum Card", ["q"], "2026-12-02");
+  assert.equal(calls.length, 1);
+});

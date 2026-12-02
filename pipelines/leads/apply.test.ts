@@ -143,3 +143,8 @@ test("leads on the same change a few weeks apart disagree", () => {
   const { outcomes } = applyLeads(timeline(), [lead({}), lead({ date: "2025-10-20", source_url: "https://other.test/x" })], OPTS);
   assert.deepEqual(outcomes.map((o) => o.result), ["conflicting", "conflicting"]);
 });
+
+test("a rejected old value says what the replayed state holds", () => {
+  const { outcomes } = applyLeads(timeline(), [lead({ audience: "existing", date: "2026-01-02", from: value({ amount_minor: 55000 }) })], OPTS);
+  assert.match(outcomes[0].detail, /replayed state has \$695/);
+});
