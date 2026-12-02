@@ -335,6 +335,62 @@
           "url": "https://awardwallet.com/credit-cards/amex-credit-card-offer-history/"
         }
       ]
+    },
+    {
+      "announced": null,
+      "audience": "all",
+      "changes": [
+        {
+          "from": "active",
+          "op": "set",
+          "path": "/status",
+          "to": "closed-to-new"
+        },
+        {
+          "from": "https://www.americanexpress.com/us/credit-cards/card/green/",
+          "op": "set",
+          "path": "/links/official",
+          "to": "https://global.americanexpress.com/card-benefits/view-all/amex-green"
+        }
+      ],
+      "effective": "2026-07-23",
+      "key": "2026-07-status",
+      "note": "Amex removed the Green Card's application page; existing accounts stay open. The official link now points to the cardmember benefits page.",
+      "sources": [
+        {
+          "accessed": "2026-12-02",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://www.insideflyer.com/posts/amex-green-card-vanishes-from-site/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "all",
+      "changes": [
+        {
+          "from": "American Express Green Card",
+          "op": "set",
+          "path": "/name/en",
+          "to": "American Express Classic Green Card"
+        }
+      ],
+      "effective": "2026-08-20",
+      "key": "2026-08-name",
+      "note": null,
+      "sources": [
+        {
+          "accessed": "2026-12-02",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://creditodds.com/news/amex-green-card-pulled-renamed-classic-green"
+        }
+      ]
     }
   ],
   "initial": {

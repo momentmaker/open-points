@@ -81,6 +81,37 @@
           "url": "https://www.capitalone.com/small-business/credit-cards/spark-miles/"
         }
       ]
+    },
+    {
+      "announced": null,
+      "audience": "all",
+      "changes": [
+        {
+          "from": "Capital One Spark Miles for Business",
+          "op": "set",
+          "path": "/name/en",
+          "to": "Capital One Venture Business"
+        },
+        {
+          "from": "https://www.capitalone.com/small-business/credit-cards/spark-miles/",
+          "op": "set",
+          "path": "/links/official",
+          "to": "https://www.capitalone.com/small-business/credit-cards/venture-business/"
+        }
+      ],
+      "effective": "2026-04-14",
+      "key": "2026-04-name",
+      "note": null,
+      "sources": [
+        {
+          "accessed": "2026-12-02",
+          "archive_url": null,
+          "kind": "press-release",
+          "quote": "The Spark Miles and Spark Miles Select cards will now be known as Venture Business and VentureOne Business, respectively.",
+          "type": "primary",
+          "url": "https://www.capitalone.com/about/newsroom/venture-business-rebrand/"
+        }
+      ]
     }
   ],
   "initial": {
