@@ -1,7 +1,74 @@
 {
   "$schema": "https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0/schema/v0/card.schema.json",
   "id": "us/cards/capital-one/venture-x-business",
-  "events": [],
+  "events": [
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 150000,
+                    "program": "us/programs/capital-one-miles",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 3000000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 4,
+                "rewards": [
+                  {
+                    "points": 150000,
+                    "program": "us/programs/capital-one-miles",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 4000000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2026-12-02",
+        "not_before": "2026-04-13"
+      },
+      "key": "2026-12-offers-public",
+      "note": "Seen by the watcher's first check on 2026-12-02; our data's last recorded date before that was 2026-04-13.",
+      "sources": [
+        {
+          "accessed": "2026-12-02",
+          "archive_url": null,
+          "kind": "official-page",
+          "quote": "Earn 150,000 bonus miles (a $1,500 value) when you spend $40,000 in the first 4 months.",
+          "type": "primary",
+          "url": "https://www.capitalone.com/small-business/credit-cards/venture-x-business/"
+        }
+      ]
+    }
+  ],
   "initial": {
     "effective": "2026-04-13",
     "sources": [
