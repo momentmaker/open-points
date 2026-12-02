@@ -40,8 +40,9 @@ for (const c of cases) {
   const leads = await finder.find(c.card, [question], today);
   const confirmed: Lead[] = [];
   for (const lead of leads) {
-    if (!(await robots.allowed(lead.source_url))) continue;
-    const page = await fetcher.get(lead.source_url);
+    const allowed = await robots.allowed(lead.source_url).catch(() => false);
+    if (!allowed) continue;
+    const page = await fetcher.get(lead.source_url).catch(() => ({ status: 0, body: "" }));
     const checked = page.status === 200 ? checkLead(lead, htmlToText(page.body), categories) : null;
     if (checked?.status === "confirmed") confirmed.push(checked.lead);
   }

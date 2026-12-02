@@ -32,3 +32,5 @@ export type LeadValue = z.infer<typeof leadValueSchema>;
 export function isPrimaryKind(kind: Lead["source_kind"]): boolean {
   return PRIMARY_KINDS.has(kind);
 }
+
+export type ConfirmedLead = Lead & { near?: boolean };

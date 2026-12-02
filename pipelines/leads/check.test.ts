@@ -56,3 +56,16 @@ test("an earn-rate lead in a category the dataset doesn't have is unconfirmed", 
   assert.deepEqual([checked.status, checked.status === "unconfirmed" && checked.reason], ["unconfirmed", "the dataset has no lyft category"]);
   assert.equal(checkLead({ ...lyft, path: "/earn/travel-portal" }, "Earn 5x on travel booked through the portal starting September 18, 2025", ["travel"]).status, "confirmed");
 });
+
+test("a primary quote longer than 200 characters is downgraded", () => {
+  const long = `${"x ".repeat(100)}the annual fee for new applicants is $895.`;
+  const checked = checkLead({ ...LEAD, source_kind: "press-release", quote: long }, `${PAGE} ${long}`);
+  assert.deepEqual(checked.status === "confirmed" && [checked.lead.source_kind, checked.lead.quote], ["blog", null]);
+});
+
+test("a confirmed lead says whether its value and date sit close together", () => {
+  const near = checkLead(LEAD, PAGE);
+  assert.equal(near.status === "confirmed" && near.near, true);
+  const far = checkLead(LEAD, `September 18, 2025 was a Thursday. ${"filler ".repeat(80)} The fee is $895.`);
+  assert.equal(far.status === "confirmed" && far.near, false);
+});

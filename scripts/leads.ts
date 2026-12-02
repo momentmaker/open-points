@@ -51,19 +51,23 @@ try {
   const confirmed: Lead[] = [];
   const unconfirmed: { lead: Lead; reason: string }[] = [];
   for (const lead of leads) {
-    if (!(await robots.allowed(lead.source_url))) {
-      unconfirmed.push({ lead, reason: "robots.txt disallows fetching this page" });
-      continue;
+    try {
+      if (!(await robots.allowed(lead.source_url))) {
+        unconfirmed.push({ lead, reason: "robots.txt disallows fetching this page" });
+        continue;
+      }
+      const response = await fetcher.get(lead.source_url);
+      const text = response.status === 200 ? htmlToText(response.body) : "";
+      if (looksBlank(text)) {
+        unconfirmed.push({ lead, reason: `the page couldn't be read (status ${response.status})` });
+        continue;
+      }
+      const checked = checkLead(lead, text, categories);
+      if (checked.status === "confirmed") confirmed.push(checked.lead);
+      else unconfirmed.push({ lead, reason: checked.reason });
+    } catch (error) {
+      unconfirmed.push({ lead, reason: `the page couldn't be fetched: ${(error as Error).message}` });
     }
-    const response = await fetcher.get(lead.source_url);
-    const text = response.status === 200 ? htmlToText(response.body) : "";
-    if (looksBlank(text)) {
-      unconfirmed.push({ lead, reason: `the page couldn't be read (status ${response.status})` });
-      continue;
-    }
-    const checked = checkLead(lead, text, categories);
-    if (checked.status === "confirmed") confirmed.push(checked.lead);
-    else unconfirmed.push({ lead, reason: checked.reason });
   }
   const { timeline: updated, outcomes } = applyLeads(timeline, confirmed, {
     validator: createSchemaValidator(),

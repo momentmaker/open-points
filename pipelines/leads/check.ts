@@ -1,9 +1,17 @@
 import { statesFxFee, statesNumber } from "../extract/verify.js";
 import { compactForMatch } from "../text/text.js";
-import { statesDate } from "./dates.js";
-import { isPrimaryKind, VALID_PATH, type Lead } from "./types.js";
+import { QUOTE_LIMIT } from "../backfill/assemble.js";
+import { dateIndices, flatten, statesDate } from "./dates.js";
+import { isPrimaryKind, VALID_PATH, type ConfirmedLead, type Lead } from "./types.js";
 
-export type LeadCheck = { status: "confirmed"; lead: Lead } | { status: "unconfirmed"; lead: Lead; reason: string };
+const NEAR_CHARS = 300;
+
+export type LeadCheck = { status: "confirmed"; lead: ConfirmedLead; near: boolean } | { status: "unconfirmed"; lead: Lead; reason: string };
+
+function valueNearDate(pageText: string, lead: Lead): boolean {
+  const flat = flatten(pageText);
+  return dateIndices(flat, lead.date).some((i) => statesValue(flat.slice(Math.max(0, i - NEAR_CHARS), i + NEAR_CHARS), lead));
+}
 
 function statesValue(text: string, lead: Lead): boolean {
   const to = lead.to;
@@ -23,8 +31,10 @@ export function checkLead(lead: Lead, pageText: string, categories?: readonly st
   }
   if (!statesValue(pageText, lead)) return { status: "unconfirmed", lead, reason: "the page doesn't state the new value" };
   if (!statesDate(pageText, lead.date)) return { status: "unconfirmed", lead, reason: "the page doesn't state the date" };
-  if (!isPrimaryKind(lead.source_kind)) return { status: "confirmed", lead: { ...lead, quote: null } };
+  const near = valueNearDate(pageText, lead);
+  if (!isPrimaryKind(lead.source_kind)) return { status: "confirmed", lead: { ...lead, quote: null, near }, near };
   const quote = lead.quote;
-  const quoted = quote !== null && compactForMatch(pageText).includes(compactForMatch(quote)) && statesValue(quote, lead);
-  return { status: "confirmed", lead: quoted ? lead : { ...lead, source_kind: "blog", quote: null } };
+  const quoted =
+    quote !== null && quote.length <= QUOTE_LIMIT && compactForMatch(pageText).includes(compactForMatch(quote)) && statesValue(quote, lead);
+  return { status: "confirmed", lead: quoted ? { ...lead, near } : { ...lead, source_kind: "blog", quote: null, near }, near };
 }

@@ -1,10 +1,10 @@
 import type { DateSpec } from "../../src/dates.js";
 import type { Change } from "../../src/pointer.js";
-import { asOf, type Audience, type Source, type Timeline, type TimelineEvent } from "../../src/replay.js";
+import { asOf, replay, type Audience, type Source, type Timeline } from "../../src/replay.js";
 import type { SchemaValidator } from "../../src/schema.js";
 import { checkTimeline, eventKey, windowStart } from "../backfill/assemble.js";
 import { describeValue } from "./questions.js";
-import { isPrimaryKind, type Lead, type LeadValue } from "./types.js";
+import { isPrimaryKind, type ConfirmedLead, type Lead, type LeadValue } from "./types.js";
 
 export interface LeadOutcome {
   lead: Lead;
@@ -125,17 +125,46 @@ function groupKey(lead: Lead): string {
   return `${lead.path}|${audience}|${JSON.stringify(lead.from)}|${JSON.stringify(lead.to)}`;
 }
 
-function disagrees(lead: Lead, others: Lead[]): boolean {
-  const at = Date.parse(leadStart(lead.date));
-  return others.some((o) => o.date !== lead.date && Math.abs(Date.parse(leadStart(o.date)) - at) <= SAME_CHANGE_DAYS * DAY_MS);
+function sameDay(a: string, b: string): boolean {
+  return a === b || (a.length === 7 && b.startsWith(a)) || (b.length === 7 && a.startsWith(b));
 }
 
-function applyOne(timeline: Timeline, lead: Lead, opts: Options): { timeline: Timeline; outcome: LeadOutcome } {
+function disagrees(lead: Lead, others: Lead[]): boolean {
+  const at = Date.parse(leadStart(lead.date));
+  return others.some((o) => !sameDay(o.date, lead.date) && Math.abs(Date.parse(leadStart(o.date)) - at) <= SAME_CHANGE_DAYS * DAY_MS);
+}
+
+function sameValue(a: LeadValue, b: LeadValue): boolean {
+  return (Object.keys(a) as (keyof LeadValue)[]).every((k) => a[k] === null || b[k] === null || a[k] === b[k]);
+}
+
+interface Context {
+  original: Timeline;
+  pending: ConfirmedLead[];
+}
+
+function offerEnds(lead: ConfirmedLead, start: string, ctx: Context): boolean {
+  const followed = ctx.pending.some(
+    (l) => l !== lead && l.path === lead.path && l.audience !== "existing" && leadStart(l.date) > start && l.from !== null && sameValue(l.from, lead.to),
+  );
+  if (followed) return true;
+  const later = ctx.original.events
+    .filter((e) => e.audience !== "existing" && e.changes[0].path === lead.path && windowStart(e.effective) > start)
+    .sort((a, b) => windowStart(a.effective).localeCompare(windowStart(b.effective)))[0];
+  if (later) {
+    const change = later.changes[0];
+    return "from" in change && matches(change.from, lead.to, lead.path);
+  }
+  return matches(valueAt(replay(ctx.original, "new").state as Record<string, unknown>, lead.path), lead.to, lead.path);
+}
+
+function applyOne(timeline: Timeline, lead: ConfirmedLead, opts: Options, ctx: Context): { timeline: Timeline; outcome: LeadOutcome } {
   const next = structuredClone(timeline);
   const src = source(lead, opts.accessed);
   const audience: Audience = lead.audience === "existing" ? "existing" : "new";
   const start = leadStart(lead.date);
   const conflicting = (detail: string) => ({ timeline, outcome: { lead, result: "conflicting" as const, detail } });
+  const sorted = () => next.events.sort((a, b) => windowStart(a.effective).localeCompare(windowStart(b.effective)));
   if (start <= windowOf(next.initial.effective).start) return conflicting("the date is before the card's first known state");
 
   const match = next.events.find((e) => (audience === "existing" ? e.audience === "existing" : e.audience !== "existing") && sameChange(e.changes[0], lead));
@@ -145,31 +174,46 @@ function applyOne(timeline: Timeline, lead: Lead, opts: Options): { timeline: Ti
     }
     const w = windowOf(match.effective);
     if (start < w.start || leadEnd(lead.date) > w.end) return conflicting(`the date is outside the archive window ${w.start} – ${w.end}`);
-    const narrower = typeof match.effective !== "string" || match.effective.length > lead.date.length;
+    const narrower = typeof match.effective !== "string" || match.effective.length < lead.date.length;
     match.sources.push(src);
     if (narrower) match.effective = lead.date;
+    sorted();
     return { timeline: next, outcome: { lead, result: narrower ? "narrowed" : "sourced", detail: `${match.key} → ${lead.date}`, eventKey: match.key } };
   }
 
-  const cited = next.events.find(
-    (e) => (audience === "existing" ? e.audience === "existing" : e.audience !== "existing") && e.changes[0].path === lead.path && e.sources.some((s) => s.url === lead.source_url),
-  );
-  if (cited) return { timeline, outcome: { lead, result: "already-applied", detail: `${cited.key} already cites ${lead.source_url}`, eventKey: cited.key } };
+  if (lead.near === false) return conflicting("the page states the value and the date far apart, so it can't add an event on its own");
   const state = asOf(next, dayBefore(start), audience).state as Record<string, unknown> | null;
   if (!state) return conflicting("the card has no known state just before the date");
   const current = valueAt(state, lead.path);
-  if (lead.from !== null && !matches(current, lead.from, lead.path)) {
-    const held = current === undefined ? "nothing" : describeValue(lead.path, current);
-    return conflicting(`the old value disagrees: the replayed state has ${held} for ${audience === "existing" ? "existing cardholders" : "new applicants"} (an earlier change may be missing)`);
+  const held = current === undefined || current === null ? "nothing" : describeValue(lead.path, current);
+  const who = audience === "existing" ? "existing cardholders" : "new applicants";
+  if (lead.from === null) {
+    if (!lead.path.startsWith("/earn/")) return conflicting("the lead doesn't give the old value");
+    if (current !== undefined && current !== null) return conflicting(`the old value disagrees: the replayed state has ${held} for ${who}`);
+  } else if (!matches(current, lead.from, lead.path)) {
+    return conflicting(`the old value disagrees: the replayed state has ${held} for ${who} (an earlier change may be missing)`);
   }
   if (matches(current, lead.to, lead.path)) return conflicting("the card already has the new value at that date");
-  const to = toStateValue(current, lead.to, lead.path, opts.program);
-  const change: Change = current === undefined ? { op: "add", path: lead.path, to } : { op: "set", path: lead.path, from: current, to };
+  if (lead.path === "/offers/public" && audience === "new" && !offerEnds(lead, start, ctx)) {
+    return conflicting("this looks like a temporary offer and nothing ends it: no later lead or archived value follows it");
+  }
+  let to: unknown;
+  if (audience === "existing" && (lead.path.startsWith("/earn/") || lead.path === "/offers/public")) {
+    const twin = next.events.find((e) => {
+      const change = e.changes[0];
+      return e.audience !== "existing" && change.path === lead.path && "to" in change && matches(change.to, lead.to, lead.path);
+    });
+    if (!twin) return conflicting("there is no matching new-applicant change to copy for existing cardholders");
+    to = structuredClone((twin.changes[0] as { to: unknown }).to);
+  } else {
+    to = toStateValue(current, lead.to, lead.path, opts.program);
+  }
+  const change: Change = current === undefined || current === null ? { op: "add", path: lead.path, to } : { op: "set", path: lead.path, from: current, to };
   const used = new Set(next.events.map((e) => e.key));
   const base = eventKey(lead.date, lead.path, new Set());
   let key = audience === "existing" ? `${base}-existing` : base;
   for (let n = 2; used.has(key); n += 1) key = `${audience === "existing" ? `${base}-existing` : base}-${n}`;
-  const event: TimelineEvent = {
+  next.events.push({
     key,
     announced: null,
     effective: lead.date,
@@ -177,14 +221,14 @@ function applyOne(timeline: Timeline, lead: Lead, opts: Options): { timeline: Ti
     changes: [change],
     sources: [src],
     note: src.type === "secondary" ? "From a lead; no primary source confirms it yet." : null,
-  };
-  next.events.push(event);
-  next.events.sort((a, b) => windowStart(a.effective).localeCompare(windowStart(b.effective)));
+  });
+  sorted();
   return { timeline: next, outcome: { lead, result: "added", detail: key, eventKey: key } };
 }
 
-export function applyLeads(timeline: Timeline, leads: Lead[], opts: Options): { timeline: Timeline; outcomes: LeadOutcome[] } {
+export function applyLeads(timeline: Timeline, leads: ConfirmedLead[], opts: Options): { timeline: Timeline; outcomes: LeadOutcome[] } {
   let current = timeline;
+  const ctx: Context = { original: timeline, pending: leads };
   const outcomes: LeadOutcome[] = [];
   const groups = new Map<string, Lead[]>();
   for (const lead of leads) groups.set(groupKey(lead), [...(groups.get(groupKey(lead)) ?? []), lead]);
@@ -194,7 +238,7 @@ export function applyLeads(timeline: Timeline, leads: Lead[], opts: Options): { 
       outcomes.push({ lead, result: "conflicting", detail: "sources disagree on the date" });
       continue;
     }
-    const { timeline: candidate, outcome } = applyOne(current, lead, opts);
+    const { timeline: candidate, outcome } = applyOne(current, lead, opts, ctx);
     if (outcome.result === "conflicting" || outcome.result === "already-applied") {
       outcomes.push(outcome);
       continue;

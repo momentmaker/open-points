@@ -52,6 +52,7 @@ test("an exactly dated non-fee change gets no question", () => {
 
 test("a stretch of more than a year with no change gets a gap question", () => {
   const questions = questionsFor(TIMELINE, "The Platinum Card from American Express", "2026-12-01");
-  assert.ok(questions.some((q) => q.includes("between 2022-07-18 and 2026-12-01")));
+  assert.ok(questions.some((q) => q.includes("since 2022-07-18")));
+  assert.equal(questions.some((q) => q.includes("2026-12-01")), false);
   assert.equal(questions.some((q) => q.includes("between 2019-10-01 and 2020-12-21")), true);
 });

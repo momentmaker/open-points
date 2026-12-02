@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import type { Timeline } from "../../src/replay.js";
 import { createSchemaValidator } from "../../src/schema.js";
 import { assembleTimeline, checkTimeline, type BackfillTarget, type DatedChange } from "../backfill/assemble.js";
-import { fee, obs, snap } from "../backfill/fixtures.js";
+import { fee, obs, rate, snap } from "../backfill/fixtures.js";
 import { applyLeads } from "./apply.js";
 import type { Lead } from "./types.js";
 
@@ -147,4 +147,64 @@ test("leads on the same change a few weeks apart disagree", () => {
 test("a rejected old value says what the replayed state holds", () => {
   const { outcomes } = applyLeads(timeline(), [lead({ audience: "existing", date: "2026-01-02", from: value({ amount_minor: 55000 }) })], OPTS);
   assert.match(outcomes[0].detail, /replayed state has \$695/);
+});
+
+const OFFER = (points: number) => ({
+  tiers: [{ spend: { amount: 500000, currency: "USD" }, months: 3, rewards: [{ type: "points", points, program: "us/programs/amex-mr" }] }],
+  eligibility_text: null,
+  via: null,
+});
+const offerLead = (date: string, from: number, to: number, url = "https://history.test/offers"): Lead =>
+  lead({ path: "/offers/public", date, from: value({ points: from }), to: value({ points: to, spend_minor: 500000, months: 3 }), source_url: url });
+const withOffer = (): Timeline => {
+  const base = timeline();
+  (base.initial.state as Record<string, unknown>).offers = { public: OFFER(75000) };
+  (base.initial.state as Record<string, unknown>).fx_fee_bps = 300;
+  return base;
+};
+
+test("a temporary offer with nothing to end it is not applied", () => {
+  const { outcomes } = applyLeads(withOffer(), [offerLead("2022-01-15", 75000, 200000)], OPTS);
+  assert.equal(outcomes[0].result, "conflicting");
+  assert.match(outcomes[0].detail, /nothing ends it/);
+});
+
+test("a temporary offer and the lead that ends it both apply, even from one article", () => {
+  const { outcomes, timeline: out } = applyLeads(withOffer(), [offerLead("2022-01-15", 75000, 200000), offerLead("2022-04-15", 200000, 75000)], OPTS);
+  assert.deepEqual(outcomes.map((o) => o.result), ["added", "added"]);
+  assert.equal(out.events.filter((e) => e.changes[0].path === "/offers/public").length, 2);
+});
+
+test("two gap leads on one field from the same article both apply", () => {
+  const fx = (date: string, from: number, to: number) => lead({ path: "/fx_fee_bps", date, from: value({ bps: from }), to: value({ bps: to }), source_url: "https://same.test/a" });
+  const { outcomes } = applyLeads(withOffer(), [fx("2022-03-01", 300, 0), fx("2023-03-01", 0, 300)], OPTS);
+  assert.deepEqual(outcomes.map((o) => o.result), ["added", "added"]);
+});
+
+test("an existing-cardholder fee lead without an old value is not applied", () => {
+  const { outcomes } = applyLeads(timeline(), [lead({ audience: "existing", date: "2026-01-02", from: null })], OPTS);
+  assert.equal(outcomes[0].result, "conflicting");
+});
+
+test("an existing-cardholder earn rate copies the new-applicant rate it matches", () => {
+  const base = timeline();
+  (base.initial.state as Record<string, unknown>).earn = {};
+  const direct = { ...rate("flights", 4), channel: "direct", label: "4x on flights booked direct" };
+  base.events.push({ key: "2025-06-earn-flights", announced: null, effective: "2025-06-23", audience: "new", changes: [{ op: "add", path: "/earn/flights", to: direct }], sources: base.events[0].sources, note: null });
+  const earnLead = lead({ path: "/earn/flights", audience: "existing", date: "2025-10-26", from: null, to: value({ points: 4 }), source_url: "https://press.test/x" });
+  const { outcomes, timeline: out } = applyLeads(base, [earnLead], OPTS);
+  assert.equal(outcomes[0].result, "added");
+  assert.deepEqual(out.events.find((e) => e.audience === "existing")?.changes[0], { op: "add", path: "/earn/flights", to: direct });
+});
+
+test("a month-precision event narrows to a day when a dated lead arrives", () => {
+  const once = applyLeads(timeline(), [lead({ date: "2025-09" })], OPTS).timeline;
+  const { outcomes, timeline: out } = applyLeads(once, [lead({ date: "2025-09-18", source_url: "https://other.test/day" })], OPTS);
+  assert.equal(outcomes[0].result, "narrowed");
+  assert.equal(out.events.find((e) => e.changes[0].path === "/annual_fee")?.effective, "2025-09-18");
+});
+
+test("an added event needs its value and date close together on the page", () => {
+  const far = { ...lead({ audience: "existing", date: "2026-01-02", source_url: "https://far.test/x" }), near: false };
+  assert.equal(applyLeads(timeline(), [far], OPTS).outcomes[0].result, "conflicting");
 });

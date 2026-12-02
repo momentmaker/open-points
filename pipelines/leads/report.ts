@@ -8,7 +8,7 @@ function shown(path: string, value: LeadValue): string {
   if (path === "/annual_fee") return describeValue(path, { amount: value.amount_minor ?? 0 });
   if (path === "/fx_fee_bps") return describeValue(path, value.bps ?? 0);
   if (path === "/offers/public") return `${(value.points ?? 0).toLocaleString("en-US")} points`;
-  return `${value.points}x`;
+  return value.points === null ? "unknown rate" : `${value.points}x`;
 }
 
 const row = (lead: Lead, detail: string): string =>

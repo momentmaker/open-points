@@ -58,9 +58,8 @@ export function questionsFor(timeline: Timeline, cardName: string, today: string
   for (let i = 1; i < marks.length; i += 1) {
     const from = ends.get(marks[i - 1]) ?? marks[i - 1];
     if (days(from, marks[i]) > GAP_DAYS) {
-      questions.push(
-        `What changes did the ${cardName}'s annual fee, public welcome offer and earn rates have between ${from} and ${marks[i]}? Give each change's effective date and a source.`,
-      );
+      const span = i === marks.length - 1 ? `since ${from}` : `between ${from} and ${marks[i]}`;
+      questions.push(`What changes did the ${cardName}'s annual fee, public welcome offer and earn rates have ${span}? Give each change's effective date and a source.`);
     }
   }
   return questions;
