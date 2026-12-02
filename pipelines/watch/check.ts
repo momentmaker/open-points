@@ -142,16 +142,19 @@ async function compareWithData(
   return { outcome: "changed", removalsPending };
 }
 
-function markOk(target: WatchTarget, deps: PageDeps): Promise<boolean> | null {
+async function markOk(target: WatchTarget, deps: PageDeps): Promise<void> {
   const page = pageStatus(deps.status, target.url);
   page.checked = deps.today;
   page.okStreak += 1;
   if (target.kind === "card") deps.status.lastVerified[target.id] = deps.today;
   if (page.failing && page.okStreak >= CLOSE_AFTER_SUCCESSES) {
-    page.failing = false;
-    return closeIssueTitled(deps.forge, failureTitle(target.url), `Read successfully ${CLOSE_AFTER_SUCCESSES} times in a row; closing.`);
+    try {
+      await closeIssueTitled(deps.forge, failureTitle(target.url), `Read successfully ${CLOSE_AFTER_SUCCESSES} times in a row; closing.`);
+      page.failing = false;
+    } catch (error) {
+      deps.log(`${target.url}: could not close the failure issue: ${(error as Error).message}`);
+    }
   }
-  return null;
 }
 
 async function markFailed(target: WatchTarget, deps: PageDeps, reason: string): Promise<"failed"> {

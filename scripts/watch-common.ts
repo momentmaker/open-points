@@ -102,7 +102,9 @@ export function closeOnce(ctx: WatchContext, message: string): () => Promise<voi
   const close = () => (closing ??= closeWatch(ctx, message));
   for (const signal of ["SIGTERM", "SIGINT"] as const) {
     process.once(signal, () => {
-      void close().finally(() => process.exit(1));
+      void close()
+        .catch((error) => console.error(`closing after ${signal} failed: ${(error as Error).message}`))
+        .finally(() => process.exit(1));
     });
   }
   return close;

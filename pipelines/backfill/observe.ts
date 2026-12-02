@@ -52,7 +52,7 @@ export function factQuotes(e: ExtractedCard): Map<string, string> {
   put("/fx_fee_bps", e.fx_fee_bps.value, e.fx_fee_bps.quote);
   put("/offers/public", e.public_offer.value, e.public_offer.quote);
   for (const rate of e.earn.filter(isTrackedRate)) {
-    const path = `/earn/${earnKey(rate.category, rate.channel)}`;
+    const path = `/earn/${earnKey(rate.category, rate.channel, rate.min_transaction_minor)}`;
     if (!quotes.has(path)) quotes.set(path, rate.quote);
   }
   return quotes;

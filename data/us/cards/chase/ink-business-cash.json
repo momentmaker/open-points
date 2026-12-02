@@ -600,9 +600,11 @@
             },
             "period": "cardmember-year"
           },
+          "cap_group": null,
           "category": "dining",
           "channel": "any",
           "label": "2% cash back at restaurants",
+          "min_transaction": null,
           "per": {
             "amount": 100,
             "currency": "USD"
@@ -620,9 +622,11 @@
             },
             "period": "cardmember-year"
           },
+          "cap_group": null,
           "category": "gas",
           "channel": "any",
           "label": "2% cash back at gas stations",
+          "min_transaction": null,
           "per": {
             "amount": 100,
             "currency": "USD"
@@ -640,9 +644,11 @@
             },
             "period": "cardmember-year"
           },
+          "cap_group": null,
           "category": "internet-cable-phone",
           "channel": "any",
           "label": "5% cash back on cellular phone, landline, internet and cable TV services",
+          "min_transaction": null,
           "per": {
             "amount": 100,
             "currency": "USD"
@@ -660,9 +666,11 @@
             },
             "period": "cardmember-year"
           },
+          "cap_group": null,
           "category": "office-supplies",
           "channel": "any",
           "label": "5% cash back at office supply stores",
+          "min_transaction": null,
           "per": {
             "amount": 100,
             "currency": "USD"
@@ -674,9 +682,11 @@
         "other": {
           "auto_top_category": false,
           "cap": null,
+          "cap_group": null,
           "category": "other",
           "channel": "any",
           "label": "1% cash back on all other purchases",
+          "min_transaction": null,
           "per": {
             "amount": 100,
             "currency": "USD"

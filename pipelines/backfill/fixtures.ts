@@ -33,6 +33,8 @@ export function rate(category: string, points: number) {
     per: { amount: 100, currency: "USD" },
     rounding: null,
     cap: null,
+    min_transaction: null,
+    cap_group: null,
     channel: "any",
     rotating: false,
     auto_top_category: false,

@@ -200,9 +200,11 @@
           "to": {
             "auto_top_category": false,
             "cap": null,
+            "cap_group": null,
             "category": "car-rentals",
             "channel": "portal",
             "label": "Earn unlimited 5 miles per dollar on hotels and rental cars booked through Capital One Travel",
+            "min_transaction": null,
             "per": {
               "amount": 100,
               "currency": "USD"
@@ -240,9 +242,11 @@
           "to": {
             "auto_top_category": false,
             "cap": null,
+            "cap_group": null,
             "category": "hotels",
             "channel": "portal",
             "label": "Earn unlimited 5 miles per dollar on hotels and rental cars booked through Capital One Travel",
+            "min_transaction": null,
             "per": {
               "amount": 100,
               "currency": "USD"
@@ -401,9 +405,11 @@
         "other": {
           "auto_top_category": false,
           "cap": null,
+          "cap_group": null,
           "category": "other",
           "channel": "any",
           "label": "1.25 miles per dollar on every purchase",
+          "min_transaction": null,
           "per": {
             "amount": 100,
             "currency": "USD"

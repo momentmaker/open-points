@@ -56,6 +56,8 @@ export function cardState(overrides: Record<string, unknown> = {}) {
         per: { amount: 100, currency: "USD" },
         rounding: null,
         cap: "none",
+        min_transaction: null,
+        cap_group: null,
         channel: "any",
         rotating: false,
         auto_top_category: false,

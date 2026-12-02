@@ -355,9 +355,11 @@
             },
             "period": "cardmember-year"
           },
+          "cap_group": null,
           "category": "advertising",
           "channel": "any",
           "label": "3 points per $1 on advertising purchases made with social media sites and search engines",
+          "min_transaction": null,
           "per": {
             "amount": 100,
             "currency": "USD"
@@ -375,9 +377,11 @@
             },
             "period": "cardmember-year"
           },
+          "cap_group": null,
           "category": "internet-cable-phone",
           "channel": "any",
           "label": "3 points per $1 on Internet, cable and phone services",
+          "min_transaction": null,
           "per": {
             "amount": 100,
             "currency": "USD"
@@ -389,9 +393,11 @@
         "other": {
           "auto_top_category": false,
           "cap": null,
+          "cap_group": null,
           "category": "other",
           "channel": "any",
           "label": "1 Point Per $1 spent on all other purchases",
+          "min_transaction": null,
           "per": {
             "amount": 100,
             "currency": "USD"
@@ -409,9 +415,11 @@
             },
             "period": "cardmember-year"
           },
+          "cap_group": null,
           "category": "shipping",
           "channel": "any",
           "label": "3 points per $1 on shipping purchases",
+          "min_transaction": null,
           "per": {
             "amount": 100,
             "currency": "USD"
@@ -429,9 +437,11 @@
             },
             "period": "cardmember-year"
           },
+          "cap_group": null,
           "category": "travel",
           "channel": "any",
           "label": "3 points per $1 on travel",
+          "min_transaction": null,
           "per": {
             "amount": 100,
             "currency": "USD"

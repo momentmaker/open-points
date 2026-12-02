@@ -632,9 +632,11 @@
         "other": {
           "auto_top_category": false,
           "cap": null,
+          "cap_group": null,
           "category": "other",
           "channel": "any",
           "label": "1.5% Cash Back rewards for each $1 spent",
+          "min_transaction": null,
           "per": {
             "amount": 100,
             "currency": "USD"

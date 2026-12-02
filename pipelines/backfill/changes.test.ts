@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { classify, detectChanges, firstEstablished } from "./changes.js";
+import { classify, detectChanges, firstEstablished, sameIgnoringWording } from "./changes.js";
 import { fee, obs, rate } from "./fixtures.js";
 
 const T = ["20190101000000", "20190401000000", "20190701000000", "20191001000000", "20200101000000"];
@@ -100,4 +100,20 @@ test("a reworded earn rate that pays the same is not a change", () => {
   const changes = detectChanges(series);
   assert.equal(changes.length, 1);
   assert.deepEqual(changes[0].from, rate("dining", 3));
+});
+
+test("recording a cap group for the first time is not a change", () => {
+  const base = rate("dining", 2);
+  assert.equal(sameIgnoringWording({ ...base, cap_group: null }, { ...base, cap_group: "cap-2500000-year" }), true);
+  assert.equal(sameIgnoringWording({ ...base, cap_group: "cap-2500000-year" }, { ...base, cap_group: null }), true);
+});
+
+test("two different recorded cap groups are a change", () => {
+  const base = rate("dining", 2);
+  assert.equal(sameIgnoringWording({ ...base, cap_group: "cap-1-year" }, { ...base, cap_group: "cap-2-year" }), false);
+});
+
+test("an unrecorded cap group does not hide a change in another field", () => {
+  const base = rate("dining", 2);
+  assert.equal(sameIgnoringWording({ ...base, cap_group: null }, { ...rate("dining", 3), cap_group: "cap-1-year" }), false);
 });

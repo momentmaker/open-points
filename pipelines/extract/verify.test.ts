@@ -49,7 +49,7 @@ test("an earn rate whose quote is missing is removed", () => {
 const TAGGED_PAGE = "Chase Sapphire Reserve ®\nEarn 5 X\npoints on travel\nAnnual Fee\nVisa (32)\n$ 95";
 
 function travelRate(quote: string) {
-  return { label: "5X on travel", category: "travel", points: 5, per_amount_minor: 100, currency: "USD", channel: "any" as const, rotating: false, auto_top_category: false, cap: null, quote };
+  return { label: "5X on travel", category: "travel", points: 5, per_amount_minor: 100, currency: "USD", channel: "any" as const, rotating: false, auto_top_category: false, cap: null, min_transaction_minor: null, cap_group: null, quote };
 }
 
 test("a quote that only lacks the spaces inline tags add still matches", () => {

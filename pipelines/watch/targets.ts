@@ -36,7 +36,8 @@ export function watchTargets(root: string, hosts: HostsConfig): WatchTarget[] {
     const kind = kindOf(path);
     if (!kind) continue;
     const timeline = JSON.parse(readFileSync(path, "utf-8")) as Timeline;
-    const state = replay(timeline, "new").state as { name?: { en: string }; program?: string; links?: { official?: string | null; terms?: string | null } };
+    const state = replay(timeline, "new").state as { name?: { en: string }; program?: string; status?: string; links?: { official?: string | null; terms?: string | null } };
+    if (kind === "card" && state.status !== undefined && state.status !== "active") continue;
     const urls = [state.links?.official, kind === "card" ? state.links?.terms : null].filter((u): u is string => typeof u === "string");
     for (const url of urls) {
       (kind === "card" ? cards : programs).push({

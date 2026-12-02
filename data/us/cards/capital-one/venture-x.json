@@ -204,9 +204,11 @@
         "car-rentals-portal": {
           "auto_top_category": false,
           "cap": null,
+          "cap_group": null,
           "category": "car-rentals",
           "channel": "portal",
           "label": "10X miles on rental cars booked through Capital One Travel",
+          "min_transaction": null,
           "per": {
             "amount": 100,
             "currency": "USD"
@@ -218,9 +220,11 @@
         "flights-portal": {
           "auto_top_category": false,
           "cap": null,
+          "cap_group": null,
           "category": "flights",
           "channel": "portal",
           "label": "5X miles on flights booked through Capital One Travel",
+          "min_transaction": null,
           "per": {
             "amount": 100,
             "currency": "USD"
@@ -232,9 +236,11 @@
         "hotels-portal": {
           "auto_top_category": false,
           "cap": null,
+          "cap_group": null,
           "category": "hotels",
           "channel": "portal",
           "label": "10X miles on hotels booked through Capital One Travel",
+          "min_transaction": null,
           "per": {
             "amount": 100,
             "currency": "USD"
@@ -246,9 +252,11 @@
         "other": {
           "auto_top_category": false,
           "cap": null,
+          "cap_group": null,
           "category": "other",
           "channel": "any",
           "label": "2X miles on all other purchases",
+          "min_transaction": null,
           "per": {
             "amount": 100,
             "currency": "USD"

@@ -86,6 +86,22 @@ test("three successful checks in a row close the failure issue", async () => {
   assert.equal(d.forge.issues[0].open, false);
 });
 
+test("a GitHub error while closing the failure issue doesn't fail the check", async () => {
+  const d = deps({ page: { ok: false, reason: "status 403" } });
+  await seen(d, OLD_PAGE);
+  await checkPage(CARD, d);
+  d.forge.closeIssue = async () => {
+    throw new Error("github is down");
+  };
+  const logs: string[] = [];
+  const ok = { ...d, log: (line: string) => logs.push(line), pages: { read: async (): Promise<LiveRead> => ({ ok: true, text: OLD_PAGE }) } };
+  for (const day of ["2026-12-14", "2026-12-21"]) await checkPage(CARD, { ...ok, today: day });
+  assert.equal(await checkPage(CARD, { ...ok, today: "2026-12-28" }), "unchanged");
+  assert.equal(d.status.lastVerified[CARD.id], "2026-12-28");
+  assert.equal(d.status.pages[CARD.url].failing, true);
+  assert.match(logs.join("\n"), /could not close the failure issue: github is down/);
+});
+
 test("a page that isn't the card's page is a failure, not a verification", async () => {
   const d = deps({ extracted: extraction(null, false) });
   await seen(d, OLD_PAGE);

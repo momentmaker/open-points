@@ -61,7 +61,7 @@ function matches(stateValue: unknown, value: LeadValue | null, path: string): bo
   return (stateValue as { points: number }).points === value.points;
 }
 
-function toStateValue(base: unknown, value: LeadValue, path: string, program: string): unknown {
+export function toStateValue(base: unknown, value: LeadValue, path: string, program: string): unknown {
   if (path === "/annual_fee") {
     const fee = (base as Record<string, unknown> | undefined) ?? { currency: "USD", tax_included: null, first_year_waived: false, waiver_condition: null };
     return { ...fee, amount: value.amount_minor };
@@ -89,6 +89,8 @@ function toStateValue(base: unknown, value: LeadValue, path: string, program: st
     per: { amount: 100, currency: "USD" },
     rounding: null,
     cap: null,
+    min_transaction: null,
+    cap_group: null,
     channel: portal ? "portal" : "any",
     rotating: false,
     auto_top_category: false,
