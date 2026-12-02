@@ -127,9 +127,11 @@
         "dining": {
           "auto_top_category": false,
           "cap": null,
+          "cap_group": null,
           "category": "dining",
           "channel": "any",
           "label": "3% on dining at restaurants, including takeout and eligible delivery services",
+          "min_transaction": null,
           "per": {
             "amount": 100,
             "currency": "USD"
@@ -141,9 +143,11 @@
         "drugstores": {
           "auto_top_category": false,
           "cap": null,
+          "cap_group": null,
           "category": "drugstores",
           "channel": "any",
           "label": "3% on drugstore purchases",
+          "min_transaction": null,
           "per": {
             "amount": 100,
             "currency": "USD"
@@ -155,9 +159,11 @@
         "other": {
           "auto_top_category": false,
           "cap": null,
+          "cap_group": null,
           "category": "other",
           "channel": "any",
           "label": "1% on all other purchases",
+          "min_transaction": null,
           "per": {
             "amount": 100,
             "currency": "USD"
@@ -175,9 +181,11 @@
             },
             "period": "quarter"
           },
+          "cap_group": null,
           "category": "rotating",
           "channel": "any",
           "label": "5% on up to $1,500 on combined purchases in bonus categories each quarter you activate",
+          "min_transaction": null,
           "per": {
             "amount": 100,
             "currency": "USD"
@@ -189,9 +197,11 @@
         "travel-portal": {
           "auto_top_category": false,
           "cap": null,
+          "cap_group": null,
           "category": "travel",
           "channel": "portal",
           "label": "5% on travel purchased through Chase Ultimate Rewards",
+          "min_transaction": null,
           "per": {
             "amount": 100,
             "currency": "USD"

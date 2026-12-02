@@ -10,9 +10,11 @@
           "from": {
             "auto_top_category": false,
             "cap": null,
+            "cap_group": null,
             "category": "flights",
             "channel": "any",
             "label": "Earn 5X Points on Flights Booked Directly with Airlines or on amextravel.com",
+            "min_transaction": null,
             "per": {
               "amount": 100,
               "currency": "USD"
@@ -32,9 +34,11 @@
               },
               "period": "year"
             },
+            "cap_group": null,
             "category": "flights",
             "channel": "any",
             "label": "5X Membership Rewards points for flights booked directly with airlines or with American Express Travel",
+            "min_transaction": null,
             "per": {
               "amount": 100,
               "currency": "USD"
@@ -136,9 +140,11 @@
           "from": {
             "auto_top_category": false,
             "cap": null,
+            "cap_group": null,
             "category": "other",
             "channel": "any",
             "label": "Earn 1X Points on All Other Eligible Purchases",
+            "min_transaction": null,
             "per": {
               "amount": 100,
               "currency": "USD"
@@ -326,9 +332,11 @@
           "to": {
             "auto_top_category": false,
             "cap": null,
+            "cap_group": null,
             "category": "other",
             "channel": "any",
             "label": "1X Points On Other Purchases",
+            "min_transaction": null,
             "per": {
               "amount": 100,
               "currency": "USD"
@@ -783,9 +791,11 @@
         "flights": {
           "auto_top_category": false,
           "cap": null,
+          "cap_group": null,
           "category": "flights",
           "channel": "any",
           "label": "Earn 5X Points on Flights Booked Directly with Airlines or on amextravel.com",
+          "min_transaction": null,
           "per": {
             "amount": 100,
             "currency": "USD"
@@ -797,9 +807,11 @@
         "hotels-portal": {
           "auto_top_category": false,
           "cap": null,
+          "cap_group": null,
           "category": "hotels",
           "channel": "portal",
           "label": "5X Membership Rewards points on prepaid hotel bookings on amextravel.com",
+          "min_transaction": null,
           "per": {
             "amount": 100,
             "currency": "USD"
@@ -811,9 +823,11 @@
         "other": {
           "auto_top_category": false,
           "cap": null,
+          "cap_group": null,
           "category": "other",
           "channel": "any",
           "label": "Earn 1X Points on All Other Eligible Purchases",
+          "min_transaction": null,
           "per": {
             "amount": 100,
             "currency": "USD"

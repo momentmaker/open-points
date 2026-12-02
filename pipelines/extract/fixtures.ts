@@ -18,6 +18,8 @@ export function sampleExtraction(): ExtractedCard {
         rotating: false,
         auto_top_category: false,
         cap: null,
+        min_transaction_minor: null,
+        cap_group: null,
         quote: "3X points on dining",
       },
     ],
