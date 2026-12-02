@@ -27,6 +27,10 @@ function withoutWording(value: unknown): unknown {
 
 function same(a: unknown, b: unknown): boolean {
   if (a === ABSENT || b === ABSENT) return a === b;
+  return sameIgnoringWording(a, b);
+}
+
+export function sameIgnoringWording(a: unknown, b: unknown): boolean {
   return deepEqual(withoutWording(a), withoutWording(b));
 }
 
