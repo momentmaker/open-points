@@ -51,10 +51,7 @@
           }
         }
       ],
-      "effective": {
-        "not_after": "2020-11-11",
-        "not_before": "2020-10-29"
-      },
+      "effective": "2020-11-10",
       "key": "2020-11-offers-public",
       "note": "First shown in the Wayback snapshot of 20201111235825; the snapshot of 20201029025342 still showed the previous value.",
       "sources": [
@@ -65,6 +62,14 @@
           "quote": "You will receive 75,000 bonus points with this bonus offer",
           "type": "primary",
           "url": "https://creditcards.chase.com/business-credit-cards/ink/unlimited"
+        },
+        {
+          "accessed": "2026-12-02",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://awardwallet.com/blog/chase-credit-card-offer-history/"
         }
       ]
     },
@@ -117,10 +122,7 @@
           }
         }
       ],
-      "effective": {
-        "not_after": "2023-10-07",
-        "not_before": "2022-10-03"
-      },
+      "effective": "2022-10-28",
       "key": "2023-10-offers-public",
       "note": "First shown in the Wayback snapshot of 20231007203529; the snapshot of 20221003021852 still showed the previous value.",
       "sources": [
@@ -131,6 +133,14 @@
           "quote": "You will receive 90,000 bonus points with this bonus offer, which can be redeemed for $900 cash back. To qualify and receive your bonus, you must make Purchases totaling $6,000 or more during the",
           "type": "primary",
           "url": "https://creditcards.chase.com/business-credit-cards/ink/unlimited"
+        },
+        {
+          "accessed": "2026-12-02",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://awardwallet.com/blog/chase-credit-card-offer-history/"
         }
       ]
     },
@@ -197,6 +207,384 @@
           "quote": "You will receive 75,000 bonus points with this bonus offer, which can be redeemed for $750 cash back.",
           "type": "primary",
           "url": "https://creditcards.chase.com/business-credit-cards/ink/unlimited"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 75000,
+                    "program": "us/programs/chase-ur",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 600000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 90000,
+                    "program": "us/programs/chase-ur",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 600000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": "2024-09-05",
+      "key": "2024-09-offers-public",
+      "note": "From a lead; no primary source confirms it yet.",
+      "sources": [
+        {
+          "accessed": "2026-12-02",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://awardwallet.com/blog/chase-credit-card-offer-history/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 90000,
+                    "program": "us/programs/chase-ur",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 600000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 75000,
+                    "program": "us/programs/chase-ur",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 600000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": "2024-11-08",
+      "key": "2024-11-offers-public",
+      "note": "From a lead; no primary source confirms it yet.",
+      "sources": [
+        {
+          "accessed": "2026-12-02",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://awardwallet.com/blog/chase-credit-card-offer-history/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 75000,
+                    "program": "us/programs/chase-ur",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 600000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 90000,
+                    "program": "us/programs/chase-ur",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 600000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": "2025-09-15",
+      "key": "2025-09-offers-public",
+      "note": "From a lead; no primary source confirms it yet.",
+      "sources": [
+        {
+          "accessed": "2026-12-02",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://awardwallet.com/blog/chase-credit-card-offer-history/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 90000,
+                    "program": "us/programs/chase-ur",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 600000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 75000,
+                    "program": "us/programs/chase-ur",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 600000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": "2025-11-13",
+      "key": "2025-11-offers-public",
+      "note": "From a lead; no primary source confirms it yet.",
+      "sources": [
+        {
+          "accessed": "2026-12-02",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://awardwallet.com/blog/chase-credit-card-offer-history/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 75000,
+                    "program": "us/programs/chase-ur",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 600000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 4,
+                "rewards": [
+                  {
+                    "points": 100000,
+                    "program": "us/programs/chase-ur",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 800000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": "2026-06-12",
+      "key": "2026-06-offers-public",
+      "note": "From a lead; no primary source confirms it yet.",
+      "sources": [
+        {
+          "accessed": "2026-12-02",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://awardwallet.com/blog/chase-credit-card-offer-history/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 4,
+                "rewards": [
+                  {
+                    "points": 100000,
+                    "program": "us/programs/chase-ur",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 800000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 75000,
+                    "program": "us/programs/chase-ur",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 600000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": "2026-09-17",
+      "key": "2026-09-offers-public",
+      "note": "From a lead; no primary source confirms it yet.",
+      "sources": [
+        {
+          "accessed": "2026-12-02",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://awardwallet.com/blog/chase-credit-card-offer-history/"
         }
       ]
     }
