@@ -30,7 +30,8 @@ function kindOf(file: string): WatchTarget["kind"] | null {
 }
 
 export function watchTargets(root: string, hosts: HostsConfig): WatchTarget[] {
-  const targets: WatchTarget[] = [];
+  const cards: WatchTarget[] = [];
+  const programs: WatchTarget[] = [];
   for (const path of jsonFiles(join(root, "data"))) {
     const kind = kindOf(path);
     if (!kind) continue;
@@ -38,7 +39,7 @@ export function watchTargets(root: string, hosts: HostsConfig): WatchTarget[] {
     const state = replay(timeline, "new").state as { name?: { en: string }; program?: string; links?: { official?: string | null; terms?: string | null } };
     const urls = [state.links?.official, kind === "card" ? state.links?.terms : null].filter((u): u is string => typeof u === "string");
     for (const url of urls) {
-      targets.push({
+      (kind === "card" ? cards : programs).push({
         kind,
         id: timeline.id,
         file: relative(root, path),
@@ -49,5 +50,6 @@ export function watchTargets(root: string, hosts: HostsConfig): WatchTarget[] {
       });
     }
   }
-  return targets;
+  const earnedInto = new Set(cards.map((c) => c.program));
+  return [...cards, ...programs.filter((p) => earnedInto.has(p.id))];
 }

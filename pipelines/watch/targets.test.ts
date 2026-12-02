@@ -45,3 +45,12 @@ test("a card target carries its name, file and program", () => {
   const [gold] = watchTargets(fixtureRoot(), { render: [] });
   assert.deepEqual([gold.name, gold.file, gold.program], ["Card us/cards/amex/gold", "data/us/cards/amex/gold.json", "us/programs/amex-mr"]);
 });
+
+test("a program no card earns into is not watched", () => {
+  const root = fixtureRoot();
+  mkdirSync(join(root, "data/global/programs"), { recursive: true });
+  const airline = { $schema: "x", id: "global/programs/aeroplan", initial: { effective: "2024-01-01", state: { name: { en: "Aeroplan" }, links: { official: "https://www.aircanada.com/aeroplan" } }, sources: [] }, events: [] };
+  writeFileSync(join(root, "data/global/programs/aeroplan.json"), JSON.stringify(airline));
+  const ids = watchTargets(root, { render: [] }).map((t) => t.id);
+  assert.deepEqual(ids, ["us/cards/amex/gold", "us/cards/amex/gold", "us/programs/amex-mr"]);
+});
