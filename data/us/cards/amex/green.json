@@ -117,10 +117,7 @@
           }
         }
       ],
-      "effective": {
-        "not_after": "2023-06-15",
-        "not_before": "2020-11-03"
-      },
+      "effective": "2023-05-18",
       "key": "2023-06-offers-public",
       "note": "First shown in the Wayback snapshot of 20220226073323; the snapshot of 20220125105648 still showed the previous value.",
       "sources": [
@@ -131,6 +128,14 @@
           "quote": "Earn 60,000 Membership Rewards ® Points",
           "type": "primary",
           "url": "https://www.americanexpress.com/us/credit-cards/card/green/"
+        },
+        {
+          "accessed": "2026-12-02",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://awardwallet.com/credit-cards/amex-credit-card-offer-history/"
         }
       ]
     },
@@ -183,10 +188,7 @@
           }
         }
       ],
-      "effective": {
-        "not_after": "2023-12-05",
-        "not_before": "2023-06-17"
-      },
+      "effective": "2023-08-24",
       "key": "2023-12-offers-public",
       "note": "First shown in the Wayback snapshot of 20230912224139; the snapshot of 20230812013815 still showed the previous value.",
       "sources": [
@@ -197,6 +199,140 @@
           "quote": "Earn 40,000 Membership Rewards ® Points after you spend $3,000 in eligible purchases on your American Express ® Green Card within the first 6 months of Card Membership.",
           "type": "primary",
           "url": "https://www.americanexpress.com/us/credit-cards/card/green/"
+        },
+        {
+          "accessed": "2026-12-02",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://awardwallet.com/credit-cards/amex-credit-card-offer-history/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 6,
+                "rewards": [
+                  {
+                    "points": 40000,
+                    "program": "us/programs/amex-mr",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 300000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 6,
+                "rewards": [
+                  {
+                    "points": 60000,
+                    "program": "us/programs/amex-mr",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 300000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": "2025-09-26",
+      "key": "2025-09-offers-public",
+      "note": "From a lead; no primary source confirms it yet.",
+      "sources": [
+        {
+          "accessed": "2026-12-02",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://awardwallet.com/credit-cards/amex-credit-card-offer-history/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 6,
+                "rewards": [
+                  {
+                    "points": 60000,
+                    "program": "us/programs/amex-mr",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 300000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 6,
+                "rewards": [
+                  {
+                    "points": 40000,
+                    "program": "us/programs/amex-mr",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 300000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": "2025-10-10",
+      "key": "2025-10-offers-public",
+      "note": "From a lead; no primary source confirms it yet.",
+      "sources": [
+        {
+          "accessed": "2026-12-02",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://awardwallet.com/credit-cards/amex-credit-card-offer-history/"
         }
       ]
     }
