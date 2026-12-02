@@ -21,6 +21,7 @@
     "leads": "tsx scripts/leads.ts",
     "eval:leads": "tsx scripts/eval-leads.ts",
     "watch:access": "tsx scripts/watch-access.ts",
+    "watch:feeds": "tsx scripts/watch-feeds.ts",
     "watch:pages": "tsx scripts/watch-pages.ts"
   },
   "devDependencies": {
