@@ -20,7 +20,8 @@
     "costs": "tsx scripts/costs.ts",
     "leads": "tsx scripts/leads.ts",
     "eval:leads": "tsx scripts/eval-leads.ts",
-    "watch:access": "tsx scripts/watch-access.ts"
+    "watch:access": "tsx scripts/watch-access.ts",
+    "watch:pages": "tsx scripts/watch-pages.ts"
   },
   "devDependencies": {
     "@anthropic-ai/sdk": "^1.14.0",
