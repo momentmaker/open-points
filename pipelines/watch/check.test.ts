@@ -2,9 +2,10 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import type { Timeline } from "../../src/replay.js";
 import { BudgetExceededError } from "../extract/budget.js";
+import { formatJson } from "../../src/canonical.js";
 import { blobKey } from "./blob.js";
 import { checkPage, runPages } from "./check.js";
-import { CARD, deps, extraction, OLD_PAGE, NEW_PAGE, PROGRAM, RULES, seen } from "./fixtures.js";
+import { CARD, deps, earnRate, extraction, OLD_PAGE, NEW_PAGE, PROGRAM, RULES, seen, TIMELINE_WITH_EARN } from "./fixtures.js";
 import type { LiveRead } from "./live.js";
 import { hashText, normalizePage } from "./normalize.js";
 import { ScriptedTriage } from "./triage.js";
@@ -144,4 +145,53 @@ test("a card not verified for more than 14 days gets a stale issue, closed once 
   const ok = { ...d, pages: { read: async (): Promise<LiveRead> => ({ ok: true, text: OLD_PAGE }) }, today: "2026-12-14" };
   await runPages([CARD], ok, config, () => 0);
   assert.equal(d.forge.issues.find((i) => i.title === "Stale: us/cards/amex/gold")?.open, false);
+});
+
+const earnDeps = (earn: ReturnType<typeof earnRate>[], fee = 32500) => deps({ readMain: () => formatJson(TIMELINE_WITH_EARN), extracted: extraction(fee, true, earn) });
+const withoutDining = [earnRate("other", 1)];
+const withDining = [earnRate("dining", 4), earnRate("other", 1)];
+const nextWeek = (d: ReturnType<typeof deps>, over: object) => ({ ...d, today: "2026-12-14", triage: new ScriptedTriage([{ verdict: "substantive", reason: "earn section changed" }]), ...over });
+
+test("an earn rate missing once is held back, not removed", async () => {
+  const d = earnDeps(withoutDining);
+  await seen(d, OLD_PAGE);
+  const before = d.status.pages[CARD.url].hash;
+  assert.equal(await checkPage(CARD, d), "verified");
+  assert.equal(d.forge.prs.size, 0);
+  assert.deepEqual(d.status.pages[CARD.url].pendingRemovals, ["/earn/dining"]);
+  assert.equal(d.status.pages[CARD.url].hash, before);
+  assert.equal(d.status.lastVerified[CARD.id], "2026-12-07");
+});
+
+test("an earn rate missing on two checks in a row is removed in a PR", async () => {
+  const d = earnDeps(withoutDining);
+  await seen(d, OLD_PAGE);
+  await checkPage(CARD, d);
+  assert.equal(await checkPage(CARD, nextWeek(d, {})), "changed");
+  const timeline = JSON.parse(d.forge.prs.get("watch/us-cards-amex-gold")?.content ?? "{}") as Timeline;
+  assert.deepEqual(timeline.events.map((e) => e.changes[0].path), ["/earn/dining"]);
+  assert.equal(timeline.events[0].changes[0].op, "remove");
+  assert.equal(d.status.pages[CARD.url].hash, hashText(normalizePage(NEW_PAGE, "www.americanexpress.com", RULES)));
+  assert.equal(d.status.pages[CARD.url].pendingRemovals, undefined);
+});
+
+test("a held-back rate that reappears is cleared", async () => {
+  const d = earnDeps(withoutDining);
+  await seen(d, OLD_PAGE);
+  await checkPage(CARD, d);
+  const back = nextWeek(d, { extractor: { extract: async () => extraction(32500, true, withDining) } });
+  assert.equal(await checkPage(CARD, back), "verified");
+  assert.equal(d.forge.prs.size, 0);
+  assert.equal(d.status.pages[CARD.url].pendingRemovals, undefined);
+});
+
+test("other changes in the same check still open a PR", async () => {
+  const d = earnDeps(withoutDining, 35000);
+  await seen(d, OLD_PAGE);
+  const before = d.status.pages[CARD.url].hash;
+  assert.equal(await checkPage(CARD, d), "changed");
+  const timeline = JSON.parse(d.forge.prs.get("watch/us-cards-amex-gold")?.content ?? "{}") as Timeline;
+  assert.deepEqual(timeline.events.map((e) => e.changes[0].path), ["/annual_fee"]);
+  assert.deepEqual(d.status.pages[CARD.url].pendingRemovals, ["/earn/dining"]);
+  assert.equal(d.status.pages[CARD.url].hash, before);
 });

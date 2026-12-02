@@ -10,6 +10,7 @@ export interface PageStatus {
   saved: string | null;
   failing: boolean;
   okStreak: number;
+  pendingRemovals?: string[];
 }
 
 export interface StatusData {

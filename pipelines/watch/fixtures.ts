@@ -47,7 +47,16 @@ export function GOLD_STATE(): Record<string, unknown> {
   };
 }
 
-export function extraction(amount: number | null, isCard = true): ExtractionResult {
+export const earnRate = (category: string, points: number) => ({ label: `${points}X at ${category}`, category, points, per_amount_minor: 100, currency: "USD", channel: "any", rotating: false, auto_top_category: false, cap: null, quote: `${points}X at ${category}` });
+
+export const earnState = (category: string, points: number) => ({ label: `${points}X at ${category}`, category, points, per: { amount: 100, currency: "USD" }, rounding: null, cap: null, channel: "any", rotating: false, auto_top_category: false });
+
+export const TIMELINE_WITH_EARN: Timeline = {
+  ...TIMELINE,
+  initial: { ...TIMELINE.initial, state: { ...GOLD_STATE(), earn: { dining: earnState("dining", 4), other: earnState("other", 1) } } },
+};
+
+export function extraction(amount: number | null, isCard = true, earn: ReturnType<typeof earnRate>[] = []): ExtractionResult {
   const field = (value: unknown, quote: string | null) => ({ value, quote });
   const annualFee = amount === null ? null : { amount_minor: amount, currency: "USD", first_year_waived: false };
   return {
@@ -58,7 +67,7 @@ export function extraction(amount: number | null, isCard = true): ExtractionResu
       annual_fee: field(annualFee, amount === null ? null : `Annual Fee $${amount / 100}`),
       fx_fee_bps: field(null, null),
       public_offer: field(null, null),
-      earn: [],
+      earn,
     },
     dropped: [],
     rejected: [],

@@ -97,14 +97,29 @@ async function compareWithData(
   text: string,
   deps: PageDeps,
   ctx: { reason: string; diff: LineDiff | null; archiveUrl: string | null; lastChecked: string | null },
-): Promise<"verified" | "changed"> {
+): Promise<{ outcome: "verified" | "changed"; removalsPending: boolean }> {
   const timeline = await currentTimeline(target, deps);
   const state = replay(timeline, "new").state as Record<string, unknown>;
   const { extracted } = await deps.extractor.extract(text, { cardName: target.name, pageUrl: target.url, snapshotDate: deps.today, categories: deps.categories });
   if (!extracted.is_card_page) throw new PageProblem("the page doesn't look like this card's page; the site may have served something else");
   const facts = toCardFacts(extracted, target.program ?? "");
-  const changes = diffState(state, trackedValues(facts), facts.earn !== undefined);
-  if (changes.length === 0) return "verified";
+  const page = pageStatus(deps.status, target.url);
+  const confirmed = new Set(page.pendingRemovals ?? []);
+  const seenMissing: string[] = [];
+  const changes = diffState(state, trackedValues(facts), facts.earn !== undefined).filter((change) => {
+    if (change.op !== "remove" || !change.path.startsWith("/earn/")) return true;
+    seenMissing.push(change.path);
+    return confirmed.has(change.path);
+  });
+  const pending = seenMissing.filter((path) => !confirmed.has(path));
+  if (pending.length > 0) {
+    page.pendingRemovals = pending;
+    deps.log(`${target.id}: holding back earn removals until the next check: ${pending.join(", ")}`);
+  } else {
+    delete page.pendingRemovals;
+  }
+  const removalsPending = pending.length > 0;
+  if (changes.length === 0) return { outcome: "verified", removalsPending };
   const baseline = ctx.lastChecked === null;
   const lastChecked = ctx.lastChecked ?? lastRecordedDate(timeline);
   const updated = watchEvents(timeline, changes, { url: target.url, archiveUrl: ctx.archiveUrl, quotes: factQuotes(extracted), lastChecked, today: deps.today, firstCheck: baseline });
@@ -118,7 +133,7 @@ async function compareWithData(
     body: prBody(target, { ...ctx, lastChecked, baseline, today: deps.today, changes: changes.map(describeChange) }),
   });
   deps.log(`${target.id}: change → ${url}`);
-  return "changed";
+  return { outcome: "changed", removalsPending };
 }
 
 function markOk(target: WatchTarget, deps: PageDeps): Promise<boolean> | null {
@@ -161,7 +176,11 @@ export async function checkPage(target: WatchTarget, deps: PageDeps): Promise<Pa
       if (target.kind === "card") {
         const archiveUrl = await deps.save(target.url);
         page.saved = archiveUrl ? deps.today : page.saved;
-        await compareWithData(target, read.text, deps, { reason: "first check by the watcher", diff: null, archiveUrl, lastChecked: null });
+        const { removalsPending } = await compareWithData(target, read.text, deps, { reason: "first check by the watcher", diff: null, archiveUrl, lastChecked: null });
+        if (removalsPending) {
+          await markOk(target, deps);
+          return "baseline";
+        }
       }
       await store();
       await markOk(target, deps);
@@ -174,15 +193,16 @@ export async function checkPage(target: WatchTarget, deps: PageDeps): Promise<Pa
     const archiveUrl = await deps.save(target.url);
     page.saved = archiveUrl ? deps.today : page.saved;
     let outcome: PageOutcome;
+    let removalsPending = false;
     if (verdict.verdict === "cosmetic") {
       outcome = "cosmetic";
     } else if (target.kind === "program") {
       await upsertIssue(deps.forge, programTitle(target.id), [`${deps.today}: ${verdict.reason}`, "", "```diff", diffExcerpt(diff), "```"].join("\n"));
       outcome = "program-change";
     } else {
-      outcome = await compareWithData(target, read.text, deps, { reason: verdict.reason, diff, archiveUrl, lastChecked });
+      ({ outcome, removalsPending } = await compareWithData(target, read.text, deps, { reason: verdict.reason, diff, archiveUrl, lastChecked }));
     }
-    await store();
+    if (!removalsPending) await store();
     await markOk(target, deps);
     return outcome;
   } catch (error) {
