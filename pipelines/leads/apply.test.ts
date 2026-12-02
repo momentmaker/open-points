@@ -112,7 +112,8 @@ test("a gap lead adds a new-applicant event when its old value matches the repla
   const gap = lead({ path: "/fx_fee_bps", date: "2022-03-01", from: value({ bps: 300 }), to: value({ bps: 0 }) });
   const base = timeline();
   (base.initial.state as Record<string, unknown>).fx_fee_bps = 300;
-  const { outcomes, timeline: out } = applyLeads(base, [gap], OPTS);
+  const back = lead({ path: "/fx_fee_bps", date: "2023-03-01", from: value({ bps: 0 }), to: value({ bps: 300 }), source_url: "https://blog.test/back" });
+  const { outcomes, timeline: out } = applyLeads(base, [gap, back], OPTS);
   assert.equal(outcomes[0].result, "added");
   assert.ok(out.events.some((e) => e.key === "2022-03-fx-fee-bps"));
 });
@@ -207,4 +208,31 @@ test("a month-precision event narrows to a day when a dated lead arrives", () =>
 test("an added event needs its value and date close together on the page", () => {
   const far = { ...lead({ audience: "existing", date: "2026-01-02", source_url: "https://far.test/x" }), near: false };
   assert.equal(applyLeads(timeline(), [far], OPTS).outcomes[0].result, "conflicting");
+});
+
+const withOfferRound = (): Timeline => {
+  const base = withOffer();
+  const sources = base.events[0].sources;
+  base.events.push(
+    { key: "2022-02-offers-public", announced: null, effective: { not_before: "2022-01-10", not_after: "2022-02-20" }, audience: "new", changes: [{ op: "set", path: "/offers/public", from: OFFER(75000), to: OFFER(100000) }], sources, note: null },
+    { key: "2022-06-offers-public", announced: null, effective: { not_before: "2022-05-10", not_after: "2022-06-20" }, audience: "new", changes: [{ op: "set", path: "/offers/public", from: OFFER(100000), to: OFFER(75000) }], sources, note: null },
+  );
+  return base;
+};
+
+test("a repeat of an archived change years later is a new change, not the archived one", () => {
+  const { outcomes } = applyLeads(withOfferRound(), [offerLead("2022-06-01", 100000, 75000), offerLead("2024-03-01", 75000, 100000), offerLead("2024-06-01", 100000, 75000)], OPTS);
+  assert.deepEqual(outcomes.map((o) => o.result), ["narrowed", "added", "added"]);
+});
+
+test("leads apply in date order whatever order they arrive in", () => {
+  const { outcomes } = applyLeads(withOffer(), [offerLead("2022-04-15", 200000, 75000), offerLead("2022-01-15", 75000, 200000)], OPTS);
+  assert.deepEqual(outcomes.map((o) => o.result), ["added", "added"]);
+});
+
+test("a temporary offer whose ending lead is rejected is rolled back too", () => {
+  const ender = { ...offerLead("2022-04-15", 200000, 75000), near: false };
+  const { outcomes, timeline: out } = applyLeads(withOffer(), [offerLead("2022-01-15", 75000, 200000), ender], OPTS);
+  assert.deepEqual(outcomes.map((o) => o.result), ["conflicting", "conflicting"]);
+  assert.equal(out.events.filter((e) => e.changes[0].path === "/offers/public").length, 0);
 });
