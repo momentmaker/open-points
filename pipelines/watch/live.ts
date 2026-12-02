@@ -1,5 +1,6 @@
 import type { Fetcher } from "../fetch/http.js";
 import { htmlToText, looksBlank } from "../text/text.js";
+import { stripChrome } from "./normalize.js";
 import type { WatchTarget } from "./targets.js";
 
 export type LiveRead = { ok: true; text: string } | { ok: false; reason: string };
@@ -38,7 +39,7 @@ export class LivePageReader implements LivePages {
         return { ok: false, reason: `fetch failed: ${(error as Error).message}` };
       }
     }
-    const text = htmlToText(html);
+    const text = htmlToText(stripChrome(html));
     if (looksChallenged(text)) return { ok: false, reason: "blocked: the site served a bot challenge" };
     if (looksBlank(text)) return { ok: false, reason: "blank page" };
     return { ok: true, text };

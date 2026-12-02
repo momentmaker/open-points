@@ -45,3 +45,9 @@ test("a network error is a failed read", async () => {
   const broken = { get: async (): Promise<CachedResponse> => { throw new Error("fetch failed"); } };
   assert.deepEqual(await new LivePageReader(broken, renderer("")).read(target(false)), { ok: false, reason: "fetch failed: fetch failed" });
 });
+
+test("navigation and footer text are not part of the page text", async () => {
+  const html = `<nav>Personal Business Sign in</nav>${LONG}<footer>Terms apply</footer>`;
+  const read = await new LivePageReader(fetcher(200, html), renderer("")).read(target(false));
+  assert.equal(read.ok && !read.text.includes("Sign in") && !read.text.includes("Terms apply"), true);
+});
