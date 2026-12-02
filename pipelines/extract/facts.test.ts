@@ -21,6 +21,8 @@ test("extracted values become card-state fragments in the dataset's shape", () =
     per: { amount: 100, currency: "USD" },
     rounding: null,
     cap: null,
+    min_transaction: null,
+    cap_group: null,
     channel: "any",
     rotating: false,
     auto_top_category: false,
@@ -87,4 +89,37 @@ test("a points program written where a currency belongs falls back to the market
   assert.equal(facts.earn?.dining.per.currency, "USD");
   assert.equal(facts.offers?.public.tiers[0].spend.currency, "USD");
   assert.equal(toCardFacts(extraction, PROGRAM, "JPY").earn?.dining.per.currency, "JPY");
+});
+
+test("a minimum purchase and cap group are carried into the rate", () => {
+  const extraction = sampleExtraction();
+  extraction.earn = [{ ...extraction.earn[0], category: "other", min_transaction_minor: 500000, cap_group: "bonus-2x" }];
+  const rate = toCardFacts(extraction, PROGRAM).earn?.["large-purchases"];
+  assert.deepEqual(rate?.min_transaction, { amount: 500000, currency: "USD" });
+  assert.equal(rate?.cap_group, "bonus-2x");
+});
+
+test("a messy cap group is turned into a slug", () => {
+  const extraction = sampleExtraction();
+  extraction.earn = [{ ...extraction.earn[0], cap_group: " Bonus 2X " }];
+  assert.equal(toCardFacts(extraction, PROGRAM).earn?.dining.cap_group, "bonus-2x");
+});
+
+test("a cap group with no usable characters is null", () => {
+  const extraction = sampleExtraction();
+  extraction.earn = [{ ...extraction.earn[0], cap_group: "  " }];
+  assert.equal(toCardFacts(extraction, PROGRAM).earn?.dining.cap_group, null);
+});
+
+test("a rate with a minimum purchase gets its own key", () => {
+  assert.equal(earnKey("other", "any", 500000), "large-purchases");
+  assert.equal(earnKey("dining", "any", 2500000), "dining-min-25000");
+  assert.equal(earnKey("dining", "portal", 2500000), "dining-min-25000-portal");
+});
+
+test("the same category with and without a minimum purchase are two rates", () => {
+  const extraction = sampleExtraction();
+  const base = extraction.earn[0];
+  extraction.earn = [base, { ...base, points: 5, min_transaction_minor: 1000000 }];
+  assert.deepEqual(Object.keys(toCardFacts(extraction, PROGRAM).earn ?? {}).sort(), ["dining", "dining-min-10000"]);
 });

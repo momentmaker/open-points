@@ -4,7 +4,7 @@ import type { Timeline } from "../../src/replay.js";
 import { createSchemaValidator } from "../../src/schema.js";
 import { assembleTimeline, checkTimeline, type BackfillTarget, type DatedChange } from "../backfill/assemble.js";
 import { fee, obs, rate, snap } from "../backfill/fixtures.js";
-import { applyLeads } from "./apply.js";
+import { applyLeads, toStateValue } from "./apply.js";
 import type { Lead } from "./types.js";
 
 const TARGET: BackfillTarget = {
@@ -194,7 +194,7 @@ test("an existing-cardholder earn rate copies the new-applicant rate it matches"
   base.events.push({ key: "2025-06-earn-flights", announced: null, effective: "2025-06-23", audience: "new", changes: [{ op: "add", path: "/earn/flights", to: direct }], sources: base.events[0].sources, note: null });
   const earnLead = lead({ path: "/earn/flights", audience: "existing", date: "2025-10-26", from: null, to: value({ points: 4 }), source_url: "https://press.test/x" });
   const { outcomes, timeline: out } = applyLeads(base, [earnLead], OPTS);
-  assert.equal(outcomes[0].result, "added");
+  assert.equal(outcomes[0].result, "added", outcomes[0].detail);
   assert.deepEqual(out.events.find((e) => e.audience === "existing")?.changes[0], { op: "add", path: "/earn/flights", to: direct });
 });
 
@@ -235,4 +235,17 @@ test("a temporary offer whose ending lead is rejected is rolled back too", () =>
   const { outcomes, timeline: out } = applyLeads(withOffer(), [offerLead("2022-01-15", 75000, 200000), ender], OPTS);
   assert.deepEqual(outcomes.map((o) => o.result), ["conflicting", "conflicting"]);
   assert.equal(out.events.filter((e) => e.changes[0].path === "/offers/public").length, 0);
+});
+
+test("an earn rate built from scratch records no minimum purchase and no shared cap", () => {
+  const rateFromScratch = toStateValue(undefined, value({ points: 4 }), "/earn/flights", "us/programs/amex-mr") as Record<string, unknown>;
+  assert.equal(rateFromScratch.min_transaction, null);
+  assert.equal(rateFromScratch.cap_group, null);
+});
+
+test("a copied earn rate keeps the minimum purchase and cap group of the rate it copies", () => {
+  const base = { ...rate("flights", 4), min_transaction: { amount: 500000, currency: "USD" }, cap_group: "bonus-2x" };
+  const copied = toStateValue(base, value({ points: 5 }), "/earn/flights", "us/programs/amex-mr") as Record<string, unknown>;
+  assert.deepEqual(copied.min_transaction, { amount: 500000, currency: "USD" });
+  assert.equal(copied.cap_group, "bonus-2x");
 });

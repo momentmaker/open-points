@@ -38,6 +38,15 @@ export function extractedCardSchema(categories: [string, ...string[]]) {
           })
           .nullable()
           .describe("The spending limit the rate applies to, or null if the page states none"),
+        min_transaction_minor: z
+          .number()
+          .int()
+          .nullable()
+          .describe("Smallest single purchase that earns this rate, in minor units: 'each purchase of $5,000 or more' is 500000; null if the page states none"),
+        cap_group: z
+          .string()
+          .nullable()
+          .describe("Give rates that share one spending cap the same short lowercase slug, e.g. 'bonus-2x'; null when the rate has its own cap or none"),
         quote: z.string(),
       }),
     ),

@@ -65,7 +65,7 @@
     },
     "earn": {
       "type": "object",
-      "required": ["label", "category", "points", "per", "rounding", "cap", "channel", "rotating", "auto_top_category"],
+      "required": ["label", "category", "points", "per", "rounding", "cap", "min_transaction", "cap_group", "channel", "rotating", "auto_top_category"],
       "properties": {
         "label": { "type": "string", "minLength": 1 },
         "category": { "$ref": "common.schema.json#/$defs/slug" },
@@ -86,6 +86,12 @@
             { "$ref": "common.schema.json#/$defs/none" },
             { "type": "null" }
           ]
+        },
+        "min_transaction": {
+          "anyOf": [{ "$ref": "common.schema.json#/$defs/money" }, { "$ref": "common.schema.json#/$defs/none" }, { "type": "null" }]
+        },
+        "cap_group": {
+          "anyOf": [{ "$ref": "common.schema.json#/$defs/slug" }, { "$ref": "common.schema.json#/$defs/none" }, { "type": "null" }]
         },
         "channel": { "enum": ["direct", "portal", "any"] },
         "rotating": { "type": "boolean" },

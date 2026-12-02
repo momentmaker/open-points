@@ -14,6 +14,12 @@
         "ja": "レンタカー"
       }
     },
+    "construction-hardware": {
+      "name": {
+        "en": "Construction materials and hardware",
+        "ja": "建築資材・金物店"
+      }
+    },
     "dining": {
       "name": {
         "en": "Dining",
@@ -24,6 +30,12 @@
       "name": {
         "en": "Drugstores",
         "ja": "ドラッグストア"
+      }
+    },
+    "electronics": {
+      "name": {
+        "en": "Electronics stores",
+        "ja": "家電量販店"
       }
     },
     "flights": {
@@ -78,6 +90,12 @@
       "name": {
         "en": "Shipping",
         "ja": "配送"
+      }
+    },
+    "software-cloud": {
+      "name": {
+        "en": "Software and cloud services",
+        "ja": "ソフトウェア・クラウドサービス"
       }
     },
     "streaming": {

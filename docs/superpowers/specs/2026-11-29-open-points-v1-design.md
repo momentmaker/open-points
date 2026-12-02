@@ -191,6 +191,8 @@ Money is always `{ "amount": <integer minor units>, "currency": "<ISO 4217>" }`,
   - `points`, plus `per` (money: the spend amount that earns those points)
   - `rounding`: `per-transaction`, `per-statement` or `null`
   - `cap`: money plus a `period` (`month`, `quarter`, `year` or `cardmember-year`), `"none"` or `null`
+  - `min_transaction`: money (the smallest single purchase that earns the rate), `"none"` or `null`
+  - `cap_group`: a slug shared by rates that draw on one cap, `"none"` or `null`
   - `channel`: `direct`, `portal` or `any`
   - `rotating`: boolean
   - `auto_top_category`: boolean

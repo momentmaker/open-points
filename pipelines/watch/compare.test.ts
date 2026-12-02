@@ -4,7 +4,7 @@ import type { Timeline } from "../../src/replay.js";
 import { diffState, watchEvents } from "./compare.js";
 
 const fee = (amount: number) => ({ amount, currency: "USD", tax_included: null, first_year_waived: false, waiver_condition: null });
-const rate = (points: number, label = `${points}x`) => ({ label, category: "dining", points, per: { amount: 100, currency: "USD" }, rounding: null, cap: null, channel: "any", rotating: false, auto_top_category: false });
+const rate = (points: number, label = `${points}x`) => ({ label, category: "dining", points, per: { amount: 100, currency: "USD" }, rounding: null, cap: null, min_transaction: null, cap_group: null, channel: "any", rotating: false, auto_top_category: false });
 const STATE = { network: "amex", annual_fee: fee(32500), fx_fee_bps: 0, earn: { dining: rate(4) }, offers: { public: { tiers: [] } } };
 
 test("an unchanged page produces no changes", () => {

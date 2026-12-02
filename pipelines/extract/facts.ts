@@ -9,6 +9,8 @@ export interface EarnState {
   per: Money;
   rounding: null;
   cap: { amount: Money; period: string } | null;
+  min_transaction: Money | null;
+  cap_group: string | null;
   channel: string;
   rotating: boolean;
   auto_top_category: boolean;
@@ -29,8 +31,15 @@ export interface CardFacts {
   offers?: { public: OfferState };
 }
 
-export function earnKey(category: string, channel: string): string {
-  return channel === "portal" ? `${category}-portal` : category;
+export function earnKey(category: string, channel: string, minTransactionMinor?: number | null): string {
+  let key = category;
+  if (minTransactionMinor) key = category === "other" ? "large-purchases" : `${category}-min-${minTransactionMinor / 100}`;
+  return channel === "portal" ? `${key}-portal` : key;
+}
+
+function toSlug(text: string | null): string | null {
+  const slug = (text ?? "").trim().toLowerCase().replace(/[^a-z0-9-]+/g, "-").replace(/^-+|-+$/g, "");
+  return slug === "" ? null : slug;
 }
 
 export function isTrackedRate(rate: { category: string; rotating: boolean }): boolean {
@@ -58,7 +67,7 @@ export function toCardFacts(e: ExtractedCard, programId: string, marketCurrency 
   if (rates.length > 0) {
     const earn: Record<string, EarnState> = {};
     for (const rate of rates) {
-      const key = earnKey(rate.category, rate.channel);
+      const key = earnKey(rate.category, rate.channel, rate.min_transaction_minor);
       if (key in earn) continue;
       earn[key] = {
         label: rate.label,
@@ -67,6 +76,8 @@ export function toCardFacts(e: ExtractedCard, programId: string, marketCurrency 
         per: { amount: rate.per_amount_minor, currency: money(rate.currency) },
         rounding: null,
         cap: rate.cap ? { amount: { amount: rate.cap.amount_minor, currency: money(rate.currency) }, period: rate.cap.period } : null,
+        min_transaction: rate.min_transaction_minor ? { amount: rate.min_transaction_minor, currency: money(rate.currency) } : null,
+        cap_group: toSlug(rate.cap_group),
         channel: rate.channel,
         rotating: rate.rotating,
         auto_top_category: rate.auto_top_category,

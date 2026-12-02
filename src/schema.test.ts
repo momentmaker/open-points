@@ -127,3 +127,39 @@ test("an alliance must say whether its member list is complete", () => {
   delete tl(world, "global/alliances/test-alliance").initial.state.members_complete;
   assertRejected("alliance", world["global/alliances/test-alliance"]);
 });
+
+function cardWithEarn(patch: (rate: Record<string, unknown>) => void) {
+  const state = cardState();
+  patch(state.earn.dining as unknown as Record<string, unknown>);
+  return timeline("card", CARD, state);
+}
+
+test("an earn rate without min_transaction is rejected", () => {
+  assertRejected("card", cardWithEarn((rate) => delete rate.min_transaction));
+});
+
+test("an earn rate without cap_group is rejected", () => {
+  assertRejected("card", cardWithEarn((rate) => delete rate.cap_group));
+});
+
+test("an earn rate with min_transaction and cap_group validates", () => {
+  const json = cardWithEarn((rate) => {
+    rate.min_transaction = { amount: 500000, currency: "USD" };
+    rate.cap_group = "bonus-2x";
+  });
+  assert.deepEqual(validator.validateFile("card", json), []);
+});
+
+test("\"none\" and null are accepted for min_transaction and cap_group", () => {
+  for (const unrecorded of ["none", null]) {
+    const json = cardWithEarn((rate) => {
+      rate.min_transaction = unrecorded;
+      rate.cap_group = unrecorded;
+    });
+    assert.deepEqual(validator.validateFile("card", json), []);
+  }
+});
+
+test("a cap_group must be a slug", () => {
+  assertRejected("card", cardWithEarn((rate) => { rate.min_transaction = null; rate.cap_group = "Bonus 2X"; }));
+});
