@@ -5,6 +5,36 @@
   "feed_url": "https://raw.githubusercontent.com/momentmaker/open-points/main/feeds/changes.json",
   "items": [
     {
+      "id": "us/cards/amex/blue-business-plus#2026-12-offers",
+      "title": "The Blue Business Plus Credit Card from American Express: /offers changed",
+      "content_text": "The Blue Business Plus Credit Card from American Express: /offers changed",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/blue-business-plus.json",
+      "date_published": "2026-12-02T00:00:00Z",
+      "_open_points": {
+        "verified": true
+      }
+    },
+    {
+      "id": "us/cards/amex/business-gold#2026-12-offers-public",
+      "title": "American Express Business Gold Card: public welcome offer: 50,000 points after $5,000 in 3 months → 200,000 points after $15,000 in 3 months (new applicants)",
+      "content_text": "American Express Business Gold Card: public welcome offer: 50,000 points after $5,000 in 3 months → 200,000 points after $15,000 in 3 months (new applicants)",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/business-gold.json",
+      "date_published": "2026-12-02T00:00:00Z",
+      "_open_points": {
+        "verified": true
+      }
+    },
+    {
+      "id": "us/cards/capital-one/venture-x-business#2026-12-offers-public",
+      "title": "Capital One Venture X Business: public welcome offer: 150,000 points after $30,000 in 3 months → 150,000 points after $40,000 in 4 months (new applicants)",
+      "content_text": "Capital One Venture X Business: public welcome offer: 150,000 points after $30,000 in 3 months → 150,000 points after $40,000 in 4 months (new applicants)",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/capital-one/venture-x-business.json",
+      "date_published": "2026-12-02T00:00:00Z",
+      "_open_points": {
+        "verified": true
+      }
+    },
+    {
       "id": "us/cards/amex/blue-business-plus#2026-10-earn-travel-portal",
       "title": "The Blue Business Plus Credit Card from American Express: earn rate on travel booked through the issuer's travel site: new, 2x (new applicants)",
       "content_text": "The Blue Business Plus Credit Card from American Express: earn rate on travel booked through the issuer's travel site: new, 2x (new applicants)",

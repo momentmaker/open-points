@@ -2,10 +2,28 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <title>open-points changes</title>
   <id>https://github.com/momentmaker/open-points/feeds/changes</id>
-  <updated>2026-10-06T00:00:00Z</updated>
+  <updated>2026-12-02T00:00:00Z</updated>
   <link rel="alternate" href="https://github.com/momentmaker/open-points"/>
   <link rel="self" href="https://raw.githubusercontent.com/momentmaker/open-points/main/feeds/changes.atom"/>
   <author><name>open-points</name></author>
+  <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/amex/blue-business-plus#2026-12-offers</id>
+    <title>The Blue Business Plus Credit Card from American Express: /offers changed</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/blue-business-plus.json"/>
+    <updated>2026-12-02T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/amex/business-gold#2026-12-offers-public</id>
+    <title>American Express Business Gold Card: public welcome offer: 50,000 points after $5,000 in 3 months → 200,000 points after $15,000 in 3 months (new applicants)</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/business-gold.json"/>
+    <updated>2026-12-02T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/capital-one/venture-x-business#2026-12-offers-public</id>
+    <title>Capital One Venture X Business: public welcome offer: 150,000 points after $30,000 in 3 months → 150,000 points after $40,000 in 4 months (new applicants)</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/capital-one/venture-x-business.json"/>
+    <updated>2026-12-02T00:00:00Z</updated>
+  </entry>
   <entry>
     <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/amex/blue-business-plus#2026-10-earn-travel-portal</id>
     <title>The Blue Business Plus Credit Card from American Express: earn rate on travel booked through the issuer's travel site: new, 2x (new applicants)</title>
