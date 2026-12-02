@@ -538,52 +538,6 @@
           "url": "https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/american-express-business-platinum-credit-card-amex/"
         }
       ]
-    },
-    {
-      "announced": null,
-      "audience": "new",
-      "changes": [
-        {
-          "op": "add",
-          "path": "/earn/shipping",
-          "to": {
-            "auto_top_category": false,
-            "cap": {
-              "amount": {
-                "amount": 200000000,
-                "currency": "USD"
-              },
-              "period": "year"
-            },
-            "category": "shipping",
-            "channel": "any",
-            "label": "2X points on shipping providers (key business categories)",
-            "per": {
-              "amount": 100,
-              "currency": "USD"
-            },
-            "points": 2,
-            "rotating": false,
-            "rounding": null
-          }
-        }
-      ],
-      "effective": {
-        "not_after": "2026-12-02",
-        "not_before": "2026-06-02"
-      },
-      "key": "2026-12-earn-shipping",
-      "note": "Seen by the watcher's first check on 2026-12-02; our data's last recorded date before that was 2026-06-02.",
-      "sources": [
-        {
-          "accessed": "2026-12-02",
-          "archive_url": null,
-          "kind": "official-page",
-          "quote": "Earn 2X on up to $2 million of these purchases per calendar year.",
-          "type": "primary",
-          "url": "https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/american-express-business-platinum-credit-card-amex/"
-        }
-      ]
     }
   ],
   "initial": {
