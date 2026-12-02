@@ -70,7 +70,7 @@
     },
     {
       "announced": null,
-      "audience": "new",
+      "audience": "existing",
       "changes": [
         {
           "op": "add",
@@ -91,26 +91,23 @@
           }
         }
       ],
-      "effective": {
-        "not_after": "2020-09-20",
-        "not_before": "2020-09-01"
-      },
-      "key": "2020-09-earn-dining",
-      "note": "First shown in the Wayback snapshot of 20200920193545; the snapshot of 20200901064324 still showed the previous value.",
+      "effective": "2020-09-13",
+      "key": "2020-09-earn-dining-existing",
+      "note": "From a lead; no primary source confirms it yet.",
       "sources": [
         {
-          "accessed": "2026-11-30",
-          "archive_url": "https://web.archive.org/web/20200920193545/https://creditcards.chase.com/cash-back-credit-cards/freedom/unlimited",
-          "kind": "official-page",
-          "quote": "Earn 3% on dining at restaurants, including takeout and eligible delivery services.",
-          "type": "primary",
-          "url": "https://creditcards.chase.com/cash-back-credit-cards/freedom/unlimited"
+          "accessed": "2026-12-02",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://frequentmiler.com/chase-freedom-unlimited-to-get-new-bonus-categories-on-9-13-20/"
         }
       ]
     },
     {
       "announced": null,
-      "audience": "new",
+      "audience": "existing",
       "changes": [
         {
           "op": "add",
@@ -131,20 +128,54 @@
           }
         }
       ],
-      "effective": {
-        "not_after": "2020-09-20",
-        "not_before": "2020-09-01"
-      },
-      "key": "2020-09-earn-drugstores",
-      "note": "First shown in the Wayback snapshot of 20200920193545; the snapshot of 20200901064324 still showed the previous value.",
+      "effective": "2020-09-13",
+      "key": "2020-09-earn-drugstores-existing",
+      "note": "From a lead; no primary source confirms it yet.",
       "sources": [
         {
-          "accessed": "2026-11-30",
-          "archive_url": "https://web.archive.org/web/20200920193545/https://creditcards.chase.com/cash-back-credit-cards/freedom/unlimited",
-          "kind": "official-page",
-          "quote": "Earn 3% on drugstore purchases.",
-          "type": "primary",
-          "url": "https://creditcards.chase.com/cash-back-credit-cards/freedom/unlimited"
+          "accessed": "2026-12-02",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://frequentmiler.com/chase-freedom-unlimited-to-get-new-bonus-categories-on-9-13-20/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "existing",
+      "changes": [
+        {
+          "op": "add",
+          "path": "/earn/travel-portal",
+          "to": {
+            "auto_top_category": false,
+            "cap": null,
+            "category": "travel",
+            "channel": "portal",
+            "label": "5% on travel purchased through Chase Ultimate Rewards",
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 5,
+            "rotating": false,
+            "rounding": null
+          }
+        }
+      ],
+      "effective": "2020-09-13",
+      "key": "2020-09-earn-travel-portal-existing",
+      "note": "From a lead; no primary source confirms it yet.",
+      "sources": [
+        {
+          "accessed": "2026-12-02",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://frequentmiler.com/chase-freedom-unlimited-to-get-new-bonus-categories-on-9-13-20/"
         }
       ]
     },
@@ -171,10 +202,7 @@
           }
         }
       ],
-      "effective": {
-        "not_after": "2020-09-20",
-        "not_before": "2020-09-01"
-      },
+      "effective": "2020-09-15",
       "key": "2020-09-earn-travel-portal",
       "note": "First shown in the Wayback snapshot of 20200920193545; the snapshot of 20200901064324 still showed the previous value.",
       "sources": [
@@ -185,6 +213,104 @@
           "quote": "Earn 5% on travel purchased through Chase Ultimate Rewards.",
           "type": "primary",
           "url": "https://creditcards.chase.com/cash-back-credit-cards/freedom/unlimited"
+        },
+        {
+          "accessed": "2026-12-02",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://investor.mastercard.com/investor-news/investor-news-details/2020/Introducing-New-Chase-Freedom-Flex-Credit-Card-and-More-Cash-Back-Opportunities-for-Freedom-Unlimited-Cardmembers/default.aspx"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "op": "add",
+          "path": "/earn/drugstores",
+          "to": {
+            "auto_top_category": false,
+            "cap": null,
+            "category": "drugstores",
+            "channel": "any",
+            "label": "3% on drugstore purchases",
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 3,
+            "rotating": false,
+            "rounding": null
+          }
+        }
+      ],
+      "effective": "2020-09-15",
+      "key": "2020-09-earn-drugstores",
+      "note": "First shown in the Wayback snapshot of 20200920193545; the snapshot of 20200901064324 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-11-30",
+          "archive_url": "https://web.archive.org/web/20200920193545/https://creditcards.chase.com/cash-back-credit-cards/freedom/unlimited",
+          "kind": "official-page",
+          "quote": "Earn 3% on drugstore purchases.",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/cash-back-credit-cards/freedom/unlimited"
+        },
+        {
+          "accessed": "2026-12-02",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://investor.mastercard.com/investor-news/investor-news-details/2020/Introducing-New-Chase-Freedom-Flex-Credit-Card-and-More-Cash-Back-Opportunities-for-Freedom-Unlimited-Cardmembers/default.aspx"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "op": "add",
+          "path": "/earn/dining",
+          "to": {
+            "auto_top_category": false,
+            "cap": null,
+            "category": "dining",
+            "channel": "any",
+            "label": "3% on dining at restaurants, including takeout and eligible delivery services",
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 3,
+            "rotating": false,
+            "rounding": null
+          }
+        }
+      ],
+      "effective": "2020-09-15",
+      "key": "2020-09-earn-dining",
+      "note": "First shown in the Wayback snapshot of 20200920193545; the snapshot of 20200901064324 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-11-30",
+          "archive_url": "https://web.archive.org/web/20200920193545/https://creditcards.chase.com/cash-back-credit-cards/freedom/unlimited",
+          "kind": "official-page",
+          "quote": "Earn 3% on dining at restaurants, including takeout and eligible delivery services.",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/cash-back-credit-cards/freedom/unlimited"
+        },
+        {
+          "accessed": "2026-12-02",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://investor.mastercard.com/investor-news/investor-news-details/2020/Introducing-New-Chase-Freedom-Flex-Credit-Card-and-More-Cash-Back-Opportunities-for-Freedom-Unlimited-Cardmembers/default.aspx"
         }
       ]
     }
