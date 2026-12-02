@@ -19,6 +19,12 @@
     <updated>2026-12-02T00:00:00Z</updated>
   </entry>
   <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/amex/business-platinum#2026-12-offers-public</id>
+    <title>The Business Platinum Card from American Express: public welcome offer: 100,000 points after $15,000 in 3 months → 300,000 points after $20,000 in 3 months (new applicants)</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/business-platinum.json"/>
+    <updated>2026-12-02T00:00:00Z</updated>
+  </entry>
+  <entry>
     <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/capital-one/venture-x-business#2026-12-offers-public</id>
     <title>Capital One Venture X Business: public welcome offer: 150,000 points after $30,000 in 3 months → 150,000 points after $40,000 in 4 months (new applicants)</title>
     <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/capital-one/venture-x-business.json"/>
