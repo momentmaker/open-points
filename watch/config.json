@@ -1,0 +1,7 @@
+{
+  "monthly_cap_usd": 30,
+  "pages_run_usd": 10,
+  "feeds_run_usd": 3,
+  "stale_days": 14,
+  "feeds_seen_days": 90
+}
