@@ -337,46 +337,6 @@
       "audience": "new",
       "changes": [
         {
-          "from": {
-            "amount": 25000,
-            "currency": "USD",
-            "first_year_waived": false,
-            "tax_included": null,
-            "waiver_condition": null
-          },
-          "op": "set",
-          "path": "/annual_fee",
-          "to": {
-            "amount": 32500,
-            "currency": "USD",
-            "first_year_waived": false,
-            "tax_included": null,
-            "waiver_condition": null
-          }
-        }
-      ],
-      "effective": {
-        "not_after": "2024-09-03",
-        "not_before": "2024-06-18"
-      },
-      "key": "2024-09-annual-fee",
-      "note": "First shown in the Wayback snapshot of 20240801232252; the snapshot of 20240726180358 still showed the previous value.",
-      "sources": [
-        {
-          "accessed": "2026-12-01",
-          "archive_url": "https://web.archive.org/web/20240801232252/https://www.americanexpress.com/us/credit-cards/card/gold-card/",
-          "kind": "official-page",
-          "quote": "Annual Fee: $325",
-          "type": "primary",
-          "url": "https://www.americanexpress.com/us/credit-cards/card/gold-card/"
-        }
-      ]
-    },
-    {
-      "announced": null,
-      "audience": "new",
-      "changes": [
-        {
           "op": "add",
           "path": "/earn/hotels-portal",
           "to": {
@@ -395,10 +355,7 @@
           }
         }
       ],
-      "effective": {
-        "not_after": "2024-08-05",
-        "not_before": "2024-06-19"
-      },
+      "effective": "2024-07-25",
       "key": "2024-08-earn-hotels-portal",
       "note": "First shown in the Wayback snapshot of 20240726180358; the snapshot of 20240721164137 still showed the previous value.",
       "sources": [
@@ -409,6 +366,96 @@
           "quote": "2X Points On Prepaid Hotels",
           "type": "primary",
           "url": "https://www.americanexpress.com/us/credit-cards/card/gold-card/"
+        },
+        {
+          "accessed": "2026-12-02",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://www.webwire.com/ViewPressRel.asp?aId=324706"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "amount": 25000,
+            "currency": "USD",
+            "first_year_waived": false,
+            "tax_included": null,
+            "waiver_condition": null
+          },
+          "op": "set",
+          "path": "/annual_fee",
+          "to": {
+            "amount": 32500,
+            "currency": "USD",
+            "first_year_waived": false,
+            "tax_included": null,
+            "waiver_condition": null
+          }
+        }
+      ],
+      "effective": "2024-07-25",
+      "key": "2024-09-annual-fee",
+      "note": "First shown in the Wayback snapshot of 20240801232252; the snapshot of 20240726180358 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-01",
+          "archive_url": "https://web.archive.org/web/20240801232252/https://www.americanexpress.com/us/credit-cards/card/gold-card/",
+          "kind": "official-page",
+          "quote": "Annual Fee: $325",
+          "type": "primary",
+          "url": "https://www.americanexpress.com/us/credit-cards/card/gold-card/"
+        },
+        {
+          "accessed": "2026-12-02",
+          "archive_url": null,
+          "kind": "press-release",
+          "quote": "Starting July 25, the Gold Card fee will increase to $325 (from $250).",
+          "type": "primary",
+          "url": "https://www.webwire.com/ViewPressRel.asp?aId=324706"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "existing",
+      "changes": [
+        {
+          "from": {
+            "amount": 25000,
+            "currency": "USD",
+            "first_year_waived": false,
+            "tax_included": null,
+            "waiver_condition": null
+          },
+          "op": "set",
+          "path": "/annual_fee",
+          "to": {
+            "amount": 32500,
+            "currency": "USD",
+            "first_year_waived": false,
+            "tax_included": null,
+            "waiver_condition": null
+          }
+        }
+      ],
+      "effective": "2024-10-01",
+      "key": "2024-10-annual-fee-existing",
+      "note": "From a lead; no primary source confirms it yet.",
+      "sources": [
+        {
+          "accessed": "2026-12-02",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://www.webwire.com/ViewPressRel.asp?aId=324706"
         }
       ]
     },
@@ -543,6 +590,46 @@
       "audience": "new",
       "changes": [
         {
+          "op": "add",
+          "path": "/earn/car-rentals-portal",
+          "to": {
+            "auto_top_category": false,
+            "cap": null,
+            "category": "car-rentals",
+            "channel": "portal",
+            "label": "2X Points on Prepaid Car Rentals",
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 2,
+            "rotating": false,
+            "rounding": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2026-06-09",
+        "not_before": "2026-03-31"
+      },
+      "key": "2026-06-earn-car-rentals-portal",
+      "note": "First shown in the Wayback snapshot of 20260603204607; the snapshot of 20260416182825 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-01",
+          "archive_url": "https://web.archive.org/web/20260603204607/https://www.americanexpress.com/us/credit-cards/card/gold-card/",
+          "kind": "official-page",
+          "quote": "2X Membership Rewards ® points per dollar spent on prepaid car rentals booked through AmexTravel.com or the Amex Travel App™",
+          "type": "primary",
+          "url": "https://www.americanexpress.com/us/credit-cards/card/gold-card/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
           "from": {
             "eligibility_text": null,
             "tiers": [
@@ -587,10 +674,7 @@
           }
         }
       ],
-      "effective": {
-        "not_after": "2026-05-03",
-        "not_before": "2026-02-28"
-      },
+      "effective": "2026-04",
       "key": "2026-05-offers-public",
       "note": "First shown in the Wayback snapshot of 20260411150501; the snapshot of 20260315002753 still showed the previous value.",
       "sources": [
@@ -601,46 +685,14 @@
           "quote": "AS HIGH AS 100,000",
           "type": "primary",
           "url": "https://www.americanexpress.com/us/credit-cards/card/gold-card/"
-        }
-      ]
-    },
-    {
-      "announced": null,
-      "audience": "new",
-      "changes": [
+        },
         {
-          "op": "add",
-          "path": "/earn/car-rentals-portal",
-          "to": {
-            "auto_top_category": false,
-            "cap": null,
-            "category": "car-rentals",
-            "channel": "portal",
-            "label": "2X Points on Prepaid Car Rentals",
-            "per": {
-              "amount": 100,
-              "currency": "USD"
-            },
-            "points": 2,
-            "rotating": false,
-            "rounding": null
-          }
-        }
-      ],
-      "effective": {
-        "not_after": "2026-06-09",
-        "not_before": "2026-03-31"
-      },
-      "key": "2026-06-earn-car-rentals-portal",
-      "note": "First shown in the Wayback snapshot of 20260603204607; the snapshot of 20260416182825 still showed the previous value.",
-      "sources": [
-        {
-          "accessed": "2026-12-01",
-          "archive_url": "https://web.archive.org/web/20260603204607/https://www.americanexpress.com/us/credit-cards/card/gold-card/",
-          "kind": "official-page",
-          "quote": "2X Membership Rewards ® points per dollar spent on prepaid car rentals booked through AmexTravel.com or the Amex Travel App™",
-          "type": "primary",
-          "url": "https://www.americanexpress.com/us/credit-cards/card/gold-card/"
+          "accessed": "2026-12-02",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://upgradedpoints.com/credit-cards/reviews/american-express-gold-card/welcome-bonus-offer-history/"
         }
       ]
     },
@@ -681,10 +733,7 @@
           }
         }
       ],
-      "effective": {
-        "not_after": "2026-06-09",
-        "not_before": "2026-03-31"
-      },
+      "effective": "2026-04-30",
       "key": "2026-06-earn-hotels-portal",
       "note": "First shown in the Wayback snapshot of 20260603204607; the snapshot of 20260416182825 still showed the previous value.",
       "sources": [
@@ -695,6 +744,14 @@
           "quote": "5X Membership Rewards ® points per dollar spent on prepaid hotels booked through AmexTravel.com or the Amex Travel App™.",
           "type": "primary",
           "url": "https://www.americanexpress.com/us/credit-cards/card/gold-card/"
+        },
+        {
+          "accessed": "2026-12-02",
+          "archive_url": null,
+          "kind": "press-release",
+          "quote": "5X Membership Rewards® points on prepaid hotels booked through AmexTravel.com or Amex Travel App™",
+          "type": "primary",
+          "url": "https://www.stocktitan.net/news/AXP/u-s-consumer-american-express-gold-card-introduces-new-and-enhanced-e4an8e4rs0kv.html"
         }
       ]
     }
