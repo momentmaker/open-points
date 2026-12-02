@@ -106,11 +106,20 @@ export class GitStatusStore implements StatusStore {
     private readonly branch = "status",
   ) {}
 
-  async load(): Promise<StatusData> {
+  private async branchExists(): Promise<boolean> {
     try {
       await this.run("git", ["fetch", "origin", this.branch]);
+      return true;
+    } catch (error) {
+      if (/couldn't find remote ref/i.test(error instanceof Error ? error.message : String(error))) return false;
+      throw error;
+    }
+  }
+
+  async load(): Promise<StatusData> {
+    if (await this.branchExists()) {
       await this.run("git", ["worktree", "add", "-B", this.branch, this.dir, `origin/${this.branch}`]);
-    } catch {
+    } else {
       await this.run("git", ["worktree", "add", "--orphan", "-b", this.branch, this.dir]);
     }
     return readDir(this.dir);

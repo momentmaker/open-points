@@ -68,3 +68,26 @@ test("the git store starts an empty status branch when none exists", async () =>
   assert.deepEqual(await new GitStatusStore(run, dir).load(), emptyStatus());
   assert.ok(calls.includes(`git worktree add --orphan -b status ${dir}`));
 });
+
+test("a fetch failure other than a missing branch fails loudly", async () => {
+  const calls: string[] = [];
+  const run = async (command: string, args: string[]) => {
+    calls.push(`${command} ${args.join(" ")}`);
+    if (args[0] === "fetch") throw new Error("Could not resolve host: github.com");
+    return "";
+  };
+  const dir = mkdtempSync(join(tmpdir(), "status-git-"));
+  await assert.rejects(new GitStatusStore(run, dir).load(), /Could not resolve host: github\.com/);
+  assert.ok(!calls.some((c) => c.includes("--orphan")));
+});
+
+test("an unchanged status makes no commit or push", async () => {
+  const calls: string[] = [];
+  const run = async (command: string, args: string[]) => {
+    calls.push(`${command} ${args.join(" ")}`);
+    return "";
+  };
+  const dir = mkdtempSync(join(tmpdir(), "status-git-"));
+  await new GitStatusStore(run, dir).save(emptyStatus(), "watch: pages");
+  assert.ok(!calls.some((c) => c.includes(" commit ") || c.includes(" push ")));
+});
