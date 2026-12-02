@@ -6,6 +6,8 @@ import { factQuotes, trackedValues, type Extractor } from "../backfill/observe.j
 import { branchFor } from "../backfill/pr.js";
 import { BudgetExceededError } from "../extract/budget.js";
 import { toCardFacts } from "../extract/facts.js";
+import { describeValue } from "../leads/questions.js";
+import type { Change } from "../../src/pointer.js";
 import { blobKey, type BlobStore } from "./blob.js";
 import { diffState, watchEvents } from "./compare.js";
 import { closeIssueTitled, upsertIssue, type Forge } from "./forge.js";
@@ -47,9 +49,39 @@ export async function currentTimeline(target: WatchTarget, deps: Pick<PageDeps, 
   return JSON.parse(onPr ?? deps.readMain(target.file)) as Timeline;
 }
 
-function prBody(target: WatchTarget, ctx: { reason: string; diff: LineDiff | null; archiveUrl: string | null; lastChecked: string; today: string; changes: string[] }): string {
+const DESCRIBED_PATHS = ["/annual_fee", "/offers/public", "/fx_fee_bps"];
+const MAX_VALUE_CHARS = 120;
+
+function showValue(path: string, value: unknown): string {
+  if (value === undefined || value === null) return "nothing";
+  if (DESCRIBED_PATHS.includes(path) || path.startsWith("/earn/")) {
+    try {
+      return describeValue(path, value);
+    } catch {
+    }
+  }
+  return JSON.stringify(value).slice(0, MAX_VALUE_CHARS);
+}
+
+function describeChange(change: Change): string {
+  const from = "from" in change ? change.from : undefined;
+  const to = "to" in change ? change.to : undefined;
+  return `${change.path}: ${showValue(change.path, from)} → ${showValue(change.path, to)}`;
+}
+
+const windowEnd = (e: Timeline["initial"]["effective"] | Timeline["events"][number]["effective"]): string =>
+  typeof e === "string" ? (e.length === 7 ? `${e}-01` : e) : e.not_after;
+
+function lastRecordedDate(timeline: Timeline): string {
+  return [windowEnd(timeline.initial.effective), ...timeline.events.map((e) => windowEnd(e.effective))].sort().at(-1) as string;
+}
+
+function prBody(target: WatchTarget, ctx: { reason: string; diff: LineDiff | null; archiveUrl: string | null; lastChecked: string; today: string; changes: string[]; baseline: boolean }): string {
+  const opening = ctx.baseline
+    ? `The watcher's first check of ${target.url} on ${ctx.today} found the page differs from our data. The change happened after ${ctx.lastChecked}, the last date our data records; narrow it with a lead if you can.`
+    : `The watcher saw a change on ${target.url} on ${ctx.today} (last unchanged check: ${ctx.lastChecked}).`;
   return [
-    `The watcher saw a change on ${target.url} on ${ctx.today} (last unchanged check: ${ctx.lastChecked}).`,
+    opening,
     "",
     `**Why it was checked:** ${ctx.reason}`,
     `**Wayback copy:** ${ctx.archiveUrl ?? "the save failed; the issuer page is cited without an archive link"}`,
@@ -64,7 +96,7 @@ async function compareWithData(
   target: WatchTarget,
   text: string,
   deps: PageDeps,
-  ctx: { reason: string; diff: LineDiff | null; archiveUrl: string | null; lastChecked: string },
+  ctx: { reason: string; diff: LineDiff | null; archiveUrl: string | null; lastChecked: string | null },
 ): Promise<"verified" | "changed"> {
   const timeline = await currentTimeline(target, deps);
   const state = replay(timeline, "new").state as Record<string, unknown>;
@@ -73,7 +105,9 @@ async function compareWithData(
   const facts = toCardFacts(extracted, target.program ?? "");
   const changes = diffState(state, trackedValues(facts), facts.earn !== undefined);
   if (changes.length === 0) return "verified";
-  const updated = watchEvents(timeline, changes, { url: target.url, archiveUrl: ctx.archiveUrl, quotes: factQuotes(extracted), lastChecked: ctx.lastChecked, today: deps.today });
+  const baseline = ctx.lastChecked === null;
+  const lastChecked = ctx.lastChecked ?? lastRecordedDate(timeline);
+  const updated = watchEvents(timeline, changes, { url: target.url, archiveUrl: ctx.archiveUrl, quotes: factQuotes(extracted), lastChecked, today: deps.today });
   const issues = checkTimeline(deps.validator, updated);
   if (issues.length > 0) throw new PageProblem(`the change would break the timeline: ${issues[0]}`);
   const url = await deps.forge.upsertPr({
@@ -81,7 +115,7 @@ async function compareWithData(
     file: target.file,
     content: formatJson(updated),
     title: `watch: ${target.id}`,
-    body: prBody(target, { ...ctx, today: deps.today, changes: changes.map((c) => `${c.op} ${c.path}`) }),
+    body: prBody(target, { ...ctx, lastChecked, baseline, today: deps.today, changes: changes.map(describeChange) }),
   });
   deps.log(`${target.id}: change → ${url}`);
   return "changed";
@@ -124,7 +158,11 @@ export async function checkPage(target: WatchTarget, deps: PageDeps): Promise<Pa
       return "unchanged";
     }
     if (page.hash === null) {
-      if (target.kind === "card") await compareWithData(target, read.text, deps, { reason: "first check by the watcher", diff: null, archiveUrl: null, lastChecked: deps.today });
+      if (target.kind === "card") {
+        const archiveUrl = await deps.save(target.url);
+        page.saved = archiveUrl ? deps.today : page.saved;
+        await compareWithData(target, read.text, deps, { reason: "first check by the watcher", diff: null, archiveUrl, lastChecked: null });
+      }
       await store();
       await markOk(target, deps);
       return "baseline";

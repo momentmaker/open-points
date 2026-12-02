@@ -130,6 +130,7 @@ test("a substantive change with a new fee opens a draft PR with a watcher event"
   assert.deepEqual(timeline.events[0].effective, { not_before: "2026-11-30", not_after: "2026-12-07" });
   assert.equal(timeline.events[0].sources[0].archive_url, "https://web.archive.org/web/20261207060000/https://www.americanexpress.com/gold/");
   assert.match(pr?.bodies[0] ?? "", /the annual fee changed/);
+  assert.match(pr?.bodies[0] ?? "", /\$325 → \$350/);
 });
 
 test("a substantive change whose facts match our data is just verified", async () => {
@@ -192,6 +193,22 @@ test("the first run stores the baseline and checks it against our data", async (
   assert.equal(d.extractCalls.length, 1);
   assert.notEqual(await d.blobs.get(blobKey(CARD.url)), null);
   assert.equal(d.status.lastVerified[CARD.id], "2026-12-07");
+});
+
+test("the first run opens a PR when the live page differs from our data, dated from the last date our data records", async () => {
+  const d = deps({ page: { ok: true, text: NEW_PAGE }, extracted: extraction(35000) });
+  assert.equal(await checkPage(CARD, d), "baseline");
+  const pr = d.forge.prs.get("watch/us-cards-amex-gold");
+  const timeline = JSON.parse(pr?.content ?? "{}") as Timeline;
+  assert.deepEqual(timeline.events[0].effective, { not_before: "2024-07-25", not_after: "2026-12-07" });
+  assert.notEqual(timeline.events[0].sources[0].archive_url, null);
+  assert.match(pr?.bodies[0] ?? "", /first check/);
+});
+
+test("the first run with matching facts opens no PR", async () => {
+  const d = deps({ page: { ok: true, text: OLD_PAGE }, extracted: extraction(32500) });
+  await checkPage(CARD, d);
+  assert.equal(d.forge.prs.size, 0);
 });
 
 test("a spent budget defers a changed page: old hash kept, not verified", async () => {
