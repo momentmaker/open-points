@@ -17,7 +17,9 @@
     "eval:accuracy": "tsx scripts/eval-accuracy.ts",
     "backfill": "tsx scripts/backfill.ts",
     "as-of": "tsx scripts/as-of.ts",
-    "costs": "tsx scripts/costs.ts"
+    "costs": "tsx scripts/costs.ts",
+    "leads": "tsx scripts/leads.ts",
+    "eval:leads": "tsx scripts/eval-leads.ts"
   },
   "devDependencies": {
     "@anthropic-ai/sdk": "^1.14.0",

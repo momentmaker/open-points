@@ -1,12 +1,12 @@
 export type Run = (command: string, args: string[]) => Promise<string>;
 
-export function branchFor(id: string): string {
-  return `backfill/${id.replace(/\//g, "-")}`;
+export function branchFor(id: string, kind = "backfill"): string {
+  return `${kind}/${id.replace(/\//g, "-")}`;
 }
 
 export async function ensureCleanBase(run: Run, base = "main"): Promise<void> {
   if ((await run("git", ["status", "--porcelain"])).trim() !== "") {
-    throw new Error("The working tree has uncommitted changes; commit or stash them before opening a backfill PR");
+    throw new Error("The working tree has uncommitted changes; commit or stash them before opening a PR");
   }
   const branch = (await run("git", ["branch", "--show-current"])).trim();
   if (branch !== base) throw new Error(`A backfill PR must start on ${base}, not ${branch || "a detached HEAD"}`);
@@ -14,11 +14,12 @@ export async function ensureCleanBase(run: Run, base = "main"): Promise<void> {
 
 export async function openPullRequest(
   run: Run,
-  opts: { id: string; file: string; bodyFile: string; base?: string },
+  opts: { id: string; file: string; bodyFile: string; base?: string; kind?: string },
 ): Promise<string> {
   const base = opts.base ?? "main";
-  const branch = branchFor(opts.id);
-  const title = `backfill: ${opts.id}`;
+  const kind = opts.kind ?? "backfill";
+  const branch = branchFor(opts.id, kind);
+  const title = `${kind}: ${opts.id}`;
   if ((await run("git", ["branch", "--list", branch])).trim() !== "") {
     throw new Error(`Branch ${branch} already exists from an earlier attempt; merge or delete it, then rerun`);
   }

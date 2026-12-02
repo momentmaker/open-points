@@ -18,7 +18,7 @@ export interface Rejected {
 const TRADEMARKS = /[®™℠]/g;
 const CONTEXT_CHARS = 24;
 
-function statesNumber(quote: string, value: number, notDollars = false): boolean {
+export function statesNumber(quote: string, value: number, notDollars = false): boolean {
   const digits = quote.replace(/(\d),(?=\d{3})/g, "$1");
   const number = String(value).replace(".", "\\.");
   const before = notDollars ? "[^\\d.$]" : "[^\\d.]";
@@ -32,7 +32,7 @@ function statesNumberNearby(context: string, value: number, notDollars = false):
   return new RegExp(`(^|${before})${number}(?!\\d|\\.\\d)`).test(digits);
 }
 
-function statesFxFee(quote: string, bps: number): boolean {
+export function statesFxFee(quote: string, bps: number): boolean {
   if (bps === 0) return /\bno\b|\bnone\b|(^|[^\d.])0\s*%|\$0(?!\d)/i.test(quote);
   return statesNumber(quote, bps / 100);
 }
