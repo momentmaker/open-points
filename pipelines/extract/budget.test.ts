@@ -40,3 +40,9 @@ test("the report counts calls, tokens and dollars", () => {
   assert.deepEqual([report.calls, report.inputTokens, report.outputTokens], [2, 35_000, 3_000]);
   assert.equal(report.usd, budget.spent);
 });
+
+test("Haiku 5.5 is charged at its own price", () => {
+  const budget = new Budget(1);
+  const cost = budget.charge("claude-haiku-5-5", { input_tokens: 1_000_000, output_tokens: 1_000_000 });
+  assert.equal(Math.round(cost * 100) / 100, 0.6);
+});

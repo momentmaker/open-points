@@ -1,0 +1,218 @@
+import { formatJson } from "../../src/canonical.js";
+import { replay, type Timeline } from "../../src/replay.js";
+import type { SchemaValidator } from "../../src/schema.js";
+import { checkTimeline } from "../backfill/assemble.js";
+import { factQuotes, trackedValues, type Extractor } from "../backfill/observe.js";
+import { branchFor } from "../backfill/pr.js";
+import { BudgetExceededError } from "../extract/budget.js";
+import { toCardFacts } from "../extract/facts.js";
+import { describeValue } from "../leads/questions.js";
+import type { Change } from "../../src/pointer.js";
+import { blobKey, type BlobStore } from "./blob.js";
+import { diffState, watchEvents } from "./compare.js";
+import { closeIssueTitled, upsertIssue, type Forge } from "./forge.js";
+import type { LivePages } from "./live.js";
+import { diffExcerpt, hashText, lineDiff, normalizePage, type LineDiff, type NormalizeRules } from "./normalize.js";
+import { daysBetween, pageStatus, type StatusData, type WatchConfig } from "./status.js";
+import type { WatchTarget } from "./targets.js";
+import type { Triage } from "./triage.js";
+
+export interface PageDeps {
+  pages: LivePages;
+  blobs: BlobStore;
+  triage: Triage;
+  extractor: Extractor;
+  forge: Forge;
+  status: StatusData;
+  rules: NormalizeRules;
+  validator: SchemaValidator;
+  categories: [string, ...string[]];
+  today: string;
+  save: (url: string) => Promise<string | null>;
+  readMain: (file: string) => string;
+  log: (line: string) => void;
+}
+
+export type PageOutcome = "unchanged" | "baseline" | "cosmetic" | "verified" | "changed" | "program-change" | "failed" | "deferred";
+
+const CLOSE_AFTER_SUCCESSES = 3;
+
+export const failureTitle = (url: string): string => `Watch failure: ${url}`;
+export const staleTitle = (id: string): string => `Stale: ${id}`;
+export const capTitle = (month: string): string => `Model budget reached for ${month}`;
+export const programTitle = (id: string): string => `Program page changed: ${id}`;
+
+class PageProblem extends Error {}
+
+export async function currentTimeline(target: WatchTarget, deps: Pick<PageDeps, "forge" | "readMain">): Promise<Timeline> {
+  const onPr = await deps.forge.openPrFile(branchFor(target.id, "watch"), target.file);
+  return JSON.parse(onPr ?? deps.readMain(target.file)) as Timeline;
+}
+
+const DESCRIBED_PATHS = ["/annual_fee", "/offers/public", "/fx_fee_bps"];
+const MAX_VALUE_CHARS = 120;
+
+function showValue(path: string, value: unknown): string {
+  if (value === undefined || value === null) return "nothing";
+  if (DESCRIBED_PATHS.includes(path) || path.startsWith("/earn/")) {
+    try {
+      return describeValue(path, value);
+    } catch {
+    }
+  }
+  return JSON.stringify(value).slice(0, MAX_VALUE_CHARS);
+}
+
+function describeChange(change: Change): string {
+  const from = "from" in change ? change.from : undefined;
+  const to = "to" in change ? change.to : undefined;
+  return `${change.path}: ${showValue(change.path, from)} → ${showValue(change.path, to)}`;
+}
+
+const windowEnd = (e: Timeline["initial"]["effective"] | Timeline["events"][number]["effective"]): string =>
+  typeof e === "string" ? (e.length === 7 ? `${e}-01` : e) : e.not_after;
+
+function lastRecordedDate(timeline: Timeline): string {
+  return [windowEnd(timeline.initial.effective), ...timeline.events.map((e) => windowEnd(e.effective))].sort().at(-1) as string;
+}
+
+function prBody(target: WatchTarget, ctx: { reason: string; diff: LineDiff | null; archiveUrl: string | null; lastChecked: string; today: string; changes: string[]; baseline: boolean }): string {
+  const opening = ctx.baseline
+    ? `The watcher's first check of ${target.url} on ${ctx.today} found the page differs from our data. The change happened after ${ctx.lastChecked}, the last date our data records; narrow it with a lead if you can.`
+    : `The watcher saw a change on ${target.url} on ${ctx.today} (last unchanged check: ${ctx.lastChecked}).`;
+  return [
+    opening,
+    "",
+    `**Why it was checked:** ${ctx.reason}`,
+    `**Wayback copy:** ${ctx.archiveUrl ?? "the save failed; the issuer page is cited without an archive link"}`,
+    "",
+    "**Changes:**",
+    ...ctx.changes.map((c) => `- ${c}`),
+    ...(ctx.diff ? ["", "**Changed lines (excerpt):**", "```diff", diffExcerpt(ctx.diff), "```"] : []),
+  ].join("\n");
+}
+
+async function compareWithData(
+  target: WatchTarget,
+  text: string,
+  deps: PageDeps,
+  ctx: { reason: string; diff: LineDiff | null; archiveUrl: string | null; lastChecked: string | null },
+): Promise<"verified" | "changed"> {
+  const timeline = await currentTimeline(target, deps);
+  const state = replay(timeline, "new").state as Record<string, unknown>;
+  const { extracted } = await deps.extractor.extract(text, { cardName: target.name, pageUrl: target.url, snapshotDate: deps.today, categories: deps.categories });
+  if (!extracted.is_card_page) throw new PageProblem("the page doesn't look like this card's page; the site may have served something else");
+  const facts = toCardFacts(extracted, target.program ?? "");
+  const changes = diffState(state, trackedValues(facts), facts.earn !== undefined);
+  if (changes.length === 0) return "verified";
+  const baseline = ctx.lastChecked === null;
+  const lastChecked = ctx.lastChecked ?? lastRecordedDate(timeline);
+  const updated = watchEvents(timeline, changes, { url: target.url, archiveUrl: ctx.archiveUrl, quotes: factQuotes(extracted), lastChecked, today: deps.today, firstCheck: baseline });
+  const issues = checkTimeline(deps.validator, updated);
+  if (issues.length > 0) throw new PageProblem(`the change would break the timeline: ${issues[0]}`);
+  const url = await deps.forge.upsertPr({
+    branch: branchFor(target.id, "watch"),
+    file: target.file,
+    content: formatJson(updated),
+    title: `watch: ${target.id}`,
+    body: prBody(target, { ...ctx, lastChecked, baseline, today: deps.today, changes: changes.map(describeChange) }),
+  });
+  deps.log(`${target.id}: change → ${url}`);
+  return "changed";
+}
+
+function markOk(target: WatchTarget, deps: PageDeps): Promise<boolean> | null {
+  const page = pageStatus(deps.status, target.url);
+  page.checked = deps.today;
+  page.okStreak += 1;
+  if (target.kind === "card") deps.status.lastVerified[target.id] = deps.today;
+  if (page.failing && page.okStreak >= CLOSE_AFTER_SUCCESSES) {
+    page.failing = false;
+    return closeIssueTitled(deps.forge, failureTitle(target.url), `Read successfully ${CLOSE_AFTER_SUCCESSES} times in a row; closing.`);
+  }
+  return null;
+}
+
+async function markFailed(target: WatchTarget, deps: PageDeps, reason: string): Promise<"failed"> {
+  const page = pageStatus(deps.status, target.url);
+  page.failing = true;
+  page.okStreak = 0;
+  await upsertIssue(deps.forge, failureTitle(target.url), `${deps.today}: ${target.id} could not be checked: ${reason}`);
+  return "failed";
+}
+
+export async function checkPage(target: WatchTarget, deps: PageDeps): Promise<PageOutcome> {
+  const read = await deps.pages.read(target);
+  if (!read.ok) return markFailed(target, deps, read.reason);
+  const normalized = normalizePage(read.text, new URL(target.url).host, deps.rules);
+  const hash = hashText(normalized);
+  const page = pageStatus(deps.status, target.url);
+  const store = async () => {
+    await deps.blobs.put(blobKey(target.url), normalized);
+    page.hash = hash;
+    page.changed = deps.today;
+  };
+  try {
+    if (page.hash === hash) {
+      await markOk(target, deps);
+      return "unchanged";
+    }
+    if (page.hash === null) {
+      if (target.kind === "card") {
+        const archiveUrl = await deps.save(target.url);
+        page.saved = archiveUrl ? deps.today : page.saved;
+        await compareWithData(target, read.text, deps, { reason: "first check by the watcher", diff: null, archiveUrl, lastChecked: null });
+      }
+      await store();
+      await markOk(target, deps);
+      return "baseline";
+    }
+    const lastChecked = page.checked ?? deps.today;
+    const previous = await deps.blobs.get(blobKey(target.url));
+    const diff = lineDiff(previous ?? "", normalized);
+    const verdict = previous === null ? { verdict: "substantive" as const, reason: "no earlier copy of the page was stored" } : await deps.triage.judge({ name: target.name, url: target.url, diff, state: replay(await currentTimeline(target, deps), "new").state });
+    const archiveUrl = await deps.save(target.url);
+    page.saved = archiveUrl ? deps.today : page.saved;
+    let outcome: PageOutcome;
+    if (verdict.verdict === "cosmetic") {
+      outcome = "cosmetic";
+    } else if (target.kind === "program") {
+      await upsertIssue(deps.forge, programTitle(target.id), [`${deps.today}: ${verdict.reason}`, "", "```diff", diffExcerpt(diff), "```"].join("\n"));
+      outcome = "program-change";
+    } else {
+      outcome = await compareWithData(target, read.text, deps, { reason: verdict.reason, diff, archiveUrl, lastChecked });
+    }
+    await store();
+    await markOk(target, deps);
+    return outcome;
+  } catch (error) {
+    if (error instanceof BudgetExceededError) {
+      deps.log(`${target.url}: deferred (${error.message})`);
+      return "deferred";
+    }
+    return markFailed(target, deps, (error as Error).message);
+  }
+}
+
+export async function runPages(targets: WatchTarget[], deps: PageDeps, config: WatchConfig, budgetSpent: () => number): Promise<Map<string, PageOutcome>> {
+  const outcomes = new Map<string, PageOutcome>();
+  for (const target of targets) {
+    const outcome = await checkPage(target, deps);
+    outcomes.set(target.url, outcome);
+    deps.log(`${outcome.padEnd(14)} ${target.url}`);
+  }
+  for (const id of [...new Set(targets.filter((t) => t.kind === "card").map((t) => t.id))]) {
+    const last = deps.status.lastVerified[id];
+    if (!last) continue;
+    if (daysBetween(last, deps.today) > config.stale_days) {
+      await upsertIssue(deps.forge, staleTitle(id), `${deps.today}: ${id} was last verified on ${last}.`);
+    } else if (last === deps.today) {
+      await closeIssueTitled(deps.forge, staleTitle(id), `Verified on ${deps.today}.`);
+    }
+  }
+  if ([...outcomes.values()].includes("deferred")) {
+    const deferred = [...outcomes].filter(([, o]) => o === "deferred").map(([url]) => `- ${url}`);
+    await upsertIssue(deps.forge, capTitle(deps.today.slice(0, 7)), [`${deps.today}: the model budget ran out ($${budgetSpent().toFixed(2)} spent this run). These pages changed and will be checked again next run:`, ...deferred].join("\n"));
+  }
+  return outcomes;
+}

@@ -12,7 +12,7 @@ const FIELD_NAMES: Record<string, string> = {
   "/fx_fee_bps": "foreign transaction fee",
 };
 
-function fieldName(path: string): string {
+export function fieldName(path: string): string {
   if (path.startsWith("/earn/")) {
     const key = path.slice("/earn/".length);
     return key.endsWith("-portal") ? `earn rate on ${key.slice(0, -"-portal".length)} booked through the issuer's travel site` : `earn rate on ${key}`;

@@ -164,3 +164,15 @@ test("closing after a failed launch doesn't throw", async () => {
   await assert.rejects(renderer.render(SNAPSHOT), /Could not start Chrome/);
   await renderer.close();
 });
+
+test("a live page is visited at its own URL, not through the archive", async () => {
+  const { launch, log } = fakeBrowser();
+  const html = await new PlaywrightRenderer(launch).renderUrl("https://www.americanexpress.com/us/credit-cards/card/gold-card/");
+  assert.deepEqual(log.gotoUrls, ["https://www.americanexpress.com/us/credit-cards/card/gold-card/"]);
+  assert.match(html, /Annual Fee: \$695/);
+});
+
+test("a live page that answers with an error status fails", async () => {
+  const { launch } = fakeBrowser(async () => undefined, 403);
+  await assert.rejects(new PlaywrightRenderer(launch).renderUrl("https://www.americanexpress.com/x"), /HTTP 403/);
+});
