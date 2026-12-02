@@ -150,6 +150,15 @@ test("one post failing does not stop the others", async () => {
   assert.deepEqual(seenGuids(page), ["b"]);
 });
 
+test("a post that fails opens a feed post failure issue and stays unseen", async () => {
+  const classifier = { classify: async (): Promise<Classification> => { throw new Error("boom"); } };
+  const { page, d } = feedDeps(classifier as unknown as ScriptedClassifier, async () => rss("a"));
+  await runFeeds([{ name: "Blog", url: "https://blog.test/feed" }], d, CONFIG);
+  assert.deepEqual(seenGuids(page), []);
+  assert.equal(page.forge.issues[0].title, "Feed post failed: Post a");
+  assert.match(page.forge.issues[0].body, /https:\/\/blog.test\/a could not be handled: boom/);
+});
+
 test("a feed that cannot be fetched opens a feed failure issue and the next feed is still read", async () => {
   const { page, d } = feedDeps(new ScriptedClassifier([IGNORE]), async (url) => {
     if (url.endsWith("/a")) throw new Error("socket hang up");

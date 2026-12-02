@@ -141,7 +141,9 @@ export async function runFeeds(
           await upsertIssue(forge, capTitle(today.slice(0, 7)), `${today}: the model budget ran out while reading feeds; unread posts will be read next run.`);
           return;
         }
-        log(`failed   ${item.title}: ${(error as Error).message}`);
+        const message = (error as Error).message;
+        log(`failed   ${item.title}: ${message}`);
+        await upsertIssue(forge, `Feed post failed: ${item.title}`, `${today}: ${item.link} could not be handled: ${message}`);
       }
     }
   }
