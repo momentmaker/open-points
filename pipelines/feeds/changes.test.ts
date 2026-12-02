@@ -20,9 +20,9 @@ const PLATINUM: Timeline = {
 
 test("entries are newest first, with readable titles and audiences", () => {
   assert.deepEqual(collectEntries([PLATINUM]).map((e) => [e.date, e.title]), [
-    ["2025-09-18", "The Platinum Card from American Express: annual fee $695 → $895 (new applicants)"],
-    ["2022-01-01", "The Platinum Card from American Express: annual fee $550 → $695 (existing cardholders)"],
-    ["2021-07-01", "The Platinum Card from American Express: annual fee $550 → $695 (new applicants)"],
+    ["2025-09-18", "The Platinum Card from American Express: annual fee: $695 → $895 (new applicants)"],
+    ["2022-01-01", "The Platinum Card from American Express: annual fee: $550 → $695 (existing cardholders)"],
+    ["2021-07-01", "The Platinum Card from American Express: annual fee: $550 → $695 (new applicants)"],
   ]);
 });
 
@@ -54,4 +54,41 @@ test("the Atom and JSON feeds match the golden files", () => {
 
 test("titles are escaped in Atom", () => {
   assert.match(toAtom([{ id: "a#b", title: "Fee <b> & more", link: "https://x", date: "2026-01-01", verified: true }]), /Fee &lt;b&gt; &amp; more/);
+});
+
+const withChange = (change: Timeline["events"][number]["changes"][number]): Timeline => ({
+  ...PLATINUM,
+  events: [{ key: "k", announced: null, effective: "2026-01-01", audience: "new", changes: [change], sources: [source("primary")], note: null }],
+});
+const NAME = "The Platinum Card from American Express";
+
+test("an added value reads as new", () => {
+  const [e] = collectEntries([withChange({ op: "set", path: "/annual_fee", to: fee(69500) } as never)]);
+  assert.equal(e.title, `${NAME}: annual fee: new, $695 (new applicants)`);
+});
+
+test("a removed value reads as removed with the old value", () => {
+  const [e] = collectEntries([withChange({ op: "remove", path: "/annual_fee", from: fee(69500) } as never)]);
+  assert.equal(e.title, `${NAME}: annual fee: removed (was $695) (new applicants)`);
+});
+
+test("a change whose descriptions are equal says terms changed", () => {
+  const [e] = collectEntries([withChange({ op: "set", path: "/annual_fee", from: fee(69500), to: fee(69500) })]);
+  assert.equal(e.title, `${NAME}: annual fee terms changed (new applicants)`);
+});
+
+test("the Atom feed has an author and a self link", () => {
+  const atom = toAtom(collectEntries([PLATINUM]));
+  assert.match(atom, /<author><name>open-points<\/name><\/author>/);
+  assert.match(atom, /<link rel="self" href="https:\/\/raw\.githubusercontent\.com\/momentmaker\/open-points\/main\/feeds\/changes\.atom"\/>/);
+});
+
+test("the JSON feed has a feed_url and every item has content_text", () => {
+  const feed = JSON.parse(toJsonFeed(collectEntries([PLATINUM])));
+  assert.equal(feed.feed_url, "https://raw.githubusercontent.com/momentmaker/open-points/main/feeds/changes.json");
+  assert.deepEqual(feed.items.map((i: { content_text: string }) => i.content_text), [
+    `${NAME}: annual fee: $695 → $895 (new applicants)`,
+    `${NAME}: annual fee: $550 → $695 (existing cardholders) (unverified: secondary sources only)`,
+    `${NAME}: annual fee: $550 → $695 (new applicants)`,
+  ]);
 });

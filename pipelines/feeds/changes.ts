@@ -10,15 +10,23 @@ export interface ChangeEntry {
 }
 
 const REPO_BLOB = "https://github.com/momentmaker/open-points/blob/main/data";
+const RAW_FEEDS = "https://raw.githubusercontent.com/momentmaker/open-points/main/feeds";
 const FEED_ID = "https://github.com/momentmaker/open-points/feeds/changes";
 const CARD_PATHS = /^\/(annual_fee|fx_fee_bps|offers\/public|earn\/[a-z0-9-]+)$/;
 const AUDIENCE: Record<string, string> = { new: " (new applicants)", existing: " (existing cardholders)", all: "" };
 
 function titleFor(name: string, change: Timeline["events"][number]["changes"][number], audience: string): string {
   if (!CARD_PATHS.test(change.path)) return `${name}: ${change.path} changed`;
-  const from = "from" in change ? change.from : undefined;
-  const to = "to" in change ? change.to : undefined;
-  return `${name}: ${fieldName(change.path)} ${describeValue(change.path, from)} → ${describeValue(change.path, to)}${AUDIENCE[audience] ?? ""}`;
+  const field = fieldName(change.path);
+  const suffix = AUDIENCE[audience] ?? "";
+  const hasFrom = "from" in change && change.from !== undefined;
+  const hasTo = "to" in change && change.to !== undefined;
+  const from = hasFrom ? describeValue(change.path, (change as { from: unknown }).from) : undefined;
+  const to = hasTo ? describeValue(change.path, (change as { to: unknown }).to) : undefined;
+  if (from === undefined && to !== undefined) return `${name}: ${field}: new, ${to}${suffix}`;
+  if (to === undefined && from !== undefined) return `${name}: ${field}: removed (was ${from})${suffix}`;
+  if (from === to) return `${name}: ${field} terms changed${suffix}`;
+  return `${name}: ${field}: ${from} → ${to}${suffix}`;
 }
 
 export function collectEntries(timelines: Timeline[], limit = 200): ChangeEntry[] {
@@ -46,6 +54,8 @@ export function toAtom(entries: ChangeEntry[]): string {
     `  <id>${FEED_ID}</id>`,
     `  <updated>${updated}T00:00:00Z</updated>`,
     '  <link rel="alternate" href="https://github.com/momentmaker/open-points"/>',
+    `  <link rel="self" href="${RAW_FEEDS}/changes.atom"/>`,
+    "  <author><name>open-points</name></author>",
     ...entries.flatMap((e) => [
       "  <entry>",
       `    <id>${escapeXml(`${FEED_ID}/${e.id}`)}</id>`,
@@ -64,7 +74,8 @@ export function toJsonFeed(entries: ChangeEntry[]): string {
     version: "https://jsonfeed.org/version/1.1",
     title: "open-points changes",
     home_page_url: "https://github.com/momentmaker/open-points",
-    items: entries.map((e) => ({ id: e.id, title: e.title, url: e.link, date_published: `${e.date}T00:00:00Z`, _open_points: { verified: e.verified } })),
+    feed_url: `${RAW_FEEDS}/changes.json`,
+    items: entries.map((e) => ({ id: e.id, title: e.title, content_text: e.verified ? e.title : `${e.title} (unverified: secondary sources only)`, url: e.link, date_published: `${e.date}T00:00:00Z`, _open_points: { verified: e.verified } })),
   };
   return `${JSON.stringify(feed, null, 2)}\n`;
 }

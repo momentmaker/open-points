@@ -6,7 +6,7 @@ import { collectEntries, toAtom, toJsonFeed } from "../pipelines/feeds/changes.j
 const root = join(import.meta.dirname, "..");
 const dataDir = join(root, "data");
 const timelines = readdirSync(dataDir, { recursive: true, encoding: "utf-8" })
-  .filter((f) => f.endsWith(".json") && !f.startsWith("global/"))
+  .filter((f) => f.endsWith(".json"))
   .sort()
   .map((f) => JSON.parse(readFileSync(join(dataDir, f), "utf-8")) as Timeline)
   .filter((t) => Array.isArray(t.events));

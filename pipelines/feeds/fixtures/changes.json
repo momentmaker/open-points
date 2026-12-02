@@ -2,10 +2,12 @@
   "version": "https://jsonfeed.org/version/1.1",
   "title": "open-points changes",
   "home_page_url": "https://github.com/momentmaker/open-points",
+  "feed_url": "https://raw.githubusercontent.com/momentmaker/open-points/main/feeds/changes.json",
   "items": [
     {
       "id": "us/cards/amex/platinum#2025-11-annual-fee",
-      "title": "The Platinum Card from American Express: annual fee $695 → $895 (new applicants)",
+      "title": "The Platinum Card from American Express: annual fee: $695 → $895 (new applicants)",
+      "content_text": "The Platinum Card from American Express: annual fee: $695 → $895 (new applicants)",
       "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/platinum.json",
       "date_published": "2025-09-18T00:00:00Z",
       "_open_points": {
@@ -14,7 +16,8 @@
     },
     {
       "id": "us/cards/amex/platinum#2022-01-annual-fee-existing",
-      "title": "The Platinum Card from American Express: annual fee $550 → $695 (existing cardholders)",
+      "title": "The Platinum Card from American Express: annual fee: $550 → $695 (existing cardholders)",
+      "content_text": "The Platinum Card from American Express: annual fee: $550 → $695 (existing cardholders) (unverified: secondary sources only)",
       "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/platinum.json",
       "date_published": "2022-01-01T00:00:00Z",
       "_open_points": {
@@ -23,7 +26,8 @@
     },
     {
       "id": "us/cards/amex/platinum#2021-07-annual-fee",
-      "title": "The Platinum Card from American Express: annual fee $550 → $695 (new applicants)",
+      "title": "The Platinum Card from American Express: annual fee: $550 → $695 (new applicants)",
+      "content_text": "The Platinum Card from American Express: annual fee: $550 → $695 (new applicants)",
       "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/platinum.json",
       "date_published": "2021-07-01T00:00:00Z",
       "_open_points": {
