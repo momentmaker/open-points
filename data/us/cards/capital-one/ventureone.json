@@ -195,72 +195,6 @@
       "audience": "new",
       "changes": [
         {
-          "from": {
-            "eligibility_text": null,
-            "tiers": [
-              {
-                "months": 3,
-                "rewards": [
-                  {
-                    "points": 20000,
-                    "program": "us/programs/capital-one-miles",
-                    "type": "points"
-                  }
-                ],
-                "spend": {
-                  "amount": 100000,
-                  "currency": "USD"
-                }
-              }
-            ],
-            "via": null
-          },
-          "op": "set",
-          "path": "/offers/public",
-          "to": {
-            "eligibility_text": null,
-            "tiers": [
-              {
-                "months": 3,
-                "rewards": [
-                  {
-                    "points": 20000,
-                    "program": "us/programs/capital-one-miles",
-                    "type": "points"
-                  }
-                ],
-                "spend": {
-                  "amount": 50000,
-                  "currency": "USD"
-                }
-              }
-            ],
-            "via": null
-          }
-        }
-      ],
-      "effective": {
-        "not_after": "2023-07-16",
-        "not_before": "2019-07-02"
-      },
-      "key": "2023-07-offers-public",
-      "note": "First shown in the Wayback snapshot of 20220703094220; the snapshot of 20190708043301 still showed the previous value.",
-      "sources": [
-        {
-          "accessed": "2026-12-01",
-          "archive_url": "https://web.archive.org/web/20220703094220/https://www.capitalone.com/credit-cards/ventureone/",
-          "kind": "official-page",
-          "quote": "Earn 20,000 bonus miles once you spend $500 on purchases within the first 3 months from account opening",
-          "type": "primary",
-          "url": "https://www.capitalone.com/credit-cards/ventureone/"
-        }
-      ]
-    },
-    {
-      "announced": null,
-      "audience": "new",
-      "changes": [
-        {
           "op": "add",
           "path": "/earn/car-rentals-portal",
           "to": {
@@ -333,6 +267,77 @@
           "quote": "Earn unlimited 5 miles per dollar on hotels and rental cars booked through Capital One Travel",
           "type": "primary",
           "url": "https://www.capitalone.com/credit-cards/ventureone/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 20000,
+                    "program": "us/programs/capital-one-miles",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 100000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 20000,
+                    "program": "us/programs/capital-one-miles",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 50000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": "2021-09",
+      "key": "2023-07-offers-public",
+      "note": "First shown in the Wayback snapshot of 20220703094220; the snapshot of 20190708043301 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-01",
+          "archive_url": "https://web.archive.org/web/20220703094220/https://www.capitalone.com/credit-cards/ventureone/",
+          "kind": "official-page",
+          "quote": "Earn 20,000 bonus miles once you spend $500 on purchases within the first 3 months from account opening",
+          "type": "primary",
+          "url": "https://www.capitalone.com/credit-cards/ventureone/"
+        },
+        {
+          "accessed": "2026-12-02",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://nickroshdiehgroup.wordpress.com/2024/01/14/the-best-time-to-apply-for-these-popular-capital-one-credit-cards-based-on-offer-history-2/"
         }
       ]
     }
