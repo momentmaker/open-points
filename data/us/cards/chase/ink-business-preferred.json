@@ -51,10 +51,7 @@
           }
         }
       ],
-      "effective": {
-        "not_after": "2020-04-06",
-        "not_before": "2020-03-16"
-      },
+      "effective": "2020-03-17",
       "key": "2020-04-offers-public",
       "note": "First shown in the Wayback snapshot of 20200406235350; the snapshot of 20200316014108 still showed the previous value.",
       "sources": [
@@ -65,6 +62,14 @@
           "quote": "Earn 100,000 Bonus Points",
           "type": "primary",
           "url": "https://creditcards.chase.com/business-credit-cards/ink/business-preferred"
+        },
+        {
+          "accessed": "2026-12-02",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://www.doctorofcredit.com/chase-ink-preferred-100000-points-offer-with-15000-spend/"
         }
       ]
     },
@@ -117,10 +122,7 @@
           }
         }
       ],
-      "effective": {
-        "not_after": "2023-07-14",
-        "not_before": "2023-06-15"
-      },
+      "effective": "2023-06-29",
       "key": "2023-07-offers-public",
       "note": "First shown in the Wayback snapshot of 20230714064124; the snapshot of 20230615081725 still showed the previous value.",
       "sources": [
@@ -131,6 +133,14 @@
           "quote": "100,000 bonus points after you spend $8,000 on purchases in the first 3 months after account opening.",
           "type": "primary",
           "url": "https://creditcards.chase.com/business-credit-cards/ink/business-preferred"
+        },
+        {
+          "accessed": "2026-12-02",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://milevalue.com/100000-point-welcome-bonus-with-chase-ink-business-preferred-is-now-available-after-spending-8000/"
         }
       ]
     },
@@ -249,10 +259,7 @@
           }
         }
       ],
-      "effective": {
-        "not_after": "2025-12-04",
-        "not_before": "2025-10-27"
-      },
+      "effective": "2025-11-21",
       "key": "2025-12-offers-public",
       "note": "First shown in the Wayback snapshot of 20251204042254; the snapshot of 20251027143127 still showed the previous value.",
       "sources": [
@@ -263,6 +270,14 @@
           "quote": "100,000 Bonus Points After You Spend $8,000 On Purchases In The First 3 Months From Account Opening",
           "type": "primary",
           "url": "https://creditcards.chase.com/business-credit-cards/ink/business-preferred"
+        },
+        {
+          "accessed": "2026-12-02",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://www.doctorofcredit.com/targeted-chase-ink-business-preferred-100000-points-offer-with-8000-spend-requirement/"
         }
       ]
     }
