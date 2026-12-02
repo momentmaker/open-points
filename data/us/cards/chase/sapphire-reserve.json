@@ -383,10 +383,7 @@
           }
         }
       ],
-      "effective": {
-        "not_after": "2021-10-22",
-        "not_before": "2021-10-02"
-      },
+      "effective": "2021-10-08",
       "key": "2021-10-offers-public",
       "note": "First shown in the Wayback snapshot of 20211022090624; the snapshot of 20211002000622 still showed the previous value.",
       "sources": [
@@ -397,6 +394,14 @@
           "quote": "50,000 Bonus Points After You Spend $4,000 On Purchases In The First 3 Months From Account Opening",
           "type": "primary",
           "url": "https://creditcards.chase.com/rewards-credit-cards/sapphire/reserve"
+        },
+        {
+          "accessed": "2026-12-02",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://www.doctorofcredit.com/chase-sapphire-reserve-60000-public-online-signup-bonus-begins-march-21/"
         }
       ]
     },
@@ -538,46 +543,6 @@
       "changes": [
         {
           "from": {
-            "amount": 55000,
-            "currency": "USD",
-            "first_year_waived": false,
-            "tax_included": null,
-            "waiver_condition": null
-          },
-          "op": "set",
-          "path": "/annual_fee",
-          "to": {
-            "amount": 79500,
-            "currency": "USD",
-            "first_year_waived": false,
-            "tax_included": null,
-            "waiver_condition": null
-          }
-        }
-      ],
-      "effective": {
-        "not_after": "2025-06-25",
-        "not_before": "2025-06-13"
-      },
-      "key": "2025-06-annual-fee",
-      "note": "First shown in the Wayback snapshot of 20250625184051; the snapshot of 20250613042253 still showed the previous value.",
-      "sources": [
-        {
-          "accessed": "2026-11-30",
-          "archive_url": "https://web.archive.org/web/20250625184051/https://creditcards.chase.com/rewards-credit-cards/sapphire/reserve",
-          "kind": "official-page",
-          "quote": "$795 annual fee",
-          "type": "primary",
-          "url": "https://creditcards.chase.com/rewards-credit-cards/sapphire/reserve"
-        }
-      ]
-    },
-    {
-      "announced": null,
-      "audience": "new",
-      "changes": [
-        {
-          "from": {
             "auto_top_category": false,
             "cap": null,
             "category": "car-rentals",
@@ -657,46 +622,6 @@
       "audience": "new",
       "changes": [
         {
-          "op": "add",
-          "path": "/earn/flights",
-          "to": {
-            "auto_top_category": false,
-            "cap": null,
-            "category": "flights",
-            "channel": "direct",
-            "label": "4x points on flights booked direct",
-            "per": {
-              "amount": 100,
-              "currency": "USD"
-            },
-            "points": 4,
-            "rotating": false,
-            "rounding": null
-          }
-        }
-      ],
-      "effective": {
-        "not_after": "2025-06-25",
-        "not_before": "2025-06-13"
-      },
-      "key": "2025-06-earn-flights",
-      "note": "First shown in the Wayback snapshot of 20250625184051; the snapshot of 20250613042253 still showed the previous value.",
-      "sources": [
-        {
-          "accessed": "2026-11-30",
-          "archive_url": "https://web.archive.org/web/20250625184051/https://creditcards.chase.com/rewards-credit-cards/sapphire/reserve",
-          "kind": "official-page",
-          "quote": "on flights booked direct",
-          "type": "primary",
-          "url": "https://creditcards.chase.com/rewards-credit-cards/sapphire/reserve"
-        }
-      ]
-    },
-    {
-      "announced": null,
-      "audience": "new",
-      "changes": [
-        {
           "from": {
             "auto_top_category": false,
             "cap": null,
@@ -727,46 +652,6 @@
           "archive_url": "https://web.archive.org/web/20250625184051/https://creditcards.chase.com/rewards-credit-cards/sapphire/reserve",
           "kind": "official-page",
           "quote": null,
-          "type": "primary",
-          "url": "https://creditcards.chase.com/rewards-credit-cards/sapphire/reserve"
-        }
-      ]
-    },
-    {
-      "announced": null,
-      "audience": "new",
-      "changes": [
-        {
-          "op": "add",
-          "path": "/earn/hotels",
-          "to": {
-            "auto_top_category": false,
-            "cap": null,
-            "category": "hotels",
-            "channel": "direct",
-            "label": "4x points on hotels booked direct",
-            "per": {
-              "amount": 100,
-              "currency": "USD"
-            },
-            "points": 4,
-            "rotating": false,
-            "rounding": null
-          }
-        }
-      ],
-      "effective": {
-        "not_after": "2025-06-25",
-        "not_before": "2025-06-13"
-      },
-      "key": "2025-06-earn-hotels",
-      "note": "First shown in the Wayback snapshot of 20250625184051; the snapshot of 20250613042253 still showed the previous value.",
-      "sources": [
-        {
-          "accessed": "2026-11-30",
-          "archive_url": "https://web.archive.org/web/20250625184051/https://creditcards.chase.com/rewards-credit-cards/sapphire/reserve",
-          "kind": "official-page",
-          "quote": "on hotels booked direct",
           "type": "primary",
           "url": "https://creditcards.chase.com/rewards-credit-cards/sapphire/reserve"
         }
@@ -875,10 +760,7 @@
           }
         }
       ],
-      "effective": {
-        "not_after": "2025-06-25",
-        "not_before": "2025-06-13"
-      },
+      "effective": "2025-06-23",
       "key": "2025-06-earn-travel-portal",
       "note": "First shown in the Wayback snapshot of 20250625184051; the snapshot of 20250613042253 still showed the previous value.",
       "sources": [
@@ -889,6 +771,149 @@
           "quote": "on all purchases through Chase Travel, including The Edit SM",
           "type": "primary",
           "url": "https://creditcards.chase.com/rewards-credit-cards/sapphire/reserve"
+        },
+        {
+          "accessed": "2026-12-02",
+          "archive_url": null,
+          "kind": "press-release",
+          "quote": "8x points on all Chase Travel purchases, replacing 5x points on flights and 10x points on hotels and car rentals booked through Chase Travel",
+          "type": "primary",
+          "url": "https://media.chase.com/news/the-most-rewarding-cards-are-here"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "op": "add",
+          "path": "/earn/hotels",
+          "to": {
+            "auto_top_category": false,
+            "cap": null,
+            "category": "hotels",
+            "channel": "direct",
+            "label": "4x points on hotels booked direct",
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 4,
+            "rotating": false,
+            "rounding": null
+          }
+        }
+      ],
+      "effective": "2025-06-23",
+      "key": "2025-06-earn-hotels",
+      "note": "First shown in the Wayback snapshot of 20250625184051; the snapshot of 20250613042253 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-11-30",
+          "archive_url": "https://web.archive.org/web/20250625184051/https://creditcards.chase.com/rewards-credit-cards/sapphire/reserve",
+          "kind": "official-page",
+          "quote": "on hotels booked direct",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/rewards-credit-cards/sapphire/reserve"
+        },
+        {
+          "accessed": "2026-12-02",
+          "archive_url": null,
+          "kind": "press-release",
+          "quote": "4x points on flights and hotels booked direct, replacing 3x points on all travel",
+          "type": "primary",
+          "url": "https://media.chase.com/news/the-most-rewarding-cards-are-here"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "op": "add",
+          "path": "/earn/flights",
+          "to": {
+            "auto_top_category": false,
+            "cap": null,
+            "category": "flights",
+            "channel": "direct",
+            "label": "4x points on flights booked direct",
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 4,
+            "rotating": false,
+            "rounding": null
+          }
+        }
+      ],
+      "effective": "2025-06-23",
+      "key": "2025-06-earn-flights",
+      "note": "First shown in the Wayback snapshot of 20250625184051; the snapshot of 20250613042253 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-11-30",
+          "archive_url": "https://web.archive.org/web/20250625184051/https://creditcards.chase.com/rewards-credit-cards/sapphire/reserve",
+          "kind": "official-page",
+          "quote": "on flights booked direct",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/rewards-credit-cards/sapphire/reserve"
+        },
+        {
+          "accessed": "2026-12-02",
+          "archive_url": null,
+          "kind": "press-release",
+          "quote": "4x points on flights and hotels booked direct, replacing 3x points on all travel",
+          "type": "primary",
+          "url": "https://media.chase.com/news/the-most-rewarding-cards-are-here"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "amount": 55000,
+            "currency": "USD",
+            "first_year_waived": false,
+            "tax_included": null,
+            "waiver_condition": null
+          },
+          "op": "set",
+          "path": "/annual_fee",
+          "to": {
+            "amount": 79500,
+            "currency": "USD",
+            "first_year_waived": false,
+            "tax_included": null,
+            "waiver_condition": null
+          }
+        }
+      ],
+      "effective": "2025-06-23",
+      "key": "2025-06-annual-fee",
+      "note": "First shown in the Wayback snapshot of 20250625184051; the snapshot of 20250613042253 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-11-30",
+          "archive_url": "https://web.archive.org/web/20250625184051/https://creditcards.chase.com/rewards-credit-cards/sapphire/reserve",
+          "kind": "official-page",
+          "quote": "$795 annual fee",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/rewards-credit-cards/sapphire/reserve"
+        },
+        {
+          "accessed": "2026-12-02",
+          "archive_url": null,
+          "kind": "press-release",
+          "quote": "The annual fee is now $795 with a $195 annual fee for authorized user cards, and no foreign transaction fees.",
+          "type": "primary",
+          "url": "https://media.chase.com/news/the-most-rewarding-cards-are-here"
         }
       ]
     },
