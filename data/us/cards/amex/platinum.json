@@ -134,46 +134,6 @@
       "changes": [
         {
           "from": {
-            "amount": 55000,
-            "currency": "USD",
-            "first_year_waived": false,
-            "tax_included": null,
-            "waiver_condition": null
-          },
-          "op": "set",
-          "path": "/annual_fee",
-          "to": {
-            "amount": 69500,
-            "currency": "USD",
-            "first_year_waived": false,
-            "tax_included": null,
-            "waiver_condition": null
-          }
-        }
-      ],
-      "effective": {
-        "not_after": "2021-08-27",
-        "not_before": "2020-12-21"
-      },
-      "key": "2021-08-annual-fee",
-      "note": "First shown in the Wayback snapshot of 20210411090428; the snapshot of 20210325153826 still showed the previous value.",
-      "sources": [
-        {
-          "accessed": "2026-12-01",
-          "archive_url": "https://web.archive.org/web/20210411090428/https://www.americanexpress.com/us/credit-cards/card/platinum/",
-          "kind": "official-page",
-          "quote": "Annual Fee: $695",
-          "type": "primary",
-          "url": "https://www.americanexpress.com/us/credit-cards/card/platinum/"
-        }
-      ]
-    },
-    {
-      "announced": null,
-      "audience": "new",
-      "changes": [
-        {
-          "from": {
             "auto_top_category": false,
             "cap": null,
             "category": "other",
@@ -205,6 +165,51 @@
           "quote": null,
           "type": "primary",
           "url": "https://www.americanexpress.com/us/credit-cards/card/platinum/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "amount": 55000,
+            "currency": "USD",
+            "first_year_waived": false,
+            "tax_included": null,
+            "waiver_condition": null
+          },
+          "op": "set",
+          "path": "/annual_fee",
+          "to": {
+            "amount": 69500,
+            "currency": "USD",
+            "first_year_waived": false,
+            "tax_included": null,
+            "waiver_condition": null
+          }
+        }
+      ],
+      "effective": "2021-07-01",
+      "key": "2021-08-annual-fee",
+      "note": "First shown in the Wayback snapshot of 20210411090428; the snapshot of 20210325153826 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-01",
+          "archive_url": "https://web.archive.org/web/20210411090428/https://www.americanexpress.com/us/credit-cards/card/platinum/",
+          "kind": "official-page",
+          "quote": "Annual Fee: $695",
+          "type": "primary",
+          "url": "https://www.americanexpress.com/us/credit-cards/card/platinum/"
+        },
+        {
+          "accessed": "2026-12-02",
+          "archive_url": null,
+          "kind": "press-release",
+          "quote": "With everything it has to offer, the Platinum Card now has an annual fee of $695.",
+          "type": "primary",
+          "url": "https://www.stocktitan.net/news/AXP/american-express-enhances-the-u-s-platinum-card-r-with-new-suite-of-9nfklebhlf34.html"
         }
       ]
     },
@@ -271,6 +276,43 @@
           "quote": "Earn 100,000 Membership Rewards ® Points after you spend $6,000 on purchases on your new Card in your first 6 months of Card Membership.",
           "type": "primary",
           "url": "https://www.americanexpress.com/us/credit-cards/card/platinum/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "existing",
+      "changes": [
+        {
+          "from": {
+            "amount": 55000,
+            "currency": "USD",
+            "first_year_waived": false,
+            "tax_included": null,
+            "waiver_condition": null
+          },
+          "op": "set",
+          "path": "/annual_fee",
+          "to": {
+            "amount": 69500,
+            "currency": "USD",
+            "first_year_waived": false,
+            "tax_included": null,
+            "waiver_condition": null
+          }
+        }
+      ],
+      "effective": "2022-01-01",
+      "key": "2022-01-annual-fee-existing",
+      "note": "From a lead; no primary source confirms it yet.",
+      "sources": [
+        {
+          "accessed": "2026-12-02",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://www.stocktitan.net/news/AXP/american-express-enhances-the-u-s-platinum-card-r-with-new-suite-of-9nfklebhlf34.html"
         }
       ]
     },
@@ -535,10 +577,7 @@
           }
         }
       ],
-      "effective": {
-        "not_after": "2025-11-28",
-        "not_before": "2025-05-09"
-      },
+      "effective": "2025-09-18",
       "key": "2025-11-annual-fee",
       "note": "First shown in the Wayback snapshot of 20250918115614; the snapshot of 20250809172928 still showed the previous value.",
       "sources": [
@@ -549,6 +588,51 @@
           "quote": "Annual Fee : $895",
           "type": "primary",
           "url": "https://www.americanexpress.com/us/credit-cards/card/platinum/"
+        },
+        {
+          "accessed": "2026-12-02",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://viewfromthewing.com/your-amex-platinum-fee-jumps-to-895-next-year-but-the-new-benefits-start-today/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "existing",
+      "changes": [
+        {
+          "from": {
+            "amount": 69500,
+            "currency": "USD",
+            "first_year_waived": false,
+            "tax_included": null,
+            "waiver_condition": null
+          },
+          "op": "set",
+          "path": "/annual_fee",
+          "to": {
+            "amount": 89500,
+            "currency": "USD",
+            "first_year_waived": false,
+            "tax_included": null,
+            "waiver_condition": null
+          }
+        }
+      ],
+      "effective": "2026-01-02",
+      "key": "2026-01-annual-fee-existing",
+      "note": "From a lead; no primary source confirms it yet.",
+      "sources": [
+        {
+          "accessed": "2026-12-02",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://viewfromthewing.com/your-amex-platinum-fee-jumps-to-895-next-year-but-the-new-benefits-start-today/"
         }
       ]
     },
@@ -601,10 +685,7 @@
           }
         }
       ],
-      "effective": {
-        "not_after": "2026-02-08",
-        "not_before": "2025-05-09"
-      },
+      "effective": "2026-02-05",
       "key": "2026-02-offers-public",
       "note": "First shown in the Wayback snapshot of 20260101235547; the snapshot of 20250703083641 still showed the previous value.",
       "sources": [
@@ -615,6 +696,14 @@
           "quote": "AS HIGH AS 175,000 Membership Rewards ® points after you spend $12,000 in purchases on your new Card within the first 6 months of Card Membership.",
           "type": "primary",
           "url": "https://www.americanexpress.com/us/credit-cards/card/platinum/"
+        },
+        {
+          "accessed": "2026-12-02",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://upgradedpoints.com/news/amex-platinum-card-increases-spending-requirement/"
         }
       ]
     }
