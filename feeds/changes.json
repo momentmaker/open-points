@@ -85,6 +85,26 @@
       }
     },
     {
+      "id": "us/cards/amex/green#2026-08-name",
+      "title": "American Express Green Card: /name/en changed",
+      "content_text": "American Express Green Card: /name/en changed (unverified: secondary sources only)",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/green.json",
+      "date_published": "2026-08-20T00:00:00Z",
+      "_open_points": {
+        "verified": false
+      }
+    },
+    {
+      "id": "us/cards/amex/green#2026-07-status",
+      "title": "American Express Green Card: /status changed",
+      "content_text": "American Express Green Card: /status changed (unverified: secondary sources only)",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/green.json",
+      "date_published": "2026-07-23T00:00:00Z",
+      "_open_points": {
+        "verified": false
+      }
+    },
+    {
       "id": "us/cards/chase/sapphire-preferred#2026-06-earn-gas",
       "title": "Chase Sapphire Preferred: earn rate on gas: new, 3x (new applicants)",
       "content_text": "Chase Sapphire Preferred: earn rate on gas: new, 3x (new applicants)",
@@ -150,6 +170,26 @@
       "content_text": "American Express Gold Card: earn rate on hotels booked through the issuer's travel site: 2x → 5x (new applicants)",
       "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/gold.json",
       "date_published": "2026-04-30T00:00:00Z",
+      "_open_points": {
+        "verified": true
+      }
+    },
+    {
+      "id": "us/cards/capital-one/spark-miles-select#2026-04-name",
+      "title": "Capital One Spark Miles Select for Business: /name/en changed",
+      "content_text": "Capital One Spark Miles Select for Business: /name/en changed",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/capital-one/spark-miles-select.json",
+      "date_published": "2026-04-14T00:00:00Z",
+      "_open_points": {
+        "verified": true
+      }
+    },
+    {
+      "id": "us/cards/capital-one/spark-miles#2026-04-name",
+      "title": "Capital One Spark Miles for Business: /name/en changed",
+      "content_text": "Capital One Spark Miles for Business: /name/en changed",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/capital-one/spark-miles.json",
+      "date_published": "2026-04-14T00:00:00Z",
       "_open_points": {
         "verified": true
       }
@@ -280,6 +320,56 @@
       "content_text": "American Express Green Card: public welcome offer: 40,000 points after $3,000 in 6 months → 60,000 points after $3,000 in 6 months (new applicants) (unverified: secondary sources only)",
       "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/green.json",
       "date_published": "2025-09-26T00:00:00Z",
+      "_open_points": {
+        "verified": false
+      }
+    },
+    {
+      "id": "us/cards/amex/business-platinum#2025-09-earn-construction-hardware",
+      "title": "The Business Platinum Card from American Express: earn rate on construction-hardware: new, 2x",
+      "content_text": "The Business Platinum Card from American Express: earn rate on construction-hardware: new, 2x (unverified: secondary sources only)",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/business-platinum.json",
+      "date_published": "2025-09-18T00:00:00Z",
+      "_open_points": {
+        "verified": false
+      }
+    },
+    {
+      "id": "us/cards/amex/business-platinum#2025-09-earn-electronics",
+      "title": "The Business Platinum Card from American Express: earn rate on electronics: new, 2x",
+      "content_text": "The Business Platinum Card from American Express: earn rate on electronics: new, 2x (unverified: secondary sources only)",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/business-platinum.json",
+      "date_published": "2025-09-18T00:00:00Z",
+      "_open_points": {
+        "verified": false
+      }
+    },
+    {
+      "id": "us/cards/amex/business-platinum#2025-09-earn-large-purchases",
+      "title": "The Business Platinum Card from American Express: earn rate on large-purchases: new, 2x",
+      "content_text": "The Business Platinum Card from American Express: earn rate on large-purchases: new, 2x (unverified: secondary sources only)",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/business-platinum.json",
+      "date_published": "2025-09-18T00:00:00Z",
+      "_open_points": {
+        "verified": false
+      }
+    },
+    {
+      "id": "us/cards/amex/business-platinum#2025-09-earn-shipping",
+      "title": "The Business Platinum Card from American Express: earn rate on shipping: new, 2x",
+      "content_text": "The Business Platinum Card from American Express: earn rate on shipping: new, 2x (unverified: secondary sources only)",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/business-platinum.json",
+      "date_published": "2025-09-18T00:00:00Z",
+      "_open_points": {
+        "verified": false
+      }
+    },
+    {
+      "id": "us/cards/amex/business-platinum#2025-09-earn-software-cloud",
+      "title": "The Business Platinum Card from American Express: earn rate on software-cloud: new, 2x",
+      "content_text": "The Business Platinum Card from American Express: earn rate on software-cloud: new, 2x (unverified: secondary sources only)",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/business-platinum.json",
+      "date_published": "2025-09-18T00:00:00Z",
       "_open_points": {
         "verified": false
       }

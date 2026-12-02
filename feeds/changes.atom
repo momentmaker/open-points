@@ -55,6 +55,18 @@
     <updated>2026-09-17T00:00:00Z</updated>
   </entry>
   <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/amex/green#2026-08-name</id>
+    <title>American Express Green Card: /name/en changed [unverified]</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/green.json"/>
+    <updated>2026-08-20T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/amex/green#2026-07-status</id>
+    <title>American Express Green Card: /status changed [unverified]</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/green.json"/>
+    <updated>2026-07-23T00:00:00Z</updated>
+  </entry>
+  <entry>
     <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/sapphire-preferred#2026-06-earn-gas</id>
     <title>Chase Sapphire Preferred: earn rate on gas: new, 3x (new applicants)</title>
     <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/sapphire-preferred.json"/>
@@ -95,6 +107,18 @@
     <title>American Express Gold Card: earn rate on hotels booked through the issuer's travel site: 2x → 5x (new applicants)</title>
     <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/gold.json"/>
     <updated>2026-04-30T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/capital-one/spark-miles-select#2026-04-name</id>
+    <title>Capital One Spark Miles Select for Business: /name/en changed</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/capital-one/spark-miles-select.json"/>
+    <updated>2026-04-14T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/capital-one/spark-miles#2026-04-name</id>
+    <title>Capital One Spark Miles for Business: /name/en changed</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/capital-one/spark-miles.json"/>
+    <updated>2026-04-14T00:00:00Z</updated>
   </entry>
   <entry>
     <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/amex/gold#2026-05-offers-public</id>
@@ -173,6 +197,36 @@
     <title>American Express Green Card: public welcome offer: 40,000 points after $3,000 in 6 months → 60,000 points after $3,000 in 6 months (new applicants) [unverified]</title>
     <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/green.json"/>
     <updated>2025-09-26T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/amex/business-platinum#2025-09-earn-construction-hardware</id>
+    <title>The Business Platinum Card from American Express: earn rate on construction-hardware: new, 2x [unverified]</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/business-platinum.json"/>
+    <updated>2025-09-18T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/amex/business-platinum#2025-09-earn-electronics</id>
+    <title>The Business Platinum Card from American Express: earn rate on electronics: new, 2x [unverified]</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/business-platinum.json"/>
+    <updated>2025-09-18T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/amex/business-platinum#2025-09-earn-large-purchases</id>
+    <title>The Business Platinum Card from American Express: earn rate on large-purchases: new, 2x [unverified]</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/business-platinum.json"/>
+    <updated>2025-09-18T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/amex/business-platinum#2025-09-earn-shipping</id>
+    <title>The Business Platinum Card from American Express: earn rate on shipping: new, 2x [unverified]</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/business-platinum.json"/>
+    <updated>2025-09-18T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/amex/business-platinum#2025-09-earn-software-cloud</id>
+    <title>The Business Platinum Card from American Express: earn rate on software-cloud: new, 2x [unverified]</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/business-platinum.json"/>
+    <updated>2025-09-18T00:00:00Z</updated>
   </entry>
   <entry>
     <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/amex/platinum#2025-11-annual-fee</id>
