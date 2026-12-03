@@ -1,0 +1,261 @@
+{
+  "$schema": "https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0/schema/v0/card.schema.json",
+  "id": "us/cards/chase/marriott-bountiful",
+  "events": [
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 125000,
+                    "program": "global/programs/marriott-bonvoy",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 400000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 85000,
+                    "program": "global/programs/marriott-bonvoy",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 400000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2023-02-04",
+        "not_before": "2022-11-12"
+      },
+      "key": "2023-02-offers-public",
+      "note": "First shown in the Wayback snapshot of 20230204191712; the snapshot of 20221112153427 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-03",
+          "archive_url": "https://web.archive.org/web/20230204191712/https://creditcards.chase.com/travel-credit-cards/marriott-bonvoy/bountiful",
+          "kind": "official-page",
+          "quote": "Earn 85,000 Bonus Points after you spend $4,000 in purchases in your first 3 months from your account opening.",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/travel-credit-cards/marriott-bonvoy/bountiful"
+        }
+      ]
+    }
+  ],
+  "initial": {
+    "effective": "2022-09-23",
+    "sources": [
+      {
+        "accessed": "2026-12-03",
+        "archive_url": "https://web.archive.org/web/20220923023824/https://creditcards.chase.com/travel-credit-cards/marriott-bonvoy/bountiful",
+        "kind": "official-page",
+        "quote": "earn Marriott Bonvoy Points by using a Marriott Bonvoy Visa Credit Card for purchases",
+        "type": "primary",
+        "url": "https://creditcards.chase.com/travel-credit-cards/marriott-bonvoy/bountiful"
+      },
+      {
+        "accessed": "2026-12-03",
+        "archive_url": "https://web.archive.org/web/20220923023824/https://creditcards.chase.com/travel-credit-cards/marriott-bonvoy/bountiful",
+        "kind": "official-page",
+        "quote": "$250",
+        "type": "primary",
+        "url": "https://creditcards.chase.com/travel-credit-cards/marriott-bonvoy/bountiful"
+      },
+      {
+        "accessed": "2026-12-03",
+        "archive_url": "https://web.archive.org/web/20220923023824/https://creditcards.chase.com/travel-credit-cards/marriott-bonvoy/bountiful",
+        "kind": "official-page",
+        "quote": "You will pay no foreign transaction fees when you use your card for purchases made outside the United States.",
+        "type": "primary",
+        "url": "https://creditcards.chase.com/travel-credit-cards/marriott-bonvoy/bountiful"
+      },
+      {
+        "accessed": "2026-12-03",
+        "archive_url": "https://web.archive.org/web/20220923023824/https://creditcards.chase.com/travel-credit-cards/marriott-bonvoy/bountiful",
+        "kind": "official-page",
+        "quote": "Earn 125,000 Bonus Points after you spend $4,000 in purchases in your first 3 months from your account opening.",
+        "type": "primary",
+        "url": "https://creditcards.chase.com/travel-credit-cards/marriott-bonvoy/bountiful"
+      },
+      {
+        "accessed": "2026-12-03",
+        "archive_url": "https://web.archive.org/web/20220923023824/https://creditcards.chase.com/travel-credit-cards/marriott-bonvoy/bountiful",
+        "kind": "official-page",
+        "quote": "Earn 4X points for every $1 on the first $15,000 in combined purchases each year on grocery stores and dining.",
+        "type": "primary",
+        "url": "https://creditcards.chase.com/travel-credit-cards/marriott-bonvoy/bountiful"
+      },
+      {
+        "accessed": "2026-12-03",
+        "archive_url": "https://web.archive.org/web/20220923023824/https://creditcards.chase.com/travel-credit-cards/marriott-bonvoy/bountiful",
+        "kind": "official-page",
+        "quote": "Earn 6X points for every $1 spent at over 7,000 hotels participating in Marriott Bonvoy ®",
+        "type": "primary",
+        "url": "https://creditcards.chase.com/travel-credit-cards/marriott-bonvoy/bountiful"
+      },
+      {
+        "accessed": "2026-12-03",
+        "archive_url": "https://web.archive.org/web/20220923023824/https://creditcards.chase.com/travel-credit-cards/marriott-bonvoy/bountiful",
+        "kind": "official-page",
+        "quote": "Earn 2X points for every $1 you spend on all other purchases.",
+        "type": "primary",
+        "url": "https://creditcards.chase.com/travel-credit-cards/marriott-bonvoy/bountiful"
+      }
+    ],
+    "state": {
+      "annual_fee": {
+        "amount": 25000,
+        "currency": "USD",
+        "first_year_waived": false,
+        "tax_included": null,
+        "waiver_condition": null
+      },
+      "benefits": null,
+      "business": "none",
+      "credits": null,
+      "earn": {
+        "dining": {
+          "auto_top_category": false,
+          "cap": {
+            "amount": {
+              "amount": 1500000,
+              "currency": "USD"
+            },
+            "period": "year"
+          },
+          "cap_group": "cap-1500000-year",
+          "category": "dining",
+          "channel": "any",
+          "label": "4X points on dining",
+          "min_transaction": null,
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 4,
+          "rotating": false,
+          "rounding": null
+        },
+        "groceries": {
+          "auto_top_category": false,
+          "cap": {
+            "amount": {
+              "amount": 1500000,
+              "currency": "USD"
+            },
+            "period": "year"
+          },
+          "cap_group": "cap-1500000-year",
+          "category": "groceries",
+          "channel": "any",
+          "label": "4X points on grocery stores",
+          "min_transaction": null,
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 4,
+          "rotating": false,
+          "rounding": null
+        },
+        "hotels": {
+          "auto_top_category": false,
+          "cap": null,
+          "cap_group": null,
+          "category": "hotels",
+          "channel": "any",
+          "label": "6X points at hotels participating in Marriott Bonvoy",
+          "min_transaction": null,
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 6,
+          "rotating": false,
+          "rounding": null
+        },
+        "other": {
+          "auto_top_category": false,
+          "cap": null,
+          "cap_group": null,
+          "category": "other",
+          "channel": "any",
+          "label": "2X points on all other purchases",
+          "min_transaction": null,
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 2,
+          "rotating": false,
+          "rounding": null
+        }
+      },
+      "family": "marriott",
+      "fx_fee_bps": 0,
+      "issuer": "us/issuers/chase",
+      "links": {
+        "official": "https://creditcards.chase.com/travel-credit-cards/marriott-bonvoy/bountiful",
+        "terms": null
+      },
+      "name": {
+        "en": "Marriott Bonvoy Bountiful® Credit Card"
+      },
+      "network": "visa",
+      "offers": {
+        "public": {
+          "eligibility_text": null,
+          "tiers": [
+            {
+              "months": 3,
+              "rewards": [
+                {
+                  "points": 125000,
+                  "program": "global/programs/marriott-bonvoy",
+                  "type": "points"
+                }
+              ],
+              "spend": {
+                "amount": 400000,
+                "currency": "USD"
+              }
+            }
+          ],
+          "via": null
+        }
+      },
+      "predecessor": null,
+      "program": "global/programs/marriott-bonvoy",
+      "requires_local_credit_history": null,
+      "segment": "personal",
+      "status": "active"
+    }
+  }
+}
