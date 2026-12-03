@@ -1,7 +1,56 @@
 {
   "$schema": "https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0/schema/v0/alliance.schema.json",
   "id": "global/alliances/oneworld",
-  "events": [],
+  "events": [
+    {
+      "announced": null,
+      "audience": "all",
+      "changes": [
+        {
+          "from": {},
+          "op": "set",
+          "path": "/members",
+          "to": {
+            "aa": true,
+            "as": true,
+            "at": true,
+            "ay": true,
+            "ba": true,
+            "cx": true,
+            "fj": true,
+            "ha": true,
+            "ib": true,
+            "jl": true,
+            "mh": true,
+            "qf": true,
+            "qr": true,
+            "rj": true,
+            "ul": true,
+            "wy": true
+          }
+        },
+        {
+          "from": false,
+          "op": "set",
+          "path": "/members_complete",
+          "to": true
+        }
+      ],
+      "effective": "2026-12-03",
+      "key": "2026-12-members",
+      "note": null,
+      "sources": [
+        {
+          "accessed": "2026-12-03",
+          "archive_url": null,
+          "kind": "official-page",
+          "quote": "one world brings together 16 world-class airlines – Alaska Airlines",
+          "type": "primary",
+          "url": "https://www.oneworld.com/news/oneworld-welcomes-hawaiian-airlines"
+        }
+      ]
+    }
+  ],
   "initial": {
     "effective": "2026-12-03",
     "sources": [

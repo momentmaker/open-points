@@ -1,0 +1,25 @@
+{
+  "$schema": "https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0/schema/v0/carrier.schema.json",
+  "id": "global/carriers/ha",
+  "events": [],
+  "initial": {
+    "effective": "2026-12-03",
+    "sources": [
+      {
+        "accessed": "2026-12-03",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "Hawaiian Airlines, Iberia",
+        "type": "primary",
+        "url": "https://www.oneworld.com/news/oneworld-welcomes-hawaiian-airlines"
+      }
+    ],
+    "state": {
+      "iata": "HA",
+      "name": {
+        "en": "Hawaiian Airlines"
+      },
+      "program": null
+    }
+  }
+}
