@@ -1,0 +1,89 @@
+{
+  "$schema": "https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0/schema/v0/card.schema.json",
+  "id": "us/cards/amex/delta-platinum-business",
+  "events": [],
+  "initial": {
+    "effective": "2025-01-06",
+    "sources": [
+      {
+        "accessed": "2026-12-03",
+        "archive_url": "https://web.archive.org/web/20250106024850/https://www.americanexpress.com/en-us/business/credit-cards/delta-skymiles-platinum/",
+        "kind": "official-page",
+        "quote": "Delta SkyMiles Platinum Business American Express Card",
+        "type": "primary",
+        "url": "https://www.americanexpress.com/en-us/business/credit-cards/delta-skymiles-platinum/"
+      },
+      {
+        "accessed": "2026-12-03",
+        "archive_url": "https://web.archive.org/web/20250106024850/https://www.americanexpress.com/en-us/business/credit-cards/delta-skymiles-platinum/",
+        "kind": "official-page",
+        "quote": "Annual Fee: $350 ¤",
+        "type": "primary",
+        "url": "https://www.americanexpress.com/en-us/business/credit-cards/delta-skymiles-platinum/"
+      },
+      {
+        "accessed": "2026-12-03",
+        "archive_url": "https://web.archive.org/web/20260401041802/https://www.americanexpress.com/en-us/business/credit-cards/delta-skymiles-platinum/",
+        "kind": "official-page",
+        "quote": "There are no foreign transaction fees with your Delta SkyMiles Platinum Business Card.",
+        "type": "primary",
+        "url": "https://www.americanexpress.com/en-us/business/credit-cards/delta-skymiles-platinum/"
+      },
+      {
+        "accessed": "2026-12-03",
+        "archive_url": "https://web.archive.org/web/20250106024850/https://www.americanexpress.com/en-us/business/credit-cards/delta-skymiles-platinum/",
+        "kind": "official-page",
+        "quote": "1X MILES On Other Purchases",
+        "type": "primary",
+        "url": "https://www.americanexpress.com/en-us/business/credit-cards/delta-skymiles-platinum/"
+      }
+    ],
+    "state": {
+      "annual_fee": {
+        "amount": 35000,
+        "currency": "USD",
+        "first_year_waived": false,
+        "tax_included": null,
+        "waiver_condition": null
+      },
+      "benefits": null,
+      "business": null,
+      "credits": null,
+      "earn": {
+        "other": {
+          "auto_top_category": false,
+          "cap": null,
+          "cap_group": null,
+          "category": "other",
+          "channel": "any",
+          "label": "1X MILES On Other Purchases",
+          "min_transaction": null,
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 1,
+          "rotating": false,
+          "rounding": null
+        }
+      },
+      "family": "delta",
+      "fx_fee_bps": 0,
+      "issuer": "us/issuers/amex",
+      "links": {
+        "official": "https://www.americanexpress.com/en-us/business/credit-cards/delta-skymiles-platinum/",
+        "terms": null
+      },
+      "name": {
+        "en": "Delta SkyMiles Platinum Business American Express Card"
+      },
+      "network": "amex",
+      "offers": null,
+      "predecessor": null,
+      "program": "global/programs/delta-skymiles",
+      "requires_local_credit_history": null,
+      "segment": "business",
+      "status": "active"
+    }
+  }
+}
