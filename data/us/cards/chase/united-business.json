@@ -1,0 +1,749 @@
+{
+  "$schema": "https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0/schema/v0/card.schema.json",
+  "id": "us/cards/chase/united-business",
+  "events": [
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 60000,
+                    "program": "global/programs/united-mileageplus",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 300000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 75000,
+                    "program": "global/programs/united-mileageplus",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 500000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2021-02-26",
+        "not_before": "2021-02-16"
+      },
+      "key": "2021-02-offers-public",
+      "note": "First shown in the Wayback snapshot of 20210226205318; the snapshot of 20210216220911 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-03",
+          "archive_url": "https://web.archive.org/web/20210226205318/https://creditcards.chase.com/business-credit-cards/united/united-business-card",
+          "kind": "official-page",
+          "quote": "75,000 bonus miles after you spend $5,000 on purchases within the first 3 months of account opening.",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/business-credit-cards/united/united-business-card"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 75000,
+                    "program": "global/programs/united-mileageplus",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 500000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 50000,
+                    "program": "global/programs/united-mileageplus",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 500000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2023-08-12",
+        "not_before": "2023-05-21"
+      },
+      "key": "2023-08-offers-public",
+      "note": "First shown in the Wayback snapshot of 20230812000326; the snapshot of 20230521000328 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-03",
+          "archive_url": "https://web.archive.org/web/20230812000326/https://creditcards.chase.com/business-credit-cards/united/united-business-card",
+          "kind": "official-page",
+          "quote": "Earn 50,000 bonus miles after you spend $5,000 on purchases in the first 3 months your account is open.",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/business-credit-cards/united/united-business-card"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 50000,
+                    "program": "global/programs/united-mileageplus",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 500000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 75000,
+                    "program": "global/programs/united-mileageplus",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 500000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2024-04-02",
+        "not_before": "2024-01-01"
+      },
+      "key": "2024-04-offers-public",
+      "note": "First shown in the Wayback snapshot of 20240402151245; the snapshot of 20240101030844 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-03",
+          "archive_url": "https://web.archive.org/web/20240402151245/https://creditcards.chase.com/business-credit-cards/united/united-business-card",
+          "kind": "official-page",
+          "quote": "75,000 Bonus Miles After You Spend $5,000 On Purchases In The First 3 Months From Account Opening",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/business-credit-cards/united/united-business-card"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "amount": 9900,
+            "currency": "USD",
+            "first_year_waived": true,
+            "tax_included": null,
+            "waiver_condition": null
+          },
+          "op": "set",
+          "path": "/annual_fee",
+          "to": {
+            "amount": 15000,
+            "currency": "USD",
+            "first_year_waived": true,
+            "tax_included": null,
+            "waiver_condition": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2025-07-13",
+        "not_before": "2025-01-06"
+      },
+      "key": "2025-07-annual-fee",
+      "note": "First shown in the Wayback snapshot of 20250713044334; the snapshot of 20250106174135 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-03",
+          "archive_url": "https://web.archive.org/web/20250713044334/https://creditcards.chase.com/business-credit-cards/united/united-business-card",
+          "kind": "official-page",
+          "quote": "$0 intro annual fee for the first year, then $150.",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/business-credit-cards/united/united-business-card"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "amount": 15000,
+            "currency": "USD",
+            "first_year_waived": true,
+            "tax_included": null,
+            "waiver_condition": null
+          },
+          "op": "set",
+          "path": "/annual_fee",
+          "to": {
+            "amount": 15000,
+            "currency": "USD",
+            "first_year_waived": false,
+            "tax_included": null,
+            "waiver_condition": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2026-01-30",
+        "not_before": "2025-12-14"
+      },
+      "key": "2026-01-annual-fee",
+      "note": "First shown in the Wayback snapshot of 20260130115518; the snapshot of 20251214082902 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-03",
+          "archive_url": "https://web.archive.org/web/20260130115518/https://creditcards.chase.com/business-credit-cards/united/united-business-card",
+          "kind": "official-page",
+          "quote": "$150 Annual Fee",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/business-credit-cards/united/united-business-card"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 75000,
+                    "program": "global/programs/united-mileageplus",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 500000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 100000,
+                    "program": "global/programs/united-mileageplus",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 500000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2026-01-30",
+        "not_before": "2025-12-14"
+      },
+      "key": "2026-01-offers-public",
+      "note": "First shown in the Wayback snapshot of 20260130115518; the snapshot of 20251214082902 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-03",
+          "archive_url": "https://web.archive.org/web/20260130115518/https://creditcards.chase.com/business-credit-cards/united/united-business-card",
+          "kind": "official-page",
+          "quote": "100,000 Bonus Miles After You Spend $5,000 On Purchases In The First 3 Months From Account Opening",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/business-credit-cards/united/united-business-card"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "auto_top_category": false,
+            "cap": null,
+            "cap_group": null,
+            "category": "flights",
+            "channel": "direct",
+            "label": "2 miles per $1 spent on purchases from United",
+            "min_transaction": null,
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 2,
+            "rotating": false,
+            "rounding": null
+          },
+          "op": "set",
+          "path": "/earn/flights",
+          "to": {
+            "auto_top_category": false,
+            "cap": null,
+            "cap_group": null,
+            "category": "flights",
+            "channel": "direct",
+            "label": "8x total miles on United flights",
+            "min_transaction": null,
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 8,
+            "rotating": false,
+            "rounding": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2026-04-17",
+        "not_before": "2026-03-19"
+      },
+      "key": "2026-04-earn-flights",
+      "note": "First shown in the Wayback snapshot of 20260417054403; the snapshot of 20260319194637 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-03",
+          "archive_url": "https://web.archive.org/web/20260417054403/https://creditcards.chase.com/business-credit-cards/united/united-business-card",
+          "kind": "official-page",
+          "quote": "NEW! 8x total miles on United flights",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/business-credit-cards/united/united-business-card"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "auto_top_category": false,
+            "cap": null,
+            "cap_group": null,
+            "category": "flights",
+            "channel": "direct",
+            "label": "8x total miles on United flights",
+            "min_transaction": null,
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 8,
+            "rotating": false,
+            "rounding": null
+          },
+          "op": "set",
+          "path": "/earn/flights",
+          "to": {
+            "auto_top_category": false,
+            "cap": null,
+            "cap_group": null,
+            "category": "flights",
+            "channel": "direct",
+            "label": "2x miles on entire United purchase with United Business Card",
+            "min_transaction": null,
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 2,
+            "rotating": false,
+            "rounding": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2026-10-13",
+        "not_before": "2026-08-09"
+      },
+      "key": "2026-10-earn-flights",
+      "note": "First shown in the Wayback snapshot of 20261013190305; the snapshot of 20260809192902 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-03",
+          "archive_url": "https://web.archive.org/web/20261013190305/https://creditcards.chase.com/business-credit-cards/united/united-business-card",
+          "kind": "official-page",
+          "quote": "plus 2x miles on entire United purchase with United Business Card",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/business-credit-cards/united/united-business-card"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 100000,
+                    "program": "global/programs/united-mileageplus",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 500000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 90000,
+                    "program": "global/programs/united-mileageplus",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 500000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2026-10-13",
+        "not_before": "2026-08-09"
+      },
+      "key": "2026-10-offers-public",
+      "note": "First shown in the Wayback snapshot of 20261013190305; the snapshot of 20260809192902 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-03",
+          "archive_url": "https://web.archive.org/web/20261013190305/https://creditcards.chase.com/business-credit-cards/united/united-business-card",
+          "kind": "official-page",
+          "quote": "Earn 90,000 bonus miles + 2,000 PQP after you spend $5,000 on purchases in the first 3 months your account is open.",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/business-credit-cards/united/united-business-card"
+        }
+      ]
+    }
+  ],
+  "initial": {
+    "effective": "2020-04-03",
+    "sources": [
+      {
+        "accessed": "2026-12-03",
+        "archive_url": "https://web.archive.org/web/20200403015929/https://creditcards.chase.com/business-credit-cards/united/united-business-card",
+        "kind": "official-page",
+        "quote": "Get complimentary Visa Signature ® Concierge Service 24 hours a day.",
+        "type": "primary",
+        "url": "https://creditcards.chase.com/business-credit-cards/united/united-business-card"
+      },
+      {
+        "accessed": "2026-12-03",
+        "archive_url": "https://web.archive.org/web/20200925171339/https://creditcards.chase.com/business-credit-cards/united/united-business-card",
+        "kind": "official-page",
+        "quote": "$0 intro annual fee for the first year, then $99.",
+        "type": "primary",
+        "url": "https://creditcards.chase.com/business-credit-cards/united/united-business-card"
+      },
+      {
+        "accessed": "2026-12-03",
+        "archive_url": "https://web.archive.org/web/20200403015929/https://creditcards.chase.com/business-credit-cards/united/united-business-card",
+        "kind": "official-page",
+        "quote": "You will pay no foreign transaction fees when you use your card for purchases made outside the United States.",
+        "type": "primary",
+        "url": "https://creditcards.chase.com/business-credit-cards/united/united-business-card"
+      },
+      {
+        "accessed": "2026-12-03",
+        "archive_url": "https://web.archive.org/web/20200925171339/https://creditcards.chase.com/business-credit-cards/united/united-business-card",
+        "kind": "official-page",
+        "quote": "60,000 bonus miles",
+        "type": "primary",
+        "url": "https://creditcards.chase.com/business-credit-cards/united/united-business-card"
+      },
+      {
+        "accessed": "2026-12-03",
+        "archive_url": "https://web.archive.org/web/20200403015929/https://creditcards.chase.com/business-credit-cards/united/united-business-card",
+        "kind": "official-page",
+        "quote": "2 miles per $1 spent at gas stations, office supply stores and restaurants",
+        "type": "primary",
+        "url": "https://creditcards.chase.com/business-credit-cards/united/united-business-card"
+      },
+      {
+        "accessed": "2026-12-03",
+        "archive_url": "https://web.archive.org/web/20200403015929/https://creditcards.chase.com/business-credit-cards/united/united-business-card",
+        "kind": "official-page",
+        "quote": "2 miles per $1 spent on purchases from United ® including tickets, Economy Plus ® , Inflight food, beverages, Wi-Fi and other United charges",
+        "type": "primary",
+        "url": "https://creditcards.chase.com/business-credit-cards/united/united-business-card"
+      },
+      {
+        "accessed": "2026-12-03",
+        "archive_url": "https://web.archive.org/web/20200403015929/https://creditcards.chase.com/business-credit-cards/united/united-business-card",
+        "kind": "official-page",
+        "quote": "1 mile per $1 spent on all other purchases",
+        "type": "primary",
+        "url": "https://creditcards.chase.com/business-credit-cards/united/united-business-card"
+      },
+      {
+        "accessed": "2026-12-03",
+        "archive_url": "https://web.archive.org/web/20200403015929/https://creditcards.chase.com/business-credit-cards/united/united-business-card",
+        "kind": "official-page",
+        "quote": "2 miles per $1 spent on local transit and commuting, including taxicabs, mass transit, tolls, and ride share services",
+        "type": "primary",
+        "url": "https://creditcards.chase.com/business-credit-cards/united/united-business-card"
+      }
+    ],
+    "state": {
+      "annual_fee": {
+        "amount": 9900,
+        "currency": "USD",
+        "first_year_waived": true,
+        "tax_included": null,
+        "waiver_condition": null
+      },
+      "benefits": null,
+      "business": null,
+      "credits": null,
+      "earn": {
+        "dining": {
+          "auto_top_category": false,
+          "cap": null,
+          "cap_group": null,
+          "category": "dining",
+          "channel": "any",
+          "label": "2 miles per $1 spent at restaurants",
+          "min_transaction": null,
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 2,
+          "rotating": false,
+          "rounding": null
+        },
+        "flights": {
+          "auto_top_category": false,
+          "cap": null,
+          "cap_group": null,
+          "category": "flights",
+          "channel": "direct",
+          "label": "2 miles per $1 spent on purchases from United",
+          "min_transaction": null,
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 2,
+          "rotating": false,
+          "rounding": null
+        },
+        "gas": {
+          "auto_top_category": false,
+          "cap": null,
+          "cap_group": null,
+          "category": "gas",
+          "channel": "any",
+          "label": "2 miles per $1 spent at gas stations",
+          "min_transaction": null,
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 2,
+          "rotating": false,
+          "rounding": null
+        },
+        "office-supplies": {
+          "auto_top_category": false,
+          "cap": null,
+          "cap_group": null,
+          "category": "office-supplies",
+          "channel": "any",
+          "label": "2 miles per $1 spent at office supply stores",
+          "min_transaction": null,
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 2,
+          "rotating": false,
+          "rounding": null
+        },
+        "other": {
+          "auto_top_category": false,
+          "cap": null,
+          "cap_group": null,
+          "category": "other",
+          "channel": "any",
+          "label": "1 mile per $1 spent on all other purchases",
+          "min_transaction": null,
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 1,
+          "rotating": false,
+          "rounding": null
+        },
+        "transit": {
+          "auto_top_category": false,
+          "cap": null,
+          "cap_group": null,
+          "category": "transit",
+          "channel": "any",
+          "label": "2 miles per $1 spent on local transit and commuting",
+          "min_transaction": null,
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 2,
+          "rotating": false,
+          "rounding": null
+        }
+      },
+      "family": "united",
+      "fx_fee_bps": 0,
+      "issuer": "us/issuers/chase",
+      "links": {
+        "official": "https://creditcards.chase.com/business-credit-cards/united/united-business-card",
+        "terms": null
+      },
+      "name": {
+        "en": "United℠ Business Card"
+      },
+      "network": "visa",
+      "offers": {
+        "public": {
+          "eligibility_text": null,
+          "tiers": [
+            {
+              "months": 3,
+              "rewards": [
+                {
+                  "points": 60000,
+                  "program": "global/programs/united-mileageplus",
+                  "type": "points"
+                }
+              ],
+              "spend": {
+                "amount": 300000,
+                "currency": "USD"
+              }
+            }
+          ],
+          "via": null
+        }
+      },
+      "predecessor": null,
+      "program": "global/programs/united-mileageplus",
+      "requires_local_credit_history": null,
+      "segment": "business",
+      "status": "active"
+    }
+  }
+}
