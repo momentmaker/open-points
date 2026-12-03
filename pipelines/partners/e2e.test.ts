@@ -21,3 +21,15 @@ test("records built from a partner page pass the dataset's validation", () => {
   }
   assert.deepEqual(validate(join(root, "data")), []);
 });
+
+test("a route with a filled value and a changed value on the shipped data passes validation", () => {
+  const root = mkdtempSync(join(tmpdir(), "partners-e2e-"));
+  cpSync(join(import.meta.dirname, "../../data"), join(root, "data"), { recursive: true });
+  const store = diskStore(join(root, "data"));
+  const row = { partner: "United MileagePlus", kind: "airline" as const, ratio_from: 1, ratio_to: 1, minimum: 2000, increment: null, fee: null, transfer_time: null, quote: "United MileagePlus 1:1" };
+  const { writes, report } = buildWrites({ source: "us/programs/chase-ur", rows: [{ row, to: "global/programs/united-mileageplus", proposal: null, url: "https://x" }], today: "2026-12-05", store });
+  assert.deepEqual(report.filled.map((f) => f.fields), [["ratio"]]);
+  assert.deepEqual(report.changed.map((c) => c.changes.map((x) => x.field)), [["minimum"]]);
+  for (const [id, timeline] of writes) writeFileSync(join(root, "data", `${id}.json`), formatJson(timeline));
+  assert.deepEqual(validate(join(root, "data")), []);
+});
