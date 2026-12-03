@@ -14,8 +14,10 @@ export async function ensureCleanBase(run: Run, base = "main"): Promise<void> {
 
 export async function openPullRequest(
   run: Run,
-  opts: { id: string; file: string; bodyFile: string; base?: string; kind?: string },
+  opts: { id: string; file?: string; files?: string[]; bodyFile: string; base?: string; kind?: string },
 ): Promise<string> {
+  const files = opts.files ?? (opts.file ? [opts.file] : []);
+  if (files.length === 0) throw new Error("openPullRequest needs at least one file to stage");
   const base = opts.base ?? "main";
   const kind = opts.kind ?? "backfill";
   const branch = branchFor(opts.id, kind);
@@ -26,9 +28,9 @@ export async function openPullRequest(
   await run("git", ["switch", "-c", branch]);
   let committed = false;
   try {
-    await run("git", ["add", opts.file]);
+    await run("git", ["add", ...files]);
     if ((await run("git", ["diff", "--cached", "--name-only"])).trim() === "") {
-      throw new Error(`${opts.file} is unchanged from ${base}; there is nothing to open a PR for`);
+      throw new Error(`${files.join(", ")} is unchanged from ${base}; there is nothing to open a PR for`);
     }
     await run("git", ["commit", "-m", title]);
     committed = true;

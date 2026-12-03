@@ -1,3 +1,5 @@
+import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
 import { toWindow } from "../../src/dates.js";
 import { deepEqual } from "../../src/pointer.js";
 import { asOf, replay, type Source, type Timeline } from "../../src/replay.js";
@@ -9,6 +11,20 @@ import type { PartnerRow } from "./extract.js";
 export interface RecordStore {
   read(id: string): Timeline | null;
   idsUnder(prefix: string): string[];
+}
+
+export function diskStore(dataDir: string): RecordStore {
+  return {
+    read: (id) => {
+      const path = join(dataDir, `${id}.json`);
+      return existsSync(path) ? (JSON.parse(readFileSync(path, "utf-8")) as Timeline) : null;
+    },
+    idsUnder: (prefix) => {
+      const dir = join(dataDir, prefix);
+      if (!existsSync(dir)) return [];
+      return readdirSync(dir).filter((f) => f.endsWith(".json")).map((f) => `${prefix}${f.slice(0, -5)}`).sort();
+    },
+  };
 }
 
 export interface ResolvedRow {

@@ -79,3 +79,16 @@ test("a leads PR uses its own branch and title", async () => {
   assert.ok(calls.some((c) => c.includes("--title leads: us/cards/amex/platinum")));
   assert.equal(branchFor("us/cards/amex/platinum", "leads"), "leads/us-cards-amex-platinum");
 });
+
+test("a PR with several files stages each of them", async () => {
+  const calls: string[] = [];
+  const run = async (command: string, args: string[]) => {
+    calls.push(`${command} ${args.join(" ")}`);
+    if (args[0] === "diff") return "data/a.json\n";
+    if (args[0] === "pr") return "https://github.com/o/r/pull/1\n";
+    return "";
+  };
+  await openPullRequest(run, { id: "us/programs/amex-mr", files: ["data/a.json", "data/b.json"], bodyFile: "/tmp/b.md", kind: "partners" });
+  assert.ok(calls.includes("git add data/a.json data/b.json"));
+  assert.ok(calls.some((c) => c.startsWith("git switch -c partners/us-programs-amex-mr")));
+});
