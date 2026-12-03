@@ -12,23 +12,27 @@
         "quote": "Transfer rates vary between Capital One airline partners, but most offer a 1:1 conversion ratio:",
         "type": "primary",
         "url": "https://www.capitalone.com/learn-grow/money-management/venture-miles-transfer-partnerships/"
+      },
+      {
+        "accessed": "2026-12-03",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": null,
+        "type": "primary",
+        "url": "https://membersupport.red.virgin.com/hc/en-gb/articles/29959383679761-If-I-transfer-my-Capital-One-miles-to-Virgin-Atlantic-Flying-Club-can-they-also-be-used-on-the-Virgin-Red-platform-and-vice-versa"
       }
     ],
     "state": {
-      "bookable": {
-        "default": "alliance",
-        "exclude": null,
-        "include": null
-      },
+      "bookable": "none",
       "links": {
         "official": null
       },
       "name": {
         "en": "Virgin Red"
       },
-      "operator": "global/carriers/vs",
+      "operator": "none",
       "pooling": null,
-      "type": "airline"
+      "type": "retail"
     }
   }
 }

@@ -1,0 +1,34 @@
+{
+  "$schema": "https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0/schema/v0/program.schema.json",
+  "id": "global/programs/virgin-atlantic-flying-club",
+  "events": [],
+  "initial": {
+    "effective": "2026-12-03",
+    "sources": [
+      {
+        "accessed": "2026-12-03",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "Virgin Points are the currency of our loyalty programme.",
+        "type": "primary",
+        "url": "https://www.virginatlantic.com/en-US/flying-club"
+      }
+    ],
+    "state": {
+      "bookable": {
+        "default": "alliance",
+        "exclude": null,
+        "include": null
+      },
+      "links": {
+        "official": "https://www.virginatlantic.com/en-US/flying-club"
+      },
+      "name": {
+        "en": "Flying Club"
+      },
+      "operator": "global/carriers/vs",
+      "pooling": null,
+      "type": "airline"
+    }
+  }
+}

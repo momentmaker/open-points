@@ -18,6 +18,7 @@
   "eva air": "global/programs/eva-air-infinity-mileage-lands",
   "finnair plus": "global/programs/finnair-plus",
   "flying blue": "global/programs/flying-blue",
+  "flying club": "global/programs/virgin-atlantic-flying-club",
   "i prefer hotel rewards": "global/programs/i-prefer-hotel-rewards",
   "japan airlines mileage bank": "global/programs/jal-mileage-bank",
   "jetblue": "global/programs/jetblue-trueblue",
@@ -31,6 +32,8 @@
   "united airlines": "global/programs/united-mileageplus",
   "united airlines mileageplus": "global/programs/united-mileageplus",
   "united mileageplus": "global/programs/united-mileageplus",
+  "virgin atlantic": "global/programs/virgin-atlantic-flying-club",
+  "virgin atlantic flying club": "global/programs/virgin-atlantic-flying-club",
   "virgin red": "global/programs/virgin-red",
   "wyndham rewards": "global/programs/wyndham-rewards"
 }
