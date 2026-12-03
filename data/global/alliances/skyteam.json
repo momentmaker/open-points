@@ -32,6 +32,12 @@
             "vn": true,
             "vs": true
           }
+        },
+        {
+          "from": false,
+          "op": "set",
+          "path": "/members_complete",
+          "to": true
         }
       ],
       "effective": "2026-12-03",
