@@ -1,0 +1,103 @@
+import { z } from "zod";
+import type { Budget } from "../extract/budget.js";
+import { EXTRACTION_MODEL, type ParseClient } from "../extract/claude.js";
+import { compactForMatch, looksBlank } from "../text/text.js";
+import { askStructured } from "../watch/model.js";
+
+export const partnerRowSchema = z.object({
+  partner: z.string().describe("The partner program's name exactly as the page shows it"),
+  kind: z.enum(["airline", "hotel"]),
+  ratio_from: z.number().describe("Points of the bank or hotel program given up"),
+  ratio_to: z.number().describe("Partner miles or points received for ratio_from"),
+  minimum: z.number().int().nullable().describe("Smallest transfer in the source program's points, if stated"),
+  increment: z.number().int().nullable().describe("Transfer step in the source program's points, if stated"),
+  fee: z
+    .object({
+      per_points: z.number().int().describe("Points the fee is charged per, e.g. 1 for '$0.0006 per point'"),
+      amount_minor: z.number().int().describe("Fee in minor units for per_points points; $0.0006 per point is per_points 10000, amount_minor 600"),
+      currency: z.string(),
+      cap_minor: z.number().int().nullable().describe("Largest fee per transfer in minor units, if stated: $99 is 9900"),
+    })
+    .nullable(),
+  transfer_time: z.object({ min_hours: z.number().int(), max_hours: z.number().int() }).nullable(),
+  quote: z.string().describe("The page text that states this partner's ratio, copied exactly"),
+});
+
+export const partnerPageSchema = z.object({
+  is_partner_page: z.boolean().describe("True if this page lists the program's transfer partners"),
+  rows: z.array(partnerRowSchema),
+});
+
+export type PartnerRow = z.infer<typeof partnerRowSchema>;
+
+export interface PartnerExtractor {
+  extract(pageText: string, ctx: { programName: string; url: string }): Promise<{ is_partner_page: boolean; rows: PartnerRow[] }>;
+}
+
+export class NotAPartnerPageError extends Error {}
+
+export const PARTNER_SYSTEM_PROMPT = `You read one loyalty program's transfer-partner page and list every partner it states.
+
+One row per partner per kind. Copy the partner's name exactly as written. ratio_from and ratio_to are the stated exchange: "1,000 points = 800 miles" is ratio_from 1000, ratio_to 800; "1:1" is 1 and 1.
+minimum and increment are in the source program's points, only when the page states them. fee only when the page states a fee; transfer_time only when it states a time.
+For every row, copy into quote the exact page text that states that partner's ratio. Another program checks each quote against the page.
+If this page does not list transfer partners (an error page, a sign-in page, an unrelated page), set is_partner_page to false and return no rows.`;
+
+export class ClaudePartnerExtractor implements PartnerExtractor {
+  constructor(
+    private readonly client: ParseClient,
+    private readonly budget: Budget,
+  ) {}
+
+  extract(pageText: string, ctx: { programName: string; url: string }) {
+    return askStructured(this.client, this.budget, {
+      model: EXTRACTION_MODEL,
+      system: PARTNER_SYSTEM_PROMPT,
+      user: [`Program: ${ctx.programName}`, `Page: ${ctx.url}`, "", "<page_text>", pageText, "</page_text>"].join("\n"),
+      schema: partnerPageSchema,
+      maxTokens: 16000,
+      where: `partners on ${ctx.url}`,
+    });
+  }
+}
+
+function gcd(a: number, b: number): number {
+  return b === 0 ? a : gcd(b, a % b);
+}
+
+export function wholeRatio(from: number, to: number): { from: number; to: number } | null {
+  if (!(from > 0) || !(to > 0)) return null;
+  const whole = (n: number) => Math.abs(n - Math.round(n)) < 1e-9;
+  const scale = [1, 10, 100, 1000].find((k) => whole(from * k) && whole(to * k));
+  if (scale === undefined) return null;
+  const f = Math.round(from * scale);
+  const t = Math.round(to * scale);
+  const d = gcd(f, t);
+  return { from: f / d, to: t / d };
+}
+
+export function checkRows(rows: PartnerRow[], pageText: string): { kept: PartnerRow[]; dropped: { row: PartnerRow; reason: string }[] } {
+  const page = compactForMatch(pageText);
+  const kept: PartnerRow[] = [];
+  const dropped: { row: PartnerRow; reason: string }[] = [];
+  for (const row of rows) {
+    if (!row.quote.trim() || !page.includes(compactForMatch(row.quote))) {
+      dropped.push({ row, reason: "quote not found on the page" });
+      continue;
+    }
+    const ratio = wholeRatio(row.ratio_from, row.ratio_to);
+    if (!ratio) {
+      dropped.push({ row, reason: `ratio ${row.ratio_from}:${row.ratio_to} can't be written as whole numbers` });
+      continue;
+    }
+    kept.push({ ...row, ratio_from: ratio.from, ratio_to: ratio.to });
+  }
+  return { kept, dropped };
+}
+
+export async function readPartnerPage(extractor: PartnerExtractor, pageText: string, ctx: { programName: string; url: string }) {
+  if (looksBlank(pageText)) throw new NotAPartnerPageError(`${ctx.url} came back blank or nearly empty; check the rendering`);
+  const answer = await extractor.extract(pageText, ctx);
+  if (!answer.is_partner_page) throw new NotAPartnerPageError(`${ctx.url} doesn't look like ${ctx.programName}'s partner page`);
+  return checkRows(answer.rows, pageText);
+}
