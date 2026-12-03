@@ -35,6 +35,16 @@
       }
     },
     {
+      "id": "us/transfers/chase-ur/united-mileageplus#2026-12-ratio",
+      "title": "us/transfers/chase-ur/united-mileageplus: /ratio changed",
+      "content_text": "us/transfers/chase-ur/united-mileageplus: /ratio changed (unverified: secondary sources only)",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/transfers/chase-ur/united-mileageplus.json",
+      "date_published": "2026-12-03T00:00:00Z",
+      "_open_points": {
+        "verified": false
+      }
+    },
+    {
       "id": "us/cards/amex/blue-business-plus#2026-12-offers",
       "title": "The Blue Business Plus Credit Card from American Express: /offers changed",
       "content_text": "The Blue Business Plus Credit Card from American Express: /offers changed",

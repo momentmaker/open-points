@@ -25,6 +25,12 @@
     <updated>2026-12-03T00:00:00Z</updated>
   </entry>
   <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/transfers/chase-ur/united-mileageplus#2026-12-ratio</id>
+    <title>us/transfers/chase-ur/united-mileageplus: /ratio changed [unverified]</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/transfers/chase-ur/united-mileageplus.json"/>
+    <updated>2026-12-03T00:00:00Z</updated>
+  </entry>
+  <entry>
     <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/amex/blue-business-plus#2026-12-offers</id>
     <title>The Blue Business Plus Credit Card from American Express: /offers changed</title>
     <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/blue-business-plus.json"/>
