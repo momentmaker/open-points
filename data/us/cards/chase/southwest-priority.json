@@ -1,0 +1,1001 @@
+{
+  "$schema": "https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0/schema/v0/card.schema.json",
+  "id": "us/cards/chase/southwest-priority",
+  "events": [
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "op": "add",
+          "path": "/earn/car-rentals",
+          "to": {
+            "auto_top_category": false,
+            "cap": null,
+            "cap_group": null,
+            "category": "car-rentals",
+            "channel": "any",
+            "label": "2 points per $1 spent on Rapid Rewards car rental partners",
+            "min_transaction": null,
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 2,
+            "rotating": false,
+            "rounding": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2021-10-27",
+        "not_before": "2021-10-16"
+      },
+      "key": "2021-10-earn-car-rentals",
+      "note": "First shown in the Wayback snapshot of 20211027071700; the snapshot of 20211016001518 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-03",
+          "archive_url": "https://web.archive.org/web/20211027071700/https://creditcards.chase.com/travel-credit-cards/southwest/priority",
+          "kind": "official-page",
+          "quote": "Earn 2 points per $1 spent on Rapid Rewards hotel and car partners.",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/travel-credit-cards/southwest/priority"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "auto_top_category": false,
+            "cap": null,
+            "cap_group": null,
+            "category": "flights",
+            "channel": "direct",
+            "label": "2X points on purchases made directly with Southwest Airlines",
+            "min_transaction": null,
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 2,
+            "rotating": false,
+            "rounding": null
+          },
+          "op": "set",
+          "path": "/earn/flights",
+          "to": {
+            "auto_top_category": false,
+            "cap": null,
+            "cap_group": null,
+            "category": "flights",
+            "channel": "direct",
+            "label": "3 points per $1 spent on Southwest purchases",
+            "min_transaction": null,
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 3,
+            "rotating": false,
+            "rounding": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2021-10-27",
+        "not_before": "2021-10-16"
+      },
+      "key": "2021-10-earn-flights",
+      "note": "First shown in the Wayback snapshot of 20211027071700; the snapshot of 20211016001518 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-03",
+          "archive_url": "https://web.archive.org/web/20211027071700/https://creditcards.chase.com/travel-credit-cards/southwest/priority",
+          "kind": "official-page",
+          "quote": "You'll earn 3 points for each $1 spent on purchases made directly with Southwest Airlines ® , including flight, inflight, Southwest ® gift card, and Southwest Vacations ® package purchases.",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/travel-credit-cards/southwest/priority"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "op": "add",
+          "path": "/earn/hotels",
+          "to": {
+            "auto_top_category": false,
+            "cap": null,
+            "cap_group": null,
+            "category": "hotels",
+            "channel": "any",
+            "label": "2 points per $1 spent on Rapid Rewards hotel partners",
+            "min_transaction": null,
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 2,
+            "rotating": false,
+            "rounding": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2021-10-27",
+        "not_before": "2021-10-16"
+      },
+      "key": "2021-10-earn-hotels",
+      "note": "First shown in the Wayback snapshot of 20211027071700; the snapshot of 20211016001518 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-03",
+          "archive_url": "https://web.archive.org/web/20211027071700/https://creditcards.chase.com/travel-credit-cards/southwest/priority",
+          "kind": "official-page",
+          "quote": "Earn 2 points per $1 spent on Rapid Rewards hotel and car partners.",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/travel-credit-cards/southwest/priority"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "op": "add",
+          "path": "/earn/internet-cable-phone",
+          "to": {
+            "auto_top_category": false,
+            "cap": null,
+            "cap_group": null,
+            "category": "internet-cable-phone",
+            "channel": "any",
+            "label": "2 points per $1 spent on internet, cable, phone services",
+            "min_transaction": null,
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 2,
+            "rotating": false,
+            "rounding": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2021-10-27",
+        "not_before": "2021-10-16"
+      },
+      "key": "2021-10-earn-internet-cable-phone",
+      "note": "First shown in the Wayback snapshot of 20211027071700; the snapshot of 20211016001518 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-03",
+          "archive_url": "https://web.archive.org/web/20211027071700/https://creditcards.chase.com/travel-credit-cards/southwest/priority",
+          "kind": "official-page",
+          "quote": "Earn 2 points per $1 spent on internet, cable, phone services, and select streaming.",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/travel-credit-cards/southwest/priority"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "op": "add",
+          "path": "/earn/streaming",
+          "to": {
+            "auto_top_category": false,
+            "cap": null,
+            "cap_group": null,
+            "category": "streaming",
+            "channel": "any",
+            "label": "2 points per $1 spent on select streaming",
+            "min_transaction": null,
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 2,
+            "rotating": false,
+            "rounding": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2021-10-27",
+        "not_before": "2021-10-16"
+      },
+      "key": "2021-10-earn-streaming",
+      "note": "First shown in the Wayback snapshot of 20211027071700; the snapshot of 20211016001518 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-03",
+          "archive_url": "https://web.archive.org/web/20211027071700/https://creditcards.chase.com/travel-credit-cards/southwest/priority",
+          "kind": "official-page",
+          "quote": "Earn 2 points per $1 spent on internet, cable, phone services, and select streaming.",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/travel-credit-cards/southwest/priority"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "op": "add",
+          "path": "/earn/transit",
+          "to": {
+            "auto_top_category": false,
+            "cap": null,
+            "cap_group": null,
+            "category": "transit",
+            "channel": "any",
+            "label": "2 points per $1 spent on local transit and commuting",
+            "min_transaction": null,
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 2,
+            "rotating": false,
+            "rounding": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2021-10-27",
+        "not_before": "2021-10-16"
+      },
+      "key": "2021-10-earn-transit",
+      "note": "First shown in the Wayback snapshot of 20211027071700; the snapshot of 20211016001518 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-03",
+          "archive_url": "https://web.archive.org/web/20211027071700/https://creditcards.chase.com/travel-credit-cards/southwest/priority",
+          "kind": "official-page",
+          "quote": "Earn 2 points per $1 spent on local transit and commuting, including rideshare.",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/travel-credit-cards/southwest/priority"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 40000,
+                    "program": "global/programs/southwest-rapid-rewards",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 100000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 75000,
+                    "program": "global/programs/southwest-rapid-rewards",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 500000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2022-06-17",
+        "not_before": "2022-01-28"
+      },
+      "key": "2022-06-offers-public",
+      "note": "First shown in the Wayback snapshot of 20220617070850; the snapshot of 20220128121648 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-03",
+          "archive_url": "https://web.archive.org/web/20220617070850/https://creditcards.chase.com/travel-credit-cards/southwest/priority",
+          "kind": "official-page",
+          "quote": "Earn 75,000 points after you spend $5,000 on purchases in the first 3 months from account opening.",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/travel-credit-cards/southwest/priority"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 75000,
+                    "program": "global/programs/southwest-rapid-rewards",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 500000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 50000,
+                    "program": "global/programs/southwest-rapid-rewards",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 100000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2022-10-14",
+        "not_before": "2022-07-05"
+      },
+      "key": "2022-10-offers-public",
+      "note": "First shown in the Wayback snapshot of 20221014214406; the snapshot of 20220705162012 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-03",
+          "archive_url": "https://web.archive.org/web/20221014214406/https://creditcards.chase.com/travel-credit-cards/southwest/priority",
+          "kind": "official-page",
+          "quote": "Earn 50,000 points after you spend $1,000 on purchases in the first 3 months from account opening.",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/travel-credit-cards/southwest/priority"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "amount": 14900,
+            "currency": "USD",
+            "first_year_waived": false,
+            "tax_included": null,
+            "waiver_condition": null
+          },
+          "op": "set",
+          "path": "/annual_fee",
+          "to": {
+            "amount": 22900,
+            "currency": "USD",
+            "first_year_waived": false,
+            "tax_included": null,
+            "waiver_condition": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2025-08-12",
+        "not_before": "2025-06-09"
+      },
+      "key": "2025-08-annual-fee",
+      "note": "First shown in the Wayback snapshot of 20250812170737; the snapshot of 20250609030953 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-03",
+          "archive_url": "https://web.archive.org/web/20250812170737/https://creditcards.chase.com/travel-credit-cards/southwest/priority",
+          "kind": "official-page",
+          "quote": "$229 applied to first billing statement.",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/travel-credit-cards/southwest/priority"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "auto_top_category": false,
+            "cap": null,
+            "cap_group": null,
+            "category": "car-rentals",
+            "channel": "any",
+            "label": "2 points per $1 spent on Rapid Rewards car rental partners",
+            "min_transaction": null,
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 2,
+            "rotating": false,
+            "rounding": null
+          },
+          "op": "remove",
+          "path": "/earn/car-rentals"
+        }
+      ],
+      "effective": {
+        "not_after": "2025-08-12",
+        "not_before": "2025-06-09"
+      },
+      "key": "2025-08-earn-car-rentals",
+      "note": "First shown in the Wayback snapshot of 20250812170737; the snapshot of 20250609030953 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-03",
+          "archive_url": "https://web.archive.org/web/20250812170737/https://creditcards.chase.com/travel-credit-cards/southwest/priority",
+          "kind": "official-page",
+          "quote": null,
+          "type": "primary",
+          "url": "https://creditcards.chase.com/travel-credit-cards/southwest/priority"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "op": "add",
+          "path": "/earn/dining",
+          "to": {
+            "auto_top_category": false,
+            "cap": null,
+            "cap_group": null,
+            "category": "dining",
+            "channel": "any",
+            "label": "2X points at restaurants",
+            "min_transaction": null,
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 2,
+            "rotating": false,
+            "rounding": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2025-08-12",
+        "not_before": "2025-06-09"
+      },
+      "key": "2025-08-earn-dining",
+      "note": "First shown in the Wayback snapshot of 20250812170737; the snapshot of 20250609030953 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-03",
+          "archive_url": "https://web.archive.org/web/20250812170737/https://creditcards.chase.com/travel-credit-cards/southwest/priority",
+          "kind": "official-page",
+          "quote": "Earn 2 points for each dollar spent at gas stations and restaurants.",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/travel-credit-cards/southwest/priority"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "auto_top_category": false,
+            "cap": null,
+            "cap_group": null,
+            "category": "flights",
+            "channel": "direct",
+            "label": "3 points per $1 spent on Southwest purchases",
+            "min_transaction": null,
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 3,
+            "rotating": false,
+            "rounding": null
+          },
+          "op": "set",
+          "path": "/earn/flights",
+          "to": {
+            "auto_top_category": false,
+            "cap": null,
+            "cap_group": null,
+            "category": "flights",
+            "channel": "direct",
+            "label": "4X points on Southwest Airlines purchases",
+            "min_transaction": null,
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 4,
+            "rotating": false,
+            "rounding": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2025-08-12",
+        "not_before": "2025-06-09"
+      },
+      "key": "2025-08-earn-flights",
+      "note": "First shown in the Wayback snapshot of 20250812170737; the snapshot of 20250609030953 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-03",
+          "archive_url": "https://web.archive.org/web/20250812170737/https://creditcards.chase.com/travel-credit-cards/southwest/priority",
+          "kind": "official-page",
+          "quote": "Earn 4 points for each dollar spent on Southwest Airlines purchases.",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/travel-credit-cards/southwest/priority"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "op": "add",
+          "path": "/earn/gas",
+          "to": {
+            "auto_top_category": false,
+            "cap": null,
+            "cap_group": null,
+            "category": "gas",
+            "channel": "any",
+            "label": "2X points at gas stations",
+            "min_transaction": null,
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 2,
+            "rotating": false,
+            "rounding": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2025-08-12",
+        "not_before": "2025-06-09"
+      },
+      "key": "2025-08-earn-gas",
+      "note": "First shown in the Wayback snapshot of 20250812170737; the snapshot of 20250609030953 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-03",
+          "archive_url": "https://web.archive.org/web/20250812170737/https://creditcards.chase.com/travel-credit-cards/southwest/priority",
+          "kind": "official-page",
+          "quote": "Earn 2 points for each dollar spent at gas stations and restaurants.",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/travel-credit-cards/southwest/priority"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "auto_top_category": false,
+            "cap": null,
+            "cap_group": null,
+            "category": "hotels",
+            "channel": "any",
+            "label": "2 points per $1 spent on Rapid Rewards hotel partners",
+            "min_transaction": null,
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 2,
+            "rotating": false,
+            "rounding": null
+          },
+          "op": "remove",
+          "path": "/earn/hotels"
+        }
+      ],
+      "effective": {
+        "not_after": "2025-08-12",
+        "not_before": "2025-06-09"
+      },
+      "key": "2025-08-earn-hotels",
+      "note": "First shown in the Wayback snapshot of 20250812170737; the snapshot of 20250609030953 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-03",
+          "archive_url": "https://web.archive.org/web/20250812170737/https://creditcards.chase.com/travel-credit-cards/southwest/priority",
+          "kind": "official-page",
+          "quote": null,
+          "type": "primary",
+          "url": "https://creditcards.chase.com/travel-credit-cards/southwest/priority"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "auto_top_category": false,
+            "cap": null,
+            "cap_group": null,
+            "category": "internet-cable-phone",
+            "channel": "any",
+            "label": "2 points per $1 spent on internet, cable, phone services",
+            "min_transaction": null,
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 2,
+            "rotating": false,
+            "rounding": null
+          },
+          "op": "remove",
+          "path": "/earn/internet-cable-phone"
+        }
+      ],
+      "effective": {
+        "not_after": "2025-08-12",
+        "not_before": "2025-06-09"
+      },
+      "key": "2025-08-earn-internet-cable-phone",
+      "note": "First shown in the Wayback snapshot of 20250812170737; the snapshot of 20250609030953 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-03",
+          "archive_url": "https://web.archive.org/web/20250812170737/https://creditcards.chase.com/travel-credit-cards/southwest/priority",
+          "kind": "official-page",
+          "quote": null,
+          "type": "primary",
+          "url": "https://creditcards.chase.com/travel-credit-cards/southwest/priority"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "auto_top_category": false,
+            "cap": null,
+            "cap_group": null,
+            "category": "streaming",
+            "channel": "any",
+            "label": "2 points per $1 spent on select streaming",
+            "min_transaction": null,
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 2,
+            "rotating": false,
+            "rounding": null
+          },
+          "op": "remove",
+          "path": "/earn/streaming"
+        }
+      ],
+      "effective": {
+        "not_after": "2025-08-12",
+        "not_before": "2025-06-09"
+      },
+      "key": "2025-08-earn-streaming",
+      "note": "First shown in the Wayback snapshot of 20250812170737; the snapshot of 20250609030953 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-03",
+          "archive_url": "https://web.archive.org/web/20250812170737/https://creditcards.chase.com/travel-credit-cards/southwest/priority",
+          "kind": "official-page",
+          "quote": null,
+          "type": "primary",
+          "url": "https://creditcards.chase.com/travel-credit-cards/southwest/priority"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "auto_top_category": false,
+            "cap": null,
+            "cap_group": null,
+            "category": "transit",
+            "channel": "any",
+            "label": "2 points per $1 spent on local transit and commuting",
+            "min_transaction": null,
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 2,
+            "rotating": false,
+            "rounding": null
+          },
+          "op": "remove",
+          "path": "/earn/transit"
+        }
+      ],
+      "effective": {
+        "not_after": "2025-08-12",
+        "not_before": "2025-06-09"
+      },
+      "key": "2025-08-earn-transit",
+      "note": "First shown in the Wayback snapshot of 20250812170737; the snapshot of 20250609030953 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-03",
+          "archive_url": "https://web.archive.org/web/20250812170737/https://creditcards.chase.com/travel-credit-cards/southwest/priority",
+          "kind": "official-page",
+          "quote": null,
+          "type": "primary",
+          "url": "https://creditcards.chase.com/travel-credit-cards/southwest/priority"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 50000,
+                    "program": "global/programs/southwest-rapid-rewards",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 100000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 60000,
+                    "program": "global/programs/southwest-rapid-rewards",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 200000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2026-04-02",
+        "not_before": "2026-01-28"
+      },
+      "key": "2026-04-offers-public",
+      "note": "First shown in the Wayback snapshot of 20260402121004; the snapshot of 20260128130444 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-03",
+          "archive_url": "https://web.archive.org/web/20260402121004/https://creditcards.chase.com/travel-credit-cards/southwest/priority",
+          "kind": "official-page",
+          "quote": "Earn 60,000 bonus points after you spend $2,000 in the first 3 months from account opening.",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/travel-credit-cards/southwest/priority"
+        }
+      ]
+    }
+  ],
+  "initial": {
+    "effective": "2020-01-14",
+    "sources": [
+      {
+        "accessed": "2026-12-03",
+        "archive_url": "https://web.archive.org/web/20200626195349/https://creditcards.chase.com/travel-credit-cards/southwest/priority",
+        "kind": "official-page",
+        "quote": "You will first be considered for a Visa Signature card.",
+        "type": "primary",
+        "url": "https://creditcards.chase.com/travel-credit-cards/southwest/priority"
+      },
+      {
+        "accessed": "2026-12-03",
+        "archive_url": "https://web.archive.org/web/20200114200443/https://creditcards.chase.com/travel-credit-cards/southwest/priority",
+        "kind": "official-page",
+        "quote": "$149 applied to first billing statement.",
+        "type": "primary",
+        "url": "https://creditcards.chase.com/travel-credit-cards/southwest/priority"
+      },
+      {
+        "accessed": "2026-12-03",
+        "archive_url": "https://web.archive.org/web/20200114200443/https://creditcards.chase.com/travel-credit-cards/southwest/priority",
+        "kind": "official-page",
+        "quote": "No foreign transaction fees",
+        "type": "primary",
+        "url": "https://creditcards.chase.com/travel-credit-cards/southwest/priority"
+      },
+      {
+        "accessed": "2026-12-03",
+        "archive_url": "https://web.archive.org/web/20200626195349/https://creditcards.chase.com/travel-credit-cards/southwest/priority",
+        "kind": "official-page",
+        "quote": "Earn 40,000 bonus points after you spend $1,000 on purchases in the first 3 months your account is open.",
+        "type": "primary",
+        "url": "https://creditcards.chase.com/travel-credit-cards/southwest/priority"
+      },
+      {
+        "accessed": "2026-12-03",
+        "archive_url": "https://web.archive.org/web/20200114200443/https://creditcards.chase.com/travel-credit-cards/southwest/priority",
+        "kind": "official-page",
+        "quote": "Earn 2X points on purchases made directly with Southwest Airlines, and 1X points on all other purchases.",
+        "type": "primary",
+        "url": "https://creditcards.chase.com/travel-credit-cards/southwest/priority"
+      },
+      {
+        "accessed": "2026-12-03",
+        "archive_url": "https://web.archive.org/web/20200114200443/https://creditcards.chase.com/travel-credit-cards/southwest/priority",
+        "kind": "official-page",
+        "quote": "Earn 1 point for every $1 you spend on all other purchases.",
+        "type": "primary",
+        "url": "https://creditcards.chase.com/travel-credit-cards/southwest/priority"
+      }
+    ],
+    "state": {
+      "annual_fee": {
+        "amount": 14900,
+        "currency": "USD",
+        "first_year_waived": false,
+        "tax_included": null,
+        "waiver_condition": null
+      },
+      "benefits": null,
+      "business": "none",
+      "credits": null,
+      "earn": {
+        "flights": {
+          "auto_top_category": false,
+          "cap": null,
+          "cap_group": null,
+          "category": "flights",
+          "channel": "direct",
+          "label": "2X points on purchases made directly with Southwest Airlines",
+          "min_transaction": null,
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 2,
+          "rotating": false,
+          "rounding": null
+        },
+        "other": {
+          "auto_top_category": false,
+          "cap": null,
+          "cap_group": null,
+          "category": "other",
+          "channel": "any",
+          "label": "1 point on all other purchases",
+          "min_transaction": null,
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 1,
+          "rotating": false,
+          "rounding": null
+        }
+      },
+      "family": "southwest",
+      "fx_fee_bps": 0,
+      "issuer": "us/issuers/chase",
+      "links": {
+        "official": "https://creditcards.chase.com/travel-credit-cards/southwest/priority",
+        "terms": null
+      },
+      "name": {
+        "en": "Southwest Rapid Rewards® Priority Credit Card"
+      },
+      "network": "visa",
+      "offers": {
+        "public": {
+          "eligibility_text": null,
+          "tiers": [
+            {
+              "months": 3,
+              "rewards": [
+                {
+                  "points": 40000,
+                  "program": "global/programs/southwest-rapid-rewards",
+                  "type": "points"
+                }
+              ],
+              "spend": {
+                "amount": 100000,
+                "currency": "USD"
+              }
+            }
+          ],
+          "via": null
+        }
+      },
+      "predecessor": null,
+      "program": "global/programs/southwest-rapid-rewards",
+      "requires_local_credit_history": null,
+      "segment": "personal",
+      "status": "active"
+    }
+  }
+}
