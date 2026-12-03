@@ -34,9 +34,16 @@ export interface ResolvedRow {
   url: string;
 }
 
+export interface FieldChange {
+  field: string;
+  from: unknown;
+  to: unknown;
+}
+
 export interface PartnerReport {
   added: { to: string; row: PartnerRow }[];
-  changed: { to: string; fields: string[]; row: PartnerRow }[];
+  changed: { to: string; changes: FieldChange[]; row: PartnerRow }[];
+  filled: { to: string; fields: string[] }[];
   unchanged: string[];
   missing: string[];
   proposed: Proposal[];
@@ -77,6 +84,16 @@ function transferState(source: string, to: string, row: PartnerRow): Record<stri
   };
 }
 
+const STATED_WHEN_GIVEN = ["minimum", "increment", "fee", "transfer_time"];
+
+function statedFields(state: Record<string, unknown>): string[] {
+  return ["ratio", ...STATED_WHEN_GIVEN.filter((field) => state[field] !== null)];
+}
+
+function touchedByEvent(t: Timeline, field: string): boolean {
+  return t.events.some((e) => e.changes.some((c) => c.path === `/${field}` || c.path.startsWith(`/${field}/`)));
+}
+
 function lastRead(t: Timeline, today: string): string {
   const windows = [t.initial.effective, ...t.events.map((e) => e.effective)].map(toWindow).filter((w) => w.start <= today);
   return windows.map((w) => w.end).sort().at(-1) as string;
@@ -96,7 +113,7 @@ export function buildWrites(input: { source: string; rows: ResolvedRow[]; today:
   const { source, today, store } = input;
   const writes = new Map<string, Timeline>();
   const aliases: AliasTable = {};
-  const report: PartnerReport = { added: [], changed: [], unchanged: [], missing: [], proposed: [], aliasesMatched: [], conflicts: [] };
+  const report: PartnerReport = { added: [], changed: [], filled: [], unchanged: [], missing: [], proposed: [], aliasesMatched: [], conflicts: [] };
   const seen = new Map<string, string>();
   const cite = (row: PartnerRow, url: string): Source => ({ url, archive_url: null, type: "primary", kind: "official-page", accessed: today, quote: shortQuote(row.quote) });
 
@@ -155,24 +172,39 @@ export function buildWrites(input: { source: string; rows: ResolvedRow[]; today:
       report.conflicts.push(`${to}: stored history is dated after today; left unchanged`);
       continue;
     }
-    const fields = Object.keys(state).filter((k) => !deepEqual(current[k], state[k]));
-    if (fields.length === 0) {
+    const fills: string[] = [];
+    const changes: FieldChange[] = [];
+    for (const field of statedFields(state)) {
+      const stored = current[field] ?? null;
+      if (deepEqual(stored, state[field])) continue;
+      if (stored !== null) changes.push({ field, from: stored, to: state[field] });
+      else if (touchedByEvent(existing, field)) report.conflicts.push(`${to}: ${field} is unknown in an earlier state; fill it by hand`);
+      else fills.push(field);
+    }
+    if (fills.length === 0 && changes.length === 0) {
       report.unchanged.push(to);
       continue;
     }
     const next = structuredClone(existing);
-    const effective = { not_before: read, not_after: today };
-    next.events.push({
-      key: eventKey(effective, `/${fields[0]}`, new Set(existing.events.map((e) => e.key))),
-      announced: null,
-      effective,
-      audience: "all",
-      changes: fields.map((k) => ({ op: "set" as const, path: `/${k}`, from: current[k], to: state[k] })),
-      sources: [cite(row, url)],
-      note: `Read from the partner page on ${today}; unchanged when last read on ${effective.not_before}.`,
-    });
+    if (fills.length > 0) {
+      for (const field of fills) next.initial.state[field] = state[field];
+      next.initial.sources.push(cite(row, url));
+      report.filled.push({ to, fields: fills });
+    }
+    if (changes.length > 0) {
+      const effective = { not_before: read, not_after: today };
+      next.events.push({
+        key: eventKey(effective, `/${changes[0].field}`, new Set(existing.events.map((e) => e.key))),
+        announced: null,
+        effective,
+        audience: "all",
+        changes: changes.map((c) => ({ op: "set" as const, path: `/${c.field}`, from: c.from, to: c.to })),
+        sources: [cite(row, url)],
+        note: `Read from the partner page on ${today}; unchanged when last read on ${effective.not_before}.`,
+      });
+      report.changed.push({ to, changes, row });
+    }
     writes.set(id, next);
-    report.changed.push({ to, fields, row });
   }
 
   const prefix = `${countryOf(source)}/transfers/${slugOf(source)}/`;

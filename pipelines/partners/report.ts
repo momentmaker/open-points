@@ -13,7 +13,7 @@ export function partnersMarkdown(sourceName: string, pages: string[], report: Pa
   }
   if (report.changed.length > 0) {
     out.push("### Routes changed", "", "| Partner | Program | Fields | New ratio |", "|---|---|---|---|");
-    for (const c of report.changed) out.push(`| ${cell(c.row.partner)} | \`${c.to}\` | ${c.fields.join(", ")} | ${ratio(c.row)} |`);
+    for (const c of report.changed) out.push(`| ${cell(c.row.partner)} | \`${c.to}\` | ${c.changes.map((x) => x.field).join(", ")} | ${ratio(c.row)} |`);
     out.push("");
   }
   if (report.proposed.length > 0) {

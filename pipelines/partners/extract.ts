@@ -38,9 +38,9 @@ export class NotAPartnerPageError extends Error {}
 
 export const PARTNER_SYSTEM_PROMPT = `You read one loyalty program's transfer-partner page and list every partner it states.
 
-One row per partner per kind. Copy the partner's name exactly as written. ratio_from and ratio_to are the stated exchange: "1,000 points = 800 miles" is ratio_from 1000, ratio_to 800; "1:1" is 1 and 1.
+One row per partner per kind. Copy the partner's name exactly as written. ratio_from and ratio_to are the stated exchange: "1,000 points = 800 miles" is ratio_from 1000, ratio_to 800; "1:1" is 1 and 1. Give the base ratio; ignore block or bonus tiers (for example '60,000 points = 25,000 miles' tiers on hotel pages give the base 3:1).
 minimum and increment are in the source program's points, only when the page states them. fee only when the page states a fee; transfer_time only when it states a time.
-A fee stated per point becomes whole numbers: "$0.0006 per point, up to $99 per transfer" is fee { per_points: 10000, amount_minor: 600, currency: "USD", cap_minor: 9900 }. A flat fee per transfer is per_points equal to the transfer amount it applies to only if the page says so; otherwise leave fee null and mention nothing.
+A fee stated per point becomes whole numbers: "$0.0006 per point, up to $99 per transfer" is fee { per_points: 10000, amount_minor: 600, currency: "USD", cap_minor: 9900 }. If the page states a fixed fee per transfer instead of per point, set per_points to the transfer amount the fee applies to only when the page says it; otherwise leave fee null.
 For every row, copy into quote the exact page text that states that partner's ratio. Another program checks each quote against the page.
 If this page does not list transfer partners (an error page, a sign-in page, an unrelated page), set is_partner_page to false and return no rows.`;
 

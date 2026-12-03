@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { checkRows, NotAPartnerPageError, readPartnerPage, wholeRatio, type PartnerExtractor, type PartnerRow } from "./extract.js";
+import { checkRows, NotAPartnerPageError, PARTNER_SYSTEM_PROMPT, readPartnerPage, wholeRatio, type PartnerExtractor, type PartnerRow } from "./extract.js";
 
 const PAGE = `${"Transfer your points to our airline partners. ".repeat(12)}
 Air Canada Aeroplan 1:1 Minimum transfer 1,000 points
@@ -66,4 +66,10 @@ test("a quote split across lines on the page still matches", () => {
   const { kept, dropped } = checkRows([row({ partner: "Iberia Plus", quote: "Iberia Plus 1:1", ratio_from: 1, ratio_to: 1, minimum: null })], `${"Transfer your points to our airline partners. ".repeat(12)}\nIberia Plus\n1:1`);
   assert.equal(kept.length, 1);
   assert.equal(dropped.length, 0);
+});
+
+test("the prompt asks for the base ratio and a fixed fee only when the page gives its transfer amount", () => {
+  assert.match(PARTNER_SYSTEM_PROMPT, /Give the base ratio; ignore block or bonus tiers \(for example '60,000 points = 25,000 miles' tiers on hotel pages give the base 3:1\)\./);
+  assert.match(PARTNER_SYSTEM_PROMPT, /If the page states a fixed fee per transfer instead of per point, set per_points to the transfer amount the fee applies to only when the page says it; otherwise leave fee null\./);
+  assert.doesNotMatch(PARTNER_SYSTEM_PROMPT, /mention nothing/);
 });

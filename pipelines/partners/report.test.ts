@@ -4,7 +4,7 @@ import type { PartnerReport } from "./records.js";
 import { partnersMarkdown } from "./report.js";
 
 const row = { partner: "Aeroplan", kind: "airline" as const, ratio_from: 1, ratio_to: 1, minimum: 1000, increment: 1000, fee: null, transfer_time: null, quote: "Aeroplan 1:1" };
-const empty: PartnerReport = { added: [], changed: [], unchanged: [], missing: [], proposed: [], aliasesMatched: [], conflicts: [] };
+const empty: PartnerReport = { added: [], changed: [], filled: [], unchanged: [], missing: [], proposed: [], aliasesMatched: [], conflicts: [] };
 
 test("the PR body lists added, changed, proposed, matched, missing, conflicts and dropped rows", () => {
   const md = partnersMarkdown(
@@ -12,7 +12,8 @@ test("the PR body lists added, changed, proposed, matched, missing, conflicts an
     ["https://bank.example/partners"],
     {
       added: [{ to: "global/programs/aeroplan", row }],
-      changed: [{ to: "global/programs/ana-mileage-club", fields: ["ratio"], row: { ...row, partner: "ANA", ratio_from: 5, ratio_to: 4 } }],
+      changed: [{ to: "global/programs/ana-mileage-club", changes: [{ field: "ratio", from: { from: 1, to: 1 }, to: { from: 5, to: 4 } }], row: { ...row, partner: "ANA", ratio_from: 5, ratio_to: 4 } }],
+      filled: [],
       unchanged: ["global/programs/united-mileageplus"],
       missing: ["global/programs/old"],
       proposed: [{ name: "Delta SkyMiles", kind: "airline", slug: "delta-skymiles", programName: "Delta SkyMiles", iata: "DL", carrierName: "Delta Air Lines" }],
