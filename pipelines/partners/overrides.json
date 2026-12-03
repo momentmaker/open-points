@@ -1,5 +1,30 @@
 {
-  "cathay pacific asia miles": { "kind": "airline", "slug": "cathay-asia-miles", "programName": "Asia Miles", "iata": "CX", "carrierName": "Cathay Pacific" },
-  "copa": { "kind": "airline", "slug": "copa-connectmiles", "programName": "ConnectMiles", "iata": "CM", "carrierName": "Copa Airlines" },
-  "jetblue": { "kind": "airline", "slug": "jetblue-trueblue", "programName": "TrueBlue", "iata": "B6", "carrierName": "JetBlue Airways" }
+  "cathay pacific asia miles": {
+    "kind": "airline",
+    "slug": "cathay-asia-miles",
+    "programName": "Asia Miles",
+    "iata": "CX",
+    "carrierName": "Cathay Pacific"
+  },
+  "copa": {
+    "kind": "airline",
+    "slug": "copa-connectmiles",
+    "programName": "ConnectMiles",
+    "iata": "CM",
+    "carrierName": "Copa Airlines"
+  },
+  "iberia club": {
+    "kind": "airline",
+    "slug": "iberia-club",
+    "programName": "Iberia Club",
+    "iata": "IB",
+    "carrierName": "Iberia"
+  },
+  "jetblue": {
+    "kind": "airline",
+    "slug": "jetblue-trueblue",
+    "programName": "TrueBlue",
+    "iata": "B6",
+    "carrierName": "JetBlue Airways"
+  }
 }
