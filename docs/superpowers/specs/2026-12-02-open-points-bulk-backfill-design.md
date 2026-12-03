@@ -71,7 +71,7 @@ Quotes are checked against the page text the same way card quotes are. A row who
 
 ### 3.3 Resolver
 
-`data/global/aliases.json` maps partner names to program ids, for example `"Avios (British Airways Executive Club)"` → `global/programs/ba-executive-club`. Names are compared after lowercasing and folding whitespace and punctuation.
+`pipelines/partners/aliases.json` (outside `data/`, because the validator only accepts entity files there) maps partner names to program ids, for example `"Avios (British Airways Executive Club)"` → `global/programs/ba-executive-club`. Names are compared after lowercasing and folding whitespace and punctuation.
 
 - **Known name:** resolves to its id.
 - **Unknown name:** becomes a proposal. `claude-haiku-5-5` suggests an id slug, the operating carrier's IATA code, the carrier's name, and its alliance. Proposals are written only after the human accepts them. They appear in the PR as a table, and accepting means merging the PR. Each accepted name is added to `aliases.json`.
