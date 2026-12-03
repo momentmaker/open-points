@@ -71,7 +71,7 @@ Quotes are checked against the page text the same way card quotes are. A row who
 
 ### 3.3 Resolver
 
-`data/global/aliases.json` maps partner names to program ids, for example `"Avios (British Airways Executive Club)"` → `global/programs/ba-executive-club`. Names are compared after lowercasing and folding whitespace and punctuation.
+`pipelines/partners/aliases.json` (outside `data/`, because the validator only accepts entity files there) maps partner names to program ids, for example `"Avios (British Airways Executive Club)"` → `global/programs/ba-executive-club`. Names are compared after lowercasing and folding whitespace and punctuation.
 
 - **Known name:** resolves to its id.
 - **Unknown name:** becomes a proposal. `claude-haiku-5-5` suggests an id slug, the operating carrier's IATA code, the carrier's name, and its alliance. Proposals are written only after the human accepts them. They appear in the PR as a table, and accepting means merging the PR. Each accepted name is added to `aliases.json`.
@@ -81,7 +81,7 @@ Quotes are checked against the page text the same way card quotes are. A row who
 | Record | Path | State |
 |---|---|---|
 | Airline program | `global/programs/<slug>.json` | `type: airline`, `operator: global/carriers/<iata>`, `pooling: null`, `bookable: { default: "alliance", include: null, exclude: null }`, `links.official` |
-| Hotel program | `global/programs/<slug>.json` | `type: hotel`, `operator: null`, the same `bookable` and `links` |
+| Hotel program | `global/programs/<slug>.json` | `type: hotel`, `operator: "none"`, `bookable: "none"`, the same `links` |
 | Carrier | `global/carriers/<iata>.json` | `iata`, `name`, `program` |
 | Alliance members | `global/alliances/<alliance>.json` | members keyed by lowercase IATA code, read from star-alliance.com, oneworld.com and skyteam.com; `members_complete: true` once the list is read in full |
 | Transfer route | `<country>/transfers/<from-slug>/<to-slug>.json` | all required transfer fields: `ratio`, `minimum`, `increment`, `fee`, `annual_cap: null`, `block_bonus: null`, `transfer_time`, `requires_any_card: null`, `status: active` |

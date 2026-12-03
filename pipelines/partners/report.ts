@@ -1,0 +1,62 @@
+import { shortQuote } from "../backfill/assemble.js";
+import type { PartnerRow } from "./extract.js";
+import type { FieldChange, PartnerReport } from "./records.js";
+
+const UNSTATED = "—";
+const VALUE_LIMIT = 60;
+
+const cell = (text: string): string => text.replace(/\s*\n\s*/g, " ").replace(/\|/g, "\\|");
+const ratio = (r: PartnerRow): string => `${r.ratio_from}:${r.ratio_to}`;
+
+function describeValue(field: string, value: unknown): string {
+  if (field === "ratio" && value !== null && typeof value === "object") {
+    const r = value as { from: number; to: number };
+    return `${r.from}:${r.to}`;
+  }
+  const json = JSON.stringify(value);
+  return json.length > VALUE_LIMIT ? `${json.slice(0, VALUE_LIMIT - 1)}…` : json;
+}
+
+const describeChange = (c: FieldChange): string => `${c.field} ${describeValue(c.field, c.from)} → ${describeValue(c.field, c.to)}`;
+
+function describeFee(fee: PartnerRow["fee"]): string {
+  if (!fee) return UNSTATED;
+  const cap = fee.cap_minor === null ? "" : `, cap ${fee.cap_minor}`;
+  return `${fee.amount_minor} ${fee.currency} minor units per ${fee.per_points} points${cap}`;
+}
+
+export function partnersMarkdown(sourceName: string, pages: string[], report: PartnerReport, dropped: { row: PartnerRow; reason: string }[]): string {
+  const out: string[] = [`Transfer partners of ${sourceName}, read from ${pages.length === 1 ? "this page" : "these pages"}:`, "", ...pages.map((p) => `- ${p}`), ""];
+  if (report.added.length > 0) {
+    out.push("### Routes added", "", "| Partner on the page | Program | Ratio | Minimum | Fee | Quote |", "|---|---|---|---|---|---|");
+    for (const a of report.added) {
+      out.push(`| ${cell(a.row.partner)} | \`${a.to}\` | ${ratio(a.row)} | ${a.row.minimum ?? UNSTATED} | ${cell(describeFee(a.row.fee))} | ${cell(shortQuote(a.row.quote))} |`);
+    }
+    out.push("");
+  }
+  if (report.changed.length > 0) {
+    out.push("### Routes changed", "", "| Partner | Program | Change |", "|---|---|---|");
+    for (const c of report.changed) out.push(`| ${cell(c.row.partner)} | \`${c.to}\` | ${cell(c.changes.map(describeChange).join("; "))} |`);
+    out.push("");
+  }
+  if (report.filled.length > 0) {
+    out.push("### Values filled in (unknown before; set in the initial state, not dated)", "", ...report.filled.map((f) => `- \`${f.to}\`: ${f.fields.join(", ")}`), "");
+  }
+  if (report.proposed.length > 0) {
+    out.push("### Proposed new programs and carriers (merging this PR accepts them)", "", "| Name on the page | Program | Program name | Carrier |", "|---|---|---|---|");
+    for (const p of report.proposed) {
+      out.push(`| ${cell(p.name)} | \`global/programs/${p.slug}\` | ${cell(p.programName)} | ${p.iata ? cell(`${p.iata} ${p.carrierName ?? ""}`.trim()) : UNSTATED} |`);
+    }
+    out.push("");
+  }
+  if (report.aliasesMatched.length > 0) {
+    out.push("### Names matched to existing programs (merging this PR records the alias)", "", "| Name on the page | Program |", "|---|---|");
+    for (const a of report.aliasesMatched) out.push(`| ${cell(a.name)} | \`${a.to}\` |`);
+    out.push("");
+  }
+  if (report.missing.length > 0) out.push("### Routes no longer on the page (not removed; decide by hand)", "", ...report.missing.map((m) => `- \`${m}\``), "");
+  if (report.conflicts.length > 0) out.push("### Conflicts", "", ...report.conflicts.map((c) => `- ${c}`), "");
+  if (dropped.length > 0) out.push("### Rows dropped", "", ...dropped.map((d) => `- ${cell(d.row.partner)}: ${d.reason}`), "");
+  if (report.unchanged.length > 0) out.push(`${report.unchanged.length} route${report.unchanged.length === 1 ? "" : "s"} unchanged.`);
+  return out.join("\n");
+}
