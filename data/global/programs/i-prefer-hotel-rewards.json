@@ -1,0 +1,30 @@
+{
+  "$schema": "https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0/schema/v0/program.schema.json",
+  "id": "global/programs/i-prefer-hotel-rewards",
+  "events": [],
+  "initial": {
+    "effective": "2026-12-03",
+    "sources": [
+      {
+        "accessed": "2026-12-03",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "I Prefer Hotel Rewards, which offers a 1:2 conversion ratio",
+        "type": "primary",
+        "url": "https://www.capitalone.com/learn-grow/money-management/venture-miles-transfer-partnerships/"
+      }
+    ],
+    "state": {
+      "bookable": "none",
+      "links": {
+        "official": null
+      },
+      "name": {
+        "en": "I Prefer Hotel Rewards"
+      },
+      "operator": "none",
+      "pooling": null,
+      "type": "hotel"
+    }
+  }
+}

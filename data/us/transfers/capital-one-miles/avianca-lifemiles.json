@@ -1,0 +1,35 @@
+{
+  "$schema": "https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0/schema/v0/transfer.schema.json",
+  "id": "us/transfers/capital-one-miles/avianca-lifemiles",
+  "events": [],
+  "initial": {
+    "effective": "2026-12-03",
+    "sources": [
+      {
+        "accessed": "2026-12-03",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "Transfer rates vary between Capital One airline partners, but most offer a 1:1 conversion ratio:",
+        "type": "primary",
+        "url": "https://www.capitalone.com/learn-grow/money-management/venture-miles-transfer-partnerships/"
+      }
+    ],
+    "state": {
+      "annual_cap": null,
+      "block_bonus": null,
+      "fee": null,
+      "from": "us/programs/capital-one-miles",
+      "increment": null,
+      "minimum": 1000,
+      "ratio": {
+        "from": 1,
+        "to": 1
+      },
+      "ratio_by_card": null,
+      "requires_any_card": null,
+      "status": "active",
+      "to": "global/programs/avianca-lifemiles",
+      "transfer_time": null
+    }
+  }
+}
