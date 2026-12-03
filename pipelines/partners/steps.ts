@@ -5,6 +5,7 @@ import { formatJson } from "../../src/canonical.js";
 import type { Issue } from "../../src/dataset.js";
 import type { Timeline } from "../../src/replay.js";
 import { validate } from "../../src/validate.js";
+import type { Run } from "../backfill/pr.js";
 import type { Fetcher } from "../fetch/http.js";
 import { htmlToText } from "../text/text.js";
 import { stripChrome } from "../watch/normalize.js";
@@ -60,5 +61,13 @@ export function validateWrites(dataDir: string, writes: Map<string, Timeline>): 
     return validate(join(scratch, "data"));
   } finally {
     rmSync(scratch, { recursive: true, force: true });
+  }
+}
+
+export async function restoreTree(run: Run, tracked: string[], created: string[], root: string): Promise<void> {
+  if (tracked.length > 0) await run("git", ["restore", "--source=HEAD", "--staged", "--worktree", "--", ...tracked]);
+  if (created.length > 0) {
+    await run("git", ["rm", "-q", "--cached", "--ignore-unmatch", "--", ...created]);
+    for (const path of created) rmSync(join(root, path), { force: true });
   }
 }

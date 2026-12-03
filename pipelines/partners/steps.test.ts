@@ -1,13 +1,13 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { cpSync, mkdtempSync, readdirSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import type { Fetcher } from "../fetch/http.js";
 import { ScriptedProposer, type Proposal } from "./aliases.js";
 import type { PartnerRow } from "./extract.js";
 import { diskStore, buildWrites } from "./records.js";
-import { pageText, resolveRows, validateWrites } from "./steps.js";
+import { pageText, resolveRows, restoreTree, validateWrites } from "./steps.js";
 
 const dataDir = join(import.meta.dirname, "../../data");
 const row = (partner: string): PartnerRow => ({ partner, kind: "airline", ratio_from: 1, ratio_to: 1, minimum: 1000, increment: 1000, fee: null, transfer_time: null, quote: `${partner} 1:1` });
@@ -50,4 +50,22 @@ test("validateWrites reports a broken record and leaves the source untouched", (
   assert.ok(validateWrites(dataDir, writes).length > 0);
   assert.equal(readdirSync(dataDir, { recursive: true }).length, before);
   assert.equal(diskStore(dataDir).read("global/programs/delta-skymiles"), null);
+});
+
+test("restoreTree restores tracked files from HEAD and unstages and deletes created ones", async () => {
+  const dir = mkdtempSync(join(tmpdir(), "restore-"));
+  mkdirSync(join(dir, "data"));
+  const made = join(dir, "data/new.json");
+  writeFileSync(made, "{}");
+  const calls: string[] = [];
+  const run = async (command: string, args: string[]) => (calls.push([command, ...args].join(" ")), "");
+  await restoreTree(run, ["data/a.json"], ["data/new.json"], dir);
+  assert.deepEqual(calls, ["git restore --source=HEAD --staged --worktree -- data/a.json", "git rm -q --cached --ignore-unmatch -- data/new.json"]);
+  assert.equal(existsSync(made), false);
+});
+
+test("restoreTree with nothing to restore runs nothing", async () => {
+  const calls: string[] = [];
+  await restoreTree(async (c) => (calls.push(c), ""), [], [], "/nowhere");
+  assert.deepEqual(calls, []);
 });

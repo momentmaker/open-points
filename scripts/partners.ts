@@ -1,6 +1,6 @@
 import Anthropic from "@anthropic-ai/sdk";
 import { execFile } from "node:child_process";
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { promisify } from "node:util";
@@ -15,7 +15,7 @@ import { ClaudePartnerExtractor, readPartnerPage, type PartnerRow } from "../pip
 import { buildWrites, diskStore } from "../pipelines/partners/records.js";
 import { partnersMarkdown } from "../pipelines/partners/report.js";
 import { PlaywrightRenderer } from "../pipelines/render/playwright.js";
-import { pageText, resolveRows, validateWrites } from "../pipelines/partners/steps.js";
+import { pageText, resolveRows, restoreTree, validateWrites } from "../pipelines/partners/steps.js";
 
 const root = join(import.meta.dirname, "..");
 const args = process.argv.slice(2);
@@ -63,7 +63,7 @@ try {
     const created: string[] = [];
     for (const [id, timeline] of writes) {
       const path = join(dataDir, `${id}.json`);
-      if (!existsSync(path)) created.push(path);
+      if (!existsSync(path)) created.push(`data/${id}.json`);
       mkdirSync(dirname(path), { recursive: true });
       writeFileSync(path, formatJson(timeline));
       files.push(`data/${id}.json`);
@@ -78,7 +78,7 @@ try {
     try {
       console.log(`Opened ${await openPullRequest(run, { id: source, files, bodyFile, kind: "partners" })}`);
     } catch (error) {
-      await restoreTree(files, created);
+      await restoreAfterFailure(files, created);
       throw error;
     }
   }
@@ -88,11 +88,9 @@ try {
   if (recordRun(join(root, ".cache/costs.jsonl"), { ...cost, date: today, command: "partners", subject: source, via: "api" })) console.log(formatCost(cost));
 }
 
-async function restoreTree(files: string[], created: string[]): Promise<void> {
+async function restoreAfterFailure(files: string[], created: string[]): Promise<void> {
   try {
-    for (const path of created) rmSync(path, { force: true });
-    const tracked = files.filter((f) => !created.includes(join(root, f)));
-    if (tracked.length > 0) await run("git", ["checkout", "--", ...tracked]);
+    await restoreTree(run, files.filter((f) => !created.includes(f)), created, root);
   } catch (cleanupError) {
     console.error(`Could not restore the working tree: ${cleanupError instanceof Error ? cleanupError.message : cleanupError}`);
   }

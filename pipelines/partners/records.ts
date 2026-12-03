@@ -109,7 +109,7 @@ export function buildWrites(input: { source: string; rows: ResolvedRow[]; today:
     }
     seen.set(id, row.partner);
 
-    if (proposal && (store.read(to) || writes.has(to))) {
+    if (proposal && store.read(to)) {
       aliases[normalizeName(proposal.name)] = to;
       report.aliasesMatched.push({ name: proposal.name, to });
     } else if (proposal) {

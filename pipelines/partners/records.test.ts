@@ -143,3 +143,16 @@ test("a stored transfer that doesn't replay throws", () => {
   stored.events.push({ key: "bad", announced: null, effective: "2026-05-01", audience: "all", changes: [{ op: "set", path: "/nope/deep", from: 1, to: 2 }], sources: [], note: "n" });
   assert.throws(() => buildWrites({ source: "us/programs/amex-mr", rows: [{ row: row("Aeroplan"), to: "global/programs/aeroplan", proposal: null, url: "u" }], today: TODAY, store: store([stored]) }), /stored record doesn't replay/);
 });
+
+test("two rows sharing a new proposal give one proposed program and no matched alias", () => {
+  const proposal = { name: "Delta SkyMiles", kind: "airline" as const, slug: "delta-skymiles", programName: "Delta SkyMiles", iata: "DL", carrierName: "Delta Air Lines" };
+  const to = "global/programs/delta-skymiles";
+  const { report } = buildWrites({
+    source: "us/programs/amex-mr",
+    rows: [{ row: row("Delta SkyMiles"), to, proposal, url: "https://x/a" }, { row: row("Delta Sky Miles"), to, proposal, url: "https://x/b" }],
+    today: TODAY,
+    store: store([]),
+  });
+  assert.equal(report.proposed.length, 1);
+  assert.deepEqual(report.aliasesMatched, []);
+});
