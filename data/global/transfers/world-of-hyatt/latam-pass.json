@@ -1,0 +1,38 @@
+{
+  "$schema": "https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0/schema/v0/transfer.schema.json",
+  "id": "global/transfers/world-of-hyatt/latam-pass",
+  "events": [],
+  "initial": {
+    "effective": "2026-12-03",
+    "sources": [
+      {
+        "accessed": "2026-12-03",
+        "archive_url": null,
+        "kind": "blog",
+        "quote": null,
+        "type": "secondary",
+        "url": "https://upgradedpoints.com/travel/hotels/world-of-hyatt-transfer-partners/"
+      }
+    ],
+    "state": {
+      "annual_cap": null,
+      "block_bonus": null,
+      "fee": null,
+      "from": "global/programs/world-of-hyatt",
+      "increment": null,
+      "minimum": 5000,
+      "ratio": {
+        "from": 5,
+        "to": 2
+      },
+      "ratio_by_card": null,
+      "requires_any_card": null,
+      "status": "active",
+      "to": "global/programs/latam-pass",
+      "transfer_time": {
+        "max_hours": 1344,
+        "min_hours": 1008
+      }
+    }
+  }
+}
