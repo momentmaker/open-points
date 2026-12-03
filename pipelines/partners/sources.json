@@ -27,5 +27,14 @@
         "render": true
       }
     ]
+  },
+  "global/programs/marriott-bonvoy": {
+    "name": "Marriott Bonvoy",
+    "pages": [
+      {
+        "url": "https://www.marriott.com/loyalty/redeem/travel/points-to-miles.mi",
+        "render": true
+      }
+    ]
   }
 }
