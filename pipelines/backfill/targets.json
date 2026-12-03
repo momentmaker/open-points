@@ -481,5 +481,883 @@
         "terms": null
       }
     }
+  },
+  "us/cards/chase/united-gateway": {
+    "card": "United Gateway℠ Card",
+    "urls": [
+      "https://creditcards.chase.com/travel-credit-cards/united/united-gateway"
+    ],
+    "static": {
+      "name": {
+        "en": "United Gateway℠ Card"
+      },
+      "issuer": "us/issuers/chase",
+      "network": "visa",
+      "segment": "personal",
+      "family": "united",
+      "status": "active",
+      "predecessor": null,
+      "program": "global/programs/united-mileageplus",
+      "business": "none",
+      "requires_local_credit_history": null,
+      "links": {
+        "official": "https://creditcards.chase.com/travel-credit-cards/united/united-gateway",
+        "terms": null
+      }
+    }
+  },
+  "us/cards/chase/united-explorer": {
+    "card": "United℠ Explorer Card",
+    "urls": [
+      "https://creditcards.chase.com/travel-credit-cards/united/united-explorer"
+    ],
+    "static": {
+      "name": {
+        "en": "United℠ Explorer Card"
+      },
+      "issuer": "us/issuers/chase",
+      "network": "visa",
+      "segment": "personal",
+      "family": "united",
+      "status": "active",
+      "predecessor": null,
+      "program": "global/programs/united-mileageplus",
+      "business": "none",
+      "requires_local_credit_history": null,
+      "links": {
+        "official": "https://creditcards.chase.com/travel-credit-cards/united/united-explorer",
+        "terms": null
+      }
+    }
+  },
+  "us/cards/chase/united-quest": {
+    "card": "United Quest℠ Card",
+    "urls": [
+      "https://creditcards.chase.com/travel-credit-cards/united/united-quest"
+    ],
+    "static": {
+      "name": {
+        "en": "United Quest℠ Card"
+      },
+      "issuer": "us/issuers/chase",
+      "network": "visa",
+      "segment": "personal",
+      "family": "united",
+      "status": "active",
+      "predecessor": null,
+      "program": "global/programs/united-mileageplus",
+      "business": "none",
+      "requires_local_credit_history": null,
+      "links": {
+        "official": "https://creditcards.chase.com/travel-credit-cards/united/united-quest",
+        "terms": null
+      }
+    }
+  },
+  "us/cards/chase/united-club": {
+    "card": "United Club℠ Card",
+    "urls": [
+      "https://creditcards.chase.com/travel-credit-cards/united/club-infinite"
+    ],
+    "static": {
+      "name": {
+        "en": "United Club℠ Card"
+      },
+      "issuer": "us/issuers/chase",
+      "network": "visa",
+      "segment": "personal",
+      "family": "united",
+      "status": "active",
+      "predecessor": null,
+      "program": "global/programs/united-mileageplus",
+      "business": "none",
+      "requires_local_credit_history": null,
+      "links": {
+        "official": "https://creditcards.chase.com/travel-credit-cards/united/club-infinite",
+        "terms": null
+      }
+    }
+  },
+  "us/cards/chase/united-business": {
+    "card": "United℠ Business Card",
+    "urls": [
+      "https://creditcards.chase.com/business-credit-cards/united/united-business-card"
+    ],
+    "static": {
+      "name": {
+        "en": "United℠ Business Card"
+      },
+      "issuer": "us/issuers/chase",
+      "network": "visa",
+      "segment": "business",
+      "family": "united",
+      "status": "active",
+      "predecessor": null,
+      "program": "global/programs/united-mileageplus",
+      "business": null,
+      "requires_local_credit_history": null,
+      "links": {
+        "official": "https://creditcards.chase.com/business-credit-cards/united/united-business-card",
+        "terms": null
+      }
+    }
+  },
+  "us/cards/chase/united-club-business": {
+    "card": "United Club℠ Business Card",
+    "urls": [
+      "https://creditcards.chase.com/business-credit-cards/united/united-club-business"
+    ],
+    "static": {
+      "name": {
+        "en": "United Club℠ Business Card"
+      },
+      "issuer": "us/issuers/chase",
+      "network": "visa",
+      "segment": "business",
+      "family": "united",
+      "status": "active",
+      "predecessor": null,
+      "program": "global/programs/united-mileageplus",
+      "business": null,
+      "requires_local_credit_history": null,
+      "links": {
+        "official": "https://creditcards.chase.com/business-credit-cards/united/united-club-business",
+        "terms": null
+      }
+    }
+  },
+  "us/cards/chase/southwest-plus": {
+    "card": "Southwest Rapid Rewards® Plus Credit Card",
+    "urls": [
+      "https://creditcards.chase.com/travel-credit-cards/southwest/plus"
+    ],
+    "static": {
+      "name": {
+        "en": "Southwest Rapid Rewards® Plus Credit Card"
+      },
+      "issuer": "us/issuers/chase",
+      "network": "visa",
+      "segment": "personal",
+      "family": "southwest",
+      "status": "active",
+      "predecessor": null,
+      "program": "global/programs/southwest-rapid-rewards",
+      "business": "none",
+      "requires_local_credit_history": null,
+      "links": {
+        "official": "https://creditcards.chase.com/travel-credit-cards/southwest/plus",
+        "terms": null
+      }
+    }
+  },
+  "us/cards/chase/southwest-premier": {
+    "card": "Southwest Rapid Rewards® Premier Credit Card",
+    "urls": [
+      "https://creditcards.chase.com/travel-credit-cards/southwest/premier"
+    ],
+    "static": {
+      "name": {
+        "en": "Southwest Rapid Rewards® Premier Credit Card"
+      },
+      "issuer": "us/issuers/chase",
+      "network": "visa",
+      "segment": "personal",
+      "family": "southwest",
+      "status": "active",
+      "predecessor": null,
+      "program": "global/programs/southwest-rapid-rewards",
+      "business": "none",
+      "requires_local_credit_history": null,
+      "links": {
+        "official": "https://creditcards.chase.com/travel-credit-cards/southwest/premier",
+        "terms": null
+      }
+    }
+  },
+  "us/cards/chase/southwest-priority": {
+    "card": "Southwest Rapid Rewards® Priority Credit Card",
+    "urls": [
+      "https://creditcards.chase.com/travel-credit-cards/southwest/priority"
+    ],
+    "static": {
+      "name": {
+        "en": "Southwest Rapid Rewards® Priority Credit Card"
+      },
+      "issuer": "us/issuers/chase",
+      "network": "visa",
+      "segment": "personal",
+      "family": "southwest",
+      "status": "active",
+      "predecessor": null,
+      "program": "global/programs/southwest-rapid-rewards",
+      "business": "none",
+      "requires_local_credit_history": null,
+      "links": {
+        "official": "https://creditcards.chase.com/travel-credit-cards/southwest/priority",
+        "terms": null
+      }
+    }
+  },
+  "us/cards/chase/southwest-premier-business": {
+    "card": "Southwest Rapid Rewards® Premier Business Credit Card",
+    "urls": [
+      "https://creditcards.chase.com/business-credit-cards/southwest/premier-business"
+    ],
+    "static": {
+      "name": {
+        "en": "Southwest Rapid Rewards® Premier Business Credit Card"
+      },
+      "issuer": "us/issuers/chase",
+      "network": "visa",
+      "segment": "business",
+      "family": "southwest",
+      "status": "active",
+      "predecessor": null,
+      "program": "global/programs/southwest-rapid-rewards",
+      "business": null,
+      "requires_local_credit_history": null,
+      "links": {
+        "official": "https://creditcards.chase.com/business-credit-cards/southwest/premier-business",
+        "terms": null
+      }
+    }
+  },
+  "us/cards/chase/southwest-performance-business": {
+    "card": "Southwest Rapid Rewards® Performance Business Credit Card",
+    "urls": [
+      "https://creditcards.chase.com/business-credit-cards/southwest/performance-business"
+    ],
+    "static": {
+      "name": {
+        "en": "Southwest Rapid Rewards® Performance Business Credit Card"
+      },
+      "issuer": "us/issuers/chase",
+      "network": "visa",
+      "segment": "business",
+      "family": "southwest",
+      "status": "active",
+      "predecessor": null,
+      "program": "global/programs/southwest-rapid-rewards",
+      "business": null,
+      "requires_local_credit_history": null,
+      "links": {
+        "official": "https://creditcards.chase.com/business-credit-cards/southwest/performance-business",
+        "terms": null
+      }
+    }
+  },
+  "us/cards/chase/ihg-one-rewards": {
+    "card": "IHG One Rewards Credit Card",
+    "urls": [
+      "https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/one-rewards"
+    ],
+    "static": {
+      "name": {
+        "en": "IHG One Rewards Credit Card"
+      },
+      "issuer": "us/issuers/chase",
+      "network": "mastercard",
+      "segment": "personal",
+      "family": "ihg",
+      "status": "active",
+      "predecessor": null,
+      "program": "global/programs/ihg-one-rewards",
+      "business": "none",
+      "requires_local_credit_history": null,
+      "links": {
+        "official": "https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/one-rewards",
+        "terms": null
+      }
+    }
+  },
+  "us/cards/chase/ihg-premier": {
+    "card": "IHG One Rewards Premier Credit Card",
+    "urls": [
+      "https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/premier"
+    ],
+    "static": {
+      "name": {
+        "en": "IHG One Rewards Premier Credit Card"
+      },
+      "issuer": "us/issuers/chase",
+      "network": "mastercard",
+      "segment": "personal",
+      "family": "ihg",
+      "status": "active",
+      "predecessor": null,
+      "program": "global/programs/ihg-one-rewards",
+      "business": "none",
+      "requires_local_credit_history": null,
+      "links": {
+        "official": "https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/premier",
+        "terms": null
+      }
+    }
+  },
+  "us/cards/chase/ihg-business": {
+    "card": "IHG One Rewards Business Credit Card",
+    "urls": [
+      "https://creditcards.chase.com/business-credit-cards/IHG/business"
+    ],
+    "static": {
+      "name": {
+        "en": "IHG One Rewards Business Credit Card"
+      },
+      "issuer": "us/issuers/chase",
+      "network": "mastercard",
+      "segment": "business",
+      "family": "ihg",
+      "status": "active",
+      "predecessor": null,
+      "program": "global/programs/ihg-one-rewards",
+      "business": null,
+      "requires_local_credit_history": null,
+      "links": {
+        "official": "https://creditcards.chase.com/business-credit-cards/IHG/business",
+        "terms": null
+      }
+    }
+  },
+  "us/cards/chase/marriott-bold": {
+    "card": "Marriott Bonvoy Bold® Credit Card",
+    "urls": [
+      "https://creditcards.chase.com/travel-credit-cards/marriott-bonvoy/bold"
+    ],
+    "static": {
+      "name": {
+        "en": "Marriott Bonvoy Bold® Credit Card"
+      },
+      "issuer": "us/issuers/chase",
+      "network": "visa",
+      "segment": "personal",
+      "family": "marriott",
+      "status": "active",
+      "predecessor": null,
+      "program": "global/programs/marriott-bonvoy",
+      "business": "none",
+      "requires_local_credit_history": null,
+      "links": {
+        "official": "https://creditcards.chase.com/travel-credit-cards/marriott-bonvoy/bold",
+        "terms": null
+      }
+    }
+  },
+  "us/cards/chase/marriott-boundless": {
+    "card": "Marriott Bonvoy Boundless® Credit Card",
+    "urls": [
+      "https://creditcards.chase.com/travel-credit-cards/marriott-bonvoy/boundless"
+    ],
+    "static": {
+      "name": {
+        "en": "Marriott Bonvoy Boundless® Credit Card"
+      },
+      "issuer": "us/issuers/chase",
+      "network": "visa",
+      "segment": "personal",
+      "family": "marriott",
+      "status": "active",
+      "predecessor": null,
+      "program": "global/programs/marriott-bonvoy",
+      "business": "none",
+      "requires_local_credit_history": null,
+      "links": {
+        "official": "https://creditcards.chase.com/travel-credit-cards/marriott-bonvoy/boundless",
+        "terms": null
+      }
+    }
+  },
+  "us/cards/chase/marriott-bountiful": {
+    "card": "Marriott Bonvoy Bountiful® Credit Card",
+    "urls": [
+      "https://creditcards.chase.com/travel-credit-cards/marriott-bonvoy/bountiful"
+    ],
+    "static": {
+      "name": {
+        "en": "Marriott Bonvoy Bountiful® Credit Card"
+      },
+      "issuer": "us/issuers/chase",
+      "network": "visa",
+      "segment": "personal",
+      "family": "marriott",
+      "status": "active",
+      "predecessor": null,
+      "program": "global/programs/marriott-bonvoy",
+      "business": "none",
+      "requires_local_credit_history": null,
+      "links": {
+        "official": "https://creditcards.chase.com/travel-credit-cards/marriott-bonvoy/bountiful",
+        "terms": null
+      }
+    }
+  },
+  "us/cards/chase/world-of-hyatt": {
+    "card": "World of Hyatt Credit Card",
+    "urls": [
+      "https://creditcards.chase.com/travel-credit-cards/world-of-hyatt-credit-card"
+    ],
+    "static": {
+      "name": {
+        "en": "World of Hyatt Credit Card"
+      },
+      "issuer": "us/issuers/chase",
+      "network": "visa",
+      "segment": "personal",
+      "family": "hyatt",
+      "status": "active",
+      "predecessor": null,
+      "program": "global/programs/world-of-hyatt",
+      "business": "none",
+      "requires_local_credit_history": null,
+      "links": {
+        "official": "https://creditcards.chase.com/travel-credit-cards/world-of-hyatt-credit-card",
+        "terms": null
+      }
+    }
+  },
+  "us/cards/chase/world-of-hyatt-business": {
+    "card": "World of Hyatt Business Credit Card",
+    "urls": [
+      "https://creditcards.chase.com/business-credit-cards/world-of-hyatt/hyatt-business-card"
+    ],
+    "static": {
+      "name": {
+        "en": "World of Hyatt Business Credit Card"
+      },
+      "issuer": "us/issuers/chase",
+      "network": "visa",
+      "segment": "business",
+      "family": "hyatt",
+      "status": "active",
+      "predecessor": null,
+      "program": "global/programs/world-of-hyatt",
+      "business": null,
+      "requires_local_credit_history": null,
+      "links": {
+        "official": "https://creditcards.chase.com/business-credit-cards/world-of-hyatt/hyatt-business-card",
+        "terms": null
+      }
+    }
+  },
+  "us/cards/chase/british-airways": {
+    "card": "British Airways Visa Signature® Credit Card",
+    "urls": [
+      "https://creditcards.chase.com/travel-credit-cards/avios/british-airways"
+    ],
+    "static": {
+      "name": {
+        "en": "British Airways Visa Signature® Credit Card"
+      },
+      "issuer": "us/issuers/chase",
+      "network": "visa",
+      "segment": "personal",
+      "family": "british-airways",
+      "status": "active",
+      "predecessor": null,
+      "program": "global/programs/ba-executive-club",
+      "business": "none",
+      "requires_local_credit_history": null,
+      "links": {
+        "official": "https://creditcards.chase.com/travel-credit-cards/avios/british-airways",
+        "terms": null
+      }
+    }
+  },
+  "us/cards/chase/aer-lingus": {
+    "card": "Aer Lingus Visa Signature® Credit Card",
+    "urls": [
+      "https://creditcards.chase.com/travel-credit-cards/avios/aer-lingus"
+    ],
+    "static": {
+      "name": {
+        "en": "Aer Lingus Visa Signature® Credit Card"
+      },
+      "issuer": "us/issuers/chase",
+      "network": "visa",
+      "segment": "personal",
+      "family": "aer-lingus",
+      "status": "active",
+      "predecessor": null,
+      "program": "global/programs/aerclub",
+      "business": "none",
+      "requires_local_credit_history": null,
+      "links": {
+        "official": "https://creditcards.chase.com/travel-credit-cards/avios/aer-lingus",
+        "terms": null
+      }
+    }
+  },
+  "us/cards/chase/iberia": {
+    "card": "Iberia Visa Signature® Credit Card",
+    "urls": [
+      "https://creditcards.chase.com/travel-credit-cards/avios/iberia"
+    ],
+    "static": {
+      "name": {
+        "en": "Iberia Visa Signature® Credit Card"
+      },
+      "issuer": "us/issuers/chase",
+      "network": "visa",
+      "segment": "personal",
+      "family": "iberia",
+      "status": "active",
+      "predecessor": null,
+      "program": "global/programs/iberia-club",
+      "business": "none",
+      "requires_local_credit_history": null,
+      "links": {
+        "official": "https://creditcards.chase.com/travel-credit-cards/avios/iberia",
+        "terms": null
+      }
+    }
+  },
+  "us/cards/amex/delta-blue": {
+    "card": "Delta SkyMiles® Blue American Express Card",
+    "render": true,
+    "urls": [
+      "https://www.americanexpress.com/us/credit-cards/card/delta-skymiles-blue-american-express-card/"
+    ],
+    "static": {
+      "name": {
+        "en": "Delta SkyMiles® Blue American Express Card"
+      },
+      "issuer": "us/issuers/amex",
+      "network": "amex",
+      "segment": "personal",
+      "family": "delta",
+      "status": "active",
+      "predecessor": null,
+      "program": "global/programs/delta-skymiles",
+      "business": "none",
+      "requires_local_credit_history": null,
+      "links": {
+        "official": "https://www.americanexpress.com/us/credit-cards/card/delta-skymiles-blue-american-express-card/",
+        "terms": null
+      }
+    }
+  },
+  "us/cards/amex/delta-gold": {
+    "card": "Delta SkyMiles® Gold American Express Card",
+    "render": true,
+    "urls": [
+      "https://www.americanexpress.com/us/credit-cards/card/delta-skymiles-gold-american-express-card/"
+    ],
+    "static": {
+      "name": {
+        "en": "Delta SkyMiles® Gold American Express Card"
+      },
+      "issuer": "us/issuers/amex",
+      "network": "amex",
+      "segment": "personal",
+      "family": "delta",
+      "status": "active",
+      "predecessor": null,
+      "program": "global/programs/delta-skymiles",
+      "business": "none",
+      "requires_local_credit_history": null,
+      "links": {
+        "official": "https://www.americanexpress.com/us/credit-cards/card/delta-skymiles-gold-american-express-card/",
+        "terms": null
+      }
+    }
+  },
+  "us/cards/amex/delta-platinum": {
+    "card": "Delta SkyMiles® Platinum American Express Card",
+    "render": true,
+    "urls": [
+      "https://www.americanexpress.com/us/credit-cards/card/delta-skymiles-platinum-american-express-card/"
+    ],
+    "static": {
+      "name": {
+        "en": "Delta SkyMiles® Platinum American Express Card"
+      },
+      "issuer": "us/issuers/amex",
+      "network": "amex",
+      "segment": "personal",
+      "family": "delta",
+      "status": "active",
+      "predecessor": null,
+      "program": "global/programs/delta-skymiles",
+      "business": "none",
+      "requires_local_credit_history": null,
+      "links": {
+        "official": "https://www.americanexpress.com/us/credit-cards/card/delta-skymiles-platinum-american-express-card/",
+        "terms": null
+      }
+    }
+  },
+  "us/cards/amex/delta-reserve": {
+    "card": "Delta SkyMiles® Reserve American Express Card",
+    "render": true,
+    "urls": [
+      "https://www.americanexpress.com/us/credit-cards/card/delta-skymiles-reserve-american-express-card/"
+    ],
+    "static": {
+      "name": {
+        "en": "Delta SkyMiles® Reserve American Express Card"
+      },
+      "issuer": "us/issuers/amex",
+      "network": "amex",
+      "segment": "personal",
+      "family": "delta",
+      "status": "active",
+      "predecessor": null,
+      "program": "global/programs/delta-skymiles",
+      "business": "none",
+      "requires_local_credit_history": null,
+      "links": {
+        "official": "https://www.americanexpress.com/us/credit-cards/card/delta-skymiles-reserve-american-express-card/",
+        "terms": null
+      }
+    }
+  },
+  "us/cards/amex/delta-gold-business": {
+    "card": "Delta SkyMiles Gold Business American Express Card",
+    "render": true,
+    "urls": [
+      "https://www.americanexpress.com/en-us/business/credit-cards/delta-skymiles-gold/"
+    ],
+    "static": {
+      "name": {
+        "en": "Delta SkyMiles Gold Business American Express Card"
+      },
+      "issuer": "us/issuers/amex",
+      "network": "amex",
+      "segment": "business",
+      "family": "delta",
+      "status": "active",
+      "predecessor": null,
+      "program": "global/programs/delta-skymiles",
+      "business": null,
+      "requires_local_credit_history": null,
+      "links": {
+        "official": "https://www.americanexpress.com/en-us/business/credit-cards/delta-skymiles-gold/",
+        "terms": null
+      }
+    }
+  },
+  "us/cards/amex/delta-platinum-business": {
+    "card": "Delta SkyMiles Platinum Business American Express Card",
+    "render": true,
+    "urls": [
+      "https://www.americanexpress.com/en-us/business/credit-cards/delta-skymiles-platinum/"
+    ],
+    "static": {
+      "name": {
+        "en": "Delta SkyMiles Platinum Business American Express Card"
+      },
+      "issuer": "us/issuers/amex",
+      "network": "amex",
+      "segment": "business",
+      "family": "delta",
+      "status": "active",
+      "predecessor": null,
+      "program": "global/programs/delta-skymiles",
+      "business": null,
+      "requires_local_credit_history": null,
+      "links": {
+        "official": "https://www.americanexpress.com/en-us/business/credit-cards/delta-skymiles-platinum/",
+        "terms": null
+      }
+    }
+  },
+  "us/cards/amex/delta-reserve-business": {
+    "card": "Delta SkyMiles Reserve Business American Express Card",
+    "render": true,
+    "urls": [
+      "https://www.americanexpress.com/en-us/business/credit-cards/delta-skymiles-reserve/"
+    ],
+    "static": {
+      "name": {
+        "en": "Delta SkyMiles Reserve Business American Express Card"
+      },
+      "issuer": "us/issuers/amex",
+      "network": "amex",
+      "segment": "business",
+      "family": "delta",
+      "status": "active",
+      "predecessor": null,
+      "program": "global/programs/delta-skymiles",
+      "business": null,
+      "requires_local_credit_history": null,
+      "links": {
+        "official": "https://www.americanexpress.com/en-us/business/credit-cards/delta-skymiles-reserve/",
+        "terms": null
+      }
+    }
+  },
+  "us/cards/amex/hilton-honors": {
+    "card": "Hilton Honors American Express Card",
+    "render": true,
+    "urls": [
+      "https://www.americanexpress.com/us/credit-cards/card/hilton-honors/"
+    ],
+    "static": {
+      "name": {
+        "en": "Hilton Honors American Express Card"
+      },
+      "issuer": "us/issuers/amex",
+      "network": "amex",
+      "segment": "personal",
+      "family": "hilton",
+      "status": "active",
+      "predecessor": null,
+      "program": "global/programs/hilton-honors",
+      "business": "none",
+      "requires_local_credit_history": null,
+      "links": {
+        "official": "https://www.americanexpress.com/us/credit-cards/card/hilton-honors/",
+        "terms": null
+      }
+    }
+  },
+  "us/cards/amex/hilton-surpass": {
+    "card": "Hilton Honors American Express Surpass® Card",
+    "render": true,
+    "urls": [
+      "https://www.americanexpress.com/us/credit-cards/card/hilton-honors-surpass/"
+    ],
+    "static": {
+      "name": {
+        "en": "Hilton Honors American Express Surpass® Card"
+      },
+      "issuer": "us/issuers/amex",
+      "network": "amex",
+      "segment": "personal",
+      "family": "hilton",
+      "status": "active",
+      "predecessor": null,
+      "program": "global/programs/hilton-honors",
+      "business": "none",
+      "requires_local_credit_history": null,
+      "links": {
+        "official": "https://www.americanexpress.com/us/credit-cards/card/hilton-honors-surpass/",
+        "terms": null
+      }
+    }
+  },
+  "us/cards/amex/hilton-aspire": {
+    "card": "Hilton Honors American Express Aspire Card",
+    "render": true,
+    "urls": [
+      "https://www.americanexpress.com/us/credit-cards/card/hilton-honors-aspire/"
+    ],
+    "static": {
+      "name": {
+        "en": "Hilton Honors American Express Aspire Card"
+      },
+      "issuer": "us/issuers/amex",
+      "network": "amex",
+      "segment": "personal",
+      "family": "hilton",
+      "status": "active",
+      "predecessor": null,
+      "program": "global/programs/hilton-honors",
+      "business": "none",
+      "requires_local_credit_history": null,
+      "links": {
+        "official": "https://www.americanexpress.com/us/credit-cards/card/hilton-honors-aspire/",
+        "terms": null
+      }
+    }
+  },
+  "us/cards/amex/hilton-honors-business": {
+    "card": "Hilton Honors American Express Business Card",
+    "render": true,
+    "urls": [
+      "https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/hilton-honors/"
+    ],
+    "static": {
+      "name": {
+        "en": "Hilton Honors American Express Business Card"
+      },
+      "issuer": "us/issuers/amex",
+      "network": "amex",
+      "segment": "business",
+      "family": "hilton",
+      "status": "active",
+      "predecessor": null,
+      "program": "global/programs/hilton-honors",
+      "business": null,
+      "requires_local_credit_history": null,
+      "links": {
+        "official": "https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/hilton-honors/",
+        "terms": null
+      }
+    }
+  },
+  "us/cards/amex/marriott-bevy": {
+    "card": "Marriott Bonvoy Bevy® American Express® Card",
+    "render": true,
+    "urls": [
+      "https://www.americanexpress.com/us/credit-cards/card/marriott-bonvoy-bevy/"
+    ],
+    "static": {
+      "name": {
+        "en": "Marriott Bonvoy Bevy® American Express® Card"
+      },
+      "issuer": "us/issuers/amex",
+      "network": "amex",
+      "segment": "personal",
+      "family": "marriott",
+      "status": "active",
+      "predecessor": null,
+      "program": "global/programs/marriott-bonvoy",
+      "business": "none",
+      "requires_local_credit_history": null,
+      "links": {
+        "official": "https://www.americanexpress.com/us/credit-cards/card/marriott-bonvoy-bevy/",
+        "terms": null
+      }
+    }
+  },
+  "us/cards/amex/marriott-brilliant": {
+    "card": "Marriott Bonvoy Brilliant® American Express® Card",
+    "render": true,
+    "urls": [
+      "https://www.americanexpress.com/us/credit-cards/card/marriott-bonvoy-brilliant/"
+    ],
+    "static": {
+      "name": {
+        "en": "Marriott Bonvoy Brilliant® American Express® Card"
+      },
+      "issuer": "us/issuers/amex",
+      "network": "amex",
+      "segment": "personal",
+      "family": "marriott",
+      "status": "active",
+      "predecessor": null,
+      "program": "global/programs/marriott-bonvoy",
+      "business": "none",
+      "requires_local_credit_history": null,
+      "links": {
+        "official": "https://www.americanexpress.com/us/credit-cards/card/marriott-bonvoy-brilliant/",
+        "terms": null
+      }
+    }
+  },
+  "us/cards/amex/marriott-business": {
+    "card": "Marriott Bonvoy Business® American Express® Card",
+    "render": true,
+    "urls": [
+      "https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/amex-marriott-bonvoy-business-credit-card/17219/"
+    ],
+    "static": {
+      "name": {
+        "en": "Marriott Bonvoy Business® American Express® Card"
+      },
+      "issuer": "us/issuers/amex",
+      "network": "amex",
+      "segment": "business",
+      "family": "marriott",
+      "status": "active",
+      "predecessor": null,
+      "program": "global/programs/marriott-bonvoy",
+      "business": null,
+      "requires_local_credit_history": null,
+      "links": {
+        "official": "https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/amex-marriott-bonvoy-business-credit-card/17219/",
+        "terms": null
+      }
+    }
   }
 }
