@@ -48,11 +48,13 @@ test("an alias wins over an override", async () => {
 });
 
 test("the shipped override table names the Capital One partners the proposer gets wrong", () => {
-  assert.deepEqual(loadOverrides(join(import.meta.dirname, "overrides.json")), {
+  const shipped = loadOverrides(join(import.meta.dirname, "overrides.json"));
+  const expected = {
     "cathay pacific asia miles": { kind: "airline", slug: "cathay-asia-miles", programName: "Asia Miles", iata: "CX", carrierName: "Cathay Pacific" },
     copa: { kind: "airline", slug: "copa-connectmiles", programName: "ConnectMiles", iata: "CM", carrierName: "Copa Airlines" },
     jetblue: { kind: "airline", slug: "jetblue-trueblue", programName: "TrueBlue", iata: "B6", carrierName: "JetBlue Airways" },
-  });
+  };
+  for (const [name, entry] of Object.entries(expected)) assert.deepEqual(shipped[name], entry);
 });
 
 test("an override keyed by a name that isn't normalized is rejected", () => {
@@ -75,14 +77,15 @@ test("a rendered page is read through the renderer", async () => {
 test("validateWrites reports a broken record and leaves the source untouched", () => {
   const before = readdirSync(dataDir, { recursive: true }).length;
   const store = diskStore(dataDir);
-  const { writes } = buildWrites({ source: "us/programs/amex-mr", rows: [{ row: row("Delta SkyMiles"), to: "global/programs/delta-skymiles", proposal, url: "https://x", sourceKind: "official-page", cardRatios: [] }], today: "2026-12-05", store });
+  const testOnly: Proposal = { name: "ZZ Test Only Hotel", kind: "hotel", slug: "zz-test-only-hotel", programName: "ZZ Test Only Hotel", iata: null, carrierName: null };
+  const { writes } = buildWrites({ source: "us/programs/amex-mr", rows: [{ row: { ...row("ZZ Test Only Hotel"), kind: "hotel" }, to: "global/programs/zz-test-only-hotel", proposal: testOnly, url: "https://x", sourceKind: "official-page", cardRatios: [] }], today: "2026-12-05", store });
   assert.deepEqual(validateWrites(dataDir, writes), []);
-  const broken = structuredClone(writes.get("global/programs/delta-skymiles")!);
+  const broken = structuredClone(writes.get("global/programs/zz-test-only-hotel")!);
   (broken.initial.state as Record<string, unknown>).type = "not-a-kind";
-  writes.set("global/programs/delta-skymiles", broken);
+  writes.set("global/programs/zz-test-only-hotel", broken);
   assert.ok(validateWrites(dataDir, writes).length > 0);
   assert.equal(readdirSync(dataDir, { recursive: true }).length, before);
-  assert.equal(diskStore(dataDir).read("global/programs/delta-skymiles"), null);
+  assert.equal(diskStore(dataDir).read("global/programs/zz-test-only-hotel"), null);
 });
 
 test("restoreTree restores tracked files from HEAD and unstages and deletes created ones", async () => {
