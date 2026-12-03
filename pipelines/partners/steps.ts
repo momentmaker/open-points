@@ -1,0 +1,64 @@
+import { cpSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { dirname, join } from "node:path";
+import { formatJson } from "../../src/canonical.js";
+import type { Issue } from "../../src/dataset.js";
+import type { Timeline } from "../../src/replay.js";
+import { validate } from "../../src/validate.js";
+import type { Fetcher } from "../fetch/http.js";
+import { htmlToText } from "../text/text.js";
+import { stripChrome } from "../watch/normalize.js";
+import { normalizeName, resolveName, type AliasTable, type NameProposer, type Proposal } from "./aliases.js";
+import type { PartnerRow } from "./extract.js";
+import type { ResolvedRow } from "./records.js";
+
+export async function resolveRows(rows: { row: PartnerRow; url: string }[], aliases: AliasTable, proposer: NameProposer): Promise<ResolvedRow[]> {
+  const proposals = new Map<string, Proposal>();
+  const resolved: ResolvedRow[] = [];
+  for (const { row, url } of rows) {
+    const known = resolveName(row.partner, aliases);
+    if (known) {
+      resolved.push({ row, to: known, proposal: null, url });
+      continue;
+    }
+    const key = normalizeName(row.partner);
+    let proposal = proposals.get(key);
+    if (!proposal) {
+      proposal = await proposer.propose(row.partner, row.kind);
+      proposals.set(key, proposal);
+    }
+    resolved.push({ row, to: `global/programs/${proposal.slug}`, proposal, url });
+  }
+  return resolved;
+}
+
+export async function pageText(
+  page: { url: string; render: boolean },
+  fetcher: Fetcher,
+  renderer: { renderUrl(url: string): Promise<string> },
+): Promise<string> {
+  let html: string;
+  if (page.render) {
+    html = await renderer.renderUrl(page.url);
+  } else {
+    const response = await fetcher.get(page.url);
+    if (response.status !== 200) throw new Error(`${page.url} returned HTTP ${response.status}`);
+    html = response.body;
+  }
+  return htmlToText(stripChrome(html));
+}
+
+export function validateWrites(dataDir: string, writes: Map<string, Timeline>): Issue[] {
+  const scratch = mkdtempSync(join(tmpdir(), "partners-validate-"));
+  try {
+    cpSync(dataDir, join(scratch, "data"), { recursive: true });
+    for (const [id, timeline] of writes) {
+      const path = join(scratch, "data", `${id}.json`);
+      mkdirSync(dirname(path), { recursive: true });
+      writeFileSync(path, formatJson(timeline));
+    }
+    return validate(join(scratch, "data"));
+  } finally {
+    rmSync(scratch, { recursive: true, force: true });
+  }
+}

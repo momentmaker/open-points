@@ -1,0 +1,53 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { cpSync, mkdtempSync, readdirSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import type { Fetcher } from "../fetch/http.js";
+import { ScriptedProposer, type Proposal } from "./aliases.js";
+import type { PartnerRow } from "./extract.js";
+import { diskStore, buildWrites } from "./records.js";
+import { pageText, resolveRows, validateWrites } from "./steps.js";
+
+const dataDir = join(import.meta.dirname, "../../data");
+const row = (partner: string): PartnerRow => ({ partner, kind: "airline", ratio_from: 1, ratio_to: 1, minimum: 1000, increment: 1000, fee: null, transfer_time: null, quote: `${partner} 1:1` });
+const proposal: Proposal = { name: "Delta SkyMiles", kind: "airline", slug: "delta-skymiles", programName: "Delta SkyMiles", iata: "DL", carrierName: "Delta Air Lines" };
+
+test("the same unknown name on two rows is proposed once and resolves to one program", async () => {
+  const proposer = new ScriptedProposer([proposal]);
+  const resolved = await resolveRows([{ row: row("Delta SkyMiles"), url: "https://a" }, { row: row("delta skymiles"), url: "https://b" }], {}, proposer);
+  assert.deepEqual(proposer.calls, ["Delta SkyMiles"]);
+  assert.deepEqual(resolved.map((r) => r.to), ["global/programs/delta-skymiles", "global/programs/delta-skymiles"]);
+  assert.deepEqual(resolved.map((r) => r.url), ["https://a", "https://b"]);
+});
+
+test("a name in the alias table resolves without a proposal", async () => {
+  const proposer = new ScriptedProposer([]);
+  const [r] = await resolveRows([{ row: row("Aeroplan"), url: "https://a" }], { aeroplan: "global/programs/aeroplan" }, proposer);
+  assert.equal(r.to, "global/programs/aeroplan");
+  assert.equal(r.proposal, null);
+});
+
+test("a page that answers 403 is rejected before extraction", async () => {
+  const fetcher: Fetcher = { get: async (url) => ({ url, status: 403, fetchedAt: "", body: "denied" }) };
+  await assert.rejects(pageText({ url: "https://x/p", render: false }, fetcher, { renderUrl: async () => "" }), /https:\/\/x\/p returned HTTP 403/);
+});
+
+test("a rendered page is read through the renderer", async () => {
+  const fetcher: Fetcher = { get: async () => assert.fail("not fetched") };
+  const text = await pageText({ url: "https://x/p", render: true }, fetcher, { renderUrl: async () => "<main><p>Aeroplan 1:1</p></main>" });
+  assert.match(text, /Aeroplan 1:1/);
+});
+
+test("validateWrites reports a broken record and leaves the source untouched", () => {
+  const before = readdirSync(dataDir, { recursive: true }).length;
+  const store = diskStore(dataDir);
+  const { writes } = buildWrites({ source: "us/programs/amex-mr", rows: [{ row: row("Delta SkyMiles"), to: "global/programs/delta-skymiles", proposal, url: "https://x" }], today: "2026-12-05", store });
+  assert.deepEqual(validateWrites(dataDir, writes), []);
+  const broken = structuredClone(writes.get("global/programs/delta-skymiles")!);
+  (broken.initial.state as Record<string, unknown>).type = "not-a-kind";
+  writes.set("global/programs/delta-skymiles", broken);
+  assert.ok(validateWrites(dataDir, writes).length > 0);
+  assert.equal(readdirSync(dataDir, { recursive: true }).length, before);
+  assert.equal(diskStore(dataDir).read("global/programs/delta-skymiles"), null);
+});

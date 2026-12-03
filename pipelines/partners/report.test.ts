@@ -9,6 +9,7 @@ const empty: PartnerReport = { added: [], changed: [], unchanged: [], missing: [
 test("the PR body lists added, changed, proposed, matched, missing, conflicts and dropped rows", () => {
   const md = partnersMarkdown(
     "Membership Rewards",
+    ["https://bank.example/partners"],
     {
       added: [{ to: "global/programs/aeroplan", row }],
       changed: [{ to: "global/programs/ana-mileage-club", fields: ["ratio"], row: { ...row, partner: "ANA", ratio_from: 5, ratio_to: 4 } }],
@@ -28,10 +29,16 @@ test("the PR body lists added, changed, proposed, matched, missing, conflicts an
   assert.match(md, /carrier BA already exists/);
   assert.match(md, /Ghost.*quote not found/);
   assert.match(md, /1 route unchanged/);
+  assert.match(md, /https:\/\/bank\.example\/partners/);
+});
+
+test("pipes and newlines from the page cannot break a table row", () => {
+  const md = partnersMarkdown("X", [], { ...empty, added: [{ to: "global/programs/a", row: { ...row, partner: "A|B", quote: "1:1\nsecond | part" } }] }, []);
+  assert.match(md, /\| A\\\|B \| `global\/programs\/a` \| 1:1 \| 1:1 second \\\| part \|/);
 });
 
 test("an empty section is left out", () => {
-  const md = partnersMarkdown("X", empty, []);
+  const md = partnersMarkdown("X", ["https://x"], empty, []);
   assert.doesNotMatch(md, /Proposed/);
   assert.doesNotMatch(md, /Names matched/);
 });
