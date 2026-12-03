@@ -30,7 +30,7 @@ It also serves iexj.com, which will be its main interface: card histories, a tim
 | Decision | Choice |
 |---|---|
 | Name and owner | `momentmaker/open-points` |
-| Countries in v1 | US (all travel cards), Canada and Japan (10–15 seed cards each) |
+| Countries in v1 | US only (all travel cards). Canada and Japan were dropped on 2026-12-03 and may return in a later version; the layout and schema still allow them. |
 | Scope rule | A card is in scope if its points can reach an airline program through the transfer graph |
 | History | Backfilled for every in-scope card, not only flagship cards |
 | History storage | History lives in the data as dated events, not in git history |
@@ -313,7 +313,7 @@ Runs on the maintainer's machine, one card at a time, and opens one PR per card.
 5. **Verify.** Confirm each lead against a primary source where one exists. Extraction uses structured output that matches the schema and must return the supporting quote. Fields that are not found stay `null`.
 6. **Assemble.** Write `initial` and the events, run the replay check, and open a PR. The PR description has an evidence table: one row per event with sources, type, and before/after snapshot links.
 
-**Order:** first the 10–15 flagship cards (the acceptance test, see 7), then all remaining US cards, then the Canada and Japan seed cards.
+**Order:** first the 10–15 flagship cards (the acceptance test, see 7), then all remaining US cards.
 
 ### 5.3 Watcher
 
@@ -325,7 +325,7 @@ Runs on GitHub Actions: steps 1–2 (pages) once a week, step 3 (feeds) every da
    2. A small model classifies the change as cosmetic or substantive.
    3. For substantive changes, a larger model extracts fields, and the result is compared with the replayed current state.
    4. Differences become a draft PR with events and evidence.
-3. **Feeds.** Read RSS from Doctor of Credit, One Mile at a Time, Frequent Miler, Prince of Travel and Japanese sources. A post about something in scope becomes a lead issue (new transfer partner, devaluation, transfer bonus, new card). Each lead is verified the same way as in the backfill.
+3. **Feeds.** Read RSS from Doctor of Credit, One Mile at a Time and Frequent Miler. A post about something in scope becomes a lead issue (new transfer partner, devaluation, transfer bonus, new card). Each lead is verified the same way as in the backfill.
 4. **Output.** After a merge, regenerate `feeds/changes.atom` and `feeds/changes.json`.
 
 **Review:** a human merges every PR. Nothing auto-merges in v1.
@@ -387,7 +387,6 @@ Runs on GitHub Actions: steps 1–2 (pages) once a week, step 3 (feeds) every da
 ## 8. Definition of done (1.0.0)
 
 - Every in-scope US card is present with backfilled history, and every event has at least one source.
-- 10–15 cards each for Canada and Japan are present with backfilled history.
 - All programs, transfers, carriers, alliances and bookable rules reachable from those cards are present.
 - The watcher has run for at least 3 weeks (weekly pages, daily feeds) with no open staleness issues.
 - CDN, npm package, docs site and `llms.txt` are live.

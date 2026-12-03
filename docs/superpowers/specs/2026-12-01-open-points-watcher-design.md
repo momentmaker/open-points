@@ -100,7 +100,7 @@ After each page run, every card whose `last_verified` is more than 14 days old g
 
 ### 3.6 Feed watcher
 
-1. **Feeds.** `watch/feeds.json` lists the RSS feeds: Doctor of Credit, One Mile at a Time, Frequent Miler and Prince of Travel. Japanese sources are added when Japan cards exist.
+1. **Feeds.** `watch/feeds.json` lists the RSS feeds: Doctor of Credit, One Mile at a Time and Frequent Miler. Prince of Travel (Canada) was removed when v1 narrowed to the US on 2026-12-03.
 2. **New posts only.** Fetch each feed politely; skip posts already in `feeds-seen.json`.
 3. **Classify.** The small model gets the title, the summary and the list of tracked cards and programs. It returns `in_scope`, a `kind` (`card-change`, `new-card`, `transfer-bonus`, `transfer-partner`, `devaluation`, `other`) and the ids of the tracked cards it mentions.
 4. **A post about a tracked card:**

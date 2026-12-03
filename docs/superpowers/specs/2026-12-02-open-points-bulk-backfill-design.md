@@ -24,7 +24,7 @@ The dataset has 19 US cards: the Chase, Amex and Capital One travel cards that e
 - Transfer history before today. A later pass will run Wayback history on bank-currency partner pages to date past ratio changes.
 - Transfer bonuses: the data model has no place for them.
 - Program-specific booking rules beyond `bookable.default: alliance`. They are corrected by hand where known.
-- Non-US cards (Canada and Japan seeds).
+- Non-US cards. Canada and Japan were dropped from v1 on 2026-12-03.
 
 ## 2. Decisions
 
