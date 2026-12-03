@@ -1,0 +1,25 @@
+{
+  "$schema": "https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0/schema/v0/carrier.schema.json",
+  "id": "global/carriers/b6",
+  "events": [],
+  "initial": {
+    "effective": "2026-12-03",
+    "sources": [
+      {
+        "accessed": "2026-12-03",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "JetBlue offers a 5:3 conversion ratio.",
+        "type": "primary",
+        "url": "https://www.capitalone.com/learn-grow/money-management/venture-miles-transfer-partnerships/"
+      }
+    ],
+    "state": {
+      "iata": "B6",
+      "name": {
+        "en": "JetBlue Airways"
+      },
+      "program": "global/programs/jetblue-trueblue"
+    }
+  }
+}
