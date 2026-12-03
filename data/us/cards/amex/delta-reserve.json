@@ -1,0 +1,513 @@
+{
+  "$schema": "https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0/schema/v0/card.schema.json",
+  "id": "us/cards/amex/delta-reserve",
+  "events": [
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 80000,
+                    "program": "global/programs/delta-skymiles",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 500000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 125000,
+                    "program": "global/programs/delta-skymiles",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 500000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2021-07-21",
+        "not_before": "2020-12-31"
+      },
+      "key": "2021-07-offers-public",
+      "note": "First shown in the Wayback snapshot of 20210417180757; the snapshot of 20210104212739 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-03",
+          "archive_url": "https://web.archive.org/web/20210417180757/https://www.americanexpress.com/us/credit-cards/card/delta-skymiles-reserve-american-express-card/",
+          "kind": "official-page",
+          "quote": "Earn 125,000 Bonus Miles and 10,000 Medallion® Qualification Miles (MQMs) after you spend $5,000 in purchases on your new Card in your first 3 months.",
+          "type": "primary",
+          "url": "https://www.americanexpress.com/us/credit-cards/card/delta-skymiles-reserve-american-express-card/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 125000,
+                    "program": "global/programs/delta-skymiles",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 500000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 6,
+                "rewards": [
+                  {
+                    "points": 50000,
+                    "program": "global/programs/delta-skymiles",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 500000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2022-12-25",
+        "not_before": "2021-05-13"
+      },
+      "key": "2022-12-offers-public",
+      "note": "First shown in the Wayback snapshot of 20220524213158; the snapshot of 20211018053553 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-03",
+          "archive_url": "https://web.archive.org/web/20220524213158/https://www.americanexpress.com/us/credit-cards/card/delta-skymiles-reserve-american-express-card/",
+          "kind": "official-page",
+          "quote": "Earn 50,000 Bonus Miles & 10,000 Medallion ® Qualification Miles (MQMs)",
+          "type": "primary",
+          "url": "https://www.americanexpress.com/us/credit-cards/card/delta-skymiles-reserve-american-express-card/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 6,
+                "rewards": [
+                  {
+                    "points": 50000,
+                    "program": "global/programs/delta-skymiles",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 500000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 6,
+                "rewards": [
+                  {
+                    "points": 90000,
+                    "program": "global/programs/delta-skymiles",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 600000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2023-04-22",
+        "not_before": "2022-12-25"
+      },
+      "key": "2023-04-offers-public",
+      "note": "First shown in the Wayback snapshot of 20230422021622; the snapshot of 20230102175334 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-03",
+          "archive_url": "https://web.archive.org/web/20230422021622/https://www.americanexpress.com/us/credit-cards/card/delta-skymiles-reserve-american-express-card/",
+          "kind": "official-page",
+          "quote": "Earn 90,000 Bonus Miles after you spend $6,000 in purchases on your new Card in your first 6 months of Card Membership.",
+          "type": "primary",
+          "url": "https://www.americanexpress.com/us/credit-cards/card/delta-skymiles-reserve-american-express-card/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 6,
+                "rewards": [
+                  {
+                    "points": 90000,
+                    "program": "global/programs/delta-skymiles",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 600000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 6,
+                "rewards": [
+                  {
+                    "points": 60000,
+                    "program": "global/programs/delta-skymiles",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 500000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2023-12-05",
+        "not_before": "2023-03-27"
+      },
+      "key": "2023-12-offers-public",
+      "note": "First shown in the Wayback snapshot of 20231001025526; the snapshot of 20230714203203 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-03",
+          "archive_url": "https://web.archive.org/web/20231001025526/https://www.americanexpress.com/us/credit-cards/card/delta-skymiles-reserve-american-express-card/",
+          "kind": "official-page",
+          "quote": "Earn 60,000 Bonus Miles",
+          "type": "primary",
+          "url": "https://www.americanexpress.com/us/credit-cards/card/delta-skymiles-reserve-american-express-card/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "amount": 55000,
+            "currency": "USD",
+            "first_year_waived": false,
+            "tax_included": null,
+            "waiver_condition": null
+          },
+          "op": "set",
+          "path": "/annual_fee",
+          "to": {
+            "amount": 65000,
+            "currency": "USD",
+            "first_year_waived": false,
+            "tax_included": null,
+            "waiver_condition": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2025-12-26",
+        "not_before": "2023-12-05"
+      },
+      "key": "2025-12-annual-fee",
+      "note": "First shown in the Wayback snapshot of 20250106024226; the snapshot of 20241002163918 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-03",
+          "archive_url": "https://web.archive.org/web/20250106024226/https://www.americanexpress.com/us/credit-cards/card/delta-skymiles-reserve-american-express-card/",
+          "kind": "official-page",
+          "quote": "Annual Fee : $650",
+          "type": "primary",
+          "url": "https://www.americanexpress.com/us/credit-cards/card/delta-skymiles-reserve-american-express-card/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 6,
+                "rewards": [
+                  {
+                    "points": 60000,
+                    "program": "global/programs/delta-skymiles",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 500000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 6,
+                "rewards": [
+                  {
+                    "points": 100000,
+                    "program": "global/programs/delta-skymiles",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 500000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2025-12-26",
+        "not_before": "2023-12-05"
+      },
+      "key": "2025-12-offers-public",
+      "note": "First shown in the Wayback snapshot of 20250106024226; the snapshot of 20241002163918 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-03",
+          "archive_url": "https://web.archive.org/web/20250106024226/https://www.americanexpress.com/us/credit-cards/card/delta-skymiles-reserve-american-express-card/",
+          "kind": "official-page",
+          "quote": "AS HIGH AS 100,000 Bonus Miles",
+          "type": "primary",
+          "url": "https://www.americanexpress.com/us/credit-cards/card/delta-skymiles-reserve-american-express-card/"
+        }
+      ]
+    }
+  ],
+  "initial": {
+    "effective": "2020-01-30",
+    "sources": [
+      {
+        "accessed": "2026-12-03",
+        "archive_url": "https://web.archive.org/web/20200130081424/https://www.americanexpress.com/us/credit-cards/card/delta-skymiles-reserve-american-express-card/",
+        "kind": "official-page",
+        "quote": "Delta SkyMiles ® Reserve American Express Card",
+        "type": "primary",
+        "url": "https://www.americanexpress.com/us/credit-cards/card/delta-skymiles-reserve-american-express-card/"
+      },
+      {
+        "accessed": "2026-12-03",
+        "archive_url": "https://web.archive.org/web/20200130081424/https://www.americanexpress.com/us/credit-cards/card/delta-skymiles-reserve-american-express-card/",
+        "kind": "official-page",
+        "quote": "Annual Fee: $550 ¤",
+        "type": "primary",
+        "url": "https://www.americanexpress.com/us/credit-cards/card/delta-skymiles-reserve-american-express-card/"
+      },
+      {
+        "accessed": "2026-12-03",
+        "archive_url": "https://web.archive.org/web/20200130081424/https://www.americanexpress.com/us/credit-cards/card/delta-skymiles-reserve-american-express-card/",
+        "kind": "official-page",
+        "quote": "there are no Foreign Transaction Fees from American Express",
+        "type": "primary",
+        "url": "https://www.americanexpress.com/us/credit-cards/card/delta-skymiles-reserve-american-express-card/"
+      },
+      {
+        "accessed": "2026-12-03",
+        "archive_url": "https://web.archive.org/web/20200130081424/https://www.americanexpress.com/us/credit-cards/card/delta-skymiles-reserve-american-express-card/",
+        "kind": "official-page",
+        "quote": "Earn 80,000 bonus miles and 20,000 MQMs after you spend $5,000 in purchases on your new Card in your first 3 months of Card Membership.",
+        "type": "primary",
+        "url": "https://www.americanexpress.com/us/credit-cards/card/delta-skymiles-reserve-american-express-card/"
+      },
+      {
+        "accessed": "2026-12-03",
+        "archive_url": "https://web.archive.org/web/20200130081424/https://www.americanexpress.com/us/credit-cards/card/delta-skymiles-reserve-american-express-card/",
+        "kind": "official-page",
+        "quote": "When you earn 3X Miles on Delta flights and Delta Vacations ®",
+        "type": "primary",
+        "url": "https://www.americanexpress.com/us/credit-cards/card/delta-skymiles-reserve-american-express-card/"
+      },
+      {
+        "accessed": "2026-12-03",
+        "archive_url": "https://web.archive.org/web/20200130081424/https://www.americanexpress.com/us/credit-cards/card/delta-skymiles-reserve-american-express-card/",
+        "kind": "official-page",
+        "quote": "Earn 1 mile per dollar for purchases you make with your Card",
+        "type": "primary",
+        "url": "https://www.americanexpress.com/us/credit-cards/card/delta-skymiles-reserve-american-express-card/"
+      }
+    ],
+    "state": {
+      "annual_fee": {
+        "amount": 55000,
+        "currency": "USD",
+        "first_year_waived": false,
+        "tax_included": null,
+        "waiver_condition": null
+      },
+      "benefits": null,
+      "business": "none",
+      "credits": null,
+      "earn": {
+        "flights": {
+          "auto_top_category": false,
+          "cap": null,
+          "cap_group": null,
+          "category": "flights",
+          "channel": "direct",
+          "label": "3X Miles on Delta flights",
+          "min_transaction": null,
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 3,
+          "rotating": false,
+          "rounding": null
+        },
+        "other": {
+          "auto_top_category": false,
+          "cap": null,
+          "cap_group": null,
+          "category": "other",
+          "channel": "any",
+          "label": "1 mile per dollar on other purchases",
+          "min_transaction": null,
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 1,
+          "rotating": false,
+          "rounding": null
+        }
+      },
+      "family": "delta",
+      "fx_fee_bps": 0,
+      "issuer": "us/issuers/amex",
+      "links": {
+        "official": "https://www.americanexpress.com/us/credit-cards/card/delta-skymiles-reserve-american-express-card/",
+        "terms": null
+      },
+      "name": {
+        "en": "Delta SkyMiles® Reserve American Express Card"
+      },
+      "network": "amex",
+      "offers": {
+        "public": {
+          "eligibility_text": null,
+          "tiers": [
+            {
+              "months": 3,
+              "rewards": [
+                {
+                  "points": 80000,
+                  "program": "global/programs/delta-skymiles",
+                  "type": "points"
+                }
+              ],
+              "spend": {
+                "amount": 500000,
+                "currency": "USD"
+              }
+            }
+          ],
+          "via": null
+        }
+      },
+      "predecessor": null,
+      "program": "global/programs/delta-skymiles",
+      "requires_local_credit_history": null,
+      "segment": "personal",
+      "status": "active"
+    }
+  }
+}
