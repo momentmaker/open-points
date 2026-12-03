@@ -120,6 +120,14 @@ test("a stored change announced for a later date isn't undone", () => {
   assert.deepEqual(report.unchanged, ["global/programs/aeroplan"]);
 });
 
+test("a page already showing a change recorded for a later date is a conflict, not a second change", () => {
+  const stored = transfer("global/programs/aeroplan");
+  stored.events.push({ key: "later", announced: null, effective: "2027-02-01", audience: "all", changes: [{ op: "set", path: "/ratio", from: { from: 1, to: 1 }, to: { from: 5, to: 4 } }], sources: [], note: "n" });
+  const { writes, report } = buildWrites({ source: "us/programs/amex-mr", rows: [{ row: row("Aeroplan", { ratio_from: 5, ratio_to: 4 }), to: "global/programs/aeroplan", proposal: null, url: "u", sourceKind: "official-page", cardRatios: [] }], today: TODAY, store: store([stored]) });
+  assert.equal(writes.size, 0);
+  assert.deepEqual(report.conflicts, ["global/programs/aeroplan: ratio already has a change recorded for 2027-02-01; left unchanged"]);
+});
+
 test("a month-only stored date gives a valid window", () => {
   const stored = transfer("global/programs/aeroplan");
   stored.initial.effective = "2026-01-01";

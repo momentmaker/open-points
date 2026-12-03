@@ -26,15 +26,18 @@ export function buildOutputs(dataset: Dataset, today: string): Map<string, strin
     if (!entity) continue;
     const state = stateOf(entity, { asOf: today, audience: "new" });
     if (!state) continue;
-    const verified = TIMELINE_KINDS.has(entity.kind) && isVerifiedAsOf(entity.json as Timeline, today, "new");
+    const timeline = TIMELINE_KINDS.has(entity.kind);
+    const verified = timeline && isVerifiedAsOf(entity.json as Timeline, today, "new");
+    const verifiedField = timeline ? { verified } : {};
 
-    files.set(`current/${id}.json`, formatJson({ id, as_of: today, state }));
+    files.set(`current/${id}.json`, formatJson({ id, as_of: today, ...verifiedField, state }));
     index.push({
       id,
       kind: entity.kind,
       country: id.split("/")[0],
       name: englishName(state),
       status: typeof state.status === "string" ? state.status : null,
+      ...verifiedField,
     });
 
     if (entity.kind === "program") graph.programs.push({ id, type: state.type, operator: state.operator, verified });

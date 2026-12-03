@@ -340,8 +340,8 @@ Runs on GitHub Actions: steps 1–2 (pages) once a week, step 3 (feeds) every da
 
 - **Release contents:**
   - `data/` (raw timelines)
-  - `build/current/…` (every entity replayed to today, for new applicants)
-  - `build/index.json` (each id with name, type, country, status, path)
+  - `build/current/…` (every entity replayed to today, for new applicants, with `verified`)
+  - `build/index.json` (each id with name, type, country, status, path, and `verified`)
   - `build/graph.json` (current programs, transfers, bookable carriers, alliances)
   - `feeds/`
 - **SQLite:** `open-points.sqlite` is attached to each GitHub Release and is not committed.

@@ -55,3 +55,9 @@ test("members whose quote isn't on the page or whose IATA code isn't two charact
     ["Ghost Air", "quote not on the page"],
   ]);
 });
+
+test("an alliance with a member change recorded for a later date stops with a clear error", () => {
+  const later = structuredClone(STAR);
+  later.events.push({ key: "2027-03-members", announced: null, effective: "2027-03-01", audience: "all", changes: [{ op: "set", path: "/members", from: { ac: true, nh: true, ua: true }, to: { ac: true, nh: true, ua: true, ha: true } }], sources: [], note: null });
+  assert.throws(() => buildAllianceWrites(input([later])), /global\/alliances\/star-alliance has a change recorded for 2027-03-01; update its members by hand/);
+});
