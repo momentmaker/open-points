@@ -1,0 +1,34 @@
+{
+  "$schema": "https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0/schema/v0/program.schema.json",
+  "id": "global/programs/frontier-miles",
+  "events": [],
+  "initial": {
+    "effective": "2026-12-03",
+    "sources": [
+      {
+        "accessed": "2026-12-03",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "FRONTIER Miles 3:1",
+        "type": "primary",
+        "url": "https://www.marriott.com/loyalty/redeem/travel/points-to-miles.mi"
+      }
+    ],
+    "state": {
+      "bookable": {
+        "default": "alliance",
+        "exclude": null,
+        "include": null
+      },
+      "links": {
+        "official": null
+      },
+      "name": {
+        "en": "FRONTIER Miles"
+      },
+      "operator": "global/carriers/f9",
+      "pooling": null,
+      "type": "airline"
+    }
+  }
+}
