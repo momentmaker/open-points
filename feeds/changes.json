@@ -15,6 +15,16 @@
       }
     },
     {
+      "id": "global/alliances/skyteam#2026-12-members",
+      "title": "SkyTeam: /members changed",
+      "content_text": "SkyTeam: /members changed",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/global/alliances/skyteam.json",
+      "date_published": "2026-12-03T00:00:00Z",
+      "_open_points": {
+        "verified": true
+      }
+    },
+    {
       "id": "global/alliances/star-alliance#2026-12-members",
       "title": "Star Alliance: /members changed",
       "content_text": "Star Alliance: /members changed",

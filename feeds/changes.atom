@@ -13,6 +13,12 @@
     <updated>2026-12-03T00:00:00Z</updated>
   </entry>
   <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/global/alliances/skyteam#2026-12-members</id>
+    <title>SkyTeam: /members changed</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/global/alliances/skyteam.json"/>
+    <updated>2026-12-03T00:00:00Z</updated>
+  </entry>
+  <entry>
     <id>https://github.com/momentmaker/open-points/feeds/changes/global/alliances/star-alliance#2026-12-members</id>
     <title>Star Alliance: /members changed</title>
     <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/global/alliances/star-alliance.json"/>
