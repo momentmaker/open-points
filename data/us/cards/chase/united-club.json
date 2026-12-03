@@ -1,0 +1,569 @@
+{
+  "$schema": "https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0/schema/v0/card.schema.json",
+  "id": "us/cards/chase/united-club",
+  "events": [
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "amount": 52500,
+            "currency": "USD",
+            "first_year_waived": true,
+            "tax_included": null,
+            "waiver_condition": null
+          },
+          "op": "set",
+          "path": "/annual_fee",
+          "to": {
+            "amount": 52500,
+            "currency": "USD",
+            "first_year_waived": false,
+            "tax_included": null,
+            "waiver_condition": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2021-02-27",
+        "not_before": "2021-01-09"
+      },
+      "key": "2021-02-annual-fee",
+      "note": "First shown in the Wayback snapshot of 20210227102417; the snapshot of 20210109060802 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-03",
+          "archive_url": "https://web.archive.org/web/20210227102417/https://creditcards.chase.com/travel-credit-cards/united/club-infinite",
+          "kind": "official-page",
+          "quote": "$525",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/travel-credit-cards/united/club-infinite"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 75000,
+                    "program": "global/programs/united-mileageplus",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 300000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 100000,
+                    "program": "global/programs/united-mileageplus",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 500000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2021-11-23",
+        "not_before": "2021-10-27"
+      },
+      "key": "2021-11-offers-public",
+      "note": "First shown in the Wayback snapshot of 20211123235254; the snapshot of 20211027071713 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-03",
+          "archive_url": "https://web.archive.org/web/20211123235254/https://creditcards.chase.com/travel-credit-cards/united/club-infinite",
+          "kind": "official-page",
+          "quote": "Earn 100,000 bonus miles after you spend $5,000 on purchases in the first 3 months from account opening.",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/travel-credit-cards/united/club-infinite"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 100000,
+                    "program": "global/programs/united-mileageplus",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 500000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 80000,
+                    "program": "global/programs/united-mileageplus",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 500000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2023-01-28",
+        "not_before": "2023-01-09"
+      },
+      "key": "2023-01-offers-public",
+      "note": "First shown in the Wayback snapshot of 20230128123915; the snapshot of 20230109204445 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-03",
+          "archive_url": "https://web.archive.org/web/20230128123915/https://creditcards.chase.com/travel-credit-cards/united/club-infinite",
+          "kind": "official-page",
+          "quote": "Earn 80,000 bonus miles after you spend $5,000 on purchases in the first 3 months from account opening.",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/travel-credit-cards/united/club-infinite"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "amount": 52500,
+            "currency": "USD",
+            "first_year_waived": false,
+            "tax_included": null,
+            "waiver_condition": null
+          },
+          "op": "set",
+          "path": "/annual_fee",
+          "to": {
+            "amount": 69500,
+            "currency": "USD",
+            "first_year_waived": false,
+            "tax_included": null,
+            "waiver_condition": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2025-04-01",
+        "not_before": "2025-02-24"
+      },
+      "key": "2025-04-annual-fee",
+      "note": "First shown in the Wayback snapshot of 20250401183041; the snapshot of 20250224111535 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-03",
+          "archive_url": "https://web.archive.org/web/20250401183041/https://creditcards.chase.com/travel-credit-cards/united/club-infinite",
+          "kind": "official-page",
+          "quote": "$695 †",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/travel-credit-cards/united/club-infinite"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "op": "add",
+          "path": "/earn/hotels-portal",
+          "to": {
+            "auto_top_category": false,
+            "cap": null,
+            "cap_group": null,
+            "category": "hotels",
+            "channel": "portal",
+            "label": "5x miles on hotel stays when you prepay directly through Renowned Hotels and Resorts for United Cardmembers",
+            "min_transaction": null,
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 5,
+            "rotating": false,
+            "rounding": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2025-04-01",
+        "not_before": "2025-02-24"
+      },
+      "key": "2025-04-earn-hotels-portal",
+      "note": "First shown in the Wayback snapshot of 20250401183041; the snapshot of 20250224111535 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-03",
+          "archive_url": "https://web.archive.org/web/20250401183041/https://creditcards.chase.com/travel-credit-cards/united/club-infinite",
+          "kind": "official-page",
+          "quote": "5x miles on hotel stays when you prepay directly through Renowned Hotels and Resorts for United ® Cardmembers.",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/travel-credit-cards/united/club-infinite"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "auto_top_category": false,
+            "cap": null,
+            "cap_group": null,
+            "category": "flights",
+            "channel": "direct",
+            "label": "4X miles on United purchases",
+            "min_transaction": null,
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 4,
+            "rotating": false,
+            "rounding": null
+          },
+          "op": "set",
+          "path": "/earn/flights",
+          "to": {
+            "auto_top_category": false,
+            "cap": null,
+            "cap_group": null,
+            "category": "flights",
+            "channel": "direct",
+            "label": "5 miles total for each $1 spent on airline tickets purchased from United",
+            "min_transaction": null,
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 5,
+            "rotating": false,
+            "rounding": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2026-04-17",
+        "not_before": "2026-03-20"
+      },
+      "key": "2026-04-earn-flights",
+      "note": "First shown in the Wayback snapshot of 20260417064108; the snapshot of 20260320210802 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-03",
+          "archive_url": "https://web.archive.org/web/20260417064108/https://creditcards.chase.com/travel-credit-cards/united/club-infinite",
+          "kind": "official-page",
+          "quote": "You'll earn 5 miles total for each $1 spent (4 additional miles on top of the 1 mile per $1 earned on each purchase) on airline tickets purchased from United",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/travel-credit-cards/united/club-infinite"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 80000,
+                    "program": "global/programs/united-mileageplus",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 500000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 90000,
+                    "program": "global/programs/united-mileageplus",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 500000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2026-10-27",
+        "not_before": "2026-09-13"
+      },
+      "key": "2026-10-offers-public",
+      "note": "First shown in the Wayback snapshot of 20261027105402; the snapshot of 20260913110541 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-03",
+          "archive_url": "https://web.archive.org/web/20261027105402/https://creditcards.chase.com/travel-credit-cards/united/club-infinite",
+          "kind": "official-page",
+          "quote": "Earn 90,000 bonus miles after you spend $5,000 on purchases in the first 3 months your account is open.",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/travel-credit-cards/united/club-infinite"
+        }
+      ]
+    }
+  ],
+  "initial": {
+    "effective": "2020-09-20",
+    "sources": [
+      {
+        "accessed": "2026-12-03",
+        "archive_url": "https://web.archive.org/web/20200920152502/https://creditcards.chase.com/travel-credit-cards/united/club-infinite",
+        "kind": "official-page",
+        "quote": "United Club SM Visa Infinite Card",
+        "type": "primary",
+        "url": "https://creditcards.chase.com/travel-credit-cards/united/club-infinite"
+      },
+      {
+        "accessed": "2026-12-03",
+        "archive_url": "https://web.archive.org/web/20201111190457/https://creditcards.chase.com/travel-credit-cards/united/club-infinite",
+        "kind": "official-page",
+        "quote": "$0 intro annual fee for the first year, then $525 each year after that.",
+        "type": "primary",
+        "url": "https://creditcards.chase.com/travel-credit-cards/united/club-infinite"
+      },
+      {
+        "accessed": "2026-12-03",
+        "archive_url": "https://web.archive.org/web/20200920152502/https://creditcards.chase.com/travel-credit-cards/united/club-infinite",
+        "kind": "official-page",
+        "quote": "No foreign transaction fees",
+        "type": "primary",
+        "url": "https://creditcards.chase.com/travel-credit-cards/united/club-infinite"
+      },
+      {
+        "accessed": "2026-12-03",
+        "archive_url": "https://web.archive.org/web/20210506230325/https://creditcards.chase.com/travel-credit-cards/united/club-infinite",
+        "kind": "official-page",
+        "quote": "75,000 bonus miles after you spend $3,000 on purchases in the first 3 months from account opening.",
+        "type": "primary",
+        "url": "https://creditcards.chase.com/travel-credit-cards/united/club-infinite"
+      },
+      {
+        "accessed": "2026-12-03",
+        "archive_url": "https://web.archive.org/web/20200920152502/https://creditcards.chase.com/travel-credit-cards/united/club-infinite",
+        "kind": "official-page",
+        "quote": "2 miles per $1 spent on dining at restaurants and eligible delivery services including GrubHub, Caviar, Seamless and DoorDash.",
+        "type": "primary",
+        "url": "https://creditcards.chase.com/travel-credit-cards/united/club-infinite"
+      },
+      {
+        "accessed": "2026-12-03",
+        "archive_url": "https://web.archive.org/web/20200920152502/https://creditcards.chase.com/travel-credit-cards/united/club-infinite",
+        "kind": "official-page",
+        "quote": "4 miles per $1 spent on purchases from United, including tickets, Economy Plus ® , inflight food, beverages and Wi-Fi, and other United charges.",
+        "type": "primary",
+        "url": "https://creditcards.chase.com/travel-credit-cards/united/club-infinite"
+      },
+      {
+        "accessed": "2026-12-03",
+        "archive_url": "https://web.archive.org/web/20200920152502/https://creditcards.chase.com/travel-credit-cards/united/club-infinite",
+        "kind": "official-page",
+        "quote": "1 mile per $1 spent on all other purchases.",
+        "type": "primary",
+        "url": "https://creditcards.chase.com/travel-credit-cards/united/club-infinite"
+      },
+      {
+        "accessed": "2026-12-03",
+        "archive_url": "https://web.archive.org/web/20200920152502/https://creditcards.chase.com/travel-credit-cards/united/club-infinite",
+        "kind": "official-page",
+        "quote": "2 miles per $1 spent on all other travel purchases.",
+        "type": "primary",
+        "url": "https://creditcards.chase.com/travel-credit-cards/united/club-infinite"
+      }
+    ],
+    "state": {
+      "annual_fee": {
+        "amount": 52500,
+        "currency": "USD",
+        "first_year_waived": true,
+        "tax_included": null,
+        "waiver_condition": null
+      },
+      "benefits": null,
+      "business": "none",
+      "credits": null,
+      "earn": {
+        "dining": {
+          "auto_top_category": false,
+          "cap": null,
+          "cap_group": null,
+          "category": "dining",
+          "channel": "any",
+          "label": "2 miles per $1 on dining",
+          "min_transaction": null,
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 2,
+          "rotating": false,
+          "rounding": null
+        },
+        "flights": {
+          "auto_top_category": false,
+          "cap": null,
+          "cap_group": null,
+          "category": "flights",
+          "channel": "direct",
+          "label": "4X miles on United purchases",
+          "min_transaction": null,
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 4,
+          "rotating": false,
+          "rounding": null
+        },
+        "other": {
+          "auto_top_category": false,
+          "cap": null,
+          "cap_group": null,
+          "category": "other",
+          "channel": "any",
+          "label": "1 mile per $1 on all other purchases",
+          "min_transaction": null,
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 1,
+          "rotating": false,
+          "rounding": null
+        },
+        "travel": {
+          "auto_top_category": false,
+          "cap": null,
+          "cap_group": null,
+          "category": "travel",
+          "channel": "any",
+          "label": "2 miles per $1 on all other travel",
+          "min_transaction": null,
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 2,
+          "rotating": false,
+          "rounding": null
+        }
+      },
+      "family": "united",
+      "fx_fee_bps": 0,
+      "issuer": "us/issuers/chase",
+      "links": {
+        "official": "https://creditcards.chase.com/travel-credit-cards/united/club-infinite",
+        "terms": null
+      },
+      "name": {
+        "en": "United Club℠ Card"
+      },
+      "network": "visa",
+      "offers": {
+        "public": {
+          "eligibility_text": null,
+          "tiers": [
+            {
+              "months": 3,
+              "rewards": [
+                {
+                  "points": 75000,
+                  "program": "global/programs/united-mileageplus",
+                  "type": "points"
+                }
+              ],
+              "spend": {
+                "amount": 300000,
+                "currency": "USD"
+              }
+            }
+          ],
+          "via": null
+        }
+      },
+      "predecessor": null,
+      "program": "global/programs/united-mileageplus",
+      "requires_local_credit_history": null,
+      "segment": "personal",
+      "status": "active"
+    }
+  }
+}
