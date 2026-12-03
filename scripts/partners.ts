@@ -10,7 +10,7 @@ import { formatCost, recordRun } from "../pipelines/cost/cost.js";
 import { Budget } from "../pipelines/extract/budget.js";
 import { DiskCache } from "../pipelines/fetch/cache.js";
 import { PoliteFetcher } from "../pipelines/fetch/http.js";
-import { ClaudeNameProposer, loadAliases } from "../pipelines/partners/aliases.js";
+import { ClaudeNameProposer, loadAliases, loadOverrides } from "../pipelines/partners/aliases.js";
 import { ClaudePartnerExtractor, readPartnerPage, type PartnerRow } from "../pipelines/partners/extract.js";
 import { buildWrites, diskStore } from "../pipelines/partners/records.js";
 import { partnersMarkdown } from "../pipelines/partners/report.js";
@@ -36,6 +36,7 @@ const extractor = new ClaudePartnerExtractor(client, budget);
 const proposer = new ClaudeNameProposer(client, budget);
 const aliasFile = join(root, "pipelines/partners/aliases.json");
 const aliases = loadAliases(aliasFile);
+const overrides = loadOverrides(join(root, "pipelines/partners/overrides.json"));
 const fetcher = new PoliteFetcher({ cache: new DiskCache(mkdtempSync(join(tmpdir(), "partners-"))) });
 const renderer = new PlaywrightRenderer();
 const dataDir = join(root, "data");
@@ -49,7 +50,7 @@ try {
     dropped.push(...result.dropped);
     pending.push(...result.kept.map((row) => ({ row, url: page.url })));
   }
-  const resolved = await resolveRows(pending, aliases, proposer);
+  const resolved = await resolveRows(pending, aliases, overrides, proposer);
   const { writes, aliases: newAliases, report } = buildWrites({ source, rows: resolved, today, store: diskStore(dataDir) });
   const body = partnersMarkdown(entry.name, entry.pages.map((p) => p.url), report, dropped);
   console.log(body);

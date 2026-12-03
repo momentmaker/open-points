@@ -1234,17 +1234,17 @@ Add the hotel programs to `sources.json` under the ids the bank PRs will create 
 - [ ] **Step 2: Dry-run the three bank programs**
 
 Run: `npx tsx --env-file=../iexj/.env scripts/partners.ts us/programs/amex-mr --dry-run`, then the same for `chase-ur` and `capital-one-miles`.
-Expected: each prints a PR body with routes added, routes unchanged (the 6 existing routes), proposals for new programs, and no NotAPartnerPageError. Read the proposals table. A wrong slug or IATA code is fixed by adding the correct name to `aliases.json` and re-running, never by editing the output.
+Expected: each prints a PR body with routes added, routes unchanged (the 5 existing routes), proposals for new programs, and no NotAPartnerPageError. Read the proposals table. A wrong slug or IATA code is fixed by adding an entry to `pipelines/partners/overrides.json`, then re-running, never by editing the output.
 
-- [ ] **Step 3: Open the three bank PRs, then stop**
+- [ ] **Step 3: Open the three bank PRs one at a time, stopping for each merge**
 
-Run each without `--dry-run`.
-Expected: three PRs (`partners/us-programs-…`) with green CI.
-**Stop and ask the user to review and merge them.** Hotel and airline programs only exist once these merge.
+Run one source without `--dry-run`, ask the user to merge its PR, `git pull`, then the next.
+Expected: one PR per source (`partners/us-programs-…`) with green CI.
+The sources overlap heavily, so parallel PRs would conflict or duplicate programs. **Stop and ask the user to review and merge each PR before running the next source.** Hotel and airline programs only exist once these merge.
 
 - [ ] **Step 4: Hotel programs, then stop**
 
-After the merges, `git pull`, then dry-run and open PRs for Marriott, Hilton, IHG and Hyatt the same way. **Stop and ask the user to merge them.**
+After the merges, `git pull`, then dry-run Marriott, Hilton, IHG and Hyatt and open their PRs the same way as Step 3: one source without `--dry-run`, ask the user to merge its PR, `git pull`, then the next. **Stop and ask the user to merge each one before the next.**
 
 - [ ] **Step 5: Alliances, then stop**
 

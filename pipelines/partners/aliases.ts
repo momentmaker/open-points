@@ -15,6 +15,8 @@ export interface Proposal {
   carrierName: string | null;
 }
 
+export type OverrideTable = Record<string, Omit<Proposal, "name">>;
+
 export interface NameProposer {
   propose(name: string, kind: "airline" | "hotel"): Promise<Proposal>;
 }
@@ -31,6 +33,19 @@ export function normalizeName(name: string): string {
 
 export function loadAliases(file: string): AliasTable {
   return JSON.parse(readFileSync(file, "utf-8")) as AliasTable;
+}
+
+const overrideTableSchema = z.record(
+  z.string(),
+  z.strictObject({ kind: z.enum(["airline", "hotel"]), slug: z.string(), programName: z.string(), iata: z.string().nullable(), carrierName: z.string().nullable() }),
+);
+
+export function loadOverrides(file: string): OverrideTable {
+  const table = overrideTableSchema.parse(JSON.parse(readFileSync(file, "utf-8")));
+  for (const key of Object.keys(table)) {
+    if (normalizeName(key) !== key) throw new Error(`${file}: override key "${key}" must be the normalized name "${normalizeName(key)}"`);
+  }
+  return table;
 }
 
 export function resolveName(name: string, table: AliasTable): string | null {

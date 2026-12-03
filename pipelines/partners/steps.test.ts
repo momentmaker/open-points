@@ -4,7 +4,7 @@ import { existsSync, mkdirSync, mkdtempSync, readdirSync, writeFileSync } from "
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import type { Fetcher } from "../fetch/http.js";
-import { ScriptedProposer, type Proposal } from "./aliases.js";
+import { loadOverrides, ScriptedProposer, type OverrideTable, type Proposal } from "./aliases.js";
 import type { PartnerRow } from "./extract.js";
 import { diskStore, buildWrites } from "./records.js";
 import { pageText, resolveRows, restoreTree, validateWrites } from "./steps.js";
@@ -15,7 +15,7 @@ const proposal: Proposal = { name: "Delta SkyMiles", kind: "airline", slug: "del
 
 test("the same unknown name on two rows is proposed once and resolves to one program", async () => {
   const proposer = new ScriptedProposer([proposal]);
-  const resolved = await resolveRows([{ row: row("Delta SkyMiles"), url: "https://a" }, { row: row("delta skymiles"), url: "https://b" }], {}, proposer);
+  const resolved = await resolveRows([{ row: row("Delta SkyMiles"), url: "https://a" }, { row: row("delta skymiles"), url: "https://b" }], {}, {}, proposer);
   assert.deepEqual(proposer.calls, ["Delta SkyMiles"]);
   assert.deepEqual(resolved.map((r) => r.to), ["global/programs/delta-skymiles", "global/programs/delta-skymiles"]);
   assert.deepEqual(resolved.map((r) => r.url), ["https://a", "https://b"]);
@@ -23,9 +23,38 @@ test("the same unknown name on two rows is proposed once and resolves to one pro
 
 test("a name in the alias table resolves without a proposal", async () => {
   const proposer = new ScriptedProposer([]);
-  const [r] = await resolveRows([{ row: row("Aeroplan"), url: "https://a" }], { aeroplan: "global/programs/aeroplan" }, proposer);
+  const [r] = await resolveRows([{ row: row("Aeroplan"), url: "https://a" }], { aeroplan: "global/programs/aeroplan" }, {}, proposer);
   assert.equal(r.to, "global/programs/aeroplan");
   assert.equal(r.proposal, null);
+});
+
+const overrides: OverrideTable = {
+  "virgin atlantic": { kind: "airline", slug: "virgin-atlantic-flying-club", programName: "Flying Club", iata: "VS", carrierName: "Virgin Atlantic" },
+};
+
+test("a reviewed override is used instead of asking the proposer", async () => {
+  const proposer = new ScriptedProposer([]);
+  const [r] = await resolveRows([{ row: row("Virgin Atlantic"), url: "https://a" }], {}, overrides, proposer);
+  assert.deepEqual(proposer.calls, []);
+  assert.equal(r.to, "global/programs/virgin-atlantic-flying-club");
+  assert.deepEqual(r.proposal, { name: "Virgin Atlantic", ...overrides["virgin atlantic"] });
+});
+
+test("an alias wins over an override", async () => {
+  const proposer = new ScriptedProposer([]);
+  const [r] = await resolveRows([{ row: row("Virgin Atlantic"), url: "https://a" }], { "virgin atlantic": "global/programs/flying-club" }, overrides, proposer);
+  assert.equal(r.to, "global/programs/flying-club");
+  assert.equal(r.proposal, null);
+});
+
+test("the shipped override table loads", () => {
+  assert.deepEqual(loadOverrides(join(import.meta.dirname, "overrides.json")), {});
+});
+
+test("an override keyed by a name that isn't normalized is rejected", () => {
+  const file = join(mkdtempSync(join(tmpdir(), "overrides-")), "overrides.json");
+  writeFileSync(file, JSON.stringify({ "Virgin Atlantic": overrides["virgin atlantic"] }));
+  assert.throws(() => loadOverrides(file), /"Virgin Atlantic".*"virgin atlantic"/);
 });
 
 test("a page that answers 403 is rejected before extraction", async () => {
