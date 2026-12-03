@@ -15,7 +15,7 @@ import { ClaudePartnerExtractor, readPartnerPage, type PartnerRow } from "../pip
 import { buildWrites, diskStore, type SourceKind } from "../pipelines/partners/records.js";
 import { partnersMarkdown } from "../pipelines/partners/report.js";
 import { PlaywrightRenderer } from "../pipelines/render/playwright.js";
-import { pageText, resolveRows, restoreTree, validateWrites, validationSummary } from "../pipelines/partners/steps.js";
+import { cardsIn, pageText, resolveRows, restoreTree, validateWrites, validationSummary } from "../pipelines/partners/steps.js";
 
 const root = join(import.meta.dirname, "..");
 const args = process.argv.slice(2);
@@ -53,8 +53,9 @@ try {
     dropped.push(...result.dropped);
     pending.push(...result.kept.map((row) => ({ row, url: page.url, sourceKind: page.kind ?? "official-page" })));
   }
-  const resolved = await resolveRows(pending, aliases, overrides, proposer);
+  const { rows: resolved, conflicts: cardConflicts } = await resolveRows(pending, aliases, overrides, proposer, cardsIn(dataDir));
   const { writes, aliases: newAliases, report } = buildWrites({ source, rows: resolved, today, store: diskStore(dataDir) });
+  report.conflicts.push(...cardConflicts);
   const body = partnersMarkdown(entry.name, entry.pages.map((p) => p.url), report, dropped);
   console.log(body);
   const hasNewAliases = Object.keys(newAliases).length > 0;

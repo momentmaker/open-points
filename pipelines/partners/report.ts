@@ -1,18 +1,23 @@
 import { shortQuote } from "../backfill/assemble.js";
 import type { PartnerRow } from "./extract.js";
-import type { FieldChange, PartnerReport, SourceKind } from "./records.js";
+import type { CardRatio, FieldChange, PartnerReport, SourceKind } from "./records.js";
 
 const UNSTATED = "—";
 const VALUE_LIMIT = 60;
 
 const cell = (text: string): string => text.replace(/\s*\n\s*/g, " ").replace(/\|/g, "\\|");
 const ratio = (r: PartnerRow): string => `${r.ratio_from}:${r.ratio_to}`;
+const describeCardRatios = (cardRatios: CardRatio[]): string => cardRatios.map((c) => `${c.card} ${c.ratio.from}:${c.ratio.to}`).join(", ");
+const ratioWithCards = (r: PartnerRow, cardRatios: CardRatio[]): string => (cardRatios.length === 0 ? ratio(r) : `${ratio(r)} (${describeCardRatios(cardRatios)})`);
 const sourceLabel = (kind: SourceKind): string => (kind === "blog" ? "blog" : "official");
 
 function describeValue(field: string, value: unknown): string {
   if (field === "ratio" && value !== null && typeof value === "object") {
     const r = value as { from: number; to: number };
     return `${r.from}:${r.to}`;
+  }
+  if (field === "ratio_by_card" && value !== null && typeof value === "object") {
+    return describeCardRatios(Object.entries(value as Record<string, CardRatio["ratio"]>).map(([card, r]) => ({ card, ratio: r })));
   }
   const json = JSON.stringify(value);
   return json.length > VALUE_LIMIT ? `${json.slice(0, VALUE_LIMIT - 1)}…` : json;
@@ -31,7 +36,7 @@ export function partnersMarkdown(sourceName: string, pages: string[], report: Pa
   if (report.added.length > 0) {
     out.push("### Routes added", "", "| Partner on the page | Program | Ratio | Minimum | Fee | Source | Quote |", "|---|---|---|---|---|---|---|");
     for (const a of report.added) {
-      out.push(`| ${cell(a.row.partner)} | \`${a.to}\` | ${ratio(a.row)} | ${a.row.minimum ?? UNSTATED} | ${cell(describeFee(a.row.fee))} | ${sourceLabel(a.sourceKind)} | ${cell(shortQuote(a.row.quote))} |`);
+      out.push(`| ${cell(a.row.partner)} | \`${a.to}\` | ${ratioWithCards(a.row, a.cardRatios)} | ${a.row.minimum ?? UNSTATED} | ${cell(describeFee(a.row.fee))} | ${sourceLabel(a.sourceKind)} | ${cell(shortQuote(a.row.quote))} |`);
     }
     out.push("");
   }

@@ -52,6 +52,16 @@ export function resolveName(name: string, table: AliasTable): string | null {
   return table[normalizeName(name)] ?? null;
 }
 
+const containsWords = (outer: string, inner: string): boolean => ` ${outer} `.includes(` ${inner} `);
+
+export function resolveCardName(name: string, cards: { id: string; name: string }[]): string | null {
+  const wanted = normalizeName(name);
+  const named = cards.map((card) => ({ id: card.id, name: normalizeName(card.name) }));
+  const exact = named.filter((card) => card.name === wanted);
+  const matches = exact.length > 0 ? exact : named.filter((card) => containsWords(card.name, wanted) || containsWords(wanted, card.name));
+  return matches.length === 1 ? matches[0].id : null;
+}
+
 const proposalSchema = z.object({
   slug: z.string().describe("Lowercase hyphenated id for the loyalty program, e.g. 'ba-executive-club', 'delta-skymiles', 'marriott-bonvoy'"),
   program_name: z.string().describe("The program's official English name"),

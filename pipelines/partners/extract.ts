@@ -20,6 +20,17 @@ export const partnerRowSchema = z.object({
     })
     .nullable(),
   transfer_time: z.object({ min_hours: z.number().int(), max_hours: z.number().int() }).nullable(),
+  card_ratios: z
+    .array(
+      z.object({
+        card: z.string().describe("The card's name as the page states it"),
+        ratio_from: z.number(),
+        ratio_to: z.number(),
+        quote: z.string().describe("The page text that states this card's ratio, copied exactly"),
+      }),
+    )
+    .describe("Only when the page states a different ratio for holders of a specific card; otherwise empty.")
+    .default([]),
   quote: z.string().describe("The page text that states this partner's ratio, copied exactly"),
 });
 
@@ -41,6 +52,7 @@ export const PARTNER_SYSTEM_PROMPT = `You read one loyalty program's transfer-pa
 One row per partner per kind. Copy the partner's name exactly as written. ratio_from and ratio_to are the stated exchange: "1,000 points = 800 miles" is ratio_from 1000, ratio_to 800; "1:1" is 1 and 1. Give the base ratio; ignore block or bonus tiers (for example '60,000 points = 25,000 miles' tiers on hotel pages give the base 3:1).
 minimum and increment are in the source program's points, only when the page states them. fee only when the page states a fee; transfer_time only when it states a time.
 A fee stated per point becomes whole numbers: "$0.0006 per point, up to $99 per transfer" is fee { per_points: 10000, amount_minor: 600, currency: "USD", cap_minor: 9900 }. If the page states a fixed fee per transfer instead of per point, set per_points to the transfer amount the fee applies to only when the page says it; otherwise leave fee null.
+When the page states that holders of a particular card get a different ratio for a partner, put the general ratio in ratio_from/ratio_to and list each card's ratio in card_ratios with the card's name as written.
 For every row, copy into quote the exact page text that states that partner's ratio. Another program checks each quote against the page.
 If this page does not list transfer partners (an error page, a sign-in page, an unrelated page), set is_partner_page to false and return no rows.`;
 
@@ -90,6 +102,18 @@ export function wholeRatio(from: number, to: number): { from: number; to: number
   return { from: f / d, to: t / d };
 }
 
+function checkCardRatios(row: PartnerRow, page: string): { kept: PartnerRow["card_ratios"]; reasons: string[] } {
+  const kept: PartnerRow["card_ratios"] = [];
+  const reasons: string[] = [];
+  for (const cardRatio of row.card_ratios) {
+    const ratio = wholeRatio(cardRatio.ratio_from, cardRatio.ratio_to);
+    if (!cardRatio.quote.trim() || !page.includes(compactForMatch(cardRatio.quote))) reasons.push(`card ratio for "${cardRatio.card}": quote not found on the page`);
+    else if (!ratio) reasons.push(`card ratio for "${cardRatio.card}": ratio ${cardRatio.ratio_from}:${cardRatio.ratio_to} can't be written as whole numbers`);
+    else kept.push({ ...cardRatio, ratio_from: ratio.from, ratio_to: ratio.to });
+  }
+  return { kept, reasons };
+}
+
 export function checkRows(rows: PartnerRow[], pageText: string): { kept: PartnerRow[]; dropped: { row: PartnerRow; reason: string }[] } {
   const page = compactForMatch(pageText);
   const kept: PartnerRow[] = [];
@@ -116,7 +140,9 @@ export function checkRows(rows: PartnerRow[], pageText: string): { kept: Partner
       dropped.push({ row, reason: "fee is not whole positive numbers" });
       continue;
     }
-    kept.push({ ...row, ratio_from: ratio.from, ratio_to: ratio.to, fee: row.fee && { ...row.fee, currency: row.fee.currency.toUpperCase() } });
+    const cardRatios = checkCardRatios(row, page);
+    dropped.push(...cardRatios.reasons.map((reason) => ({ row, reason })));
+    kept.push({ ...row, ratio_from: ratio.from, ratio_to: ratio.to, fee: row.fee && { ...row.fee, currency: row.fee.currency.toUpperCase() }, card_ratios: cardRatios.kept });
   }
   return { kept, dropped };
 }

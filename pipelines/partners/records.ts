@@ -29,12 +29,18 @@ export function diskStore(dataDir: string): RecordStore {
 
 export type SourceKind = "official-page" | "blog";
 
+export interface CardRatio {
+  card: string;
+  ratio: { from: number; to: number };
+}
+
 export interface ResolvedRow {
   row: PartnerRow;
   to: string;
   proposal: Proposal | null;
   url: string;
   sourceKind: SourceKind;
+  cardRatios: CardRatio[];
 }
 
 export interface FieldChange {
@@ -44,7 +50,7 @@ export interface FieldChange {
 }
 
 export interface PartnerReport {
-  added: { to: string; row: PartnerRow; sourceKind: SourceKind }[];
+  added: { to: string; row: PartnerRow; sourceKind: SourceKind; cardRatios: CardRatio[] }[];
   changed: { to: string; changes: FieldChange[]; row: PartnerRow; sourceKind: SourceKind }[];
   filled: { to: string; fields: string[] }[];
   unchanged: string[];
@@ -65,7 +71,12 @@ function record(kind: string, id: string, state: Record<string, unknown>, source
   return { $schema: `${SCHEMA_BASE}${kind}.schema.json`, id, initial: { effective: today, state, sources }, events: [] };
 }
 
-function transferState(source: string, to: string, row: PartnerRow): Record<string, unknown> {
+function ratioByCard(cardRatios: CardRatio[]): Record<string, { from: number; to: number }> | null {
+  if (cardRatios.length === 0) return null;
+  return Object.fromEntries([...cardRatios].sort((a, b) => (a.card < b.card ? -1 : a.card > b.card ? 1 : 0)).map((c) => [c.card, c.ratio]));
+}
+
+function transferState(source: string, to: string, row: PartnerRow, cardRatios: CardRatio[]): Record<string, unknown> {
   return {
     from: source,
     to,
@@ -83,12 +94,12 @@ function transferState(source: string, to: string, row: PartnerRow): Record<stri
     annual_cap: null,
     transfer_time: row.transfer_time,
     requires_any_card: null,
-    ratio_by_card: null,
+    ratio_by_card: ratioByCard(cardRatios),
     status: "active",
   };
 }
 
-const STATED_WHEN_GIVEN = ["minimum", "increment", "fee", "transfer_time"];
+const STATED_WHEN_GIVEN = ["ratio_by_card", "minimum", "increment", "fee", "transfer_time"];
 
 function statedFields(state: Record<string, unknown>): string[] {
   return ["ratio", ...STATED_WHEN_GIVEN.filter((field) => state[field] !== null)];
@@ -136,7 +147,7 @@ export function buildWrites(input: { source: string; rows: ResolvedRow[]; today:
       : { url, archive_url: null, type: "primary", kind: "official-page", accessed: today, quote: shortQuote(row.quote) };
 
   for (const resolved of input.rows) {
-    const { row, proposal, sourceKind } = resolved;
+    const { row, proposal, sourceKind, cardRatios } = resolved;
     const carrierProgram = proposal ? programRunBy(proposal.iata, store, today) : null;
     const to = carrierProgram ?? resolved.to;
     const id = transferId(source, to);
@@ -182,11 +193,11 @@ export function buildWrites(input: { source: string; rows: ResolvedRow[]; today:
       }
     }
 
-    const state = transferState(source, to, row);
+    const state = transferState(source, to, row, cardRatios);
     const existing = store.read(id);
     if (!existing) {
       writes.set(id, record("transfer", id, state, [cite(resolved)], today));
-      report.added.push({ to, row, sourceKind });
+      report.added.push({ to, row, sourceKind, cardRatios });
       continue;
     }
     const current = currentState(id, existing, today);

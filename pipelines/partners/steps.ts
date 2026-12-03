@@ -1,31 +1,68 @@
-import { cpSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { formatJson } from "../../src/canonical.js";
 import type { Issue } from "../../src/dataset.js";
-import type { Timeline } from "../../src/replay.js";
+import { replay, type Timeline } from "../../src/replay.js";
 import { validate } from "../../src/validate.js";
 import type { Run } from "../backfill/pr.js";
 import type { Fetcher } from "../fetch/http.js";
 import { htmlToText } from "../text/text.js";
 import { stripChrome } from "../watch/normalize.js";
-import { normalizeName, resolveName, type AliasTable, type NameProposer, type OverrideTable, type Proposal } from "./aliases.js";
+import { normalizeName, resolveCardName, resolveName, type AliasTable, type NameProposer, type OverrideTable, type Proposal } from "./aliases.js";
 import type { PartnerRow } from "./extract.js";
-import type { ResolvedRow, SourceKind } from "./records.js";
+import type { CardRatio, ResolvedRow, SourceKind } from "./records.js";
 
-export async function resolveRows(rows: { row: PartnerRow; url: string; sourceKind: SourceKind }[], aliases: AliasTable, overrides: OverrideTable, proposer: NameProposer): Promise<ResolvedRow[]> {
+export interface Card {
+  id: string;
+  name: string;
+}
+
+export function cardsIn(dataDir: string): Card[] {
+  const cards: Card[] = [];
+  for (const country of readdirSync(dataDir)) {
+    const dir = join(dataDir, country, "cards");
+    if (!existsSync(dir)) continue;
+    for (const file of readdirSync(dir, { recursive: true }).map(String).filter((f) => f.endsWith(".json")).sort()) {
+      const timeline = JSON.parse(readFileSync(join(dir, file), "utf-8")) as Timeline;
+      const name = (replay(timeline, "new").state as { name?: { en?: string } } | null)?.name?.en;
+      if (name) cards.push({ id: timeline.id, name });
+    }
+  }
+  return cards;
+}
+
+function resolveCardRatios(row: PartnerRow, cards: Card[], conflicts: string[]): CardRatio[] {
+  const resolved: CardRatio[] = [];
+  for (const cardRatio of row.card_ratios) {
+    const card = resolveCardName(cardRatio.card, cards);
+    if (card) resolved.push({ card, ratio: { from: cardRatio.ratio_from, to: cardRatio.ratio_to } });
+    else conflicts.push(`${row.partner}: card '${cardRatio.card}' not found; its ratio was left out`);
+  }
+  return resolved;
+}
+
+export async function resolveRows(
+  rows: { row: PartnerRow; url: string; sourceKind: SourceKind }[],
+  aliases: AliasTable,
+  overrides: OverrideTable,
+  proposer: NameProposer,
+  cards: Card[],
+): Promise<{ rows: ResolvedRow[]; conflicts: string[] }> {
   const proposals = new Map<string, Proposal>();
   const resolved: ResolvedRow[] = [];
+  const conflicts: string[] = [];
   for (const { row, url, sourceKind } of rows) {
+    const cardRatios = resolveCardRatios(row, cards, conflicts);
     const known = resolveName(row.partner, aliases);
     if (known) {
-      resolved.push({ row, to: known, proposal: null, url, sourceKind });
+      resolved.push({ row, to: known, proposal: null, url, sourceKind, cardRatios });
       continue;
     }
     const key = normalizeName(row.partner);
     const override = overrides[key];
     if (override) {
-      resolved.push({ row, to: `global/programs/${override.slug}`, proposal: { name: row.partner, ...override }, url, sourceKind });
+      resolved.push({ row, to: `global/programs/${override.slug}`, proposal: { name: row.partner, ...override }, url, sourceKind, cardRatios });
       continue;
     }
     let proposal = proposals.get(key);
@@ -33,9 +70,9 @@ export async function resolveRows(rows: { row: PartnerRow; url: string; sourceKi
       proposal = await proposer.propose(row.partner, row.kind);
       proposals.set(key, proposal);
     }
-    resolved.push({ row, to: `global/programs/${proposal.slug}`, proposal, url, sourceKind });
+    resolved.push({ row, to: `global/programs/${proposal.slug}`, proposal, url, sourceKind, cardRatios });
   }
-  return resolved;
+  return { rows: resolved, conflicts };
 }
 
 export async function pageText(
