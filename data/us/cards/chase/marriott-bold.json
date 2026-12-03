@@ -1,0 +1,533 @@
+{
+  "$schema": "https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0/schema/v0/card.schema.json",
+  "id": "us/cards/chase/marriott-bold",
+  "events": [
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 30000,
+                    "program": "global/programs/marriott-bonvoy",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 100000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 60000,
+                    "program": "global/programs/marriott-bonvoy",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 200000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2022-06-17",
+        "not_before": "2022-05-28"
+      },
+      "key": "2022-06-offers-public",
+      "note": "First shown in the Wayback snapshot of 20220617070851; the snapshot of 20220528190515 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-03",
+          "archive_url": "https://web.archive.org/web/20220617070851/https://creditcards.chase.com/travel-credit-cards/marriott-bonvoy/bold",
+          "kind": "official-page",
+          "quote": "60,000 Bonus Points after you spend $2,000 on purchases in your first 3 months from account opening.",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/travel-credit-cards/marriott-bonvoy/bold"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 60000,
+                    "program": "global/programs/marriott-bonvoy",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 200000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 30000,
+                    "program": "global/programs/marriott-bonvoy",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 100000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2023-02-03",
+        "not_before": "2022-10-01"
+      },
+      "key": "2023-02-offers-public",
+      "note": "First shown in the Wayback snapshot of 20230203053706; the snapshot of 20221001120115 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-03",
+          "archive_url": "https://web.archive.org/web/20230203053706/https://creditcards.chase.com/travel-credit-cards/marriott-bonvoy/bold",
+          "kind": "official-page",
+          "quote": "Earn 30,000 Bonus Points",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/travel-credit-cards/marriott-bonvoy/bold"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "auto_top_category": false,
+            "cap": null,
+            "cap_group": null,
+            "category": "travel",
+            "channel": "any",
+            "label": "2X points per $1 on other travel purchases",
+            "min_transaction": null,
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 2,
+            "rotating": false,
+            "rounding": null
+          },
+          "op": "remove",
+          "path": "/earn/travel"
+        }
+      ],
+      "effective": {
+        "not_after": "2024-02-22",
+        "not_before": "2024-01-09"
+      },
+      "key": "2024-02-earn-travel",
+      "note": "First shown in the Wayback snapshot of 20240222140720; the snapshot of 20240109182304 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-03",
+          "archive_url": "https://web.archive.org/web/20240222140720/https://creditcards.chase.com/travel-credit-cards/marriott-bonvoy/bold",
+          "kind": "official-page",
+          "quote": null,
+          "type": "primary",
+          "url": "https://creditcards.chase.com/travel-credit-cards/marriott-bonvoy/bold"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "op": "add",
+          "path": "/earn/groceries",
+          "to": {
+            "auto_top_category": false,
+            "cap": null,
+            "cap_group": null,
+            "category": "groceries",
+            "channel": "any",
+            "label": "2X points at grocery stores",
+            "min_transaction": null,
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 2,
+            "rotating": false,
+            "rounding": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2024-07-12",
+        "not_before": "2024-07-01"
+      },
+      "key": "2024-07-earn-groceries",
+      "note": "First shown in the Wayback snapshot of 20240712064504; the snapshot of 20240701150905 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-03",
+          "archive_url": "https://web.archive.org/web/20240712064504/https://creditcards.chase.com/travel-credit-cards/marriott-bonvoy/bold",
+          "kind": "official-page",
+          "quote": "NEW! Earn 2X points for every $1 spent on purchases at grocery stores.",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/travel-credit-cards/marriott-bonvoy/bold"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "op": "add",
+          "path": "/earn/internet-cable-phone",
+          "to": {
+            "auto_top_category": false,
+            "cap": null,
+            "cap_group": null,
+            "category": "internet-cable-phone",
+            "channel": "any",
+            "label": "2X points on internet, cable, and phone services",
+            "min_transaction": null,
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 2,
+            "rotating": false,
+            "rounding": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2024-07-12",
+        "not_before": "2024-07-01"
+      },
+      "key": "2024-07-earn-internet-cable-phone",
+      "note": "First shown in the Wayback snapshot of 20240712064504; the snapshot of 20240701150905 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-03",
+          "archive_url": "https://web.archive.org/web/20240712064504/https://creditcards.chase.com/travel-credit-cards/marriott-bonvoy/bold",
+          "kind": "official-page",
+          "quote": "NEW! Earn 2X points for every $1 spent on select streaming, and internet, cable, and phone services.",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/travel-credit-cards/marriott-bonvoy/bold"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "op": "add",
+          "path": "/earn/streaming",
+          "to": {
+            "auto_top_category": false,
+            "cap": null,
+            "cap_group": null,
+            "category": "streaming",
+            "channel": "any",
+            "label": "2X points on select streaming",
+            "min_transaction": null,
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 2,
+            "rotating": false,
+            "rounding": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2024-07-12",
+        "not_before": "2024-07-01"
+      },
+      "key": "2024-07-earn-streaming",
+      "note": "First shown in the Wayback snapshot of 20240712064504; the snapshot of 20240701150905 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-03",
+          "archive_url": "https://web.archive.org/web/20240712064504/https://creditcards.chase.com/travel-credit-cards/marriott-bonvoy/bold",
+          "kind": "official-page",
+          "quote": "NEW! Earn 2X points for every $1 spent on select streaming, and internet, cable, and phone services.",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/travel-credit-cards/marriott-bonvoy/bold"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 30000,
+                    "program": "global/programs/marriott-bonvoy",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 100000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 45000,
+                    "program": "global/programs/marriott-bonvoy",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 100000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2026-09-13",
+        "not_before": "2026-05-17"
+      },
+      "key": "2026-09-offers-public",
+      "note": "First shown in the Wayback snapshot of 20260913110607; the snapshot of 20260517130336 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-03",
+          "archive_url": "https://web.archive.org/web/20260913110607/https://creditcards.chase.com/travel-credit-cards/marriott-bonvoy/bold",
+          "kind": "official-page",
+          "quote": "Earn 45,000 Bonus Points after spending $1,000 on eligible purchases within 3 months of account opening",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/travel-credit-cards/marriott-bonvoy/bold"
+        }
+      ]
+    }
+  ],
+  "initial": {
+    "effective": "2020-01-14",
+    "sources": [
+      {
+        "accessed": "2026-12-03",
+        "archive_url": "https://web.archive.org/web/20200114200450/https://creditcards.chase.com/travel-credit-cards/marriott-bonvoy/bold",
+        "kind": "official-page",
+        "quote": "Get complimentary Visa Signature ® Concierge Service 24 hours a day.",
+        "type": "primary",
+        "url": "https://creditcards.chase.com/travel-credit-cards/marriott-bonvoy/bold"
+      },
+      {
+        "accessed": "2026-12-03",
+        "archive_url": "https://web.archive.org/web/20200114200450/https://creditcards.chase.com/travel-credit-cards/marriott-bonvoy/bold",
+        "kind": "official-page",
+        "quote": "$0.",
+        "type": "primary",
+        "url": "https://creditcards.chase.com/travel-credit-cards/marriott-bonvoy/bold"
+      },
+      {
+        "accessed": "2026-12-03",
+        "archive_url": "https://web.archive.org/web/20200114200450/https://creditcards.chase.com/travel-credit-cards/marriott-bonvoy/bold",
+        "kind": "official-page",
+        "quote": "No foreign transaction fees",
+        "type": "primary",
+        "url": "https://creditcards.chase.com/travel-credit-cards/marriott-bonvoy/bold"
+      },
+      {
+        "accessed": "2026-12-03",
+        "archive_url": "https://web.archive.org/web/20201112023200/https://creditcards.chase.com/travel-credit-cards/marriott-bonvoy/bold",
+        "kind": "official-page",
+        "quote": "30,000 Bonus points after you spend $1,000 on purchases in your first 3 months from your account opening",
+        "type": "primary",
+        "url": "https://creditcards.chase.com/travel-credit-cards/marriott-bonvoy/bold"
+      },
+      {
+        "accessed": "2026-12-03",
+        "archive_url": "https://web.archive.org/web/20200930180951/https://creditcards.chase.com/travel-credit-cards/marriott-bonvoy/bold",
+        "kind": "official-page",
+        "quote": "Earn 3X points for every $1 spent at over 7,000 hotels participating in Marriott Bonvoy",
+        "type": "primary",
+        "url": "https://creditcards.chase.com/travel-credit-cards/marriott-bonvoy/bold"
+      },
+      {
+        "accessed": "2026-12-03",
+        "archive_url": "https://web.archive.org/web/20200114200450/https://creditcards.chase.com/travel-credit-cards/marriott-bonvoy/bold",
+        "kind": "official-page",
+        "quote": "earn 1X point for every $1 you spend on all other purchases",
+        "type": "primary",
+        "url": "https://creditcards.chase.com/travel-credit-cards/marriott-bonvoy/bold"
+      },
+      {
+        "accessed": "2026-12-03",
+        "archive_url": "https://web.archive.org/web/20200114200450/https://creditcards.chase.com/travel-credit-cards/marriott-bonvoy/bold",
+        "kind": "official-page",
+        "quote": "Earn 2X points for every $1 you spend on other travel purchases (from airfare to taxis and trains).",
+        "type": "primary",
+        "url": "https://creditcards.chase.com/travel-credit-cards/marriott-bonvoy/bold"
+      }
+    ],
+    "state": {
+      "annual_fee": {
+        "amount": 0,
+        "currency": "USD",
+        "first_year_waived": false,
+        "tax_included": null,
+        "waiver_condition": null
+      },
+      "benefits": null,
+      "business": "none",
+      "credits": null,
+      "earn": {
+        "hotels": {
+          "auto_top_category": false,
+          "cap": null,
+          "cap_group": null,
+          "category": "hotels",
+          "channel": "any",
+          "label": "3X points at hotels participating in Marriott Bonvoy",
+          "min_transaction": null,
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 3,
+          "rotating": false,
+          "rounding": null
+        },
+        "other": {
+          "auto_top_category": false,
+          "cap": null,
+          "cap_group": null,
+          "category": "other",
+          "channel": "any",
+          "label": "1X point per $1 on all other purchases",
+          "min_transaction": null,
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 1,
+          "rotating": false,
+          "rounding": null
+        },
+        "travel": {
+          "auto_top_category": false,
+          "cap": null,
+          "cap_group": null,
+          "category": "travel",
+          "channel": "any",
+          "label": "2X points per $1 on other travel purchases",
+          "min_transaction": null,
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 2,
+          "rotating": false,
+          "rounding": null
+        }
+      },
+      "family": "marriott",
+      "fx_fee_bps": 0,
+      "issuer": "us/issuers/chase",
+      "links": {
+        "official": "https://creditcards.chase.com/travel-credit-cards/marriott-bonvoy/bold",
+        "terms": null
+      },
+      "name": {
+        "en": "Marriott Bonvoy Bold® Credit Card"
+      },
+      "network": "visa",
+      "offers": {
+        "public": {
+          "eligibility_text": null,
+          "tiers": [
+            {
+              "months": 3,
+              "rewards": [
+                {
+                  "points": 30000,
+                  "program": "global/programs/marriott-bonvoy",
+                  "type": "points"
+                }
+              ],
+              "spend": {
+                "amount": 100000,
+                "currency": "USD"
+              }
+            }
+          ],
+          "via": null
+        }
+      },
+      "predecessor": null,
+      "program": "global/programs/marriott-bonvoy",
+      "requires_local_credit_history": null,
+      "segment": "personal",
+      "status": "active"
+    }
+  }
+}
