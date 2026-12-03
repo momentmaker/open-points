@@ -105,6 +105,17 @@ function currentState(id: string, t: Timeline, today: string): Record<string, un
   return state as Record<string, unknown> | null;
 }
 
+const carrierIdOf = (iata: string): string => `global/carriers/${iata.toLowerCase()}`;
+
+function programRunBy(iata: string | null, store: RecordStore, today: string): string | null {
+  if (!iata) return null;
+  const id = carrierIdOf(iata);
+  const carrier = store.read(id);
+  if (!carrier) return null;
+  const program = currentState(id, carrier, today)?.program;
+  return typeof program === "string" && program !== "none" ? program : null;
+}
+
 export function buildWrites(input: { source: string; rows: ResolvedRow[]; today: string; store: RecordStore }): {
   writes: Map<string, Timeline>;
   aliases: AliasTable;
@@ -117,7 +128,10 @@ export function buildWrites(input: { source: string; rows: ResolvedRow[]; today:
   const seen = new Map<string, string>();
   const cite = (row: PartnerRow, url: string): Source => ({ url, archive_url: null, type: "primary", kind: "official-page", accessed: today, quote: shortQuote(row.quote) });
 
-  for (const { row, to, proposal, url } of input.rows) {
+  for (const resolved of input.rows) {
+    const { row, proposal, url } = resolved;
+    const carrierProgram = proposal ? programRunBy(proposal.iata, store, today) : null;
+    const to = carrierProgram ?? resolved.to;
     const id = transferId(source, to);
     const earlier = seen.get(id);
     if (earlier !== undefined) {
@@ -126,13 +140,13 @@ export function buildWrites(input: { source: string; rows: ResolvedRow[]; today:
     }
     seen.set(id, row.partner);
 
-    if (proposal && store.read(to)) {
+    if (proposal && (carrierProgram || store.read(to))) {
       aliases[normalizeName(proposal.name)] = to;
       report.aliasesMatched.push({ name: proposal.name, to });
     } else if (proposal) {
       report.proposed.push(proposal);
       aliases[normalizeName(proposal.name)] = to;
-      const carrierId = proposal.iata ? `global/carriers/${proposal.iata.toLowerCase()}` : null;
+      const carrierId = proposal.iata ? carrierIdOf(proposal.iata) : null;
       writes.set(
         to,
         record(
@@ -153,6 +167,8 @@ export function buildWrites(input: { source: string; rows: ResolvedRow[]; today:
       if (carrierId) {
         if (store.read(carrierId)) {
           report.conflicts.push(`carrier ${proposal.iata} already exists; kept it and did not point it at ${to}`);
+        } else if (writes.has(carrierId)) {
+          report.conflicts.push(`carrier ${proposal.iata} is already proposed in this run for ${writes.get(carrierId)?.initial.state.program}; did not point it at ${to}`);
         } else {
           writes.set(carrierId, record("carrier", carrierId, { iata: proposal.iata, name: { en: proposal.carrierName ?? proposal.programName }, program: to }, [cite(row, url)], today));
         }

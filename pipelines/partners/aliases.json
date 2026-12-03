@@ -6,5 +6,9 @@
   "ana": "global/programs/ana-mileage-club",
   "united mileageplus": "global/programs/united-mileageplus",
   "mileageplus": "global/programs/united-mileageplus",
-  "united airlines mileageplus": "global/programs/united-mileageplus"
+  "united airlines mileageplus": "global/programs/united-mileageplus",
+  "united airlines": "global/programs/united-mileageplus",
+  "united": "global/programs/united-mileageplus",
+  "air canada": "global/programs/aeroplan",
+  "all nippon airways": "global/programs/ana-mileage-club"
 }

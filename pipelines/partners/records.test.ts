@@ -94,8 +94,8 @@ test("two rows for one partner write one route and report a conflict", () => {
   assert.match(report.conflicts[0], /Aeroplan \(Canada\).*global\/programs\/aeroplan/);
 });
 
-test("a proposed carrier whose code already exists keeps the existing carrier", () => {
-  const existing: Timeline = { $schema: "x", id: "global/carriers/ba", initial: { effective: "2026-11-30", sources: [], state: { iata: "BA", name: { en: "British Airways" }, program: "global/programs/ba-executive-club" } }, events: [] };
+test("a proposed carrier whose code already exists with no known program keeps the existing carrier", () => {
+  const existing: Timeline = { $schema: "x", id: "global/carriers/ba", initial: { effective: "2026-11-30", sources: [], state: { iata: "BA", name: { en: "British Airways" }, program: null } }, events: [] };
   const proposal = { name: "Avios (Qatar)", kind: "airline" as const, slug: "avios-qatar", programName: "Avios", iata: "BA", carrierName: "British Airways" };
   const { writes, report } = buildWrites({ source: "us/programs/amex-mr", rows: [{ row: row("Avios (Qatar)"), to: "global/programs/avios-qatar", proposal, url: "https://x/partners" }], today: TODAY, store: store([existing]) });
   assert.equal(writes.has("global/carriers/ba"), false);
@@ -218,4 +218,30 @@ test("a change touching two fields gives one event with two changes", () => {
   assert.equal(events.length, 1);
   assert.deepEqual(events[0].changes.map((c) => c.path), ["/ratio", "/minimum"]);
   assert.deepEqual(report.changed[0].changes.map((c) => c.field), ["ratio", "minimum"]);
+});
+
+test("two proposals for one carrier code write one carrier and report a conflict", () => {
+  const flyingClub = { name: "Virgin Atlantic Flying Club", kind: "airline" as const, slug: "virgin-atlantic-flying-club", programName: "Flying Club", iata: "VS", carrierName: "Virgin Atlantic" };
+  const red = { name: "Virgin Red", kind: "airline" as const, slug: "virgin-red", programName: "Virgin Red", iata: "VS", carrierName: "Virgin Atlantic" };
+  const rows = [
+    { row: row("Virgin Atlantic Flying Club"), to: "global/programs/virgin-atlantic-flying-club", proposal: flyingClub, url: "u" },
+    { row: row("Virgin Red"), to: "global/programs/virgin-red", proposal: red, url: "u" },
+  ];
+  const { writes, report } = buildWrites({ source: "us/programs/amex-mr", rows, today: TODAY, store: store([]) });
+  assert.equal([...writes.keys()].filter((id) => id.startsWith("global/carriers/")).length, 1);
+  assert.equal(writes.get("global/carriers/vs")?.initial.state.program, "global/programs/virgin-atlantic-flying-club");
+  assert.equal(report.conflicts.length, 1);
+  assert.match(report.conflicts[0], /VS/);
+});
+
+test("a proposal whose carrier already runs a program resolves to that program", () => {
+  const proposal = { name: "United Airlines", kind: "airline" as const, slug: "united-airlines", programName: "MileagePlus", iata: "UA", carrierName: "United Airlines" };
+  const { writes, aliases, report } = buildWrites({ source: "us/programs/amex-mr", rows: [{ row: row("United Airlines"), to: "global/programs/united-airlines", proposal, url: "u" }], today: TODAY, store: shippedStore() });
+  assert.equal(writes.has("global/programs/united-airlines"), false);
+  assert.equal(writes.has("global/carriers/ua"), false);
+  assert.equal(writes.get("us/transfers/amex-mr/united-mileageplus")?.initial.state.to, "global/programs/united-mileageplus");
+  assert.deepEqual(aliases, { "united airlines": "global/programs/united-mileageplus" });
+  assert.deepEqual(report.aliasesMatched, [{ name: "United Airlines", to: "global/programs/united-mileageplus" }]);
+  assert.deepEqual(report.proposed, []);
+  assert.deepEqual(report.added.map((a) => a.to), ["global/programs/united-mileageplus"]);
 });

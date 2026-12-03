@@ -22,3 +22,12 @@ test("the shipped alias table maps the existing programs", async () => {
   assert.equal(resolveName("ANA Mileage Club", table), "global/programs/ana-mileage-club");
   assert.equal(resolveName("United MileagePlus", table), "global/programs/united-mileageplus");
 });
+
+test("the shipped alias table maps plain carrier names to their programs", async () => {
+  const { loadAliases } = await import("./aliases.js");
+  const table = loadAliases(new URL("./aliases.json", import.meta.url).pathname);
+  assert.equal(resolveName("United Airlines", table), "global/programs/united-mileageplus");
+  assert.equal(resolveName("United", table), "global/programs/united-mileageplus");
+  assert.equal(resolveName("Air Canada", table), "global/programs/aeroplan");
+  assert.equal(resolveName("All Nippon Airways", table), "global/programs/ana-mileage-club");
+});
