@@ -131,3 +131,15 @@ test("a holder of several cards with their own ratios converts at the best one",
   const twoCards = hop(transferState("a", "b", { ratio: { from: 4, to: 3 }, ratio_by_card: { [SAPPHIRE_RESERVE]: { from: 1, to: 1 }, "us/cards/chase/ink-business-preferred": { from: 5, to: 4 } } }));
   assert.equal(convert(4000, [twoCards], ["us/cards/chase/ink-business-preferred", SAPPHIRE_RESERVE]), 4000);
 });
+
+test("routes for a holder carry the holder's ratio, so converting needs no second list of cards", () => {
+  const world = smallWorld();
+  const card = "us/cards/test-bank/test-card";
+  tl(world, "us/transfers/test-points/xa-miles").initial.state.ratio_by_card = { [card]: { from: 1, to: 2 } };
+  const dataset = load(world);
+  const direct = (found: { hops: Hop[] }[]) => found.find((r) => r.hops.length === 1 && r.hops[0].transfer === "us/transfers/test-points/xa-miles");
+  const forHolder = direct(routes(dataset, POINTS, "global/carriers/xa", { holding: [card] }));
+  assert.equal(convert(1000, forHolder?.hops ?? []), 2000);
+  const forAnyone = direct(routes(dataset, POINTS, "global/carriers/xa"));
+  assert.equal(convert(1000, forAnyone?.hops ?? []), 1000);
+});

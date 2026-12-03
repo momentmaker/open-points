@@ -71,7 +71,8 @@ export function routes(dataset: Dataset, fromProgram: string, toCarrier: string,
     const state = stateOf(entity, at) as TransferState | null;
     if (!state || state.status !== "active") continue;
     const list = outgoing.get(state.from) ?? [];
-    list.push({ transfer: entity.id, ...state });
+    const hop: Hop = { transfer: entity.id, ...state };
+    list.push(opts.holding ? { ...hop, ratio: ratioFor(hop, opts.holding) } : hop);
     outgoing.set(state.from, list);
   }
 
