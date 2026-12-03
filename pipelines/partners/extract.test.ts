@@ -48,3 +48,22 @@ test("a blank page stops the run before any model call", async () => {
   await assert.rejects(readPartnerPage(spy, "Sign in", { programName: "X", url: "u" }), NotAPartnerPageError);
   assert.equal(called, false);
 });
+
+test("a per-point fee in whole minor units is kept", () => {
+  const fee = { per_points: 10000, amount_minor: 600, currency: "USD", cap_minor: 9900 };
+  const { kept, dropped } = checkRows([row({ partner: "Delta SkyMiles", quote: "Delta SkyMiles 1:1, fee of $0.0006 per point up to $99", fee })], PAGE);
+  assert.equal(kept.length, 1);
+  assert.equal(dropped.length, 0);
+});
+
+test("a fee that isn't whole positive numbers is dropped", () => {
+  const fee = { per_points: 1, amount_minor: 0, currency: "USD", cap_minor: null };
+  const { dropped } = checkRows([row({ partner: "Delta SkyMiles", quote: "Delta SkyMiles 1:1, fee of $0.0006 per point up to $99", fee })], PAGE);
+  assert.match(dropped[0].reason, /fee is not whole positive numbers/);
+});
+
+test("a quote split across lines on the page still matches", () => {
+  const { kept, dropped } = checkRows([row({ partner: "Iberia Plus", quote: "Iberia Plus 1:1", ratio_from: 1, ratio_to: 1, minimum: null })], `${"Transfer your points to our airline partners. ".repeat(12)}\nIberia Plus\n1:1`);
+  assert.equal(kept.length, 1);
+  assert.equal(dropped.length, 0);
+});
