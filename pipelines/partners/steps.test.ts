@@ -47,8 +47,12 @@ test("an alias wins over an override", async () => {
   assert.equal(r.proposal, null);
 });
 
-test("the shipped override table loads", () => {
-  assert.deepEqual(loadOverrides(join(import.meta.dirname, "overrides.json")), {});
+test("the shipped override table names the Capital One partners the proposer gets wrong", () => {
+  assert.deepEqual(loadOverrides(join(import.meta.dirname, "overrides.json")), {
+    "cathay pacific asia miles": { kind: "airline", slug: "cathay-asia-miles", programName: "Asia Miles", iata: "CX", carrierName: "Cathay Pacific" },
+    copa: { kind: "airline", slug: "copa-connectmiles", programName: "ConnectMiles", iata: "CM", carrierName: "Copa Airlines" },
+    jetblue: { kind: "airline", slug: "jetblue-trueblue", programName: "TrueBlue", iata: "B6", carrierName: "JetBlue Airways" },
+  });
 });
 
 test("an override keyed by a name that isn't normalized is rejected", () => {
