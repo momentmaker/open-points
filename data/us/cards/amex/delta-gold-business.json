@@ -1,0 +1,734 @@
+{
+  "$schema": "https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0/schema/v0/card.schema.json",
+  "id": "us/cards/amex/delta-gold-business",
+  "events": [
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "auto_top_category": false,
+            "cap": null,
+            "cap_group": null,
+            "category": "advertising",
+            "channel": "any",
+            "label": "2 Miles on every dollar spent on U.S. purchases for Advertising in select media",
+            "min_transaction": null,
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 2,
+            "rotating": false,
+            "rounding": null
+          },
+          "op": "remove",
+          "path": "/earn/advertising"
+        }
+      ],
+      "effective": {
+        "not_after": "2020-04-06",
+        "not_before": "2020-04-01"
+      },
+      "key": "2020-04-earn-advertising",
+      "note": "First shown in the Wayback snapshot of 20200406085927; the snapshot of 20200401041040 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-03",
+          "archive_url": "https://web.archive.org/web/20200406085927/https://www.americanexpress.com/en-us/business/credit-cards/delta-skymiles-gold/",
+          "kind": "official-page",
+          "quote": null,
+          "type": "primary",
+          "url": "https://www.americanexpress.com/en-us/business/credit-cards/delta-skymiles-gold/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "auto_top_category": false,
+            "cap": null,
+            "cap_group": null,
+            "category": "dining",
+            "channel": "any",
+            "label": "2 Miles on every dollar spent on dining at restaurants",
+            "min_transaction": null,
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 2,
+            "rotating": false,
+            "rounding": null
+          },
+          "op": "remove",
+          "path": "/earn/dining"
+        }
+      ],
+      "effective": {
+        "not_after": "2020-04-06",
+        "not_before": "2020-04-01"
+      },
+      "key": "2020-04-earn-dining",
+      "note": "First shown in the Wayback snapshot of 20200406085927; the snapshot of 20200401041040 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-03",
+          "archive_url": "https://web.archive.org/web/20200406085927/https://www.americanexpress.com/en-us/business/credit-cards/delta-skymiles-gold/",
+          "kind": "official-page",
+          "quote": null,
+          "type": "primary",
+          "url": "https://www.americanexpress.com/en-us/business/credit-cards/delta-skymiles-gold/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "auto_top_category": false,
+            "cap": null,
+            "cap_group": null,
+            "category": "shipping",
+            "channel": "any",
+            "label": "2 Miles on every dollar spent on eligible U.S. Shipping purchases",
+            "min_transaction": null,
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 2,
+            "rotating": false,
+            "rounding": null
+          },
+          "op": "remove",
+          "path": "/earn/shipping"
+        }
+      ],
+      "effective": {
+        "not_after": "2020-04-06",
+        "not_before": "2020-04-01"
+      },
+      "key": "2020-04-earn-shipping",
+      "note": "First shown in the Wayback snapshot of 20200406085927; the snapshot of 20200401041040 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-03",
+          "archive_url": "https://web.archive.org/web/20200406085927/https://www.americanexpress.com/en-us/business/credit-cards/delta-skymiles-gold/",
+          "kind": "official-page",
+          "quote": null,
+          "type": "primary",
+          "url": "https://www.americanexpress.com/en-us/business/credit-cards/delta-skymiles-gold/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "op": "add",
+          "path": "/earn/advertising",
+          "to": {
+            "auto_top_category": false,
+            "cap": null,
+            "cap_group": null,
+            "category": "advertising",
+            "channel": "any",
+            "label": "2 Miles on every eligible dollar spent on U.S. purchases for Advertising in select media",
+            "min_transaction": null,
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 2,
+            "rotating": false,
+            "rounding": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2022-02-21",
+        "not_before": "2022-02-16"
+      },
+      "key": "2022-02-earn-advertising",
+      "note": "First shown in the Wayback snapshot of 20220220234553; the snapshot of 20220216025802 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-03",
+          "archive_url": "https://web.archive.org/web/20220220234553/https://www.americanexpress.com/en-us/business/credit-cards/delta-skymiles-gold/",
+          "kind": "official-page",
+          "quote": "2 Miles ‡ On every eligible dollar spent on purchases made directly with Delta. On every eligible dollar spent on U.S. purchases for Advertising in select media.",
+          "type": "primary",
+          "url": "https://www.americanexpress.com/en-us/business/credit-cards/delta-skymiles-gold/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "op": "add",
+          "path": "/earn/dining",
+          "to": {
+            "auto_top_category": false,
+            "cap": null,
+            "cap_group": null,
+            "category": "dining",
+            "channel": "any",
+            "label": "2 Miles on every eligible dollar spent on dining at restaurants",
+            "min_transaction": null,
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 2,
+            "rotating": false,
+            "rounding": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2022-02-21",
+        "not_before": "2022-02-16"
+      },
+      "key": "2022-02-earn-dining",
+      "note": "First shown in the Wayback snapshot of 20220220234553; the snapshot of 20220216025802 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-03",
+          "archive_url": "https://web.archive.org/web/20220220234553/https://www.americanexpress.com/en-us/business/credit-cards/delta-skymiles-gold/",
+          "kind": "official-page",
+          "quote": "2 Miles ‡ On every eligible dollar spent on purchases made directly with Delta. On every eligible dollar spent on U.S. purchases for Advertising in select media. On every eligible dollar spent on",
+          "type": "primary",
+          "url": "https://www.americanexpress.com/en-us/business/credit-cards/delta-skymiles-gold/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "op": "add",
+          "path": "/earn/shipping",
+          "to": {
+            "auto_top_category": false,
+            "cap": null,
+            "cap_group": null,
+            "category": "shipping",
+            "channel": "any",
+            "label": "2 Miles on every eligible dollar spent on U.S. Shipping purchases",
+            "min_transaction": null,
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 2,
+            "rotating": false,
+            "rounding": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2022-02-21",
+        "not_before": "2022-02-16"
+      },
+      "key": "2022-02-earn-shipping",
+      "note": "First shown in the Wayback snapshot of 20220220234553; the snapshot of 20220216025802 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-03",
+          "archive_url": "https://web.archive.org/web/20220220234553/https://www.americanexpress.com/en-us/business/credit-cards/delta-skymiles-gold/",
+          "kind": "official-page",
+          "quote": "2 Miles ‡ On every eligible dollar spent on purchases made directly with Delta. On every eligible dollar spent on U.S. purchases for Advertising in select media. On every eligible dollar spent on",
+          "type": "primary",
+          "url": "https://www.americanexpress.com/en-us/business/credit-cards/delta-skymiles-gold/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "auto_top_category": false,
+            "cap": null,
+            "cap_group": null,
+            "category": "advertising",
+            "channel": "any",
+            "label": "2 Miles on every eligible dollar spent on U.S. purchases for Advertising in select media",
+            "min_transaction": null,
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 2,
+            "rotating": false,
+            "rounding": null
+          },
+          "op": "remove",
+          "path": "/earn/advertising"
+        }
+      ],
+      "effective": {
+        "not_after": "2023-12-08",
+        "not_before": "2023-01-01"
+      },
+      "key": "2023-12-earn-advertising",
+      "note": "First shown in the Wayback snapshot of 20231208112404; the snapshot of 20230101203718 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-03",
+          "archive_url": "https://web.archive.org/web/20231208112404/https://www.americanexpress.com/en-us/business/credit-cards/delta-skymiles-gold/",
+          "kind": "official-page",
+          "quote": null,
+          "type": "primary",
+          "url": "https://www.americanexpress.com/en-us/business/credit-cards/delta-skymiles-gold/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "auto_top_category": false,
+            "cap": null,
+            "cap_group": null,
+            "category": "dining",
+            "channel": "any",
+            "label": "2 Miles on every eligible dollar spent on dining at restaurants",
+            "min_transaction": null,
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 2,
+            "rotating": false,
+            "rounding": null
+          },
+          "op": "remove",
+          "path": "/earn/dining"
+        }
+      ],
+      "effective": {
+        "not_after": "2023-12-08",
+        "not_before": "2023-01-01"
+      },
+      "key": "2023-12-earn-dining",
+      "note": "First shown in the Wayback snapshot of 20231208112404; the snapshot of 20230101203718 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-03",
+          "archive_url": "https://web.archive.org/web/20231208112404/https://www.americanexpress.com/en-us/business/credit-cards/delta-skymiles-gold/",
+          "kind": "official-page",
+          "quote": null,
+          "type": "primary",
+          "url": "https://www.americanexpress.com/en-us/business/credit-cards/delta-skymiles-gold/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "auto_top_category": false,
+            "cap": null,
+            "cap_group": null,
+            "category": "shipping",
+            "channel": "any",
+            "label": "2 Miles on every eligible dollar spent on U.S. Shipping purchases",
+            "min_transaction": null,
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 2,
+            "rotating": false,
+            "rounding": null
+          },
+          "op": "remove",
+          "path": "/earn/shipping"
+        }
+      ],
+      "effective": {
+        "not_after": "2023-12-08",
+        "not_before": "2023-01-01"
+      },
+      "key": "2023-12-earn-shipping",
+      "note": "First shown in the Wayback snapshot of 20231208112404; the snapshot of 20230101203718 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-03",
+          "archive_url": "https://web.archive.org/web/20231208112404/https://www.americanexpress.com/en-us/business/credit-cards/delta-skymiles-gold/",
+          "kind": "official-page",
+          "quote": null,
+          "type": "primary",
+          "url": "https://www.americanexpress.com/en-us/business/credit-cards/delta-skymiles-gold/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "amount": 9900,
+            "currency": "USD",
+            "first_year_waived": true,
+            "tax_included": null,
+            "waiver_condition": null
+          },
+          "op": "set",
+          "path": "/annual_fee",
+          "to": {
+            "amount": 15000,
+            "currency": "USD",
+            "first_year_waived": true,
+            "tax_included": null,
+            "waiver_condition": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2025-01-24",
+        "not_before": "2023-09-23"
+      },
+      "key": "2025-01-annual-fee",
+      "note": "First shown in the Wayback snapshot of 20250110024808; the snapshot of 20231208112404 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-03",
+          "archive_url": "https://web.archive.org/web/20250110024808/https://www.americanexpress.com/en-us/business/credit-cards/delta-skymiles-gold/",
+          "kind": "official-page",
+          "quote": "Annual Fee: $0 intro annual fee for the first year, then $150",
+          "type": "primary",
+          "url": "https://www.americanexpress.com/en-us/business/credit-cards/delta-skymiles-gold/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "op": "add",
+          "path": "/earn/advertising",
+          "to": {
+            "auto_top_category": false,
+            "cap": {
+              "amount": {
+                "amount": 5000000,
+                "currency": "USD"
+              },
+              "period": "year"
+            },
+            "cap_group": null,
+            "category": "advertising",
+            "channel": "any",
+            "label": "2X miles at U.S. providers for advertising in select media",
+            "min_transaction": null,
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 2,
+            "rotating": false,
+            "rounding": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2026-10-19",
+        "not_before": "2026-01-20"
+      },
+      "key": "2026-10-earn-advertising",
+      "note": "First shown in the Wayback snapshot of 20261019070559; the snapshot of 20260401041803 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-03",
+          "archive_url": "https://web.archive.org/web/20261019070559/https://www.americanexpress.com/en-us/business/credit-cards/delta-skymiles-gold/",
+          "kind": "official-page",
+          "quote": "2X miles per dollar spent on purchases at U.S. providers for Advertising in select media on up to $50,000 of eligible purchases per year",
+          "type": "primary",
+          "url": "https://www.americanexpress.com/en-us/business/credit-cards/delta-skymiles-gold/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "op": "add",
+          "path": "/earn/dining",
+          "to": {
+            "auto_top_category": false,
+            "cap": null,
+            "cap_group": null,
+            "category": "dining",
+            "channel": "any",
+            "label": "2X Miles At Restaurants",
+            "min_transaction": null,
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 2,
+            "rotating": false,
+            "rounding": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2026-10-19",
+        "not_before": "2026-01-20"
+      },
+      "key": "2026-10-earn-dining",
+      "note": "First shown in the Wayback snapshot of 20261019070559; the snapshot of 20260401041803 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-03",
+          "archive_url": "https://web.archive.org/web/20261019070559/https://www.americanexpress.com/en-us/business/credit-cards/delta-skymiles-gold/",
+          "kind": "official-page",
+          "quote": "2X MILES At Restaurants",
+          "type": "primary",
+          "url": "https://www.americanexpress.com/en-us/business/credit-cards/delta-skymiles-gold/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "op": "add",
+          "path": "/earn/shipping",
+          "to": {
+            "auto_top_category": false,
+            "cap": {
+              "amount": {
+                "amount": 5000000,
+                "currency": "USD"
+              },
+              "period": "year"
+            },
+            "cap_group": null,
+            "category": "shipping",
+            "channel": "any",
+            "label": "2X miles at U.S. shipping providers",
+            "min_transaction": null,
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 2,
+            "rotating": false,
+            "rounding": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2026-10-19",
+        "not_before": "2026-01-20"
+      },
+      "key": "2026-10-earn-shipping",
+      "note": "First shown in the Wayback snapshot of 20261019070559; the snapshot of 20260401041803 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-03",
+          "archive_url": "https://web.archive.org/web/20261019070559/https://www.americanexpress.com/en-us/business/credit-cards/delta-skymiles-gold/",
+          "kind": "official-page",
+          "quote": "2X miles per dollar spent on purchases at U.S. Shipping providers on up to $50,000 of eligible purchases per year",
+          "type": "primary",
+          "url": "https://www.americanexpress.com/en-us/business/credit-cards/delta-skymiles-gold/"
+        }
+      ]
+    }
+  ],
+  "initial": {
+    "effective": "2020-01-30",
+    "sources": [
+      {
+        "accessed": "2026-12-03",
+        "archive_url": "https://web.archive.org/web/20200130081431/https://www.americanexpress.com/en-us/business/credit-cards/delta-skymiles-gold",
+        "kind": "official-page",
+        "quote": "Delta SkyMiles ® Gold Business American Express Card",
+        "type": "primary",
+        "url": "https://www.americanexpress.com/en-us/business/credit-cards/delta-skymiles-gold"
+      },
+      {
+        "accessed": "2026-12-03",
+        "archive_url": "https://web.archive.org/web/20200401041040/https://www.americanexpress.com/en-us/business/credit-cards/delta-skymiles-gold",
+        "kind": "official-page",
+        "quote": "$0 intro annual fee for the first year, then $99",
+        "type": "primary",
+        "url": "https://www.americanexpress.com/en-us/business/credit-cards/delta-skymiles-gold"
+      },
+      {
+        "accessed": "2026-12-03",
+        "archive_url": "https://web.archive.org/web/20200130081431/https://www.americanexpress.com/en-us/business/credit-cards/delta-skymiles-gold",
+        "kind": "official-page",
+        "quote": "There are no foreign transaction fees with your Delta SkyMiles Gold Business Card.",
+        "type": "primary",
+        "url": "https://www.americanexpress.com/en-us/business/credit-cards/delta-skymiles-gold"
+      },
+      {
+        "accessed": "2026-12-03",
+        "archive_url": "https://web.archive.org/web/20200130081431/https://www.americanexpress.com/en-us/business/credit-cards/delta-skymiles-gold",
+        "kind": "official-page",
+        "quote": "2 Miles ‡ On every dollar spent on eligible purchases made directly with Delta. On every dollar spent on U.S. purchases for Advertising in select media.",
+        "type": "primary",
+        "url": "https://www.americanexpress.com/en-us/business/credit-cards/delta-skymiles-gold"
+      },
+      {
+        "accessed": "2026-12-03",
+        "archive_url": "https://web.archive.org/web/20200130081431/https://www.americanexpress.com/en-us/business/credit-cards/delta-skymiles-gold",
+        "kind": "official-page",
+        "quote": "2 Miles ‡ On every dollar spent on eligible purchases made directly with Delta. On every dollar spent on U.S. purchases for Advertising in select media. On every dollar spent on eligible U.S.",
+        "type": "primary",
+        "url": "https://www.americanexpress.com/en-us/business/credit-cards/delta-skymiles-gold"
+      },
+      {
+        "accessed": "2026-12-03",
+        "archive_url": "https://web.archive.org/web/20200130081431/https://www.americanexpress.com/en-us/business/credit-cards/delta-skymiles-gold",
+        "kind": "official-page",
+        "quote": "2 Miles ‡ On every dollar spent on eligible purchases made directly with Delta.",
+        "type": "primary",
+        "url": "https://www.americanexpress.com/en-us/business/credit-cards/delta-skymiles-gold"
+      },
+      {
+        "accessed": "2026-12-03",
+        "archive_url": "https://web.archive.org/web/20200130081431/https://www.americanexpress.com/en-us/business/credit-cards/delta-skymiles-gold",
+        "kind": "official-page",
+        "quote": "1 Mile ‡ On every eligible dollar spent on purchases.",
+        "type": "primary",
+        "url": "https://www.americanexpress.com/en-us/business/credit-cards/delta-skymiles-gold"
+      }
+    ],
+    "state": {
+      "annual_fee": {
+        "amount": 9900,
+        "currency": "USD",
+        "first_year_waived": true,
+        "tax_included": null,
+        "waiver_condition": null
+      },
+      "benefits": null,
+      "business": null,
+      "credits": null,
+      "earn": {
+        "advertising": {
+          "auto_top_category": false,
+          "cap": null,
+          "cap_group": null,
+          "category": "advertising",
+          "channel": "any",
+          "label": "2 Miles on every dollar spent on U.S. purchases for Advertising in select media",
+          "min_transaction": null,
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 2,
+          "rotating": false,
+          "rounding": null
+        },
+        "dining": {
+          "auto_top_category": false,
+          "cap": null,
+          "cap_group": null,
+          "category": "dining",
+          "channel": "any",
+          "label": "2 Miles on every dollar spent on dining at restaurants",
+          "min_transaction": null,
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 2,
+          "rotating": false,
+          "rounding": null
+        },
+        "flights": {
+          "auto_top_category": false,
+          "cap": null,
+          "cap_group": null,
+          "category": "flights",
+          "channel": "direct",
+          "label": "2 Miles on every dollar spent on eligible purchases made directly with Delta",
+          "min_transaction": null,
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 2,
+          "rotating": false,
+          "rounding": null
+        },
+        "other": {
+          "auto_top_category": false,
+          "cap": null,
+          "cap_group": null,
+          "category": "other",
+          "channel": "any",
+          "label": "1 Mile on every eligible dollar spent on purchases",
+          "min_transaction": null,
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 1,
+          "rotating": false,
+          "rounding": null
+        },
+        "shipping": {
+          "auto_top_category": false,
+          "cap": null,
+          "cap_group": null,
+          "category": "shipping",
+          "channel": "any",
+          "label": "2 Miles on every dollar spent on eligible U.S. Shipping purchases",
+          "min_transaction": null,
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 2,
+          "rotating": false,
+          "rounding": null
+        }
+      },
+      "family": "delta",
+      "fx_fee_bps": 0,
+      "issuer": "us/issuers/amex",
+      "links": {
+        "official": "https://www.americanexpress.com/en-us/business/credit-cards/delta-skymiles-gold/",
+        "terms": null
+      },
+      "name": {
+        "en": "Delta SkyMiles Gold Business American Express Card"
+      },
+      "network": "amex",
+      "offers": null,
+      "predecessor": null,
+      "program": "global/programs/delta-skymiles",
+      "requires_local_credit_history": null,
+      "segment": "business",
+      "status": "active"
+    }
+  }
+}
