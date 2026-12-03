@@ -7,6 +7,12 @@
   <link rel="self" href="https://raw.githubusercontent.com/momentmaker/open-points/main/feeds/changes.atom"/>
   <author><name>open-points</name></author>
   <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/global/alliances/oneworld#2026-12-members</id>
+    <title>oneworld: /members changed</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/global/alliances/oneworld.json"/>
+    <updated>2026-12-03T00:00:00Z</updated>
+  </entry>
+  <entry>
     <id>https://github.com/momentmaker/open-points/feeds/changes/global/alliances/star-alliance#2026-12-members</id>
     <title>Star Alliance: /members changed</title>
     <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/global/alliances/star-alliance.json"/>

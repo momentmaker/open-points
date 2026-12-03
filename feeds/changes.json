@@ -5,6 +5,16 @@
   "feed_url": "https://raw.githubusercontent.com/momentmaker/open-points/main/feeds/changes.json",
   "items": [
     {
+      "id": "global/alliances/oneworld#2026-12-members",
+      "title": "oneworld: /members changed",
+      "content_text": "oneworld: /members changed",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/global/alliances/oneworld.json",
+      "date_published": "2026-12-03T00:00:00Z",
+      "_open_points": {
+        "verified": true
+      }
+    },
+    {
       "id": "global/alliances/star-alliance#2026-12-members",
       "title": "Star Alliance: /members changed",
       "content_text": "Star Alliance: /members changed",
