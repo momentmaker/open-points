@@ -11,11 +11,10 @@ import { Budget } from "../pipelines/extract/budget.js";
 import { EXTRACTION_MODEL } from "../pipelines/extract/claude.js";
 import { DiskCache } from "../pipelines/fetch/cache.js";
 import { PoliteFetcher } from "../pipelines/fetch/http.js";
-import { ALLIANCE_SYSTEM_PROMPT, allianceSchema, buildAllianceWrites } from "../pipelines/partners/alliances.js";
+import { ALLIANCE_SYSTEM_PROMPT, allianceSchema, buildAllianceWrites, checkMembers } from "../pipelines/partners/alliances.js";
 import { diskStore } from "../pipelines/partners/records.js";
-import { pageText, restoreTree, validateWrites } from "../pipelines/partners/steps.js";
+import { pageText, restoreTree, validateWrites, validationSummary } from "../pipelines/partners/steps.js";
 import { PlaywrightRenderer } from "../pipelines/render/playwright.js";
-import { compactForMatch } from "../pipelines/text/text.js";
 import { askStructured } from "../pipelines/watch/model.js";
 
 const root = join(import.meta.dirname, "..");
@@ -36,24 +35,24 @@ try {
   const text = await pageText({ url, render: args.includes("--render") }, fetcher, renderer);
   const answer = await askStructured(new Anthropic(), budget, { model: EXTRACTION_MODEL, system: ALLIANCE_SYSTEM_PROMPT, user: `Alliance: ${alliance}\nPage: ${url}\n\n<page_text>\n${text}\n</page_text>`, schema: allianceSchema, maxTokens: 8000, where: `members on ${url}` });
   if (!answer.is_member_page) throw new Error(`${url} doesn't look like ${alliance}'s member list`);
-  const page = compactForMatch(text);
-  const kept = answer.members.filter((m) => page.includes(compactForMatch(m.quote)));
-  const dropped = answer.members.filter((m) => !kept.includes(m));
-  const { writes, added, removed } = buildAllianceWrites({ alliance, members: kept, pageUrl: url, today, store: diskStore(dataDir) });
+  const { kept, dropped } = checkMembers(answer.members, text);
+  const { writes, added, removed } = buildAllianceWrites({ alliance, members: kept, complete: dropped.length === 0, pageUrl: url, today, store: diskStore(dataDir) });
   const body = [
     `Members of \`${alliance}\`, read from ${url}.`,
     "",
     `Added: ${added.join(", ") || "none"}`,
     `No longer listed (kept; decide by hand): ${removed.join(", ") || "none"}`,
-    `Dropped (quote not on the page): ${dropped.map((m) => m.airline).join(", ") || "none"}`,
+    `Dropped: ${dropped.map((d) => `${d.member.airline} (${d.reason})`).join(", ") || "none"}`,
     `New carrier records: ${[...writes.keys()].filter((id) => id.startsWith("global/carriers/")).join(", ") || "none"}`,
   ].join("\n");
   console.log(body);
   if (writes.size === 0) {
     console.log("Nothing changed; no PR.");
-  } else if (!dryRun) {
+  } else if (dryRun) {
+    console.log(validationSummary(validateWrites(dataDir, writes)));
+  } else {
     const issues = validateWrites(dataDir, writes);
-    if (issues.length > 0) throw new Error(`The new records fail validation:\n${issues.map((i) => `${i.file}: ${i.message}`).join("\n")}`);
+    if (issues.length > 0) throw new Error(validationSummary(issues));
     const files: string[] = [];
     const created: string[] = [];
     for (const [id, timeline] of writes) {

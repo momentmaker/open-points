@@ -71,6 +71,14 @@ function isWholeFee(fee: NonNullable<PartnerRow["fee"]>): boolean {
   return whole(fee.per_points) && whole(fee.amount_minor) && (fee.cap_minor === null || whole(fee.cap_minor));
 }
 
+function mentionsPartnerOrRatio(row: PartnerRow): boolean {
+  if (compactForMatch(row.quote).includes(compactForMatch(row.partner))) return true;
+  const quote = row.quote.replace(/,/g, "");
+  return quote.includes(String(row.ratio_from)) && quote.includes(String(row.ratio_to));
+}
+
+const isWholePositive = (n: number | null): boolean => n === null || (Number.isInteger(n) && n >= 1);
+
 export function wholeRatio(from: number, to: number): { from: number; to: number } | null {
   if (!(from > 0) || !(to > 0)) return null;
   const whole = (n: number) => Math.abs(n - Math.round(n)) < 1e-9;
@@ -91,6 +99,14 @@ export function checkRows(rows: PartnerRow[], pageText: string): { kept: Partner
       dropped.push({ row, reason: "quote not found on the page" });
       continue;
     }
+    if (!mentionsPartnerOrRatio(row)) {
+      dropped.push({ row, reason: "quote doesn't mention the partner or the ratio" });
+      continue;
+    }
+    if (!isWholePositive(row.minimum) || !isWholePositive(row.increment)) {
+      dropped.push({ row, reason: "minimum or increment is not a whole positive number" });
+      continue;
+    }
     const ratio = wholeRatio(row.ratio_from, row.ratio_to);
     if (!ratio) {
       dropped.push({ row, reason: `ratio ${row.ratio_from}:${row.ratio_to} can't be written as whole numbers` });
@@ -100,7 +116,7 @@ export function checkRows(rows: PartnerRow[], pageText: string): { kept: Partner
       dropped.push({ row, reason: "fee is not whole positive numbers" });
       continue;
     }
-    kept.push({ ...row, ratio_from: ratio.from, ratio_to: ratio.to });
+    kept.push({ ...row, ratio_from: ratio.from, ratio_to: ratio.to, fee: row.fee && { ...row.fee, currency: row.fee.currency.toUpperCase() } });
   }
   return { kept, dropped };
 }
@@ -109,5 +125,7 @@ export async function readPartnerPage(extractor: PartnerExtractor, pageText: str
   if (looksBlank(pageText)) throw new NotAPartnerPageError(`${ctx.url} came back blank or nearly empty; check the rendering`);
   const answer = await extractor.extract(pageText, ctx);
   if (!answer.is_partner_page) throw new NotAPartnerPageError(`${ctx.url} doesn't look like ${ctx.programName}'s partner page`);
-  return checkRows(answer.rows, pageText);
+  const checked = checkRows(answer.rows, pageText);
+  if (checked.kept.length === 0) throw new NotAPartnerPageError(`${ctx.url}: no partner rows could be verified on the page`);
+  return checked;
 }

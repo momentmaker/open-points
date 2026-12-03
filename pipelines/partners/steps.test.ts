@@ -7,7 +7,7 @@ import type { Fetcher } from "../fetch/http.js";
 import { loadOverrides, ScriptedProposer, type OverrideTable, type Proposal } from "./aliases.js";
 import type { PartnerRow } from "./extract.js";
 import { diskStore, buildWrites } from "./records.js";
-import { pageText, resolveRows, restoreTree, validateWrites } from "./steps.js";
+import { pageText, resolveRows, restoreTree, validateWrites, validationSummary } from "./steps.js";
 
 const dataDir = join(import.meta.dirname, "../../data");
 const row = (partner: string): PartnerRow => ({ partner, kind: "airline", ratio_from: 1, ratio_to: 1, minimum: 1000, increment: 1000, fee: null, transfer_time: null, quote: `${partner} 1:1` });
@@ -97,4 +97,9 @@ test("restoreTree with nothing to restore runs nothing", async () => {
   const calls: string[] = [];
   await restoreTree(async (c) => (calls.push(c), ""), [], [], "/nowhere");
   assert.deepEqual(calls, []);
+});
+
+test("the validation summary says the records pass or lists each issue", () => {
+  assert.equal(validationSummary([]), "The new records pass validation.");
+  assert.equal(validationSummary([{ file: "data/a.json", message: "bad" }, { file: "data/b.json", message: "worse" }]), "The new records fail validation:\ndata/a.json: bad\ndata/b.json: worse");
 });

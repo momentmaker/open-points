@@ -69,6 +69,11 @@ export function validateWrites(dataDir: string, writes: Map<string, Timeline>): 
   }
 }
 
+export function validationSummary(issues: Issue[]): string {
+  if (issues.length === 0) return "The new records pass validation.";
+  return `The new records fail validation:\n${issues.map((i) => `${i.file}: ${i.message}`).join("\n")}`;
+}
+
 export async function restoreTree(run: Run, tracked: string[], created: string[], root: string): Promise<void> {
   if (tracked.length > 0) await run("git", ["restore", "--source=HEAD", "--staged", "--worktree", "--", ...tracked]);
   if (created.length > 0) {

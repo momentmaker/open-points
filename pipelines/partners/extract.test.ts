@@ -73,3 +73,40 @@ test("the prompt asks for the base ratio and a fixed fee only when the page give
   assert.match(PARTNER_SYSTEM_PROMPT, /If the page states a fixed fee per transfer instead of per point, set per_points to the transfer amount the fee applies to only when the page says it; otherwise leave fee null\./);
   assert.doesNotMatch(PARTNER_SYSTEM_PROMPT, /mention nothing/);
 });
+
+test("a partner page where no row can be verified stops the run", async () => {
+  const unverified = row({ quote: "not on the page" });
+  await assert.rejects(readPartnerPage(extractor({ is_partner_page: true, rows: [unverified] }), PAGE, { programName: "X", url: "https://x/p" }), (error: Error) => {
+    assert.ok(error instanceof NotAPartnerPageError);
+    assert.equal(error.message, "https://x/p: no partner rows could be verified on the page");
+    return true;
+  });
+});
+
+const TABLE_PAGE = `${"Transfer your points to our airline partners. ".repeat(12)}
+Aeroplan
+1,000 points = 800 miles
+Minimum transfer 1,000 points`;
+
+test("a quote that states the ratio without naming the partner is kept", () => {
+  const { kept } = checkRows([row({ partner: "Aeroplan", ratio_from: 1000, ratio_to: 800, quote: "1,000 points = 800 miles" })], TABLE_PAGE);
+  assert.deepEqual(kept.map((r) => [r.ratio_from, r.ratio_to]), [[5, 4]]);
+});
+
+test("a quote that neither names the partner nor states the ratio is dropped", () => {
+  const { kept, dropped } = checkRows([row({ partner: "Avios", ratio_from: 5, ratio_to: 4, quote: "Minimum transfer 1,000 points" })], TABLE_PAGE);
+  assert.equal(kept.length, 0);
+  assert.equal(dropped[0].reason, "quote doesn't mention the partner or the ratio");
+});
+
+test("a minimum or increment that isn't a whole positive number is dropped", () => {
+  const { kept, dropped } = checkRows([row({ minimum: 0 }), row({ increment: 2.5 })], PAGE);
+  assert.equal(kept.length, 0);
+  assert.deepEqual(dropped.map((d) => d.reason), ["minimum or increment is not a whole positive number", "minimum or increment is not a whole positive number"]);
+});
+
+test("a fee currency is uppercased", () => {
+  const fee = { per_points: 10000, amount_minor: 600, currency: "usd", cap_minor: 9900 };
+  const { kept } = checkRows([row({ partner: "Delta SkyMiles", quote: "Delta SkyMiles 1:1, fee of $0.0006 per point up to $99", fee })], PAGE);
+  assert.equal(kept[0].fee?.currency, "USD");
+});

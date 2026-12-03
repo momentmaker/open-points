@@ -15,7 +15,7 @@ import { ClaudePartnerExtractor, readPartnerPage, type PartnerRow } from "../pip
 import { buildWrites, diskStore } from "../pipelines/partners/records.js";
 import { partnersMarkdown } from "../pipelines/partners/report.js";
 import { PlaywrightRenderer } from "../pipelines/render/playwright.js";
-import { pageText, resolveRows, restoreTree, validateWrites } from "../pipelines/partners/steps.js";
+import { pageText, resolveRows, restoreTree, validateWrites, validationSummary } from "../pipelines/partners/steps.js";
 
 const root = join(import.meta.dirname, "..");
 const args = process.argv.slice(2);
@@ -57,9 +57,11 @@ try {
   const hasNewAliases = Object.keys(newAliases).length > 0;
   if (writes.size === 0 && !hasNewAliases) {
     console.log("Nothing changed; no PR.");
-  } else if (!dryRun) {
+  } else if (dryRun) {
+    console.log(validationSummary(validateWrites(dataDir, writes)));
+  } else {
     const issues = validateWrites(dataDir, writes);
-    if (issues.length > 0) throw new Error(`The new records fail validation:\n${issues.map((i) => `${i.file}: ${i.message}`).join("\n")}`);
+    if (issues.length > 0) throw new Error(validationSummary(issues));
     const files: string[] = [];
     const created: string[] = [];
     for (const [id, timeline] of writes) {
