@@ -1,12 +1,13 @@
 import { shortQuote } from "../backfill/assemble.js";
 import type { PartnerRow } from "./extract.js";
-import type { FieldChange, PartnerReport } from "./records.js";
+import type { FieldChange, PartnerReport, SourceKind } from "./records.js";
 
 const UNSTATED = "—";
 const VALUE_LIMIT = 60;
 
 const cell = (text: string): string => text.replace(/\s*\n\s*/g, " ").replace(/\|/g, "\\|");
 const ratio = (r: PartnerRow): string => `${r.ratio_from}:${r.ratio_to}`;
+const sourceLabel = (kind: SourceKind): string => (kind === "blog" ? "blog" : "official");
 
 function describeValue(field: string, value: unknown): string {
   if (field === "ratio" && value !== null && typeof value === "object") {
@@ -28,15 +29,15 @@ function describeFee(fee: PartnerRow["fee"]): string {
 export function partnersMarkdown(sourceName: string, pages: string[], report: PartnerReport, dropped: { row: PartnerRow; reason: string }[]): string {
   const out: string[] = [`Transfer partners of ${sourceName}, read from ${pages.length === 1 ? "this page" : "these pages"}:`, "", ...pages.map((p) => `- ${p}`), ""];
   if (report.added.length > 0) {
-    out.push("### Routes added", "", "| Partner on the page | Program | Ratio | Minimum | Fee | Quote |", "|---|---|---|---|---|---|");
+    out.push("### Routes added", "", "| Partner on the page | Program | Ratio | Minimum | Fee | Source | Quote |", "|---|---|---|---|---|---|---|");
     for (const a of report.added) {
-      out.push(`| ${cell(a.row.partner)} | \`${a.to}\` | ${ratio(a.row)} | ${a.row.minimum ?? UNSTATED} | ${cell(describeFee(a.row.fee))} | ${cell(shortQuote(a.row.quote))} |`);
+      out.push(`| ${cell(a.row.partner)} | \`${a.to}\` | ${ratio(a.row)} | ${a.row.minimum ?? UNSTATED} | ${cell(describeFee(a.row.fee))} | ${sourceLabel(a.sourceKind)} | ${cell(shortQuote(a.row.quote))} |`);
     }
     out.push("");
   }
   if (report.changed.length > 0) {
-    out.push("### Routes changed", "", "| Partner | Program | Change |", "|---|---|---|");
-    for (const c of report.changed) out.push(`| ${cell(c.row.partner)} | \`${c.to}\` | ${cell(c.changes.map(describeChange).join("; "))} |`);
+    out.push("### Routes changed", "", "| Partner | Program | Change | Source |", "|---|---|---|---|");
+    for (const c of report.changed) out.push(`| ${cell(c.row.partner)} | \`${c.to}\` | ${cell(c.changes.map(describeChange).join("; "))} | ${sourceLabel(c.sourceKind)} |`);
     out.push("");
   }
   if (report.filled.length > 0) {

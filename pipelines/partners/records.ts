@@ -27,11 +27,14 @@ export function diskStore(dataDir: string): RecordStore {
   };
 }
 
+export type SourceKind = "official-page" | "blog";
+
 export interface ResolvedRow {
   row: PartnerRow;
   to: string;
   proposal: Proposal | null;
   url: string;
+  sourceKind: SourceKind;
 }
 
 export interface FieldChange {
@@ -41,8 +44,8 @@ export interface FieldChange {
 }
 
 export interface PartnerReport {
-  added: { to: string; row: PartnerRow }[];
-  changed: { to: string; changes: FieldChange[]; row: PartnerRow }[];
+  added: { to: string; row: PartnerRow; sourceKind: SourceKind }[];
+  changed: { to: string; changes: FieldChange[]; row: PartnerRow; sourceKind: SourceKind }[];
   filled: { to: string; fields: string[] }[];
   unchanged: string[];
   missing: string[];
@@ -127,10 +130,13 @@ export function buildWrites(input: { source: string; rows: ResolvedRow[]; today:
   const aliases: AliasTable = {};
   const report: PartnerReport = { added: [], changed: [], filled: [], unchanged: [], missing: [], proposed: [], aliasesMatched: [], conflicts: [] };
   const seen = new Map<string, string>();
-  const cite = (row: PartnerRow, url: string): Source => ({ url, archive_url: null, type: "primary", kind: "official-page", accessed: today, quote: shortQuote(row.quote) });
+  const cite = ({ row, url, sourceKind }: ResolvedRow): Source =>
+    sourceKind === "blog"
+      ? { url, archive_url: null, type: "secondary", kind: "blog", accessed: today, quote: null }
+      : { url, archive_url: null, type: "primary", kind: "official-page", accessed: today, quote: shortQuote(row.quote) };
 
   for (const resolved of input.rows) {
-    const { row, proposal, url } = resolved;
+    const { row, proposal, sourceKind } = resolved;
     const carrierProgram = proposal ? programRunBy(proposal.iata, store, today) : null;
     const to = carrierProgram ?? resolved.to;
     const id = transferId(source, to);
@@ -161,7 +167,7 @@ export function buildWrites(input: { source: string; rows: ResolvedRow[]; today:
             bookable: proposal.kind === "airline" ? { default: "alliance", include: null, exclude: null } : "none",
             links: { official: null },
           },
-          [cite(row, url)],
+          [cite(resolved)],
           today,
         ),
       );
@@ -171,7 +177,7 @@ export function buildWrites(input: { source: string; rows: ResolvedRow[]; today:
         } else if (writes.has(carrierId)) {
           report.conflicts.push(`carrier ${proposal.iata} is already proposed in this run for ${writes.get(carrierId)?.initial.state.program}; did not point it at ${to}`);
         } else {
-          writes.set(carrierId, record("carrier", carrierId, { iata: proposal.iata, name: { en: proposal.carrierName ?? proposal.programName }, program: to }, [cite(row, url)], today));
+          writes.set(carrierId, record("carrier", carrierId, { iata: proposal.iata, name: { en: proposal.carrierName ?? proposal.programName }, program: to }, [cite(resolved)], today));
         }
       }
     }
@@ -179,8 +185,8 @@ export function buildWrites(input: { source: string; rows: ResolvedRow[]; today:
     const state = transferState(source, to, row);
     const existing = store.read(id);
     if (!existing) {
-      writes.set(id, record("transfer", id, state, [cite(row, url)], today));
-      report.added.push({ to, row });
+      writes.set(id, record("transfer", id, state, [cite(resolved)], today));
+      report.added.push({ to, row, sourceKind });
       continue;
     }
     const current = currentState(id, existing, today);
@@ -205,7 +211,7 @@ export function buildWrites(input: { source: string; rows: ResolvedRow[]; today:
     const next = structuredClone(existing);
     if (fills.length > 0) {
       for (const field of fills) next.initial.state[field] = state[field];
-      next.initial.sources.push(cite(row, url));
+      next.initial.sources.push(cite(resolved));
       report.filled.push({ to, fields: fills });
     }
     if (changes.length > 0) {
@@ -216,10 +222,10 @@ export function buildWrites(input: { source: string; rows: ResolvedRow[]; today:
         effective,
         audience: "all",
         changes: changes.map((c) => ({ op: "set" as const, path: `/${c.field}`, from: c.from, to: c.to })),
-        sources: [cite(row, url)],
+        sources: [cite(resolved)],
         note: `Read from the partner page on ${today}; unchanged when last read on ${effective.not_before}.`,
       });
-      report.changed.push({ to, changes, row });
+      report.changed.push({ to, changes, row, sourceKind });
     }
     writes.set(id, next);
   }

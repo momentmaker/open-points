@@ -11,21 +11,21 @@ import { htmlToText } from "../text/text.js";
 import { stripChrome } from "../watch/normalize.js";
 import { normalizeName, resolveName, type AliasTable, type NameProposer, type OverrideTable, type Proposal } from "./aliases.js";
 import type { PartnerRow } from "./extract.js";
-import type { ResolvedRow } from "./records.js";
+import type { ResolvedRow, SourceKind } from "./records.js";
 
-export async function resolveRows(rows: { row: PartnerRow; url: string }[], aliases: AliasTable, overrides: OverrideTable, proposer: NameProposer): Promise<ResolvedRow[]> {
+export async function resolveRows(rows: { row: PartnerRow; url: string; sourceKind: SourceKind }[], aliases: AliasTable, overrides: OverrideTable, proposer: NameProposer): Promise<ResolvedRow[]> {
   const proposals = new Map<string, Proposal>();
   const resolved: ResolvedRow[] = [];
-  for (const { row, url } of rows) {
+  for (const { row, url, sourceKind } of rows) {
     const known = resolveName(row.partner, aliases);
     if (known) {
-      resolved.push({ row, to: known, proposal: null, url });
+      resolved.push({ row, to: known, proposal: null, url, sourceKind });
       continue;
     }
     const key = normalizeName(row.partner);
     const override = overrides[key];
     if (override) {
-      resolved.push({ row, to: `global/programs/${override.slug}`, proposal: { name: row.partner, ...override }, url });
+      resolved.push({ row, to: `global/programs/${override.slug}`, proposal: { name: row.partner, ...override }, url, sourceKind });
       continue;
     }
     let proposal = proposals.get(key);
@@ -33,7 +33,7 @@ export async function resolveRows(rows: { row: PartnerRow; url: string }[], alia
       proposal = await proposer.propose(row.partner, row.kind);
       proposals.set(key, proposal);
     }
-    resolved.push({ row, to: `global/programs/${proposal.slug}`, proposal, url });
+    resolved.push({ row, to: `global/programs/${proposal.slug}`, proposal, url, sourceKind });
   }
   return resolved;
 }

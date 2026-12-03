@@ -11,8 +11,8 @@ test("the PR body lists added, changed, proposed, matched, missing, conflicts an
     "Membership Rewards",
     ["https://bank.example/partners"],
     {
-      added: [{ to: "global/programs/aeroplan", row }],
-      changed: [{ to: "global/programs/ana-mileage-club", changes: [{ field: "ratio", from: { from: 1, to: 1 }, to: { from: 5, to: 4 } }], row: { ...row, partner: "ANA", ratio_from: 5, ratio_to: 4 } }],
+      added: [{ to: "global/programs/aeroplan", row, sourceKind: "official-page" }],
+      changed: [{ to: "global/programs/ana-mileage-club", changes: [{ field: "ratio", from: { from: 1, to: 1 }, to: { from: 5, to: 4 } }], row: { ...row, partner: "ANA", ratio_from: 5, ratio_to: 4 }, sourceKind: "official-page" }],
       filled: [],
       unchanged: ["global/programs/united-mileageplus"],
       missing: ["global/programs/old"],
@@ -34,8 +34,8 @@ test("the PR body lists added, changed, proposed, matched, missing, conflicts an
 });
 
 test("pipes and newlines from the page cannot break a table row", () => {
-  const md = partnersMarkdown("X", [], { ...empty, added: [{ to: "global/programs/a", row: { ...row, partner: "A|B", quote: "1:1\nsecond | part" } }] }, []);
-  assert.match(md, /\| A\\\|B \| `global\/programs\/a` \| 1:1 \| 1000 \| — \| 1:1 second \\\| part \|/);
+  const md = partnersMarkdown("X", [], { ...empty, added: [{ to: "global/programs/a", row: { ...row, partner: "A|B", quote: "1:1\nsecond | part" }, sourceKind: "official-page" }] }, []);
+  assert.match(md, /\| A\\\|B \| `global\/programs\/a` \| 1:1 \| 1000 \| — \| official \| 1:1 second \\\| part \|/);
 });
 
 test("an empty section is left out", () => {
@@ -46,7 +46,7 @@ test("an empty section is left out", () => {
 
 test("a long quote is shortened in the PR body", () => {
   const quote = "word ".repeat(80).trim();
-  const md = partnersMarkdown("X", [], { ...empty, added: [{ to: "global/programs/a", row: { ...row, quote } }] }, []);
+  const md = partnersMarkdown("X", [], { ...empty, added: [{ to: "global/programs/a", row: { ...row, quote }, sourceKind: "official-page" }] }, []);
   const line = md.split("\n").find((l) => l.startsWith("| Aeroplan"));
   const printed = line?.split(" | ").at(-1)?.replace(/ \|$/, "") ?? "";
   assert.ok(printed.length > 0 && printed.length <= 200, `printed ${printed.length} characters`);
@@ -57,7 +57,7 @@ test("a changed route shows each field from and to", () => {
     { field: "ratio", from: { from: 1, to: 1 }, to: { from: 5, to: 4 } },
     { field: "fee", from: "none", to: { per_points: 10000, amount: { amount: 600, currency: "USD" }, cap: { amount: 9900, currency: "USD" } } },
   ];
-  const md = partnersMarkdown("X", [], { ...empty, changed: [{ to: "global/programs/a", changes, row }] }, []);
+  const md = partnersMarkdown("X", [], { ...empty, changed: [{ to: "global/programs/a", changes, row, sourceKind: "official-page" }] }, []);
   assert.match(md, /ratio 1:1 → 5:4/);
   const fee = /fee "none" → (\S+) \|/.exec(md)?.[1] ?? "";
   assert.equal(fee.length, 60);
@@ -66,7 +66,7 @@ test("a changed route shows each field from and to", () => {
 
 test("an added route shows its minimum and fee, with a dash when unstated", () => {
   const fee = { per_points: 10000, amount_minor: 600, currency: "USD", cap_minor: 9900 };
-  const md = partnersMarkdown("X", [], { ...empty, added: [{ to: "global/programs/a", row: { ...row, fee } }, { to: "global/programs/b", row: { ...row, partner: "B", minimum: null } }] }, []);
+  const md = partnersMarkdown("X", [], { ...empty, added: [{ to: "global/programs/a", row: { ...row, fee }, sourceKind: "official-page" }, { to: "global/programs/b", row: { ...row, partner: "B", minimum: null }, sourceKind: "official-page" }] }, []);
   assert.match(md, /\| Minimum \| Fee \|/);
   assert.match(md, /`global\/programs\/a` \| 1:1 \| 1000 \| 600 USD minor units per 10000 points, cap 9900 \|/);
   assert.match(md, /`global\/programs\/b` \| 1:1 \| — \| — \|/);
@@ -75,4 +75,17 @@ test("an added route shows its minimum and fee, with a dash when unstated", () =
 test("filled values get their own section", () => {
   const md = partnersMarkdown("X", [], { ...empty, filled: [{ to: "global/programs/a", fields: ["ratio", "minimum"] }] }, []);
   assert.match(md, /### Values filled in.*\n\n- `global\/programs\/a`: ratio, minimum/);
+});
+
+test("each added and changed route says whether it came from an official page or a blog", () => {
+  const md = partnersMarkdown("X", [], {
+    ...empty,
+    added: [{ to: "global/programs/a", row, sourceKind: "official-page" }, { to: "global/programs/b", row: { ...row, partner: "B", quote: "B 1:1" }, sourceKind: "blog" }],
+    changed: [{ to: "global/programs/c", changes: [{ field: "minimum", from: 1000, to: 2000 }], row, sourceKind: "blog" }],
+  }, []);
+  assert.match(md, /\| Fee \| Source \| Quote \|/);
+  assert.match(md, /`global\/programs\/a` .*\| official \| Aeroplan 1:1 \|/);
+  assert.match(md, /`global\/programs\/b` .*\| blog \| B 1:1 \|/);
+  assert.match(md, /\| Change \| Source \|/);
+  assert.match(md, /`global\/programs\/c` \| minimum 1000 → 2000 \| blog \|/);
 });
