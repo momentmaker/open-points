@@ -1,4 +1,4 @@
-import type { Timeline } from "../../src/replay.js";
+import { isVerified, type Timeline } from "../../src/replay.js";
 import { describeValue, fieldName } from "../leads/questions.js";
 
 export interface ChangeEntry {
@@ -37,7 +37,7 @@ export function collectEntries(timelines: Timeline[], limit = 200): ChangeEntry[
       title: titleFor(name, event.changes[0], event.audience),
       link: `${REPO_BLOB}/${timeline.id}.json`,
       date: typeof event.effective === "string" ? (event.effective.length === 7 ? `${event.effective}-01` : event.effective) : event.effective.not_after,
-      verified: event.sources.some((s) => s.type === "primary"),
+      verified: isVerified(event.sources),
     }));
   });
   return entries.sort((a, b) => b.date.localeCompare(a.date) || a.id.localeCompare(b.id)).slice(0, limit);

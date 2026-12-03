@@ -268,7 +268,7 @@ A card is in scope if there is a path from its `program` to any program with `ty
   - secondary: `blog`, `forum`
 - `quote`: a short supporting excerpt (at most 200 characters). Allowed only on primary sources. Secondary sources are cited by URL only.
 - **Conflicting sources:** keep all of them on the event and explain the chosen value in `note`.
-- **Unverified events:** an event whose sources are all secondary is shown as unverified by every interface.
+- **Unverified events and states:** an event, or an initial state, whose sources are all secondary is shown as unverified by every interface. `build/graph.json` marks each row `verified: false` when its initial state or any event in effect on the build date is unverified.
 - **Corrections vs changes:** fixing a mistake edits the existing event, and git records the correction. A real-world change adds a new event. `CONTRIBUTING.md` explains the difference with examples.
 
 ### 4.7 Versioning

@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import type { Change } from "./pointer.js";
-import { asOf, findOverlaps, replay, replaySteps, type Timeline, type TimelineEvent } from "./replay.js";
+import { asOf, findOverlaps, isVerified, replay, replaySteps, type Source, type Timeline, type TimelineEvent } from "./replay.js";
 
 function ev(key: string, effective: TimelineEvent["effective"], audience: TimelineEvent["audience"], changes: Change[]): TimelineEvent {
   return { key, announced: null, effective, audience, changes, sources: [], note: null };
@@ -130,4 +130,11 @@ test("findOverlaps ignores other fields, other audiences and windows that end in
     ev("feb", "2023-02-15", "all", [{ op: "set", path: "/fee", from: 750, to: 800 }]),
   ]);
   assert.deepEqual(findOverlaps(timeline), []);
+});
+
+test("sources are verified when at least one is primary", () => {
+  const cited = (type: Source["type"]): Source => ({ url: "https://x", archive_url: null, type, kind: type === "primary" ? "official-page" : "blog", accessed: "2026-12-01", quote: null });
+  assert.equal(isVerified([cited("secondary"), cited("primary")]), true);
+  assert.equal(isVerified([cited("secondary")]), false);
+  assert.equal(isVerified([]), false);
 });

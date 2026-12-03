@@ -15,6 +15,7 @@ export interface TransferState {
   annual_cap: Optional<number>;
   transfer_time: { min_hours: number; max_hours: number } | null;
   requires_any_card: string[] | null;
+  ratio_by_card: Record<string, { from: number; to: number }> | null;
   status: "active" | "ended";
 }
 
@@ -113,13 +114,21 @@ export function routes(dataset: Dataset, fromProgram: string, toCarrier: string,
   );
 }
 
-export function convert(points: number, hops: Hop[]): number | null {
+function ratioFor(hop: Hop, holding: string[]): { from: number; to: number } | null {
+  const byCard = hop.ratio_by_card ?? {};
+  const held = holding.filter((card) => Object.hasOwn(byCard, card)).map((card) => byCard[card]);
+  if (held.length === 0) return hop.ratio;
+  return held.sort((a, b) => b.to / b.from - a.to / a.from)[0];
+}
+
+export function convert(points: number, hops: Hop[], holding: string[] = []): number | null {
   let amount = points;
   for (const hop of hops) {
-    if (hop.ratio === null) return null;
+    const ratio = ratioFor(hop, holding);
+    if (ratio === null) return null;
     if (typeof hop.minimum === "number" && amount < hop.minimum) return 0;
     if (typeof hop.increment === "number") amount = Math.floor(amount / hop.increment) * hop.increment;
-    const base = Math.floor(amount / hop.ratio.from) * hop.ratio.to;
+    const base = Math.floor(amount / ratio.from) * ratio.to;
     const bonus =
       hop.block_bonus !== null && typeof hop.block_bonus === "object"
         ? Math.floor(amount / hop.block_bonus.every) * hop.block_bonus.bonus
