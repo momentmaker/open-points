@@ -1,7 +1,13 @@
 {
   "us/programs/amex-mr": {
     "name": "Amex Membership Rewards",
-    "pages": []
+    "pages": [
+      {
+        "url": "https://upgradedpoints.com/credit-cards/amex-membership-rewards-transfer-partners/",
+        "render": false,
+        "kind": "blog"
+      }
+    ]
   },
   "us/programs/chase-ur": {
     "name": "Chase Ultimate Rewards",
