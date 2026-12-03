@@ -1,7 +1,70 @@
 {
   "$schema": "https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0/schema/v0/alliance.schema.json",
   "id": "global/alliances/star-alliance",
-  "events": [],
+  "events": [
+    {
+      "announced": null,
+      "audience": "all",
+      "changes": [
+        {
+          "from": {
+            "ac": true,
+            "nh": true,
+            "ua": true
+          },
+          "op": "set",
+          "path": "/members",
+          "to": {
+            "a3": true,
+            "ac": true,
+            "ai": true,
+            "av": true,
+            "az": true,
+            "br": true,
+            "ca": true,
+            "cm": true,
+            "et": true,
+            "lh": true,
+            "lo": true,
+            "lx": true,
+            "ms": true,
+            "nh": true,
+            "nz": true,
+            "os": true,
+            "ou": true,
+            "oz": true,
+            "sa": true,
+            "sn": true,
+            "sq": true,
+            "tg": true,
+            "tk": true,
+            "tp": true,
+            "ua": true,
+            "zh": true
+          }
+        },
+        {
+          "from": false,
+          "op": "set",
+          "path": "/members_complete",
+          "to": true
+        }
+      ],
+      "effective": "2026-12-03",
+      "key": "2026-12-members",
+      "note": null,
+      "sources": [
+        {
+          "accessed": "2026-12-03",
+          "archive_url": null,
+          "kind": "official-page",
+          "quote": "Aegean Airlines",
+          "type": "primary",
+          "url": "https://www.aircanada.com/content/aircanada/ca/en/aco/home/book/routes-and-partners/star-alliance-and-other-airline-partners/star-alliance.html/"
+        }
+      ]
+    }
+  ],
   "initial": {
     "effective": "2026-11-29",
     "sources": [
