@@ -1,0 +1,27 @@
+{
+  "$schema": "https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0/schema/v0/alliance.schema.json",
+  "id": "global/alliances/skyteam",
+  "events": [],
+  "initial": {
+    "effective": "2026-12-03",
+    "sources": [
+      {
+        "accessed": "2026-12-03",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": null,
+        "type": "primary",
+        "url": "https://flywith.virginatlantic.com/us/en/partner-airlines/skyteam.html"
+      }
+    ],
+    "state": {
+      "members": {
+        "vs": true
+      },
+      "members_complete": false,
+      "name": {
+        "en": "SkyTeam"
+      }
+    }
+  }
+}
