@@ -36,5 +36,35 @@
         "render": true
       }
     ]
+  },
+  "global/programs/world-of-hyatt": {
+    "name": "World of Hyatt",
+    "pages": [
+      {
+        "url": "https://upgradedpoints.com/travel/hotels/world-of-hyatt-transfer-partners/",
+        "render": false,
+        "kind": "blog"
+      }
+    ]
+  },
+  "global/programs/hilton-honors": {
+    "name": "Hilton Honors",
+    "pages": [
+      {
+        "url": "https://upgradedpoints.com/travel/hotels/hilton-honors-transfer-partners/",
+        "render": false,
+        "kind": "blog"
+      }
+    ]
+  },
+  "global/programs/ihg-one-rewards": {
+    "name": "IHG One Rewards",
+    "pages": [
+      {
+        "url": "https://upgradedpoints.com/travel/hotels/ihg-rewards-transfer-partners/",
+        "render": false,
+        "kind": "blog"
+      }
+    ]
   }
 }
