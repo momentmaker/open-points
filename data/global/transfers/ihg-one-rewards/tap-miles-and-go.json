@@ -1,0 +1,38 @@
+{
+  "$schema": "https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0/schema/v0/transfer.schema.json",
+  "id": "global/transfers/ihg-one-rewards/tap-miles-and-go",
+  "events": [],
+  "initial": {
+    "effective": "2026-12-03",
+    "sources": [
+      {
+        "accessed": "2026-12-03",
+        "archive_url": null,
+        "kind": "blog",
+        "quote": null,
+        "type": "secondary",
+        "url": "https://upgradedpoints.com/travel/hotels/ihg-rewards-transfer-partners/"
+      }
+    ],
+    "state": {
+      "annual_cap": null,
+      "block_bonus": null,
+      "fee": null,
+      "from": "global/programs/ihg-one-rewards",
+      "increment": null,
+      "minimum": 10000,
+      "ratio": {
+        "from": 5,
+        "to": 1
+      },
+      "ratio_by_card": null,
+      "requires_any_card": null,
+      "status": "active",
+      "to": "global/programs/tap-miles-and-go",
+      "transfer_time": {
+        "max_hours": 504,
+        "min_hours": 336
+      }
+    }
+  }
+}
