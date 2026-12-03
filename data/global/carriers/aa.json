@@ -1,0 +1,25 @@
+{
+  "$schema": "https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0/schema/v0/carrier.schema.json",
+  "id": "global/carriers/aa",
+  "events": [],
+  "initial": {
+    "effective": "2026-12-03",
+    "sources": [
+      {
+        "accessed": "2026-12-03",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "American Airlines AAdvantage®** 3:1",
+        "type": "primary",
+        "url": "https://www.marriott.com/loyalty/redeem/travel/points-to-miles.mi"
+      }
+    ],
+    "state": {
+      "iata": "AA",
+      "name": {
+        "en": "American Airlines"
+      },
+      "program": "global/programs/aadvantage"
+    }
+  }
+}

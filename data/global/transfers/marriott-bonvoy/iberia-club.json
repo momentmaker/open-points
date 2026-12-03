@@ -1,0 +1,35 @@
+{
+  "$schema": "https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0/schema/v0/transfer.schema.json",
+  "id": "global/transfers/marriott-bonvoy/iberia-club",
+  "events": [],
+  "initial": {
+    "effective": "2026-12-03",
+    "sources": [
+      {
+        "accessed": "2026-12-03",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "Iberia Plus 3:1",
+        "type": "primary",
+        "url": "https://www.marriott.com/loyalty/redeem/travel/points-to-miles.mi"
+      }
+    ],
+    "state": {
+      "annual_cap": null,
+      "block_bonus": null,
+      "fee": null,
+      "from": "global/programs/marriott-bonvoy",
+      "increment": null,
+      "minimum": 3000,
+      "ratio": {
+        "from": 3,
+        "to": 1
+      },
+      "ratio_by_card": null,
+      "requires_any_card": null,
+      "status": "active",
+      "to": "global/programs/iberia-club",
+      "transfer_time": null
+    }
+  }
+}

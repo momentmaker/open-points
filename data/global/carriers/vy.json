@@ -1,0 +1,25 @@
+{
+  "$schema": "https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0/schema/v0/carrier.schema.json",
+  "id": "global/carriers/vy",
+  "events": [],
+  "initial": {
+    "effective": "2026-12-03",
+    "sources": [
+      {
+        "accessed": "2026-12-03",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "Vueling Club 3:1",
+        "type": "primary",
+        "url": "https://www.marriott.com/loyalty/redeem/travel/points-to-miles.mi"
+      }
+    ],
+    "state": {
+      "iata": "VY",
+      "name": {
+        "en": "Vueling Airlines"
+      },
+      "program": "global/programs/vueling-club"
+    }
+  }
+}
