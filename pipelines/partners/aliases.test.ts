@@ -1,6 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { normalizeName, resolveCardName, resolveName } from "./aliases.js";
+import { MemoryJsonStore } from "../leads/finder.js";
+import { CachedNameProposer, normalizeName, resolveCardName, resolveName, ScriptedProposer, type Proposal } from "./aliases.js";
 
 const TABLE = { "united mileageplus": "global/programs/united-mileageplus", "aeroplan": "global/programs/aeroplan" };
 
@@ -57,4 +58,41 @@ test("a card name that matches no card or more than one is unresolved", () => {
 test("an exact name wins over a longer name that contains it", () => {
   const cards = [{ id: "us/cards/x/gold", name: "Gold Card" }, { id: "us/cards/x/business-gold", name: "Business Gold Card" }];
   assert.equal(resolveCardName("Gold Card", cards), "us/cards/x/gold");
+});
+
+const proposal = (slug: string, name = "Virgin Red", kind: Proposal["kind"] = "airline"): Proposal => ({
+  name,
+  kind,
+  slug,
+  programName: slug,
+  iata: null,
+  carrierName: null,
+});
+
+test("a repeated proposal returns the first answer without asking again", async () => {
+  const inner = new ScriptedProposer([proposal("virgin-red"), proposal("virgin-points")]);
+  const cached = new CachedNameProposer(inner, new MemoryJsonStore());
+  const first = await cached.propose("Virgin Red", "airline");
+  const second = await cached.propose("Virgin Red", "airline");
+  assert.equal(second.slug, first.slug);
+  assert.equal(inner.calls.length, 1);
+});
+
+test("proposals for different kinds or names are cached separately", async () => {
+  const inner = new ScriptedProposer([proposal("a"), proposal("b"), proposal("c")]);
+  const cached = new CachedNameProposer(inner, new MemoryJsonStore());
+  assert.equal((await cached.propose("Hyatt", "airline")).slug, "a");
+  assert.equal((await cached.propose("Hyatt", "hotel")).slug, "b");
+  assert.equal((await cached.propose("Hilton", "hotel")).slug, "c");
+  assert.equal(inner.calls.length, 3);
+});
+
+test("a name differing only in case or punctuation hits the same entry, keeping the asked name", async () => {
+  const inner = new ScriptedProposer([proposal("virgin-red"), proposal("other")]);
+  const cached = new CachedNameProposer(inner, new MemoryJsonStore());
+  await cached.propose("Virgin Red", "airline");
+  const again = await cached.propose("VIRGIN  red®", "airline");
+  assert.equal(again.slug, "virgin-red");
+  assert.equal(again.name, "VIRGIN  red®");
+  assert.equal(inner.calls.length, 1);
 });
