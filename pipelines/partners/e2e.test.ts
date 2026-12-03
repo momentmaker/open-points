@@ -40,7 +40,7 @@ test("a route with a card-specific ratio on the shipped data passes validation",
   const store = diskStore(join(root, "data"));
   const row = { partner: "Aeroplan", kind: "airline" as const, ratio_from: 1, ratio_to: 1, minimum: null, increment: null, fee: null, transfer_time: null, card_ratios: [], quote: "Aeroplan 1:1" };
   const cardRatios = [{ card: "us/cards/chase/sapphire-reserve", ratio: { from: 2, to: 1 } }];
-  const { writes, report } = buildWrites({ source: "us/programs/chase-ur", rows: [{ row, to: "global/programs/aeroplan", proposal: null, url: "https://x", sourceKind: "blog", cardRatios }], today: "2026-12-05", store });
+  const { writes, report } = buildWrites({ source: "us/programs/chase-ur", rows: [{ row, to: "global/programs/aeroplan", proposal: null, url: "https://x", sourceKind: "official-page", cardRatios }], today: "2026-12-05", store });
   assert.deepEqual(report.filled.map((f) => f.fields), [["ratio_by_card"]]);
   for (const [id, timeline] of writes) writeFileSync(join(root, "data", `${id}.json`), formatJson(timeline));
   assert.deepEqual(validate(join(root, "data")), []);

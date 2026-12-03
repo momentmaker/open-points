@@ -1,5 +1,5 @@
 import { shortQuote } from "../backfill/assemble.js";
-import type { PartnerRow } from "./extract.js";
+import type { DroppedCardRatio, PartnerRow } from "./extract.js";
 import type { CardRatio, FieldChange, PartnerReport, SourceKind } from "./records.js";
 
 const UNSTATED = "—";
@@ -31,7 +31,18 @@ function describeFee(fee: PartnerRow["fee"]): string {
   return `${fee.amount_minor} ${fee.currency} minor units per ${fee.per_points} points${cap}`;
 }
 
-export function partnersMarkdown(sourceName: string, pages: string[], report: PartnerReport, dropped: { row: PartnerRow; reason: string }[]): string {
+function cardRatioQuotes(report: PartnerReport): string[] {
+  const rows = [...report.added, ...report.changed, ...report.filled].map((entry) => entry.row);
+  return rows.flatMap((row) => row.card_ratios.map((c) => `- ${cell(row.partner)}, ${cell(c.card)}: ${cell(shortQuote(c.quote))}`));
+}
+
+export function partnersMarkdown(
+  sourceName: string,
+  pages: string[],
+  report: PartnerReport,
+  dropped: { row: PartnerRow; reason: string }[],
+  cardRatiosDropped: DroppedCardRatio[] = [],
+): string {
   const out: string[] = [`Transfer partners of ${sourceName}, read from ${pages.length === 1 ? "this page" : "these pages"}:`, "", ...pages.map((p) => `- ${p}`), ""];
   if (report.added.length > 0) {
     out.push("### Routes added", "", "| Partner on the page | Program | Ratio | Minimum | Fee | Source | Quote |", "|---|---|---|---|---|---|---|");
@@ -48,6 +59,8 @@ export function partnersMarkdown(sourceName: string, pages: string[], report: Pa
   if (report.filled.length > 0) {
     out.push("### Values filled in (unknown before; set in the initial state, not dated)", "", ...report.filled.map((f) => `- \`${f.to}\`: ${f.fields.join(", ")}`), "");
   }
+  const quotes = cardRatioQuotes(report);
+  if (quotes.length > 0) out.push("### Card ratio quotes", "", ...quotes, "");
   if (report.proposed.length > 0) {
     out.push("### Proposed new programs and carriers (merging this PR accepts them)", "", "| Name on the page | Program | Program name | Carrier |", "|---|---|---|---|");
     for (const p of report.proposed) {
@@ -63,6 +76,7 @@ export function partnersMarkdown(sourceName: string, pages: string[], report: Pa
   if (report.missing.length > 0) out.push("### Routes no longer on the page (not removed; decide by hand)", "", ...report.missing.map((m) => `- \`${m}\``), "");
   if (report.conflicts.length > 0) out.push("### Conflicts", "", ...report.conflicts.map((c) => `- ${c}`), "");
   if (dropped.length > 0) out.push("### Rows dropped", "", ...dropped.map((d) => `- ${cell(d.row.partner)}: ${d.reason}`), "");
+  if (cardRatiosDropped.length > 0) out.push("### Card ratios dropped", "", ...cardRatiosDropped.map((d) => `- ${cell(d.partner)}, ${cell(d.card)}: ${d.reason}`), "");
   if (report.unchanged.length > 0) out.push(`${report.unchanged.length} route${report.unchanged.length === 1 ? "" : "s"} unchanged.`);
   return out.join("\n");
 }

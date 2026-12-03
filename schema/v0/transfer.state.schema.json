@@ -68,6 +68,7 @@
       "anyOf": [
         {
           "type": "object",
+          "minProperties": 1,
           "propertyNames": { "$ref": "common.schema.json#/$defs/id" },
           "additionalProperties": { "$ref": "#/$defs/ratio" }
         },

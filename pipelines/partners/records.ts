@@ -2,7 +2,7 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { toWindow } from "../../src/dates.js";
 import { deepEqual } from "../../src/pointer.js";
-import { asOf, replay, type Source, type Timeline } from "../../src/replay.js";
+import { asOf, isVerified, replay, type Source, type Timeline } from "../../src/replay.js";
 import { SCHEMA_BASE } from "../../src/schema.js";
 import { eventKey, shortQuote } from "../backfill/assemble.js";
 import { normalizeName, type AliasTable, type Proposal } from "./aliases.js";
@@ -52,7 +52,7 @@ export interface FieldChange {
 export interface PartnerReport {
   added: { to: string; row: PartnerRow; sourceKind: SourceKind; cardRatios: CardRatio[] }[];
   changed: { to: string; changes: FieldChange[]; row: PartnerRow; sourceKind: SourceKind }[];
-  filled: { to: string; fields: string[] }[];
+  filled: { to: string; fields: string[]; row: PartnerRow }[];
   unchanged: string[];
   missing: string[];
   proposed: Proposal[];
@@ -97,6 +97,12 @@ function transferState(source: string, to: string, row: PartnerRow, cardRatios: 
     ratio_by_card: ratioByCard(cardRatios),
     status: "active",
   };
+}
+
+function withUnmentionedCards(stated: CardRatio[], stored: unknown, report: (card: string) => void): Record<string, CardRatio["ratio"]> | null {
+  const unmentioned = Object.entries((stored ?? {}) as Record<string, CardRatio["ratio"]>).filter(([card]) => !stated.some((c) => c.card === card));
+  for (const [card] of unmentioned) report(card);
+  return ratioByCard([...stated, ...unmentioned.map(([card, ratio]) => ({ card, ratio }))]);
 }
 
 const STATED_WHEN_GIVEN = ["ratio_by_card", "minimum", "increment", "fee", "transfer_time"];
@@ -206,6 +212,10 @@ export function buildWrites(input: { source: string; rows: ResolvedRow[]; today:
       report.conflicts.push(`${to}: stored history is dated after today; left unchanged`);
       continue;
     }
+    if (state.ratio_by_card !== null) {
+      state.ratio_by_card = withUnmentionedCards(cardRatios, current.ratio_by_card, (card) => report.conflicts.push(`${to}: card ${card} isn't on the page; its ratio was kept`));
+    }
+    const blogIntoVerified = sourceKind === "blog" && isVerified(existing.initial.sources);
     const fills: string[] = [];
     const changes: FieldChange[] = [];
     for (const field of statedFields(state)) {
@@ -213,6 +223,7 @@ export function buildWrites(input: { source: string; rows: ResolvedRow[]; today:
       if (deepEqual(stored, state[field])) continue;
       if (stored !== null) changes.push({ field, from: stored, to: state[field] });
       else if (touchedByEvent(existing, field)) report.conflicts.push(`${to}: ${field} is unknown in an earlier state; fill it by hand`);
+      else if (blogIntoVerified) report.conflicts.push(`${to}: ${field} is known only from a blog; fill it by hand`);
       else fills.push(field);
     }
     if (fills.length === 0 && changes.length === 0) {
@@ -223,7 +234,7 @@ export function buildWrites(input: { source: string; rows: ResolvedRow[]; today:
     if (fills.length > 0) {
       for (const field of fills) next.initial.state[field] = state[field];
       next.initial.sources.push(cite(resolved));
-      report.filled.push({ to, fields: fills });
+      report.filled.push({ to, fields: fills, row });
     }
     if (changes.length > 0) {
       const effective = { not_before: read, not_after: today };

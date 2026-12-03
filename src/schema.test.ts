@@ -137,6 +137,11 @@ test("a card-specific ratio is keyed by card id", () => {
   assert.notDeepEqual(validator.validateState("transfer", withCards({ "us/cards/test-bank/test-card": null })), []);
 });
 
+test("card-specific ratios list at least one card; none recorded is null", () => {
+  const state = transferState("us/programs/test-points", "global/programs/xa-miles", { ratio_by_card: {} });
+  assert.notDeepEqual(validator.validateState("transfer", state), []);
+});
+
 test("an alliance must say whether its member list is complete", () => {
   const world = smallWorld();
   delete tl(world, "global/alliances/test-alliance").initial.state.members_complete;

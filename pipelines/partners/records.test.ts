@@ -180,7 +180,7 @@ test("a stated value where the stored one is unknown is filled, not dated", () =
   const written = writes.get("us/transfers/amex-mr/aeroplan");
   assert.equal(written?.initial.state.minimum, 1000);
   assert.deepEqual(written?.events, []);
-  assert.deepEqual(report.filled, [{ to: "global/programs/aeroplan", fields: ["minimum"] }]);
+  assert.deepEqual(report.filled, [{ to: "global/programs/aeroplan", fields: ["minimum"], row: row("Aeroplan") }]);
   assert.deepEqual(report.changed, []);
 });
 
@@ -189,7 +189,7 @@ test("a stored null ratio filled by the page is a fill", () => {
   const written = writes.get("us/transfers/chase-ur/united-mileageplus");
   assert.deepEqual(written?.initial.state.ratio, { from: 1, to: 1 });
   assert.deepEqual(written?.events, []);
-  assert.deepEqual(report.filled, [{ to: "global/programs/united-mileageplus", fields: ["ratio"] }]);
+  assert.deepEqual(report.filled.map((f) => [f.to, f.fields]), [["global/programs/united-mileageplus", ["ratio"]]]);
 });
 
 test("a fill on a path an event touches is skipped and reported", () => {
@@ -302,7 +302,7 @@ test("card ratios where none were recorded are filled", () => {
   stored.initial.state.ratio_by_card = null;
   const { writes, report } = buildWrites({ source: "us/programs/amex-mr", rows: [hyattRow([{ card: SAPPHIRE_RESERVE, ratio: { from: 1, to: 1 } }])], today: TODAY, store: store([stored]) });
   assert.deepEqual(writes.get("us/transfers/amex-mr/world-of-hyatt")?.initial.state.ratio_by_card, { [SAPPHIRE_RESERVE]: { from: 1, to: 1 } });
-  assert.deepEqual(report.filled, [{ to: "global/programs/world-of-hyatt", fields: ["ratio_by_card"] }]);
+  assert.deepEqual(report.filled.map((f) => [f.to, f.fields]), [["global/programs/world-of-hyatt", ["ratio_by_card"]]]);
 });
 
 test("a changed card ratio gets a dated event", () => {
@@ -320,4 +320,48 @@ test("an added route with card ratios reports them", () => {
   const cardRatios = [{ card: SAPPHIRE_RESERVE, ratio: { from: 1, to: 1 } }];
   const { report } = buildWrites({ source: "us/programs/chase-ur", rows: [hyattRow(cardRatios)], today: TODAY, store: store([]) });
   assert.deepEqual(report.added[0].cardRatios, cardRatios);
+});
+
+const officialSource = { url: "https://bank.example/partners", archive_url: null, type: "primary" as const, kind: "official-page", accessed: "2026-11-30", quote: "Aeroplan 1:1" };
+const blogSource = { url: "https://blog.example/guide", archive_url: null, type: "secondary" as const, kind: "blog", accessed: "2026-11-30", quote: null };
+const fromBlog = (over: Partial<PartnerRow> = {}): ResolvedRow => ({ row: row("Aeroplan", over), to: "global/programs/aeroplan", proposal: null, url: "https://blog.example/guide", sourceKind: "blog", cardRatios: [] });
+
+test("a blog row doesn't fill a value in a record that has an official source", () => {
+  const stored = transfer("global/programs/aeroplan");
+  stored.initial.sources = [officialSource];
+  stored.initial.state.minimum = null;
+  const { writes, report } = buildWrites({ source: "us/programs/amex-mr", rows: [fromBlog()], today: TODAY, store: store([stored]) });
+  assert.equal(writes.size, 0);
+  assert.deepEqual(report.filled, []);
+  assert.deepEqual(report.conflicts, ["global/programs/aeroplan: minimum is known only from a blog; fill it by hand"]);
+});
+
+test("a blog row fills a value in a record whose sources are all blogs", () => {
+  const stored = transfer("global/programs/aeroplan");
+  stored.initial.sources = [blogSource];
+  stored.initial.state.minimum = null;
+  const { writes, report } = buildWrites({ source: "us/programs/amex-mr", rows: [fromBlog()], today: TODAY, store: store([stored]) });
+  assert.equal(writes.get("us/transfers/amex-mr/aeroplan")?.initial.state.minimum, 1000);
+  assert.deepEqual(report.filled, [{ to: "global/programs/aeroplan", fields: ["minimum"], row: row("Aeroplan") }]);
+});
+
+const INK = "us/cards/chase/ink-business-preferred";
+
+test("a stored card ratio the page doesn't mention is kept and reported", () => {
+  const stored = transfer("global/programs/world-of-hyatt", { from: 4, to: 3 });
+  stored.initial.state.ratio_by_card = { [INK]: { from: 1, to: 1 }, [SAPPHIRE_RESERVE]: { from: 1, to: 1 } };
+  const { writes, report } = buildWrites({ source: "us/programs/amex-mr", rows: [hyattRow([{ card: SAPPHIRE_RESERVE, ratio: { from: 1, to: 1 } }])], today: TODAY, store: store([stored]) });
+  assert.equal(writes.size, 0);
+  assert.deepEqual(report.unchanged, ["global/programs/world-of-hyatt"]);
+  assert.deepEqual(report.conflicts, [`global/programs/world-of-hyatt: card ${INK} isn't on the page; its ratio was kept`]);
+});
+
+test("a changed card ratio keeps the stored ratios of cards the page doesn't mention", () => {
+  const stored = transfer("global/programs/world-of-hyatt", { from: 4, to: 3 });
+  stored.initial.state.ratio_by_card = { [INK]: { from: 1, to: 1 }, [SAPPHIRE_RESERVE]: { from: 1, to: 1 } };
+  const { writes } = buildWrites({ source: "us/programs/amex-mr", rows: [hyattRow([{ card: SAPPHIRE_RESERVE, ratio: { from: 5, to: 4 } }])], today: TODAY, store: store([stored]) });
+  const change = writes.get("us/transfers/amex-mr/world-of-hyatt")?.events[0].changes[0] as { to: Record<string, unknown> };
+  const to = change.to;
+  assert.deepEqual(Object.keys(to), [INK, SAPPHIRE_RESERVE]);
+  assert.deepEqual(to, { [INK]: { from: 1, to: 1 }, [SAPPHIRE_RESERVE]: { from: 5, to: 4 } });
 });

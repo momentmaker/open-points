@@ -34,10 +34,16 @@ export function cardsIn(dataDir: string): Card[] {
 
 function resolveCardRatios(row: PartnerRow, cards: Card[], conflicts: string[]): CardRatio[] {
   const resolved: CardRatio[] = [];
+  const namedAs = new Map<string, string>();
   for (const cardRatio of row.card_ratios) {
     const card = resolveCardName(cardRatio.card, cards);
-    if (card) resolved.push({ card, ratio: { from: cardRatio.ratio_from, to: cardRatio.ratio_to } });
-    else conflicts.push(`${row.partner}: card '${cardRatio.card}' not found; its ratio was left out`);
+    const earlier = card && namedAs.get(card);
+    if (!card) conflicts.push(`${row.partner}: card '${cardRatio.card}' not found; its ratio was left out`);
+    else if (earlier) conflicts.push(`${row.partner}: cards '${earlier}' and '${cardRatio.card}' are both ${card}; kept the first`);
+    else {
+      namedAs.set(card, cardRatio.card);
+      resolved.push({ card, ratio: { from: cardRatio.ratio_from, to: cardRatio.ratio_to } });
+    }
   }
   return resolved;
 }

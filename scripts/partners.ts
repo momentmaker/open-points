@@ -11,7 +11,7 @@ import { Budget } from "../pipelines/extract/budget.js";
 import { DiskCache } from "../pipelines/fetch/cache.js";
 import { PoliteFetcher } from "../pipelines/fetch/http.js";
 import { ClaudeNameProposer, loadAliases, loadOverrides } from "../pipelines/partners/aliases.js";
-import { ClaudePartnerExtractor, readPartnerPage, type PartnerRow } from "../pipelines/partners/extract.js";
+import { ClaudePartnerExtractor, readPartnerPage, type DroppedCardRatio, type PartnerRow } from "../pipelines/partners/extract.js";
 import { buildWrites, diskStore, type SourceKind } from "../pipelines/partners/records.js";
 import { partnersMarkdown } from "../pipelines/partners/report.js";
 import { PlaywrightRenderer } from "../pipelines/render/playwright.js";
@@ -47,16 +47,18 @@ const dataDir = join(root, "data");
 try {
   const pending: { row: PartnerRow; url: string; sourceKind: SourceKind }[] = [];
   const dropped: { row: PartnerRow; reason: string }[] = [];
+  const cardRatiosDropped: DroppedCardRatio[] = [];
   for (const page of entry.pages) {
     const text = await pageText(page, fetcher, renderer);
     const result = await readPartnerPage(extractor, text, { programName: entry.name, url: page.url });
     dropped.push(...result.dropped);
+    cardRatiosDropped.push(...result.cardRatiosDropped);
     pending.push(...result.kept.map((row) => ({ row, url: page.url, sourceKind: page.kind ?? "official-page" })));
   }
   const { rows: resolved, conflicts: cardConflicts } = await resolveRows(pending, aliases, overrides, proposer, cardsIn(dataDir));
   const { writes, aliases: newAliases, report } = buildWrites({ source, rows: resolved, today, store: diskStore(dataDir) });
   report.conflicts.push(...cardConflicts);
-  const body = partnersMarkdown(entry.name, entry.pages.map((p) => p.url), report, dropped);
+  const body = partnersMarkdown(entry.name, entry.pages.map((p) => p.url), report, dropped, cardRatiosDropped);
   console.log(body);
   const hasNewAliases = Object.keys(newAliases).length > 0;
   if (writes.size === 0 && !hasNewAliases) {

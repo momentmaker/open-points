@@ -73,7 +73,7 @@ test("an added route shows its minimum and fee, with a dash when unstated", () =
 });
 
 test("filled values get their own section", () => {
-  const md = partnersMarkdown("X", [], { ...empty, filled: [{ to: "global/programs/a", fields: ["ratio", "minimum"] }] }, []);
+  const md = partnersMarkdown("X", [], { ...empty, filled: [{ to: "global/programs/a", fields: ["ratio", "minimum"], row }] }, []);
   assert.match(md, /### Values filled in.*\n\n- `global\/programs\/a`: ratio, minimum/);
 });
 
@@ -99,4 +99,23 @@ test("card ratios are shown next to the route's ratio and in a change", () => {
   }, []);
   assert.match(md, /`global\/programs\/hyatt` \| 4:3 \(us\/cards\/chase\/sapphire-reserve 1:1\) \|/);
   assert.match(md, /ratio_by_card null → us\/cards\/chase\/sapphire-reserve 1:1/);
+});
+
+test("the quote for each card ratio is printed", () => {
+  const card_ratios = [{ card: "Sapphire Reserve", ratio_from: 1, ratio_to: 1, quote: "Sapphire Reserve cardmembers transfer at 1:1" }];
+  const hyatt = { ...row, partner: "World of Hyatt", card_ratios };
+  for (const report of [
+    { ...empty, added: [{ to: "global/programs/hyatt", row: hyatt, sourceKind: "official-page" as const, cardRatios: [] }] },
+    { ...empty, changed: [{ to: "global/programs/hyatt", changes: [], row: hyatt, sourceKind: "official-page" as const }] },
+    { ...empty, filled: [{ to: "global/programs/hyatt", fields: ["ratio_by_card"], row: hyatt }] },
+  ]) {
+    assert.match(partnersMarkdown("X", [], report, []), /### Card ratio quotes\n\n- World of Hyatt, Sapphire Reserve: Sapphire Reserve cardmembers transfer at 1:1\n/);
+  }
+  assert.doesNotMatch(partnersMarkdown("X", [], { ...empty, added: [{ to: "global/programs/a", row, sourceKind: "official-page", cardRatios: [] }] }, []), /Card ratio quotes/);
+});
+
+test("dropped card ratios get their own section", () => {
+  const md = partnersMarkdown("X", [], empty, [], [{ partner: "World of Hyatt", card: "Sapphire Reserve", reason: "quote not found on the page" }]);
+  assert.match(md, /### Card ratios dropped\n\n- World of Hyatt, Sapphire Reserve: quote not found on the page/);
+  assert.doesNotMatch(md, /Rows dropped/);
 });

@@ -137,3 +137,9 @@ test("the card list holds each card's id and English name", () => {
   assert.ok(cards.some((c) => c.id === "us/cards/chase/sapphire-reserve" && c.name === "Chase Sapphire Reserve"));
   assert.ok(cards.every((c) => c.id.split("/")[1] === "cards"));
 });
+
+test("two card names for the same card keep the first and report the second", async () => {
+  const { rows, conflicts } = await resolveRows([{ row: withCards([cardRatio("Sapphire Reserve"), { ...cardRatio("Chase Sapphire Reserve"), ratio_from: 2 }]), url: "https://a", sourceKind: "official-page" }], { "world of hyatt": "global/programs/world-of-hyatt" }, {}, new ScriptedProposer([]), CARDS);
+  assert.deepEqual(rows[0].cardRatios, [{ card: "us/cards/chase/sapphire-reserve", ratio: { from: 1, to: 1 } }]);
+  assert.deepEqual(conflicts, ["World of Hyatt: cards 'Sapphire Reserve' and 'Chase Sapphire Reserve' are both us/cards/chase/sapphire-reserve; kept the first"]);
+});
