@@ -60,8 +60,20 @@ export function resolveCardName(name: string, cards: { id: string; name: string 
   const wanted = normalizeName(name);
   const named = cards.map((card) => ({ id: card.id, name: normalizeName(card.name) }));
   const exact = named.filter((card) => card.name === wanted);
-  const matches = exact.length > 0 ? exact : named.filter((card) => containsWords(card.name, wanted) || containsWords(wanted, card.name));
+  const contained = named.filter((card) => containsWords(card.name, wanted) || containsWords(wanted, card.name));
+  const tiers = [exact, contained, named.filter((card) => hasWordsInOrder(card.name, wanted))];
+  const matches = tiers.find((tier) => tier.length > 0) ?? [];
   return matches.length === 1 ? matches[0].id : null;
+}
+
+function hasWordsInOrder(outer: string, inner: string): boolean {
+  const words = outer.split(" ");
+  let at = 0;
+  return inner.split(" ").every((word) => {
+    const found = words.indexOf(word, at);
+    at = found + 1;
+    return found >= 0;
+  });
 }
 
 const proposalSchema = z.object({
