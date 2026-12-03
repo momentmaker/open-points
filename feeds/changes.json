@@ -5,6 +5,16 @@
   "feed_url": "https://raw.githubusercontent.com/momentmaker/open-points/main/feeds/changes.json",
   "items": [
     {
+      "id": "global/alliances/star-alliance#2026-12-members",
+      "title": "Star Alliance: /members changed",
+      "content_text": "Star Alliance: /members changed",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/global/alliances/star-alliance.json",
+      "date_published": "2026-12-03T00:00:00Z",
+      "_open_points": {
+        "verified": true
+      }
+    },
+    {
       "id": "us/cards/amex/blue-business-plus#2026-12-offers",
       "title": "The Blue Business Plus Credit Card from American Express: /offers changed",
       "content_text": "The Blue Business Plus Credit Card from American Express: /offers changed",
