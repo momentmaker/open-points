@@ -223,6 +223,7 @@ Money is always `{ "amount": <integer minor units>, "currency": "<ISO 4217>" }`,
 **transfer:** one file per route, in `<country>/transfers/<from-program>/<to-program>.json`. Routes with different card requirements get a suffix: `citi-ty/jetblue--basic.json`.
 - `from`, `to`: program ids
 - `ratio`: `{ "from": <int>, "to": <int> }`, or `null` if unknown
+- `ratio_by_card`: card id → ratio (same shape as `ratio`) for holders of that card, who get it instead of `ratio` (Chase → Hyatt is 4:3, but 1:1 for the Sapphire Reserve); `null` if none is recorded
 - `block_bonus`: `{ "every": <int>, "bonus": <int> }`, `"none"` or `null` (Marriott: 5,000 bonus miles per 60,000 points)
 - `minimum`, `increment`: integers, `"none"` or `null`
 - `fee`, one of:

@@ -14,7 +14,7 @@ const row = (partner: string, over: Partial<PartnerRow> = {}): PartnerRow => ({
 
 const transfer = (to: string, ratio = { from: 1, to: 1 }): Timeline => ({
   $schema: "x", id: transferId("us/programs/amex-mr", to),
-  initial: { effective: "2026-11-30", sources: [], state: { from: "us/programs/amex-mr", to, ratio, block_bonus: null, minimum: 1000, increment: 1000, fee: null, annual_cap: null, transfer_time: null, requires_any_card: null, status: "active" } },
+  initial: { effective: "2026-11-30", sources: [], state: { from: "us/programs/amex-mr", to, ratio, block_bonus: null, minimum: 1000, increment: 1000, fee: null, annual_cap: null, transfer_time: null, requires_any_card: null, ratio_by_card: null, status: "active" } },
   events: [],
 });
 
@@ -39,7 +39,7 @@ test("a transfer id joins the country, the source slug and the partner slug", ()
 test("a new route is written with every required field", () => {
   const { writes, report } = buildWrites({ source: "us/programs/amex-mr", rows: [{ row: row("Aeroplan"), to: "global/programs/aeroplan", proposal: null, url: "https://x/partners" }], today: TODAY, store: store([]) });
   const t = writes.get("us/transfers/amex-mr/aeroplan");
-  assert.deepEqual(t?.initial.state, { from: "us/programs/amex-mr", to: "global/programs/aeroplan", ratio: { from: 1, to: 1 }, block_bonus: null, minimum: 1000, increment: 1000, fee: null, annual_cap: null, transfer_time: null, requires_any_card: null, status: "active" });
+  assert.deepEqual(t?.initial.state, { from: "us/programs/amex-mr", to: "global/programs/aeroplan", ratio: { from: 1, to: 1 }, block_bonus: null, minimum: 1000, increment: 1000, fee: null, annual_cap: null, transfer_time: null, requires_any_card: null, ratio_by_card: null, status: "active" });
   assert.equal(t?.initial.effective, TODAY);
   assert.equal(t?.initial.sources[0].quote, "Aeroplan 1:1");
   assert.deepEqual(report.added.map((a) => a.to), ["global/programs/aeroplan"]);

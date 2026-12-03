@@ -108,6 +108,7 @@ export function transferState(from: string, to: string, overrides: Record<string
     annual_cap: "none",
     transfer_time: null,
     requires_any_card: [],
+    ratio_by_card: null,
     status: "active",
     ...overrides,
   };

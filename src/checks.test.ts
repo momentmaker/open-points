@@ -66,6 +66,18 @@ test("a reference introduced by a later event is checked too", () => {
   assert.match(messages(checkReferences(load(world))), /no such program/);
 });
 
+test("a card-specific ratio for a missing card is reported", () => {
+  const world = smallWorld();
+  tl(world, "us/transfers/test-points/xa-miles").initial.state.ratio_by_card = { "us/cards/test-bank/gone": { from: 1, to: 1 } };
+  assert.match(messages(checkReferences(load(world))), /ratio_by_card\.us\/cards\/test-bank\/gone → "us\/cards\/test-bank\/gone": no such card/);
+});
+
+test("a card-specific ratio for a card that exists passes", () => {
+  const world = smallWorld();
+  tl(world, "us/transfers/test-points/xa-miles").initial.state.ratio_by_card = { [CARD]: { from: 1, to: 1 } };
+  assert.deepEqual(checkReferences(load(world)), []);
+});
+
 test("a card whose points cannot reach an airline is out of scope", () => {
   const world = smallWorld();
   delete world["us/transfers/test-points/xa-miles"];

@@ -80,6 +80,7 @@ function transferState(source: string, to: string, row: PartnerRow): Record<stri
     annual_cap: null,
     transfer_time: row.transfer_time,
     requires_any_card: null,
+    ratio_by_card: null,
     status: "active",
   };
 }
