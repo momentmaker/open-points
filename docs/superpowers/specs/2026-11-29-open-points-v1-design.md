@@ -223,6 +223,7 @@ Money is always `{ "amount": <integer minor units>, "currency": "<ISO 4217>" }`,
 **transfer:** one file per route, in `<country>/transfers/<from-program>/<to-program>.json`. Routes with different card requirements get a suffix: `citi-ty/jetblue--basic.json`.
 - `from`, `to`: program ids
 - `ratio`: `{ "from": <int>, "to": <int> }`, or `null` if unknown
+- `ratio_by_card`: card id → ratio (same shape as `ratio`) for holders of that card, who get it instead of `ratio` (Chase → Hyatt is 4:3, but 1:1 for the Sapphire Reserve); `null` if none is recorded
 - `block_bonus`: `{ "every": <int>, "bonus": <int> }`, `"none"` or `null` (Marriott: 5,000 bonus miles per 60,000 points)
 - `minimum`, `increment`: integers, `"none"` or `null`
 - `fee`, one of:
@@ -267,7 +268,7 @@ A card is in scope if there is a path from its `program` to any program with `ty
   - secondary: `blog`, `forum`
 - `quote`: a short supporting excerpt (at most 200 characters). Allowed only on primary sources. Secondary sources are cited by URL only.
 - **Conflicting sources:** keep all of them on the event and explain the chosen value in `note`.
-- **Unverified events:** an event whose sources are all secondary is shown as unverified by every interface.
+- **Unverified events and states:** an event, or an initial state, whose sources are all secondary is shown as unverified by every interface. `build/graph.json` marks each row `verified: false` when its initial state or any event in effect on the build date is unverified.
 - **Corrections vs changes:** fixing a mistake edits the existing event, and git records the correction. A real-world change adds a new event. `CONTRIBUTING.md` explains the difference with examples.
 
 ### 4.7 Versioning

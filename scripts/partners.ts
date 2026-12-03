@@ -11,20 +11,23 @@ import { Budget } from "../pipelines/extract/budget.js";
 import { DiskCache } from "../pipelines/fetch/cache.js";
 import { PoliteFetcher } from "../pipelines/fetch/http.js";
 import { ClaudeNameProposer, loadAliases, loadOverrides } from "../pipelines/partners/aliases.js";
-import { ClaudePartnerExtractor, readPartnerPage, type PartnerRow } from "../pipelines/partners/extract.js";
-import { buildWrites, diskStore } from "../pipelines/partners/records.js";
+import { ClaudePartnerExtractor, readPartnerPage, type DroppedCardRatio, type PartnerRow } from "../pipelines/partners/extract.js";
+import { buildWrites, diskStore, type SourceKind } from "../pipelines/partners/records.js";
 import { partnersMarkdown } from "../pipelines/partners/report.js";
 import { PlaywrightRenderer } from "../pipelines/render/playwright.js";
-import { pageText, resolveRows, restoreTree, validateWrites, validationSummary } from "../pipelines/partners/steps.js";
+import { cardsIn, pageText, resolveRows, restoreTree, validateWrites, validationSummary } from "../pipelines/partners/steps.js";
 
 const root = join(import.meta.dirname, "..");
 const args = process.argv.slice(2);
 const source = args.find((a) => !a.startsWith("--"));
 const dryRun = args.includes("--dry-run");
 if (!source) throw new Error("Usage: npm run partners -- <program-id> [--dry-run]");
-const sources = JSON.parse(readFileSync(join(root, "pipelines/partners/sources.json"), "utf-8")) as Record<string, { name: string; pages: { url: string; render: boolean }[] }>;
+const sources = JSON.parse(readFileSync(join(root, "pipelines/partners/sources.json"), "utf-8")) as Record<string, { name: string; pages: { url: string; render: boolean; kind?: SourceKind }[] }>;
 const entry = sources[source];
 if (!entry || entry.pages.length === 0) throw new Error(`No partner pages listed for ${source} in pipelines/partners/sources.json`);
+for (const page of entry.pages) {
+  if (page.kind !== undefined && page.kind !== "official-page" && page.kind !== "blog") throw new Error(`${page.url}: kind must be "official-page" or "blog", not "${page.kind}"`);
+}
 const exec = promisify(execFile);
 const run: Run = async (command, commandArgs) => (await exec(command, commandArgs, { cwd: root })).stdout;
 if (!dryRun) await ensureCleanBase(run);
@@ -42,17 +45,20 @@ const renderer = new PlaywrightRenderer();
 const dataDir = join(root, "data");
 
 try {
-  const pending: { row: PartnerRow; url: string }[] = [];
+  const pending: { row: PartnerRow; url: string; sourceKind: SourceKind }[] = [];
   const dropped: { row: PartnerRow; reason: string }[] = [];
+  const cardRatiosDropped: DroppedCardRatio[] = [];
   for (const page of entry.pages) {
     const text = await pageText(page, fetcher, renderer);
     const result = await readPartnerPage(extractor, text, { programName: entry.name, url: page.url });
     dropped.push(...result.dropped);
-    pending.push(...result.kept.map((row) => ({ row, url: page.url })));
+    cardRatiosDropped.push(...result.cardRatiosDropped);
+    pending.push(...result.kept.map((row) => ({ row, url: page.url, sourceKind: page.kind ?? "official-page" })));
   }
-  const resolved = await resolveRows(pending, aliases, overrides, proposer);
+  const { rows: resolved, conflicts: cardConflicts } = await resolveRows(pending, aliases, overrides, proposer, cardsIn(dataDir));
   const { writes, aliases: newAliases, report } = buildWrites({ source, rows: resolved, today, store: diskStore(dataDir) });
-  const body = partnersMarkdown(entry.name, entry.pages.map((p) => p.url), report, dropped);
+  report.conflicts.push(...cardConflicts);
+  const body = partnersMarkdown(entry.name, entry.pages.map((p) => p.url), report, dropped, cardRatiosDropped);
   console.log(body);
   const hasNewAliases = Object.keys(newAliases).length > 0;
   if (writes.size === 0 && !hasNewAliases) {

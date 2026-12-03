@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { buildOutputs } from "./build.js";
 import { loadDataset } from "./dataset.js";
-import { event, smallWorld, tl, writeData } from "./test-fixtures.js";
+import { event, smallWorld, source, tl, writeData } from "./test-fixtures.js";
 
 const CARD = "us/cards/test-bank/test-card";
 
@@ -50,4 +50,46 @@ test("alliance members are expanded to carrier ids", () => {
 
 test("the build is deterministic", () => {
   assert.deepEqual([...build(smallWorld())], [...build(smallWorld())]);
+});
+
+const BLOG = source({ url: "https://blog.example/guide", type: "secondary", kind: "blog", quote: null });
+const XA_ROUTE = "us/transfers/test-points/xa-miles";
+const edge = (files: Map<string, string>, id: string) => readJson(files, "graph.json").transfers.find((t: { id: string }) => t.id === id);
+
+test("graph.json marks a route sourced only from a blog unverified", () => {
+  const world = smallWorld();
+  tl(world, XA_ROUTE).initial.sources = [BLOG];
+  assert.equal(edge(build(world), XA_ROUTE).verified, false);
+});
+
+test("graph.json marks a route from an official page verified", () => {
+  assert.equal(edge(build(smallWorld()), XA_ROUTE).verified, true);
+});
+
+test("a route whose change in effect is sourced only from a blog is unverified", () => {
+  const world = smallWorld();
+  tl(world, XA_ROUTE).events = [event("devalued", "2024-06-01", [{ op: "set", path: "/ratio", from: { from: 1, to: 1 }, to: { from: 2, to: 1 } }], { sources: [BLOG] })];
+  assert.equal(edge(build(world), XA_ROUTE).verified, false);
+});
+
+test("a blog-only change that isn't in effect yet leaves the route verified", () => {
+  const world = smallWorld();
+  tl(world, XA_ROUTE).events = [event("later", "2027-06-01", [{ op: "set", path: "/ratio", from: { from: 1, to: 1 }, to: { from: 2, to: 1 } }], { sources: [BLOG] })];
+  assert.equal(edge(build(world), XA_ROUTE).verified, true);
+});
+
+test("programs, carriers and alliances in graph.json say whether they are verified", () => {
+  const world = smallWorld();
+  tl(world, "global/carriers/xb").initial.sources = [BLOG];
+  const graph = readJson(build(world), "graph.json");
+  assert.equal(graph.programs.find((p: { id: string }) => p.id === "global/programs/xa-miles").verified, true);
+  assert.equal(graph.carriers.find((c: { id: string }) => c.id === "global/carriers/xb").verified, false);
+  assert.equal(graph.alliances[0].verified, true);
+});
+
+test("graph.json edges carry card-specific ratios", () => {
+  const world = smallWorld();
+  tl(world, XA_ROUTE).initial.state.ratio_by_card = { [CARD]: { from: 1, to: 2 } };
+  assert.deepEqual(edge(build(world), XA_ROUTE).ratio_by_card, { [CARD]: { from: 1, to: 2 } });
+  assert.equal(edge(build(smallWorld()), XA_ROUTE).ratio_by_card, null);
 });

@@ -1,5 +1,7 @@
 import { formatJson } from "./canonical.js";
 import { stateOf, type Dataset } from "./dataset.js";
+import { TIMELINE_KINDS } from "./kinds.js";
+import { isVerifiedAsOf, type Timeline } from "./replay.js";
 
 type State = Record<string, unknown>;
 
@@ -24,6 +26,7 @@ export function buildOutputs(dataset: Dataset, today: string): Map<string, strin
     if (!entity) continue;
     const state = stateOf(entity, { asOf: today, audience: "new" });
     if (!state) continue;
+    const verified = TIMELINE_KINDS.has(entity.kind) && isVerifiedAsOf(entity.json as Timeline, today, "new");
 
     files.set(`current/${id}.json`, formatJson({ id, as_of: today, state }));
     index.push({
@@ -34,13 +37,13 @@ export function buildOutputs(dataset: Dataset, today: string): Map<string, strin
       status: typeof state.status === "string" ? state.status : null,
     });
 
-    if (entity.kind === "program") graph.programs.push({ id, type: state.type, operator: state.operator });
-    if (entity.kind === "carrier") graph.carriers.push({ id, iata: state.iata, program: state.program });
+    if (entity.kind === "program") graph.programs.push({ id, type: state.type, operator: state.operator, verified });
+    if (entity.kind === "carrier") graph.carriers.push({ id, iata: state.iata, program: state.program, verified });
     if (entity.kind === "alliance") {
       const members = Object.keys(state.members as object)
         .sort()
         .map((slug) => `global/carriers/${slug}`);
-      graph.alliances.push({ id, members });
+      graph.alliances.push({ id, members, verified });
     }
     if (entity.kind === "transfer" && state.status === "active") {
       graph.transfers.push({
@@ -48,8 +51,10 @@ export function buildOutputs(dataset: Dataset, today: string): Map<string, strin
         from: state.from,
         to: state.to,
         ratio: state.ratio,
+        ratio_by_card: state.ratio_by_card,
         block_bonus: state.block_bonus,
         requires_any_card: state.requires_any_card,
+        verified,
       });
     }
   }

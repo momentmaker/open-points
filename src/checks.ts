@@ -65,6 +65,7 @@ function refsOf(kind: Kind, state: State): Ref[] {
       add("from", state.from, "program");
       add("to", state.to, "program");
       for (const card of Array.isArray(state.requires_any_card) ? state.requires_any_card : []) add("requires_any_card", card, "card");
+      for (const card of keysOf(state.ratio_by_card)) add(`ratio_by_card.${card}`, card, "card");
       break;
     case "carrier":
       add("program", state.program, "program");

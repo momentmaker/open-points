@@ -114,3 +114,20 @@ test("routes still lists a transfer whose ratio is unknown", () => {
   tl(world, "us/transfers/test-points/xa-miles").initial.state.ratio = null;
   assert.equal(routes(load(world), POINTS, "global/carriers/xa").length, 2);
 });
+
+const SAPPHIRE_RESERVE = "us/cards/chase/sapphire-reserve";
+const hyatt = () => hop(transferState("a", "b", { ratio: { from: 4, to: 3 }, ratio_by_card: { [SAPPHIRE_RESERVE]: { from: 1, to: 1 } } }));
+
+test("a holder of a card with its own ratio converts at that ratio", () => {
+  assert.equal(convert(4000, [hyatt()], [SAPPHIRE_RESERVE]), 4000);
+});
+
+test("anyone else converts at the route's ratio", () => {
+  assert.equal(convert(4000, [hyatt()]), 3000);
+  assert.equal(convert(4000, [hyatt()], ["us/cards/chase/sapphire-preferred"]), 3000);
+});
+
+test("a holder of several cards with their own ratios converts at the best one", () => {
+  const twoCards = hop(transferState("a", "b", { ratio: { from: 4, to: 3 }, ratio_by_card: { [SAPPHIRE_RESERVE]: { from: 1, to: 1 }, "us/cards/chase/ink-business-preferred": { from: 5, to: 4 } } }));
+  assert.equal(convert(4000, [twoCards], ["us/cards/chase/ink-business-preferred", SAPPHIRE_RESERVE]), 4000);
+});

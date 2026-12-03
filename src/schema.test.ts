@@ -122,6 +122,26 @@ test("an unknown transfer ratio is null", () => {
   assert.deepEqual(validator.validateState("transfer", state), []);
 });
 
+test("a transfer must say whether it has card-specific ratios", () => {
+  const state: Record<string, unknown> = transferState("us/programs/test-points", "global/programs/xa-miles");
+  delete state.ratio_by_card;
+  assert.notDeepEqual(validator.validateState("transfer", state), []);
+});
+
+test("a card-specific ratio is keyed by card id", () => {
+  const withCards = (ratioByCard: unknown) => transferState("us/programs/test-points", "global/programs/xa-miles", { ratio_by_card: ratioByCard });
+  assert.deepEqual(validator.validateState("transfer", withCards(null)), []);
+  assert.deepEqual(validator.validateState("transfer", withCards({ "us/cards/test-bank/test-card": { from: 1, to: 1 } })), []);
+  assert.notDeepEqual(validator.validateState("transfer", withCards({ "Test Card": { from: 1, to: 1 } })), []);
+  assert.notDeepEqual(validator.validateState("transfer", withCards({ "us/cards/test-bank/test-card": { from: 0, to: 1 } })), []);
+  assert.notDeepEqual(validator.validateState("transfer", withCards({ "us/cards/test-bank/test-card": null })), []);
+});
+
+test("card-specific ratios list at least one card; none recorded is null", () => {
+  const state = transferState("us/programs/test-points", "global/programs/xa-miles", { ratio_by_card: {} });
+  assert.notDeepEqual(validator.validateState("transfer", state), []);
+});
+
 test("an alliance must say whether its member list is complete", () => {
   const world = smallWorld();
   delete tl(world, "global/alliances/test-alliance").initial.state.members_complete;

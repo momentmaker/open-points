@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { checkRows, NotAPartnerPageError, PARTNER_SYSTEM_PROMPT, readPartnerPage, wholeRatio, type PartnerExtractor, type PartnerRow } from "./extract.js";
+import { checkRows, NotAPartnerPageError, PARTNER_SYSTEM_PROMPT, partnerRowSchema, readPartnerPage, wholeRatio, type PartnerExtractor, type PartnerRow } from "./extract.js";
 
 const PAGE = `${"Transfer your points to our airline partners. ".repeat(12)}
 Air Canada Aeroplan 1:1 Minimum transfer 1,000 points
@@ -8,7 +8,7 @@ Avios (British Airways Executive Club) 5:4
 Delta SkyMiles 1:1, fee of $0.0006 per point up to $99`;
 
 const row = (over: Partial<PartnerRow>): PartnerRow => ({
-  partner: "Air Canada Aeroplan", kind: "airline", ratio_from: 1, ratio_to: 1, minimum: 1000, increment: null, fee: null, transfer_time: null,
+  partner: "Air Canada Aeroplan", kind: "airline", ratio_from: 1, ratio_to: 1, minimum: 1000, increment: null, fee: null, transfer_time: null, card_ratios: [],
   quote: "Air Canada Aeroplan 1:1 Minimum transfer 1,000 points", ...over,
 });
 
@@ -109,4 +109,60 @@ test("a fee currency is uppercased", () => {
   const fee = { per_points: 10000, amount_minor: 600, currency: "usd", cap_minor: 9900 };
   const { kept } = checkRows([row({ partner: "Delta SkyMiles", quote: "Delta SkyMiles 1:1, fee of $0.0006 per point up to $99", fee })], PAGE);
   assert.equal(kept[0].fee?.currency, "USD");
+});
+
+const CARD_PAGE = `${"Transfer your points to our hotel partners. ".repeat(12)}
+World of Hyatt 4:3
+Sapphire Reserve cardmembers transfer to World of Hyatt at 1:1`;
+
+const hyatt = (over: Partial<PartnerRow> = {}): PartnerRow => ({
+  ...row({ partner: "World of Hyatt", kind: "hotel", ratio_from: 4, ratio_to: 3, minimum: null, quote: "World of Hyatt 4:3" }),
+  card_ratios: [{ card: "Sapphire Reserve", ratio_from: 1, ratio_to: 1, quote: "Sapphire Reserve cardmembers transfer to World of Hyatt at 1:1" }],
+  ...over,
+});
+
+test("a row the model gives without card ratios has none", () => {
+  const { card_ratios: _, ...withoutCards } = row({});
+  assert.deepEqual(partnerRowSchema.parse(withoutCards).card_ratios, []);
+});
+
+test("the prompt asks for each card's own ratio next to the general one", () => {
+  assert.match(PARTNER_SYSTEM_PROMPT, /When the page states that holders of a particular card get a different ratio for a partner, put the general ratio in ratio_from\/ratio_to and list each card's ratio in card_ratios with the card's name as written\./);
+});
+
+test("a card ratio whose quote is on the page is kept", () => {
+  const { kept, cardRatiosDropped } = checkRows([hyatt()], CARD_PAGE);
+  assert.deepEqual(kept[0].card_ratios.map((c) => [c.card, c.ratio_from, c.ratio_to]), [["Sapphire Reserve", 1, 1]]);
+  assert.deepEqual(cardRatiosDropped, []);
+});
+
+test("a card ratio whose quote isn't on the page is dropped and the row kept", () => {
+  const made = hyatt({ card_ratios: [{ card: "Sapphire Reserve", ratio_from: 1, ratio_to: 1, quote: "Reserve holders get 1:1" }] });
+  const { kept, dropped, cardRatiosDropped } = checkRows([made], CARD_PAGE);
+  assert.deepEqual(kept.map((r) => [r.partner, r.card_ratios]), [["World of Hyatt", []]]);
+  assert.deepEqual(dropped, []);
+  assert.deepEqual(cardRatiosDropped, [{ partner: "World of Hyatt", card: "Sapphire Reserve", reason: "quote not found on the page" }]);
+});
+
+test("a card ratio is written as the smallest whole numbers, or dropped if it can't be", () => {
+  const quote = "Sapphire Reserve cardmembers transfer to World of Hyatt at 1:1";
+  const { kept, cardRatiosDropped } = checkRows([hyatt({ card_ratios: [{ card: "Sapphire Reserve", ratio_from: 1000, ratio_to: 1000, quote }, { card: "Sapphire Reserve", ratio_from: 1, ratio_to: 0, quote }] })], CARD_PAGE);
+  assert.deepEqual(kept[0].card_ratios.map((c) => [c.card, c.ratio_from, c.ratio_to]), [["Sapphire Reserve", 1, 1]]);
+  assert.deepEqual(cardRatiosDropped.map((d) => d.reason), ["ratio 1:0 can't be written as whole numbers"]);
+});
+
+test("the prompt says a guide may cover several programs", () => {
+  assert.match(PARTNER_SYSTEM_PROMPT, /The page may be a third-party guide covering several programs; list only the partners of the program named in the request\./);
+});
+
+test("a card ratio whose quote names neither the card nor its ratio is dropped", () => {
+  const { kept, cardRatiosDropped } = checkRows([hyatt({ card_ratios: [{ card: "Sapphire Reserve", ratio_from: 1, ratio_to: 1, quote: "World of Hyatt 4:3" }] })], CARD_PAGE);
+  assert.deepEqual(kept[0].card_ratios, []);
+  assert.deepEqual(cardRatiosDropped, [{ partner: "World of Hyatt", card: "Sapphire Reserve", reason: "quote doesn't mention the card or the ratio" }]);
+});
+
+test("a card ratio whose quote states the ratio without naming the card is kept", () => {
+  const page = `${CARD_PAGE}\nReserve holders: 1,000 points to 1,000 Hyatt points`;
+  const { kept } = checkRows([hyatt({ card_ratios: [{ card: "Sapphire Reserve", ratio_from: 1000, ratio_to: 1000, quote: "Reserve holders: 1,000 points to 1,000 Hyatt points" }] })], page);
+  assert.deepEqual(kept[0].card_ratios.map((c) => [c.ratio_from, c.ratio_to]), [[1, 1]]);
 });

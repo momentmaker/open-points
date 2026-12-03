@@ -1,5 +1,19 @@
 {
-  "us/programs/amex-mr": { "name": "Amex Membership Rewards", "pages": [] },
-  "us/programs/chase-ur": { "name": "Chase Ultimate Rewards", "pages": [] },
-  "us/programs/capital-one-miles": { "name": "Capital One Miles", "pages": [] }
+  "us/programs/amex-mr": {
+    "name": "Amex Membership Rewards",
+    "pages": []
+  },
+  "us/programs/chase-ur": {
+    "name": "Chase Ultimate Rewards",
+    "pages": []
+  },
+  "us/programs/capital-one-miles": {
+    "name": "Capital One Miles",
+    "pages": [
+      {
+        "url": "https://www.capitalone.com/learn-grow/money-management/venture-miles-transfer-partnerships/",
+        "render": true
+      }
+    ]
+  }
 }

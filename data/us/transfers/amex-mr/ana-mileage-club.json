@@ -33,6 +33,7 @@
         "from": 1,
         "to": 1
       },
+      "ratio_by_card": null,
       "requires_any_card": null,
       "status": "active",
       "to": "global/programs/ana-mileage-club",

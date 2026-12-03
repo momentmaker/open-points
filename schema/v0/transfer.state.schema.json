@@ -3,21 +3,13 @@
   "$id": "https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0/schema/v0/transfer.state.schema.json",
   "type": "object",
   "required": [
-    "from", "to", "ratio", "block_bonus", "minimum", "increment", "fee", "annual_cap", "transfer_time", "requires_any_card", "status"
+    "from", "to", "ratio", "block_bonus", "minimum", "increment", "fee", "annual_cap", "transfer_time", "requires_any_card", "ratio_by_card", "status"
   ],
   "properties": {
     "from": { "$ref": "common.schema.json#/$defs/id" },
     "to": { "$ref": "common.schema.json#/$defs/id" },
     "ratio": {
-      "anyOf": [
-        {
-          "type": "object",
-          "required": ["from", "to"],
-          "properties": { "from": { "type": "integer", "minimum": 1 }, "to": { "type": "integer", "minimum": 1 } },
-          "additionalProperties": false
-        },
-        { "type": "null" }
-      ]
+      "anyOf": [{ "$ref": "#/$defs/ratio" }, { "type": "null" }]
     },
     "block_bonus": {
       "anyOf": [
@@ -72,10 +64,27 @@
     "requires_any_card": {
       "anyOf": [{ "type": "array", "items": { "$ref": "common.schema.json#/$defs/id" } }, { "type": "null" }]
     },
+    "ratio_by_card": {
+      "anyOf": [
+        {
+          "type": "object",
+          "minProperties": 1,
+          "propertyNames": { "$ref": "common.schema.json#/$defs/id" },
+          "additionalProperties": { "$ref": "#/$defs/ratio" }
+        },
+        { "type": "null" }
+      ]
+    },
     "status": { "enum": ["active", "ended"] }
   },
   "additionalProperties": false,
   "$defs": {
+    "ratio": {
+      "type": "object",
+      "required": ["from", "to"],
+      "properties": { "from": { "type": "integer", "minimum": 1 }, "to": { "type": "integer", "minimum": 1 } },
+      "additionalProperties": false
+    },
     "optionalCount": {
       "anyOf": [{ "type": "integer", "minimum": 1 }, { "$ref": "common.schema.json#/$defs/none" }, { "type": "null" }]
     }

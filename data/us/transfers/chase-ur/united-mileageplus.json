@@ -22,6 +22,7 @@
       "increment": 1000,
       "minimum": 1000,
       "ratio": null,
+      "ratio_by_card": null,
       "requires_any_card": null,
       "status": "active",
       "to": "global/programs/united-mileageplus",

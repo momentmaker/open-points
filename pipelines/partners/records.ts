@@ -2,7 +2,7 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { toWindow } from "../../src/dates.js";
 import { deepEqual } from "../../src/pointer.js";
-import { asOf, replay, type Source, type Timeline } from "../../src/replay.js";
+import { asOf, isVerified, replay, type Source, type Timeline } from "../../src/replay.js";
 import { SCHEMA_BASE } from "../../src/schema.js";
 import { eventKey, shortQuote } from "../backfill/assemble.js";
 import { normalizeName, type AliasTable, type Proposal } from "./aliases.js";
@@ -27,11 +27,20 @@ export function diskStore(dataDir: string): RecordStore {
   };
 }
 
+export type SourceKind = "official-page" | "blog";
+
+export interface CardRatio {
+  card: string;
+  ratio: { from: number; to: number };
+}
+
 export interface ResolvedRow {
   row: PartnerRow;
   to: string;
   proposal: Proposal | null;
   url: string;
+  sourceKind: SourceKind;
+  cardRatios: CardRatio[];
 }
 
 export interface FieldChange {
@@ -41,9 +50,9 @@ export interface FieldChange {
 }
 
 export interface PartnerReport {
-  added: { to: string; row: PartnerRow }[];
-  changed: { to: string; changes: FieldChange[]; row: PartnerRow }[];
-  filled: { to: string; fields: string[] }[];
+  added: { to: string; row: PartnerRow; sourceKind: SourceKind; cardRatios: CardRatio[] }[];
+  changed: { to: string; changes: FieldChange[]; row: PartnerRow; sourceKind: SourceKind }[];
+  filled: { to: string; fields: string[]; row: PartnerRow }[];
   unchanged: string[];
   missing: string[];
   proposed: Proposal[];
@@ -62,7 +71,12 @@ function record(kind: string, id: string, state: Record<string, unknown>, source
   return { $schema: `${SCHEMA_BASE}${kind}.schema.json`, id, initial: { effective: today, state, sources }, events: [] };
 }
 
-function transferState(source: string, to: string, row: PartnerRow): Record<string, unknown> {
+function ratioByCard(cardRatios: CardRatio[]): Record<string, { from: number; to: number }> | null {
+  if (cardRatios.length === 0) return null;
+  return Object.fromEntries([...cardRatios].sort((a, b) => (a.card < b.card ? -1 : a.card > b.card ? 1 : 0)).map((c) => [c.card, c.ratio]));
+}
+
+function transferState(source: string, to: string, row: PartnerRow, cardRatios: CardRatio[]): Record<string, unknown> {
   return {
     from: source,
     to,
@@ -80,11 +94,18 @@ function transferState(source: string, to: string, row: PartnerRow): Record<stri
     annual_cap: null,
     transfer_time: row.transfer_time,
     requires_any_card: null,
+    ratio_by_card: ratioByCard(cardRatios),
     status: "active",
   };
 }
 
-const STATED_WHEN_GIVEN = ["minimum", "increment", "fee", "transfer_time"];
+function withUnmentionedCards(stated: CardRatio[], stored: unknown, report: (card: string) => void): Record<string, CardRatio["ratio"]> | null {
+  const unmentioned = Object.entries((stored ?? {}) as Record<string, CardRatio["ratio"]>).filter(([card]) => !stated.some((c) => c.card === card));
+  for (const [card] of unmentioned) report(card);
+  return ratioByCard([...stated, ...unmentioned.map(([card, ratio]) => ({ card, ratio }))]);
+}
+
+const STATED_WHEN_GIVEN = ["ratio_by_card", "minimum", "increment", "fee", "transfer_time"];
 
 function statedFields(state: Record<string, unknown>): string[] {
   return ["ratio", ...STATED_WHEN_GIVEN.filter((field) => state[field] !== null)];
@@ -126,10 +147,13 @@ export function buildWrites(input: { source: string; rows: ResolvedRow[]; today:
   const aliases: AliasTable = {};
   const report: PartnerReport = { added: [], changed: [], filled: [], unchanged: [], missing: [], proposed: [], aliasesMatched: [], conflicts: [] };
   const seen = new Map<string, string>();
-  const cite = (row: PartnerRow, url: string): Source => ({ url, archive_url: null, type: "primary", kind: "official-page", accessed: today, quote: shortQuote(row.quote) });
+  const cite = ({ row, url, sourceKind }: ResolvedRow): Source =>
+    sourceKind === "blog"
+      ? { url, archive_url: null, type: "secondary", kind: "blog", accessed: today, quote: null }
+      : { url, archive_url: null, type: "primary", kind: "official-page", accessed: today, quote: shortQuote(row.quote) };
 
   for (const resolved of input.rows) {
-    const { row, proposal, url } = resolved;
+    const { row, proposal, sourceKind, cardRatios } = resolved;
     const carrierProgram = proposal ? programRunBy(proposal.iata, store, today) : null;
     const to = carrierProgram ?? resolved.to;
     const id = transferId(source, to);
@@ -160,7 +184,7 @@ export function buildWrites(input: { source: string; rows: ResolvedRow[]; today:
             bookable: proposal.kind === "airline" ? { default: "alliance", include: null, exclude: null } : "none",
             links: { official: null },
           },
-          [cite(row, url)],
+          [cite(resolved)],
           today,
         ),
       );
@@ -170,16 +194,16 @@ export function buildWrites(input: { source: string; rows: ResolvedRow[]; today:
         } else if (writes.has(carrierId)) {
           report.conflicts.push(`carrier ${proposal.iata} is already proposed in this run for ${writes.get(carrierId)?.initial.state.program}; did not point it at ${to}`);
         } else {
-          writes.set(carrierId, record("carrier", carrierId, { iata: proposal.iata, name: { en: proposal.carrierName ?? proposal.programName }, program: to }, [cite(row, url)], today));
+          writes.set(carrierId, record("carrier", carrierId, { iata: proposal.iata, name: { en: proposal.carrierName ?? proposal.programName }, program: to }, [cite(resolved)], today));
         }
       }
     }
 
-    const state = transferState(source, to, row);
+    const state = transferState(source, to, row, cardRatios);
     const existing = store.read(id);
     if (!existing) {
-      writes.set(id, record("transfer", id, state, [cite(row, url)], today));
-      report.added.push({ to, row });
+      writes.set(id, record("transfer", id, state, [cite(resolved)], today));
+      report.added.push({ to, row, sourceKind, cardRatios });
       continue;
     }
     const current = currentState(id, existing, today);
@@ -188,6 +212,10 @@ export function buildWrites(input: { source: string; rows: ResolvedRow[]; today:
       report.conflicts.push(`${to}: stored history is dated after today; left unchanged`);
       continue;
     }
+    if (state.ratio_by_card !== null) {
+      state.ratio_by_card = withUnmentionedCards(cardRatios, current.ratio_by_card, (card) => report.conflicts.push(`${to}: card ${card} isn't on the page; its ratio was kept`));
+    }
+    const blogIntoVerified = sourceKind === "blog" && isVerified(existing.initial.sources);
     const fills: string[] = [];
     const changes: FieldChange[] = [];
     for (const field of statedFields(state)) {
@@ -195,6 +223,7 @@ export function buildWrites(input: { source: string; rows: ResolvedRow[]; today:
       if (deepEqual(stored, state[field])) continue;
       if (stored !== null) changes.push({ field, from: stored, to: state[field] });
       else if (touchedByEvent(existing, field)) report.conflicts.push(`${to}: ${field} is unknown in an earlier state; fill it by hand`);
+      else if (blogIntoVerified) report.conflicts.push(`${to}: ${field} is known only from a blog; fill it by hand`);
       else fills.push(field);
     }
     if (fills.length === 0 && changes.length === 0) {
@@ -204,8 +233,8 @@ export function buildWrites(input: { source: string; rows: ResolvedRow[]; today:
     const next = structuredClone(existing);
     if (fills.length > 0) {
       for (const field of fills) next.initial.state[field] = state[field];
-      next.initial.sources.push(cite(row, url));
-      report.filled.push({ to, fields: fills });
+      next.initial.sources.push(cite(resolved));
+      report.filled.push({ to, fields: fills, row });
     }
     if (changes.length > 0) {
       const effective = { not_before: read, not_after: today };
@@ -215,10 +244,10 @@ export function buildWrites(input: { source: string; rows: ResolvedRow[]; today:
         effective,
         audience: "all",
         changes: changes.map((c) => ({ op: "set" as const, path: `/${c.field}`, from: c.from, to: c.to })),
-        sources: [cite(row, url)],
+        sources: [cite(resolved)],
         note: `Read from the partner page on ${today}; unchanged when last read on ${effective.not_before}.`,
       });
-      report.changed.push({ to, changes, row });
+      report.changed.push({ to, changes, row, sourceKind });
     }
     writes.set(id, next);
   }

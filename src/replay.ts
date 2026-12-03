@@ -142,6 +142,19 @@ export function findOverlaps(timeline: Timeline): Overlap[] {
   return found;
 }
 
+export function isVerified(sources: Source[]): boolean {
+  return sources.some((s) => s.type === "primary");
+}
+
+export function isVerifiedAsOf(timeline: Timeline, date: string, audience: Audience): boolean {
+  const errors: ReplayError[] = [];
+  const initial = initialWindow(timeline, errors);
+  if (!initial || !isVerified(timeline.initial.sources)) return false;
+  return placeEvents(timeline, initial.start, errors)
+    .filter(({ event, window }) => appliesTo(event, audience) && window.end <= date)
+    .every(({ event }) => isVerified(event.sources));
+}
+
 export function asOf(
   timeline: Timeline,
   date: string,

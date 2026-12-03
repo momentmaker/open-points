@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { normalizeName, resolveName } from "./aliases.js";
+import { normalizeName, resolveCardName, resolveName } from "./aliases.js";
 
 const TABLE = { "united mileageplus": "global/programs/united-mileageplus", "aeroplan": "global/programs/aeroplan" };
 
@@ -30,4 +30,31 @@ test("the shipped alias table maps plain carrier names to their programs", async
   assert.equal(resolveName("United", table), "global/programs/united-mileageplus");
   assert.equal(resolveName("Air Canada", table), "global/programs/aeroplan");
   assert.equal(resolveName("All Nippon Airways", table), "global/programs/ana-mileage-club");
+});
+
+const CARDS = [
+  { id: "us/cards/chase/sapphire-reserve", name: "Chase Sapphire Reserve®" },
+  { id: "us/cards/chase/sapphire-preferred", name: "Chase Sapphire Preferred®" },
+  { id: "us/cards/capital-one/venture-x", name: "Capital One Venture X Rewards Credit Card" },
+  { id: "us/cards/capital-one/venture-x-business", name: "Capital One Venture X Business" },
+];
+
+test("a card name matches a card with the same name", () => {
+  assert.equal(resolveCardName("chase sapphire reserve", CARDS), "us/cards/chase/sapphire-reserve");
+});
+
+test("a card name matches the one card whose name contains it, or that it contains", () => {
+  assert.equal(resolveCardName("Sapphire Reserve", CARDS), "us/cards/chase/sapphire-reserve");
+  assert.equal(resolveCardName("The Chase Sapphire Preferred® Card", CARDS), "us/cards/chase/sapphire-preferred");
+});
+
+test("a card name that matches no card or more than one is unresolved", () => {
+  assert.equal(resolveCardName("Venture X", CARDS), null);
+  assert.equal(resolveCardName("Sapphire", CARDS), null);
+  assert.equal(resolveCardName("Freedom Flex", CARDS), null);
+});
+
+test("an exact name wins over a longer name that contains it", () => {
+  const cards = [{ id: "us/cards/x/gold", name: "Gold Card" }, { id: "us/cards/x/business-gold", name: "Business Gold Card" }];
+  assert.equal(resolveCardName("Gold Card", cards), "us/cards/x/gold");
 });
