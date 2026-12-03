@@ -11,7 +11,13 @@
   },
   "us/programs/chase-ur": {
     "name": "Chase Ultimate Rewards",
-    "pages": []
+    "pages": [
+      {
+        "url": "https://awardwallet.com/credit-cards/chase-ultimate-rewards/chase-transfer-partners/",
+        "render": false,
+        "kind": "blog"
+      }
+    ]
   },
   "us/programs/capital-one-miles": {
     "name": "Capital One Miles",

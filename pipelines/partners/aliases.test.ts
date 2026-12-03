@@ -55,6 +55,17 @@ test("a card name that matches no card or more than one is unresolved", () => {
   assert.equal(resolveCardName("Freedom Flex", CARDS), null);
 });
 
+test("a short name matches the one card whose name has all its words in order", () => {
+  const cards = [
+    { id: "us/cards/chase/ink-business-preferred", name: "Ink Business Preferred" },
+    { id: "us/cards/chase/ink-business-cash", name: "Ink Business Cash" },
+    ...CARDS,
+  ];
+  assert.equal(resolveCardName("Ink Preferred", cards), "us/cards/chase/ink-business-preferred");
+  assert.equal(resolveCardName("Ink Plus", cards), null);
+  assert.equal(resolveCardName("Sapphire Reserve for Business", cards), null);
+});
+
 test("an exact name wins over a longer name that contains it", () => {
   const cards = [{ id: "us/cards/x/gold", name: "Gold Card" }, { id: "us/cards/x/business-gold", name: "Business Gold Card" }];
   assert.equal(resolveCardName("Gold Card", cards), "us/cards/x/gold");
