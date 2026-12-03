@@ -1,7 +1,9 @@
+import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { z } from "zod";
 import type { Budget } from "../extract/budget.js";
 import type { ParseClient } from "../extract/claude.js";
+import type { JsonStore } from "../leads/finder.js";
 import { askStructured, SMALL_MODEL } from "../watch/model.js";
 
 export type AliasTable = Record<string, string>;
@@ -94,6 +96,22 @@ export class ClaudeNameProposer implements NameProposer {
       iata: kind === "airline" && answer.iata ? answer.iata.toUpperCase() : null,
       carrierName: kind === "airline" ? answer.carrier_name : null,
     };
+  }
+}
+
+export class CachedNameProposer implements NameProposer {
+  constructor(
+    private readonly inner: NameProposer,
+    private readonly store: JsonStore,
+  ) {}
+
+  async propose(name: string, kind: "airline" | "hotel"): Promise<Proposal> {
+    const key = createHash("sha256").update(`${kind}\n${normalizeName(name)}`).digest("hex");
+    const saved = this.store.get(key) as Proposal | null;
+    if (saved) return { ...saved, name };
+    const proposal = await this.inner.propose(name, kind);
+    this.store.set(key, proposal);
+    return proposal;
   }
 }
 
