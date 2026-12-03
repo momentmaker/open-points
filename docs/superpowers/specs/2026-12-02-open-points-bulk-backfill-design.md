@@ -81,7 +81,7 @@ Quotes are checked against the page text the same way card quotes are. A row who
 | Record | Path | State |
 |---|---|---|
 | Airline program | `global/programs/<slug>.json` | `type: airline`, `operator: global/carriers/<iata>`, `pooling: null`, `bookable: { default: "alliance", include: null, exclude: null }`, `links.official` |
-| Hotel program | `global/programs/<slug>.json` | `type: hotel`, `operator: null`, the same `bookable` and `links` |
+| Hotel program | `global/programs/<slug>.json` | `type: hotel`, `operator: "none"`, `bookable: "none"`, the same `links` |
 | Carrier | `global/carriers/<iata>.json` | `iata`, `name`, `program` |
 | Alliance members | `global/alliances/<alliance>.json` | members keyed by lowercase IATA code, read from star-alliance.com, oneworld.com and skyteam.com; `members_complete: true` once the list is read in full |
 | Transfer route | `<country>/transfers/<from-slug>/<to-slug>.json` | all required transfer fields: `ratio`, `minimum`, `increment`, `fee`, `annual_cap: null`, `block_bonus: null`, `transfer_time`, `requires_any_card: null`, `status: active` |
