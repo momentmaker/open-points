@@ -1,4 +1,11 @@
 {
+  "air new zealand koru": {
+    "kind": "airline",
+    "slug": "air-new-zealand-airpoints",
+    "programName": "Airpoints",
+    "iata": "NZ",
+    "carrierName": "Air New Zealand"
+  },
   "cathay pacific asia miles": {
     "kind": "airline",
     "slug": "cathay-asia-miles",
