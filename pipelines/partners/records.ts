@@ -115,6 +115,15 @@ function touchedByEvent(t: Timeline, field: string): boolean {
   return t.events.some((e) => e.changes.some((c) => c.path === `/${field}` || c.path.startsWith(`/${field}/`)));
 }
 
+function laterChange(t: Timeline, field: string, today: string): string | null {
+  const starts = t.events
+    .filter((e) => e.changes.some((c) => c.path === `/${field}` || c.path.startsWith(`/${field}/`)))
+    .map((e) => toWindow(e.effective).start)
+    .filter((start) => start > today)
+    .sort();
+  return starts[0] ?? null;
+}
+
 function lastRead(t: Timeline, today: string): string {
   const windows = [t.initial.effective, ...t.events.map((e) => e.effective)].map(toWindow).filter((w) => w.start <= today);
   return windows.map((w) => w.end).sort().at(-1) as string;
@@ -221,7 +230,9 @@ export function buildWrites(input: { source: string; rows: ResolvedRow[]; today:
     for (const field of statedFields(state)) {
       const stored = current[field] ?? null;
       if (deepEqual(stored, state[field])) continue;
-      if (stored !== null) changes.push({ field, from: stored, to: state[field] });
+      const later = laterChange(existing, field, today);
+      if (later) report.conflicts.push(`${to}: ${field} already has a change recorded for ${later}; left unchanged`);
+      else if (stored !== null) changes.push({ field, from: stored, to: state[field] });
       else if (touchedByEvent(existing, field)) report.conflicts.push(`${to}: ${field} is unknown in an earlier state; fill it by hand`);
       else if (blogIntoVerified) report.conflicts.push(`${to}: ${field} is known only from a blog; fill it by hand`);
       else fills.push(field);

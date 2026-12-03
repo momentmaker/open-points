@@ -30,7 +30,7 @@ test("entities that were not known yet on the build date are left out", () => {
 
 test("the index lists kind, country, English name and status", () => {
   const entry = readJson(build(smallWorld()), "index.json").entities.find((e: { id: string }) => e.id === CARD);
-  assert.deepEqual(entry, { country: "us", id: CARD, kind: "card", name: "Test Card", status: "active" });
+  assert.deepEqual(entry, { country: "us", id: CARD, kind: "card", name: "Test Card", status: "active", verified: true });
 });
 
 test("the graph lists only transfers that are active on the build date", () => {
@@ -60,6 +60,14 @@ test("graph.json marks a route sourced only from a blog unverified", () => {
   const world = smallWorld();
   tl(world, XA_ROUTE).initial.sources = [BLOG];
   assert.equal(edge(build(world), XA_ROUTE).verified, false);
+});
+
+test("current files and the index mark a route sourced only from a blog unverified", () => {
+  const world = smallWorld();
+  tl(world, XA_ROUTE).initial.sources = [BLOG];
+  const files = build(world);
+  assert.equal(readJson(files, `current/${XA_ROUTE}.json`).verified, false);
+  assert.equal(readJson(files, "index.json").entities.find((e: { id: string }) => e.id === XA_ROUTE).verified, false);
 });
 
 test("graph.json marks a route from an official page verified", () => {

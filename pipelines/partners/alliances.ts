@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { replay, type Source, type Timeline } from "../../src/replay.js";
+import { toWindow } from "../../src/dates.js";
 import { SCHEMA_BASE } from "../../src/schema.js";
 import { shortQuote } from "../backfill/assemble.js";
 import { compactForMatch } from "../text/text.js";
@@ -47,6 +48,8 @@ export function buildAllianceWrites(input: { alliance: string; members: Member[]
   if (input.members.length === 0) throw new Error(`${alliance}: no members were read from ${pageUrl}; nothing to compare`);
   const existing = store.read(alliance);
   if (!existing) throw new Error(`${alliance} doesn't exist; add the alliance record first`);
+  const later = existing.events.map((e) => toWindow(e.effective).start).filter((start) => start > today).sort()[0];
+  if (later) throw new Error(`${alliance} has a change recorded for ${later}; update its members by hand`);
   const cite = (quote: string): Source => ({ url: pageUrl, archive_url: null, type: "primary", kind: "official-page", accessed: today, quote: shortQuote(quote) });
   const state = replay(existing, "new").state as { members: Record<string, true>; members_complete: boolean };
   const codes = [...new Set(input.members.map((m) => m.iata.toLowerCase()))].sort();
