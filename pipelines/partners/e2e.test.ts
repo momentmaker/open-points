@@ -1,11 +1,18 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { cpSync, mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
+import { cpSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { formatJson } from "../../src/canonical.js";
 import { validate } from "../../src/validate.js";
 import { buildWrites, diskStore } from "./records.js";
+
+function forgetRatio(path: string): void {
+  const route = JSON.parse(readFileSync(path, "utf-8"));
+  route.events = [];
+  route.initial.state.ratio = null;
+  writeFileSync(path, formatJson(route));
+}
 
 test("records built from a partner page pass the dataset's validation", () => {
   const root = mkdtempSync(join(tmpdir(), "partners-e2e-"));
@@ -25,6 +32,7 @@ test("records built from a partner page pass the dataset's validation", () => {
 test("a route with a filled value and a changed value on the shipped data passes validation", () => {
   const root = mkdtempSync(join(tmpdir(), "partners-e2e-"));
   cpSync(join(import.meta.dirname, "../../data"), join(root, "data"), { recursive: true });
+  forgetRatio(join(root, "data/us/transfers/chase-ur/united-mileageplus.json"));
   const store = diskStore(join(root, "data"));
   const row = { partner: "United MileagePlus", kind: "airline" as const, ratio_from: 1, ratio_to: 1, minimum: 2000, increment: null, fee: null, transfer_time: null, card_ratios: [], quote: "United MileagePlus 1:1" };
   const { writes, report } = buildWrites({ source: "us/programs/chase-ur", rows: [{ row, to: "global/programs/united-mileageplus", proposal: null, url: "https://x", sourceKind: "official-page", cardRatios: [] }], today: "2026-12-05", store });

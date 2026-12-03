@@ -185,8 +185,10 @@ test("a stated value where the stored one is unknown is filled, not dated", () =
 });
 
 test("a stored null ratio filled by the page is a fill", () => {
-  const { writes, report } = buildWrites({ source: "us/programs/chase-ur", rows: [{ row: row("United MileagePlus"), to: "global/programs/united-mileageplus", proposal: null, url: "u", sourceKind: "official-page", cardRatios: [] }], today: TODAY, store: shippedStore() });
-  const written = writes.get("us/transfers/chase-ur/united-mileageplus");
+  const stored = transfer("global/programs/united-mileageplus");
+  stored.initial.state.ratio = null;
+  const { writes, report } = buildWrites({ source: "us/programs/amex-mr", rows: [{ row: row("United MileagePlus"), to: "global/programs/united-mileageplus", proposal: null, url: "u", sourceKind: "official-page", cardRatios: [] }], today: TODAY, store: store([stored]) });
+  const written = writes.get("us/transfers/amex-mr/united-mileageplus");
   assert.deepEqual(written?.initial.state.ratio, { from: 1, to: 1 });
   assert.deepEqual(written?.events, []);
   assert.deepEqual(report.filled.map((f) => [f.to, f.fields]), [["global/programs/united-mileageplus", ["ratio"]]]);
