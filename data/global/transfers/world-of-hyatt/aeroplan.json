@@ -1,0 +1,35 @@
+{
+  "$schema": "https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0/schema/v0/transfer.schema.json",
+  "id": "global/transfers/world-of-hyatt/aeroplan",
+  "events": [],
+  "initial": {
+    "effective": "2026-12-03",
+    "sources": [
+      {
+        "accessed": "2026-12-03",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "Linked World of Hyatt members can convert World of Hyatt points to Aeroplan points at a ratio of 2 to 1, with a minimum of 5,000 World of Hyatt points at a time.",
+        "type": "primary",
+        "url": "https://www.aircanada.com/ca/en/aco/home/aeroplan/partners/hyatt.html"
+      }
+    ],
+    "state": {
+      "annual_cap": null,
+      "block_bonus": null,
+      "fee": null,
+      "from": "global/programs/world-of-hyatt",
+      "increment": null,
+      "minimum": 5000,
+      "ratio": {
+        "from": 2,
+        "to": 1
+      },
+      "ratio_by_card": null,
+      "requires_any_card": null,
+      "status": "active",
+      "to": "global/programs/aeroplan",
+      "transfer_time": null
+    }
+  }
+}
