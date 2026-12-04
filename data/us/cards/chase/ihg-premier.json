@@ -1,0 +1,1523 @@
+{
+  "$schema": "https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0/schema/v0/card.schema.json",
+  "id": "us/cards/chase/ihg-premier",
+  "events": [
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "amount": 8900,
+            "currency": "USD",
+            "first_year_waived": false,
+            "tax_included": null,
+            "waiver_condition": null
+          },
+          "op": "set",
+          "path": "/annual_fee",
+          "to": {
+            "amount": 8900,
+            "currency": "USD",
+            "first_year_waived": true,
+            "tax_included": null,
+            "waiver_condition": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2020-10-10",
+        "not_before": "2020-08-07"
+      },
+      "key": "2020-10-annual-fee",
+      "note": "First shown in the Wayback snapshot of 20201010133322; the snapshot of 20200807155634 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-04",
+          "archive_url": "https://web.archive.org/web/20201010133322/https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/premier",
+          "kind": "official-page",
+          "quote": "$0 Introductory Annual Fee for the first year, thereafter $89",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/premier"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 140000,
+                    "program": "global/programs/ihg-one-rewards",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 300000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 150000,
+                    "program": "global/programs/ihg-one-rewards",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 300000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2021-06-18",
+        "not_before": "2021-03-12"
+      },
+      "key": "2021-06-offers-public",
+      "note": "First shown in the Wayback snapshot of 20210618103933; the snapshot of 20210312183941 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-04",
+          "archive_url": "https://web.archive.org/web/20210618103933/https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/premier",
+          "kind": "official-page",
+          "quote": "150,000 Bonus Points After You Spend $3,000 On Purchases In The First 3 Months From Account Opening",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/premier"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "amount": 8900,
+            "currency": "USD",
+            "first_year_waived": true,
+            "tax_included": null,
+            "waiver_condition": null
+          },
+          "op": "set",
+          "path": "/annual_fee",
+          "to": {
+            "amount": 9900,
+            "currency": "USD",
+            "first_year_waived": false,
+            "tax_included": null,
+            "waiver_condition": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2022-05-02",
+        "not_before": "2021-11-28"
+      },
+      "key": "2022-05-annual-fee",
+      "note": "First shown in the Wayback snapshot of 20220502052734; the snapshot of 20211128205435 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-04",
+          "archive_url": "https://web.archive.org/web/20220502052734/https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/premier",
+          "kind": "official-page",
+          "quote": "$99",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/premier"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 150000,
+                    "program": "global/programs/ihg-one-rewards",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 300000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 140000,
+                    "program": "global/programs/ihg-one-rewards",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 300000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2022-05-02",
+        "not_before": "2021-11-28"
+      },
+      "key": "2022-05-offers-public",
+      "note": "First shown in the Wayback snapshot of 20220502052734; the snapshot of 20211128205435 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-04",
+          "archive_url": "https://web.archive.org/web/20220502052734/https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/premier",
+          "kind": "official-page",
+          "quote": "140,000 Bonus Points After You Spend $3,000 On Purchases In The First 3 Months From Account Opening",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/premier"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "auto_top_category": false,
+            "cap": null,
+            "cap_group": null,
+            "category": "dining",
+            "channel": "any",
+            "label": "2X points at restaurants",
+            "min_transaction": null,
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 2,
+            "rotating": false,
+            "rounding": null
+          },
+          "op": "set",
+          "path": "/earn/dining",
+          "to": {
+            "auto_top_category": false,
+            "cap": null,
+            "cap_group": null,
+            "category": "dining",
+            "channel": "any",
+            "label": "5X points on dining",
+            "min_transaction": null,
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 5,
+            "rotating": false,
+            "rounding": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2022-05-02",
+        "not_before": "2021-12-16"
+      },
+      "key": "2022-05-earn-dining",
+      "note": "First shown in the Wayback snapshot of 20220502052734; the snapshot of 20211216025434 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-04",
+          "archive_url": "https://web.archive.org/web/20220502052734/https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/premier",
+          "kind": "official-page",
+          "quote": "Earn 5X total points on travel, dining, and at gas stations.",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/premier"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "auto_top_category": false,
+            "cap": null,
+            "cap_group": null,
+            "category": "gas",
+            "channel": "any",
+            "label": "2X points at gas stations",
+            "min_transaction": null,
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 2,
+            "rotating": false,
+            "rounding": null
+          },
+          "op": "set",
+          "path": "/earn/gas",
+          "to": {
+            "auto_top_category": false,
+            "cap": null,
+            "cap_group": null,
+            "category": "gas",
+            "channel": "any",
+            "label": "5X points at gas stations",
+            "min_transaction": null,
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 5,
+            "rotating": false,
+            "rounding": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2022-05-02",
+        "not_before": "2021-12-16"
+      },
+      "key": "2022-05-earn-gas",
+      "note": "First shown in the Wayback snapshot of 20220502052734; the snapshot of 20211216025434 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-04",
+          "archive_url": "https://web.archive.org/web/20220502052734/https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/premier",
+          "kind": "official-page",
+          "quote": "Earn 5X total points on travel, dining, and at gas stations.",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/premier"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "auto_top_category": false,
+            "cap": null,
+            "cap_group": null,
+            "category": "groceries",
+            "channel": "any",
+            "label": "2X points at grocery stores",
+            "min_transaction": null,
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 2,
+            "rotating": false,
+            "rounding": null
+          },
+          "op": "remove",
+          "path": "/earn/groceries"
+        }
+      ],
+      "effective": {
+        "not_after": "2022-05-02",
+        "not_before": "2021-12-16"
+      },
+      "key": "2022-05-earn-groceries",
+      "note": "First shown in the Wayback snapshot of 20220502052734; the snapshot of 20211216025434 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-04",
+          "archive_url": "https://web.archive.org/web/20220502052734/https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/premier",
+          "kind": "official-page",
+          "quote": null,
+          "type": "primary",
+          "url": "https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/premier"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "auto_top_category": false,
+            "cap": null,
+            "cap_group": null,
+            "category": "other",
+            "channel": "any",
+            "label": "1 point per $1 on all other purchases",
+            "min_transaction": null,
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 1,
+            "rotating": false,
+            "rounding": null
+          },
+          "op": "set",
+          "path": "/earn/other",
+          "to": {
+            "auto_top_category": false,
+            "cap": null,
+            "cap_group": null,
+            "category": "other",
+            "channel": "any",
+            "label": "3X points on all other purchases",
+            "min_transaction": null,
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 3,
+            "rotating": false,
+            "rounding": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2022-05-02",
+        "not_before": "2021-12-16"
+      },
+      "key": "2022-05-earn-other",
+      "note": "First shown in the Wayback snapshot of 20220502052734; the snapshot of 20211216025434 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-04",
+          "archive_url": "https://web.archive.org/web/20220502052734/https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/premier",
+          "kind": "official-page",
+          "quote": "Earn 3X points per $1 spent on all other purchases.",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/premier"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "op": "add",
+          "path": "/earn/travel",
+          "to": {
+            "auto_top_category": false,
+            "cap": null,
+            "cap_group": null,
+            "category": "travel",
+            "channel": "any",
+            "label": "5X points on travel",
+            "min_transaction": null,
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 5,
+            "rotating": false,
+            "rounding": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2022-05-02",
+        "not_before": "2021-12-16"
+      },
+      "key": "2022-05-earn-travel",
+      "note": "First shown in the Wayback snapshot of 20220502052734; the snapshot of 20211216025434 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-04",
+          "archive_url": "https://web.archive.org/web/20220502052734/https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/premier",
+          "kind": "official-page",
+          "quote": "Earn 5X total points on travel, dining, and at gas stations.",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/premier"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "auto_top_category": false,
+            "cap": null,
+            "cap_group": null,
+            "category": "dining",
+            "channel": "any",
+            "label": "5X points on dining",
+            "min_transaction": null,
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 5,
+            "rotating": false,
+            "rounding": null
+          },
+          "op": "set",
+          "path": "/earn/dining",
+          "to": {
+            "auto_top_category": false,
+            "cap": null,
+            "cap_group": null,
+            "category": "dining",
+            "channel": "any",
+            "label": "5X points on dining",
+            "min_transaction": null,
+            "per": {
+              "amount": 100,
+              "currency": "IHG"
+            },
+            "points": 5,
+            "rotating": false,
+            "rounding": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2025-10-04",
+        "not_before": "2025-09-23"
+      },
+      "key": "2025-10-earn-dining",
+      "note": "First shown in the Wayback snapshot of 20251004235133; the snapshot of 20250923162847 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-04",
+          "archive_url": "https://web.archive.org/web/20251004235133/https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/premier",
+          "kind": "official-page",
+          "quote": "Earn 5X total points on travel, dining, and at gas stations.",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/premier"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "auto_top_category": false,
+            "cap": null,
+            "cap_group": null,
+            "category": "gas",
+            "channel": "any",
+            "label": "5X points at gas stations",
+            "min_transaction": null,
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 5,
+            "rotating": false,
+            "rounding": null
+          },
+          "op": "set",
+          "path": "/earn/gas",
+          "to": {
+            "auto_top_category": false,
+            "cap": null,
+            "cap_group": null,
+            "category": "gas",
+            "channel": "any",
+            "label": "5X points at gas stations",
+            "min_transaction": null,
+            "per": {
+              "amount": 100,
+              "currency": "IHG"
+            },
+            "points": 5,
+            "rotating": false,
+            "rounding": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2025-10-04",
+        "not_before": "2025-09-23"
+      },
+      "key": "2025-10-earn-gas",
+      "note": "First shown in the Wayback snapshot of 20251004235133; the snapshot of 20250923162847 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-04",
+          "archive_url": "https://web.archive.org/web/20251004235133/https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/premier",
+          "kind": "official-page",
+          "quote": "Earn 5X total points on travel, dining, and at gas stations.",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/premier"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "auto_top_category": false,
+            "cap": null,
+            "cap_group": null,
+            "category": "hotels",
+            "channel": "direct",
+            "label": "10X points at IHG Hotels and Resorts",
+            "min_transaction": null,
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 10,
+            "rotating": false,
+            "rounding": null
+          },
+          "op": "set",
+          "path": "/earn/hotels",
+          "to": {
+            "auto_top_category": false,
+            "cap": null,
+            "cap_group": null,
+            "category": "hotels",
+            "channel": "any",
+            "label": "10X points at hotels participating in IHG One Rewards",
+            "min_transaction": null,
+            "per": {
+              "amount": 100,
+              "currency": "IHG"
+            },
+            "points": 10,
+            "rotating": false,
+            "rounding": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2025-10-04",
+        "not_before": "2025-09-23"
+      },
+      "key": "2025-10-earn-hotels",
+      "note": "First shown in the Wayback snapshot of 20251004235133; the snapshot of 20250923162847 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-04",
+          "archive_url": "https://web.archive.org/web/20251004235133/https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/premier",
+          "kind": "official-page",
+          "quote": "You'll earn 10 points for each $1 spent on qualifying purchases made at hotels participating in IHG One Rewards.",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/premier"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "auto_top_category": false,
+            "cap": null,
+            "cap_group": null,
+            "category": "other",
+            "channel": "any",
+            "label": "3X points on all other purchases",
+            "min_transaction": null,
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 3,
+            "rotating": false,
+            "rounding": null
+          },
+          "op": "set",
+          "path": "/earn/other",
+          "to": {
+            "auto_top_category": false,
+            "cap": null,
+            "cap_group": null,
+            "category": "other",
+            "channel": "any",
+            "label": "3X points on all other purchases",
+            "min_transaction": null,
+            "per": {
+              "amount": 100,
+              "currency": "IHG"
+            },
+            "points": 3,
+            "rotating": false,
+            "rounding": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2025-10-04",
+        "not_before": "2025-09-23"
+      },
+      "key": "2025-10-earn-other",
+      "note": "First shown in the Wayback snapshot of 20251004235133; the snapshot of 20250923162847 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-04",
+          "archive_url": "https://web.archive.org/web/20251004235133/https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/premier",
+          "kind": "official-page",
+          "quote": "Earn 3X points per $1 spent on all other purchases.",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/premier"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "auto_top_category": false,
+            "cap": null,
+            "cap_group": null,
+            "category": "travel",
+            "channel": "any",
+            "label": "5X points on travel",
+            "min_transaction": null,
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 5,
+            "rotating": false,
+            "rounding": null
+          },
+          "op": "set",
+          "path": "/earn/travel",
+          "to": {
+            "auto_top_category": false,
+            "cap": null,
+            "cap_group": null,
+            "category": "travel",
+            "channel": "any",
+            "label": "5X points on travel",
+            "min_transaction": null,
+            "per": {
+              "amount": 100,
+              "currency": "IHG"
+            },
+            "points": 5,
+            "rotating": false,
+            "rounding": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2025-10-04",
+        "not_before": "2025-09-23"
+      },
+      "key": "2025-10-earn-travel",
+      "note": "First shown in the Wayback snapshot of 20251004235133; the snapshot of 20250923162847 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-04",
+          "archive_url": "https://web.archive.org/web/20251004235133/https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/premier",
+          "kind": "official-page",
+          "quote": "Earn 5X total points on travel, dining, and at gas stations.",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/premier"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "auto_top_category": false,
+            "cap": null,
+            "cap_group": null,
+            "category": "dining",
+            "channel": "any",
+            "label": "5X points on dining",
+            "min_transaction": null,
+            "per": {
+              "amount": 100,
+              "currency": "IHG"
+            },
+            "points": 5,
+            "rotating": false,
+            "rounding": null
+          },
+          "op": "set",
+          "path": "/earn/dining",
+          "to": {
+            "auto_top_category": false,
+            "cap": null,
+            "cap_group": null,
+            "category": "dining",
+            "channel": "any",
+            "label": "5X total points on dining",
+            "min_transaction": null,
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 5,
+            "rotating": false,
+            "rounding": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2026-01-14",
+        "not_before": "2026-01-07"
+      },
+      "key": "2026-01-earn-dining",
+      "note": "First shown in the Wayback snapshot of 20260114234628; the snapshot of 20260107111407 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-04",
+          "archive_url": "https://web.archive.org/web/20260114234628/https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/premier",
+          "kind": "official-page",
+          "quote": "Earn 5X total points on travel, dining, and at gas stations.",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/premier"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "auto_top_category": false,
+            "cap": null,
+            "cap_group": null,
+            "category": "gas",
+            "channel": "any",
+            "label": "5X points at gas stations",
+            "min_transaction": null,
+            "per": {
+              "amount": 100,
+              "currency": "IHG"
+            },
+            "points": 5,
+            "rotating": false,
+            "rounding": null
+          },
+          "op": "set",
+          "path": "/earn/gas",
+          "to": {
+            "auto_top_category": false,
+            "cap": null,
+            "cap_group": null,
+            "category": "gas",
+            "channel": "any",
+            "label": "5X total points at gas stations",
+            "min_transaction": null,
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 5,
+            "rotating": false,
+            "rounding": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2026-01-14",
+        "not_before": "2026-01-07"
+      },
+      "key": "2026-01-earn-gas",
+      "note": "First shown in the Wayback snapshot of 20260114234628; the snapshot of 20260107111407 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-04",
+          "archive_url": "https://web.archive.org/web/20260114234628/https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/premier",
+          "kind": "official-page",
+          "quote": "Earn 5X total points on travel, dining, and at gas stations.",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/premier"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "auto_top_category": false,
+            "cap": null,
+            "cap_group": null,
+            "category": "hotels",
+            "channel": "any",
+            "label": "10X points at hotels participating in IHG One Rewards",
+            "min_transaction": null,
+            "per": {
+              "amount": 100,
+              "currency": "IHG"
+            },
+            "points": 10,
+            "rotating": false,
+            "rounding": null
+          },
+          "op": "set",
+          "path": "/earn/hotels",
+          "to": {
+            "auto_top_category": false,
+            "cap": null,
+            "cap_group": null,
+            "category": "hotels",
+            "channel": "any",
+            "label": "10X points at hotels participating in IHG One Rewards",
+            "min_transaction": null,
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 10,
+            "rotating": false,
+            "rounding": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2026-01-14",
+        "not_before": "2026-01-07"
+      },
+      "key": "2026-01-earn-hotels",
+      "note": "First shown in the Wayback snapshot of 20260114234628; the snapshot of 20260107111407 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-04",
+          "archive_url": "https://web.archive.org/web/20260114234628/https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/premier",
+          "kind": "official-page",
+          "quote": "You'll earn 10 points for each $1 spent on qualifying purchases made at hotels participating in IHG One Rewards.",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/premier"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "auto_top_category": false,
+            "cap": null,
+            "cap_group": null,
+            "category": "other",
+            "channel": "any",
+            "label": "3X points on all other purchases",
+            "min_transaction": null,
+            "per": {
+              "amount": 100,
+              "currency": "IHG"
+            },
+            "points": 3,
+            "rotating": false,
+            "rounding": null
+          },
+          "op": "set",
+          "path": "/earn/other",
+          "to": {
+            "auto_top_category": false,
+            "cap": null,
+            "cap_group": null,
+            "category": "other",
+            "channel": "any",
+            "label": "3X points on all other purchases",
+            "min_transaction": null,
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 3,
+            "rotating": false,
+            "rounding": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2026-01-14",
+        "not_before": "2026-01-07"
+      },
+      "key": "2026-01-earn-other",
+      "note": "First shown in the Wayback snapshot of 20260114234628; the snapshot of 20260107111407 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-04",
+          "archive_url": "https://web.archive.org/web/20260114234628/https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/premier",
+          "kind": "official-page",
+          "quote": "Earn 3X points per $1 spent on all other purchases.",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/premier"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "auto_top_category": false,
+            "cap": null,
+            "cap_group": null,
+            "category": "travel",
+            "channel": "any",
+            "label": "5X points on travel",
+            "min_transaction": null,
+            "per": {
+              "amount": 100,
+              "currency": "IHG"
+            },
+            "points": 5,
+            "rotating": false,
+            "rounding": null
+          },
+          "op": "set",
+          "path": "/earn/travel",
+          "to": {
+            "auto_top_category": false,
+            "cap": null,
+            "cap_group": null,
+            "category": "travel",
+            "channel": "any",
+            "label": "5X total points on travel",
+            "min_transaction": null,
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 5,
+            "rotating": false,
+            "rounding": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2026-01-14",
+        "not_before": "2026-01-07"
+      },
+      "key": "2026-01-earn-travel",
+      "note": "First shown in the Wayback snapshot of 20260114234628; the snapshot of 20260107111407 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-04",
+          "archive_url": "https://web.archive.org/web/20260114234628/https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/premier",
+          "kind": "official-page",
+          "quote": "Earn 5X total points on travel, dining, and at gas stations.",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/premier"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "amount": 9900,
+            "currency": "USD",
+            "first_year_waived": false,
+            "tax_included": null,
+            "waiver_condition": null
+          },
+          "op": "set",
+          "path": "/annual_fee",
+          "to": {
+            "amount": 15000,
+            "currency": "USD",
+            "first_year_waived": false,
+            "tax_included": null,
+            "waiver_condition": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2026-10-11",
+        "not_before": "2026-09-07"
+      },
+      "key": "2026-10-annual-fee",
+      "note": "First shown in the Wayback snapshot of 20261011105034; the snapshot of 20260907151644 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-04",
+          "archive_url": "https://web.archive.org/web/20261011105034/https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/premier",
+          "kind": "official-page",
+          "quote": "$150",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/premier"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "op": "add",
+          "path": "/earn/car-rentals",
+          "to": {
+            "auto_top_category": false,
+            "cap": null,
+            "cap_group": null,
+            "category": "car-rentals",
+            "channel": "any",
+            "label": "5X at car rental agencies",
+            "min_transaction": null,
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 5,
+            "rotating": false,
+            "rounding": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2026-10-11",
+        "not_before": "2026-09-07"
+      },
+      "key": "2026-10-earn-car-rentals",
+      "note": "First shown in the Wayback snapshot of 20261011105034; the snapshot of 20260907151644 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-04",
+          "archive_url": "https://web.archive.org/web/20261011105034/https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/premier",
+          "kind": "official-page",
+          "quote": "Earn 5X points on flights booked directly, car rental agencies, on dining, at grocery stores or gas stations.",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/premier"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "op": "add",
+          "path": "/earn/flights",
+          "to": {
+            "auto_top_category": false,
+            "cap": null,
+            "cap_group": null,
+            "category": "flights",
+            "channel": "direct",
+            "label": "5X on flights booked directly",
+            "min_transaction": null,
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 5,
+            "rotating": false,
+            "rounding": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2026-10-11",
+        "not_before": "2026-09-07"
+      },
+      "key": "2026-10-earn-flights",
+      "note": "First shown in the Wayback snapshot of 20261011105034; the snapshot of 20260907151644 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-04",
+          "archive_url": "https://web.archive.org/web/20261011105034/https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/premier",
+          "kind": "official-page",
+          "quote": "Earn 5X points on flights booked directly, car rental agencies, on dining, at grocery stores or gas stations.",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/premier"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "op": "add",
+          "path": "/earn/groceries",
+          "to": {
+            "auto_top_category": false,
+            "cap": null,
+            "cap_group": null,
+            "category": "groceries",
+            "channel": "any",
+            "label": "5X at grocery stores",
+            "min_transaction": null,
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 5,
+            "rotating": false,
+            "rounding": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2026-10-11",
+        "not_before": "2026-09-07"
+      },
+      "key": "2026-10-earn-groceries",
+      "note": "First shown in the Wayback snapshot of 20261011105034; the snapshot of 20260907151644 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-04",
+          "archive_url": "https://web.archive.org/web/20261011105034/https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/premier",
+          "kind": "official-page",
+          "quote": "Earn 5X points on flights booked directly, car rental agencies, on dining, at grocery stores or gas stations.",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/premier"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "auto_top_category": false,
+            "cap": null,
+            "cap_group": null,
+            "category": "travel",
+            "channel": "any",
+            "label": "5X total points on travel",
+            "min_transaction": null,
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 5,
+            "rotating": false,
+            "rounding": null
+          },
+          "op": "remove",
+          "path": "/earn/travel"
+        }
+      ],
+      "effective": {
+        "not_after": "2026-10-11",
+        "not_before": "2026-09-07"
+      },
+      "key": "2026-10-earn-travel",
+      "note": "First shown in the Wayback snapshot of 20261011105034; the snapshot of 20260907151644 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-04",
+          "archive_url": "https://web.archive.org/web/20261011105034/https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/premier",
+          "kind": "official-page",
+          "quote": null,
+          "type": "primary",
+          "url": "https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/premier"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 140000,
+                    "program": "global/programs/ihg-one-rewards",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 300000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 180000,
+                    "program": "global/programs/ihg-one-rewards",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 300000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2026-10-11",
+        "not_before": "2026-09-07"
+      },
+      "key": "2026-10-offers-public",
+      "note": "First shown in the Wayback snapshot of 20261011105034; the snapshot of 20260907151644 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-04",
+          "archive_url": "https://web.archive.org/web/20261011105034/https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/premier",
+          "kind": "official-page",
+          "quote": "Earn 180,000 Bonus Points after you spend $3,000 on purchases in the first 3 months from account opening.",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/premier"
+        }
+      ]
+    }
+  ],
+  "initial": {
+    "effective": "2020-01-25",
+    "sources": [
+      {
+        "accessed": "2026-12-04",
+        "archive_url": "https://web.archive.org/web/20230114115849/https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/premier",
+        "kind": "official-page",
+        "quote": "Mastercard, the silver circles design and World Elite Mastercard are registered trademarks of Mastercard International Incorporated.",
+        "type": "primary",
+        "url": "https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/premier"
+      },
+      {
+        "accessed": "2026-12-04",
+        "archive_url": "https://web.archive.org/web/20200125033334/https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/premier",
+        "kind": "official-page",
+        "quote": "$89",
+        "type": "primary",
+        "url": "https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/premier"
+      },
+      {
+        "accessed": "2026-12-04",
+        "archive_url": "https://web.archive.org/web/20200125033334/https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/premier",
+        "kind": "official-page",
+        "quote": "You will pay no foreign transaction fees when you use your card for purchases made outside the United States.",
+        "type": "primary",
+        "url": "https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/premier"
+      },
+      {
+        "accessed": "2026-12-04",
+        "archive_url": "https://web.archive.org/web/20200125033334/https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/premier",
+        "kind": "official-page",
+        "quote": "140,000 bonus points After you spend $3,000 on purchases in the first 3 months from account opening.",
+        "type": "primary",
+        "url": "https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/premier"
+      },
+      {
+        "accessed": "2026-12-04",
+        "archive_url": "https://web.archive.org/web/20200706023609/https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/premier",
+        "kind": "official-page",
+        "quote": "Earn 2X points on purchases at gas stations, grocery stores, and restaurants.",
+        "type": "primary",
+        "url": "https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/premier"
+      },
+      {
+        "accessed": "2026-12-04",
+        "archive_url": "https://web.archive.org/web/20200706023609/https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/premier",
+        "kind": "official-page",
+        "quote": "You'll earn 10 points for each $1 spent on purchases made at InterContinental Hotels Group (IHG) properties",
+        "type": "primary",
+        "url": "https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/premier"
+      },
+      {
+        "accessed": "2026-12-04",
+        "archive_url": "https://web.archive.org/web/20200706023609/https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/premier",
+        "kind": "official-page",
+        "quote": "Earn 1 point per $1 spent on all other purchases.",
+        "type": "primary",
+        "url": "https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/premier"
+      }
+    ],
+    "state": {
+      "annual_fee": {
+        "amount": 8900,
+        "currency": "USD",
+        "first_year_waived": false,
+        "tax_included": null,
+        "waiver_condition": null
+      },
+      "benefits": null,
+      "business": "none",
+      "credits": null,
+      "earn": {
+        "dining": {
+          "auto_top_category": false,
+          "cap": null,
+          "cap_group": null,
+          "category": "dining",
+          "channel": "any",
+          "label": "2X points at restaurants",
+          "min_transaction": null,
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 2,
+          "rotating": false,
+          "rounding": null
+        },
+        "gas": {
+          "auto_top_category": false,
+          "cap": null,
+          "cap_group": null,
+          "category": "gas",
+          "channel": "any",
+          "label": "2X points at gas stations",
+          "min_transaction": null,
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 2,
+          "rotating": false,
+          "rounding": null
+        },
+        "groceries": {
+          "auto_top_category": false,
+          "cap": null,
+          "cap_group": null,
+          "category": "groceries",
+          "channel": "any",
+          "label": "2X points at grocery stores",
+          "min_transaction": null,
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 2,
+          "rotating": false,
+          "rounding": null
+        },
+        "hotels": {
+          "auto_top_category": false,
+          "cap": null,
+          "cap_group": null,
+          "category": "hotels",
+          "channel": "direct",
+          "label": "10X points at IHG Hotels and Resorts",
+          "min_transaction": null,
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 10,
+          "rotating": false,
+          "rounding": null
+        },
+        "other": {
+          "auto_top_category": false,
+          "cap": null,
+          "cap_group": null,
+          "category": "other",
+          "channel": "any",
+          "label": "1 point per $1 on all other purchases",
+          "min_transaction": null,
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 1,
+          "rotating": false,
+          "rounding": null
+        }
+      },
+      "family": "ihg",
+      "fx_fee_bps": 0,
+      "issuer": "us/issuers/chase",
+      "links": {
+        "official": "https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/premier",
+        "terms": null
+      },
+      "name": {
+        "en": "IHG One Rewards Premier Credit Card"
+      },
+      "network": "mastercard",
+      "offers": {
+        "public": {
+          "eligibility_text": null,
+          "tiers": [
+            {
+              "months": 3,
+              "rewards": [
+                {
+                  "points": 140000,
+                  "program": "global/programs/ihg-one-rewards",
+                  "type": "points"
+                }
+              ],
+              "spend": {
+                "amount": 300000,
+                "currency": "USD"
+              }
+            }
+          ],
+          "via": null
+        }
+      },
+      "predecessor": null,
+      "program": "global/programs/ihg-one-rewards",
+      "requires_local_credit_history": null,
+      "segment": "personal",
+      "status": "active"
+    }
+  }
+}
