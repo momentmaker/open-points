@@ -345,6 +345,43 @@
           "url": "https://www.americanexpress.com/us/credit-cards/card/hilton-honors-surpass/"
         }
       ]
+    },
+    {
+      "announced": null,
+      "audience": "existing",
+      "changes": [
+        {
+          "from": {
+            "amount": 9500,
+            "currency": "USD",
+            "first_year_waived": false,
+            "tax_included": null,
+            "waiver_condition": null
+          },
+          "op": "set",
+          "path": "/annual_fee",
+          "to": {
+            "amount": 15000,
+            "currency": "USD",
+            "first_year_waived": false,
+            "tax_included": null,
+            "waiver_condition": null
+          }
+        }
+      ],
+      "effective": "2024-02-01",
+      "key": "2024-02-annual-fee-existing",
+      "note": "From a lead; no primary source confirms it yet.",
+      "sources": [
+        {
+          "accessed": "2026-12-04",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://thepointsguy.com/news/hilton-honors-card-2023-changes"
+        }
+      ]
     }
   ],
   "initial": {
