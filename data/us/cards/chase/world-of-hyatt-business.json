@@ -51,10 +51,7 @@
           }
         }
       ],
-      "effective": {
-        "not_after": "2026-09-13",
-        "not_before": "2026-07-13"
-      },
+      "effective": "2026-07-16",
       "key": "2026-09-offers-public",
       "note": "First shown in the Wayback snapshot of 20260913110548; the snapshot of 20260713164125 still showed the previous value.",
       "sources": [
@@ -65,6 +62,14 @@
           "quote": "70,000 Bonus Points After You Spend $7,000 On Purchases In The First 3 Months From Account Opening",
           "type": "primary",
           "url": "https://creditcards.chase.com/business-credit-cards/world-of-hyatt/hyatt-business-card"
+        },
+        {
+          "accessed": "2026-12-04",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://www.doctorofcredit.com/chase-world-of-hyatt-business-card-70000-points-with-7000-spend/"
         }
       ]
     }
