@@ -51,10 +51,7 @@
           }
         }
       ],
-      "effective": {
-        "not_after": "2024-11-20",
-        "not_before": "2024-11-03"
-      },
+      "effective": "2024-11-14",
       "key": "2024-11-offers-public",
       "note": "First shown in the Wayback snapshot of 20241120154127; the snapshot of 20241103135517 still showed the previous value.",
       "sources": [
@@ -65,6 +62,14 @@
           "quote": "30,000 Bonus Miles After You Spend $1,000 On Purchases In The First 3 Months From Account Opening",
           "type": "primary",
           "url": "https://creditcards.chase.com/travel-credit-cards/united/united-gateway"
+        },
+        {
+          "accessed": "2026-12-04",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://www.uscreditcardguide.com/chase-united-gateway-credit-card/"
         }
       ]
     },
@@ -233,10 +238,7 @@
           }
         }
       ],
-      "effective": {
-        "not_after": "2026-10-22",
-        "not_before": "2026-09-13"
-      },
+      "effective": "2026-10-02",
       "key": "2026-10-offers-public",
       "note": "First shown in the Wayback snapshot of 20261022013832; the snapshot of 20260913110545 still showed the previous value.",
       "sources": [
@@ -247,6 +249,14 @@
           "quote": "Earn 40,000 bonus miles after you spend $1,000 on purchases in the first 3 months your account is open.",
           "type": "primary",
           "url": "https://creditcards.chase.com/travel-credit-cards/united/united-gateway"
+        },
+        {
+          "accessed": "2026-12-04",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://www.uscreditcardguide.com/chase-united-gateway-credit-card/"
         }
       ]
     }
