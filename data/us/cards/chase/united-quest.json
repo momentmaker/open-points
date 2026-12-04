@@ -51,10 +51,7 @@
           }
         }
       ],
-      "effective": {
-        "not_after": "2023-03-27",
-        "not_before": "2022-11-29"
-      },
+      "effective": "2023-01",
       "key": "2023-03-offers-public",
       "note": "First shown in the Wayback snapshot of 20230327174814; the snapshot of 20221129085423 still showed the previous value.",
       "sources": [
@@ -65,6 +62,14 @@
           "quote": "60,000 Bonus Miles After You Spend $4,000 On Purchases In The First 3 Months From Account Opening",
           "type": "primary",
           "url": "https://creditcards.chase.com/travel-credit-cards/united/united-quest"
+        },
+        {
+          "accessed": "2026-12-04",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://upgradedpoints.com/credit-cards/reviews/united-quest-card/welcome-offer-history/"
         }
       ]
     },
@@ -117,10 +122,7 @@
           }
         }
       ],
-      "effective": {
-        "not_after": "2025-05-28",
-        "not_before": "2024-10-08"
-      },
+      "effective": "2024-11",
       "key": "2025-05-offers-public",
       "note": "First shown in the Wayback snapshot of 20250528164350; the snapshot of 20241008143919 still showed the previous value.",
       "sources": [
@@ -131,46 +133,14 @@
           "quote": "70,000 Bonus Miles After You Spend $4,000 On Purchases In The First 3 Months From Account Opening",
           "type": "primary",
           "url": "https://creditcards.chase.com/travel-credit-cards/united/united-quest"
-        }
-      ]
-    },
-    {
-      "announced": null,
-      "audience": "new",
-      "changes": [
+        },
         {
-          "from": {
-            "amount": 25000,
-            "currency": "USD",
-            "first_year_waived": false,
-            "tax_included": null,
-            "waiver_condition": null
-          },
-          "op": "set",
-          "path": "/annual_fee",
-          "to": {
-            "amount": 35000,
-            "currency": "USD",
-            "first_year_waived": false,
-            "tax_included": null,
-            "waiver_condition": null
-          }
-        }
-      ],
-      "effective": {
-        "not_after": "2025-04-07",
-        "not_before": "2025-02-19"
-      },
-      "key": "2025-04-annual-fee",
-      "note": "First shown in the Wayback snapshot of 20250407093031; the snapshot of 20250219013334 still showed the previous value.",
-      "sources": [
-        {
-          "accessed": "2026-12-03",
-          "archive_url": "https://web.archive.org/web/20250407093031/https://creditcards.chase.com/travel-credit-cards/united/united-quest",
-          "kind": "official-page",
-          "quote": "$350 †",
-          "type": "primary",
-          "url": "https://creditcards.chase.com/travel-credit-cards/united/united-quest"
+          "accessed": "2026-12-04",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://www.travelsummary.com/credit-card-reviews/united-quest-card/"
         }
       ]
     },
@@ -199,10 +169,7 @@
           }
         }
       ],
-      "effective": {
-        "not_after": "2025-04-07",
-        "not_before": "2025-02-19"
-      },
+      "effective": "2025-03-24",
       "key": "2025-04-earn-hotels-portal",
       "note": "First shown in the Wayback snapshot of 20250407093031; the snapshot of 20250219013334 still showed the previous value.",
       "sources": [
@@ -213,6 +180,59 @@
           "quote": "5x miles on hotel stays when you prepay directly through Renowned Hotels and Resorts for United ® Cardmembers.",
           "type": "primary",
           "url": "https://creditcards.chase.com/travel-credit-cards/united/united-quest"
+        },
+        {
+          "accessed": "2026-12-04",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://upgradedpoints.com/news/united-airlines-personal-credit-card-changes-2025/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "amount": 25000,
+            "currency": "USD",
+            "first_year_waived": false,
+            "tax_included": null,
+            "waiver_condition": null
+          },
+          "op": "set",
+          "path": "/annual_fee",
+          "to": {
+            "amount": 35000,
+            "currency": "USD",
+            "first_year_waived": false,
+            "tax_included": null,
+            "waiver_condition": null
+          }
+        }
+      ],
+      "effective": "2025-03-24",
+      "key": "2025-04-annual-fee",
+      "note": "First shown in the Wayback snapshot of 20250407093031; the snapshot of 20250219013334 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-03",
+          "archive_url": "https://web.archive.org/web/20250407093031/https://creditcards.chase.com/travel-credit-cards/united/united-quest",
+          "kind": "official-page",
+          "quote": "$350 †",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/travel-credit-cards/united/united-quest"
+        },
+        {
+          "accessed": "2026-12-04",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://upgradedpoints.com/news/united-airlines-personal-credit-card-changes-2025/"
         }
       ]
     },
@@ -265,10 +285,7 @@
           }
         }
       ],
-      "effective": {
-        "not_after": "2026-10-27",
-        "not_before": "2026-01-13"
-      },
+      "effective": "2026-01-29",
       "key": "2026-10-offers-public",
       "note": "First shown in the Wayback snapshot of 20261027105402; the snapshot of 20260113235720 still showed the previous value.",
       "sources": [
@@ -279,6 +296,14 @@
           "quote": "Earn 500 PQP after first purchase and 80,000 bonus miles after you spend $4,000 on purchases in the first 3 months your account is open.",
           "type": "primary",
           "url": "https://creditcards.chase.com/travel-credit-cards/united/united-quest"
+        },
+        {
+          "accessed": "2026-12-04",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://www.travelsummary.com/credit-card-reviews/united-quest-card/"
         }
       ]
     },
@@ -323,10 +348,7 @@
           }
         }
       ],
-      "effective": {
-        "not_after": "2026-04-17",
-        "not_before": "2026-03-19"
-      },
+      "effective": "2026-04-02",
       "key": "2026-04-earn-flights",
       "note": "First shown in the Wayback snapshot of 20260417064618; the snapshot of 20260319190425 still showed the previous value.",
       "sources": [
@@ -337,6 +359,14 @@
           "quote": "NEW! 10x total miles on eligible United flights",
           "type": "primary",
           "url": "https://creditcards.chase.com/travel-credit-cards/united/united-quest"
+        },
+        {
+          "accessed": "2026-12-04",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://www.pointscrowd.com/blog/changes-to-the-united-mileageplus-program-starting-april-2-2026/"
         }
       ]
     }
