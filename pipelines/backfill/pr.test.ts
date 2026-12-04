@@ -41,6 +41,19 @@ test("a PR run refuses to start from a dirty tree or another branch", async () =
   await ensureCleanBase(recorder({ "git branch --show-current": "main\n" }).run);
 });
 
+const onMain = { "git branch --show-current": "main\n" };
+
+test("a PR run refuses to start from a main that differs from origin/main", async () => {
+  const { run } = recorder({ ...onMain, "git rev-parse main": "aaa\n", "git rev-parse origin/main": "bbb\n" });
+  await assert.rejects(ensureCleanBase(run), /^Error: local main is not the same as origin\/main; run git pull and retry$/);
+});
+
+test("a PR run fetches origin/main and starts when main matches it", async () => {
+  const { run, calls } = recorder({ ...onMain, "git rev-parse main": "aaa\n", "git rev-parse origin/main": "aaa\n" });
+  await ensureCleanBase(run);
+  assert.deepEqual(calls.slice(-3), ["git fetch origin main", "git rev-parse main", "git rev-parse origin/main"]);
+});
+
 test("branch names replace path separators", () => {
   assert.equal(branchFor("jp/cards/saison/amex-platinum"), "backfill/jp-cards-saison-amex-platinum");
 });

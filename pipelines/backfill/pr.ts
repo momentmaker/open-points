@@ -10,6 +10,10 @@ export async function ensureCleanBase(run: Run, base = "main"): Promise<void> {
   }
   const branch = (await run("git", ["branch", "--show-current"])).trim();
   if (branch !== base) throw new Error(`A backfill PR must start on ${base}, not ${branch || "a detached HEAD"}`);
+  await run("git", ["fetch", "origin", base]);
+  const local = (await run("git", ["rev-parse", base])).trim();
+  const remote = (await run("git", ["rev-parse", `origin/${base}`])).trim();
+  if (local !== remote) throw new Error(`local ${base} is not the same as origin/${base}; run git pull and retry`);
 }
 
 export async function openPullRequest(
