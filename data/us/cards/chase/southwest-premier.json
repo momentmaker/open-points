@@ -85,10 +85,7 @@
           }
         }
       ],
-      "effective": {
-        "not_after": "2021-10-27",
-        "not_before": "2021-10-19"
-      },
+      "effective": "2021-10-19",
       "key": "2021-10-earn-flights",
       "note": "First shown in the Wayback snapshot of 20211027071709; the snapshot of 20211019122259 still showed the previous value.",
       "sources": [
@@ -99,6 +96,14 @@
           "quote": "You'll earn 3 points for each $1 spent on purchases made directly with Southwest Airlines ® , including flight, inflight, Southwest ® gift card, and Southwest Vacations ® package purchases.",
           "type": "primary",
           "url": "https://creditcards.chase.com/travel-credit-cards/southwest/premier"
+        },
+        {
+          "accessed": "2026-12-04",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://frequentmiler.com/southwest-introduces-new-card-benefits/"
         }
       ]
     },
@@ -169,10 +174,7 @@
           }
         }
       ],
-      "effective": {
-        "not_after": "2021-10-27",
-        "not_before": "2021-10-19"
-      },
+      "effective": "2021-10-19",
       "key": "2021-10-earn-internet-cable-phone",
       "note": "First shown in the Wayback snapshot of 20211027071709; the snapshot of 20211019122259 still showed the previous value.",
       "sources": [
@@ -183,6 +185,14 @@
           "quote": "You'll earn 2 points for each $1 spent on purchases in the following rewards categories: internet, cable, and phone services; select streaming services.",
           "type": "primary",
           "url": "https://creditcards.chase.com/travel-credit-cards/southwest/premier"
+        },
+        {
+          "accessed": "2026-12-04",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://frequentmiler.com/southwest-introduces-new-card-benefits/"
         }
       ]
     },
@@ -211,10 +221,7 @@
           }
         }
       ],
-      "effective": {
-        "not_after": "2021-10-27",
-        "not_before": "2021-10-19"
-      },
+      "effective": "2021-10-19",
       "key": "2021-10-earn-streaming",
       "note": "First shown in the Wayback snapshot of 20211027071709; the snapshot of 20211019122259 still showed the previous value.",
       "sources": [
@@ -225,6 +232,14 @@
           "quote": "You'll earn 2 points for each $1 spent on purchases in the following rewards categories: internet, cable, and phone services; select streaming services.",
           "type": "primary",
           "url": "https://creditcards.chase.com/travel-credit-cards/southwest/premier"
+        },
+        {
+          "accessed": "2026-12-04",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://frequentmiler.com/southwest-introduces-new-card-benefits/"
         }
       ]
     },
@@ -253,10 +268,7 @@
           }
         }
       ],
-      "effective": {
-        "not_after": "2021-10-27",
-        "not_before": "2021-10-19"
-      },
+      "effective": "2021-10-19",
       "key": "2021-10-earn-transit",
       "note": "First shown in the Wayback snapshot of 20211027071709; the snapshot of 20211019122259 still showed the previous value.",
       "sources": [
@@ -267,6 +279,14 @@
           "quote": "You'll earn 2 points for each $1 spent on purchases in the local transit and commuting rewards category.",
           "type": "primary",
           "url": "https://creditcards.chase.com/travel-credit-cards/southwest/premier"
+        },
+        {
+          "accessed": "2026-12-04",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://frequentmiler.com/southwest-introduces-new-card-benefits/"
         }
       ]
     },
@@ -319,10 +339,7 @@
           }
         }
       ],
-      "effective": {
-        "not_after": "2022-12-04",
-        "not_before": "2022-05-21"
-      },
+      "effective": "2022-07",
       "key": "2022-12-offers-public",
       "note": "First shown in the Wayback snapshot of 20221204021732; the snapshot of 20220521053752 still showed the previous value.",
       "sources": [
@@ -333,46 +350,14 @@
           "quote": "Earn 50,000 points after you spend $1,000 on purchases in the first 3 months from account opening.",
           "type": "primary",
           "url": "https://creditcards.chase.com/travel-credit-cards/southwest/premier"
-        }
-      ]
-    },
-    {
-      "announced": null,
-      "audience": "new",
-      "changes": [
+        },
         {
-          "from": {
-            "amount": 9900,
-            "currency": "USD",
-            "first_year_waived": false,
-            "tax_included": null,
-            "waiver_condition": null
-          },
-          "op": "set",
-          "path": "/annual_fee",
-          "to": {
-            "amount": 14900,
-            "currency": "USD",
-            "first_year_waived": false,
-            "tax_included": null,
-            "waiver_condition": null
-          }
-        }
-      ],
-      "effective": {
-        "not_after": "2025-07-25",
-        "not_before": "2025-07-10"
-      },
-      "key": "2025-07-annual-fee",
-      "note": "First shown in the Wayback snapshot of 20250725051057; the snapshot of 20250710020429 still showed the previous value.",
-      "sources": [
-        {
-          "accessed": "2026-12-03",
-          "archive_url": "https://web.archive.org/web/20250725051057/https://creditcards.chase.com/travel-credit-cards/southwest/premier",
-          "kind": "official-page",
-          "quote": "$149 applied to first billing statement.",
-          "type": "primary",
-          "url": "https://creditcards.chase.com/travel-credit-cards/southwest/premier"
+          "accessed": "2026-12-04",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://thepointsguy.com/credit-cards/southwest-chase-best-welcome-offers"
         }
       ]
     },
@@ -413,102 +398,6 @@
           "archive_url": "https://web.archive.org/web/20250725051057/https://creditcards.chase.com/travel-credit-cards/southwest/premier",
           "kind": "official-page",
           "quote": null,
-          "type": "primary",
-          "url": "https://creditcards.chase.com/travel-credit-cards/southwest/premier"
-        }
-      ]
-    },
-    {
-      "announced": null,
-      "audience": "new",
-      "changes": [
-        {
-          "op": "add",
-          "path": "/earn/dining",
-          "to": {
-            "auto_top_category": false,
-            "cap": {
-              "amount": {
-                "amount": 800000,
-                "currency": "USD"
-              },
-              "period": "cardmember-year"
-            },
-            "cap_group": "cap-800000-cardmember-year",
-            "category": "dining",
-            "channel": "any",
-            "label": "2X points at restaurants",
-            "min_transaction": null,
-            "per": {
-              "amount": 100,
-              "currency": "USD"
-            },
-            "points": 2,
-            "rotating": false,
-            "rounding": null
-          }
-        }
-      ],
-      "effective": {
-        "not_after": "2025-07-25",
-        "not_before": "2025-07-10"
-      },
-      "key": "2025-07-earn-dining",
-      "note": "First shown in the Wayback snapshot of 20250725051057; the snapshot of 20250710020429 still showed the previous value.",
-      "sources": [
-        {
-          "accessed": "2026-12-03",
-          "archive_url": "https://web.archive.org/web/20250725051057/https://creditcards.chase.com/travel-credit-cards/southwest/premier",
-          "kind": "official-page",
-          "quote": "You’ll earn 2 points for each $1 of the first $8,000 spent each account anniversary year on combined purchases in the following rewards categories: grocery stores and dining at restaurants.",
-          "type": "primary",
-          "url": "https://creditcards.chase.com/travel-credit-cards/southwest/premier"
-        }
-      ]
-    },
-    {
-      "announced": null,
-      "audience": "new",
-      "changes": [
-        {
-          "op": "add",
-          "path": "/earn/groceries",
-          "to": {
-            "auto_top_category": false,
-            "cap": {
-              "amount": {
-                "amount": 800000,
-                "currency": "USD"
-              },
-              "period": "cardmember-year"
-            },
-            "cap_group": "cap-800000-cardmember-year",
-            "category": "groceries",
-            "channel": "any",
-            "label": "2X points at grocery stores",
-            "min_transaction": null,
-            "per": {
-              "amount": 100,
-              "currency": "USD"
-            },
-            "points": 2,
-            "rotating": false,
-            "rounding": null
-          }
-        }
-      ],
-      "effective": {
-        "not_after": "2025-07-25",
-        "not_before": "2025-07-10"
-      },
-      "key": "2025-07-earn-groceries",
-      "note": "First shown in the Wayback snapshot of 20250725051057; the snapshot of 20250710020429 still showed the previous value.",
-      "sources": [
-        {
-          "accessed": "2026-12-03",
-          "archive_url": "https://web.archive.org/web/20250725051057/https://creditcards.chase.com/travel-credit-cards/southwest/premier",
-          "kind": "official-page",
-          "quote": "You’ll earn 2 points for each $1 of the first $8,000 spent each account anniversary year on combined purchases in the following rewards categories: grocery stores and dining at restaurants.",
           "type": "primary",
           "url": "https://creditcards.chase.com/travel-credit-cards/southwest/premier"
         }
@@ -679,6 +568,157 @@
           "quote": null,
           "type": "primary",
           "url": "https://creditcards.chase.com/travel-credit-cards/southwest/premier"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "op": "add",
+          "path": "/earn/groceries",
+          "to": {
+            "auto_top_category": false,
+            "cap": {
+              "amount": {
+                "amount": 800000,
+                "currency": "USD"
+              },
+              "period": "cardmember-year"
+            },
+            "cap_group": "cap-800000-cardmember-year",
+            "category": "groceries",
+            "channel": "any",
+            "label": "2X points at grocery stores",
+            "min_transaction": null,
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 2,
+            "rotating": false,
+            "rounding": null
+          }
+        }
+      ],
+      "effective": "2025-07-24",
+      "key": "2025-07-earn-groceries",
+      "note": "First shown in the Wayback snapshot of 20250725051057; the snapshot of 20250710020429 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-03",
+          "archive_url": "https://web.archive.org/web/20250725051057/https://creditcards.chase.com/travel-credit-cards/southwest/premier",
+          "kind": "official-page",
+          "quote": "You’ll earn 2 points for each $1 of the first $8,000 spent each account anniversary year on combined purchases in the following rewards categories: grocery stores and dining at restaurants.",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/travel-credit-cards/southwest/premier"
+        },
+        {
+          "accessed": "2026-12-04",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://media.chase.com/news/chase-southwest-introduce-new-card-benefits"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "op": "add",
+          "path": "/earn/dining",
+          "to": {
+            "auto_top_category": false,
+            "cap": {
+              "amount": {
+                "amount": 800000,
+                "currency": "USD"
+              },
+              "period": "cardmember-year"
+            },
+            "cap_group": "cap-800000-cardmember-year",
+            "category": "dining",
+            "channel": "any",
+            "label": "2X points at restaurants",
+            "min_transaction": null,
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 2,
+            "rotating": false,
+            "rounding": null
+          }
+        }
+      ],
+      "effective": "2025-07-24",
+      "key": "2025-07-earn-dining",
+      "note": "First shown in the Wayback snapshot of 20250725051057; the snapshot of 20250710020429 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-03",
+          "archive_url": "https://web.archive.org/web/20250725051057/https://creditcards.chase.com/travel-credit-cards/southwest/premier",
+          "kind": "official-page",
+          "quote": "You’ll earn 2 points for each $1 of the first $8,000 spent each account anniversary year on combined purchases in the following rewards categories: grocery stores and dining at restaurants.",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/travel-credit-cards/southwest/premier"
+        },
+        {
+          "accessed": "2026-12-04",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://media.chase.com/news/chase-southwest-introduce-new-card-benefits"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "amount": 9900,
+            "currency": "USD",
+            "first_year_waived": false,
+            "tax_included": null,
+            "waiver_condition": null
+          },
+          "op": "set",
+          "path": "/annual_fee",
+          "to": {
+            "amount": 14900,
+            "currency": "USD",
+            "first_year_waived": false,
+            "tax_included": null,
+            "waiver_condition": null
+          }
+        }
+      ],
+      "effective": "2025-07-24",
+      "key": "2025-07-annual-fee",
+      "note": "First shown in the Wayback snapshot of 20250725051057; the snapshot of 20250710020429 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-03",
+          "archive_url": "https://web.archive.org/web/20250725051057/https://creditcards.chase.com/travel-credit-cards/southwest/premier",
+          "kind": "official-page",
+          "quote": "$149 applied to first billing statement.",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/travel-credit-cards/southwest/premier"
+        },
+        {
+          "accessed": "2026-12-04",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://media.chase.com/news/chase-southwest-introduce-new-card-benefits"
         }
       ]
     },
