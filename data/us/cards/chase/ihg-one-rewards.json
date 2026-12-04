@@ -51,10 +51,7 @@
           }
         }
       ],
-      "effective": {
-        "not_after": "2024-07-16",
-        "not_before": "2024-04-23"
-      },
+      "effective": "2024-07-11",
       "key": "2024-07-offers-public",
       "note": "First shown in the Wayback snapshot of 20240716132342; the snapshot of 20240423151236 still showed the previous value.",
       "sources": [
@@ -65,6 +62,14 @@
           "quote": "100,000 Bonus Points After You Spend $2,000 On Purchases In The First 3 Months From Account Opening",
           "type": "primary",
           "url": "https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/traveler"
+        },
+        {
+          "accessed": "2026-12-04",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://www.uscreditcardguide.com/chase-ihg-traveler-credit-card/"
         }
       ]
     },
@@ -117,10 +122,7 @@
           }
         }
       ],
-      "effective": {
-        "not_after": "2025-01-03",
-        "not_before": "2024-11-02"
-      },
+      "effective": "2024-11-22",
       "key": "2025-01-offers-public",
       "note": "First shown in the Wayback snapshot of 20250103102227; the snapshot of 20241102024752 still showed the previous value.",
       "sources": [
@@ -131,48 +133,14 @@
           "quote": "Earn 80,000 Bonus Points After you spend $2,000 on purchases in the first 3 months from account opening.",
           "type": "primary",
           "url": "https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/traveler"
-        }
-      ]
-    },
-    {
-      "announced": null,
-      "audience": "new",
-      "changes": [
-        {
-          "op": "add",
-          "path": "/earn/groceries",
-          "to": {
-            "auto_top_category": false,
-            "cap": null,
-            "cap_group": null,
-            "category": "groceries",
-            "channel": "any",
-            "label": "3X points at grocery stores",
-            "min_transaction": null,
-            "per": {
-              "amount": 100,
-              "currency": "USD"
-            },
-            "points": 3,
-            "rotating": false,
-            "rounding": null
-          }
-        }
-      ],
-      "effective": {
-        "not_after": "2026-10-04",
-        "not_before": "2026-09-07"
-      },
-      "key": "2026-10-earn-groceries",
-      "note": "First shown in the Wayback snapshot of 20261004074554; the snapshot of 20260907151644 still showed the previous value.",
-      "sources": [
+        },
         {
           "accessed": "2026-12-04",
-          "archive_url": "https://web.archive.org/web/20261004074554/https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/one-rewards",
-          "kind": "official-page",
-          "quote": "NEW! Earn 3X points at grocery stores.",
-          "type": "primary",
-          "url": "https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/one-rewards"
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://www.uscreditcardguide.com/chase-ihg-traveler-credit-card/"
         }
       ]
     },
@@ -309,10 +277,7 @@
           }
         }
       ],
-      "effective": {
-        "not_after": "2026-10-04",
-        "not_before": "2026-09-07"
-      },
+      "effective": "2026-10-01",
       "key": "2026-10-offers-public",
       "note": "First shown in the Wayback snapshot of 20261004074554; the snapshot of 20260907151644 still showed the previous value.",
       "sources": [
@@ -323,6 +288,61 @@
           "quote": "Earn 125,000 Bonus Points after you spend $2,000 on purchases in the first 3 months from account opening.",
           "type": "primary",
           "url": "https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/one-rewards"
+        },
+        {
+          "accessed": "2026-12-04",
+          "archive_url": null,
+          "kind": "press-release",
+          "quote": "New IHG One Rewards Credit Cardmembers can earn 125,000 bonus points after spending $2,000 on purchases in the first 3 months from account opening.",
+          "type": "primary",
+          "url": "https://www.ihgplc.com/en/news-and-media/news-releases/2026/chase-introduces-new-ihg-one-rewards-premier-select-credit-card-and-portfolio"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "op": "add",
+          "path": "/earn/groceries",
+          "to": {
+            "auto_top_category": false,
+            "cap": null,
+            "cap_group": null,
+            "category": "groceries",
+            "channel": "any",
+            "label": "3X points at grocery stores",
+            "min_transaction": null,
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 3,
+            "rotating": false,
+            "rounding": null
+          }
+        }
+      ],
+      "effective": "2026-10-01",
+      "key": "2026-10-earn-groceries",
+      "note": "First shown in the Wayback snapshot of 20261004074554; the snapshot of 20260907151644 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-04",
+          "archive_url": "https://web.archive.org/web/20261004074554/https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/one-rewards",
+          "kind": "official-page",
+          "quote": "NEW! Earn 3X points at grocery stores.",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/one-rewards"
+        },
+        {
+          "accessed": "2026-12-04",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://frequentmiler.com/all-the-existing-ihg-credit-cards-have-been-refreshed-here-are-the-changes/"
         }
       ]
     }
