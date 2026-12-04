@@ -51,10 +51,7 @@
           }
         }
       ],
-      "effective": {
-        "not_after": "2022-06-17",
-        "not_before": "2022-05-28"
-      },
+      "effective": "2022-06-02",
       "key": "2022-06-offers-public",
       "note": "First shown in the Wayback snapshot of 20220617070851; the snapshot of 20220528190515 still showed the previous value.",
       "sources": [
@@ -65,6 +62,14 @@
           "quote": "60,000 Bonus Points after you spend $2,000 on purchases in your first 3 months from account opening.",
           "type": "primary",
           "url": "https://creditcards.chase.com/travel-credit-cards/marriott-bonvoy/bold"
+        },
+        {
+          "accessed": "2026-12-04",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://www.uscreditcardguide.com/chase-marriott-bonvoy-bold-credit-card/"
         }
       ]
     },
