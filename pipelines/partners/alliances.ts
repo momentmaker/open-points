@@ -25,6 +25,7 @@ export function checkMembers(members: Member[], pageText: string): { kept: Membe
   const dropped: { member: Member; reason: string }[] = [];
   for (const member of members) {
     if (!/^[A-Za-z0-9]{2}$/.test(member.iata)) dropped.push({ member, reason: "IATA code isn't two letters or digits" });
+    else if (member.quote.trim() === "") dropped.push({ member, reason: "empty quote" });
     else if (!page.includes(compactForMatch(member.quote))) dropped.push({ member, reason: "quote not on the page" });
     else kept.push(member);
   }

@@ -61,3 +61,9 @@ test("an alliance with a member change recorded for a later date stops with a cl
   later.events.push({ key: "2027-03-members", announced: null, effective: "2027-03-01", audience: "all", changes: [{ op: "set", path: "/members", from: { ac: true, nh: true, ua: true }, to: { ac: true, nh: true, ua: true, ha: true } }], sources: [], note: null });
   assert.throws(() => buildAllianceWrites(input([later])), /global\/alliances\/star-alliance has a change recorded for 2027-03-01; update its members by hand/);
 });
+
+test("a member with an empty quote is dropped", () => {
+  const { kept, dropped } = checkMembers([{ airline: "Ghost Air", iata: "GA", quote: "  " }, m("Air Canada", "AC")], "Our members: Air Canada");
+  assert.deepEqual(kept.map((k) => k.iata), ["AC"]);
+  assert.deepEqual(dropped.map((d) => [d.member.airline, d.reason]), [["Ghost Air", "empty quote"]]);
+});
