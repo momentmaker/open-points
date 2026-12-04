@@ -51,10 +51,7 @@
           }
         }
       ],
-      "effective": {
-        "not_after": "2021-02-26",
-        "not_before": "2021-02-16"
-      },
+      "effective": "2021-02-25",
       "key": "2021-02-offers-public",
       "note": "First shown in the Wayback snapshot of 20210226205318; the snapshot of 20210216220911 still showed the previous value.",
       "sources": [
@@ -65,6 +62,14 @@
           "quote": "75,000 bonus miles after you spend $5,000 on purchases within the first 3 months of account opening.",
           "type": "primary",
           "url": "https://creditcards.chase.com/business-credit-cards/united/united-business-card"
+        },
+        {
+          "accessed": "2026-12-04",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://www.doctorofcredit.com/chase-united-business-75000-miles-offer-5000-spend-af-waived-first-year/"
         }
       ]
     },
@@ -117,10 +122,7 @@
           }
         }
       ],
-      "effective": {
-        "not_after": "2023-08-12",
-        "not_before": "2023-05-21"
-      },
+      "effective": "2023-06",
       "key": "2023-08-offers-public",
       "note": "First shown in the Wayback snapshot of 20230812000326; the snapshot of 20230521000328 still showed the previous value.",
       "sources": [
@@ -131,6 +133,14 @@
           "quote": "Earn 50,000 bonus miles after you spend $5,000 on purchases in the first 3 months your account is open.",
           "type": "primary",
           "url": "https://creditcards.chase.com/business-credit-cards/united/united-business-card"
+        },
+        {
+          "accessed": "2026-12-04",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://upgradedpoints.com/credit-cards/reviews/united-business-card/welcome-offer-history/"
         }
       ]
     },
@@ -223,10 +233,7 @@
           }
         }
       ],
-      "effective": {
-        "not_after": "2025-07-13",
-        "not_before": "2025-01-06"
-      },
+      "effective": "2025-03-24",
       "key": "2025-07-annual-fee",
       "note": "First shown in the Wayback snapshot of 20250713044334; the snapshot of 20250106174135 still showed the previous value.",
       "sources": [
@@ -237,6 +244,14 @@
           "quote": "$0 intro annual fee for the first year, then $150.",
           "type": "primary",
           "url": "https://creditcards.chase.com/business-credit-cards/united/united-business-card"
+        },
+        {
+          "accessed": "2026-12-04",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://upgradedpoints.com/news/united-airlines-business-credit-card-changes-2025/"
         }
       ]
     },
