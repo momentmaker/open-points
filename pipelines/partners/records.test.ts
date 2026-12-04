@@ -52,8 +52,10 @@ test("a new route is written with every required field", () => {
   assert.deepEqual(report.added.map((a) => a.to), ["global/programs/aeroplan"]);
 });
 
-test("an unchanged route writes nothing", () => {
-  const { writes, report } = buildWrites({ source: "us/programs/amex-mr", rows: [{ row: row("Aeroplan"), to: "global/programs/aeroplan", proposal: null, url: "https://x/partners", sourceKind: "official-page", cardRatios: [] }], today: TODAY, store: store([transfer("global/programs/aeroplan")]) });
+test("an unchanged verified route writes nothing", () => {
+  const stored = transfer("global/programs/aeroplan");
+  stored.initial.sources = [{ url: "https://x/partners", archive_url: null, type: "primary", kind: "official-page", accessed: "2026-11-30", quote: "Aeroplan 1:1" }];
+  const { writes, report } = buildWrites({ source: "us/programs/amex-mr", rows: [{ row: row("Aeroplan"), to: "global/programs/aeroplan", proposal: null, url: "https://x/partners", sourceKind: "official-page", cardRatios: [] }], today: TODAY, store: store([stored]) });
   assert.equal(writes.size, 0);
   assert.deepEqual(report.unchanged, ["global/programs/aeroplan"]);
 });
@@ -432,4 +434,57 @@ test("a changed card ratio keeps the stored ratios of cards the page doesn't men
   const to = change.to;
   assert.deepEqual(Object.keys(to), [INK, SAPPHIRE_RESERVE]);
   assert.deepEqual(to, { [INK]: { from: 1, to: 1 }, [SAPPHIRE_RESERVE]: { from: 5, to: 4 } });
+});
+
+const fromOfficialPage = (over: Partial<PartnerRow> = {}): ResolvedRow => ({ row: row("Aeroplan", over), to: "global/programs/aeroplan", proposal: null, url: "https://bank.example/partners", sourceKind: "official-page", cardRatios: [] });
+const blogOnly = (): Timeline => {
+  const stored = transfer("global/programs/aeroplan");
+  stored.initial.sources = [blogSource];
+  return stored;
+};
+const officialCitation = { url: "https://bank.example/partners", archive_url: null, type: "primary", kind: "official-page", accessed: TODAY, quote: "Aeroplan 1:1" };
+const officialSupport = { url: "https://bank.example/partners", archive_url: null, type: "secondary", kind: "official-page", accessed: TODAY, quote: null };
+
+test("an official page that states every known value of a blog-only route re-verifies it", () => {
+  const { writes, report } = buildWrites({ source: "us/programs/amex-mr", rows: [fromOfficialPage()], today: TODAY, store: store([blogOnly()]) });
+  const written = writes.get("us/transfers/amex-mr/aeroplan");
+  assert.deepEqual(written?.initial.sources, [blogSource, officialCitation]);
+  assert.deepEqual(written?.initial.state, blogOnly().initial.state);
+  assert.deepEqual(written?.events, []);
+  assert.deepEqual(report.reverified, ["global/programs/aeroplan"]);
+  assert.deepEqual(report.unchanged, []);
+});
+
+test("an official page that states only the ratio of a blog-only route that also knows its minimum doesn't re-verify it", () => {
+  const { writes, report } = buildWrites({ source: "us/programs/amex-mr", rows: [fromOfficialPage({ minimum: null, increment: null })], today: TODAY, store: store([blogOnly()]) });
+  assert.equal(writes.size, 0);
+  assert.deepEqual(report.reverified, []);
+  assert.deepEqual(report.unchanged, ["global/programs/aeroplan"]);
+});
+
+test("a blog-only route with events isn't re-verified", () => {
+  const stored = blogOnly();
+  stored.events.push({ key: "min", announced: null, effective: "2026-12-01", audience: "all", changes: [{ op: "set", path: "/minimum", from: 1000, to: 1000 }], sources: [blogSource], note: "n" });
+  const { writes, report } = buildWrites({ source: "us/programs/amex-mr", rows: [fromOfficialPage()], today: TODAY, store: store([stored]) });
+  assert.equal(writes.size, 0);
+  assert.deepEqual(report.reverified, []);
+});
+
+test("an official fill into a blog-only route whose other values the page doesn't state is cited as secondary", () => {
+  const stored = blogOnly();
+  stored.initial.state.minimum = null;
+  const { writes, report } = buildWrites({ source: "us/programs/amex-mr", rows: [fromOfficialPage({ increment: null })], today: TODAY, store: store([stored]) });
+  const written = writes.get("us/transfers/amex-mr/aeroplan");
+  assert.equal(written?.initial.state.minimum, 1000);
+  assert.deepEqual(written?.initial.sources, [blogSource, officialSupport]);
+  assert.deepEqual(report.reverified, []);
+});
+
+test("an official fill into a blog-only route that states every other value too re-verifies it", () => {
+  const stored = blogOnly();
+  stored.initial.state.minimum = null;
+  const { writes, report } = buildWrites({ source: "us/programs/amex-mr", rows: [fromOfficialPage()], today: TODAY, store: store([stored]) });
+  assert.deepEqual(writes.get("us/transfers/amex-mr/aeroplan")?.initial.sources, [blogSource, officialCitation]);
+  assert.deepEqual(report.filled.map((f) => f.fields), [["minimum"]]);
+  assert.deepEqual(report.reverified, ["global/programs/aeroplan"]);
 });

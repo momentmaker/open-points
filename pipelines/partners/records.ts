@@ -54,6 +54,7 @@ export interface PartnerReport {
   changed: { to: string; changes: FieldChange[]; row: PartnerRow; sourceKind: SourceKind }[];
   filled: { to: string; fields: string[]; row: PartnerRow }[];
   carriersFilled: { carrier: string; program: string }[];
+  reverified: string[];
   unchanged: string[];
   missing: string[];
   proposed: Proposal[];
@@ -112,6 +113,10 @@ function statedFields(state: Record<string, unknown>): string[] {
   return ["ratio", ...STATED_WHEN_GIVEN.filter((field) => state[field] !== null)];
 }
 
+function statesEveryKnownValue(current: Record<string, unknown>, stated: Record<string, unknown>): boolean {
+  return ["ratio", ...STATED_WHEN_GIVEN].every((field) => (current[field] ?? null) === null || deepEqual(current[field], stated[field]));
+}
+
 function touchedByEvent(t: Timeline, field: string): boolean {
   return t.events.some((e) => e.changes.some((c) => c.path === `/${field}` || c.path.startsWith(`/${field}/`)));
 }
@@ -155,13 +160,13 @@ export function buildWrites(input: { source: string; rows: ResolvedRow[]; today:
   const { source, today, store } = input;
   const writes = new Map<string, Timeline>();
   const aliases: AliasTable = {};
-  const report: PartnerReport = { added: [], changed: [], filled: [], carriersFilled: [], unchanged: [], missing: [], proposed: [], aliasesMatched: [], conflicts: [] };
+  const report: PartnerReport = { added: [], changed: [], filled: [], carriersFilled: [], reverified: [], unchanged: [], missing: [], proposed: [], aliasesMatched: [], conflicts: [] };
   const seen = new Map<string, string>();
   const cite = ({ row, url, sourceKind }: ResolvedRow): Source =>
     sourceKind === "blog"
       ? { url, archive_url: null, type: "secondary", kind: "blog", accessed: today, quote: null }
       : { url, archive_url: null, type: "primary", kind: "official-page", accessed: today, quote: shortQuote(row.quote) };
-  const citeProposed = ({ url, sourceKind }: ResolvedRow): Source => ({ url, archive_url: null, type: "secondary", kind: sourceKind === "blog" ? "blog" : "official-page", accessed: today, quote: null });
+  const citeAsSecondary = ({ url, sourceKind }: ResolvedRow): Source => ({ url, archive_url: null, type: "secondary", kind: sourceKind === "blog" ? "blog" : "official-page", accessed: today, quote: null });
 
   for (const resolved of input.rows) {
     const { row, proposal, sourceKind, cardRatios } = resolved;
@@ -199,7 +204,7 @@ export function buildWrites(input: { source: string; rows: ResolvedRow[]; today:
             bookable: proposal.kind === "airline" ? { default: "alliance", include: null, exclude: null } : "none",
             links: { official: null },
           },
-          [citeProposed(resolved)],
+          [citeAsSecondary(resolved)],
           today,
         ),
       );
@@ -208,7 +213,7 @@ export function buildWrites(input: { source: string; rows: ResolvedRow[]; today:
         if (writes.has(carrierId)) {
           report.conflicts.push(`carrier ${proposal.iata} is already proposed in this run for ${writes.get(carrierId)?.initial.state.program}; did not point it at ${to}`);
         } else if (!carrier) {
-          writes.set(carrierId, record("carrier", carrierId, { iata: proposal.iata, name: { en: proposal.carrierName ?? proposal.programName }, program: to }, [citeProposed(resolved)], today));
+          writes.set(carrierId, record("carrier", carrierId, { iata: proposal.iata, name: { en: proposal.carrierName ?? proposal.programName }, program: to }, [citeAsSecondary(resolved)], today));
         } else if (currentState(carrierId, carrier, today)?.program !== null) {
           report.conflicts.push(`carrier ${proposal.iata} already exists; kept it and did not point it at ${to}`);
         } else if (touchedByEvent(carrier, "program")) {
@@ -216,17 +221,17 @@ export function buildWrites(input: { source: string; rows: ResolvedRow[]; today:
         } else {
           const filled = structuredClone(carrier);
           filled.initial.state.program = to;
-          filled.initial.sources.push(citeProposed(resolved));
+          filled.initial.sources.push(citeAsSecondary(resolved));
           writes.set(carrierId, filled);
           report.carriersFilled.push({ carrier: carrierId, program: to });
         }
       }
     }
 
-    const state = transferState(source, to, row, cardRatios);
+    const stated = transferState(source, to, row, cardRatios);
     const existing = store.read(id);
     if (!existing) {
-      writes.set(id, record("transfer", id, state, [cite(resolved)], today));
+      writes.set(id, record("transfer", id, stated, [cite(resolved)], today));
       report.added.push({ to, row, sourceKind, cardRatios });
       continue;
     }
@@ -236,10 +241,12 @@ export function buildWrites(input: { source: string; rows: ResolvedRow[]; today:
       report.conflicts.push(`${to}: stored history is dated after today; left unchanged`);
       continue;
     }
+    const state = { ...stated };
     if (state.ratio_by_card !== null) {
       state.ratio_by_card = withUnmentionedCards(cardRatios, current.ratio_by_card, (card) => report.conflicts.push(`${to}: card ${card} isn't on the page; its ratio was kept`));
     }
-    const blogIntoVerified = sourceKind === "blog" && isVerified(existing.initial.sources);
+    const verified = isVerified(existing.initial.sources);
+    const blogIntoVerified = sourceKind === "blog" && verified;
     const fills: string[] = [];
     const changes: FieldChange[] = [];
     for (const field of statedFields(state)) {
@@ -252,15 +259,21 @@ export function buildWrites(input: { source: string; rows: ResolvedRow[]; today:
       else if (blogIntoVerified) report.conflicts.push(`${to}: ${field} is known only from a blog; fill it by hand`);
       else fills.push(field);
     }
-    if (fills.length === 0 && changes.length === 0) {
+    const reverifies = sourceKind === "official-page" && !verified && existing.events.length === 0 && changes.length === 0 && statesEveryKnownValue(current, stated);
+    if (fills.length === 0 && changes.length === 0 && !reverifies) {
       report.unchanged.push(to);
       continue;
     }
     const next = structuredClone(existing);
     if (fills.length > 0) {
       for (const field of fills) next.initial.state[field] = state[field];
-      next.initial.sources.push(cite(resolved));
       report.filled.push({ to, fields: fills, row });
+    }
+    if (reverifies) {
+      next.initial.sources.push(cite(resolved));
+      report.reverified.push(to);
+    } else if (fills.length > 0) {
+      next.initial.sources.push(verified ? cite(resolved) : citeAsSecondary(resolved));
     }
     if (changes.length > 0) {
       const effective = { not_before: read, not_after: today };

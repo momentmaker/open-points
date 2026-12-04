@@ -59,6 +59,9 @@ export function partnersMarkdown(
   if (report.filled.length > 0) {
     out.push("### Values filled in (unknown before; set in the initial state, not dated)", "", ...report.filled.map((f) => `- \`${f.to}\`: ${f.fields.join(", ")}`), "");
   }
+  if (report.reverified.length > 0) {
+    out.push("### Routes re-verified (an official page now states every known value; cited as primary)", "", ...report.reverified.map((r) => `- \`${r}\``), "");
+  }
   if (report.carriersFilled.length > 0) {
     out.push("### Carriers given their program (unknown before; set in the initial state)", "", ...report.carriersFilled.map((c) => `- \`${c.carrier}\`: \`${c.program}\``), "");
   }

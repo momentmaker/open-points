@@ -4,7 +4,7 @@ import type { PartnerReport } from "./records.js";
 import { partnersMarkdown } from "./report.js";
 
 const row = { partner: "Aeroplan", kind: "airline" as const, ratio_from: 1, ratio_to: 1, minimum: 1000, increment: 1000, fee: null, transfer_time: null, card_ratios: [], quote: "Aeroplan 1:1" };
-const empty: PartnerReport = { added: [], changed: [], filled: [], carriersFilled: [], unchanged: [], missing: [], proposed: [], aliasesMatched: [], conflicts: [] };
+const empty: PartnerReport = { added: [], changed: [], filled: [], carriersFilled: [], reverified: [], unchanged: [], missing: [], proposed: [], aliasesMatched: [], conflicts: [] };
 
 test("the PR body lists added, changed, proposed, matched, missing, conflicts and dropped rows", () => {
   const md = partnersMarkdown(
@@ -15,6 +15,7 @@ test("the PR body lists added, changed, proposed, matched, missing, conflicts an
       changed: [{ to: "global/programs/ana-mileage-club", changes: [{ field: "ratio", from: { from: 1, to: 1 }, to: { from: 5, to: 4 } }], row: { ...row, partner: "ANA", ratio_from: 5, ratio_to: 4 }, sourceKind: "official-page" }],
       filled: [],
       carriersFilled: [],
+      reverified: [],
       unchanged: ["global/programs/united-mileageplus"],
       missing: ["global/programs/old"],
       proposed: [{ name: "Delta SkyMiles", kind: "airline", slug: "delta-skymiles", programName: "Delta SkyMiles", iata: "DL", carrierName: "Delta Air Lines" }],
@@ -124,4 +125,9 @@ test("dropped card ratios get their own section", () => {
 test("carriers given their program get their own section", () => {
   const md = partnersMarkdown("X", [], { ...empty, carriersFilled: [{ carrier: "global/carriers/az", program: "global/programs/ita-volare" }] }, []);
   assert.match(md, /### Carriers given their program \(unknown before; set in the initial state\)\n\n- `global\/carriers\/az`: `global\/programs\/ita-volare`\n/);
+});
+
+test("re-verified routes get their own section", () => {
+  const md = partnersMarkdown("X", [], { ...empty, reverified: ["global/programs/aeroplan"] }, []);
+  assert.match(md, /### Routes re-verified \(an official page now states every known value; cited as primary\)\n\n- `global\/programs\/aeroplan`\n/);
 });
