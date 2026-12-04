@@ -1,0 +1,539 @@
+{
+  "$schema": "https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0/schema/v0/card.schema.json",
+  "id": "us/cards/chase/ihg-one-rewards",
+  "events": [
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 80000,
+                    "program": "global/programs/ihg-one-rewards",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 200000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 100000,
+                    "program": "global/programs/ihg-one-rewards",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 200000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2024-07-16",
+        "not_before": "2024-04-23"
+      },
+      "key": "2024-07-offers-public",
+      "note": "First shown in the Wayback snapshot of 20240716132342; the snapshot of 20240423151236 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-04",
+          "archive_url": "https://web.archive.org/web/20240716132342/https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/traveler",
+          "kind": "official-page",
+          "quote": "100,000 Bonus Points After You Spend $2,000 On Purchases In The First 3 Months From Account Opening",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/traveler"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 100000,
+                    "program": "global/programs/ihg-one-rewards",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 200000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 80000,
+                    "program": "global/programs/ihg-one-rewards",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 200000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2025-01-03",
+        "not_before": "2024-11-02"
+      },
+      "key": "2025-01-offers-public",
+      "note": "First shown in the Wayback snapshot of 20250103102227; the snapshot of 20241102024752 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-04",
+          "archive_url": "https://web.archive.org/web/20250103102227/https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/traveler",
+          "kind": "official-page",
+          "quote": "Earn 80,000 Bonus Points After you spend $2,000 on purchases in the first 3 months from account opening.",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/traveler"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "op": "add",
+          "path": "/earn/groceries",
+          "to": {
+            "auto_top_category": false,
+            "cap": null,
+            "cap_group": null,
+            "category": "groceries",
+            "channel": "any",
+            "label": "3X points at grocery stores",
+            "min_transaction": null,
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 3,
+            "rotating": false,
+            "rounding": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2026-10-04",
+        "not_before": "2026-09-07"
+      },
+      "key": "2026-10-earn-groceries",
+      "note": "First shown in the Wayback snapshot of 20261004074554; the snapshot of 20260907151644 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-04",
+          "archive_url": "https://web.archive.org/web/20261004074554/https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/one-rewards",
+          "kind": "official-page",
+          "quote": "NEW! Earn 3X points at grocery stores.",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/one-rewards"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "auto_top_category": false,
+            "cap": null,
+            "cap_group": null,
+            "category": "internet-cable-phone",
+            "channel": "any",
+            "label": "3X points on internet, cable, and phone services",
+            "min_transaction": null,
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 3,
+            "rotating": false,
+            "rounding": null
+          },
+          "op": "remove",
+          "path": "/earn/internet-cable-phone"
+        }
+      ],
+      "effective": {
+        "not_after": "2026-10-04",
+        "not_before": "2026-09-07"
+      },
+      "key": "2026-10-earn-internet-cable-phone",
+      "note": "First shown in the Wayback snapshot of 20261004074554; the snapshot of 20260907151644 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-04",
+          "archive_url": "https://web.archive.org/web/20261004074554/https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/one-rewards",
+          "kind": "official-page",
+          "quote": null,
+          "type": "primary",
+          "url": "https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/one-rewards"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "auto_top_category": false,
+            "cap": null,
+            "cap_group": null,
+            "category": "streaming",
+            "channel": "any",
+            "label": "3X points on select streaming services",
+            "min_transaction": null,
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 3,
+            "rotating": false,
+            "rounding": null
+          },
+          "op": "remove",
+          "path": "/earn/streaming"
+        }
+      ],
+      "effective": {
+        "not_after": "2026-10-04",
+        "not_before": "2026-09-07"
+      },
+      "key": "2026-10-earn-streaming",
+      "note": "First shown in the Wayback snapshot of 20261004074554; the snapshot of 20260907151644 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-04",
+          "archive_url": "https://web.archive.org/web/20261004074554/https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/one-rewards",
+          "kind": "official-page",
+          "quote": null,
+          "type": "primary",
+          "url": "https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/one-rewards"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 80000,
+                    "program": "global/programs/ihg-one-rewards",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 200000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 125000,
+                    "program": "global/programs/ihg-one-rewards",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 200000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2026-10-04",
+        "not_before": "2026-09-07"
+      },
+      "key": "2026-10-offers-public",
+      "note": "First shown in the Wayback snapshot of 20261004074554; the snapshot of 20260907151644 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-04",
+          "archive_url": "https://web.archive.org/web/20261004074554/https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/one-rewards",
+          "kind": "official-page",
+          "quote": "Earn 125,000 Bonus Points after you spend $2,000 on purchases in the first 3 months from account opening.",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/one-rewards"
+        }
+      ]
+    }
+  ],
+  "initial": {
+    "effective": "2022-01-27",
+    "sources": [
+      {
+        "accessed": "2026-12-04",
+        "archive_url": "https://web.archive.org/web/20231130220555/https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/traveler/",
+        "kind": "official-page",
+        "quote": "World Elite Mastercard are registered trademarks of Mastercard International Incorporated.",
+        "type": "primary",
+        "url": "https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/traveler/"
+      },
+      {
+        "accessed": "2026-12-04",
+        "archive_url": "https://web.archive.org/web/20220127215645/https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/traveler",
+        "kind": "official-page",
+        "quote": "$0",
+        "type": "primary",
+        "url": "https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/traveler"
+      },
+      {
+        "accessed": "2026-12-04",
+        "archive_url": "https://web.archive.org/web/20220127215645/https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/traveler",
+        "kind": "official-page",
+        "quote": "No foreign transaction fees",
+        "type": "primary",
+        "url": "https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/traveler"
+      },
+      {
+        "accessed": "2026-12-04",
+        "archive_url": "https://web.archive.org/web/20220707112932/https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/traveler",
+        "kind": "official-page",
+        "quote": "80,000 Bonus Points After You Spend $2,000 On Purchases In The First 3 Months From Account Opening",
+        "type": "primary",
+        "url": "https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/traveler"
+      },
+      {
+        "accessed": "2026-12-04",
+        "archive_url": "https://web.archive.org/web/20220624205246/https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/traveler",
+        "kind": "official-page",
+        "quote": "You'll earn 3 points for each $1 spent on purchases in the following rewards categories: utilities; internet, cable, and phone services; select streaming services; dining at restaurants including",
+        "type": "primary",
+        "url": "https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/traveler"
+      },
+      {
+        "accessed": "2026-12-04",
+        "archive_url": "https://web.archive.org/web/20220127215645/https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/traveler",
+        "kind": "official-page",
+        "quote": "You'll earn 5 points for each $1 spent on purchases made at InterContinental Hotels Group (IHG) properties",
+        "type": "primary",
+        "url": "https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/traveler"
+      },
+      {
+        "accessed": "2026-12-04",
+        "archive_url": "https://web.archive.org/web/20220624205246/https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/traveler",
+        "kind": "official-page",
+        "quote": "You'll earn 2 points for each $1 spent on all other purchases.",
+        "type": "primary",
+        "url": "https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/traveler"
+      }
+    ],
+    "state": {
+      "annual_fee": {
+        "amount": 0,
+        "currency": "USD",
+        "first_year_waived": false,
+        "tax_included": null,
+        "waiver_condition": null
+      },
+      "benefits": null,
+      "business": "none",
+      "credits": null,
+      "earn": {
+        "dining": {
+          "auto_top_category": false,
+          "cap": null,
+          "cap_group": null,
+          "category": "dining",
+          "channel": "any",
+          "label": "3X points on dining at restaurants",
+          "min_transaction": null,
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 3,
+          "rotating": false,
+          "rounding": null
+        },
+        "gas": {
+          "auto_top_category": false,
+          "cap": null,
+          "cap_group": null,
+          "category": "gas",
+          "channel": "any",
+          "label": "3X points at gas stations",
+          "min_transaction": null,
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 3,
+          "rotating": false,
+          "rounding": null
+        },
+        "hotels": {
+          "auto_top_category": false,
+          "cap": null,
+          "cap_group": null,
+          "category": "hotels",
+          "channel": "any",
+          "label": "5 points per $1 at IHG properties",
+          "min_transaction": null,
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 5,
+          "rotating": false,
+          "rounding": null
+        },
+        "internet-cable-phone": {
+          "auto_top_category": false,
+          "cap": null,
+          "cap_group": null,
+          "category": "internet-cable-phone",
+          "channel": "any",
+          "label": "3X points on internet, cable, and phone services",
+          "min_transaction": null,
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 3,
+          "rotating": false,
+          "rounding": null
+        },
+        "other": {
+          "auto_top_category": false,
+          "cap": null,
+          "cap_group": null,
+          "category": "other",
+          "channel": "any",
+          "label": "2X points on all other purchases",
+          "min_transaction": null,
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 2,
+          "rotating": false,
+          "rounding": null
+        },
+        "streaming": {
+          "auto_top_category": false,
+          "cap": null,
+          "cap_group": null,
+          "category": "streaming",
+          "channel": "any",
+          "label": "3X points on select streaming services",
+          "min_transaction": null,
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 3,
+          "rotating": false,
+          "rounding": null
+        }
+      },
+      "family": "ihg",
+      "fx_fee_bps": 0,
+      "issuer": "us/issuers/chase",
+      "links": {
+        "official": "https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/one-rewards",
+        "terms": null
+      },
+      "name": {
+        "en": "IHG One Rewards Credit Card"
+      },
+      "network": "mastercard",
+      "offers": {
+        "public": {
+          "eligibility_text": null,
+          "tiers": [
+            {
+              "months": 3,
+              "rewards": [
+                {
+                  "points": 80000,
+                  "program": "global/programs/ihg-one-rewards",
+                  "type": "points"
+                }
+              ],
+              "spend": {
+                "amount": 200000,
+                "currency": "USD"
+              }
+            }
+          ],
+          "via": null
+        }
+      },
+      "predecessor": null,
+      "program": "global/programs/ihg-one-rewards",
+      "requires_local_credit_history": null,
+      "segment": "personal",
+      "status": "active"
+    }
+  }
+}
