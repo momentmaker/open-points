@@ -7,6 +7,165 @@
       "audience": "new",
       "changes": [
         {
+          "op": "add",
+          "path": "/earn/groceries",
+          "to": {
+            "auto_top_category": false,
+            "cap": {
+              "amount": {
+                "amount": 600000,
+                "currency": "USD"
+              },
+              "period": "year"
+            },
+            "cap_group": "cap-600000-year",
+            "category": "groceries",
+            "channel": "any",
+            "label": "3X points on grocery stores",
+            "min_transaction": null,
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 3,
+            "rotating": false,
+            "rounding": null
+          }
+        }
+      ],
+      "effective": "2022-02-10",
+      "key": "2022-04-earn-groceries",
+      "note": "First shown in the Wayback snapshot of 20220404191700; the snapshot of 20220123183016 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-04",
+          "archive_url": "https://web.archive.org/web/20220404191700/https://creditcards.chase.com/travel-credit-cards/marriott-bonvoy/boundless",
+          "kind": "official-page",
+          "quote": "Earn 3X points for every $1 on the first $6,000 spent in combined purchases each year on grocery stores, gas stations, and dining.",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/travel-credit-cards/marriott-bonvoy/boundless"
+        },
+        {
+          "accessed": "2026-12-04",
+          "archive_url": null,
+          "kind": "press-release",
+          "quote": "Boundless cardmembers can now earn 3X points when they make purchases at grocery stores, gas stations and restaurants",
+          "type": "primary",
+          "url": "https://media.chase.com/news/chase-marriot-bonvoy-announces-enhanced-benefits-to-mariot-bonvoy-boundless-cc"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "op": "add",
+          "path": "/earn/gas",
+          "to": {
+            "auto_top_category": false,
+            "cap": {
+              "amount": {
+                "amount": 600000,
+                "currency": "USD"
+              },
+              "period": "year"
+            },
+            "cap_group": "cap-600000-year",
+            "category": "gas",
+            "channel": "any",
+            "label": "3X points on gas stations",
+            "min_transaction": null,
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 3,
+            "rotating": false,
+            "rounding": null
+          }
+        }
+      ],
+      "effective": "2022-02-10",
+      "key": "2022-04-earn-gas",
+      "note": "First shown in the Wayback snapshot of 20220404191700; the snapshot of 20220123183016 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-04",
+          "archive_url": "https://web.archive.org/web/20220404191700/https://creditcards.chase.com/travel-credit-cards/marriott-bonvoy/boundless",
+          "kind": "official-page",
+          "quote": "Earn 3X points for every $1 on the first $6,000 spent in combined purchases each year on grocery stores, gas stations, and dining.",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/travel-credit-cards/marriott-bonvoy/boundless"
+        },
+        {
+          "accessed": "2026-12-04",
+          "archive_url": null,
+          "kind": "press-release",
+          "quote": "Boundless cardmembers can now earn 3X points when they make purchases at grocery stores, gas stations and restaurants",
+          "type": "primary",
+          "url": "https://media.chase.com/news/chase-marriot-bonvoy-announces-enhanced-benefits-to-mariot-bonvoy-boundless-cc"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "op": "add",
+          "path": "/earn/dining",
+          "to": {
+            "auto_top_category": false,
+            "cap": {
+              "amount": {
+                "amount": 600000,
+                "currency": "USD"
+              },
+              "period": "year"
+            },
+            "cap_group": "cap-600000-year",
+            "category": "dining",
+            "channel": "any",
+            "label": "3X points on dining",
+            "min_transaction": null,
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 3,
+            "rotating": false,
+            "rounding": null
+          }
+        }
+      ],
+      "effective": "2022-02-10",
+      "key": "2022-04-earn-dining",
+      "note": "First shown in the Wayback snapshot of 20220404191700; the snapshot of 20220123183016 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-04",
+          "archive_url": "https://web.archive.org/web/20220404191700/https://creditcards.chase.com/travel-credit-cards/marriott-bonvoy/boundless",
+          "kind": "official-page",
+          "quote": "Earn 3X points for every $1 on the first $6,000 spent in combined purchases each year on grocery stores, gas stations, and dining.",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/travel-credit-cards/marriott-bonvoy/boundless"
+        },
+        {
+          "accessed": "2026-12-04",
+          "archive_url": null,
+          "kind": "press-release",
+          "quote": "Boundless cardmembers can now earn 3X points when they make purchases at grocery stores, gas stations and restaurants",
+          "type": "primary",
+          "url": "https://media.chase.com/news/chase-marriot-bonvoy-announces-enhanced-benefits-to-mariot-bonvoy-boundless-cc"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
           "from": {
             "eligibility_text": null,
             "tiers": [
@@ -51,10 +210,7 @@
           }
         }
       ],
-      "effective": {
-        "not_after": "2022-04-04",
-        "not_before": "2021-03-03"
-      },
+      "effective": "2022-02-10",
       "key": "2022-04-offers-public",
       "note": "First shown in the Wayback snapshot of 20220404191700; the snapshot of 20210303092437 still showed the previous value.",
       "sources": [
@@ -65,150 +221,14 @@
           "quote": "Earn 100,000 Bonus Points after you spend $3,000 on purchases in your first 3 months from account opening.",
           "type": "primary",
           "url": "https://creditcards.chase.com/travel-credit-cards/marriott-bonvoy/boundless"
-        }
-      ]
-    },
-    {
-      "announced": null,
-      "audience": "new",
-      "changes": [
-        {
-          "op": "add",
-          "path": "/earn/dining",
-          "to": {
-            "auto_top_category": false,
-            "cap": {
-              "amount": {
-                "amount": 600000,
-                "currency": "USD"
-              },
-              "period": "year"
-            },
-            "cap_group": "cap-600000-year",
-            "category": "dining",
-            "channel": "any",
-            "label": "3X points on dining",
-            "min_transaction": null,
-            "per": {
-              "amount": 100,
-              "currency": "USD"
-            },
-            "points": 3,
-            "rotating": false,
-            "rounding": null
-          }
-        }
-      ],
-      "effective": {
-        "not_after": "2022-04-04",
-        "not_before": "2022-01-23"
-      },
-      "key": "2022-04-earn-dining",
-      "note": "First shown in the Wayback snapshot of 20220404191700; the snapshot of 20220123183016 still showed the previous value.",
-      "sources": [
+        },
         {
           "accessed": "2026-12-04",
-          "archive_url": "https://web.archive.org/web/20220404191700/https://creditcards.chase.com/travel-credit-cards/marriott-bonvoy/boundless",
-          "kind": "official-page",
-          "quote": "Earn 3X points for every $1 on the first $6,000 spent in combined purchases each year on grocery stores, gas stations, and dining.",
+          "archive_url": null,
+          "kind": "press-release",
+          "quote": "new Marriott Bonvoy Boundless cardmembers can earn 100,000 bonus points after spending $3,000 on purchases",
           "type": "primary",
-          "url": "https://creditcards.chase.com/travel-credit-cards/marriott-bonvoy/boundless"
-        }
-      ]
-    },
-    {
-      "announced": null,
-      "audience": "new",
-      "changes": [
-        {
-          "op": "add",
-          "path": "/earn/gas",
-          "to": {
-            "auto_top_category": false,
-            "cap": {
-              "amount": {
-                "amount": 600000,
-                "currency": "USD"
-              },
-              "period": "year"
-            },
-            "cap_group": "cap-600000-year",
-            "category": "gas",
-            "channel": "any",
-            "label": "3X points on gas stations",
-            "min_transaction": null,
-            "per": {
-              "amount": 100,
-              "currency": "USD"
-            },
-            "points": 3,
-            "rotating": false,
-            "rounding": null
-          }
-        }
-      ],
-      "effective": {
-        "not_after": "2022-04-04",
-        "not_before": "2022-01-23"
-      },
-      "key": "2022-04-earn-gas",
-      "note": "First shown in the Wayback snapshot of 20220404191700; the snapshot of 20220123183016 still showed the previous value.",
-      "sources": [
-        {
-          "accessed": "2026-12-04",
-          "archive_url": "https://web.archive.org/web/20220404191700/https://creditcards.chase.com/travel-credit-cards/marriott-bonvoy/boundless",
-          "kind": "official-page",
-          "quote": "Earn 3X points for every $1 on the first $6,000 spent in combined purchases each year on grocery stores, gas stations, and dining.",
-          "type": "primary",
-          "url": "https://creditcards.chase.com/travel-credit-cards/marriott-bonvoy/boundless"
-        }
-      ]
-    },
-    {
-      "announced": null,
-      "audience": "new",
-      "changes": [
-        {
-          "op": "add",
-          "path": "/earn/groceries",
-          "to": {
-            "auto_top_category": false,
-            "cap": {
-              "amount": {
-                "amount": 600000,
-                "currency": "USD"
-              },
-              "period": "year"
-            },
-            "cap_group": "cap-600000-year",
-            "category": "groceries",
-            "channel": "any",
-            "label": "3X points on grocery stores",
-            "min_transaction": null,
-            "per": {
-              "amount": 100,
-              "currency": "USD"
-            },
-            "points": 3,
-            "rotating": false,
-            "rounding": null
-          }
-        }
-      ],
-      "effective": {
-        "not_after": "2022-04-04",
-        "not_before": "2022-01-23"
-      },
-      "key": "2022-04-earn-groceries",
-      "note": "First shown in the Wayback snapshot of 20220404191700; the snapshot of 20220123183016 still showed the previous value.",
-      "sources": [
-        {
-          "accessed": "2026-12-04",
-          "archive_url": "https://web.archive.org/web/20220404191700/https://creditcards.chase.com/travel-credit-cards/marriott-bonvoy/boundless",
-          "kind": "official-page",
-          "quote": "Earn 3X points for every $1 on the first $6,000 spent in combined purchases each year on grocery stores, gas stations, and dining.",
-          "type": "primary",
-          "url": "https://creditcards.chase.com/travel-credit-cards/marriott-bonvoy/boundless"
+          "url": "https://media.chase.com/news/chase-marriot-bonvoy-announces-enhanced-benefits-to-mariot-bonvoy-boundless-cc"
         }
       ]
     },
@@ -261,10 +281,7 @@
           }
         }
       ],
-      "effective": {
-        "not_after": "2025-10-07",
-        "not_before": "2022-10-11"
-      },
+      "effective": "2025-09-25",
       "key": "2025-10-offers-public",
       "note": "First shown in the Wayback snapshot of 20251007024245; the snapshot of 20221011193813 still showed the previous value.",
       "sources": [
@@ -275,6 +292,14 @@
           "quote": "Earn 125,000 Bonus Points + 1 Free Night Award after spending $3,000 on eligible purchases within 3 months of account opening.",
           "type": "primary",
           "url": "https://creditcards.chase.com/travel-credit-cards/marriott-bonvoy/boundless?"
+        },
+        {
+          "accessed": "2026-12-04",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://milestomemories.com/marriott-bonvoy-boundless-card-offering-125k-points-and-free-night/"
         }
       ]
     }
