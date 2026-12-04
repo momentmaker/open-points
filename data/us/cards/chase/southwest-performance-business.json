@@ -51,10 +51,7 @@
           }
         }
       ],
-      "effective": {
-        "not_after": "2021-04-23",
-        "not_before": "2021-01-26"
-      },
+      "effective": "2021-04-02",
       "key": "2021-04-offers-public",
       "note": "First shown in the Wayback snapshot of 20210423104144; the snapshot of 20210126184334 still showed the previous value.",
       "sources": [
@@ -65,6 +62,14 @@
           "quote": "Earn 80,000 points after you spend $5,000 on purchases within the first 3 months of account opening.",
           "type": "primary",
           "url": "https://creditcards.chase.com/business-credit-cards/southwest/performance-business"
+        },
+        {
+          "accessed": "2026-12-04",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://milestalk.com/southwest-performance-business-card-increased-offer/"
         }
       ]
     },
@@ -105,64 +110,6 @@
           "archive_url": "https://web.archive.org/web/20211027071819/https://creditcards.chase.com/business-credit-cards/southwest/performance-business",
           "kind": "official-page",
           "quote": "Earn 3 points for every $1 you spend on Rapid Rewards hotel and car rental partner purchases.",
-          "type": "primary",
-          "url": "https://creditcards.chase.com/business-credit-cards/southwest/performance-business"
-        }
-      ]
-    },
-    {
-      "announced": null,
-      "audience": "new",
-      "changes": [
-        {
-          "from": {
-            "auto_top_category": false,
-            "cap": null,
-            "cap_group": null,
-            "category": "flights",
-            "channel": "direct",
-            "label": "3X points on Southwest purchases",
-            "min_transaction": null,
-            "per": {
-              "amount": 100,
-              "currency": "USD"
-            },
-            "points": 3,
-            "rotating": false,
-            "rounding": null
-          },
-          "op": "set",
-          "path": "/earn/flights",
-          "to": {
-            "auto_top_category": false,
-            "cap": null,
-            "cap_group": null,
-            "category": "flights",
-            "channel": "direct",
-            "label": "4 points per $1 on Southwest Airlines purchases",
-            "min_transaction": null,
-            "per": {
-              "amount": 100,
-              "currency": "USD"
-            },
-            "points": 4,
-            "rotating": false,
-            "rounding": null
-          }
-        }
-      ],
-      "effective": {
-        "not_after": "2021-10-27",
-        "not_before": "2021-09-24"
-      },
-      "key": "2021-10-earn-flights",
-      "note": "First shown in the Wayback snapshot of 20211027071819; the snapshot of 20210924205911 still showed the previous value.",
-      "sources": [
-        {
-          "accessed": "2026-12-03",
-          "archive_url": "https://web.archive.org/web/20211027071819/https://creditcards.chase.com/business-credit-cards/southwest/performance-business",
-          "kind": "official-page",
-          "quote": "You'll earn 4 points for each $1 spent on purchases made directly with Southwest Airlines ® , including flight, inflight, Southwest ® gift card, and Southwest Vacations ® package purchases.",
           "type": "primary",
           "url": "https://creditcards.chase.com/business-credit-cards/southwest/performance-business"
         }
@@ -235,10 +182,7 @@
           }
         }
       ],
-      "effective": {
-        "not_after": "2021-10-27",
-        "not_before": "2021-09-24"
-      },
+      "effective": "2021-10-19",
       "key": "2021-10-earn-transit",
       "note": "First shown in the Wayback snapshot of 20211027071819; the snapshot of 20210924205911 still showed the previous value.",
       "sources": [
@@ -249,6 +193,14 @@
           "quote": "Earn 2 points for every $1 you spend on local transit and commuting, including rideshare services.",
           "type": "primary",
           "url": "https://creditcards.chase.com/business-credit-cards/southwest/performance-business"
+        },
+        {
+          "accessed": "2026-12-04",
+          "archive_url": null,
+          "kind": "press-release",
+          "quote": "New benefit: 2X points per $1 spent on local transit and commuting purchases, including rideshare.",
+          "type": "primary",
+          "url": "https://media.chase.com/news/chase-and-southwest-airlines-expand-benefits-for-southwest-rapid-rewards-cardmembers"
         }
       ]
     },
@@ -258,37 +210,60 @@
       "changes": [
         {
           "from": {
-            "amount": 19900,
-            "currency": "USD",
-            "first_year_waived": false,
-            "tax_included": null,
-            "waiver_condition": null
+            "auto_top_category": false,
+            "cap": null,
+            "cap_group": null,
+            "category": "flights",
+            "channel": "direct",
+            "label": "3X points on Southwest purchases",
+            "min_transaction": null,
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 3,
+            "rotating": false,
+            "rounding": null
           },
           "op": "set",
-          "path": "/annual_fee",
+          "path": "/earn/flights",
           "to": {
-            "amount": 29900,
-            "currency": "USD",
-            "first_year_waived": false,
-            "tax_included": null,
-            "waiver_condition": null
+            "auto_top_category": false,
+            "cap": null,
+            "cap_group": null,
+            "category": "flights",
+            "channel": "direct",
+            "label": "4 points per $1 on Southwest Airlines purchases",
+            "min_transaction": null,
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 4,
+            "rotating": false,
+            "rounding": null
           }
         }
       ],
-      "effective": {
-        "not_after": "2025-08-15",
-        "not_before": "2025-05-30"
-      },
-      "key": "2025-08-annual-fee",
-      "note": "First shown in the Wayback snapshot of 20250815215025; the snapshot of 20250530115446 still showed the previous value.",
+      "effective": "2021-10-19",
+      "key": "2021-10-earn-flights",
+      "note": "First shown in the Wayback snapshot of 20211027071819; the snapshot of 20210924205911 still showed the previous value.",
       "sources": [
         {
           "accessed": "2026-12-03",
-          "archive_url": "https://web.archive.org/web/20250815215025/https://creditcards.chase.com/business-credit-cards/southwest/performance-business",
+          "archive_url": "https://web.archive.org/web/20211027071819/https://creditcards.chase.com/business-credit-cards/southwest/performance-business",
           "kind": "official-page",
-          "quote": "$299 applied to first billing statement.",
+          "quote": "You'll earn 4 points for each $1 spent on purchases made directly with Southwest Airlines ® , including flight, inflight, Southwest ® gift card, and Southwest Vacations ® package purchases.",
           "type": "primary",
           "url": "https://creditcards.chase.com/business-credit-cards/southwest/performance-business"
+        },
+        {
+          "accessed": "2026-12-04",
+          "archive_url": null,
+          "kind": "press-release",
+          "quote": "Enhanced benefit: 4X points per $1 spent on Southwest purchases.",
+          "type": "primary",
+          "url": "https://media.chase.com/news/chase-and-southwest-airlines-expand-benefits-for-southwest-rapid-rewards-cardmembers"
         }
       ]
     },
@@ -381,15 +356,13 @@
       "audience": "new",
       "changes": [
         {
-          "op": "add",
-          "path": "/earn/dining",
-          "to": {
+          "from": {
             "auto_top_category": false,
             "cap": null,
             "cap_group": null,
-            "category": "dining",
+            "category": "internet-cable-phone",
             "channel": "any",
-            "label": "2 points per $1 spent on restaurant purchases",
+            "label": "2 points on Internet, cable, and phone services",
             "min_transaction": null,
             "per": {
               "amount": 100,
@@ -398,63 +371,23 @@
             "points": 2,
             "rotating": false,
             "rounding": null
-          }
+          },
+          "op": "remove",
+          "path": "/earn/internet-cable-phone"
         }
       ],
       "effective": {
         "not_after": "2025-08-15",
         "not_before": "2025-05-30"
       },
-      "key": "2025-08-earn-dining",
+      "key": "2025-08-earn-internet-cable-phone",
       "note": "First shown in the Wayback snapshot of 20250815215025; the snapshot of 20250530115446 still showed the previous value.",
       "sources": [
         {
           "accessed": "2026-12-03",
           "archive_url": "https://web.archive.org/web/20250815215025/https://creditcards.chase.com/business-credit-cards/southwest/performance-business",
           "kind": "official-page",
-          "quote": "Earn 2 points per $1 spent on gas station and restaurant purchases",
-          "type": "primary",
-          "url": "https://creditcards.chase.com/business-credit-cards/southwest/performance-business"
-        }
-      ]
-    },
-    {
-      "announced": null,
-      "audience": "new",
-      "changes": [
-        {
-          "op": "add",
-          "path": "/earn/gas",
-          "to": {
-            "auto_top_category": false,
-            "cap": null,
-            "cap_group": null,
-            "category": "gas",
-            "channel": "any",
-            "label": "2 points per $1 spent on gas station purchases",
-            "min_transaction": null,
-            "per": {
-              "amount": 100,
-              "currency": "USD"
-            },
-            "points": 2,
-            "rotating": false,
-            "rounding": null
-          }
-        }
-      ],
-      "effective": {
-        "not_after": "2025-08-15",
-        "not_before": "2025-05-30"
-      },
-      "key": "2025-08-earn-gas",
-      "note": "First shown in the Wayback snapshot of 20250815215025; the snapshot of 20250530115446 still showed the previous value.",
-      "sources": [
-        {
-          "accessed": "2026-12-03",
-          "archive_url": "https://web.archive.org/web/20250815215025/https://creditcards.chase.com/business-credit-cards/southwest/performance-business",
-          "kind": "official-page",
-          "quote": "Earn 2 points per $1 spent on gas station and restaurant purchases",
+          "quote": null,
           "type": "primary",
           "url": "https://creditcards.chase.com/business-credit-cards/southwest/performance-business"
         }
@@ -501,10 +434,7 @@
           }
         }
       ],
-      "effective": {
-        "not_after": "2025-08-15",
-        "not_before": "2025-05-30"
-      },
+      "effective": "2025-07-24",
       "key": "2025-08-earn-hotels",
       "note": "First shown in the Wayback snapshot of 20250815215025; the snapshot of 20250530115446 still showed the previous value.",
       "sources": [
@@ -515,6 +445,108 @@
           "quote": "Earn 2 points per $1 spent on hotel accommodations booked directly with the hotel",
           "type": "primary",
           "url": "https://creditcards.chase.com/business-credit-cards/southwest/performance-business"
+        },
+        {
+          "accessed": "2026-12-04",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://awardwallet.com/news/southwest-rapid-rewards/credit-card-overhaul-2025/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "op": "add",
+          "path": "/earn/gas",
+          "to": {
+            "auto_top_category": false,
+            "cap": null,
+            "cap_group": null,
+            "category": "gas",
+            "channel": "any",
+            "label": "2 points per $1 spent on gas station purchases",
+            "min_transaction": null,
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 2,
+            "rotating": false,
+            "rounding": null
+          }
+        }
+      ],
+      "effective": "2025-07-24",
+      "key": "2025-08-earn-gas",
+      "note": "First shown in the Wayback snapshot of 20250815215025; the snapshot of 20250530115446 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-03",
+          "archive_url": "https://web.archive.org/web/20250815215025/https://creditcards.chase.com/business-credit-cards/southwest/performance-business",
+          "kind": "official-page",
+          "quote": "Earn 2 points per $1 spent on gas station and restaurant purchases",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/business-credit-cards/southwest/performance-business"
+        },
+        {
+          "accessed": "2026-12-04",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://awardwallet.com/news/southwest-rapid-rewards/credit-card-overhaul-2025/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "op": "add",
+          "path": "/earn/dining",
+          "to": {
+            "auto_top_category": false,
+            "cap": null,
+            "cap_group": null,
+            "category": "dining",
+            "channel": "any",
+            "label": "2 points per $1 spent on restaurant purchases",
+            "min_transaction": null,
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 2,
+            "rotating": false,
+            "rounding": null
+          }
+        }
+      ],
+      "effective": "2025-07-24",
+      "key": "2025-08-earn-dining",
+      "note": "First shown in the Wayback snapshot of 20250815215025; the snapshot of 20250530115446 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-03",
+          "archive_url": "https://web.archive.org/web/20250815215025/https://creditcards.chase.com/business-credit-cards/southwest/performance-business",
+          "kind": "official-page",
+          "quote": "Earn 2 points per $1 spent on gas station and restaurant purchases",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/business-credit-cards/southwest/performance-business"
+        },
+        {
+          "accessed": "2026-12-04",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://awardwallet.com/news/southwest-rapid-rewards/credit-card-overhaul-2025/"
         }
       ]
     },
@@ -524,39 +556,168 @@
       "changes": [
         {
           "from": {
-            "auto_top_category": false,
-            "cap": null,
-            "cap_group": null,
-            "category": "internet-cable-phone",
-            "channel": "any",
-            "label": "2 points on Internet, cable, and phone services",
-            "min_transaction": null,
-            "per": {
-              "amount": 100,
-              "currency": "USD"
-            },
-            "points": 2,
-            "rotating": false,
-            "rounding": null
+            "amount": 19900,
+            "currency": "USD",
+            "first_year_waived": false,
+            "tax_included": null,
+            "waiver_condition": null
           },
-          "op": "remove",
-          "path": "/earn/internet-cable-phone"
+          "op": "set",
+          "path": "/annual_fee",
+          "to": {
+            "amount": 29900,
+            "currency": "USD",
+            "first_year_waived": false,
+            "tax_included": null,
+            "waiver_condition": null
+          }
         }
       ],
-      "effective": {
-        "not_after": "2025-08-15",
-        "not_before": "2025-05-30"
-      },
-      "key": "2025-08-earn-internet-cable-phone",
+      "effective": "2025-07-24",
+      "key": "2025-08-annual-fee",
       "note": "First shown in the Wayback snapshot of 20250815215025; the snapshot of 20250530115446 still showed the previous value.",
       "sources": [
         {
           "accessed": "2026-12-03",
           "archive_url": "https://web.archive.org/web/20250815215025/https://creditcards.chase.com/business-credit-cards/southwest/performance-business",
           "kind": "official-page",
-          "quote": null,
+          "quote": "$299 applied to first billing statement.",
           "type": "primary",
           "url": "https://creditcards.chase.com/business-credit-cards/southwest/performance-business"
+        },
+        {
+          "accessed": "2026-12-04",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://www.doctorofcredit.com/source-chase-to-increase-annual-fee-on-their-southwest-card-line/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 80000,
+                    "program": "global/programs/southwest-rapid-rewards",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 500000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 120000,
+                    "program": "global/programs/southwest-rapid-rewards",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 1000000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": "2025-09",
+      "key": "2025-09-offers-public",
+      "note": "From a lead; no primary source confirms it yet.",
+      "sources": [
+        {
+          "accessed": "2026-12-04",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://upgradedpoints.com/credit-cards/reviews/southwest-performance-business-card/welcome-offer-history/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 120000,
+                    "program": "global/programs/southwest-rapid-rewards",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 1000000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 80000,
+                    "program": "global/programs/southwest-rapid-rewards",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 500000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": "2025-10",
+      "key": "2025-10-offers-public",
+      "note": "From a lead; no primary source confirms it yet.",
+      "sources": [
+        {
+          "accessed": "2026-12-04",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://upgradedpoints.com/credit-cards/reviews/southwest-performance-business-card/welcome-offer-history/"
         }
       ]
     }
