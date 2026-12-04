@@ -1,0 +1,679 @@
+{
+  "$schema": "https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0/schema/v0/card.schema.json",
+  "id": "us/cards/amex/hilton-aspire",
+  "events": [
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "auto_top_category": false,
+            "cap": null,
+            "cap_group": null,
+            "category": "hotels",
+            "channel": "direct",
+            "label": "Earn 14x Points on Hilton Purchases",
+            "min_transaction": null,
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 14,
+            "rotating": false,
+            "rounding": null
+          },
+          "op": "set",
+          "path": "/earn/hotels",
+          "to": {
+            "auto_top_category": false,
+            "cap": null,
+            "cap_group": null,
+            "category": "hotels",
+            "channel": "any",
+            "label": "14X Points On Hotels & Resorts in the Hilton portfolio",
+            "min_transaction": null,
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 14,
+            "rotating": false,
+            "rounding": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2025-04-07",
+        "not_before": "2021-03-13"
+      },
+      "key": "2025-04-earn-hotels",
+      "note": "First shown in the Wayback snapshot of 20210405234059; the snapshot of 20210316013100 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-04",
+          "archive_url": "https://web.archive.org/web/20210405234059/https://www.americanexpress.com/us/credit-cards/card/hilton-honors-aspire/",
+          "kind": "official-page",
+          "quote": "14X POINTS On Hotels & Resorts",
+          "type": "primary",
+          "url": "https://www.americanexpress.com/us/credit-cards/card/hilton-honors-aspire/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "op": "add",
+          "path": "/earn/car-rentals",
+          "to": {
+            "auto_top_category": false,
+            "cap": null,
+            "cap_group": null,
+            "category": "car-rentals",
+            "channel": "direct",
+            "label": "On Select Travel - car rentals booked directly with select car rental companies",
+            "min_transaction": null,
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 7,
+            "rotating": false,
+            "rounding": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2023-10-19",
+        "not_before": "2021-07-29"
+      },
+      "key": "2023-10-earn-car-rentals",
+      "note": "First shown in the Wayback snapshot of 20220329201846; the snapshot of 20220124114655 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-04",
+          "archive_url": "https://web.archive.org/web/20220329201846/https://www.americanexpress.com/us/credit-cards/card/hilton-honors-aspire/",
+          "kind": "official-page",
+          "quote": "7X POINTS On Select Travel",
+          "type": "primary",
+          "url": "https://www.americanexpress.com/us/credit-cards/card/hilton-honors-aspire/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "auto_top_category": false,
+            "cap": null,
+            "cap_group": null,
+            "category": "hotels",
+            "channel": "any",
+            "label": "14X Points On Hotels & Resorts in the Hilton portfolio",
+            "min_transaction": null,
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 14,
+            "rotating": false,
+            "rounding": null
+          },
+          "op": "remove",
+          "path": "/earn/hotels"
+        }
+      ],
+      "effective": {
+        "not_after": "2025-04-07",
+        "not_before": "2021-07-29"
+      },
+      "key": "2025-04-earn-hotels-2",
+      "note": "First shown in the Wayback snapshot of 20220928185642; the snapshot of 20220731130920 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-04",
+          "archive_url": "https://web.archive.org/web/20220928185642/https://www.americanexpress.com/us/credit-cards/card/hilton-honors-aspire/",
+          "kind": "official-page",
+          "quote": null,
+          "type": "primary",
+          "url": "https://www.americanexpress.com/us/credit-cards/card/hilton-honors-aspire/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "op": "add",
+          "path": "/earn/hotels",
+          "to": {
+            "auto_top_category": false,
+            "cap": null,
+            "cap_group": null,
+            "category": "hotels",
+            "channel": "direct",
+            "label": "14X POINTS On Hotels & Resorts",
+            "min_transaction": null,
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 14,
+            "rotating": false,
+            "rounding": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2025-04-07",
+        "not_before": "2022-10-31"
+      },
+      "key": "2025-04-earn-hotels-3",
+      "note": "First shown in the Wayback snapshot of 20230722171719; the snapshot of 20230102193112 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-04",
+          "archive_url": "https://web.archive.org/web/20230722171719/https://www.americanexpress.com/us/credit-cards/card/hilton-honors-aspire/",
+          "kind": "official-page",
+          "quote": "14X POINTS On Hotels & Resorts",
+          "type": "primary",
+          "url": "https://www.americanexpress.com/us/credit-cards/card/hilton-honors-aspire/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 150000,
+                    "program": "global/programs/hilton-honors",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 400000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 6,
+                "rewards": [
+                  {
+                    "points": 150000,
+                    "program": "global/programs/hilton-honors",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 600000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2024-05-04",
+        "not_before": "2023-08-06"
+      },
+      "key": "2024-05-offers-public",
+      "note": "First shown in the Wayback snapshot of 20240406220451; the snapshot of 20231001025508 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-04",
+          "archive_url": "https://web.archive.org/web/20240406220451/https://www.americanexpress.com/us/credit-cards/card/hilton-honors-aspire/",
+          "kind": "official-page",
+          "quote": "Earn 150,000 Hilton Honors Bonus Points with the Hilton Honors American Express Aspire Card after you spend $6,000 in purchases on the Card within your first 6 months of Card Membership.",
+          "type": "primary",
+          "url": "https://www.americanexpress.com/us/credit-cards/card/hilton-honors-aspire/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "amount": 45000,
+            "currency": "USD",
+            "first_year_waived": false,
+            "tax_included": null,
+            "waiver_condition": null
+          },
+          "op": "set",
+          "path": "/annual_fee",
+          "to": {
+            "amount": 55000,
+            "currency": "USD",
+            "first_year_waived": false,
+            "tax_included": null,
+            "waiver_condition": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2024-01-09",
+        "not_before": "2023-10-19"
+      },
+      "key": "2024-01-annual-fee",
+      "note": "First shown in the Wayback snapshot of 20231118065101; the snapshot of 20231105052319 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-04",
+          "archive_url": "https://web.archive.org/web/20231118065101/https://www.americanexpress.com/us/credit-cards/card/hilton-honors-aspire/",
+          "kind": "official-page",
+          "quote": "Annual Fee: $550",
+          "type": "primary",
+          "url": "https://www.americanexpress.com/us/credit-cards/card/hilton-honors-aspire/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 6,
+                "rewards": [
+                  {
+                    "points": 150000,
+                    "program": "global/programs/hilton-honors",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 600000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 6,
+                "rewards": [
+                  {
+                    "points": 175000,
+                    "program": "global/programs/hilton-honors",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 600000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2025-01-07",
+        "not_before": "2023-10-19"
+      },
+      "key": "2025-01-offers-public",
+      "note": "First shown in the Wayback snapshot of 20241106231240; the snapshot of 20241006232923 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-04",
+          "archive_url": "https://web.archive.org/web/20241106231240/https://www.americanexpress.com/us/credit-cards/card/hilton-honors-aspire/",
+          "kind": "official-page",
+          "quote": "Earn 175,000 Hilton Honors Bonus Points",
+          "type": "primary",
+          "url": "https://www.americanexpress.com/us/credit-cards/card/hilton-honors-aspire/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 6,
+                "rewards": [
+                  {
+                    "points": 175000,
+                    "program": "global/programs/hilton-honors",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 600000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 6,
+                "rewards": [
+                  {
+                    "points": 150000,
+                    "program": "global/programs/hilton-honors",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 600000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2025-11-28",
+        "not_before": "2023-10-19"
+      },
+      "key": "2025-11-offers-public",
+      "note": "First shown in the Wayback snapshot of 20250809173109; the snapshot of 20250522130415 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-04",
+          "archive_url": "https://web.archive.org/web/20250809173109/https://www.americanexpress.com/us/credit-cards/card/hilton-honors-aspire/",
+          "kind": "official-page",
+          "quote": "Earn 150,000 Hilton Honors Bonus Points with the Hilton Honors American Express Aspire Card after you spend $6,000 in purchases on the Card within your first 6 months of Card Membership.",
+          "type": "primary",
+          "url": "https://www.americanexpress.com/us/credit-cards/card/hilton-honors-aspire/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 6,
+                "rewards": [
+                  {
+                    "points": 150000,
+                    "program": "global/programs/hilton-honors",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 600000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 6,
+                "rewards": [
+                  {
+                    "points": 175000,
+                    "program": "global/programs/hilton-honors",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 600000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2026-05-27",
+        "not_before": "2023-10-19"
+      },
+      "key": "2026-05-offers-public",
+      "note": "First shown in the Wayback snapshot of 20260226185209; the snapshot of 20260131093020 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-04",
+          "archive_url": "https://web.archive.org/web/20260226185209/https://www.americanexpress.com/us/credit-cards/card/hilton-honors-aspire/",
+          "kind": "official-page",
+          "quote": "Earn 175,000 Hilton Honors Bonus Points",
+          "type": "primary",
+          "url": "https://www.americanexpress.com/us/credit-cards/card/hilton-honors-aspire/"
+        }
+      ]
+    }
+  ],
+  "initial": {
+    "effective": "2019-10-01",
+    "sources": [
+      {
+        "accessed": "2026-12-04",
+        "archive_url": "https://web.archive.org/web/20191001090432/https://www.americanexpress.com/us/credit-cards/card/hilton-honors-aspire/",
+        "kind": "official-page",
+        "quote": "Hilton Honors American Express Aspire Card",
+        "type": "primary",
+        "url": "https://www.americanexpress.com/us/credit-cards/card/hilton-honors-aspire/"
+      },
+      {
+        "accessed": "2026-12-04",
+        "archive_url": "https://web.archive.org/web/20191001090432/https://www.americanexpress.com/us/credit-cards/card/hilton-honors-aspire/",
+        "kind": "official-page",
+        "quote": "$450 ¤",
+        "type": "primary",
+        "url": "https://www.americanexpress.com/us/credit-cards/card/hilton-honors-aspire/"
+      },
+      {
+        "accessed": "2026-12-04",
+        "archive_url": "https://web.archive.org/web/20200101202130/https://www.americanexpress.com/us/credit-cards/card/hilton-honors-aspire/",
+        "kind": "official-page",
+        "quote": "NO FOREIGN TRANSACTION FEES",
+        "type": "primary",
+        "url": "https://www.americanexpress.com/us/credit-cards/card/hilton-honors-aspire/"
+      },
+      {
+        "accessed": "2026-12-04",
+        "archive_url": "https://web.archive.org/web/20191001090432/https://www.americanexpress.com/us/credit-cards/card/hilton-honors-aspire/",
+        "kind": "official-page",
+        "quote": "Earn 150,000 Hilton Honors Bonus Points after you spend $4,000 in purchases on the Card within your first 3 months of Card Membership.",
+        "type": "primary",
+        "url": "https://www.americanexpress.com/us/credit-cards/card/hilton-honors-aspire/"
+      },
+      {
+        "accessed": "2026-12-04",
+        "archive_url": "https://web.archive.org/web/20191001090432/https://www.americanexpress.com/us/credit-cards/card/hilton-honors-aspire/",
+        "kind": "official-page",
+        "quote": "You'll earn 7X Hilton Honors Bonus Points for each dollar of eligible purchases on your Card at U.S. restaurants.",
+        "type": "primary",
+        "url": "https://www.americanexpress.com/us/credit-cards/card/hilton-honors-aspire/"
+      },
+      {
+        "accessed": "2026-12-04",
+        "archive_url": "https://web.archive.org/web/20191001090432/https://www.americanexpress.com/us/credit-cards/card/hilton-honors-aspire/",
+        "kind": "official-page",
+        "quote": "You'll earn 7X Hilton Honors Bonus Points for each dollar of eligible purchases on your Card on flights booked directly with airlines or amextravel.com",
+        "type": "primary",
+        "url": "https://www.americanexpress.com/us/credit-cards/card/hilton-honors-aspire/"
+      },
+      {
+        "accessed": "2026-12-04",
+        "archive_url": "https://web.archive.org/web/20191001090432/https://www.americanexpress.com/us/credit-cards/card/hilton-honors-aspire/",
+        "kind": "official-page",
+        "quote": "You'll earn 14X Hilton Honors Bonus Points for each dollar of eligible purchases charged on your Card directly with a hotel or resort within the Hilton portfolio.",
+        "type": "primary",
+        "url": "https://www.americanexpress.com/us/credit-cards/card/hilton-honors-aspire/"
+      },
+      {
+        "accessed": "2026-12-04",
+        "archive_url": "https://web.archive.org/web/20191001090432/https://www.americanexpress.com/us/credit-cards/card/hilton-honors-aspire/",
+        "kind": "official-page",
+        "quote": "You'll earn 3X Hilton Honors Bonus Points for all other eligible purchases on your Card.",
+        "type": "primary",
+        "url": "https://www.americanexpress.com/us/credit-cards/card/hilton-honors-aspire/"
+      }
+    ],
+    "state": {
+      "annual_fee": {
+        "amount": 45000,
+        "currency": "USD",
+        "first_year_waived": false,
+        "tax_included": null,
+        "waiver_condition": null
+      },
+      "benefits": null,
+      "business": "none",
+      "credits": null,
+      "earn": {
+        "dining": {
+          "auto_top_category": false,
+          "cap": null,
+          "cap_group": null,
+          "category": "dining",
+          "channel": "any",
+          "label": "Earn 7x Points on Dining",
+          "min_transaction": null,
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 7,
+          "rotating": false,
+          "rounding": null
+        },
+        "flights": {
+          "auto_top_category": false,
+          "cap": null,
+          "cap_group": null,
+          "category": "flights",
+          "channel": "any",
+          "label": "Earn 7x Points on Select Travel (flights)",
+          "min_transaction": null,
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 7,
+          "rotating": false,
+          "rounding": null
+        },
+        "hotels": {
+          "auto_top_category": false,
+          "cap": null,
+          "cap_group": null,
+          "category": "hotels",
+          "channel": "direct",
+          "label": "Earn 14x Points on Hilton Purchases",
+          "min_transaction": null,
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 14,
+          "rotating": false,
+          "rounding": null
+        },
+        "other": {
+          "auto_top_category": false,
+          "cap": null,
+          "cap_group": null,
+          "category": "other",
+          "channel": "any",
+          "label": "Earn 3x Points on Other Purchases",
+          "min_transaction": null,
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 3,
+          "rotating": false,
+          "rounding": null
+        }
+      },
+      "family": "hilton",
+      "fx_fee_bps": 0,
+      "issuer": "us/issuers/amex",
+      "links": {
+        "official": "https://www.americanexpress.com/us/credit-cards/card/hilton-honors-aspire/",
+        "terms": null
+      },
+      "name": {
+        "en": "Hilton Honors American Express Aspire Card"
+      },
+      "network": "amex",
+      "offers": {
+        "public": {
+          "eligibility_text": null,
+          "tiers": [
+            {
+              "months": 3,
+              "rewards": [
+                {
+                  "points": 150000,
+                  "program": "global/programs/hilton-honors",
+                  "type": "points"
+                }
+              ],
+              "spend": {
+                "amount": 400000,
+                "currency": "USD"
+              }
+            }
+          ],
+          "via": null
+        }
+      },
+      "predecessor": null,
+      "program": "global/programs/hilton-honors",
+      "requires_local_credit_history": null,
+      "segment": "personal",
+      "status": "active"
+    }
+  }
+}
