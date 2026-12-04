@@ -1,0 +1,551 @@
+{
+  "$schema": "https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0/schema/v0/card.schema.json",
+  "id": "us/cards/amex/hilton-surpass",
+  "events": [
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 125000,
+                    "program": "global/programs/hilton-honors",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 200000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 150000,
+                    "program": "global/programs/hilton-honors",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 200000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2021-02-01",
+        "not_before": "2020-02-01"
+      },
+      "key": "2021-02-offers-public",
+      "note": "First shown in the Wayback snapshot of 20200312002123; the snapshot of 20200226102452 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-04",
+          "archive_url": "https://web.archive.org/web/20200312002123/https://www.americanexpress.com/us/credit-cards/card/hilton-honors-surpass/",
+          "kind": "official-page",
+          "quote": "Plus, earn 150,000 Hilton Honors Bonus Points after you spend $2,000 in purchases on the Card within your first 3 months of Card Membership.",
+          "type": "primary",
+          "url": "https://www.americanexpress.com/us/credit-cards/card/hilton-honors-surpass/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "amount": 9500,
+            "currency": "USD",
+            "first_year_waived": false,
+            "tax_included": null,
+            "waiver_condition": null
+          },
+          "op": "set",
+          "path": "/annual_fee",
+          "to": {
+            "amount": 9500,
+            "currency": "USD",
+            "first_year_waived": true,
+            "tax_included": null,
+            "waiver_condition": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2024-07-22",
+        "not_before": "2021-02-01"
+      },
+      "key": "2024-07-annual-fee",
+      "note": "First shown in the Wayback snapshot of 20210503231501; the snapshot of 20210423184259 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-04",
+          "archive_url": "https://web.archive.org/web/20210503231501/https://www.americanexpress.com/us/credit-cards/card/hilton-honors-surpass/",
+          "kind": "official-page",
+          "quote": "Annual Fee: $0 intro annual fee for the first year, then $ 95",
+          "type": "primary",
+          "url": "https://www.americanexpress.com/us/credit-cards/card/hilton-honors-surpass/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 150000,
+                    "program": "global/programs/hilton-honors",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 200000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 130000,
+                    "program": "global/programs/hilton-honors",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 200000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2024-07-22",
+        "not_before": "2021-02-01"
+      },
+      "key": "2024-07-offers-public",
+      "note": "First shown in the Wayback snapshot of 20210503231501; the snapshot of 20210423184259 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-04",
+          "archive_url": "https://web.archive.org/web/20210503231501/https://www.americanexpress.com/us/credit-cards/card/hilton-honors-surpass/",
+          "kind": "official-page",
+          "quote": "Earn 130,000 Bonus Points after you spend $2,000 in purchases on the Card in the first 3 months.",
+          "type": "primary",
+          "url": "https://www.americanexpress.com/us/credit-cards/card/hilton-honors-surpass/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "amount": 9500,
+            "currency": "USD",
+            "first_year_waived": true,
+            "tax_included": null,
+            "waiver_condition": null
+          },
+          "op": "set",
+          "path": "/annual_fee",
+          "to": {
+            "amount": 15000,
+            "currency": "USD",
+            "first_year_waived": false,
+            "tax_included": null,
+            "waiver_condition": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2024-07-22",
+        "not_before": "2021-07-29"
+      },
+      "key": "2024-07-annual-fee-2",
+      "note": "First shown in the Wayback snapshot of 20221014161434; the snapshot of 20221001045510 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-04",
+          "archive_url": "https://web.archive.org/web/20221014161434/https://www.americanexpress.com/us/credit-cards/card/hilton-honors-surpass/",
+          "kind": "official-page",
+          "quote": "Annual Fee: $150",
+          "type": "primary",
+          "url": "https://www.americanexpress.com/us/credit-cards/card/hilton-honors-surpass/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 130000,
+                    "program": "global/programs/hilton-honors",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 200000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 6,
+                "rewards": [
+                  {
+                    "points": 170000,
+                    "program": "global/programs/hilton-honors",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 300000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2024-07-22",
+        "not_before": "2021-07-29"
+      },
+      "key": "2024-07-offers-public-2",
+      "note": "First shown in the Wayback snapshot of 20221014161434; the snapshot of 20221001045510 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-04",
+          "archive_url": "https://web.archive.org/web/20221014161434/https://www.americanexpress.com/us/credit-cards/card/hilton-honors-surpass/",
+          "kind": "official-page",
+          "quote": "Earn 170,000 Hilton Honors Bonus Points with the Hilton Honors American Express Surpass ® Card after you spend $3,000 in purchases on the Card within your first 6 months of Card Membership.",
+          "type": "primary",
+          "url": "https://www.americanexpress.com/us/credit-cards/card/hilton-honors-surpass/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 6,
+                "rewards": [
+                  {
+                    "points": 170000,
+                    "program": "global/programs/hilton-honors",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 300000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 6,
+                "rewards": [
+                  {
+                    "points": 130000,
+                    "program": "global/programs/hilton-honors",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 300000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2025-01-30",
+        "not_before": "2023-12-05"
+      },
+      "key": "2025-01-offers-public",
+      "note": "First shown in the Wayback snapshot of 20241106231226; the snapshot of 20241007013333 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-04",
+          "archive_url": "https://web.archive.org/web/20241106231226/https://www.americanexpress.com/us/credit-cards/card/hilton-honors-surpass/",
+          "kind": "official-page",
+          "quote": "Earn 130,000 Hilton Honors Bonus Points",
+          "type": "primary",
+          "url": "https://www.americanexpress.com/us/credit-cards/card/hilton-honors-surpass/"
+        }
+      ]
+    }
+  ],
+  "initial": {
+    "effective": "2019-07-18",
+    "sources": [
+      {
+        "accessed": "2026-12-04",
+        "archive_url": "https://web.archive.org/web/20190718224013/https://www.americanexpress.com/us/credit-cards/card/hilton-honors-surpass/",
+        "kind": "official-page",
+        "quote": "Hilton Honors American Express Surpass® Card",
+        "type": "primary",
+        "url": "https://www.americanexpress.com/us/credit-cards/card/hilton-honors-surpass/"
+      },
+      {
+        "accessed": "2026-12-04",
+        "archive_url": "https://web.archive.org/web/20190718224013/https://www.americanexpress.com/us/credit-cards/card/hilton-honors-surpass/",
+        "kind": "official-page",
+        "quote": "$ 95",
+        "type": "primary",
+        "url": "https://www.americanexpress.com/us/credit-cards/card/hilton-honors-surpass/"
+      },
+      {
+        "accessed": "2026-12-04",
+        "archive_url": "https://web.archive.org/web/20191001101119/https://www.americanexpress.com/us/credit-cards/card/hilton-honors-surpass/",
+        "kind": "official-page",
+        "quote": "NO FOREIGN TRANSACTION FEES",
+        "type": "primary",
+        "url": "https://www.americanexpress.com/us/credit-cards/card/hilton-honors-surpass/"
+      },
+      {
+        "accessed": "2026-12-04",
+        "archive_url": "https://web.archive.org/web/20191001101119/https://www.americanexpress.com/us/credit-cards/card/hilton-honors-surpass/",
+        "kind": "official-page",
+        "quote": "EARN 125,000 HILTON HONORS BONUS POINTS after you spend $2,000 in purchases on the Card within the first 3 months of Card Membership.",
+        "type": "primary",
+        "url": "https://www.americanexpress.com/us/credit-cards/card/hilton-honors-surpass/"
+      },
+      {
+        "accessed": "2026-12-04",
+        "archive_url": "https://web.archive.org/web/20190718224013/https://www.americanexpress.com/us/credit-cards/card/hilton-honors-surpass/",
+        "kind": "official-page",
+        "quote": "Earn 6X Hilton Honors Bonus Points for each dollar of eligible purchases on your Card at U.S. restaurants and U.S. supermarkets.",
+        "type": "primary",
+        "url": "https://www.americanexpress.com/us/credit-cards/card/hilton-honors-surpass/"
+      },
+      {
+        "accessed": "2026-12-04",
+        "archive_url": "https://web.archive.org/web/20190718224013/https://www.americanexpress.com/us/credit-cards/card/hilton-honors-surpass/",
+        "kind": "official-page",
+        "quote": "Earn 6X Hilton Honors Bonus Points for each dollar of eligible purchases on your Card at U.S. gas stations.",
+        "type": "primary",
+        "url": "https://www.americanexpress.com/us/credit-cards/card/hilton-honors-surpass/"
+      },
+      {
+        "accessed": "2026-12-04",
+        "archive_url": "https://web.archive.org/web/20190718224013/https://www.americanexpress.com/us/credit-cards/card/hilton-honors-surpass/",
+        "kind": "official-page",
+        "quote": "Earn 12X Hilton Honors Bonus Points for each dollar of eligible purchases charged on your Card directly with a hotel or resort within the Hilton portfolio.",
+        "type": "primary",
+        "url": "https://www.americanexpress.com/us/credit-cards/card/hilton-honors-surpass/"
+      },
+      {
+        "accessed": "2026-12-04",
+        "archive_url": "https://web.archive.org/web/20190718224013/https://www.americanexpress.com/us/credit-cards/card/hilton-honors-surpass/",
+        "kind": "official-page",
+        "quote": "Earn 3X Hilton Honors Bonus Points for all other eligible purchases on your Card.",
+        "type": "primary",
+        "url": "https://www.americanexpress.com/us/credit-cards/card/hilton-honors-surpass/"
+      }
+    ],
+    "state": {
+      "annual_fee": {
+        "amount": 9500,
+        "currency": "USD",
+        "first_year_waived": false,
+        "tax_included": null,
+        "waiver_condition": null
+      },
+      "benefits": null,
+      "business": "none",
+      "credits": null,
+      "earn": {
+        "dining": {
+          "auto_top_category": false,
+          "cap": null,
+          "cap_group": null,
+          "category": "dining",
+          "channel": "any",
+          "label": "Earn 6X Points on Groceries & Dining",
+          "min_transaction": null,
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 6,
+          "rotating": false,
+          "rounding": null
+        },
+        "gas": {
+          "auto_top_category": false,
+          "cap": null,
+          "cap_group": null,
+          "category": "gas",
+          "channel": "any",
+          "label": "Earn 6X Points on Gas",
+          "min_transaction": null,
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 6,
+          "rotating": false,
+          "rounding": null
+        },
+        "groceries": {
+          "auto_top_category": false,
+          "cap": null,
+          "cap_group": null,
+          "category": "groceries",
+          "channel": "any",
+          "label": "Earn 6X Points on Groceries & Dining",
+          "min_transaction": null,
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 6,
+          "rotating": false,
+          "rounding": null
+        },
+        "hotels": {
+          "auto_top_category": false,
+          "cap": null,
+          "cap_group": null,
+          "category": "hotels",
+          "channel": "direct",
+          "label": "Earn 12X Points on Hilton Purchases",
+          "min_transaction": null,
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 12,
+          "rotating": false,
+          "rounding": null
+        },
+        "other": {
+          "auto_top_category": false,
+          "cap": null,
+          "cap_group": null,
+          "category": "other",
+          "channel": "any",
+          "label": "Earn 3X Points on Other Purchases",
+          "min_transaction": null,
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 3,
+          "rotating": false,
+          "rounding": null
+        }
+      },
+      "family": "hilton",
+      "fx_fee_bps": 0,
+      "issuer": "us/issuers/amex",
+      "links": {
+        "official": "https://www.americanexpress.com/us/credit-cards/card/hilton-honors-surpass/",
+        "terms": null
+      },
+      "name": {
+        "en": "Hilton Honors American Express Surpass® Card"
+      },
+      "network": "amex",
+      "offers": {
+        "public": {
+          "eligibility_text": null,
+          "tiers": [
+            {
+              "months": 3,
+              "rewards": [
+                {
+                  "points": 125000,
+                  "program": "global/programs/hilton-honors",
+                  "type": "points"
+                }
+              ],
+              "spend": {
+                "amount": 200000,
+                "currency": "USD"
+              }
+            }
+          ],
+          "via": null
+        }
+      },
+      "predecessor": null,
+      "program": "global/programs/hilton-honors",
+      "requires_local_credit_history": null,
+      "segment": "personal",
+      "status": "active"
+    }
+  }
+}
