@@ -55,7 +55,7 @@
       "allOf": [
         {
           "if": { "properties": { "type": { "const": "secondary" } }, "required": ["type"] },
-          "then": { "properties": { "quote": { "type": "null" }, "kind": { "enum": ["blog", "forum"] } } }
+          "then": { "properties": { "quote": { "type": "null" }, "kind": { "enum": ["blog", "forum", "official-page"] } } }
         },
         {
           "if": { "properties": { "type": { "const": "primary" } }, "required": ["type"] },

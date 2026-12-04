@@ -81,6 +81,15 @@ test("a proposed airline writes its program, carrier and alias", () => {
   assert.equal(report.proposed.length, 1);
 });
 
+test("a program and carrier proposed from an official page cite it as a secondary source", () => {
+  const proposal = { name: "Delta SkyMiles", kind: "airline" as const, slug: "delta-skymiles", programName: "Delta SkyMiles", iata: "DL", carrierName: "Delta Air Lines" };
+  const { writes } = buildWrites({ source: "us/programs/amex-mr", rows: [{ row: row("Delta SkyMiles"), to: "global/programs/delta-skymiles", proposal, url: "https://bank.example/partners", sourceKind: "official-page", cardRatios: [] }], today: TODAY, store: store([]) });
+  for (const id of ["global/programs/delta-skymiles", "global/carriers/dl"]) {
+    assert.deepEqual(writes.get(id)?.initial.sources, [{ url: "https://bank.example/partners", archive_url: null, type: "secondary", kind: "official-page", accessed: TODAY, quote: null }], id);
+  }
+  assert.equal(writes.get("us/transfers/amex-mr/delta-skymiles")?.initial.sources[0].type, "primary");
+});
+
 test("a proposed hotel has no operator and no booking rule", () => {
   const proposal = { name: "Marriott Bonvoy", kind: "hotel" as const, slug: "marriott-bonvoy", programName: "Marriott Bonvoy", iata: null, carrierName: null };
   const { writes } = buildWrites({ source: "us/programs/amex-mr", rows: [{ row: row("Marriott Bonvoy", { kind: "hotel" }), to: "global/programs/marriott-bonvoy", proposal, url: "https://x/partners", sourceKind: "official-page", cardRatios: [] }], today: TODAY, store: store([]) });

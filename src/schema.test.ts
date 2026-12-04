@@ -29,9 +29,21 @@ test("a secondary source may not carry a quote", () => {
   assertRejected("card", json);
 });
 
-test("a secondary source must be a blog or forum", () => {
+test("a secondary source must be a blog, a forum or an official page", () => {
+  const json = cardWith({});
+  json.initial.sources = [source({ type: "secondary", kind: "press-release", quote: null })];
+  assertRejected("card", json);
+});
+
+test("a secondary official page without a quote is accepted", () => {
   const json = cardWith({});
   json.initial.sources = [source({ type: "secondary", kind: "official-page", quote: null })];
+  assert.deepEqual(validator.validateFile("card", json), []);
+});
+
+test("a secondary official page may not carry a quote", () => {
+  const json = cardWith({});
+  json.initial.sources = [source({ type: "secondary", kind: "official-page", quote: "Annual fee: $550" })];
   assertRejected("card", json);
 });
 

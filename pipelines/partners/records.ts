@@ -160,6 +160,7 @@ export function buildWrites(input: { source: string; rows: ResolvedRow[]; today:
     sourceKind === "blog"
       ? { url, archive_url: null, type: "secondary", kind: "blog", accessed: today, quote: null }
       : { url, archive_url: null, type: "primary", kind: "official-page", accessed: today, quote: shortQuote(row.quote) };
+  const citeProposed = ({ url, sourceKind }: ResolvedRow): Source => ({ url, archive_url: null, type: "secondary", kind: sourceKind === "blog" ? "blog" : "official-page", accessed: today, quote: null });
 
   for (const resolved of input.rows) {
     const { row, proposal, sourceKind, cardRatios } = resolved;
@@ -197,7 +198,7 @@ export function buildWrites(input: { source: string; rows: ResolvedRow[]; today:
             bookable: proposal.kind === "airline" ? { default: "alliance", include: null, exclude: null } : "none",
             links: { official: null },
           },
-          [cite(resolved)],
+          [citeProposed(resolved)],
           today,
         ),
       );
@@ -207,7 +208,7 @@ export function buildWrites(input: { source: string; rows: ResolvedRow[]; today:
         } else if (writes.has(carrierId)) {
           report.conflicts.push(`carrier ${proposal.iata} is already proposed in this run for ${writes.get(carrierId)?.initial.state.program}; did not point it at ${to}`);
         } else {
-          writes.set(carrierId, record("carrier", carrierId, { iata: proposal.iata, name: { en: proposal.carrierName ?? proposal.programName }, program: to }, [cite(resolved)], today));
+          writes.set(carrierId, record("carrier", carrierId, { iata: proposal.iata, name: { en: proposal.carrierName ?? proposal.programName }, program: to }, [citeProposed(resolved)], today));
         }
       }
     }
