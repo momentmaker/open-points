@@ -139,46 +139,6 @@
       "audience": "new",
       "changes": [
         {
-          "from": {
-            "amount": 45000,
-            "currency": "USD",
-            "first_year_waived": false,
-            "tax_included": null,
-            "waiver_condition": null
-          },
-          "op": "set",
-          "path": "/annual_fee",
-          "to": {
-            "amount": 69500,
-            "currency": "USD",
-            "first_year_waived": false,
-            "tax_included": null,
-            "waiver_condition": null
-          }
-        }
-      ],
-      "effective": {
-        "not_after": "2025-04-19",
-        "not_before": "2025-03-15"
-      },
-      "key": "2025-04-annual-fee",
-      "note": "First shown in the Wayback snapshot of 20250419141030; the snapshot of 20250315052936 still showed the previous value.",
-      "sources": [
-        {
-          "accessed": "2026-12-03",
-          "archive_url": "https://web.archive.org/web/20250419141030/https://creditcards.chase.com/business-credit-cards/united/united-club-business",
-          "kind": "official-page",
-          "quote": "$695 †",
-          "type": "primary",
-          "url": "https://creditcards.chase.com/business-credit-cards/united/united-club-business"
-        }
-      ]
-    },
-    {
-      "announced": null,
-      "audience": "new",
-      "changes": [
-        {
           "op": "add",
           "path": "/earn/hotels-portal",
           "to": {
@@ -199,10 +159,7 @@
           }
         }
       ],
-      "effective": {
-        "not_after": "2025-04-19",
-        "not_before": "2025-03-15"
-      },
+      "effective": "2025-03-24",
       "key": "2025-04-earn-hotels-portal",
       "note": "First shown in the Wayback snapshot of 20250419141030; the snapshot of 20250315052936 still showed the previous value.",
       "sources": [
@@ -213,6 +170,59 @@
           "quote": "5x miles on hotel stays when you prepay directly through Renowned Hotels and Resorts for United ® Cardmembers.",
           "type": "primary",
           "url": "https://creditcards.chase.com/business-credit-cards/united/united-club-business"
+        },
+        {
+          "accessed": "2026-12-04",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://upgradedpoints.com/news/united-airlines-business-credit-card-changes-2025/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "amount": 45000,
+            "currency": "USD",
+            "first_year_waived": false,
+            "tax_included": null,
+            "waiver_condition": null
+          },
+          "op": "set",
+          "path": "/annual_fee",
+          "to": {
+            "amount": 69500,
+            "currency": "USD",
+            "first_year_waived": false,
+            "tax_included": null,
+            "waiver_condition": null
+          }
+        }
+      ],
+      "effective": "2025-03-24",
+      "key": "2025-04-annual-fee",
+      "note": "First shown in the Wayback snapshot of 20250419141030; the snapshot of 20250315052936 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-03",
+          "archive_url": "https://web.archive.org/web/20250419141030/https://creditcards.chase.com/business-credit-cards/united/united-club-business",
+          "kind": "official-page",
+          "quote": "$695 †",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/business-credit-cards/united/united-club-business"
+        },
+        {
+          "accessed": "2026-12-04",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://upgradedpoints.com/news/united-airlines-business-credit-card-changes-2025/"
         }
       ]
     },
