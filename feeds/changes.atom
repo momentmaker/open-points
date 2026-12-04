@@ -55,6 +55,72 @@
     <updated>2026-12-02T00:00:00Z</updated>
   </entry>
   <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/united-club#2026-10-offers-public</id>
+    <title>United Club℠ Card: public welcome offer: 80,000 points after $5,000 in 3 months → 90,000 points after $5,000 in 3 months (new applicants)</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/united-club.json"/>
+    <updated>2026-10-27T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/united-quest#2026-10-offers-public</id>
+    <title>United Quest℠ Card: public welcome offer: 70,000 points after $4,000 in 3 months → 80,000 points after $4,000 in 3 months (new applicants)</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/united-quest.json"/>
+    <updated>2026-10-27T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/united-gateway#2026-10-earn-flights</id>
+    <title>United Gateway℠ Card: earn rate on flights: 5x → 2x (new applicants)</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/united-gateway.json"/>
+    <updated>2026-10-22T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/united-gateway#2026-10-offers-public</id>
+    <title>United Gateway℠ Card: public welcome offer: 30,000 points after $1,000 in 3 months → 40,000 points after $1,000 in 3 months (new applicants)</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/united-gateway.json"/>
+    <updated>2026-10-22T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/amex/delta-gold-business#2026-10-earn-advertising</id>
+    <title>Delta SkyMiles Gold Business American Express Card: earn rate on advertising: new, 2x (new applicants)</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/delta-gold-business.json"/>
+    <updated>2026-10-19T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/amex/delta-gold-business#2026-10-earn-dining</id>
+    <title>Delta SkyMiles Gold Business American Express Card: earn rate on dining: new, 2x (new applicants)</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/delta-gold-business.json"/>
+    <updated>2026-10-19T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/amex/delta-gold-business#2026-10-earn-shipping</id>
+    <title>Delta SkyMiles Gold Business American Express Card: earn rate on shipping: new, 2x (new applicants)</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/delta-gold-business.json"/>
+    <updated>2026-10-19T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/united-club-business#2026-10-offers-public</id>
+    <title>United Club℠ Business Card: public welcome offer: 100,000 points after $5,000 in 3 months → 90,000 points after $5,000 in 3 months (new applicants)</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/united-club-business.json"/>
+    <updated>2026-10-19T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/southwest-premier-business#2026-10-offers-public</id>
+    <title>Southwest Rapid Rewards® Premier Business Credit Card: public welcome offer: 60,000 points after $3,000 in 3 months → 80,000 points after $3,000 in 3 months (new applicants)</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/southwest-premier-business.json"/>
+    <updated>2026-10-13T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/united-business#2026-10-earn-flights</id>
+    <title>United℠ Business Card: earn rate on flights: 8x → 2x (new applicants)</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/united-business.json"/>
+    <updated>2026-10-13T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/united-business#2026-10-offers-public</id>
+    <title>United℠ Business Card: public welcome offer: 100,000 points after $5,000 in 3 months → 90,000 points after $5,000 in 3 months (new applicants)</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/united-business.json"/>
+    <updated>2026-10-13T00:00:00Z</updated>
+  </entry>
+  <entry>
     <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/amex/blue-business-plus#2026-10-earn-travel-portal</id>
     <title>The Blue Business Plus Credit Card from American Express: earn rate on travel booked through the issuer's travel site: new, 2x (new applicants)</title>
     <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/blue-business-plus.json"/>
@@ -77,6 +143,12 @@
     <title>Ink Business Unlimited: public welcome offer: 100,000 points after $8,000 in 4 months → 75,000 points after $6,000 in 3 months (new applicants) [unverified]</title>
     <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/ink-business-unlimited.json"/>
     <updated>2026-09-17T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/marriott-bold#2026-09-offers-public</id>
+    <title>Marriott Bonvoy Bold® Credit Card: public welcome offer: 30,000 points after $1,000 in 3 months → 45,000 points after $1,000 in 3 months (new applicants)</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/marriott-bold.json"/>
+    <updated>2026-09-13T00:00:00Z</updated>
   </entry>
   <entry>
     <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/amex/green#2026-08-name</id>
@@ -127,10 +199,46 @@
     <updated>2026-06-02T00:00:00Z</updated>
   </entry>
   <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/amex/marriott-bevy#2026-05-offers-public</id>
+    <title>Marriott Bonvoy Bevy® American Express® Card: public welcome offer: 85,000 points after $5,000 in 6 months → 135,000 points after $7,000 in 6 months (new applicants)</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/marriott-bevy.json"/>
+    <updated>2026-05-25T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/united-explorer#2026-05-earn-flights</id>
+    <title>United℠ Explorer Card: earn rate on flights: 2x → 3x (new applicants)</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/united-explorer.json"/>
+    <updated>2026-05-20T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/united-gateway#2026-05-earn-flights</id>
+    <title>United Gateway℠ Card: earn rate on flights: 2x → 5x (new applicants)</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/united-gateway.json"/>
+    <updated>2026-05-08T00:00:00Z</updated>
+  </entry>
+  <entry>
     <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/amex/gold#2026-06-earn-hotels-portal</id>
     <title>American Express Gold Card: earn rate on hotels booked through the issuer's travel site: 2x → 5x (new applicants)</title>
     <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/gold.json"/>
     <updated>2026-04-30T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/united-business#2026-04-earn-flights</id>
+    <title>United℠ Business Card: earn rate on flights: 2x → 8x (new applicants)</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/united-business.json"/>
+    <updated>2026-04-17T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/united-club#2026-04-earn-flights</id>
+    <title>United Club℠ Card: earn rate on flights: 4x → 5x (new applicants)</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/united-club.json"/>
+    <updated>2026-04-17T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/united-quest#2026-04-earn-flights</id>
+    <title>United Quest℠ Card: earn rate on flights: 3x → 10x (new applicants)</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/united-quest.json"/>
+    <updated>2026-04-17T00:00:00Z</updated>
   </entry>
   <entry>
     <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/capital-one/spark-miles-select#2026-04-name</id>
@@ -145,16 +253,52 @@
     <updated>2026-04-14T00:00:00Z</updated>
   </entry>
   <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/southwest-priority#2026-04-offers-public</id>
+    <title>Southwest Rapid Rewards® Priority Credit Card: public welcome offer: 50,000 points after $1,000 in 3 months → 60,000 points after $2,000 in 3 months (new applicants)</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/southwest-priority.json"/>
+    <updated>2026-04-02T00:00:00Z</updated>
+  </entry>
+  <entry>
     <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/amex/gold#2026-05-offers-public</id>
     <title>American Express Gold Card: public welcome offer: 100,000 points after $6,000 in 6 months → 100,000 points after $8,000 in 6 months (new applicants)</title>
     <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/gold.json"/>
     <updated>2026-04-01T00:00:00Z</updated>
   </entry>
   <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/southwest-premier#2026-03-offers-public</id>
+    <title>Southwest Rapid Rewards® Premier Credit Card: public welcome offer: 50,000 points after $1,000 in 3 months → 55,000 points after $1,500 in 3 months (new applicants)</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/southwest-premier.json"/>
+    <updated>2026-03-20T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/amex/delta-gold#2026-02-offers-public</id>
+    <title>Delta SkyMiles® Gold American Express Card: public welcome offer: 70,000 points after $2,000 in 3 months → 50,000 points after $2,000 in 6 months (new applicants)</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/delta-gold.json"/>
+    <updated>2026-02-09T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/united-explorer#2026-02-offers-public</id>
+    <title>United℠ Explorer Card: public welcome offer: 60,000 points after $3,000 in 3 months → 70,000 points after $3,000 in 3 months (new applicants)</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/united-explorer.json"/>
+    <updated>2026-02-08T00:00:00Z</updated>
+  </entry>
+  <entry>
     <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/amex/platinum#2026-02-offers-public</id>
     <title>The Platinum Card from American Express: public welcome offer: 175,000 points after $8,000 in 6 months → 175,000 points after $12,000 in 6 months (new applicants)</title>
     <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/platinum.json"/>
     <updated>2026-02-05T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/united-business#2026-01-annual-fee</id>
+    <title>United℠ Business Card: annual fee terms changed (new applicants)</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/united-business.json"/>
+    <updated>2026-01-30T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/united-business#2026-01-offers-public</id>
+    <title>United℠ Business Card: public welcome offer: 75,000 points after $5,000 in 3 months → 100,000 points after $5,000 in 3 months (new applicants)</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/united-business.json"/>
+    <updated>2026-01-30T00:00:00Z</updated>
   </entry>
   <entry>
     <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/capital-one/venture-x#2026-01-offers-public</id>
@@ -167,6 +311,18 @@
     <title>The Platinum Card from American Express: annual fee: $695 → $895 (existing cardholders) [unverified]</title>
     <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/platinum.json"/>
     <updated>2026-01-02T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/amex/delta-reserve#2025-12-annual-fee</id>
+    <title>Delta SkyMiles® Reserve American Express Card: annual fee: $550 → $650 (new applicants)</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/delta-reserve.json"/>
+    <updated>2025-12-26T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/amex/delta-reserve#2025-12-offers-public</id>
+    <title>Delta SkyMiles® Reserve American Express Card: public welcome offer: 60,000 points after $5,000 in 6 months → 100,000 points after $5,000 in 6 months (new applicants)</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/delta-reserve.json"/>
+    <updated>2025-12-26T00:00:00Z</updated>
   </entry>
   <entry>
     <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/amex/business-gold#2025-12-earn-flights</id>
@@ -203,6 +359,12 @@
     <title>Capital One Venture X Rewards Credit Card: public welcome offer: 75,000 points after $4,000 in 3 months → 100,000 points after $10,000 in 6 months (new applicants) [unverified]</title>
     <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/capital-one/venture-x.json"/>
     <updated>2025-11-12T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/united-club-business#2025-11-offers-public</id>
+    <title>United Club℠ Business Card: public welcome offer: 50,000 points after $5,000 in 3 months → 100,000 points after $5,000 in 3 months (new applicants)</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/united-club-business.json"/>
+    <updated>2025-11-04T00:00:00Z</updated>
   </entry>
   <entry>
     <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/amex/green#2025-10-offers-public</id>
@@ -271,6 +433,246 @@
     <updated>2025-09-05T00:00:00Z</updated>
   </entry>
   <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/southwest-performance-business#2025-08-annual-fee</id>
+    <title>Southwest Rapid Rewards® Performance Business Credit Card: annual fee: $199 → $299 (new applicants)</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/southwest-performance-business.json"/>
+    <updated>2025-08-15T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/southwest-performance-business#2025-08-earn-advertising</id>
+    <title>Southwest Rapid Rewards® Performance Business Credit Card: earn rate on advertising: removed (was 2x) (new applicants)</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/southwest-performance-business.json"/>
+    <updated>2025-08-15T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/southwest-performance-business#2025-08-earn-car-rentals</id>
+    <title>Southwest Rapid Rewards® Performance Business Credit Card: earn rate on car-rentals: removed (was 3x) (new applicants)</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/southwest-performance-business.json"/>
+    <updated>2025-08-15T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/southwest-performance-business#2025-08-earn-dining</id>
+    <title>Southwest Rapid Rewards® Performance Business Credit Card: earn rate on dining: new, 2x (new applicants)</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/southwest-performance-business.json"/>
+    <updated>2025-08-15T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/southwest-performance-business#2025-08-earn-gas</id>
+    <title>Southwest Rapid Rewards® Performance Business Credit Card: earn rate on gas: new, 2x (new applicants)</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/southwest-performance-business.json"/>
+    <updated>2025-08-15T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/southwest-performance-business#2025-08-earn-hotels</id>
+    <title>Southwest Rapid Rewards® Performance Business Credit Card: earn rate on hotels: 3x → 2x (new applicants)</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/southwest-performance-business.json"/>
+    <updated>2025-08-15T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/southwest-performance-business#2025-08-earn-internet-cable-phone</id>
+    <title>Southwest Rapid Rewards® Performance Business Credit Card: earn rate on internet-cable-phone: removed (was 2x) (new applicants)</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/southwest-performance-business.json"/>
+    <updated>2025-08-15T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/southwest-premier-business#2025-08-annual-fee</id>
+    <title>Southwest Rapid Rewards® Premier Business Credit Card: annual fee: $99 → $149 (new applicants)</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/southwest-premier-business.json"/>
+    <updated>2025-08-15T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/southwest-premier-business#2025-08-earn-car-rentals</id>
+    <title>Southwest Rapid Rewards® Premier Business Credit Card: earn rate on car-rentals: removed (was 2x) (new applicants)</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/southwest-premier-business.json"/>
+    <updated>2025-08-15T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/southwest-premier-business#2025-08-earn-dining</id>
+    <title>Southwest Rapid Rewards® Premier Business Credit Card: earn rate on dining: new, 2x (new applicants)</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/southwest-premier-business.json"/>
+    <updated>2025-08-15T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/southwest-premier-business#2025-08-earn-gas</id>
+    <title>Southwest Rapid Rewards® Premier Business Credit Card: earn rate on gas: new, 2x (new applicants)</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/southwest-premier-business.json"/>
+    <updated>2025-08-15T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/southwest-premier-business#2025-08-earn-hotels</id>
+    <title>Southwest Rapid Rewards® Premier Business Credit Card: earn rate on hotels: removed (was 2x) (new applicants)</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/southwest-premier-business.json"/>
+    <updated>2025-08-15T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/southwest-premier-business#2025-08-earn-transit</id>
+    <title>Southwest Rapid Rewards® Premier Business Credit Card: earn rate on transit: removed (was 2x) (new applicants)</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/southwest-premier-business.json"/>
+    <updated>2025-08-15T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/southwest-priority#2025-08-annual-fee</id>
+    <title>Southwest Rapid Rewards® Priority Credit Card: annual fee: $149 → $229 (new applicants)</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/southwest-priority.json"/>
+    <updated>2025-08-12T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/southwest-priority#2025-08-earn-car-rentals</id>
+    <title>Southwest Rapid Rewards® Priority Credit Card: earn rate on car-rentals: removed (was 2x) (new applicants)</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/southwest-priority.json"/>
+    <updated>2025-08-12T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/southwest-priority#2025-08-earn-dining</id>
+    <title>Southwest Rapid Rewards® Priority Credit Card: earn rate on dining: new, 2x (new applicants)</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/southwest-priority.json"/>
+    <updated>2025-08-12T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/southwest-priority#2025-08-earn-flights</id>
+    <title>Southwest Rapid Rewards® Priority Credit Card: earn rate on flights: 3x → 4x (new applicants)</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/southwest-priority.json"/>
+    <updated>2025-08-12T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/southwest-priority#2025-08-earn-gas</id>
+    <title>Southwest Rapid Rewards® Priority Credit Card: earn rate on gas: new, 2x (new applicants)</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/southwest-priority.json"/>
+    <updated>2025-08-12T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/southwest-priority#2025-08-earn-hotels</id>
+    <title>Southwest Rapid Rewards® Priority Credit Card: earn rate on hotels: removed (was 2x) (new applicants)</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/southwest-priority.json"/>
+    <updated>2025-08-12T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/southwest-priority#2025-08-earn-internet-cable-phone</id>
+    <title>Southwest Rapid Rewards® Priority Credit Card: earn rate on internet-cable-phone: removed (was 2x) (new applicants)</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/southwest-priority.json"/>
+    <updated>2025-08-12T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/southwest-priority#2025-08-earn-streaming</id>
+    <title>Southwest Rapid Rewards® Priority Credit Card: earn rate on streaming: removed (was 2x) (new applicants)</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/southwest-priority.json"/>
+    <updated>2025-08-12T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/southwest-priority#2025-08-earn-transit</id>
+    <title>Southwest Rapid Rewards® Priority Credit Card: earn rate on transit: removed (was 2x) (new applicants)</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/southwest-priority.json"/>
+    <updated>2025-08-12T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/southwest-plus#2025-07-annual-fee</id>
+    <title>Southwest Rapid Rewards® Plus Credit Card: annual fee: $69 → $99 (new applicants)</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/southwest-plus.json"/>
+    <updated>2025-07-29T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/southwest-plus#2025-07-earn-car-rentals</id>
+    <title>Southwest Rapid Rewards® Plus Credit Card: earn rate on car-rentals: removed (was 2x) (new applicants)</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/southwest-plus.json"/>
+    <updated>2025-07-29T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/southwest-plus#2025-07-earn-gas</id>
+    <title>Southwest Rapid Rewards® Plus Credit Card: earn rate on gas: new, 2x (new applicants)</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/southwest-plus.json"/>
+    <updated>2025-07-29T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/southwest-plus#2025-07-earn-groceries</id>
+    <title>Southwest Rapid Rewards® Plus Credit Card: earn rate on groceries: new, 2x (new applicants)</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/southwest-plus.json"/>
+    <updated>2025-07-29T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/southwest-plus#2025-07-earn-hotels</id>
+    <title>Southwest Rapid Rewards® Plus Credit Card: earn rate on hotels: removed (was 2x) (new applicants)</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/southwest-plus.json"/>
+    <updated>2025-07-29T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/southwest-plus#2025-07-earn-internet-cable-phone</id>
+    <title>Southwest Rapid Rewards® Plus Credit Card: earn rate on internet-cable-phone: removed (was 2x) (new applicants)</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/southwest-plus.json"/>
+    <updated>2025-07-29T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/southwest-plus#2025-07-earn-streaming</id>
+    <title>Southwest Rapid Rewards® Plus Credit Card: earn rate on streaming: removed (was 2x) (new applicants)</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/southwest-plus.json"/>
+    <updated>2025-07-29T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/southwest-plus#2025-07-earn-transit</id>
+    <title>Southwest Rapid Rewards® Plus Credit Card: earn rate on transit: removed (was 2x) (new applicants)</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/southwest-plus.json"/>
+    <updated>2025-07-29T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/southwest-premier#2025-07-annual-fee</id>
+    <title>Southwest Rapid Rewards® Premier Credit Card: annual fee: $99 → $149 (new applicants)</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/southwest-premier.json"/>
+    <updated>2025-07-25T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/southwest-premier#2025-07-earn-car-rentals</id>
+    <title>Southwest Rapid Rewards® Premier Credit Card: earn rate on car-rentals: removed (was 2x) (new applicants)</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/southwest-premier.json"/>
+    <updated>2025-07-25T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/southwest-premier#2025-07-earn-dining</id>
+    <title>Southwest Rapid Rewards® Premier Credit Card: earn rate on dining: new, 2x (new applicants)</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/southwest-premier.json"/>
+    <updated>2025-07-25T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/southwest-premier#2025-07-earn-groceries</id>
+    <title>Southwest Rapid Rewards® Premier Credit Card: earn rate on groceries: new, 2x (new applicants)</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/southwest-premier.json"/>
+    <updated>2025-07-25T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/southwest-premier#2025-07-earn-hotels</id>
+    <title>Southwest Rapid Rewards® Premier Credit Card: earn rate on hotels: removed (was 2x) (new applicants)</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/southwest-premier.json"/>
+    <updated>2025-07-25T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/southwest-premier#2025-07-earn-internet-cable-phone</id>
+    <title>Southwest Rapid Rewards® Premier Credit Card: earn rate on internet-cable-phone: removed (was 2x) (new applicants)</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/southwest-premier.json"/>
+    <updated>2025-07-25T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/southwest-premier#2025-07-earn-streaming</id>
+    <title>Southwest Rapid Rewards® Premier Credit Card: earn rate on streaming: removed (was 2x) (new applicants)</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/southwest-premier.json"/>
+    <updated>2025-07-25T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/southwest-premier#2025-07-earn-transit</id>
+    <title>Southwest Rapid Rewards® Premier Credit Card: earn rate on transit: removed (was 2x) (new applicants)</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/southwest-premier.json"/>
+    <updated>2025-07-25T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/united-business#2025-07-annual-fee</id>
+    <title>United℠ Business Card: annual fee: $99 → $150 (new applicants)</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/united-business.json"/>
+    <updated>2025-07-13T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/amex/hilton-honors#2025-07-offers-public</id>
+    <title>Hilton Honors American Express Card: public welcome offer: 100,000 points after $2,000 in 6 months → 70,000 points after $2,000 in 6 months (new applicants)</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/hilton-honors.json"/>
+    <updated>2025-07-11T00:00:00Z</updated>
+  </entry>
+  <entry>
     <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/sapphire-preferred#2025-07-offers-public</id>
     <title>Chase Sapphire Preferred: public welcome offer: 60,000 points after $4,000 in 3 months → 75,000 points after $5,000 in 3 months (new applicants)</title>
     <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/sapphire-preferred.json"/>
@@ -337,16 +739,100 @@
     <updated>2025-06-18T00:00:00Z</updated>
   </entry>
   <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/united-quest#2025-05-offers-public</id>
+    <title>United Quest℠ Card: public welcome offer: 60,000 points after $4,000 in 3 months → 70,000 points after $4,000 in 3 months (new applicants)</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/united-quest.json"/>
+    <updated>2025-05-28T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/united-club-business#2025-04-annual-fee</id>
+    <title>United Club℠ Business Card: annual fee: $450 → $695 (new applicants)</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/united-club-business.json"/>
+    <updated>2025-04-19T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/united-club-business#2025-04-earn-hotels-portal</id>
+    <title>United Club℠ Business Card: earn rate on hotels booked through the issuer's travel site: new, 5x (new applicants)</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/united-club-business.json"/>
+    <updated>2025-04-19T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/united-quest#2025-04-annual-fee</id>
+    <title>United Quest℠ Card: annual fee: $250 → $350 (new applicants)</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/united-quest.json"/>
+    <updated>2025-04-07T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/united-quest#2025-04-earn-hotels-portal</id>
+    <title>United Quest℠ Card: earn rate on hotels booked through the issuer's travel site: new, 5x (new applicants)</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/united-quest.json"/>
+    <updated>2025-04-07T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/united-club#2025-04-annual-fee</id>
+    <title>United Club℠ Card: annual fee: $525 → $695 (new applicants)</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/united-club.json"/>
+    <updated>2025-04-01T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/united-club#2025-04-earn-hotels-portal</id>
+    <title>United Club℠ Card: earn rate on hotels booked through the issuer's travel site: new, 5x (new applicants)</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/united-club.json"/>
+    <updated>2025-04-01T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/united-explorer#2025-03-annual-fee</id>
+    <title>United℠ Explorer Card: annual fee: $95 → $150 (new applicants)</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/united-explorer.json"/>
+    <updated>2025-03-26T00:00:00Z</updated>
+  </entry>
+  <entry>
     <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/amex/gold#2025-03-offers-public</id>
     <title>American Express Gold Card: public welcome offer: 90,000 points after $6,000 in 6 months → 100,000 points after $6,000 in 6 months (new applicants)</title>
     <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/gold.json"/>
     <updated>2025-03-18T00:00:00Z</updated>
   </entry>
   <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/amex/hilton-surpass#2025-01-offers-public</id>
+    <title>Hilton Honors American Express Surpass® Card: public welcome offer: 170,000 points after $3,000 in 6 months → 130,000 points after $3,000 in 6 months (new applicants)</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/hilton-surpass.json"/>
+    <updated>2025-01-30T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/amex/delta-gold-business#2025-01-annual-fee</id>
+    <title>Delta SkyMiles Gold Business American Express Card: annual fee: $99 → $150 (new applicants)</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/delta-gold-business.json"/>
+    <updated>2025-01-24T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/united-gateway#2024-11-offers-public</id>
+    <title>United Gateway℠ Card: public welcome offer: 20,000 points after $1,000 in 3 months → 30,000 points after $1,000 in 3 months (new applicants)</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/united-gateway.json"/>
+    <updated>2024-11-20T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/amex/delta-gold#2024-11-annual-fee</id>
+    <title>Delta SkyMiles® Gold American Express Card: annual fee: $99 → $150 (new applicants)</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/delta-gold.json"/>
+    <updated>2024-11-18T00:00:00Z</updated>
+  </entry>
+  <entry>
     <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/ink-business-unlimited#2024-11-offers-public</id>
     <title>Ink Business Unlimited: public welcome offer: 90,000 points after $6,000 in 3 months → 75,000 points after $6,000 in 3 months (new applicants) [unverified]</title>
     <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/ink-business-unlimited.json"/>
     <updated>2024-11-08T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/amex/delta-platinum#2024-11-annual-fee</id>
+    <title>Delta SkyMiles® Platinum American Express Card: annual fee: $250 → $350 (new applicants)</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/delta-platinum.json"/>
+    <updated>2024-11-07T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/amex/delta-platinum#2024-11-offers-public</id>
+    <title>Delta SkyMiles® Platinum American Express Card: public welcome offer: 50,000 points after $3,000 in 6 months → 80,000 points after $3,000 in 6 months (new applicants)</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/delta-platinum.json"/>
+    <updated>2024-11-07T00:00:00Z</updated>
   </entry>
   <entry>
     <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/ink-business-preferred#2024-10-offers-public</id>
@@ -379,6 +865,30 @@
     <updated>2024-07-25T00:00:00Z</updated>
   </entry>
   <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/amex/hilton-surpass#2024-07-annual-fee</id>
+    <title>Hilton Honors American Express Surpass® Card: annual fee terms changed (new applicants)</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/hilton-surpass.json"/>
+    <updated>2024-07-22T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/amex/hilton-surpass#2024-07-annual-fee-2</id>
+    <title>Hilton Honors American Express Surpass® Card: annual fee: $95 → $150 (new applicants)</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/hilton-surpass.json"/>
+    <updated>2024-07-22T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/amex/hilton-surpass#2024-07-offers-public</id>
+    <title>Hilton Honors American Express Surpass® Card: public welcome offer: 150,000 points after $2,000 in 3 months → 130,000 points after $2,000 in 3 months (new applicants)</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/hilton-surpass.json"/>
+    <updated>2024-07-22T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/amex/hilton-surpass#2024-07-offers-public-2</id>
+    <title>Hilton Honors American Express Surpass® Card: public welcome offer: 130,000 points after $2,000 in 3 months → 170,000 points after $3,000 in 6 months (new applicants)</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/hilton-surpass.json"/>
+    <updated>2024-07-22T00:00:00Z</updated>
+  </entry>
+  <entry>
     <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/amex/gold#2024-07-offers-public</id>
     <title>American Express Gold Card: public welcome offer: 75,000 points after $4,000 in 6 months → 90,000 points after $6,000 in 6 months (new applicants)</title>
     <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/gold.json"/>
@@ -391,10 +901,46 @@
     <updated>2024-07-12T00:00:00Z</updated>
   </entry>
   <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/marriott-bold#2024-07-earn-groceries</id>
+    <title>Marriott Bonvoy Bold® Credit Card: earn rate on groceries: new, 2x (new applicants)</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/marriott-bold.json"/>
+    <updated>2024-07-12T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/marriott-bold#2024-07-earn-internet-cable-phone</id>
+    <title>Marriott Bonvoy Bold® Credit Card: earn rate on internet-cable-phone: new, 2x (new applicants)</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/marriott-bold.json"/>
+    <updated>2024-07-12T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/marriott-bold#2024-07-earn-streaming</id>
+    <title>Marriott Bonvoy Bold® Credit Card: earn rate on streaming: new, 2x (new applicants)</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/marriott-bold.json"/>
+    <updated>2024-07-12T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/united-club-business#2024-05-offers-public</id>
+    <title>United Club℠ Business Card: public welcome offer: 75,000 points after $5,000 in 3 months → 50,000 points after $5,000 in 3 months (new applicants)</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/united-club-business.json"/>
+    <updated>2024-05-24T00:00:00Z</updated>
+  </entry>
+  <entry>
     <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/ink-business-cash#2024-04-offers-public</id>
     <title>Ink Business Cash: public welcome offer: 90,000 points after $6,000 in 3 months → 75,000 points after $6,000 in 6 months (new applicants)</title>
     <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/ink-business-cash.json"/>
     <updated>2024-04-02T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/united-business#2024-04-offers-public</id>
+    <title>United℠ Business Card: public welcome offer: 50,000 points after $5,000 in 3 months → 75,000 points after $5,000 in 3 months (new applicants)</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/united-business.json"/>
+    <updated>2024-04-02T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/marriott-bold#2024-02-earn-travel</id>
+    <title>Marriott Bonvoy Bold® Credit Card: earn rate on travel: removed (was 2x) (new applicants)</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/marriott-bold.json"/>
+    <updated>2024-02-22T00:00:00Z</updated>
   </entry>
   <entry>
     <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/amex/business-gold#2025-12-annual-fee</id>
@@ -407,6 +953,42 @@
     <title>Ink Business Unlimited: public welcome offer: 90,000 points after $6,000 in 3 months → 75,000 points after $6,000 in 3 months (new applicants)</title>
     <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/ink-business-unlimited.json"/>
     <updated>2024-01-22T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/amex/delta-gold-business#2023-12-earn-advertising</id>
+    <title>Delta SkyMiles Gold Business American Express Card: earn rate on advertising: removed (was 2x) (new applicants)</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/delta-gold-business.json"/>
+    <updated>2023-12-08T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/amex/delta-gold-business#2023-12-earn-dining</id>
+    <title>Delta SkyMiles Gold Business American Express Card: earn rate on dining: removed (was 2x) (new applicants)</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/delta-gold-business.json"/>
+    <updated>2023-12-08T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/amex/delta-gold-business#2023-12-earn-shipping</id>
+    <title>Delta SkyMiles Gold Business American Express Card: earn rate on shipping: removed (was 2x) (new applicants)</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/delta-gold-business.json"/>
+    <updated>2023-12-08T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/amex/delta-platinum#2023-12-offers-public</id>
+    <title>Delta SkyMiles® Platinum American Express Card: public welcome offer: 90,000 points after $3,000 in 3 months → 50,000 points after $3,000 in 6 months (new applicants)</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/delta-platinum.json"/>
+    <updated>2023-12-05T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/amex/delta-reserve#2023-12-offers-public</id>
+    <title>Delta SkyMiles® Reserve American Express Card: public welcome offer: 90,000 points after $6,000 in 6 months → 60,000 points after $5,000 in 6 months (new applicants)</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/delta-reserve.json"/>
+    <updated>2023-12-05T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/amex/hilton-honors#2023-12-offers-public</id>
+    <title>Hilton Honors American Express Card: public welcome offer: 100,000 points after $1,000 in 3 months → 100,000 points after $2,000 in 6 months (new applicants)</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/hilton-honors.json"/>
+    <updated>2023-12-05T00:00:00Z</updated>
   </entry>
   <entry>
     <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/amex/business-gold#2025-12-earn-flights-portal</id>
@@ -443,6 +1025,18 @@
     <title>American Express Green Card: public welcome offer: 60,000 points after $3,000 in 6 months → 40,000 points after $3,000 in 6 months (new applicants)</title>
     <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/green.json"/>
     <updated>2023-08-24T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/united-business#2023-08-offers-public</id>
+    <title>United℠ Business Card: public welcome offer: 75,000 points after $5,000 in 3 months → 50,000 points after $5,000 in 3 months (new applicants)</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/united-business.json"/>
+    <updated>2023-08-12T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/united-explorer#2023-07-offers-public</id>
+    <title>United℠ Explorer Card: public welcome offer: 50,000 points after $3,000 in 3 months → 60,000 points after $3,000 in 3 months (new applicants)</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/united-explorer.json"/>
+    <updated>2023-07-19T00:00:00Z</updated>
   </entry>
   <entry>
     <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/capital-one/spark-miles#2023-07-earn-car-rentals-portal</id>
@@ -493,6 +1087,12 @@
     <updated>2023-05-18T00:00:00Z</updated>
   </entry>
   <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/amex/delta-reserve#2023-04-offers-public</id>
+    <title>Delta SkyMiles® Reserve American Express Card: public welcome offer: 50,000 points after $5,000 in 6 months → 90,000 points after $6,000 in 6 months (new applicants)</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/delta-reserve.json"/>
+    <updated>2023-04-22T00:00:00Z</updated>
+  </entry>
+  <entry>
     <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/amex/platinum#2023-04-offers-public</id>
     <title>The Platinum Card from American Express: public welcome offer: 100,000 points after $6,000 in 6 months → 80,000 points after $6,000 in 6 months (new applicants)</title>
     <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/platinum.json"/>
@@ -503,6 +1103,12 @@
     <title>Ink Business Cash: public welcome offer: 75,000 points after $7,500 in 3 months → 75,000 points after $6,000 in 3 months (new applicants)</title>
     <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/ink-business-cash.json"/>
     <updated>2023-04-01T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/united-quest#2023-03-offers-public</id>
+    <title>United Quest℠ Card: public welcome offer: 80,000 points after $5,000 in 3 months → 60,000 points after $4,000 in 3 months (new applicants)</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/united-quest.json"/>
+    <updated>2023-03-27T00:00:00Z</updated>
   </entry>
   <entry>
     <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/amex/platinum#2023-03-earn-other</id>
@@ -523,6 +1129,24 @@
     <updated>2023-02-15T00:00:00Z</updated>
   </entry>
   <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/marriott-bountiful#2023-02-offers-public</id>
+    <title>Marriott Bonvoy Bountiful® Credit Card: public welcome offer: 125,000 points after $4,000 in 3 months → 85,000 points after $4,000 in 3 months (new applicants)</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/marriott-bountiful.json"/>
+    <updated>2023-02-04T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/marriott-bold#2023-02-offers-public</id>
+    <title>Marriott Bonvoy Bold® Credit Card: public welcome offer: 60,000 points after $2,000 in 3 months → 30,000 points after $1,000 in 3 months (new applicants)</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/marriott-bold.json"/>
+    <updated>2023-02-03T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/united-club#2023-01-offers-public</id>
+    <title>United Club℠ Card: public welcome offer: 100,000 points after $5,000 in 3 months → 80,000 points after $5,000 in 3 months (new applicants)</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/united-club.json"/>
+    <updated>2023-01-28T00:00:00Z</updated>
+  </entry>
+  <entry>
     <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/amex/gold#2023-01-offers-public</id>
     <title>American Express Gold Card: public welcome offer: 50,000 points after $4,000 in 3 months → 60,000 points after $4,000 in 6 months (new applicants)</title>
     <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/gold.json"/>
@@ -533,6 +1157,18 @@
     <title>American Express Gold Card: public welcome offer: 60,000 points after $4,000 in 6 months → 75,000 points after $4,000 in 6 months (new applicants)</title>
     <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/gold.json"/>
     <updated>2023-01-03T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/amex/delta-reserve#2022-12-offers-public</id>
+    <title>Delta SkyMiles® Reserve American Express Card: public welcome offer: 125,000 points after $5,000 in 3 months → 50,000 points after $5,000 in 6 months (new applicants)</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/delta-reserve.json"/>
+    <updated>2022-12-25T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/southwest-premier#2022-12-offers-public</id>
+    <title>Southwest Rapid Rewards® Premier Credit Card: public welcome offer: 40,000 points after $1,000 in 3 months → 50,000 points after $1,000 in 3 months (new applicants)</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/southwest-premier.json"/>
+    <updated>2022-12-04T00:00:00Z</updated>
   </entry>
   <entry>
     <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/capital-one/venture#2022-11-earn-car-rentals-portal</id>
@@ -565,429 +1201,9 @@
     <updated>2022-10-28T00:00:00Z</updated>
   </entry>
   <entry>
-    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/amex/platinum#2022-07-offers-public</id>
-    <title>The Platinum Card from American Express: public welcome offer: 125,000 points after $6,000 in 6 months → 100,000 points after $6,000 in 6 months (new applicants)</title>
-    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/platinum.json"/>
-    <updated>2022-07-18T00:00:00Z</updated>
-  </entry>
-  <entry>
-    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/sapphire-reserve#2022-06-offers-public</id>
-    <title>Chase Sapphire Reserve: public welcome offer: 50,000 points after $4,000 in 3 months → 60,000 points after $4,000 in 3 months (new applicants)</title>
-    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/sapphire-reserve.json"/>
-    <updated>2022-06-19T00:00:00Z</updated>
-  </entry>
-  <entry>
-    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/capital-one/venture#2023-07-offers-public</id>
-    <title>Capital One Venture Rewards Credit Card: public welcome offer: 60,000 points after $3,000 in 3 months → 75,000 points after $4,000 in 3 months (new applicants)</title>
-    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/capital-one/venture.json"/>
-    <updated>2022-05-18T00:00:00Z</updated>
-  </entry>
-  <entry>
-    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/amex/business-platinum#2022-01-annual-fee-existing</id>
-    <title>The Business Platinum Card from American Express: annual fee: $595 → $695 (existing cardholders) [unverified]</title>
-    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/business-platinum.json"/>
-    <updated>2022-01-13T00:00:00Z</updated>
-  </entry>
-  <entry>
-    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/amex/business-platinum#2022-10-annual-fee</id>
-    <title>The Business Platinum Card from American Express: annual fee: $595 → $695 (new applicants)</title>
-    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/business-platinum.json"/>
-    <updated>2022-01-13T00:00:00Z</updated>
-  </entry>
-  <entry>
-    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/amex/platinum#2022-01-annual-fee-existing</id>
-    <title>The Platinum Card from American Express: annual fee: $550 → $695 (existing cardholders) [unverified]</title>
-    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/platinum.json"/>
-    <updated>2022-01-01T00:00:00Z</updated>
-  </entry>
-  <entry>
-    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/amex/gold#2021-10-earn-groceries</id>
-    <title>American Express Gold Card: earn rate on groceries: removed (was 4x) (new applicants)</title>
-    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/gold.json"/>
-    <updated>2021-10-26T00:00:00Z</updated>
-  </entry>
-  <entry>
-    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/sapphire-reserve#2021-10-offers-public</id>
-    <title>Chase Sapphire Reserve: public welcome offer: 60,000 points after $4,000 in 3 months → 50,000 points after $4,000 in 3 months (new applicants)</title>
-    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/sapphire-reserve.json"/>
-    <updated>2021-10-08T00:00:00Z</updated>
-  </entry>
-  <entry>
-    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/sapphire-preferred#2021-10-offers-public</id>
-    <title>Chase Sapphire Preferred: public welcome offer: 100,000 points after $4,000 in 3 months → 60,000 points after $4,000 in 3 months (new applicants)</title>
-    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/sapphire-preferred.json"/>
-    <updated>2021-10-07T00:00:00Z</updated>
-  </entry>
-  <entry>
-    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/capital-one/ventureone#2023-07-offers-public</id>
-    <title>Capital One VentureOne Rewards Credit Card: public welcome offer: 20,000 points after $1,000 in 3 months → 20,000 points after $500 in 3 months (new applicants)</title>
-    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/capital-one/ventureone.json"/>
-    <updated>2021-09-01T00:00:00Z</updated>
-  </entry>
-  <entry>
-    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/amex/platinum#2021-08-offers-public</id>
-    <title>The Platinum Card from American Express: public welcome offer: 75,000 points after $5,000 in 3 months → 125,000 points after $6,000 in 6 months (new applicants)</title>
-    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/platinum.json"/>
-    <updated>2021-08-27T00:00:00Z</updated>
-  </entry>
-  <entry>
-    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/sapphire-preferred#2021-08-earn-dining</id>
-    <title>Chase Sapphire Preferred: earn rate on dining: 2x → 3x (new applicants)</title>
-    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/sapphire-preferred.json"/>
-    <updated>2021-08-19T00:00:00Z</updated>
-  </entry>
-  <entry>
-    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/sapphire-preferred#2021-08-earn-groceries</id>
-    <title>Chase Sapphire Preferred: earn rate on groceries: new, 3x (new applicants)</title>
-    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/sapphire-preferred.json"/>
-    <updated>2021-08-19T00:00:00Z</updated>
-  </entry>
-  <entry>
-    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/sapphire-preferred#2021-08-earn-streaming</id>
-    <title>Chase Sapphire Preferred: earn rate on streaming: new, 3x (new applicants)</title>
-    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/sapphire-preferred.json"/>
-    <updated>2021-08-19T00:00:00Z</updated>
-  </entry>
-  <entry>
-    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/sapphire-preferred#2021-08-earn-travel-portal</id>
-    <title>Chase Sapphire Preferred: earn rate on travel booked through the issuer's travel site: new, 5x (new applicants)</title>
-    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/sapphire-preferred.json"/>
-    <updated>2021-08-19T00:00:00Z</updated>
-  </entry>
-  <entry>
-    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/sapphire-reserve#2021-08-earn-car-rentals-portal</id>
-    <title>Chase Sapphire Reserve: earn rate on car-rentals booked through the issuer's travel site: new, 10x (new applicants)</title>
-    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/sapphire-reserve.json"/>
-    <updated>2021-08-18T00:00:00Z</updated>
-  </entry>
-  <entry>
-    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/sapphire-reserve#2021-08-earn-dining-portal</id>
-    <title>Chase Sapphire Reserve: earn rate on dining booked through the issuer's travel site: new, 10x (new applicants)</title>
-    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/sapphire-reserve.json"/>
-    <updated>2021-08-18T00:00:00Z</updated>
-  </entry>
-  <entry>
-    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/sapphire-reserve#2021-08-earn-flights-portal</id>
-    <title>Chase Sapphire Reserve: earn rate on flights booked through the issuer's travel site: new, 5x (new applicants)</title>
-    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/sapphire-reserve.json"/>
-    <updated>2021-08-18T00:00:00Z</updated>
-  </entry>
-  <entry>
-    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/sapphire-reserve#2021-08-earn-hotels-portal</id>
-    <title>Chase Sapphire Reserve: earn rate on hotels booked through the issuer's travel site: new, 10x (new applicants)</title>
-    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/sapphire-reserve.json"/>
-    <updated>2021-08-18T00:00:00Z</updated>
-  </entry>
-  <entry>
-    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/sapphire-preferred#2021-07-offers-public</id>
-    <title>Chase Sapphire Preferred: public welcome offer: 60,000 points after $4,000 in 3 months → 100,000 points after $4,000 in 3 months (new applicants)</title>
-    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/sapphire-preferred.json"/>
-    <updated>2021-07-05T00:00:00Z</updated>
-  </entry>
-  <entry>
-    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/amex/platinum#2021-08-annual-fee</id>
-    <title>The Platinum Card from American Express: annual fee: $550 → $695 (new applicants)</title>
-    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/platinum.json"/>
-    <updated>2021-07-01T00:00:00Z</updated>
-  </entry>
-  <entry>
-    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/amex/platinum#2021-04-earn-other</id>
-    <title>The Platinum Card from American Express: earn rate on other: removed (was 1x) (new applicants)</title>
-    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/platinum.json"/>
-    <updated>2021-04-17T00:00:00Z</updated>
-  </entry>
-  <entry>
-    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/sapphire-reserve#2021-03-offers-public</id>
-    <title>Chase Sapphire Reserve: public welcome offer: 50,000 points after $4,000 in 3 months → 60,000 points after $4,000 in 3 months (new applicants)</title>
-    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/sapphire-reserve.json"/>
-    <updated>2021-03-25T00:00:00Z</updated>
-  </entry>
-  <entry>
-    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/amex/platinum#2020-12-earn-flights</id>
-    <title>The Platinum Card from American Express: earn rate on flights terms changed (new applicants)</title>
-    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/platinum.json"/>
-    <updated>2020-12-21T00:00:00Z</updated>
-  </entry>
-  <entry>
-    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/amex/green#2020-11-offers-public</id>
-    <title>American Express Green Card: public welcome offer: 30,000 points after $2,000 in 3 months → 45,000 points after $2,000 in 6 months (new applicants)</title>
-    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/green.json"/>
-    <updated>2020-11-21T00:00:00Z</updated>
-  </entry>
-  <entry>
-    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/ink-business-unlimited#2020-11-offers-public</id>
-    <title>Ink Business Unlimited: public welcome offer: 50,000 points after $3,000 in 3 months → 75,000 points after $7,500 in 3 months (new applicants)</title>
-    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/ink-business-unlimited.json"/>
-    <updated>2020-11-10T00:00:00Z</updated>
-  </entry>
-  <entry>
-    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/ink-business-cash#2020-11-offers-public</id>
-    <title>Ink Business Cash: public welcome offer: 50,000 points after $3,000 in 3 months → 75,000 points after $7,500 in 3 months (new applicants)</title>
-    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/ink-business-cash.json"/>
-    <updated>2020-11-09T00:00:00Z</updated>
-  </entry>
-  <entry>
-    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/freedom-unlimited#2020-09-earn-dining</id>
-    <title>Chase Freedom Unlimited: earn rate on dining: new, 3x (new applicants)</title>
-    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/freedom-unlimited.json"/>
-    <updated>2020-09-15T00:00:00Z</updated>
-  </entry>
-  <entry>
-    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/freedom-unlimited#2020-09-earn-drugstores</id>
-    <title>Chase Freedom Unlimited: earn rate on drugstores: new, 3x (new applicants)</title>
-    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/freedom-unlimited.json"/>
-    <updated>2020-09-15T00:00:00Z</updated>
-  </entry>
-  <entry>
-    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/freedom-unlimited#2020-09-earn-travel-portal</id>
-    <title>Chase Freedom Unlimited: earn rate on travel booked through the issuer's travel site: new, 5x (new applicants)</title>
-    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/freedom-unlimited.json"/>
-    <updated>2020-09-15T00:00:00Z</updated>
-  </entry>
-  <entry>
-    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/freedom-unlimited#2020-09-earn-dining-existing</id>
-    <title>Chase Freedom Unlimited: earn rate on dining: new, 3x (existing cardholders) [unverified]</title>
-    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/freedom-unlimited.json"/>
-    <updated>2020-09-13T00:00:00Z</updated>
-  </entry>
-  <entry>
-    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/freedom-unlimited#2020-09-earn-drugstores-existing</id>
-    <title>Chase Freedom Unlimited: earn rate on drugstores: new, 3x (existing cardholders) [unverified]</title>
-    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/freedom-unlimited.json"/>
-    <updated>2020-09-13T00:00:00Z</updated>
-  </entry>
-  <entry>
-    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/freedom-unlimited#2020-09-earn-travel-portal-existing</id>
-    <title>Chase Freedom Unlimited: earn rate on travel booked through the issuer's travel site: new, 5x (existing cardholders) [unverified]</title>
-    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/freedom-unlimited.json"/>
-    <updated>2020-09-13T00:00:00Z</updated>
-  </entry>
-  <entry>
-    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/amex/gold#2020-08-earn-other</id>
-    <title>American Express Gold Card: earn rate on other: new, 1x (new applicants)</title>
-    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/gold.json"/>
-    <updated>2020-08-19T00:00:00Z</updated>
-  </entry>
-  <entry>
-    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/ink-business-preferred#2020-04-offers-public</id>
-    <title>Ink Business Preferred: public welcome offer: 80,000 points after $5,000 in 3 months → 100,000 points after $15,000 in 3 months (new applicants)</title>
-    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/ink-business-preferred.json"/>
-    <updated>2020-03-17T00:00:00Z</updated>
-  </entry>
-  <entry>
-    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/sapphire-reserve#2020-01-annual-fee</id>
-    <title>Chase Sapphire Reserve: annual fee: $450 → $550 (new applicants)</title>
-    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/sapphire-reserve.json"/>
-    <updated>2020-01-14T00:00:00Z</updated>
-  </entry>
-  <entry>
-    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/amex/business-gold#2019-11-earn-dining</id>
-    <title>American Express Business Gold Card: earn rate on dining: new, 4x (new applicants)</title>
-    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/business-gold.json"/>
-    <updated>2019-11-26T00:00:00Z</updated>
-  </entry>
-  <entry>
-    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/capital-one/spark-miles-select#2019-11-earn-car-rentals-portal</id>
-    <title>Capital One Spark Miles Select for Business: earn rate on car-rentals booked through the issuer's travel site: new, 5x (new applicants)</title>
-    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/capital-one/spark-miles-select.json"/>
-    <updated>2019-11-14T00:00:00Z</updated>
-  </entry>
-  <entry>
-    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/capital-one/spark-miles-select#2019-11-earn-hotels-portal</id>
-    <title>Capital One Spark Miles Select for Business: earn rate on hotels booked through the issuer's travel site: new, 5x (new applicants)</title>
-    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/capital-one/spark-miles-select.json"/>
-    <updated>2019-11-14T00:00:00Z</updated>
-  </entry>
-  <entry>
-    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/freedom-unlimited#2019-10-offers-public</id>
-    <title>Chase Freedom Unlimited: public welcome offer: 15,000 points after $500 in 3 months → 20,000 points after $500 in 3 months (new applicants)</title>
-    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/freedom-unlimited.json"/>
-    <updated>2019-10-07T00:00:00Z</updated>
-  </entry>
-  <entry>
-    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/capital-one/venture#2019-07-offers-public</id>
-    <title>Capital One Venture Rewards Credit Card: public welcome offer: 50,000 points after $3,000 in 3 months → 60,000 points after $3,000 in 3 months (new applicants)</title>
-    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/capital-one/venture.json"/>
-    <updated>2019-07-10T00:00:00Z</updated>
-  </entry>
-  <entry>
-    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/sapphire-preferred#2019-03-annual-fee</id>
-    <title>Chase Sapphire Preferred: annual fee terms changed (new applicants)</title>
-    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/sapphire-preferred.json"/>
-    <updated>2019-03-22T00:00:00Z</updated>
-  </entry>
-  <entry>
-    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/sapphire-preferred#2019-03-offers-public</id>
-    <title>Chase Sapphire Preferred: public welcome offer: 50,000 points after $4,000 in 3 months → 60,000 points after $4,000 in 3 months (new applicants)</title>
-    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/sapphire-preferred.json"/>
-    <updated>2019-03-22T00:00:00Z</updated>
-  </entry>
-  <entry>
-    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/amex/business-platinum#2019-02-annual-fee-existing</id>
-    <title>The Business Platinum Card from American Express: annual fee: $450 → $595 (existing cardholders) [unverified]</title>
-    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/business-platinum.json"/>
-    <updated>2019-02-01T00:00:00Z</updated>
-  </entry>
-  <entry>
-    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/amex/business-platinum#2019-11-annual-fee</id>
-    <title>The Business Platinum Card from American Express: annual fee: $450 → $595 (new applicants)</title>
-    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/business-platinum.json"/>
-    <updated>2019-02-01T00:00:00Z</updated>
-  </entry>
-  <entry>
-    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/capital-one/venture#2019-01-earn-hotels-portal</id>
-    <title>Capital One Venture Rewards Credit Card: earn rate on hotels booked through the issuer's travel site: removed (was 10x) (new applicants)</title>
-    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/capital-one/venture.json"/>
-    <updated>2019-01-24T00:00:00Z</updated>
-  </entry>
-  <entry>
-    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/capital-one/venture#2019-01-earn-other</id>
-    <title>Capital One Venture Rewards Credit Card: earn rate on other: new, 2x (new applicants)</title>
-    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/capital-one/venture.json"/>
-    <updated>2019-01-24T00:00:00Z</updated>
-  </entry>
-  <entry>
-    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/amex/business-gold#2019-11-annual-fee</id>
-    <title>American Express Business Gold Card: annual fee: $175 → $295 (new applicants)</title>
-    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/business-gold.json"/>
-    <updated>2018-11-08T00:00:00Z</updated>
-  </entry>
-  <entry>
-    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/amex/business-gold#2019-11-earn-advertising</id>
-    <title>American Express Business Gold Card: earn rate on advertising: 3x → 4x (new applicants)</title>
-    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/business-gold.json"/>
-    <updated>2018-11-08T00:00:00Z</updated>
-  </entry>
-  <entry>
-    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/amex/business-gold#2019-11-earn-gas</id>
-    <title>American Express Business Gold Card: earn rate on gas: 3x → 4x (new applicants)</title>
-    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/business-gold.json"/>
-    <updated>2018-11-08T00:00:00Z</updated>
-  </entry>
-  <entry>
-    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/capital-one/venture#2018-04-earn-other</id>
-    <title>Capital One Venture Rewards Credit Card: earn rate on other: removed (was 2x) (new applicants)</title>
-    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/capital-one/venture.json"/>
-    <updated>2018-04-01T00:00:00Z</updated>
-  </entry>
-  <entry>
-    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/ink-business-cash#2019-10-offers-public</id>
-    <title>Ink Business Cash: public welcome offer: 30,000 points after $3,000 in 3 months → 50,000 points after $3,000 in 3 months (new applicants)</title>
-    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/ink-business-cash.json"/>
-    <updated>2018-03-23T00:00:00Z</updated>
-  </entry>
-  <entry>
-    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/capital-one/venture#2018-04-earn-hotels-portal</id>
-    <title>Capital One Venture Rewards Credit Card: earn rate on hotels booked through the issuer's travel site: new, 10x (new applicants)</title>
-    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/capital-one/venture.json"/>
-    <updated>2018-01-30T00:00:00Z</updated>
-  </entry>
-  <entry>
-    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/capital-one/venture#2018-01-annual-fee</id>
-    <title>Capital One Venture Rewards Credit Card: annual fee: $59 → $95 (new applicants)</title>
-    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/capital-one/venture.json"/>
-    <updated>2018-01-15T00:00:00Z</updated>
-  </entry>
-  <entry>
-    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/capital-one/venture#2018-01-offers-public</id>
-    <title>Capital One Venture Rewards Credit Card: public welcome offer: 40,000 points after $3,000 in 3 months → 50,000 points after $3,000 in 3 months (new applicants)</title>
-    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/capital-one/venture.json"/>
-    <updated>2017-10-18T00:00:00Z</updated>
-  </entry>
-  <entry>
-    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/sapphire-reserve#2017-04-offers-public</id>
-    <title>Chase Sapphire Reserve: public welcome offer: 100,000 points after $4,000 in 3 months → 50,000 points after $4,000 in 3 months (new applicants)</title>
-    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/sapphire-reserve.json"/>
-    <updated>2017-04-06T00:00:00Z</updated>
-  </entry>
-  <entry>
-    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/amex/business-platinum#2017-04-earn-travel-portal</id>
-    <title>The Business Platinum Card from American Express: earn rate on travel booked through the issuer's travel site: removed (was 2x) (new applicants)</title>
-    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/business-platinum.json"/>
-    <updated>2017-04-04T00:00:00Z</updated>
-  </entry>
-  <entry>
-    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/amex/business-platinum#2017-04-earn-flights-portal</id>
-    <title>The Business Platinum Card from American Express: earn rate on flights booked through the issuer's travel site: new, 5x (new applicants)</title>
-    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/business-platinum.json"/>
-    <updated>2017-03-30T00:00:00Z</updated>
-  </entry>
-  <entry>
-    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/amex/business-platinum#2017-04-earn-hotels-portal</id>
-    <title>The Business Platinum Card from American Express: earn rate on hotels booked through the issuer's travel site: new, 5x (new applicants)</title>
-    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/business-platinum.json"/>
-    <updated>2017-03-30T00:00:00Z</updated>
-  </entry>
-  <entry>
-    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/capital-one/ventureone#2017-02-network</id>
-    <title>Capital One VentureOne Rewards Credit Card: /network changed</title>
-    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/capital-one/ventureone.json"/>
-    <updated>2017-02-27T00:00:00Z</updated>
-  </entry>
-  <entry>
-    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/capital-one/ventureone#2016-12-network</id>
-    <title>Capital One VentureOne Rewards Credit Card: /network changed</title>
-    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/capital-one/ventureone.json"/>
-    <updated>2016-12-15T00:00:00Z</updated>
-  </entry>
-  <entry>
-    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/amex/business-gold#2016-12-earn-advertising</id>
-    <title>American Express Business Gold Card: earn rate on advertising: 2x → 3x (new applicants)</title>
-    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/business-gold.json"/>
-    <updated>2016-12-12T00:00:00Z</updated>
-  </entry>
-  <entry>
-    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/amex/business-gold#2016-12-earn-gas</id>
-    <title>American Express Business Gold Card: earn rate on gas: 2x → 3x (new applicants)</title>
-    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/business-gold.json"/>
-    <updated>2016-12-12T00:00:00Z</updated>
-  </entry>
-  <entry>
-    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/amex/business-gold#2016-12-earn-shipping</id>
-    <title>American Express Business Gold Card: earn rate on shipping: 2x → 3x (new applicants)</title>
-    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/business-gold.json"/>
-    <updated>2016-12-12T00:00:00Z</updated>
-  </entry>
-  <entry>
-    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/amex/business-gold#2016-12-offers-public</id>
-    <title>American Express Business Gold Card: public welcome offer: 25,000 points after $5,000 in 3 months → 50,000 points after $5,000 in 3 months (new applicants)</title>
-    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/business-gold.json"/>
-    <updated>2016-12-12T00:00:00Z</updated>
-  </entry>
-  <entry>
-    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/amex/business-platinum#2016-11-offers-public</id>
-    <title>The Business Platinum Card from American Express: public welcome offer: 40,000 points after $5,000 in 3 months → 100,000 points after $15,000 in 3 months (new applicants)</title>
-    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/business-platinum.json"/>
-    <updated>2016-10-06T00:00:00Z</updated>
-  </entry>
-  <entry>
-    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/amex/business-platinum#2014-07-offers-public</id>
-    <title>The Business Platinum Card from American Express: public welcome offer: 25,000 points after $5,000 in 3 months → 40,000 points after $5,000 in 3 months (new applicants)</title>
-    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/business-platinum.json"/>
-    <updated>2014-07-03T00:00:00Z</updated>
-  </entry>
-  <entry>
-    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/capital-one/ventureone#2014-07-offers-public</id>
-    <title>Capital One VentureOne Rewards Credit Card: public welcome offer: 20,000 points after $2,000 in 3 months → 20,000 points after $1,000 in 3 months (new applicants)</title>
-    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/capital-one/ventureone.json"/>
-    <updated>2014-07-01T00:00:00Z</updated>
-  </entry>
-  <entry>
-    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/capital-one/venture#2014-06-offers-public</id>
-    <title>Capital One Venture Rewards Credit Card: public welcome offer: 20,000 points after $2,000 in 3 months → 40,000 points after $3,000 in 3 months (new applicants)</title>
-    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/capital-one/venture.json"/>
-    <updated>2014-06-20T00:00:00Z</updated>
-  </entry>
-  <entry>
-    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/capital-one/ventureone#2013-11-offers-public</id>
-    <title>Capital One VentureOne Rewards Credit Card: public welcome offer: 10,000 points after $1,000 in 3 months → 20,000 points after $2,000 in 3 months (new applicants)</title>
-    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/capital-one/ventureone.json"/>
-    <updated>2013-11-28T00:00:00Z</updated>
-  </entry>
-  <entry>
-    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/capital-one/venture#2013-11-offers-public</id>
-    <title>Capital One Venture Rewards Credit Card: public welcome offer: 10,000 points after $1,000 in 3 months → 20,000 points after $2,000 in 3 months (new applicants)</title>
-    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/capital-one/venture.json"/>
-    <updated>2013-11-27T00:00:00Z</updated>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/southwest-priority#2022-10-offers-public</id>
+    <title>Southwest Rapid Rewards® Priority Credit Card: public welcome offer: 75,000 points after $5,000 in 3 months → 50,000 points after $1,000 in 3 months (new applicants)</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/southwest-priority.json"/>
+    <updated>2022-10-14T00:00:00Z</updated>
   </entry>
 </feed>
