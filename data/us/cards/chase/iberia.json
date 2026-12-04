@@ -51,10 +51,7 @@
           }
         }
       ],
-      "effective": {
-        "not_after": "2021-07-30",
-        "not_before": "2021-04-18"
-      },
+      "effective": "2021-07-01",
       "key": "2021-07-offers-public",
       "note": "First shown in the Wayback snapshot of 20210730063434; the snapshot of 20210418015244 still showed the previous value.",
       "sources": [
@@ -65,6 +62,14 @@
           "quote": "Earn 100,000 Avios after you spend $5,000 on purchases within the first 3 months of account opening.",
           "type": "primary",
           "url": "https://creditcards.chase.com/travel-credit-cards/avios/iberia"
+        },
+        {
+          "accessed": "2026-12-04",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://www.doctorofcredit.com/chase-british-airways-100000-point-bonus-after-5000-in-spend/"
         }
       ]
     },
@@ -117,10 +122,7 @@
           }
         }
       ],
-      "effective": {
-        "not_after": "2022-07-09",
-        "not_before": "2022-05-25"
-      },
+      "effective": "2022-07-05",
       "key": "2022-07-offers-public",
       "note": "First shown in the Wayback snapshot of 20220709174820; the snapshot of 20220525153220 still showed the previous value.",
       "sources": [
@@ -131,6 +133,14 @@
           "quote": "Earn 75,000 Avios after you spend $5,000 on purchases within the first 3 months of account opening.",
           "type": "primary",
           "url": "https://creditcards.chase.com/travel-credit-cards/avios/iberia"
+        },
+        {
+          "accessed": "2026-12-04",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://www.uscreditcardguide.com/chase-iberia-credit-card/"
         }
       ]
     },
@@ -183,10 +193,7 @@
           }
         }
       ],
-      "effective": {
-        "not_after": "2024-05-28",
-        "not_before": "2024-04-25"
-      },
+      "effective": "2024-05-06",
       "key": "2024-05-offers-public",
       "note": "First shown in the Wayback snapshot of 20240528113924; the snapshot of 20240425135256 still showed the previous value.",
       "sources": [
@@ -197,6 +204,14 @@
           "quote": "Earn 85,000 Avios after you spend $5,000 on purchases within the first 3 months of account opening.",
           "type": "primary",
           "url": "https://creditcards.chase.com/travel-credit-cards/avios/iberia"
+        },
+        {
+          "accessed": "2026-12-04",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://www.doctorofcredit.com/chase-british-airways-85000-point-bonus-after-5000-in-spend-aer-lingus-iberia/"
         }
       ]
     },
@@ -263,6 +278,258 @@
           "quote": "Earn 75,000 Avios after you spend $5,000 on purchases within the first 3 months of account opening.",
           "type": "primary",
           "url": "https://creditcards.chase.com/travel-credit-cards/avios/iberia"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 75000,
+                    "program": "global/programs/iberia-club",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 500000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 90000,
+                    "program": "global/programs/iberia-club",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 500000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": "2026-01-16",
+      "key": "2026-01-offers-public",
+      "note": "From a lead; no primary source confirms it yet.",
+      "sources": [
+        {
+          "accessed": "2026-12-04",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://www.uscreditcardguide.com/chase-iberia-credit-card/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 90000,
+                    "program": "global/programs/iberia-club",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 500000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 75000,
+                    "program": "global/programs/iberia-club",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 500000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": "2026-03-15",
+      "key": "2026-03-offers-public",
+      "note": "From a lead; no primary source confirms it yet.",
+      "sources": [
+        {
+          "accessed": "2026-12-04",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://www.uscreditcardguide.com/chase-iberia-credit-card/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 75000,
+                    "program": "global/programs/iberia-club",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 500000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 90000,
+                    "program": "global/programs/iberia-club",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 500000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": "2026-09-03",
+      "key": "2026-09-offers-public",
+      "note": "From a lead; no primary source confirms it yet.",
+      "sources": [
+        {
+          "accessed": "2026-12-04",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://www.doctorofcredit.com/chase-british-airways-100000-point-bonus-after-7500-in-spend-aer-lingus-iberia/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 90000,
+                    "program": "global/programs/iberia-club",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 500000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 75000,
+                    "program": "global/programs/iberia-club",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 500000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": "2026-10-29",
+      "key": "2026-10-offers-public",
+      "note": "From a lead; no primary source confirms it yet.",
+      "sources": [
+        {
+          "accessed": "2026-12-04",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://www.uscreditcardguide.com/chase-iberia-credit-card/"
         }
       ]
     }
