@@ -1,20 +1,22 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { cpSync, mkdtempSync } from "node:fs";
+import { cpSync, mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
+import { formatJson } from "../../src/canonical.js";
 import type { Timeline } from "../../src/replay.js";
 import type { PartnerRow } from "./extract.js";
 import { buildWrites, diskStore, transferId, type RecordStore, type ResolvedRow } from "./records.js";
 
 const TODAY = "2026-12-05";
+const LONG_AFTER_ANY_RECORDED_DATE = "2999-01-01";
 const row = (partner: string, over: Partial<PartnerRow> = {}): PartnerRow => ({
   partner, kind: "airline", ratio_from: 1, ratio_to: 1, minimum: 1000, increment: 1000, fee: null, transfer_time: null, card_ratios: [], quote: `${partner} 1:1`, ...over,
 });
 
-const transfer = (to: string, ratio = { from: 1, to: 1 }): Timeline => ({
-  $schema: "x", id: transferId("us/programs/amex-mr", to),
-  initial: { effective: "2026-11-30", sources: [], state: { from: "us/programs/amex-mr", to, ratio, block_bonus: null, minimum: 1000, increment: 1000, fee: null, annual_cap: null, transfer_time: null, requires_any_card: null, ratio_by_card: null, status: "active" } },
+const transfer = (to: string, ratio = { from: 1, to: 1 }, from = "us/programs/amex-mr"): Timeline => ({
+  $schema: "x", id: transferId(from, to),
+  initial: { effective: "2026-11-30", sources: [], state: { from, to, ratio, block_bonus: null, minimum: 1000, increment: 1000, fee: null, annual_cap: null, transfer_time: null, requires_any_card: null, ratio_by_card: null, status: "active" } },
   events: [],
 });
 
@@ -26,10 +28,15 @@ function store(records: Timeline[]): RecordStore {
   };
 }
 
-function shippedStore(): RecordStore {
-  const dir = mkdtempSync(join(tmpdir(), "partners-records-"));
-  cpSync(join(import.meta.dirname, "../../data"), join(dir, "data"), { recursive: true });
-  return diskStore(join(dir, "data"));
+function shippedStoreWith(records: Timeline[]): RecordStore {
+  const dir = join(mkdtempSync(join(tmpdir(), "partners-records-")), "data");
+  cpSync(join(import.meta.dirname, "../../data"), dir, { recursive: true });
+  for (const r of records) {
+    const path = join(dir, `${r.id}.json`);
+    mkdirSync(dirname(path), { recursive: true });
+    writeFileSync(path, formatJson(r));
+  }
+  return diskStore(dir);
 }
 
 test("a transfer id joins the country, the source slug and the partner slug", () => {
@@ -176,7 +183,8 @@ test("two rows sharing a new proposal give one proposed program and no matched a
 
 test("a route on the shipped data stays unchanged when the page states only the ratio", () => {
   const onlyRatio = row("Aeroplan", { minimum: null, increment: null, fee: null, transfer_time: null });
-  const { writes, report } = buildWrites({ source: "us/programs/chase-ur", rows: [{ row: onlyRatio, to: "global/programs/aeroplan", proposal: null, url: "u", sourceKind: "official-page", cardRatios: [] }], today: TODAY, store: shippedStore() });
+  const store = shippedStoreWith([transfer("global/programs/aeroplan", { from: 1, to: 1 }, "us/programs/chase-ur")]);
+  const { writes, report } = buildWrites({ source: "us/programs/chase-ur", rows: [{ row: onlyRatio, to: "global/programs/aeroplan", proposal: null, url: "u", sourceKind: "official-page", cardRatios: [] }], today: LONG_AFTER_ANY_RECORDED_DATE, store });
   assert.equal(writes.size, 0);
   assert.ok(report.unchanged.includes("global/programs/aeroplan"));
 });
@@ -246,7 +254,8 @@ test("two proposals for one carrier code write one carrier and report a conflict
 
 test("a proposal whose carrier already runs a program resolves to that program", () => {
   const proposal = { name: "United Airlines", kind: "airline" as const, slug: "united-airlines", programName: "MileagePlus", iata: "UA", carrierName: "United Airlines" };
-  const { writes, aliases, report } = buildWrites({ source: "us/programs/amex-mr", rows: [{ row: row("United Airlines"), to: "global/programs/united-airlines", proposal, url: "u", sourceKind: "official-page", cardRatios: [] }], today: TODAY, store: shippedStore() });
+  const ua: Timeline = { $schema: "x", id: "global/carriers/ua", initial: { effective: "2026-11-30", sources: [], state: { iata: "UA", name: { en: "United Airlines" }, program: "global/programs/united-mileageplus" } }, events: [] };
+  const { writes, aliases, report } = buildWrites({ source: "us/programs/amex-mr", rows: [{ row: row("United Airlines"), to: "global/programs/united-airlines", proposal, url: "u", sourceKind: "official-page", cardRatios: [] }], today: TODAY, store: store([ua]) });
   assert.equal(writes.has("global/programs/united-airlines"), false);
   assert.equal(writes.has("global/carriers/ua"), false);
   assert.equal(writes.get("us/transfers/amex-mr/united-mileageplus")?.initial.state.to, "global/programs/united-mileageplus");
