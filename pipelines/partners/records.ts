@@ -165,6 +165,10 @@ export function buildWrites(input: { source: string; rows: ResolvedRow[]; today:
     const { row, proposal, sourceKind, cardRatios } = resolved;
     const carrierProgram = proposal ? programRunBy(proposal.iata, store, today) : null;
     const to = carrierProgram ?? resolved.to;
+    if (proposal?.kind === "airline" && !proposal.iata && !store.read(to)) {
+      report.conflicts.push(`"${proposal.name}": proposed as an airline program with no operating airline; write the program by hand (retail for a coalition program) and add an alias`);
+      continue;
+    }
     const id = transferId(source, to);
     const earlier = seen.get(id);
     if (earlier !== undefined) {

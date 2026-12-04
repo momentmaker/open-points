@@ -91,6 +91,19 @@ test("a proposed hotel has no operator and no booking rule", () => {
   assert.equal(writes.has("global/carriers/null"), false);
 });
 
+test("an airline proposal with no IATA code writes nothing for its row and is reported", () => {
+  const proposal = { name: "Air Miles", kind: "airline" as const, slug: "air-miles", programName: "Air Miles", iata: null, carrierName: null };
+  const rows: ResolvedRow[] = [
+    { row: row("Air Miles"), to: "global/programs/air-miles", proposal, url: "https://x/partners", sourceKind: "official-page", cardRatios: [] },
+    { row: row("Aeroplan"), to: "global/programs/aeroplan", proposal: null, url: "https://x/partners", sourceKind: "official-page", cardRatios: [] },
+  ];
+  const { writes, aliases, report } = buildWrites({ source: "us/programs/amex-mr", rows, today: TODAY, store: store([]) });
+  assert.deepEqual([...writes.keys()], ["us/transfers/amex-mr/aeroplan"]);
+  assert.deepEqual(aliases, {});
+  assert.deepEqual(report.proposed, []);
+  assert.deepEqual(report.conflicts, ['"Air Miles": proposed as an airline program with no operating airline; write the program by hand (retail for a coalition program) and add an alias']);
+});
+
 test("two rows for one partner write one route and report a conflict", () => {
   const rows: ResolvedRow[] = [
     { row: row("Aeroplan"), to: "global/programs/aeroplan", proposal: null, url: "https://x/partners", sourceKind: "official-page", cardRatios: [] },
