@@ -56,7 +56,7 @@ try {
     cardRatiosDropped.push(...result.cardRatiosDropped);
     pending.push(...result.kept.map((row) => ({ row, url: page.url, sourceKind: page.kind ?? "official-page" })));
   }
-  const { rows: resolved, conflicts: cardConflicts } = await resolveRows(pending, aliases, overrides, proposer, cardsIn(dataDir));
+  const { rows: resolved, conflicts: cardConflicts } = await resolveRows(pending, aliases, overrides, proposer, cardsIn(dataDir, source));
   const { writes, aliases: newAliases, report } = buildWrites({ source, rows: resolved, today, store: diskStore(dataDir) });
   report.conflicts.push(...cardConflicts);
   const body = partnersMarkdown(entry.name, entry.pages.map((p) => p.url), report, dropped, cardRatiosDropped);
