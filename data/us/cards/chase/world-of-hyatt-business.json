@@ -1,0 +1,345 @@
+{
+  "$schema": "https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0/schema/v0/card.schema.json",
+  "id": "us/cards/chase/world-of-hyatt-business",
+  "events": [
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 60000,
+                    "program": "global/programs/world-of-hyatt",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 500000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 70000,
+                    "program": "global/programs/world-of-hyatt",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 700000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2026-09-13",
+        "not_before": "2026-07-13"
+      },
+      "key": "2026-09-offers-public",
+      "note": "First shown in the Wayback snapshot of 20260913110548; the snapshot of 20260713164125 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-04",
+          "archive_url": "https://web.archive.org/web/20260913110548/https://creditcards.chase.com/business-credit-cards/world-of-hyatt/hyatt-business-card",
+          "kind": "official-page",
+          "quote": "70,000 Bonus Points After You Spend $7,000 On Purchases In The First 3 Months From Account Opening",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/business-credit-cards/world-of-hyatt/hyatt-business-card"
+        }
+      ]
+    }
+  ],
+  "initial": {
+    "effective": "2021-10-27",
+    "sources": [
+      {
+        "accessed": "2026-12-04",
+        "archive_url": "https://web.archive.org/web/20211027062923/https://creditcards.chase.com/business-credit-cards/world-of-hyatt/hyatt-business-card",
+        "kind": "official-page",
+        "quote": "$199",
+        "type": "primary",
+        "url": "https://creditcards.chase.com/business-credit-cards/world-of-hyatt/hyatt-business-card"
+      },
+      {
+        "accessed": "2026-12-04",
+        "archive_url": "https://web.archive.org/web/20211027062923/https://creditcards.chase.com/business-credit-cards/world-of-hyatt/hyatt-business-card",
+        "kind": "official-page",
+        "quote": "You will pay no foreign transaction fees when you use your card for purchases made outside the United States.",
+        "type": "primary",
+        "url": "https://creditcards.chase.com/business-credit-cards/world-of-hyatt/hyatt-business-card"
+      },
+      {
+        "accessed": "2026-12-04",
+        "archive_url": "https://web.archive.org/web/20220521053755/https://creditcards.chase.com/business-credit-cards/world-of-hyatt/hyatt-business-card",
+        "kind": "official-page",
+        "quote": "Earn 60,000 Bonus Points after you spend $5,000 on purchases in your first 3 months from account opening.",
+        "type": "primary",
+        "url": "https://creditcards.chase.com/business-credit-cards/world-of-hyatt/hyatt-business-card"
+      },
+      {
+        "accessed": "2026-12-04",
+        "archive_url": "https://web.archive.org/web/20211027062923/https://creditcards.chase.com/business-credit-cards/world-of-hyatt/hyatt-business-card",
+        "kind": "official-page",
+        "quote": "Earn 2 Bonus Points per $1 spent in your top three spend categories each quarter through 12/31/22, then your top two categories each quarter",
+        "type": "primary",
+        "url": "https://creditcards.chase.com/business-credit-cards/world-of-hyatt/hyatt-business-card"
+      },
+      {
+        "accessed": "2026-12-04",
+        "archive_url": "https://web.archive.org/web/20220823161802/https://creditcards.chase.com/business-credit-cards/world-of-hyatt/hyatt-business-card",
+        "kind": "official-page",
+        "quote": "Earn 2 Bonus Points per $1 spent in your top three spend categories each quarter through 12/31/22, then your top two categories each quarter",
+        "type": "primary",
+        "url": "https://creditcards.chase.com/business-credit-cards/world-of-hyatt/hyatt-business-card"
+      },
+      {
+        "accessed": "2026-12-04",
+        "archive_url": "https://web.archive.org/web/20211027062923/https://creditcards.chase.com/business-credit-cards/world-of-hyatt/hyatt-business-card",
+        "kind": "official-page",
+        "quote": "4 Bonus Points per $1 spent at Hyatt hotels.",
+        "type": "primary",
+        "url": "https://creditcards.chase.com/business-credit-cards/world-of-hyatt/hyatt-business-card"
+      },
+      {
+        "accessed": "2026-12-04",
+        "archive_url": "https://web.archive.org/web/20211027062923/https://creditcards.chase.com/business-credit-cards/world-of-hyatt/hyatt-business-card",
+        "kind": "official-page",
+        "quote": "Plus, earn 1 Bonus Point per $1 spent on all other purchases.",
+        "type": "primary",
+        "url": "https://creditcards.chase.com/business-credit-cards/world-of-hyatt/hyatt-business-card"
+      }
+    ],
+    "state": {
+      "annual_fee": {
+        "amount": 19900,
+        "currency": "USD",
+        "first_year_waived": false,
+        "tax_included": null,
+        "waiver_condition": null
+      },
+      "benefits": null,
+      "business": null,
+      "credits": null,
+      "earn": {
+        "advertising": {
+          "auto_top_category": true,
+          "cap": null,
+          "cap_group": null,
+          "category": "advertising",
+          "channel": "any",
+          "label": "2 Bonus Points per $1 in top categories - Social Media & Search Engine Advertising",
+          "min_transaction": null,
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 2,
+          "rotating": false,
+          "rounding": null
+        },
+        "car-rentals": {
+          "auto_top_category": true,
+          "cap": null,
+          "cap_group": null,
+          "category": "car-rentals",
+          "channel": "any",
+          "label": "2 Bonus Points per $1 in top categories - Car Rental Agencies",
+          "min_transaction": null,
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 2,
+          "rotating": false,
+          "rounding": null
+        },
+        "dining": {
+          "auto_top_category": true,
+          "cap": null,
+          "cap_group": null,
+          "category": "dining",
+          "channel": "any",
+          "label": "2 Bonus Points per $1 in top categories - Dining",
+          "min_transaction": null,
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 2,
+          "rotating": false,
+          "rounding": null
+        },
+        "flights": {
+          "auto_top_category": true,
+          "cap": null,
+          "cap_group": null,
+          "category": "flights",
+          "channel": "direct",
+          "label": "Top categories: Airline tickets when purchased directly with the airline",
+          "min_transaction": null,
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 2,
+          "rotating": false,
+          "rounding": null
+        },
+        "gas": {
+          "auto_top_category": true,
+          "cap": null,
+          "cap_group": null,
+          "category": "gas",
+          "channel": "any",
+          "label": "2 Bonus Points per $1 in top categories - Gas stations",
+          "min_transaction": null,
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 2,
+          "rotating": false,
+          "rounding": null
+        },
+        "hotels": {
+          "auto_top_category": false,
+          "cap": null,
+          "cap_group": null,
+          "category": "hotels",
+          "channel": "any",
+          "label": "4 Bonus Points per $1 spent at Hyatt hotels",
+          "min_transaction": null,
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 4,
+          "rotating": false,
+          "rounding": null
+        },
+        "internet-cable-phone": {
+          "auto_top_category": true,
+          "cap": null,
+          "cap_group": null,
+          "category": "internet-cable-phone",
+          "channel": "any",
+          "label": "2 Bonus Points per $1 in top categories - Internet, Cable & Phone Services",
+          "min_transaction": null,
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 2,
+          "rotating": false,
+          "rounding": null
+        },
+        "other": {
+          "auto_top_category": false,
+          "cap": null,
+          "cap_group": null,
+          "category": "other",
+          "channel": "any",
+          "label": "1 Bonus Point per $1 spent on all other purchases",
+          "min_transaction": null,
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 1,
+          "rotating": false,
+          "rounding": null
+        },
+        "shipping": {
+          "auto_top_category": true,
+          "cap": null,
+          "cap_group": null,
+          "category": "shipping",
+          "channel": "any",
+          "label": "2 Bonus Points per $1 in top categories - Shipping",
+          "min_transaction": null,
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 2,
+          "rotating": false,
+          "rounding": null
+        },
+        "transit": {
+          "auto_top_category": true,
+          "cap": null,
+          "cap_group": null,
+          "category": "transit",
+          "channel": "any",
+          "label": "2 Bonus Points per $1 in top categories - Local transit & Commuting",
+          "min_transaction": null,
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 2,
+          "rotating": false,
+          "rounding": null
+        }
+      },
+      "family": "hyatt",
+      "fx_fee_bps": 0,
+      "issuer": "us/issuers/chase",
+      "links": {
+        "official": "https://creditcards.chase.com/business-credit-cards/world-of-hyatt/hyatt-business-card",
+        "terms": null
+      },
+      "name": {
+        "en": "World of Hyatt Business Credit Card"
+      },
+      "network": "visa",
+      "offers": {
+        "public": {
+          "eligibility_text": null,
+          "tiers": [
+            {
+              "months": 3,
+              "rewards": [
+                {
+                  "points": 60000,
+                  "program": "global/programs/world-of-hyatt",
+                  "type": "points"
+                }
+              ],
+              "spend": {
+                "amount": 500000,
+                "currency": "USD"
+              }
+            }
+          ],
+          "via": null
+        }
+      },
+      "predecessor": null,
+      "program": "global/programs/world-of-hyatt",
+      "requires_local_credit_history": null,
+      "segment": "business",
+      "status": "active"
+    }
+  }
+}
