@@ -117,3 +117,19 @@ test("an unrecorded cap group does not hide a change in another field", () => {
   const base = rate("dining", 2);
   assert.equal(sameIgnoringWording({ ...base, cap_group: null }, { ...rate("dining", 3), cap_group: "cap-1-year" }), false);
 });
+
+test("an earn rate read as any-channel in one snapshot and direct in the next is not a change", () => {
+  const base = rate("hotels", 10);
+  assert.equal(sameIgnoringWording({ ...base, channel: "any" }, { ...base, channel: "direct" }), true);
+  assert.equal(sameIgnoringWording({ ...base, channel: "direct" }, { ...base, channel: "any" }), true);
+});
+
+test("an earn rate that moves to the travel portal is a change", () => {
+  const base = rate("hotels", 10);
+  assert.equal(sameIgnoringWording({ ...base, channel: "any" }, { ...base, channel: "portal" }), false);
+  assert.equal(sameIgnoringWording({ ...base, channel: "direct" }, { ...base, channel: "portal" }), false);
+});
+
+test("a channel flip doesn't hide a change in points", () => {
+  assert.equal(sameIgnoringWording({ ...rate("hotels", 10), channel: "any" }, { ...rate("hotels", 12), channel: "direct" }), false);
+});

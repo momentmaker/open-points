@@ -19,10 +19,14 @@ interface Reading {
 
 const isEarn = (path: string): boolean => path.startsWith("/earn/");
 
+const OFF_PORTAL = "any-or-direct";
+
 function withoutWording(value: unknown, ignoreCapGroup: boolean): unknown {
   if (value === null || typeof value !== "object" || !("label" in value)) return value;
   const { label: _label, cap_group: _capGroup, ...rest } = value as Record<string, unknown>;
-  return ignoreCapGroup ? rest : { ...rest, cap_group: _capGroup };
+  const channel = rest.channel === "any" || rest.channel === "direct" ? OFF_PORTAL : rest.channel;
+  const compared = { ...rest, channel };
+  return ignoreCapGroup ? compared : { ...compared, cap_group: _capGroup };
 }
 
 const hasUnrecordedCapGroup = (value: unknown): boolean =>
