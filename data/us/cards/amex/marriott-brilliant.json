@@ -74,46 +74,6 @@
       "changes": [
         {
           "from": {
-            "amount": 45000,
-            "currency": "USD",
-            "first_year_waived": false,
-            "tax_included": null,
-            "waiver_condition": null
-          },
-          "op": "set",
-          "path": "/annual_fee",
-          "to": {
-            "amount": 65000,
-            "currency": "USD",
-            "first_year_waived": false,
-            "tax_included": null,
-            "waiver_condition": null
-          }
-        }
-      ],
-      "effective": {
-        "not_after": "2025-05-25",
-        "not_before": "2021-05-13"
-      },
-      "key": "2025-05-annual-fee",
-      "note": "First shown in the Wayback snapshot of 20220826043753; the snapshot of 20220707032537 still showed the previous value.",
-      "sources": [
-        {
-          "accessed": "2026-12-04",
-          "archive_url": "https://web.archive.org/web/20220826043753/https://www.americanexpress.com/us/credit-cards/card/marriott-bonvoy-brilliant/",
-          "kind": "official-page",
-          "quote": "Annual Fee: $650",
-          "type": "primary",
-          "url": "https://www.americanexpress.com/us/credit-cards/card/marriott-bonvoy-brilliant/"
-        }
-      ]
-    },
-    {
-      "announced": null,
-      "audience": "new",
-      "changes": [
-        {
-          "from": {
             "eligibility_text": null,
             "tiers": [
               {
@@ -171,6 +131,88 @@
           "quote": "Earn 95,000 Marriott Bonvoy ® Bonus Points after you use your new Card to make $6,000 in purchases within the first 6 months of Card Membership.",
           "type": "primary",
           "url": "https://www.americanexpress.com/us/credit-cards/card/marriott-bonvoy-brilliant/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "amount": 45000,
+            "currency": "USD",
+            "first_year_waived": false,
+            "tax_included": null,
+            "waiver_condition": null
+          },
+          "op": "set",
+          "path": "/annual_fee",
+          "to": {
+            "amount": 65000,
+            "currency": "USD",
+            "first_year_waived": false,
+            "tax_included": null,
+            "waiver_condition": null
+          }
+        }
+      ],
+      "effective": "2022-09-22",
+      "key": "2025-05-annual-fee",
+      "note": "First shown in the Wayback snapshot of 20220826043753; the snapshot of 20220707032537 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-04",
+          "archive_url": "https://web.archive.org/web/20220826043753/https://www.americanexpress.com/us/credit-cards/card/marriott-bonvoy-brilliant/",
+          "kind": "official-page",
+          "quote": "Annual Fee: $650",
+          "type": "primary",
+          "url": "https://www.americanexpress.com/us/credit-cards/card/marriott-bonvoy-brilliant/"
+        },
+        {
+          "accessed": "2026-12-04",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://thepointsguy.com/news/marriott-bonvoy-brilliant-card-changes-2022/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "existing",
+      "changes": [
+        {
+          "from": {
+            "amount": 45000,
+            "currency": "USD",
+            "first_year_waived": false,
+            "tax_included": null,
+            "waiver_condition": null
+          },
+          "op": "set",
+          "path": "/annual_fee",
+          "to": {
+            "amount": 65000,
+            "currency": "USD",
+            "first_year_waived": false,
+            "tax_included": null,
+            "waiver_condition": null
+          }
+        }
+      ],
+      "effective": "2023-01-01",
+      "key": "2023-01-annual-fee-existing",
+      "note": "From a lead; no primary source confirms it yet.",
+      "sources": [
+        {
+          "accessed": "2026-12-04",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://thepointsguy.com/news/marriott-bonvoy-brilliant-card-changes-2022/"
         }
       ]
     },
@@ -289,10 +331,7 @@
           }
         }
       ],
-      "effective": {
-        "not_after": "2026-06-08",
-        "not_before": "2025-05-25"
-      },
+      "effective": "2026-05-14",
       "key": "2026-06-offers-public",
       "note": "First shown in the Wayback snapshot of 20260215214317; the snapshot of 20260130033627 still showed the previous value.",
       "sources": [
@@ -303,6 +342,14 @@
           "quote": "Earn Up To 150,000 Marriott Bonvoy ® Bonus Points",
           "type": "primary",
           "url": "https://www.americanexpress.com/us/credit-cards/card/marriott-bonvoy-brilliant/"
+        },
+        {
+          "accessed": "2026-12-04",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://www.travelsummary.com/credit-card-reviews/marriott-bonvoy-brilliant-amex/"
         }
       ]
     }
