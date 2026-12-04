@@ -217,10 +217,7 @@
           }
         }
       ],
-      "effective": {
-        "not_after": "2024-01-09",
-        "not_before": "2023-10-19"
-      },
+      "effective": "2023-10-19",
       "key": "2024-01-annual-fee",
       "note": "First shown in the Wayback snapshot of 20231118065101; the snapshot of 20231105052319 still showed the previous value.",
       "sources": [
@@ -231,6 +228,14 @@
           "quote": "Annual Fee: $550",
           "type": "primary",
           "url": "https://www.americanexpress.com/us/credit-cards/card/hilton-honors-aspire/"
+        },
+        {
+          "accessed": "2026-12-04",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://thepointsguy.com/news/hilton-honors-card-2023-changes"
         }
       ]
     },
@@ -368,6 +373,43 @@
     },
     {
       "announced": null,
+      "audience": "existing",
+      "changes": [
+        {
+          "from": {
+            "amount": 45000,
+            "currency": "USD",
+            "first_year_waived": false,
+            "tax_included": null,
+            "waiver_condition": null
+          },
+          "op": "set",
+          "path": "/annual_fee",
+          "to": {
+            "amount": 55000,
+            "currency": "USD",
+            "first_year_waived": false,
+            "tax_included": null,
+            "waiver_condition": null
+          }
+        }
+      ],
+      "effective": "2024-02-01",
+      "key": "2024-02-annual-fee-existing",
+      "note": "From a lead; no primary source confirms it yet.",
+      "sources": [
+        {
+          "accessed": "2026-12-04",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://thepointsguy.com/news/hilton-honors-card-2023-changes"
+        }
+      ]
+    },
+    {
+      "announced": null,
       "audience": "new",
       "changes": [
         {
@@ -415,10 +457,7 @@
           }
         }
       ],
-      "effective": {
-        "not_after": "2026-05-27",
-        "not_before": "2023-10-19"
-      },
+      "effective": "2026-05-20",
       "key": "2026-05-offers-public",
       "note": "First shown in the Wayback snapshot of 20260226185209; the snapshot of 20260131093020 still showed the previous value.",
       "sources": [
@@ -429,6 +468,14 @@
           "quote": "Earn 175,000 Hilton Honors Bonus Points",
           "type": "primary",
           "url": "https://www.americanexpress.com/us/credit-cards/card/hilton-honors-aspire/"
+        },
+        {
+          "accessed": "2026-12-04",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://www.doctorofcredit.com/american-express-hilton-increased-credit-card-signup-bonuses-up-to-175000-points-free-night-2/"
         }
       ]
     }
