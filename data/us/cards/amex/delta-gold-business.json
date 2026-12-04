@@ -403,10 +403,7 @@
           }
         }
       ],
-      "effective": {
-        "not_after": "2025-01-24",
-        "not_before": "2023-09-23"
-      },
+      "effective": "2024-02-01",
       "key": "2025-01-annual-fee",
       "note": "First shown in the Wayback snapshot of 20250110024808; the snapshot of 20231208112404 still showed the previous value.",
       "sources": [
@@ -417,6 +414,51 @@
           "quote": "Annual Fee: $0 intro annual fee for the first year, then $150",
           "type": "primary",
           "url": "https://www.americanexpress.com/en-us/business/credit-cards/delta-skymiles-gold/"
+        },
+        {
+          "accessed": "2026-12-04",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://thepointsguy.com/news/delta-credit-card-changes-2024"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "existing",
+      "changes": [
+        {
+          "from": {
+            "amount": 9900,
+            "currency": "USD",
+            "first_year_waived": true,
+            "tax_included": null,
+            "waiver_condition": null
+          },
+          "op": "set",
+          "path": "/annual_fee",
+          "to": {
+            "amount": 15000,
+            "currency": "USD",
+            "first_year_waived": true,
+            "tax_included": null,
+            "waiver_condition": null
+          }
+        }
+      ],
+      "effective": "2024-05-01",
+      "key": "2024-05-annual-fee-existing",
+      "note": "From a lead; no primary source confirms it yet.",
+      "sources": [
+        {
+          "accessed": "2026-12-04",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://www.doctorofcredit.com/american-express-increasing-annual-fees-adding-benefits-to-delta-cards/"
         }
       ]
     },
