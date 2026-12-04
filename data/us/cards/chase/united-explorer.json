@@ -223,10 +223,7 @@
           }
         }
       ],
-      "effective": {
-        "not_after": "2025-03-26",
-        "not_before": "2025-03-15"
-      },
+      "effective": "2025-03-24",
       "key": "2025-03-annual-fee",
       "note": "First shown in the Wayback snapshot of 20250326182133; the snapshot of 20250315234720 still showed the previous value.",
       "sources": [
@@ -237,6 +234,14 @@
           "quote": "$0 intro annual fee for the first year, then $150",
           "type": "primary",
           "url": "https://creditcards.chase.com/travel-credit-cards/united/united-explorer"
+        },
+        {
+          "accessed": "2026-12-04",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://upgradedpoints.com/news/united-airlines-personal-credit-card-changes-2025/"
         }
       ]
     },
@@ -347,10 +352,7 @@
           }
         }
       ],
-      "effective": {
-        "not_after": "2026-05-20",
-        "not_before": "2026-03-03"
-      },
+      "effective": "2026-04-02",
       "key": "2026-05-earn-flights",
       "note": "First shown in the Wayback snapshot of 20260520134159; the snapshot of 20260303233857 still showed the previous value.",
       "sources": [
@@ -361,6 +363,14 @@
           "quote": "You’ll earn 3 miles total for each $1 spent (2 additional miles on top of the 1 mile per $1 earned on each purchase) on airline tickets purchased from United",
           "type": "primary",
           "url": "https://creditcards.chase.com/travel-credit-cards/united/united-explorer"
+        },
+        {
+          "accessed": "2026-12-04",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://awardwallet.com/news/united-mileageplus/mileage-earning-changes-2026/"
         }
       ]
     }
