@@ -749,6 +749,7 @@
   "us/cards/chase/ihg-one-rewards": {
     "card": "IHG One Rewards Credit Card",
     "urls": [
+      "https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/traveler",
       "https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/one-rewards"
     ],
     "static": {
@@ -797,6 +798,7 @@
   "us/cards/chase/ihg-business": {
     "card": "IHG One Rewards Business Credit Card",
     "urls": [
+      "https://creditcards.chase.com/business-credit-cards/IHG/business-premier",
       "https://creditcards.chase.com/business-credit-cards/IHG/business"
     ],
     "static": {
@@ -1339,7 +1341,7 @@
     "card": "Marriott Bonvoy Business® American Express® Card",
     "render": true,
     "urls": [
-      "https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/amex-marriott-bonvoy-business-credit-card/17219/"
+      "https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/amex-marriott-bonvoy-business-credit-card/"
     ],
     "static": {
       "name": {
@@ -1355,7 +1357,7 @@
       "business": null,
       "requires_local_credit_history": null,
       "links": {
-        "official": "https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/amex-marriott-bonvoy-business-credit-card/17219/",
+        "official": "https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/amex-marriott-bonvoy-business-credit-card/",
         "terms": null
       }
     }
