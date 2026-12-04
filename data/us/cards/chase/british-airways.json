@@ -1,0 +1,299 @@
+{
+  "$schema": "https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0/schema/v0/card.schema.json",
+  "id": "us/cards/chase/british-airways",
+  "events": [
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 50000,
+                    "program": "global/programs/ba-executive-club",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 300000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 100000,
+                    "program": "global/programs/ba-executive-club",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 500000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2021-08-01",
+        "not_before": "2021-04-16"
+      },
+      "key": "2021-08-offers-public",
+      "note": "First shown in the Wayback snapshot of 20210801004603; the snapshot of 20210416133148 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-03",
+          "archive_url": "https://web.archive.org/web/20210801004603/https://creditcards.chase.com/travel-credit-cards/avios/british-airways",
+          "kind": "official-page",
+          "quote": "Earn 100,000 Bonus Avios after you spend $5,000 on purchases within the first 3 months of account opening.",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/travel-credit-cards/avios/british-airways"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 100000,
+                    "program": "global/programs/ba-executive-club",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 500000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 75000,
+                    "program": "global/programs/ba-executive-club",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 500000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2022-07-03",
+        "not_before": "2022-06-02"
+      },
+      "key": "2022-07-offers-public",
+      "note": "First shown in the Wayback snapshot of 20220703172804; the snapshot of 20220602104146 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-03",
+          "archive_url": "https://web.archive.org/web/20220703172804/https://creditcards.chase.com/travel-credit-cards/avios/british-airways",
+          "kind": "official-page",
+          "quote": "Earn 75,000 Avios after you spend $5,000 on purchases within the first 3 months of account opening.",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/travel-credit-cards/avios/british-airways"
+        }
+      ]
+    }
+  ],
+  "initial": {
+    "effective": "2020-03-25",
+    "sources": [
+      {
+        "accessed": "2026-12-03",
+        "archive_url": "https://web.archive.org/web/20200325055754/https://creditcards.chase.com/travel-credit-cards/avios/british-airways",
+        "kind": "official-page",
+        "quote": "British Airways Visa Signature ® card",
+        "type": "primary",
+        "url": "https://creditcards.chase.com/travel-credit-cards/avios/british-airways"
+      },
+      {
+        "accessed": "2026-12-03",
+        "archive_url": "https://web.archive.org/web/20200325055754/https://creditcards.chase.com/travel-credit-cards/avios/british-airways",
+        "kind": "official-page",
+        "quote": "$95",
+        "type": "primary",
+        "url": "https://creditcards.chase.com/travel-credit-cards/avios/british-airways"
+      },
+      {
+        "accessed": "2026-12-03",
+        "archive_url": "https://web.archive.org/web/20200325055754/https://creditcards.chase.com/travel-credit-cards/avios/british-airways",
+        "kind": "official-page",
+        "quote": "No foreign transaction fees",
+        "type": "primary",
+        "url": "https://creditcards.chase.com/travel-credit-cards/avios/british-airways"
+      },
+      {
+        "accessed": "2026-12-03",
+        "archive_url": "https://web.archive.org/web/20200325055754/https://creditcards.chase.com/travel-credit-cards/avios/british-airways",
+        "kind": "official-page",
+        "quote": "Earn 50,000 Bonus Avios after you spend $3,000 on purchases within the first 3 months of account opening.",
+        "type": "primary",
+        "url": "https://creditcards.chase.com/travel-credit-cards/avios/british-airways"
+      },
+      {
+        "accessed": "2026-12-03",
+        "archive_url": "https://web.archive.org/web/20200325055754/https://creditcards.chase.com/travel-credit-cards/avios/british-airways",
+        "kind": "official-page",
+        "quote": "You'll earn 3 Avios points for each $1 spent on flight purchases made directly with British Airways, Aer Lingus, Iberia and LEVEL.",
+        "type": "primary",
+        "url": "https://creditcards.chase.com/travel-credit-cards/avios/british-airways"
+      },
+      {
+        "accessed": "2026-12-03",
+        "archive_url": "https://web.archive.org/web/20200325055754/https://creditcards.chase.com/travel-credit-cards/avios/british-airways",
+        "kind": "official-page",
+        "quote": "You'll earn 2 Avios points for each $1 spent on hotel accommodations when purchased directly with the hotel.",
+        "type": "primary",
+        "url": "https://creditcards.chase.com/travel-credit-cards/avios/british-airways"
+      },
+      {
+        "accessed": "2026-12-03",
+        "archive_url": "https://web.archive.org/web/20200325055754/https://creditcards.chase.com/travel-credit-cards/avios/british-airways",
+        "kind": "official-page",
+        "quote": "You'll earn 1 Avios point for each $1 spent on all other purchases.",
+        "type": "primary",
+        "url": "https://creditcards.chase.com/travel-credit-cards/avios/british-airways"
+      }
+    ],
+    "state": {
+      "annual_fee": {
+        "amount": 9500,
+        "currency": "USD",
+        "first_year_waived": false,
+        "tax_included": null,
+        "waiver_condition": null
+      },
+      "benefits": null,
+      "business": "none",
+      "credits": null,
+      "earn": {
+        "flights": {
+          "auto_top_category": false,
+          "cap": null,
+          "cap_group": null,
+          "category": "flights",
+          "channel": "direct",
+          "label": "3 Avios points for each $1 spent on flight purchases made directly with British Airways, Aer Lingus, Iberia and LEVEL",
+          "min_transaction": null,
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 3,
+          "rotating": false,
+          "rounding": null
+        },
+        "hotels": {
+          "auto_top_category": false,
+          "cap": null,
+          "cap_group": null,
+          "category": "hotels",
+          "channel": "direct",
+          "label": "2 Avios points for each $1 spent on hotel accommodations when purchased directly with the hotel",
+          "min_transaction": null,
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 2,
+          "rotating": false,
+          "rounding": null
+        },
+        "other": {
+          "auto_top_category": false,
+          "cap": null,
+          "cap_group": null,
+          "category": "other",
+          "channel": "any",
+          "label": "1 Avios point for each $1 spent on all other purchases",
+          "min_transaction": null,
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 1,
+          "rotating": false,
+          "rounding": null
+        }
+      },
+      "family": "british-airways",
+      "fx_fee_bps": 0,
+      "issuer": "us/issuers/chase",
+      "links": {
+        "official": "https://creditcards.chase.com/travel-credit-cards/avios/british-airways",
+        "terms": null
+      },
+      "name": {
+        "en": "British Airways Visa Signature® Credit Card"
+      },
+      "network": "visa",
+      "offers": {
+        "public": {
+          "eligibility_text": null,
+          "tiers": [
+            {
+              "months": 3,
+              "rewards": [
+                {
+                  "points": 50000,
+                  "program": "global/programs/ba-executive-club",
+                  "type": "points"
+                }
+              ],
+              "spend": {
+                "amount": 300000,
+                "currency": "USD"
+              }
+            }
+          ],
+          "via": null
+        }
+      },
+      "predecessor": null,
+      "program": "global/programs/ba-executive-club",
+      "requires_local_credit_history": null,
+      "segment": "personal",
+      "status": "active"
+    }
+  }
+}
