@@ -1,0 +1,431 @@
+{
+  "$schema": "https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0/schema/v0/card.schema.json",
+  "id": "us/cards/chase/iberia",
+  "events": [
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 50000,
+                    "program": "global/programs/iberia-club",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 300000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 100000,
+                    "program": "global/programs/iberia-club",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 500000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2021-07-30",
+        "not_before": "2021-04-18"
+      },
+      "key": "2021-07-offers-public",
+      "note": "First shown in the Wayback snapshot of 20210730063434; the snapshot of 20210418015244 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-04",
+          "archive_url": "https://web.archive.org/web/20210730063434/https://creditcards.chase.com/travel-credit-cards/avios/iberia",
+          "kind": "official-page",
+          "quote": "Earn 100,000 Avios after you spend $5,000 on purchases within the first 3 months of account opening.",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/travel-credit-cards/avios/iberia"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 100000,
+                    "program": "global/programs/iberia-club",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 500000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 75000,
+                    "program": "global/programs/iberia-club",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 500000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2022-07-09",
+        "not_before": "2022-05-25"
+      },
+      "key": "2022-07-offers-public",
+      "note": "First shown in the Wayback snapshot of 20220709174820; the snapshot of 20220525153220 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-04",
+          "archive_url": "https://web.archive.org/web/20220709174820/https://creditcards.chase.com/travel-credit-cards/avios/iberia",
+          "kind": "official-page",
+          "quote": "Earn 75,000 Avios after you spend $5,000 on purchases within the first 3 months of account opening.",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/travel-credit-cards/avios/iberia"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 75000,
+                    "program": "global/programs/iberia-club",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 500000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 85000,
+                    "program": "global/programs/iberia-club",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 500000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2024-05-28",
+        "not_before": "2024-04-25"
+      },
+      "key": "2024-05-offers-public",
+      "note": "First shown in the Wayback snapshot of 20240528113924; the snapshot of 20240425135256 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-04",
+          "archive_url": "https://web.archive.org/web/20240528113924/https://creditcards.chase.com/travel-credit-cards/avios/iberia",
+          "kind": "official-page",
+          "quote": "Earn 85,000 Avios after you spend $5,000 on purchases within the first 3 months of account opening.",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/travel-credit-cards/avios/iberia"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 85000,
+                    "program": "global/programs/iberia-club",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 500000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 75000,
+                    "program": "global/programs/iberia-club",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 500000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2025-11-29",
+        "not_before": "2025-10-15"
+      },
+      "key": "2025-11-offers-public",
+      "note": "First shown in the Wayback snapshot of 20251129222529; the snapshot of 20251015232543 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-04",
+          "archive_url": "https://web.archive.org/web/20251129222529/https://creditcards.chase.com/travel-credit-cards/avios/iberia",
+          "kind": "official-page",
+          "quote": "Earn 75,000 Avios after you spend $5,000 on purchases within the first 3 months of account opening.",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/travel-credit-cards/avios/iberia"
+        }
+      ]
+    }
+  ],
+  "initial": {
+    "effective": "2020-02-22",
+    "sources": [
+      {
+        "accessed": "2026-12-04",
+        "archive_url": "https://web.archive.org/web/20200222203822/https://creditcards.chase.com/travel-credit-cards/avios/iberia",
+        "kind": "official-page",
+        "quote": "Iberia Visa Signature ® card",
+        "type": "primary",
+        "url": "https://creditcards.chase.com/travel-credit-cards/avios/iberia"
+      },
+      {
+        "accessed": "2026-12-04",
+        "archive_url": "https://web.archive.org/web/20200222203822/https://creditcards.chase.com/travel-credit-cards/avios/iberia",
+        "kind": "official-page",
+        "quote": "$95",
+        "type": "primary",
+        "url": "https://creditcards.chase.com/travel-credit-cards/avios/iberia"
+      },
+      {
+        "accessed": "2026-12-04",
+        "archive_url": "https://web.archive.org/web/20200222203822/https://creditcards.chase.com/travel-credit-cards/avios/iberia",
+        "kind": "official-page",
+        "quote": "No foreign transaction fees",
+        "type": "primary",
+        "url": "https://creditcards.chase.com/travel-credit-cards/avios/iberia"
+      },
+      {
+        "accessed": "2026-12-04",
+        "archive_url": "https://web.archive.org/web/20200222203822/https://creditcards.chase.com/travel-credit-cards/avios/iberia",
+        "kind": "official-page",
+        "quote": "Earn 50,000 Bonus Avios after you spend $3,000 on purchases within the first 3 months of account opening.",
+        "type": "primary",
+        "url": "https://creditcards.chase.com/travel-credit-cards/avios/iberia"
+      },
+      {
+        "accessed": "2026-12-04",
+        "archive_url": "https://web.archive.org/web/20200222203822/https://creditcards.chase.com/travel-credit-cards/avios/iberia",
+        "kind": "official-page",
+        "quote": "You'll earn 3 Avios points for each $1 spent on flight purchases made directly with Iberia, British Airways, LEVEL, and Aer Lingus.",
+        "type": "primary",
+        "url": "https://creditcards.chase.com/travel-credit-cards/avios/iberia"
+      },
+      {
+        "accessed": "2026-12-04",
+        "archive_url": "https://web.archive.org/web/20200222203822/https://creditcards.chase.com/travel-credit-cards/avios/iberia",
+        "kind": "official-page",
+        "quote": "You'll earn 2 Avios points for each $1 spent on hotel accommodations when purchased directly with the hotel.",
+        "type": "primary",
+        "url": "https://creditcards.chase.com/travel-credit-cards/avios/iberia"
+      },
+      {
+        "accessed": "2026-12-04",
+        "archive_url": "https://web.archive.org/web/20200222203822/https://creditcards.chase.com/travel-credit-cards/avios/iberia",
+        "kind": "official-page",
+        "quote": "You'll earn 1 Avios point for each $1 spent on all other purchases.",
+        "type": "primary",
+        "url": "https://creditcards.chase.com/travel-credit-cards/avios/iberia"
+      }
+    ],
+    "state": {
+      "annual_fee": {
+        "amount": 9500,
+        "currency": "USD",
+        "first_year_waived": false,
+        "tax_included": null,
+        "waiver_condition": null
+      },
+      "benefits": null,
+      "business": "none",
+      "credits": null,
+      "earn": {
+        "flights": {
+          "auto_top_category": false,
+          "cap": null,
+          "cap_group": null,
+          "category": "flights",
+          "channel": "direct",
+          "label": "3 Avios points for each $1 spent on flight purchases made directly with Iberia, British Airways, LEVEL, and Aer Lingus",
+          "min_transaction": null,
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 3,
+          "rotating": false,
+          "rounding": null
+        },
+        "hotels": {
+          "auto_top_category": false,
+          "cap": null,
+          "cap_group": null,
+          "category": "hotels",
+          "channel": "direct",
+          "label": "2 Avios points for each $1 spent on hotel accommodations when purchased directly with the hotel",
+          "min_transaction": null,
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 2,
+          "rotating": false,
+          "rounding": null
+        },
+        "other": {
+          "auto_top_category": false,
+          "cap": null,
+          "cap_group": null,
+          "category": "other",
+          "channel": "any",
+          "label": "1 Avios point for each $1 spent on all other purchases",
+          "min_transaction": null,
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 1,
+          "rotating": false,
+          "rounding": null
+        }
+      },
+      "family": "iberia",
+      "fx_fee_bps": 0,
+      "issuer": "us/issuers/chase",
+      "links": {
+        "official": "https://creditcards.chase.com/travel-credit-cards/avios/iberia",
+        "terms": null
+      },
+      "name": {
+        "en": "Iberia Visa Signature® Credit Card"
+      },
+      "network": "visa",
+      "offers": {
+        "public": {
+          "eligibility_text": null,
+          "tiers": [
+            {
+              "months": 3,
+              "rewards": [
+                {
+                  "points": 50000,
+                  "program": "global/programs/iberia-club",
+                  "type": "points"
+                }
+              ],
+              "spend": {
+                "amount": 300000,
+                "currency": "USD"
+              }
+            }
+          ],
+          "via": null
+        }
+      },
+      "predecessor": null,
+      "program": "global/programs/iberia-club",
+      "requires_local_credit_history": null,
+      "segment": "personal",
+      "status": "active"
+    }
+  }
+}
