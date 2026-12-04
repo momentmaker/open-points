@@ -91,10 +91,7 @@
           }
         }
       ],
-      "effective": {
-        "not_after": "2021-11-23",
-        "not_before": "2021-10-27"
-      },
+      "effective": "2021-11-15",
       "key": "2021-11-offers-public",
       "note": "First shown in the Wayback snapshot of 20211123235254; the snapshot of 20211027071713 still showed the previous value.",
       "sources": [
@@ -105,6 +102,14 @@
           "quote": "Earn 100,000 bonus miles after you spend $5,000 on purchases in the first 3 months from account opening.",
           "type": "primary",
           "url": "https://creditcards.chase.com/travel-credit-cards/united/club-infinite"
+        },
+        {
+          "accessed": "2026-12-04",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://www.doctorofcredit.com/chase-united-club-infinite-card-100000-mile-bonus-with-5000-spend-525-annual-fee/"
         }
       ]
     },
@@ -179,46 +184,6 @@
       "audience": "new",
       "changes": [
         {
-          "from": {
-            "amount": 52500,
-            "currency": "USD",
-            "first_year_waived": false,
-            "tax_included": null,
-            "waiver_condition": null
-          },
-          "op": "set",
-          "path": "/annual_fee",
-          "to": {
-            "amount": 69500,
-            "currency": "USD",
-            "first_year_waived": false,
-            "tax_included": null,
-            "waiver_condition": null
-          }
-        }
-      ],
-      "effective": {
-        "not_after": "2025-04-01",
-        "not_before": "2025-02-24"
-      },
-      "key": "2025-04-annual-fee",
-      "note": "First shown in the Wayback snapshot of 20250401183041; the snapshot of 20250224111535 still showed the previous value.",
-      "sources": [
-        {
-          "accessed": "2026-12-03",
-          "archive_url": "https://web.archive.org/web/20250401183041/https://creditcards.chase.com/travel-credit-cards/united/club-infinite",
-          "kind": "official-page",
-          "quote": "$695 †",
-          "type": "primary",
-          "url": "https://creditcards.chase.com/travel-credit-cards/united/club-infinite"
-        }
-      ]
-    },
-    {
-      "announced": null,
-      "audience": "new",
-      "changes": [
-        {
           "op": "add",
           "path": "/earn/hotels-portal",
           "to": {
@@ -239,10 +204,7 @@
           }
         }
       ],
-      "effective": {
-        "not_after": "2025-04-01",
-        "not_before": "2025-02-24"
-      },
+      "effective": "2025-03-24",
       "key": "2025-04-earn-hotels-portal",
       "note": "First shown in the Wayback snapshot of 20250401183041; the snapshot of 20250224111535 still showed the previous value.",
       "sources": [
@@ -253,6 +215,59 @@
           "quote": "5x miles on hotel stays when you prepay directly through Renowned Hotels and Resorts for United ® Cardmembers.",
           "type": "primary",
           "url": "https://creditcards.chase.com/travel-credit-cards/united/club-infinite"
+        },
+        {
+          "accessed": "2026-12-04",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://awardwallet.com/news/united-mileageplus/united-card-portfolio-overhaul/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "amount": 52500,
+            "currency": "USD",
+            "first_year_waived": false,
+            "tax_included": null,
+            "waiver_condition": null
+          },
+          "op": "set",
+          "path": "/annual_fee",
+          "to": {
+            "amount": 69500,
+            "currency": "USD",
+            "first_year_waived": false,
+            "tax_included": null,
+            "waiver_condition": null
+          }
+        }
+      ],
+      "effective": "2025-03-24",
+      "key": "2025-04-annual-fee",
+      "note": "First shown in the Wayback snapshot of 20250401183041; the snapshot of 20250224111535 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-03",
+          "archive_url": "https://web.archive.org/web/20250401183041/https://creditcards.chase.com/travel-credit-cards/united/club-infinite",
+          "kind": "official-page",
+          "quote": "$695 †",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/travel-credit-cards/united/club-infinite"
+        },
+        {
+          "accessed": "2026-12-04",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://awardwallet.com/news/united-mileageplus/united-card-portfolio-overhaul/"
         }
       ]
     },
@@ -297,10 +312,7 @@
           }
         }
       ],
-      "effective": {
-        "not_after": "2026-04-17",
-        "not_before": "2026-03-20"
-      },
+      "effective": "2026-04-02",
       "key": "2026-04-earn-flights",
       "note": "First shown in the Wayback snapshot of 20260417064108; the snapshot of 20260320210802 still showed the previous value.",
       "sources": [
@@ -311,6 +323,14 @@
           "quote": "You'll earn 5 miles total for each $1 spent (4 additional miles on top of the 1 mile per $1 earned on each purchase) on airline tickets purchased from United",
           "type": "primary",
           "url": "https://creditcards.chase.com/travel-credit-cards/united/club-infinite"
+        },
+        {
+          "accessed": "2026-12-04",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://awardwallet.com/news/united-mileageplus/mileage-earning-changes-2026/"
         }
       ]
     },
@@ -363,10 +383,7 @@
           }
         }
       ],
-      "effective": {
-        "not_after": "2026-10-27",
-        "not_before": "2026-09-13"
-      },
+      "effective": "2026-10-01",
       "key": "2026-10-offers-public",
       "note": "First shown in the Wayback snapshot of 20261027105402; the snapshot of 20260913110541 still showed the previous value.",
       "sources": [
@@ -377,6 +394,14 @@
           "quote": "Earn 90,000 bonus miles after you spend $5,000 on purchases in the first 3 months your account is open.",
           "type": "primary",
           "url": "https://creditcards.chase.com/travel-credit-cards/united/club-infinite"
+        },
+        {
+          "accessed": "2026-12-04",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://www.travelpointspro.net/post/united-credit-card-offers-october-2026"
         }
       ]
     }
