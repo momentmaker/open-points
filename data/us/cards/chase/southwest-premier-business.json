@@ -85,10 +85,7 @@
           }
         }
       ],
-      "effective": {
-        "not_after": "2021-11-23",
-        "not_before": "2021-10-19"
-      },
+      "effective": "2021-10-19",
       "key": "2021-11-earn-flights",
       "note": "First shown in the Wayback snapshot of 20211123022356; the snapshot of 20211019120148 still showed the previous value.",
       "sources": [
@@ -99,6 +96,14 @@
           "quote": "You'll earn 3 points for each $1 spent on purchases made directly with Southwest Airlines ® , including flight, inflight, Southwest ® gift card, and Southwest Vacations ® package purchases.",
           "type": "primary",
           "url": "https://creditcards.chase.com/business-credit-cards/southwest/premier-business"
+        },
+        {
+          "accessed": "2026-12-04",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://frequentmiler.com/southwest-introduces-new-card-benefits/"
         }
       ]
     },
@@ -169,10 +174,7 @@
           }
         }
       ],
-      "effective": {
-        "not_after": "2021-11-23",
-        "not_before": "2021-10-19"
-      },
+      "effective": "2021-10-19",
       "key": "2021-11-earn-transit",
       "note": "First shown in the Wayback snapshot of 20211123022356; the snapshot of 20211019120148 still showed the previous value.",
       "sources": [
@@ -183,46 +185,14 @@
           "quote": "You'll earn 2 points for each $1 spent on purchases in the local transit and commuting rewards category.",
           "type": "primary",
           "url": "https://creditcards.chase.com/business-credit-cards/southwest/premier-business"
-        }
-      ]
-    },
-    {
-      "announced": null,
-      "audience": "new",
-      "changes": [
+        },
         {
-          "from": {
-            "amount": 9900,
-            "currency": "USD",
-            "first_year_waived": false,
-            "tax_included": null,
-            "waiver_condition": null
-          },
-          "op": "set",
-          "path": "/annual_fee",
-          "to": {
-            "amount": 14900,
-            "currency": "USD",
-            "first_year_waived": false,
-            "tax_included": null,
-            "waiver_condition": null
-          }
-        }
-      ],
-      "effective": {
-        "not_after": "2025-08-15",
-        "not_before": "2025-07-10"
-      },
-      "key": "2025-08-annual-fee",
-      "note": "First shown in the Wayback snapshot of 20250815222501; the snapshot of 20250710020429 still showed the previous value.",
-      "sources": [
-        {
-          "accessed": "2026-12-03",
-          "archive_url": "https://web.archive.org/web/20250815222501/https://creditcards.chase.com/business-credit-cards/southwest/premier-business",
-          "kind": "official-page",
-          "quote": "$149 applied to first billing statement.",
-          "type": "primary",
-          "url": "https://creditcards.chase.com/business-credit-cards/southwest/premier-business"
+          "accessed": "2026-12-04",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://frequentmiler.com/southwest-introduces-new-card-benefits/"
         }
       ]
     },
@@ -263,102 +233,6 @@
           "archive_url": "https://web.archive.org/web/20250815222501/https://creditcards.chase.com/business-credit-cards/southwest/premier-business",
           "kind": "official-page",
           "quote": null,
-          "type": "primary",
-          "url": "https://creditcards.chase.com/business-credit-cards/southwest/premier-business"
-        }
-      ]
-    },
-    {
-      "announced": null,
-      "audience": "new",
-      "changes": [
-        {
-          "op": "add",
-          "path": "/earn/dining",
-          "to": {
-            "auto_top_category": false,
-            "cap": {
-              "amount": {
-                "amount": 800000,
-                "currency": "USD"
-              },
-              "period": "cardmember-year"
-            },
-            "cap_group": "cap-800000-cardmember-year",
-            "category": "dining",
-            "channel": "any",
-            "label": "2 points per $1 at restaurants on the first $8,000 in combined purchases per anniversary year",
-            "min_transaction": null,
-            "per": {
-              "amount": 100,
-              "currency": "USD"
-            },
-            "points": 2,
-            "rotating": false,
-            "rounding": null
-          }
-        }
-      ],
-      "effective": {
-        "not_after": "2025-08-15",
-        "not_before": "2025-07-10"
-      },
-      "key": "2025-08-earn-dining",
-      "note": "First shown in the Wayback snapshot of 20250815222501; the snapshot of 20250710020429 still showed the previous value.",
-      "sources": [
-        {
-          "accessed": "2026-12-03",
-          "archive_url": "https://web.archive.org/web/20250815222501/https://creditcards.chase.com/business-credit-cards/southwest/premier-business",
-          "kind": "official-page",
-          "quote": "Earn 2 points for every $1 you spend at gas stations and restaurants on the first $8,000 in combined purchases per anniversary year.",
-          "type": "primary",
-          "url": "https://creditcards.chase.com/business-credit-cards/southwest/premier-business"
-        }
-      ]
-    },
-    {
-      "announced": null,
-      "audience": "new",
-      "changes": [
-        {
-          "op": "add",
-          "path": "/earn/gas",
-          "to": {
-            "auto_top_category": false,
-            "cap": {
-              "amount": {
-                "amount": 800000,
-                "currency": "USD"
-              },
-              "period": "cardmember-year"
-            },
-            "cap_group": "cap-800000-cardmember-year",
-            "category": "gas",
-            "channel": "any",
-            "label": "2 points per $1 at gas stations on the first $8,000 in combined purchases per anniversary year",
-            "min_transaction": null,
-            "per": {
-              "amount": 100,
-              "currency": "USD"
-            },
-            "points": 2,
-            "rotating": false,
-            "rounding": null
-          }
-        }
-      ],
-      "effective": {
-        "not_after": "2025-08-15",
-        "not_before": "2025-07-10"
-      },
-      "key": "2025-08-earn-gas",
-      "note": "First shown in the Wayback snapshot of 20250815222501; the snapshot of 20250710020429 still showed the previous value.",
-      "sources": [
-        {
-          "accessed": "2026-12-03",
-          "archive_url": "https://web.archive.org/web/20250815222501/https://creditcards.chase.com/business-credit-cards/southwest/premier-business",
-          "kind": "official-page",
-          "quote": "Earn 2 points for every $1 you spend at gas stations and restaurants on the first $8,000 in combined purchases per anniversary year.",
           "type": "primary",
           "url": "https://creditcards.chase.com/business-credit-cards/southwest/premier-business"
         }
@@ -453,6 +327,157 @@
       "audience": "new",
       "changes": [
         {
+          "op": "add",
+          "path": "/earn/gas",
+          "to": {
+            "auto_top_category": false,
+            "cap": {
+              "amount": {
+                "amount": 800000,
+                "currency": "USD"
+              },
+              "period": "cardmember-year"
+            },
+            "cap_group": "cap-800000-cardmember-year",
+            "category": "gas",
+            "channel": "any",
+            "label": "2 points per $1 at gas stations on the first $8,000 in combined purchases per anniversary year",
+            "min_transaction": null,
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 2,
+            "rotating": false,
+            "rounding": null
+          }
+        }
+      ],
+      "effective": "2025-07-24",
+      "key": "2025-08-earn-gas",
+      "note": "First shown in the Wayback snapshot of 20250815222501; the snapshot of 20250710020429 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-03",
+          "archive_url": "https://web.archive.org/web/20250815222501/https://creditcards.chase.com/business-credit-cards/southwest/premier-business",
+          "kind": "official-page",
+          "quote": "Earn 2 points for every $1 you spend at gas stations and restaurants on the first $8,000 in combined purchases per anniversary year.",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/business-credit-cards/southwest/premier-business"
+        },
+        {
+          "accessed": "2026-12-04",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://awardwallet.com/news/southwest-rapid-rewards/credit-card-overhaul-2025/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "op": "add",
+          "path": "/earn/dining",
+          "to": {
+            "auto_top_category": false,
+            "cap": {
+              "amount": {
+                "amount": 800000,
+                "currency": "USD"
+              },
+              "period": "cardmember-year"
+            },
+            "cap_group": "cap-800000-cardmember-year",
+            "category": "dining",
+            "channel": "any",
+            "label": "2 points per $1 at restaurants on the first $8,000 in combined purchases per anniversary year",
+            "min_transaction": null,
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 2,
+            "rotating": false,
+            "rounding": null
+          }
+        }
+      ],
+      "effective": "2025-07-24",
+      "key": "2025-08-earn-dining",
+      "note": "First shown in the Wayback snapshot of 20250815222501; the snapshot of 20250710020429 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-03",
+          "archive_url": "https://web.archive.org/web/20250815222501/https://creditcards.chase.com/business-credit-cards/southwest/premier-business",
+          "kind": "official-page",
+          "quote": "Earn 2 points for every $1 you spend at gas stations and restaurants on the first $8,000 in combined purchases per anniversary year.",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/business-credit-cards/southwest/premier-business"
+        },
+        {
+          "accessed": "2026-12-04",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://awardwallet.com/news/southwest-rapid-rewards/credit-card-overhaul-2025/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "amount": 9900,
+            "currency": "USD",
+            "first_year_waived": false,
+            "tax_included": null,
+            "waiver_condition": null
+          },
+          "op": "set",
+          "path": "/annual_fee",
+          "to": {
+            "amount": 14900,
+            "currency": "USD",
+            "first_year_waived": false,
+            "tax_included": null,
+            "waiver_condition": null
+          }
+        }
+      ],
+      "effective": "2025-07-24",
+      "key": "2025-08-annual-fee",
+      "note": "First shown in the Wayback snapshot of 20250815222501; the snapshot of 20250710020429 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-03",
+          "archive_url": "https://web.archive.org/web/20250815222501/https://creditcards.chase.com/business-credit-cards/southwest/premier-business",
+          "kind": "official-page",
+          "quote": "$149 applied to first billing statement.",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/business-credit-cards/southwest/premier-business"
+        },
+        {
+          "accessed": "2026-12-04",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://media.chase.com/news/chase-southwest-introduce-new-card-benefits"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
           "from": {
             "eligibility_text": null,
             "tiers": [
@@ -497,10 +522,7 @@
           }
         }
       ],
-      "effective": {
-        "not_after": "2026-10-13",
-        "not_before": "2026-09-13"
-      },
+      "effective": "2026-09-25",
       "key": "2026-10-offers-public",
       "note": "First shown in the Wayback snapshot of 20261013114415; the snapshot of 20260913110541 still showed the previous value.",
       "sources": [
@@ -511,6 +533,14 @@
           "quote": "80,000 Bonus Points After You Spend $3,000 On Purchases In The First 3 Months From Account Opening",
           "type": "primary",
           "url": "https://creditcards.chase.com/business-credit-cards/southwest/premier-business"
+        },
+        {
+          "accessed": "2026-12-04",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://www.uscreditcardguide.com/chase-southwest-premier-business-credit-card/"
         }
       ]
     }
