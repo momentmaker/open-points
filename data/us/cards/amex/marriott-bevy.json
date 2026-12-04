@@ -1,0 +1,261 @@
+{
+  "$schema": "https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0/schema/v0/card.schema.json",
+  "id": "us/cards/amex/marriott-bevy",
+  "events": [
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 6,
+                "rewards": [
+                  {
+                    "points": 85000,
+                    "program": "global/programs/marriott-bonvoy",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 500000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 6,
+                "rewards": [
+                  {
+                    "points": 135000,
+                    "program": "global/programs/marriott-bonvoy",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 700000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2026-05-25",
+        "not_before": "2025-05-28"
+      },
+      "key": "2026-05-offers-public",
+      "note": "First shown in the Wayback snapshot of 20260218023039; the snapshot of 20260205043346 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-04",
+          "archive_url": "https://web.archive.org/web/20260218023039/https://www.americanexpress.com/us/credit-cards/card/marriott-bonvoy-bevy/",
+          "kind": "official-page",
+          "quote": "Earn Up To 135,000 Marriott Bonvoy ® Bonus Points",
+          "type": "primary",
+          "url": "https://www.americanexpress.com/us/credit-cards/card/marriott-bonvoy-bevy/"
+        }
+      ]
+    }
+  ],
+  "initial": {
+    "effective": "2022-10-01",
+    "sources": [
+      {
+        "accessed": "2026-12-04",
+        "archive_url": "https://web.archive.org/web/20221001152321/https://www.americanexpress.com/us/credit-cards/card/marriott-bonvoy-bevy/",
+        "kind": "official-page",
+        "quote": "Marriott Bonvoy Bevy ™ American Express ® Card",
+        "type": "primary",
+        "url": "https://www.americanexpress.com/us/credit-cards/card/marriott-bonvoy-bevy/"
+      },
+      {
+        "accessed": "2026-12-04",
+        "archive_url": "https://web.archive.org/web/20221001152321/https://www.americanexpress.com/us/credit-cards/card/marriott-bonvoy-bevy/",
+        "kind": "official-page",
+        "quote": "Annual Fee: $250",
+        "type": "primary",
+        "url": "https://www.americanexpress.com/us/credit-cards/card/marriott-bonvoy-bevy/"
+      },
+      {
+        "accessed": "2026-12-04",
+        "archive_url": "https://web.archive.org/web/20231205172809/https://www.americanexpress.com/us/credit-cards/card/marriott-bonvoy-bevy/",
+        "kind": "official-page",
+        "quote": "Pay no foreign transaction fees from American Express on international purchases made with the Card.",
+        "type": "primary",
+        "url": "https://www.americanexpress.com/us/credit-cards/card/marriott-bonvoy-bevy/"
+      },
+      {
+        "accessed": "2026-12-04",
+        "archive_url": "https://web.archive.org/web/20221001152321/https://www.americanexpress.com/us/credit-cards/card/marriott-bonvoy-bevy/",
+        "kind": "official-page",
+        "quote": "Earn 85,000 Marriott Bonvoy ® Bonus Points after you use your new Card to make $5,000 in purchases within the first 6 months of Card Membership.",
+        "type": "primary",
+        "url": "https://www.americanexpress.com/us/credit-cards/card/marriott-bonvoy-bevy/"
+      },
+      {
+        "accessed": "2026-12-04",
+        "archive_url": "https://web.archive.org/web/20221001152321/https://www.americanexpress.com/us/credit-cards/card/marriott-bonvoy-bevy/",
+        "kind": "official-page",
+        "quote": "4 points at restaurants worldwide and U.S. Supermarkets (on up to $15,000 in combined purchases at restaurants and supermarkets per calendar year, then 2 points)",
+        "type": "primary",
+        "url": "https://www.americanexpress.com/us/credit-cards/card/marriott-bonvoy-bevy/"
+      },
+      {
+        "accessed": "2026-12-04",
+        "archive_url": "https://web.archive.org/web/20221001152321/https://www.americanexpress.com/us/credit-cards/card/marriott-bonvoy-bevy/",
+        "kind": "official-page",
+        "quote": "Earn 6 Marriott Bonvoy ® points for each dollar of eligible purchases at hotels participating in Marriott Bonvoy ®",
+        "type": "primary",
+        "url": "https://www.americanexpress.com/us/credit-cards/card/marriott-bonvoy-bevy/"
+      },
+      {
+        "accessed": "2026-12-04",
+        "archive_url": "https://web.archive.org/web/20221001152321/https://www.americanexpress.com/us/credit-cards/card/marriott-bonvoy-bevy/",
+        "kind": "official-page",
+        "quote": "2 points on all other eligible purchases.",
+        "type": "primary",
+        "url": "https://www.americanexpress.com/us/credit-cards/card/marriott-bonvoy-bevy/"
+      }
+    ],
+    "state": {
+      "annual_fee": {
+        "amount": 25000,
+        "currency": "USD",
+        "first_year_waived": false,
+        "tax_included": null,
+        "waiver_condition": null
+      },
+      "benefits": null,
+      "business": "none",
+      "credits": null,
+      "earn": {
+        "dining": {
+          "auto_top_category": false,
+          "cap": {
+            "amount": {
+              "amount": 1500000,
+              "currency": "USD"
+            },
+            "period": "year"
+          },
+          "cap_group": "cap-1500000-year",
+          "category": "dining",
+          "channel": "any",
+          "label": "4X points at restaurants worldwide",
+          "min_transaction": null,
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 4,
+          "rotating": false,
+          "rounding": null
+        },
+        "groceries": {
+          "auto_top_category": false,
+          "cap": {
+            "amount": {
+              "amount": 1500000,
+              "currency": "USD"
+            },
+            "period": "year"
+          },
+          "cap_group": "cap-1500000-year",
+          "category": "groceries",
+          "channel": "any",
+          "label": "4X points at U.S. Supermarkets",
+          "min_transaction": null,
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 4,
+          "rotating": false,
+          "rounding": null
+        },
+        "hotels": {
+          "auto_top_category": false,
+          "cap": null,
+          "cap_group": null,
+          "category": "hotels",
+          "channel": "any",
+          "label": "6X points on hotels participating in Marriott Bonvoy",
+          "min_transaction": null,
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 6,
+          "rotating": false,
+          "rounding": null
+        },
+        "other": {
+          "auto_top_category": false,
+          "cap": null,
+          "cap_group": null,
+          "category": "other",
+          "channel": "any",
+          "label": "2X points on all other eligible purchases",
+          "min_transaction": null,
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 2,
+          "rotating": false,
+          "rounding": null
+        }
+      },
+      "family": "marriott",
+      "fx_fee_bps": 0,
+      "issuer": "us/issuers/amex",
+      "links": {
+        "official": "https://www.americanexpress.com/us/credit-cards/card/marriott-bonvoy-bevy/",
+        "terms": null
+      },
+      "name": {
+        "en": "Marriott Bonvoy Bevy® American Express® Card"
+      },
+      "network": "amex",
+      "offers": {
+        "public": {
+          "eligibility_text": null,
+          "tiers": [
+            {
+              "months": 6,
+              "rewards": [
+                {
+                  "points": 85000,
+                  "program": "global/programs/marriott-bonvoy",
+                  "type": "points"
+                }
+              ],
+              "spend": {
+                "amount": 500000,
+                "currency": "USD"
+              }
+            }
+          ],
+          "via": null
+        }
+      },
+      "predecessor": null,
+      "program": "global/programs/marriott-bonvoy",
+      "requires_local_credit_history": null,
+      "segment": "personal",
+      "status": "active"
+    }
+  }
+}
