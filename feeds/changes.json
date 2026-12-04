@@ -85,39 +85,29 @@
       }
     },
     {
-      "id": "us/cards/chase/united-club#2026-10-offers-public",
-      "title": "United Club℠ Card: public welcome offer: 80,000 points after $5,000 in 3 months → 90,000 points after $5,000 in 3 months (new applicants)",
-      "content_text": "United Club℠ Card: public welcome offer: 80,000 points after $5,000 in 3 months → 90,000 points after $5,000 in 3 months (new applicants)",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/united-club.json",
-      "date_published": "2026-10-27T00:00:00Z",
+      "id": "us/cards/chase/aer-lingus#2026-10-offers-public",
+      "title": "Aer Lingus Visa Signature® Credit Card: public welcome offer: 90,000 points after $5,000 in 3 months → 75,000 points after $5,000 in 3 months (new applicants)",
+      "content_text": "Aer Lingus Visa Signature® Credit Card: public welcome offer: 90,000 points after $5,000 in 3 months → 75,000 points after $5,000 in 3 months (new applicants) (unverified: secondary sources only)",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/aer-lingus.json",
+      "date_published": "2026-10-29T00:00:00Z",
       "_open_points": {
-        "verified": true
+        "verified": false
       }
     },
     {
-      "id": "us/cards/chase/united-quest#2026-10-offers-public",
-      "title": "United Quest℠ Card: public welcome offer: 70,000 points after $4,000 in 3 months → 80,000 points after $4,000 in 3 months (new applicants)",
-      "content_text": "United Quest℠ Card: public welcome offer: 70,000 points after $4,000 in 3 months → 80,000 points after $4,000 in 3 months (new applicants)",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/united-quest.json",
-      "date_published": "2026-10-27T00:00:00Z",
+      "id": "us/cards/chase/british-airways#2026-10-offers-public",
+      "title": "British Airways Visa Signature® Credit Card: public welcome offer: 90,000 points after $5,000 in 3 months → 75,000 points after $5,000 in 3 months (new applicants)",
+      "content_text": "British Airways Visa Signature® Credit Card: public welcome offer: 90,000 points after $5,000 in 3 months → 75,000 points after $5,000 in 3 months (new applicants) (unverified: secondary sources only)",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/british-airways.json",
+      "date_published": "2026-10-29T00:00:00Z",
       "_open_points": {
-        "verified": true
+        "verified": false
       }
     },
     {
       "id": "us/cards/chase/united-gateway#2026-10-earn-flights",
       "title": "United Gateway℠ Card: earn rate on flights: 5x → 2x (new applicants)",
       "content_text": "United Gateway℠ Card: earn rate on flights: 5x → 2x (new applicants)",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/united-gateway.json",
-      "date_published": "2026-10-22T00:00:00Z",
-      "_open_points": {
-        "verified": true
-      }
-    },
-    {
-      "id": "us/cards/chase/united-gateway#2026-10-offers-public",
-      "title": "United Gateway℠ Card: public welcome offer: 30,000 points after $1,000 in 3 months → 40,000 points after $1,000 in 3 months (new applicants)",
-      "content_text": "United Gateway℠ Card: public welcome offer: 30,000 points after $1,000 in 3 months → 40,000 points after $1,000 in 3 months (new applicants)",
       "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/united-gateway.json",
       "date_published": "2026-10-22T00:00:00Z",
       "_open_points": {
@@ -165,16 +155,6 @@
       }
     },
     {
-      "id": "us/cards/chase/southwest-premier-business#2026-10-offers-public",
-      "title": "Southwest Rapid Rewards® Premier Business Credit Card: public welcome offer: 60,000 points after $3,000 in 3 months → 80,000 points after $3,000 in 3 months (new applicants)",
-      "content_text": "Southwest Rapid Rewards® Premier Business Credit Card: public welcome offer: 60,000 points after $3,000 in 3 months → 80,000 points after $3,000 in 3 months (new applicants)",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/southwest-premier-business.json",
-      "date_published": "2026-10-13T00:00:00Z",
-      "_open_points": {
-        "verified": true
-      }
-    },
-    {
       "id": "us/cards/chase/united-business#2026-10-earn-flights",
       "title": "United℠ Business Card: earn rate on flights: 8x → 2x (new applicants)",
       "content_text": "United℠ Business Card: earn rate on flights: 8x → 2x (new applicants)",
@@ -195,11 +175,191 @@
       }
     },
     {
+      "id": "us/cards/chase/ihg-premier#2026-10-annual-fee",
+      "title": "IHG One Rewards Premier Credit Card: annual fee: $99 → $150 (new applicants)",
+      "content_text": "IHG One Rewards Premier Credit Card: annual fee: $99 → $150 (new applicants)",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/ihg-premier.json",
+      "date_published": "2026-10-11T00:00:00Z",
+      "_open_points": {
+        "verified": true
+      }
+    },
+    {
+      "id": "us/cards/chase/ihg-premier#2026-10-earn-car-rentals",
+      "title": "IHG One Rewards Premier Credit Card: earn rate on car-rentals: new, 5x (new applicants)",
+      "content_text": "IHG One Rewards Premier Credit Card: earn rate on car-rentals: new, 5x (new applicants)",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/ihg-premier.json",
+      "date_published": "2026-10-11T00:00:00Z",
+      "_open_points": {
+        "verified": true
+      }
+    },
+    {
+      "id": "us/cards/chase/ihg-premier#2026-10-earn-flights",
+      "title": "IHG One Rewards Premier Credit Card: earn rate on flights: new, 5x (new applicants)",
+      "content_text": "IHG One Rewards Premier Credit Card: earn rate on flights: new, 5x (new applicants)",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/ihg-premier.json",
+      "date_published": "2026-10-11T00:00:00Z",
+      "_open_points": {
+        "verified": true
+      }
+    },
+    {
+      "id": "us/cards/chase/ihg-premier#2026-10-earn-groceries",
+      "title": "IHG One Rewards Premier Credit Card: earn rate on groceries: new, 5x (new applicants)",
+      "content_text": "IHG One Rewards Premier Credit Card: earn rate on groceries: new, 5x (new applicants)",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/ihg-premier.json",
+      "date_published": "2026-10-11T00:00:00Z",
+      "_open_points": {
+        "verified": true
+      }
+    },
+    {
+      "id": "us/cards/chase/ihg-premier#2026-10-earn-travel",
+      "title": "IHG One Rewards Premier Credit Card: earn rate on travel: removed (was 5x) (new applicants)",
+      "content_text": "IHG One Rewards Premier Credit Card: earn rate on travel: removed (was 5x) (new applicants)",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/ihg-premier.json",
+      "date_published": "2026-10-11T00:00:00Z",
+      "_open_points": {
+        "verified": true
+      }
+    },
+    {
+      "id": "us/cards/chase/ihg-premier#2026-10-offers-public",
+      "title": "IHG One Rewards Premier Credit Card: public welcome offer: 140,000 points after $3,000 in 3 months → 180,000 points after $3,000 in 3 months (new applicants)",
+      "content_text": "IHG One Rewards Premier Credit Card: public welcome offer: 140,000 points after $3,000 in 3 months → 180,000 points after $3,000 in 3 months (new applicants)",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/ihg-premier.json",
+      "date_published": "2026-10-11T00:00:00Z",
+      "_open_points": {
+        "verified": true
+      }
+    },
+    {
       "id": "us/cards/amex/blue-business-plus#2026-10-earn-travel-portal",
       "title": "The Blue Business Plus Credit Card from American Express: earn rate on travel booked through the issuer's travel site: new, 2x (new applicants)",
       "content_text": "The Blue Business Plus Credit Card from American Express: earn rate on travel booked through the issuer's travel site: new, 2x (new applicants)",
       "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/blue-business-plus.json",
       "date_published": "2026-10-06T00:00:00Z",
+      "_open_points": {
+        "verified": true
+      }
+    },
+    {
+      "id": "us/cards/chase/ihg-business#2026-10-annual-fee",
+      "title": "IHG One Rewards Business Credit Card: annual fee: $99 → $200 (new applicants)",
+      "content_text": "IHG One Rewards Business Credit Card: annual fee: $99 → $200 (new applicants)",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/ihg-business.json",
+      "date_published": "2026-10-04T00:00:00Z",
+      "_open_points": {
+        "verified": true
+      }
+    },
+    {
+      "id": "us/cards/chase/ihg-business#2026-10-earn-car-rentals",
+      "title": "IHG One Rewards Business Credit Card: earn rate on car-rentals: new, 5x (new applicants)",
+      "content_text": "IHG One Rewards Business Credit Card: earn rate on car-rentals: new, 5x (new applicants)",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/ihg-business.json",
+      "date_published": "2026-10-04T00:00:00Z",
+      "_open_points": {
+        "verified": true
+      }
+    },
+    {
+      "id": "us/cards/chase/ihg-business#2026-10-earn-flights",
+      "title": "IHG One Rewards Business Credit Card: earn rate on flights: new, 5x (new applicants)",
+      "content_text": "IHG One Rewards Business Credit Card: earn rate on flights: new, 5x (new applicants)",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/ihg-business.json",
+      "date_published": "2026-10-04T00:00:00Z",
+      "_open_points": {
+        "verified": true
+      }
+    },
+    {
+      "id": "us/cards/chase/ihg-business#2026-10-earn-travel",
+      "title": "IHG One Rewards Business Credit Card: earn rate on travel: removed (was 5x) (new applicants)",
+      "content_text": "IHG One Rewards Business Credit Card: earn rate on travel: removed (was 5x) (new applicants)",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/ihg-business.json",
+      "date_published": "2026-10-04T00:00:00Z",
+      "_open_points": {
+        "verified": true
+      }
+    },
+    {
+      "id": "us/cards/chase/ihg-business#2026-10-offers-public",
+      "title": "IHG One Rewards Business Credit Card: public welcome offer: 200,000 points after $9,000 in 6 months → 190,000 points after $5,000 in 3 months (new applicants)",
+      "content_text": "IHG One Rewards Business Credit Card: public welcome offer: 200,000 points after $9,000 in 6 months → 190,000 points after $5,000 in 3 months (new applicants)",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/ihg-business.json",
+      "date_published": "2026-10-04T00:00:00Z",
+      "_open_points": {
+        "verified": true
+      }
+    },
+    {
+      "id": "us/cards/chase/ihg-one-rewards#2026-10-earn-groceries",
+      "title": "IHG One Rewards Credit Card: earn rate on groceries: new, 3x (new applicants)",
+      "content_text": "IHG One Rewards Credit Card: earn rate on groceries: new, 3x (new applicants)",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/ihg-one-rewards.json",
+      "date_published": "2026-10-04T00:00:00Z",
+      "_open_points": {
+        "verified": true
+      }
+    },
+    {
+      "id": "us/cards/chase/ihg-one-rewards#2026-10-earn-internet-cable-phone",
+      "title": "IHG One Rewards Credit Card: earn rate on internet-cable-phone: removed (was 3x) (new applicants)",
+      "content_text": "IHG One Rewards Credit Card: earn rate on internet-cable-phone: removed (was 3x) (new applicants)",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/ihg-one-rewards.json",
+      "date_published": "2026-10-04T00:00:00Z",
+      "_open_points": {
+        "verified": true
+      }
+    },
+    {
+      "id": "us/cards/chase/ihg-one-rewards#2026-10-earn-streaming",
+      "title": "IHG One Rewards Credit Card: earn rate on streaming: removed (was 3x) (new applicants)",
+      "content_text": "IHG One Rewards Credit Card: earn rate on streaming: removed (was 3x) (new applicants)",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/ihg-one-rewards.json",
+      "date_published": "2026-10-04T00:00:00Z",
+      "_open_points": {
+        "verified": true
+      }
+    },
+    {
+      "id": "us/cards/chase/ihg-one-rewards#2026-10-offers-public",
+      "title": "IHG One Rewards Credit Card: public welcome offer: 80,000 points after $2,000 in 3 months → 125,000 points after $2,000 in 3 months (new applicants)",
+      "content_text": "IHG One Rewards Credit Card: public welcome offer: 80,000 points after $2,000 in 3 months → 125,000 points after $2,000 in 3 months (new applicants)",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/ihg-one-rewards.json",
+      "date_published": "2026-10-04T00:00:00Z",
+      "_open_points": {
+        "verified": true
+      }
+    },
+    {
+      "id": "us/cards/chase/united-gateway#2026-10-offers-public",
+      "title": "United Gateway℠ Card: public welcome offer: 30,000 points after $1,000 in 3 months → 40,000 points after $1,000 in 3 months (new applicants)",
+      "content_text": "United Gateway℠ Card: public welcome offer: 30,000 points after $1,000 in 3 months → 40,000 points after $1,000 in 3 months (new applicants)",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/united-gateway.json",
+      "date_published": "2026-10-02T00:00:00Z",
+      "_open_points": {
+        "verified": true
+      }
+    },
+    {
+      "id": "us/cards/chase/united-club#2026-10-offers-public",
+      "title": "United Club℠ Card: public welcome offer: 80,000 points after $5,000 in 3 months → 90,000 points after $5,000 in 3 months (new applicants)",
+      "content_text": "United Club℠ Card: public welcome offer: 80,000 points after $5,000 in 3 months → 90,000 points after $5,000 in 3 months (new applicants)",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/united-club.json",
+      "date_published": "2026-10-01T00:00:00Z",
+      "_open_points": {
+        "verified": true
+      }
+    },
+    {
+      "id": "us/cards/chase/southwest-premier-business#2026-10-offers-public",
+      "title": "Southwest Rapid Rewards® Premier Business Credit Card: public welcome offer: 60,000 points after $3,000 in 3 months → 80,000 points after $3,000 in 3 months (new applicants)",
+      "content_text": "Southwest Rapid Rewards® Premier Business Credit Card: public welcome offer: 60,000 points after $3,000 in 3 months → 80,000 points after $3,000 in 3 months (new applicants)",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/southwest-premier-business.json",
+      "date_published": "2026-09-25T00:00:00Z",
       "_open_points": {
         "verified": true
       }
@@ -245,6 +405,76 @@
       }
     },
     {
+      "id": "us/cards/chase/world-of-hyatt-business#2026-09-offers-public",
+      "title": "World of Hyatt Business Credit Card: public welcome offer: 60,000 points after $5,000 in 3 months → 70,000 points after $7,000 in 3 months (new applicants)",
+      "content_text": "World of Hyatt Business Credit Card: public welcome offer: 60,000 points after $5,000 in 3 months → 70,000 points after $7,000 in 3 months (new applicants)",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/world-of-hyatt-business.json",
+      "date_published": "2026-09-13T00:00:00Z",
+      "_open_points": {
+        "verified": true
+      }
+    },
+    {
+      "id": "us/cards/amex/hilton-honors#2026-09-offers-public",
+      "title": "Hilton Honors American Express Card: public welcome offer: 100,000 points after $2,000 in 6 months → 70,000 points after $2,000 in 6 months (new applicants)",
+      "content_text": "Hilton Honors American Express Card: public welcome offer: 100,000 points after $2,000 in 6 months → 70,000 points after $2,000 in 6 months (new applicants) (unverified: secondary sources only)",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/hilton-honors.json",
+      "date_published": "2026-09-10T00:00:00Z",
+      "_open_points": {
+        "verified": false
+      }
+    },
+    {
+      "id": "us/cards/chase/aer-lingus#2026-09-offers-public",
+      "title": "Aer Lingus Visa Signature® Credit Card: public welcome offer: 75,000 points after $5,000 in 3 months → 90,000 points after $5,000 in 3 months (new applicants)",
+      "content_text": "Aer Lingus Visa Signature® Credit Card: public welcome offer: 75,000 points after $5,000 in 3 months → 90,000 points after $5,000 in 3 months (new applicants) (unverified: secondary sources only)",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/aer-lingus.json",
+      "date_published": "2026-09-08T00:00:00Z",
+      "_open_points": {
+        "verified": false
+      }
+    },
+    {
+      "id": "us/cards/chase/british-airways#2026-09-offers-public",
+      "title": "British Airways Visa Signature® Credit Card: public welcome offer: 75,000 points after $5,000 in 3 months → 90,000 points after $5,000 in 3 months (new applicants)",
+      "content_text": "British Airways Visa Signature® Credit Card: public welcome offer: 75,000 points after $5,000 in 3 months → 90,000 points after $5,000 in 3 months (new applicants) (unverified: secondary sources only)",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/british-airways.json",
+      "date_published": "2026-09-08T00:00:00Z",
+      "_open_points": {
+        "verified": false
+      }
+    },
+    {
+      "id": "us/cards/chase/world-of-hyatt#2026-09-earn-flights",
+      "title": "World of Hyatt Credit Card: earn rate on flights: removed (was 2x) (new applicants)",
+      "content_text": "World of Hyatt Credit Card: earn rate on flights: removed (was 2x) (new applicants)",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/world-of-hyatt.json",
+      "date_published": "2026-09-07T00:00:00Z",
+      "_open_points": {
+        "verified": true
+      }
+    },
+    {
+      "id": "us/cards/chase/world-of-hyatt#2026-09-earn-transit",
+      "title": "World of Hyatt Credit Card: earn rate on transit: removed (was 2x) (new applicants)",
+      "content_text": "World of Hyatt Credit Card: earn rate on transit: removed (was 2x) (new applicants)",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/world-of-hyatt.json",
+      "date_published": "2026-09-07T00:00:00Z",
+      "_open_points": {
+        "verified": true
+      }
+    },
+    {
+      "id": "us/cards/chase/ihg-business#2026-08-earn-advertising",
+      "title": "IHG One Rewards Business Credit Card: earn rate on advertising: new, 5x (new applicants)",
+      "content_text": "IHG One Rewards Business Credit Card: earn rate on advertising: new, 5x (new applicants)",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/ihg-business.json",
+      "date_published": "2026-08-25T00:00:00Z",
+      "_open_points": {
+        "verified": true
+      }
+    },
+    {
       "id": "us/cards/amex/green#2026-08-name",
       "title": "American Express Green Card: /name/en changed",
       "content_text": "American Express Green Card: /name/en changed (unverified: secondary sources only)",
@@ -260,6 +490,16 @@
       "content_text": "American Express Green Card: /status changed (unverified: secondary sources only)",
       "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/green.json",
       "date_published": "2026-07-23T00:00:00Z",
+      "_open_points": {
+        "verified": false
+      }
+    },
+    {
+      "id": "us/cards/chase/southwest-plus#2026-07-offers-public",
+      "title": "Southwest Rapid Rewards® Plus Credit Card: public welcome offer: 80,000 points after $1,000 in 3 months → 50,000 points after $1,000 in 3 months (new applicants)",
+      "content_text": "Southwest Rapid Rewards® Plus Credit Card: public welcome offer: 80,000 points after $1,000 in 3 months → 50,000 points after $1,000 in 3 months (new applicants) (unverified: secondary sources only)",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/southwest-plus.json",
+      "date_published": "2026-07-01T00:00:00Z",
       "_open_points": {
         "verified": false
       }
@@ -315,11 +555,31 @@
       }
     },
     {
+      "id": "us/cards/amex/marriott-brilliant#2026-06-offers-public",
+      "title": "Marriott Bonvoy Brilliant® American Express® Card: public welcome offer: 100,000 points after $6,000 in 6 months → 150,000 points after $8,000 in 6 months (new applicants)",
+      "content_text": "Marriott Bonvoy Brilliant® American Express® Card: public welcome offer: 100,000 points after $6,000 in 6 months → 150,000 points after $8,000 in 6 months (new applicants)",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/marriott-brilliant.json",
+      "date_published": "2026-06-08T00:00:00Z",
+      "_open_points": {
+        "verified": true
+      }
+    },
+    {
       "id": "us/cards/amex/business-platinum#2026-06-annual-fee",
       "title": "The Business Platinum Card from American Express: annual fee: $695 → $895 (new applicants)",
       "content_text": "The Business Platinum Card from American Express: annual fee: $695 → $895 (new applicants)",
       "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/business-platinum.json",
       "date_published": "2026-06-02T00:00:00Z",
+      "_open_points": {
+        "verified": true
+      }
+    },
+    {
+      "id": "us/cards/amex/hilton-aspire#2026-05-offers-public",
+      "title": "Hilton Honors American Express Aspire Card: public welcome offer: 150,000 points after $6,000 in 6 months → 175,000 points after $6,000 in 6 months (new applicants)",
+      "content_text": "Hilton Honors American Express Aspire Card: public welcome offer: 150,000 points after $6,000 in 6 months → 175,000 points after $6,000 in 6 months (new applicants)",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/hilton-aspire.json",
+      "date_published": "2026-05-27T00:00:00Z",
       "_open_points": {
         "verified": true
       }
@@ -335,13 +595,13 @@
       }
     },
     {
-      "id": "us/cards/chase/united-explorer#2026-05-earn-flights",
-      "title": "United℠ Explorer Card: earn rate on flights: 2x → 3x (new applicants)",
-      "content_text": "United℠ Explorer Card: earn rate on flights: 2x → 3x (new applicants)",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/united-explorer.json",
-      "date_published": "2026-05-20T00:00:00Z",
+      "id": "us/cards/amex/hilton-honors#2026-05-offers-public",
+      "title": "Hilton Honors American Express Card: public welcome offer: 80,000 points after $2,000 in 6 months → 100,000 points after $2,000 in 6 months (new applicants)",
+      "content_text": "Hilton Honors American Express Card: public welcome offer: 80,000 points after $2,000 in 6 months → 100,000 points after $2,000 in 6 months (new applicants) (unverified: secondary sources only)",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/hilton-honors.json",
+      "date_published": "2026-05-22T00:00:00Z",
       "_open_points": {
-        "verified": true
+        "verified": false
       }
     },
     {
@@ -352,6 +612,16 @@
       "date_published": "2026-05-08T00:00:00Z",
       "_open_points": {
         "verified": true
+      }
+    },
+    {
+      "id": "us/cards/chase/southwest-plus#2026-05-offers-public",
+      "title": "Southwest Rapid Rewards® Plus Credit Card: public welcome offer: 50,000 points after $1,000 in 3 months → 80,000 points after $1,000 in 3 months (new applicants)",
+      "content_text": "Southwest Rapid Rewards® Plus Credit Card: public welcome offer: 50,000 points after $1,000 in 3 months → 80,000 points after $1,000 in 3 months (new applicants) (unverified: secondary sources only)",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/southwest-plus.json",
+      "date_published": "2026-05-01T00:00:00Z",
+      "_open_points": {
+        "verified": false
       }
     },
     {
@@ -375,23 +645,13 @@
       }
     },
     {
-      "id": "us/cards/chase/united-club#2026-04-earn-flights",
-      "title": "United Club℠ Card: earn rate on flights: 4x → 5x (new applicants)",
-      "content_text": "United Club℠ Card: earn rate on flights: 4x → 5x (new applicants)",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/united-club.json",
-      "date_published": "2026-04-17T00:00:00Z",
+      "id": "us/cards/amex/hilton-honors#2026-04-offers-public",
+      "title": "Hilton Honors American Express Card: public welcome offer: 70,000 points after $2,000 in 6 months → 80,000 points after $2,000 in 6 months (new applicants)",
+      "content_text": "Hilton Honors American Express Card: public welcome offer: 70,000 points after $2,000 in 6 months → 80,000 points after $2,000 in 6 months (new applicants) (unverified: secondary sources only)",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/hilton-honors.json",
+      "date_published": "2026-04-16T00:00:00Z",
       "_open_points": {
-        "verified": true
-      }
-    },
-    {
-      "id": "us/cards/chase/united-quest#2026-04-earn-flights",
-      "title": "United Quest℠ Card: earn rate on flights: 3x → 10x (new applicants)",
-      "content_text": "United Quest℠ Card: earn rate on flights: 3x → 10x (new applicants)",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/united-quest.json",
-      "date_published": "2026-04-17T00:00:00Z",
-      "_open_points": {
-        "verified": true
+        "verified": false
       }
     },
     {
@@ -415,10 +675,30 @@
       }
     },
     {
-      "id": "us/cards/chase/southwest-priority#2026-04-offers-public",
-      "title": "Southwest Rapid Rewards® Priority Credit Card: public welcome offer: 50,000 points after $1,000 in 3 months → 60,000 points after $2,000 in 3 months (new applicants)",
-      "content_text": "Southwest Rapid Rewards® Priority Credit Card: public welcome offer: 50,000 points after $1,000 in 3 months → 60,000 points after $2,000 in 3 months (new applicants)",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/southwest-priority.json",
+      "id": "us/cards/chase/united-club#2026-04-earn-flights",
+      "title": "United Club℠ Card: earn rate on flights: 4x → 5x (new applicants)",
+      "content_text": "United Club℠ Card: earn rate on flights: 4x → 5x (new applicants)",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/united-club.json",
+      "date_published": "2026-04-02T00:00:00Z",
+      "_open_points": {
+        "verified": true
+      }
+    },
+    {
+      "id": "us/cards/chase/united-explorer#2026-05-earn-flights",
+      "title": "United℠ Explorer Card: earn rate on flights: 2x → 3x (new applicants)",
+      "content_text": "United℠ Explorer Card: earn rate on flights: 2x → 3x (new applicants)",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/united-explorer.json",
+      "date_published": "2026-04-02T00:00:00Z",
+      "_open_points": {
+        "verified": true
+      }
+    },
+    {
+      "id": "us/cards/chase/united-quest#2026-04-earn-flights",
+      "title": "United Quest℠ Card: earn rate on flights: 3x → 10x (new applicants)",
+      "content_text": "United Quest℠ Card: earn rate on flights: 3x → 10x (new applicants)",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/united-quest.json",
       "date_published": "2026-04-02T00:00:00Z",
       "_open_points": {
         "verified": true
@@ -440,6 +720,36 @@
       "content_text": "Southwest Rapid Rewards® Premier Credit Card: public welcome offer: 50,000 points after $1,000 in 3 months → 55,000 points after $1,500 in 3 months (new applicants)",
       "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/southwest-premier.json",
       "date_published": "2026-03-20T00:00:00Z",
+      "_open_points": {
+        "verified": true
+      }
+    },
+    {
+      "id": "us/cards/chase/aer-lingus#2026-03-offers-public",
+      "title": "Aer Lingus Visa Signature® Credit Card: public welcome offer: 90,000 points after $5,000 in 3 months → 75,000 points after $5,000 in 3 months (new applicants)",
+      "content_text": "Aer Lingus Visa Signature® Credit Card: public welcome offer: 90,000 points after $5,000 in 3 months → 75,000 points after $5,000 in 3 months (new applicants) (unverified: secondary sources only)",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/aer-lingus.json",
+      "date_published": "2026-03-15T00:00:00Z",
+      "_open_points": {
+        "verified": false
+      }
+    },
+    {
+      "id": "us/cards/chase/british-airways#2026-03-offers-public",
+      "title": "British Airways Visa Signature® Credit Card: public welcome offer: 90,000 points after $5,000 in 3 months → 75,000 points after $5,000 in 3 months (new applicants)",
+      "content_text": "British Airways Visa Signature® Credit Card: public welcome offer: 90,000 points after $5,000 in 3 months → 75,000 points after $5,000 in 3 months (new applicants) (unverified: secondary sources only)",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/british-airways.json",
+      "date_published": "2026-03-15T00:00:00Z",
+      "_open_points": {
+        "verified": false
+      }
+    },
+    {
+      "id": "us/cards/chase/southwest-priority#2026-04-offers-public",
+      "title": "Southwest Rapid Rewards® Priority Credit Card: public welcome offer: 50,000 points after $1,000 in 3 months → 60,000 points after $2,000 in 3 months (new applicants)",
+      "content_text": "Southwest Rapid Rewards® Priority Credit Card: public welcome offer: 50,000 points after $1,000 in 3 months → 60,000 points after $2,000 in 3 months (new applicants)",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/southwest-priority.json",
+      "date_published": "2026-03-01T00:00:00Z",
       "_open_points": {
         "verified": true
       }
@@ -490,6 +800,86 @@
       "content_text": "United℠ Business Card: public welcome offer: 75,000 points after $5,000 in 3 months → 100,000 points after $5,000 in 3 months (new applicants)",
       "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/united-business.json",
       "date_published": "2026-01-30T00:00:00Z",
+      "_open_points": {
+        "verified": true
+      }
+    },
+    {
+      "id": "us/cards/chase/united-quest#2026-10-offers-public",
+      "title": "United Quest℠ Card: public welcome offer: 70,000 points after $4,000 in 3 months → 80,000 points after $4,000 in 3 months (new applicants)",
+      "content_text": "United Quest℠ Card: public welcome offer: 70,000 points after $4,000 in 3 months → 80,000 points after $4,000 in 3 months (new applicants)",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/united-quest.json",
+      "date_published": "2026-01-29T00:00:00Z",
+      "_open_points": {
+        "verified": true
+      }
+    },
+    {
+      "id": "us/cards/chase/aer-lingus#2026-01-offers-public",
+      "title": "Aer Lingus Visa Signature® Credit Card: public welcome offer: 75,000 points after $5,000 in 3 months → 90,000 points after $5,000 in 3 months (new applicants)",
+      "content_text": "Aer Lingus Visa Signature® Credit Card: public welcome offer: 75,000 points after $5,000 in 3 months → 90,000 points after $5,000 in 3 months (new applicants) (unverified: secondary sources only)",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/aer-lingus.json",
+      "date_published": "2026-01-16T00:00:00Z",
+      "_open_points": {
+        "verified": false
+      }
+    },
+    {
+      "id": "us/cards/chase/british-airways#2026-01-offers-public",
+      "title": "British Airways Visa Signature® Credit Card: public welcome offer: 75,000 points after $5,000 in 3 months → 90,000 points after $5,000 in 3 months (new applicants)",
+      "content_text": "British Airways Visa Signature® Credit Card: public welcome offer: 75,000 points after $5,000 in 3 months → 90,000 points after $5,000 in 3 months (new applicants) (unverified: secondary sources only)",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/british-airways.json",
+      "date_published": "2026-01-16T00:00:00Z",
+      "_open_points": {
+        "verified": false
+      }
+    },
+    {
+      "id": "us/cards/chase/ihg-premier#2026-01-earn-dining",
+      "title": "IHG One Rewards Premier Credit Card: earn rate on dining terms changed (new applicants)",
+      "content_text": "IHG One Rewards Premier Credit Card: earn rate on dining terms changed (new applicants)",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/ihg-premier.json",
+      "date_published": "2026-01-14T00:00:00Z",
+      "_open_points": {
+        "verified": true
+      }
+    },
+    {
+      "id": "us/cards/chase/ihg-premier#2026-01-earn-gas",
+      "title": "IHG One Rewards Premier Credit Card: earn rate on gas terms changed (new applicants)",
+      "content_text": "IHG One Rewards Premier Credit Card: earn rate on gas terms changed (new applicants)",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/ihg-premier.json",
+      "date_published": "2026-01-14T00:00:00Z",
+      "_open_points": {
+        "verified": true
+      }
+    },
+    {
+      "id": "us/cards/chase/ihg-premier#2026-01-earn-hotels",
+      "title": "IHG One Rewards Premier Credit Card: earn rate on hotels terms changed (new applicants)",
+      "content_text": "IHG One Rewards Premier Credit Card: earn rate on hotels terms changed (new applicants)",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/ihg-premier.json",
+      "date_published": "2026-01-14T00:00:00Z",
+      "_open_points": {
+        "verified": true
+      }
+    },
+    {
+      "id": "us/cards/chase/ihg-premier#2026-01-earn-other",
+      "title": "IHG One Rewards Premier Credit Card: earn rate on other terms changed (new applicants)",
+      "content_text": "IHG One Rewards Premier Credit Card: earn rate on other terms changed (new applicants)",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/ihg-premier.json",
+      "date_published": "2026-01-14T00:00:00Z",
+      "_open_points": {
+        "verified": true
+      }
+    },
+    {
+      "id": "us/cards/chase/ihg-premier#2026-01-earn-travel",
+      "title": "IHG One Rewards Premier Credit Card: earn rate on travel terms changed (new applicants)",
+      "content_text": "IHG One Rewards Premier Credit Card: earn rate on travel terms changed (new applicants)",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/ihg-premier.json",
+      "date_published": "2026-01-14T00:00:00Z",
       "_open_points": {
         "verified": true
       }
@@ -555,6 +945,46 @@
       }
     },
     {
+      "id": "us/cards/chase/southwest-plus#2025-12-offers-public",
+      "title": "Southwest Rapid Rewards® Plus Credit Card: public welcome offer: 85,000 points after $3,000 in 3 months → 50,000 points after $1,000 in 3 months (new applicants)",
+      "content_text": "Southwest Rapid Rewards® Plus Credit Card: public welcome offer: 85,000 points after $3,000 in 3 months → 50,000 points after $1,000 in 3 months (new applicants) (unverified: secondary sources only)",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/southwest-plus.json",
+      "date_published": "2025-12-01T00:00:00Z",
+      "_open_points": {
+        "verified": false
+      }
+    },
+    {
+      "id": "us/cards/chase/iberia#2025-11-offers-public",
+      "title": "Iberia Visa Signature® Credit Card: public welcome offer: 85,000 points after $5,000 in 3 months → 75,000 points after $5,000 in 3 months (new applicants)",
+      "content_text": "Iberia Visa Signature® Credit Card: public welcome offer: 85,000 points after $5,000 in 3 months → 75,000 points after $5,000 in 3 months (new applicants)",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/iberia.json",
+      "date_published": "2025-11-29T00:00:00Z",
+      "_open_points": {
+        "verified": true
+      }
+    },
+    {
+      "id": "us/cards/amex/hilton-aspire#2025-11-offers-public",
+      "title": "Hilton Honors American Express Aspire Card: public welcome offer: 175,000 points after $6,000 in 6 months → 150,000 points after $6,000 in 6 months (new applicants)",
+      "content_text": "Hilton Honors American Express Aspire Card: public welcome offer: 175,000 points after $6,000 in 6 months → 150,000 points after $6,000 in 6 months (new applicants)",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/hilton-aspire.json",
+      "date_published": "2025-11-28T00:00:00Z",
+      "_open_points": {
+        "verified": true
+      }
+    },
+    {
+      "id": "us/cards/amex/marriott-business#2025-11-earn-internet-cable-phone",
+      "title": "Marriott Bonvoy Business® American Express® Card: earn rate on internet-cable-phone: new, 4x (new applicants)",
+      "content_text": "Marriott Bonvoy Business® American Express® Card: earn rate on internet-cable-phone: new, 4x (new applicants)",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/marriott-business.json",
+      "date_published": "2025-11-25T00:00:00Z",
+      "_open_points": {
+        "verified": true
+      }
+    },
+    {
       "id": "us/cards/chase/ink-business-cash#2025-11-offers-public",
       "title": "Ink Business Cash: public welcome offer: 75,000 points after $6,000 in 6 months → 75,000 points after $6,000 in 3 months (new applicants)",
       "content_text": "Ink Business Cash: public welcome offer: 75,000 points after $6,000 in 6 months → 75,000 points after $6,000 in 3 months (new applicants)",
@@ -605,6 +1035,16 @@
       }
     },
     {
+      "id": "us/cards/chase/british-airways#2025-11-offers-public",
+      "title": "British Airways Visa Signature® Credit Card: public welcome offer: 100,000 points after $7,500 in 6 months → 75,000 points after $5,000 in 3 months (new applicants)",
+      "content_text": "British Airways Visa Signature® Credit Card: public welcome offer: 100,000 points after $7,500 in 6 months → 75,000 points after $5,000 in 3 months (new applicants) (unverified: secondary sources only)",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/british-airways.json",
+      "date_published": "2025-11-01T00:00:00Z",
+      "_open_points": {
+        "verified": false
+      }
+    },
+    {
       "id": "us/cards/amex/green#2025-10-offers-public",
       "title": "American Express Green Card: public welcome offer: 60,000 points after $3,000 in 6 months → 40,000 points after $3,000 in 6 months (new applicants)",
       "content_text": "American Express Green Card: public welcome offer: 60,000 points after $3,000 in 6 months → 40,000 points after $3,000 in 6 months (new applicants) (unverified: secondary sources only)",
@@ -615,6 +1055,66 @@
       }
     },
     {
+      "id": "us/cards/chase/marriott-boundless#2025-10-offers-public",
+      "title": "Marriott Bonvoy Boundless® Credit Card: public welcome offer: 100,000 points after $3,000 in 3 months → 125,000 points after $3,000 in 3 months (new applicants)",
+      "content_text": "Marriott Bonvoy Boundless® Credit Card: public welcome offer: 100,000 points after $3,000 in 3 months → 125,000 points after $3,000 in 3 months (new applicants)",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/marriott-boundless.json",
+      "date_published": "2025-10-07T00:00:00Z",
+      "_open_points": {
+        "verified": true
+      }
+    },
+    {
+      "id": "us/cards/chase/ihg-premier#2025-10-earn-dining",
+      "title": "IHG One Rewards Premier Credit Card: earn rate on dining terms changed (new applicants)",
+      "content_text": "IHG One Rewards Premier Credit Card: earn rate on dining terms changed (new applicants)",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/ihg-premier.json",
+      "date_published": "2025-10-04T00:00:00Z",
+      "_open_points": {
+        "verified": true
+      }
+    },
+    {
+      "id": "us/cards/chase/ihg-premier#2025-10-earn-gas",
+      "title": "IHG One Rewards Premier Credit Card: earn rate on gas terms changed (new applicants)",
+      "content_text": "IHG One Rewards Premier Credit Card: earn rate on gas terms changed (new applicants)",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/ihg-premier.json",
+      "date_published": "2025-10-04T00:00:00Z",
+      "_open_points": {
+        "verified": true
+      }
+    },
+    {
+      "id": "us/cards/chase/ihg-premier#2025-10-earn-hotels",
+      "title": "IHG One Rewards Premier Credit Card: earn rate on hotels terms changed (new applicants)",
+      "content_text": "IHG One Rewards Premier Credit Card: earn rate on hotels terms changed (new applicants)",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/ihg-premier.json",
+      "date_published": "2025-10-04T00:00:00Z",
+      "_open_points": {
+        "verified": true
+      }
+    },
+    {
+      "id": "us/cards/chase/ihg-premier#2025-10-earn-other",
+      "title": "IHG One Rewards Premier Credit Card: earn rate on other terms changed (new applicants)",
+      "content_text": "IHG One Rewards Premier Credit Card: earn rate on other terms changed (new applicants)",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/ihg-premier.json",
+      "date_published": "2025-10-04T00:00:00Z",
+      "_open_points": {
+        "verified": true
+      }
+    },
+    {
+      "id": "us/cards/chase/ihg-premier#2025-10-earn-travel",
+      "title": "IHG One Rewards Premier Credit Card: earn rate on travel terms changed (new applicants)",
+      "content_text": "IHG One Rewards Premier Credit Card: earn rate on travel terms changed (new applicants)",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/ihg-premier.json",
+      "date_published": "2025-10-04T00:00:00Z",
+      "_open_points": {
+        "verified": true
+      }
+    },
+    {
       "id": "us/cards/chase/sapphire-reserve#2025-10-offers-public",
       "title": "Chase Sapphire Reserve: public welcome offer: 60,000 points after $4,000 in 3 months → 125,000 points after $6,000 in 3 months (new applicants)",
       "content_text": "Chase Sapphire Reserve: public welcome offer: 60,000 points after $4,000 in 3 months → 125,000 points after $6,000 in 3 months (new applicants)",
@@ -622,6 +1122,26 @@
       "date_published": "2025-10-02T00:00:00Z",
       "_open_points": {
         "verified": true
+      }
+    },
+    {
+      "id": "us/cards/chase/southwest-performance-business#2025-10-offers-public",
+      "title": "Southwest Rapid Rewards® Performance Business Credit Card: public welcome offer: 120,000 points after $10,000 in 3 months → 80,000 points after $5,000 in 3 months (new applicants)",
+      "content_text": "Southwest Rapid Rewards® Performance Business Credit Card: public welcome offer: 120,000 points after $10,000 in 3 months → 80,000 points after $5,000 in 3 months (new applicants) (unverified: secondary sources only)",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/southwest-performance-business.json",
+      "date_published": "2025-10-01T00:00:00Z",
+      "_open_points": {
+        "verified": false
+      }
+    },
+    {
+      "id": "us/cards/chase/southwest-plus#2025-10-offers-public",
+      "title": "Southwest Rapid Rewards® Plus Credit Card: public welcome offer: 50,000 points after $1,000 in 3 months → 85,000 points after $3,000 in 3 months (new applicants)",
+      "content_text": "Southwest Rapid Rewards® Plus Credit Card: public welcome offer: 50,000 points after $1,000 in 3 months → 85,000 points after $3,000 in 3 months (new applicants) (unverified: secondary sources only)",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/southwest-plus.json",
+      "date_published": "2025-10-01T00:00:00Z",
+      "_open_points": {
+        "verified": false
       }
     },
     {
@@ -715,13 +1235,23 @@
       }
     },
     {
-      "id": "us/cards/chase/southwest-performance-business#2025-08-annual-fee",
-      "title": "Southwest Rapid Rewards® Performance Business Credit Card: annual fee: $199 → $299 (new applicants)",
-      "content_text": "Southwest Rapid Rewards® Performance Business Credit Card: annual fee: $199 → $299 (new applicants)",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/southwest-performance-business.json",
-      "date_published": "2025-08-15T00:00:00Z",
+      "id": "us/cards/chase/british-airways#2025-09-offers-public",
+      "title": "British Airways Visa Signature® Credit Card: public welcome offer: 75,000 points after $5,000 in 3 months → 100,000 points after $7,500 in 6 months (new applicants)",
+      "content_text": "British Airways Visa Signature® Credit Card: public welcome offer: 75,000 points after $5,000 in 3 months → 100,000 points after $7,500 in 6 months (new applicants) (unverified: secondary sources only)",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/british-airways.json",
+      "date_published": "2025-09-01T00:00:00Z",
       "_open_points": {
-        "verified": true
+        "verified": false
+      }
+    },
+    {
+      "id": "us/cards/chase/southwest-performance-business#2025-09-offers-public",
+      "title": "Southwest Rapid Rewards® Performance Business Credit Card: public welcome offer: 80,000 points after $5,000 in 3 months → 120,000 points after $10,000 in 3 months (new applicants)",
+      "content_text": "Southwest Rapid Rewards® Performance Business Credit Card: public welcome offer: 80,000 points after $5,000 in 3 months → 120,000 points after $10,000 in 3 months (new applicants) (unverified: secondary sources only)",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/southwest-performance-business.json",
+      "date_published": "2025-09-01T00:00:00Z",
+      "_open_points": {
+        "verified": false
       }
     },
     {
@@ -745,36 +1275,6 @@
       }
     },
     {
-      "id": "us/cards/chase/southwest-performance-business#2025-08-earn-dining",
-      "title": "Southwest Rapid Rewards® Performance Business Credit Card: earn rate on dining: new, 2x (new applicants)",
-      "content_text": "Southwest Rapid Rewards® Performance Business Credit Card: earn rate on dining: new, 2x (new applicants)",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/southwest-performance-business.json",
-      "date_published": "2025-08-15T00:00:00Z",
-      "_open_points": {
-        "verified": true
-      }
-    },
-    {
-      "id": "us/cards/chase/southwest-performance-business#2025-08-earn-gas",
-      "title": "Southwest Rapid Rewards® Performance Business Credit Card: earn rate on gas: new, 2x (new applicants)",
-      "content_text": "Southwest Rapid Rewards® Performance Business Credit Card: earn rate on gas: new, 2x (new applicants)",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/southwest-performance-business.json",
-      "date_published": "2025-08-15T00:00:00Z",
-      "_open_points": {
-        "verified": true
-      }
-    },
-    {
-      "id": "us/cards/chase/southwest-performance-business#2025-08-earn-hotels",
-      "title": "Southwest Rapid Rewards® Performance Business Credit Card: earn rate on hotels: 3x → 2x (new applicants)",
-      "content_text": "Southwest Rapid Rewards® Performance Business Credit Card: earn rate on hotels: 3x → 2x (new applicants)",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/southwest-performance-business.json",
-      "date_published": "2025-08-15T00:00:00Z",
-      "_open_points": {
-        "verified": true
-      }
-    },
-    {
       "id": "us/cards/chase/southwest-performance-business#2025-08-earn-internet-cable-phone",
       "title": "Southwest Rapid Rewards® Performance Business Credit Card: earn rate on internet-cable-phone: removed (was 2x) (new applicants)",
       "content_text": "Southwest Rapid Rewards® Performance Business Credit Card: earn rate on internet-cable-phone: removed (was 2x) (new applicants)",
@@ -785,39 +1285,9 @@
       }
     },
     {
-      "id": "us/cards/chase/southwest-premier-business#2025-08-annual-fee",
-      "title": "Southwest Rapid Rewards® Premier Business Credit Card: annual fee: $99 → $149 (new applicants)",
-      "content_text": "Southwest Rapid Rewards® Premier Business Credit Card: annual fee: $99 → $149 (new applicants)",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/southwest-premier-business.json",
-      "date_published": "2025-08-15T00:00:00Z",
-      "_open_points": {
-        "verified": true
-      }
-    },
-    {
       "id": "us/cards/chase/southwest-premier-business#2025-08-earn-car-rentals",
       "title": "Southwest Rapid Rewards® Premier Business Credit Card: earn rate on car-rentals: removed (was 2x) (new applicants)",
       "content_text": "Southwest Rapid Rewards® Premier Business Credit Card: earn rate on car-rentals: removed (was 2x) (new applicants)",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/southwest-premier-business.json",
-      "date_published": "2025-08-15T00:00:00Z",
-      "_open_points": {
-        "verified": true
-      }
-    },
-    {
-      "id": "us/cards/chase/southwest-premier-business#2025-08-earn-dining",
-      "title": "Southwest Rapid Rewards® Premier Business Credit Card: earn rate on dining: new, 2x (new applicants)",
-      "content_text": "Southwest Rapid Rewards® Premier Business Credit Card: earn rate on dining: new, 2x (new applicants)",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/southwest-premier-business.json",
-      "date_published": "2025-08-15T00:00:00Z",
-      "_open_points": {
-        "verified": true
-      }
-    },
-    {
-      "id": "us/cards/chase/southwest-premier-business#2025-08-earn-gas",
-      "title": "Southwest Rapid Rewards® Premier Business Credit Card: earn rate on gas: new, 2x (new applicants)",
-      "content_text": "Southwest Rapid Rewards® Premier Business Credit Card: earn rate on gas: new, 2x (new applicants)",
       "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/southwest-premier-business.json",
       "date_published": "2025-08-15T00:00:00Z",
       "_open_points": {
@@ -845,49 +1315,9 @@
       }
     },
     {
-      "id": "us/cards/chase/southwest-priority#2025-08-annual-fee",
-      "title": "Southwest Rapid Rewards® Priority Credit Card: annual fee: $149 → $229 (new applicants)",
-      "content_text": "Southwest Rapid Rewards® Priority Credit Card: annual fee: $149 → $229 (new applicants)",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/southwest-priority.json",
-      "date_published": "2025-08-12T00:00:00Z",
-      "_open_points": {
-        "verified": true
-      }
-    },
-    {
       "id": "us/cards/chase/southwest-priority#2025-08-earn-car-rentals",
       "title": "Southwest Rapid Rewards® Priority Credit Card: earn rate on car-rentals: removed (was 2x) (new applicants)",
       "content_text": "Southwest Rapid Rewards® Priority Credit Card: earn rate on car-rentals: removed (was 2x) (new applicants)",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/southwest-priority.json",
-      "date_published": "2025-08-12T00:00:00Z",
-      "_open_points": {
-        "verified": true
-      }
-    },
-    {
-      "id": "us/cards/chase/southwest-priority#2025-08-earn-dining",
-      "title": "Southwest Rapid Rewards® Priority Credit Card: earn rate on dining: new, 2x (new applicants)",
-      "content_text": "Southwest Rapid Rewards® Priority Credit Card: earn rate on dining: new, 2x (new applicants)",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/southwest-priority.json",
-      "date_published": "2025-08-12T00:00:00Z",
-      "_open_points": {
-        "verified": true
-      }
-    },
-    {
-      "id": "us/cards/chase/southwest-priority#2025-08-earn-flights",
-      "title": "Southwest Rapid Rewards® Priority Credit Card: earn rate on flights: 3x → 4x (new applicants)",
-      "content_text": "Southwest Rapid Rewards® Priority Credit Card: earn rate on flights: 3x → 4x (new applicants)",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/southwest-priority.json",
-      "date_published": "2025-08-12T00:00:00Z",
-      "_open_points": {
-        "verified": true
-      }
-    },
-    {
-      "id": "us/cards/chase/southwest-priority#2025-08-earn-gas",
-      "title": "Southwest Rapid Rewards® Priority Credit Card: earn rate on gas: new, 2x (new applicants)",
-      "content_text": "Southwest Rapid Rewards® Priority Credit Card: earn rate on gas: new, 2x (new applicants)",
       "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/southwest-priority.json",
       "date_published": "2025-08-12T00:00:00Z",
       "_open_points": {
@@ -930,16 +1360,6 @@
       "content_text": "Southwest Rapid Rewards® Priority Credit Card: earn rate on transit: removed (was 2x) (new applicants)",
       "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/southwest-priority.json",
       "date_published": "2025-08-12T00:00:00Z",
-      "_open_points": {
-        "verified": true
-      }
-    },
-    {
-      "id": "us/cards/chase/southwest-plus#2025-07-annual-fee",
-      "title": "Southwest Rapid Rewards® Plus Credit Card: annual fee: $69 → $99 (new applicants)",
-      "content_text": "Southwest Rapid Rewards® Plus Credit Card: annual fee: $69 → $99 (new applicants)",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/southwest-plus.json",
-      "date_published": "2025-07-29T00:00:00Z",
       "_open_points": {
         "verified": true
       }
@@ -1015,10 +1435,10 @@
       }
     },
     {
-      "id": "us/cards/chase/southwest-premier#2025-07-annual-fee",
-      "title": "Southwest Rapid Rewards® Premier Credit Card: annual fee: $99 → $149 (new applicants)",
-      "content_text": "Southwest Rapid Rewards® Premier Credit Card: annual fee: $99 → $149 (new applicants)",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/southwest-premier.json",
+      "id": "us/cards/amex/marriott-brilliant#2025-07-offers-public",
+      "title": "Marriott Bonvoy Brilliant® American Express® Card: public welcome offer: 95,000 points after $6,000 in 6 months → 100,000 points after $6,000 in 6 months (new applicants)",
+      "content_text": "Marriott Bonvoy Brilliant® American Express® Card: public welcome offer: 95,000 points after $6,000 in 6 months → 100,000 points after $6,000 in 6 months (new applicants)",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/marriott-brilliant.json",
       "date_published": "2025-07-25T00:00:00Z",
       "_open_points": {
         "verified": true
@@ -1028,26 +1448,6 @@
       "id": "us/cards/chase/southwest-premier#2025-07-earn-car-rentals",
       "title": "Southwest Rapid Rewards® Premier Credit Card: earn rate on car-rentals: removed (was 2x) (new applicants)",
       "content_text": "Southwest Rapid Rewards® Premier Credit Card: earn rate on car-rentals: removed (was 2x) (new applicants)",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/southwest-premier.json",
-      "date_published": "2025-07-25T00:00:00Z",
-      "_open_points": {
-        "verified": true
-      }
-    },
-    {
-      "id": "us/cards/chase/southwest-premier#2025-07-earn-dining",
-      "title": "Southwest Rapid Rewards® Premier Credit Card: earn rate on dining: new, 2x (new applicants)",
-      "content_text": "Southwest Rapid Rewards® Premier Credit Card: earn rate on dining: new, 2x (new applicants)",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/southwest-premier.json",
-      "date_published": "2025-07-25T00:00:00Z",
-      "_open_points": {
-        "verified": true
-      }
-    },
-    {
-      "id": "us/cards/chase/southwest-premier#2025-07-earn-groceries",
-      "title": "Southwest Rapid Rewards® Premier Credit Card: earn rate on groceries: new, 2x (new applicants)",
-      "content_text": "Southwest Rapid Rewards® Premier Credit Card: earn rate on groceries: new, 2x (new applicants)",
       "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/southwest-premier.json",
       "date_published": "2025-07-25T00:00:00Z",
       "_open_points": {
@@ -1095,11 +1495,151 @@
       }
     },
     {
-      "id": "us/cards/chase/united-business#2025-07-annual-fee",
-      "title": "United℠ Business Card: annual fee: $99 → $150 (new applicants)",
-      "content_text": "United℠ Business Card: annual fee: $99 → $150 (new applicants)",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/united-business.json",
-      "date_published": "2025-07-13T00:00:00Z",
+      "id": "us/cards/chase/southwest-performance-business#2025-08-annual-fee",
+      "title": "Southwest Rapid Rewards® Performance Business Credit Card: annual fee: $199 → $299 (new applicants)",
+      "content_text": "Southwest Rapid Rewards® Performance Business Credit Card: annual fee: $199 → $299 (new applicants)",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/southwest-performance-business.json",
+      "date_published": "2025-07-24T00:00:00Z",
+      "_open_points": {
+        "verified": true
+      }
+    },
+    {
+      "id": "us/cards/chase/southwest-performance-business#2025-08-earn-dining",
+      "title": "Southwest Rapid Rewards® Performance Business Credit Card: earn rate on dining: new, 2x (new applicants)",
+      "content_text": "Southwest Rapid Rewards® Performance Business Credit Card: earn rate on dining: new, 2x (new applicants)",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/southwest-performance-business.json",
+      "date_published": "2025-07-24T00:00:00Z",
+      "_open_points": {
+        "verified": true
+      }
+    },
+    {
+      "id": "us/cards/chase/southwest-performance-business#2025-08-earn-gas",
+      "title": "Southwest Rapid Rewards® Performance Business Credit Card: earn rate on gas: new, 2x (new applicants)",
+      "content_text": "Southwest Rapid Rewards® Performance Business Credit Card: earn rate on gas: new, 2x (new applicants)",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/southwest-performance-business.json",
+      "date_published": "2025-07-24T00:00:00Z",
+      "_open_points": {
+        "verified": true
+      }
+    },
+    {
+      "id": "us/cards/chase/southwest-performance-business#2025-08-earn-hotels",
+      "title": "Southwest Rapid Rewards® Performance Business Credit Card: earn rate on hotels: 3x → 2x (new applicants)",
+      "content_text": "Southwest Rapid Rewards® Performance Business Credit Card: earn rate on hotels: 3x → 2x (new applicants)",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/southwest-performance-business.json",
+      "date_published": "2025-07-24T00:00:00Z",
+      "_open_points": {
+        "verified": true
+      }
+    },
+    {
+      "id": "us/cards/chase/southwest-plus#2025-07-annual-fee",
+      "title": "Southwest Rapid Rewards® Plus Credit Card: annual fee: $69 → $99 (new applicants)",
+      "content_text": "Southwest Rapid Rewards® Plus Credit Card: annual fee: $69 → $99 (new applicants)",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/southwest-plus.json",
+      "date_published": "2025-07-24T00:00:00Z",
+      "_open_points": {
+        "verified": true
+      }
+    },
+    {
+      "id": "us/cards/chase/southwest-premier-business#2025-08-annual-fee",
+      "title": "Southwest Rapid Rewards® Premier Business Credit Card: annual fee: $99 → $149 (new applicants)",
+      "content_text": "Southwest Rapid Rewards® Premier Business Credit Card: annual fee: $99 → $149 (new applicants)",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/southwest-premier-business.json",
+      "date_published": "2025-07-24T00:00:00Z",
+      "_open_points": {
+        "verified": true
+      }
+    },
+    {
+      "id": "us/cards/chase/southwest-premier-business#2025-08-earn-dining",
+      "title": "Southwest Rapid Rewards® Premier Business Credit Card: earn rate on dining: new, 2x (new applicants)",
+      "content_text": "Southwest Rapid Rewards® Premier Business Credit Card: earn rate on dining: new, 2x (new applicants)",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/southwest-premier-business.json",
+      "date_published": "2025-07-24T00:00:00Z",
+      "_open_points": {
+        "verified": true
+      }
+    },
+    {
+      "id": "us/cards/chase/southwest-premier-business#2025-08-earn-gas",
+      "title": "Southwest Rapid Rewards® Premier Business Credit Card: earn rate on gas: new, 2x (new applicants)",
+      "content_text": "Southwest Rapid Rewards® Premier Business Credit Card: earn rate on gas: new, 2x (new applicants)",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/southwest-premier-business.json",
+      "date_published": "2025-07-24T00:00:00Z",
+      "_open_points": {
+        "verified": true
+      }
+    },
+    {
+      "id": "us/cards/chase/southwest-premier#2025-07-annual-fee",
+      "title": "Southwest Rapid Rewards® Premier Credit Card: annual fee: $99 → $149 (new applicants)",
+      "content_text": "Southwest Rapid Rewards® Premier Credit Card: annual fee: $99 → $149 (new applicants)",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/southwest-premier.json",
+      "date_published": "2025-07-24T00:00:00Z",
+      "_open_points": {
+        "verified": true
+      }
+    },
+    {
+      "id": "us/cards/chase/southwest-premier#2025-07-earn-dining",
+      "title": "Southwest Rapid Rewards® Premier Credit Card: earn rate on dining: new, 2x (new applicants)",
+      "content_text": "Southwest Rapid Rewards® Premier Credit Card: earn rate on dining: new, 2x (new applicants)",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/southwest-premier.json",
+      "date_published": "2025-07-24T00:00:00Z",
+      "_open_points": {
+        "verified": true
+      }
+    },
+    {
+      "id": "us/cards/chase/southwest-premier#2025-07-earn-groceries",
+      "title": "Southwest Rapid Rewards® Premier Credit Card: earn rate on groceries: new, 2x (new applicants)",
+      "content_text": "Southwest Rapid Rewards® Premier Credit Card: earn rate on groceries: new, 2x (new applicants)",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/southwest-premier.json",
+      "date_published": "2025-07-24T00:00:00Z",
+      "_open_points": {
+        "verified": true
+      }
+    },
+    {
+      "id": "us/cards/chase/southwest-priority#2025-08-annual-fee",
+      "title": "Southwest Rapid Rewards® Priority Credit Card: annual fee: $149 → $229 (new applicants)",
+      "content_text": "Southwest Rapid Rewards® Priority Credit Card: annual fee: $149 → $229 (new applicants)",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/southwest-priority.json",
+      "date_published": "2025-07-24T00:00:00Z",
+      "_open_points": {
+        "verified": true
+      }
+    },
+    {
+      "id": "us/cards/chase/southwest-priority#2025-08-earn-dining",
+      "title": "Southwest Rapid Rewards® Priority Credit Card: earn rate on dining: new, 2x (new applicants)",
+      "content_text": "Southwest Rapid Rewards® Priority Credit Card: earn rate on dining: new, 2x (new applicants)",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/southwest-priority.json",
+      "date_published": "2025-07-24T00:00:00Z",
+      "_open_points": {
+        "verified": true
+      }
+    },
+    {
+      "id": "us/cards/chase/southwest-priority#2025-08-earn-flights",
+      "title": "Southwest Rapid Rewards® Priority Credit Card: earn rate on flights: 3x → 4x (new applicants)",
+      "content_text": "Southwest Rapid Rewards® Priority Credit Card: earn rate on flights: 3x → 4x (new applicants)",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/southwest-priority.json",
+      "date_published": "2025-07-24T00:00:00Z",
+      "_open_points": {
+        "verified": true
+      }
+    },
+    {
+      "id": "us/cards/chase/southwest-priority#2025-08-earn-gas",
+      "title": "Southwest Rapid Rewards® Priority Credit Card: earn rate on gas: new, 2x (new applicants)",
+      "content_text": "Southwest Rapid Rewards® Priority Credit Card: earn rate on gas: new, 2x (new applicants)",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/southwest-priority.json",
+      "date_published": "2025-07-24T00:00:00Z",
       "_open_points": {
         "verified": true
       }
@@ -1225,11 +1765,81 @@
       }
     },
     {
-      "id": "us/cards/chase/united-quest#2025-05-offers-public",
-      "title": "United Quest℠ Card: public welcome offer: 60,000 points after $4,000 in 3 months → 70,000 points after $4,000 in 3 months (new applicants)",
-      "content_text": "United Quest℠ Card: public welcome offer: 60,000 points after $4,000 in 3 months → 70,000 points after $4,000 in 3 months (new applicants)",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/united-quest.json",
-      "date_published": "2025-05-28T00:00:00Z",
+      "id": "us/cards/chase/ihg-business#2025-06-earn-dining",
+      "title": "IHG One Rewards Business Credit Card: earn rate on dining: new, 5x (new applicants)",
+      "content_text": "IHG One Rewards Business Credit Card: earn rate on dining: new, 5x (new applicants)",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/ihg-business.json",
+      "date_published": "2025-06-03T00:00:00Z",
+      "_open_points": {
+        "verified": true
+      }
+    },
+    {
+      "id": "us/cards/chase/british-airways#2025-06-offers-public",
+      "title": "British Airways Visa Signature® Credit Card: public welcome offer: 100,000 points after $7,500 in 6 months → 75,000 points after $5,000 in 3 months (new applicants)",
+      "content_text": "British Airways Visa Signature® Credit Card: public welcome offer: 100,000 points after $7,500 in 6 months → 75,000 points after $5,000 in 3 months (new applicants) (unverified: secondary sources only)",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/british-airways.json",
+      "date_published": "2025-06-01T00:00:00Z",
+      "_open_points": {
+        "verified": false
+      }
+    },
+    {
+      "id": "us/cards/amex/marriott-brilliant#2025-05-annual-fee",
+      "title": "Marriott Bonvoy Brilliant® American Express® Card: annual fee: $450 → $650 (new applicants)",
+      "content_text": "Marriott Bonvoy Brilliant® American Express® Card: annual fee: $450 → $650 (new applicants)",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/marriott-brilliant.json",
+      "date_published": "2025-05-25T00:00:00Z",
+      "_open_points": {
+        "verified": true
+      }
+    },
+    {
+      "id": "us/cards/amex/marriott-brilliant#2025-05-offers-public",
+      "title": "Marriott Bonvoy Brilliant® American Express® Card: public welcome offer: 100,000 points after $5,000 in 3 months → 75,000 points after $3,000 in 3 months (new applicants)",
+      "content_text": "Marriott Bonvoy Brilliant® American Express® Card: public welcome offer: 100,000 points after $5,000 in 3 months → 75,000 points after $3,000 in 3 months (new applicants)",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/marriott-brilliant.json",
+      "date_published": "2025-05-25T00:00:00Z",
+      "_open_points": {
+        "verified": true
+      }
+    },
+    {
+      "id": "us/cards/amex/marriott-brilliant#2025-05-offers-public-2",
+      "title": "Marriott Bonvoy Brilliant® American Express® Card: public welcome offer: 75,000 points after $3,000 in 3 months → 95,000 points after $6,000 in 6 months (new applicants)",
+      "content_text": "Marriott Bonvoy Brilliant® American Express® Card: public welcome offer: 75,000 points after $3,000 in 3 months → 95,000 points after $6,000 in 6 months (new applicants)",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/marriott-brilliant.json",
+      "date_published": "2025-05-25T00:00:00Z",
+      "_open_points": {
+        "verified": true
+      }
+    },
+    {
+      "id": "us/cards/chase/british-airways#2025-04-offers-public",
+      "title": "British Airways Visa Signature® Credit Card: public welcome offer: 75,000 points after $5,000 in 3 months → 100,000 points after $7,500 in 6 months (new applicants)",
+      "content_text": "British Airways Visa Signature® Credit Card: public welcome offer: 75,000 points after $5,000 in 3 months → 100,000 points after $7,500 in 6 months (new applicants) (unverified: secondary sources only)",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/british-airways.json",
+      "date_published": "2025-04-18T00:00:00Z",
+      "_open_points": {
+        "verified": false
+      }
+    },
+    {
+      "id": "us/cards/chase/ihg-business#2025-03-offers-public",
+      "title": "IHG One Rewards Business Credit Card: public welcome offer: 140,000 points after $4,000 in 3 months → 200,000 points after $9,000 in 6 months (new applicants)",
+      "content_text": "IHG One Rewards Business Credit Card: public welcome offer: 140,000 points after $4,000 in 3 months → 200,000 points after $9,000 in 6 months (new applicants)",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/ihg-business.json",
+      "date_published": "2025-03-27T00:00:00Z",
+      "_open_points": {
+        "verified": true
+      }
+    },
+    {
+      "id": "us/cards/chase/united-business#2025-07-annual-fee",
+      "title": "United℠ Business Card: annual fee: $99 → $150 (new applicants)",
+      "content_text": "United℠ Business Card: annual fee: $99 → $150 (new applicants)",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/united-business.json",
+      "date_published": "2025-03-24T00:00:00Z",
       "_open_points": {
         "verified": true
       }
@@ -1239,7 +1849,7 @@
       "title": "United Club℠ Business Card: annual fee: $450 → $695 (new applicants)",
       "content_text": "United Club℠ Business Card: annual fee: $450 → $695 (new applicants)",
       "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/united-club-business.json",
-      "date_published": "2025-04-19T00:00:00Z",
+      "date_published": "2025-03-24T00:00:00Z",
       "_open_points": {
         "verified": true
       }
@@ -1249,27 +1859,7 @@
       "title": "United Club℠ Business Card: earn rate on hotels booked through the issuer's travel site: new, 5x (new applicants)",
       "content_text": "United Club℠ Business Card: earn rate on hotels booked through the issuer's travel site: new, 5x (new applicants)",
       "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/united-club-business.json",
-      "date_published": "2025-04-19T00:00:00Z",
-      "_open_points": {
-        "verified": true
-      }
-    },
-    {
-      "id": "us/cards/chase/united-quest#2025-04-annual-fee",
-      "title": "United Quest℠ Card: annual fee: $250 → $350 (new applicants)",
-      "content_text": "United Quest℠ Card: annual fee: $250 → $350 (new applicants)",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/united-quest.json",
-      "date_published": "2025-04-07T00:00:00Z",
-      "_open_points": {
-        "verified": true
-      }
-    },
-    {
-      "id": "us/cards/chase/united-quest#2025-04-earn-hotels-portal",
-      "title": "United Quest℠ Card: earn rate on hotels booked through the issuer's travel site: new, 5x (new applicants)",
-      "content_text": "United Quest℠ Card: earn rate on hotels booked through the issuer's travel site: new, 5x (new applicants)",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/united-quest.json",
-      "date_published": "2025-04-07T00:00:00Z",
+      "date_published": "2025-03-24T00:00:00Z",
       "_open_points": {
         "verified": true
       }
@@ -1279,7 +1869,7 @@
       "title": "United Club℠ Card: annual fee: $525 → $695 (new applicants)",
       "content_text": "United Club℠ Card: annual fee: $525 → $695 (new applicants)",
       "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/united-club.json",
-      "date_published": "2025-04-01T00:00:00Z",
+      "date_published": "2025-03-24T00:00:00Z",
       "_open_points": {
         "verified": true
       }
@@ -1289,7 +1879,7 @@
       "title": "United Club℠ Card: earn rate on hotels booked through the issuer's travel site: new, 5x (new applicants)",
       "content_text": "United Club℠ Card: earn rate on hotels booked through the issuer's travel site: new, 5x (new applicants)",
       "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/united-club.json",
-      "date_published": "2025-04-01T00:00:00Z",
+      "date_published": "2025-03-24T00:00:00Z",
       "_open_points": {
         "verified": true
       }
@@ -1299,7 +1889,27 @@
       "title": "United℠ Explorer Card: annual fee: $95 → $150 (new applicants)",
       "content_text": "United℠ Explorer Card: annual fee: $95 → $150 (new applicants)",
       "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/united-explorer.json",
-      "date_published": "2025-03-26T00:00:00Z",
+      "date_published": "2025-03-24T00:00:00Z",
+      "_open_points": {
+        "verified": true
+      }
+    },
+    {
+      "id": "us/cards/chase/united-quest#2025-04-annual-fee",
+      "title": "United Quest℠ Card: annual fee: $250 → $350 (new applicants)",
+      "content_text": "United Quest℠ Card: annual fee: $250 → $350 (new applicants)",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/united-quest.json",
+      "date_published": "2025-03-24T00:00:00Z",
+      "_open_points": {
+        "verified": true
+      }
+    },
+    {
+      "id": "us/cards/chase/united-quest#2025-04-earn-hotels-portal",
+      "title": "United Quest℠ Card: earn rate on hotels booked through the issuer's travel site: new, 5x (new applicants)",
+      "content_text": "United Quest℠ Card: earn rate on hotels booked through the issuer's travel site: new, 5x (new applicants)",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/united-quest.json",
+      "date_published": "2025-03-24T00:00:00Z",
       "_open_points": {
         "verified": true
       }
@@ -1325,13 +1935,53 @@
       }
     },
     {
-      "id": "us/cards/amex/delta-gold-business#2025-01-annual-fee",
-      "title": "Delta SkyMiles Gold Business American Express Card: annual fee: $99 → $150 (new applicants)",
-      "content_text": "Delta SkyMiles Gold Business American Express Card: annual fee: $99 → $150 (new applicants)",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/delta-gold-business.json",
-      "date_published": "2025-01-24T00:00:00Z",
+      "id": "us/cards/amex/hilton-aspire#2025-01-offers-public",
+      "title": "Hilton Honors American Express Aspire Card: public welcome offer: 150,000 points after $6,000 in 6 months → 175,000 points after $6,000 in 6 months (new applicants)",
+      "content_text": "Hilton Honors American Express Aspire Card: public welcome offer: 150,000 points after $6,000 in 6 months → 175,000 points after $6,000 in 6 months (new applicants)",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/hilton-aspire.json",
+      "date_published": "2025-01-07T00:00:00Z",
       "_open_points": {
         "verified": true
+      }
+    },
+    {
+      "id": "us/cards/chase/ihg-one-rewards#2025-01-offers-public",
+      "title": "IHG One Rewards Credit Card: public welcome offer: 100,000 points after $2,000 in 3 months → 80,000 points after $2,000 in 3 months (new applicants)",
+      "content_text": "IHG One Rewards Credit Card: public welcome offer: 100,000 points after $2,000 in 3 months → 80,000 points after $2,000 in 3 months (new applicants)",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/ihg-one-rewards.json",
+      "date_published": "2025-01-03T00:00:00Z",
+      "_open_points": {
+        "verified": true
+      }
+    },
+    {
+      "id": "us/cards/chase/aer-lingus#2025-01-offers-public",
+      "title": "Aer Lingus Visa Signature® Credit Card: public welcome offer: 100,000 points after $7,500 in 6 months → 75,000 points after $5,000 in 3 months (new applicants)",
+      "content_text": "Aer Lingus Visa Signature® Credit Card: public welcome offer: 100,000 points after $7,500 in 6 months → 75,000 points after $5,000 in 3 months (new applicants) (unverified: secondary sources only)",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/aer-lingus.json",
+      "date_published": "2025-01-01T00:00:00Z",
+      "_open_points": {
+        "verified": false
+      }
+    },
+    {
+      "id": "us/cards/chase/british-airways#2025-01-offers-public",
+      "title": "British Airways Visa Signature® Credit Card: public welcome offer: 100,000 points after $7,500 in 6 months → 75,000 points after $5,000 in 3 months (new applicants)",
+      "content_text": "British Airways Visa Signature® Credit Card: public welcome offer: 100,000 points after $7,500 in 6 months → 75,000 points after $5,000 in 3 months (new applicants) (unverified: secondary sources only)",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/british-airways.json",
+      "date_published": "2025-01-01T00:00:00Z",
+      "_open_points": {
+        "verified": false
+      }
+    },
+    {
+      "id": "us/cards/chase/southwest-plus#2025-01-offers-public",
+      "title": "Southwest Rapid Rewards® Plus Credit Card: public welcome offer: 40,000 points after $3,000 in 4 months → 50,000 points after $1,000 in 3 months (new applicants)",
+      "content_text": "Southwest Rapid Rewards® Plus Credit Card: public welcome offer: 40,000 points after $3,000 in 4 months → 50,000 points after $1,000 in 3 months (new applicants) (unverified: secondary sources only)",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/southwest-plus.json",
+      "date_published": "2025-01-01T00:00:00Z",
+      "_open_points": {
+        "verified": false
       }
     },
     {
@@ -1339,17 +1989,7 @@
       "title": "United Gateway℠ Card: public welcome offer: 20,000 points after $1,000 in 3 months → 30,000 points after $1,000 in 3 months (new applicants)",
       "content_text": "United Gateway℠ Card: public welcome offer: 20,000 points after $1,000 in 3 months → 30,000 points after $1,000 in 3 months (new applicants)",
       "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/united-gateway.json",
-      "date_published": "2024-11-20T00:00:00Z",
-      "_open_points": {
-        "verified": true
-      }
-    },
-    {
-      "id": "us/cards/amex/delta-gold#2024-11-annual-fee",
-      "title": "Delta SkyMiles® Gold American Express Card: annual fee: $99 → $150 (new applicants)",
-      "content_text": "Delta SkyMiles® Gold American Express Card: annual fee: $99 → $150 (new applicants)",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/delta-gold.json",
-      "date_published": "2024-11-18T00:00:00Z",
+      "date_published": "2024-11-14T00:00:00Z",
       "_open_points": {
         "verified": true
       }
@@ -1362,646 +2002,6 @@
       "date_published": "2024-11-08T00:00:00Z",
       "_open_points": {
         "verified": false
-      }
-    },
-    {
-      "id": "us/cards/amex/delta-platinum#2024-11-annual-fee",
-      "title": "Delta SkyMiles® Platinum American Express Card: annual fee: $250 → $350 (new applicants)",
-      "content_text": "Delta SkyMiles® Platinum American Express Card: annual fee: $250 → $350 (new applicants)",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/delta-platinum.json",
-      "date_published": "2024-11-07T00:00:00Z",
-      "_open_points": {
-        "verified": true
-      }
-    },
-    {
-      "id": "us/cards/amex/delta-platinum#2024-11-offers-public",
-      "title": "Delta SkyMiles® Platinum American Express Card: public welcome offer: 50,000 points after $3,000 in 6 months → 80,000 points after $3,000 in 6 months (new applicants)",
-      "content_text": "Delta SkyMiles® Platinum American Express Card: public welcome offer: 50,000 points after $3,000 in 6 months → 80,000 points after $3,000 in 6 months (new applicants)",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/delta-platinum.json",
-      "date_published": "2024-11-07T00:00:00Z",
-      "_open_points": {
-        "verified": true
-      }
-    },
-    {
-      "id": "us/cards/chase/ink-business-preferred#2024-10-offers-public",
-      "title": "Ink Business Preferred: public welcome offer: 100,000 points after $8,000 in 3 months → 90,000 points after $8,000 in 3 months (new applicants)",
-      "content_text": "Ink Business Preferred: public welcome offer: 100,000 points after $8,000 in 3 months → 90,000 points after $8,000 in 3 months (new applicants)",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/ink-business-preferred.json",
-      "date_published": "2024-10-05T00:00:00Z",
-      "_open_points": {
-        "verified": true
-      }
-    },
-    {
-      "id": "us/cards/amex/gold#2024-10-annual-fee-existing",
-      "title": "American Express Gold Card: annual fee: $250 → $325 (existing cardholders)",
-      "content_text": "American Express Gold Card: annual fee: $250 → $325 (existing cardholders) (unverified: secondary sources only)",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/gold.json",
-      "date_published": "2024-10-01T00:00:00Z",
-      "_open_points": {
-        "verified": false
-      }
-    },
-    {
-      "id": "us/cards/chase/ink-business-unlimited#2024-09-offers-public",
-      "title": "Ink Business Unlimited: public welcome offer: 75,000 points after $6,000 in 3 months → 90,000 points after $6,000 in 3 months (new applicants)",
-      "content_text": "Ink Business Unlimited: public welcome offer: 75,000 points after $6,000 in 3 months → 90,000 points after $6,000 in 3 months (new applicants) (unverified: secondary sources only)",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/ink-business-unlimited.json",
-      "date_published": "2024-09-05T00:00:00Z",
-      "_open_points": {
-        "verified": false
-      }
-    },
-    {
-      "id": "us/cards/amex/gold#2024-08-earn-hotels-portal",
-      "title": "American Express Gold Card: earn rate on hotels booked through the issuer's travel site: new, 2x (new applicants)",
-      "content_text": "American Express Gold Card: earn rate on hotels booked through the issuer's travel site: new, 2x (new applicants)",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/gold.json",
-      "date_published": "2024-07-25T00:00:00Z",
-      "_open_points": {
-        "verified": true
-      }
-    },
-    {
-      "id": "us/cards/amex/gold#2024-09-annual-fee",
-      "title": "American Express Gold Card: annual fee: $250 → $325 (new applicants)",
-      "content_text": "American Express Gold Card: annual fee: $250 → $325 (new applicants)",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/gold.json",
-      "date_published": "2024-07-25T00:00:00Z",
-      "_open_points": {
-        "verified": true
-      }
-    },
-    {
-      "id": "us/cards/amex/hilton-surpass#2024-07-annual-fee",
-      "title": "Hilton Honors American Express Surpass® Card: annual fee terms changed (new applicants)",
-      "content_text": "Hilton Honors American Express Surpass® Card: annual fee terms changed (new applicants)",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/hilton-surpass.json",
-      "date_published": "2024-07-22T00:00:00Z",
-      "_open_points": {
-        "verified": true
-      }
-    },
-    {
-      "id": "us/cards/amex/hilton-surpass#2024-07-annual-fee-2",
-      "title": "Hilton Honors American Express Surpass® Card: annual fee: $95 → $150 (new applicants)",
-      "content_text": "Hilton Honors American Express Surpass® Card: annual fee: $95 → $150 (new applicants)",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/hilton-surpass.json",
-      "date_published": "2024-07-22T00:00:00Z",
-      "_open_points": {
-        "verified": true
-      }
-    },
-    {
-      "id": "us/cards/amex/hilton-surpass#2024-07-offers-public",
-      "title": "Hilton Honors American Express Surpass® Card: public welcome offer: 150,000 points after $2,000 in 3 months → 130,000 points after $2,000 in 3 months (new applicants)",
-      "content_text": "Hilton Honors American Express Surpass® Card: public welcome offer: 150,000 points after $2,000 in 3 months → 130,000 points after $2,000 in 3 months (new applicants)",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/hilton-surpass.json",
-      "date_published": "2024-07-22T00:00:00Z",
-      "_open_points": {
-        "verified": true
-      }
-    },
-    {
-      "id": "us/cards/amex/hilton-surpass#2024-07-offers-public-2",
-      "title": "Hilton Honors American Express Surpass® Card: public welcome offer: 130,000 points after $2,000 in 3 months → 170,000 points after $3,000 in 6 months (new applicants)",
-      "content_text": "Hilton Honors American Express Surpass® Card: public welcome offer: 130,000 points after $2,000 in 3 months → 170,000 points after $3,000 in 6 months (new applicants)",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/hilton-surpass.json",
-      "date_published": "2024-07-22T00:00:00Z",
-      "_open_points": {
-        "verified": true
-      }
-    },
-    {
-      "id": "us/cards/amex/gold#2024-07-offers-public",
-      "title": "American Express Gold Card: public welcome offer: 75,000 points after $4,000 in 6 months → 90,000 points after $6,000 in 6 months (new applicants)",
-      "content_text": "American Express Gold Card: public welcome offer: 75,000 points after $4,000 in 6 months → 90,000 points after $6,000 in 6 months (new applicants)",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/gold.json",
-      "date_published": "2024-07-12T00:00:00Z",
-      "_open_points": {
-        "verified": true
-      }
-    },
-    {
-      "id": "us/cards/amex/platinum#2024-07-offers-public",
-      "title": "The Platinum Card from American Express: public welcome offer: 80,000 points after $6,000 in 6 months → 125,000 points after $8,000 in 6 months (new applicants)",
-      "content_text": "The Platinum Card from American Express: public welcome offer: 80,000 points after $6,000 in 6 months → 125,000 points after $8,000 in 6 months (new applicants)",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/platinum.json",
-      "date_published": "2024-07-12T00:00:00Z",
-      "_open_points": {
-        "verified": true
-      }
-    },
-    {
-      "id": "us/cards/chase/marriott-bold#2024-07-earn-groceries",
-      "title": "Marriott Bonvoy Bold® Credit Card: earn rate on groceries: new, 2x (new applicants)",
-      "content_text": "Marriott Bonvoy Bold® Credit Card: earn rate on groceries: new, 2x (new applicants)",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/marriott-bold.json",
-      "date_published": "2024-07-12T00:00:00Z",
-      "_open_points": {
-        "verified": true
-      }
-    },
-    {
-      "id": "us/cards/chase/marriott-bold#2024-07-earn-internet-cable-phone",
-      "title": "Marriott Bonvoy Bold® Credit Card: earn rate on internet-cable-phone: new, 2x (new applicants)",
-      "content_text": "Marriott Bonvoy Bold® Credit Card: earn rate on internet-cable-phone: new, 2x (new applicants)",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/marriott-bold.json",
-      "date_published": "2024-07-12T00:00:00Z",
-      "_open_points": {
-        "verified": true
-      }
-    },
-    {
-      "id": "us/cards/chase/marriott-bold#2024-07-earn-streaming",
-      "title": "Marriott Bonvoy Bold® Credit Card: earn rate on streaming: new, 2x (new applicants)",
-      "content_text": "Marriott Bonvoy Bold® Credit Card: earn rate on streaming: new, 2x (new applicants)",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/marriott-bold.json",
-      "date_published": "2024-07-12T00:00:00Z",
-      "_open_points": {
-        "verified": true
-      }
-    },
-    {
-      "id": "us/cards/chase/united-club-business#2024-05-offers-public",
-      "title": "United Club℠ Business Card: public welcome offer: 75,000 points after $5,000 in 3 months → 50,000 points after $5,000 in 3 months (new applicants)",
-      "content_text": "United Club℠ Business Card: public welcome offer: 75,000 points after $5,000 in 3 months → 50,000 points after $5,000 in 3 months (new applicants)",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/united-club-business.json",
-      "date_published": "2024-05-24T00:00:00Z",
-      "_open_points": {
-        "verified": true
-      }
-    },
-    {
-      "id": "us/cards/chase/ink-business-cash#2024-04-offers-public",
-      "title": "Ink Business Cash: public welcome offer: 90,000 points after $6,000 in 3 months → 75,000 points after $6,000 in 6 months (new applicants)",
-      "content_text": "Ink Business Cash: public welcome offer: 90,000 points after $6,000 in 3 months → 75,000 points after $6,000 in 6 months (new applicants)",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/ink-business-cash.json",
-      "date_published": "2024-04-02T00:00:00Z",
-      "_open_points": {
-        "verified": true
-      }
-    },
-    {
-      "id": "us/cards/chase/united-business#2024-04-offers-public",
-      "title": "United℠ Business Card: public welcome offer: 50,000 points after $5,000 in 3 months → 75,000 points after $5,000 in 3 months (new applicants)",
-      "content_text": "United℠ Business Card: public welcome offer: 50,000 points after $5,000 in 3 months → 75,000 points after $5,000 in 3 months (new applicants)",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/united-business.json",
-      "date_published": "2024-04-02T00:00:00Z",
-      "_open_points": {
-        "verified": true
-      }
-    },
-    {
-      "id": "us/cards/chase/marriott-bold#2024-02-earn-travel",
-      "title": "Marriott Bonvoy Bold® Credit Card: earn rate on travel: removed (was 2x) (new applicants)",
-      "content_text": "Marriott Bonvoy Bold® Credit Card: earn rate on travel: removed (was 2x) (new applicants)",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/marriott-bold.json",
-      "date_published": "2024-02-22T00:00:00Z",
-      "_open_points": {
-        "verified": true
-      }
-    },
-    {
-      "id": "us/cards/amex/business-gold#2025-12-annual-fee",
-      "title": "American Express Business Gold Card: annual fee: $295 → $375 (new applicants)",
-      "content_text": "American Express Business Gold Card: annual fee: $295 → $375 (new applicants)",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/business-gold.json",
-      "date_published": "2024-02-01T00:00:00Z",
-      "_open_points": {
-        "verified": true
-      }
-    },
-    {
-      "id": "us/cards/chase/ink-business-unlimited#2024-01-offers-public",
-      "title": "Ink Business Unlimited: public welcome offer: 90,000 points after $6,000 in 3 months → 75,000 points after $6,000 in 3 months (new applicants)",
-      "content_text": "Ink Business Unlimited: public welcome offer: 90,000 points after $6,000 in 3 months → 75,000 points after $6,000 in 3 months (new applicants)",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/ink-business-unlimited.json",
-      "date_published": "2024-01-22T00:00:00Z",
-      "_open_points": {
-        "verified": true
-      }
-    },
-    {
-      "id": "us/cards/amex/delta-gold-business#2023-12-earn-advertising",
-      "title": "Delta SkyMiles Gold Business American Express Card: earn rate on advertising: removed (was 2x) (new applicants)",
-      "content_text": "Delta SkyMiles Gold Business American Express Card: earn rate on advertising: removed (was 2x) (new applicants)",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/delta-gold-business.json",
-      "date_published": "2023-12-08T00:00:00Z",
-      "_open_points": {
-        "verified": true
-      }
-    },
-    {
-      "id": "us/cards/amex/delta-gold-business#2023-12-earn-dining",
-      "title": "Delta SkyMiles Gold Business American Express Card: earn rate on dining: removed (was 2x) (new applicants)",
-      "content_text": "Delta SkyMiles Gold Business American Express Card: earn rate on dining: removed (was 2x) (new applicants)",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/delta-gold-business.json",
-      "date_published": "2023-12-08T00:00:00Z",
-      "_open_points": {
-        "verified": true
-      }
-    },
-    {
-      "id": "us/cards/amex/delta-gold-business#2023-12-earn-shipping",
-      "title": "Delta SkyMiles Gold Business American Express Card: earn rate on shipping: removed (was 2x) (new applicants)",
-      "content_text": "Delta SkyMiles Gold Business American Express Card: earn rate on shipping: removed (was 2x) (new applicants)",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/delta-gold-business.json",
-      "date_published": "2023-12-08T00:00:00Z",
-      "_open_points": {
-        "verified": true
-      }
-    },
-    {
-      "id": "us/cards/amex/delta-platinum#2023-12-offers-public",
-      "title": "Delta SkyMiles® Platinum American Express Card: public welcome offer: 90,000 points after $3,000 in 3 months → 50,000 points after $3,000 in 6 months (new applicants)",
-      "content_text": "Delta SkyMiles® Platinum American Express Card: public welcome offer: 90,000 points after $3,000 in 3 months → 50,000 points after $3,000 in 6 months (new applicants)",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/delta-platinum.json",
-      "date_published": "2023-12-05T00:00:00Z",
-      "_open_points": {
-        "verified": true
-      }
-    },
-    {
-      "id": "us/cards/amex/delta-reserve#2023-12-offers-public",
-      "title": "Delta SkyMiles® Reserve American Express Card: public welcome offer: 90,000 points after $6,000 in 6 months → 60,000 points after $5,000 in 6 months (new applicants)",
-      "content_text": "Delta SkyMiles® Reserve American Express Card: public welcome offer: 90,000 points after $6,000 in 6 months → 60,000 points after $5,000 in 6 months (new applicants)",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/delta-reserve.json",
-      "date_published": "2023-12-05T00:00:00Z",
-      "_open_points": {
-        "verified": true
-      }
-    },
-    {
-      "id": "us/cards/amex/hilton-honors#2023-12-offers-public",
-      "title": "Hilton Honors American Express Card: public welcome offer: 100,000 points after $1,000 in 3 months → 100,000 points after $2,000 in 6 months (new applicants)",
-      "content_text": "Hilton Honors American Express Card: public welcome offer: 100,000 points after $1,000 in 3 months → 100,000 points after $2,000 in 6 months (new applicants)",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/hilton-honors.json",
-      "date_published": "2023-12-05T00:00:00Z",
-      "_open_points": {
-        "verified": true
-      }
-    },
-    {
-      "id": "us/cards/amex/business-gold#2025-12-earn-flights-portal",
-      "title": "American Express Business Gold Card: earn rate on flights booked through the issuer's travel site: new, 3x (new applicants)",
-      "content_text": "American Express Business Gold Card: earn rate on flights booked through the issuer's travel site: new, 3x (new applicants)",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/business-gold.json",
-      "date_published": "2023-10-03T00:00:00Z",
-      "_open_points": {
-        "verified": true
-      }
-    },
-    {
-      "id": "us/cards/amex/business-gold#2025-12-earn-hotels-portal",
-      "title": "American Express Business Gold Card: earn rate on hotels booked through the issuer's travel site: new, 3x (new applicants)",
-      "content_text": "American Express Business Gold Card: earn rate on hotels booked through the issuer's travel site: new, 3x (new applicants)",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/business-gold.json",
-      "date_published": "2023-10-03T00:00:00Z",
-      "_open_points": {
-        "verified": true
-      }
-    },
-    {
-      "id": "us/cards/amex/business-gold#2025-12-earn-internet-cable-phone",
-      "title": "American Express Business Gold Card: earn rate on internet-cable-phone: new, 4x (new applicants)",
-      "content_text": "American Express Business Gold Card: earn rate on internet-cable-phone: new, 4x (new applicants)",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/business-gold.json",
-      "date_published": "2023-10-03T00:00:00Z",
-      "_open_points": {
-        "verified": true
-      }
-    },
-    {
-      "id": "us/cards/amex/business-gold#2025-12-earn-transit",
-      "title": "American Express Business Gold Card: earn rate on transit: new, 4x (new applicants)",
-      "content_text": "American Express Business Gold Card: earn rate on transit: new, 4x (new applicants)",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/business-gold.json",
-      "date_published": "2023-10-03T00:00:00Z",
-      "_open_points": {
-        "verified": true
-      }
-    },
-    {
-      "id": "us/cards/chase/ink-business-cash#2023-09-offers-public",
-      "title": "Ink Business Cash: public welcome offer: 75,000 points after $6,000 in 3 months → 90,000 points after $6,000 in 3 months (new applicants)",
-      "content_text": "Ink Business Cash: public welcome offer: 75,000 points after $6,000 in 3 months → 90,000 points after $6,000 in 3 months (new applicants)",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/ink-business-cash.json",
-      "date_published": "2023-09-23T00:00:00Z",
-      "_open_points": {
-        "verified": true
-      }
-    },
-    {
-      "id": "us/cards/amex/green#2023-12-offers-public",
-      "title": "American Express Green Card: public welcome offer: 60,000 points after $3,000 in 6 months → 40,000 points after $3,000 in 6 months (new applicants)",
-      "content_text": "American Express Green Card: public welcome offer: 60,000 points after $3,000 in 6 months → 40,000 points after $3,000 in 6 months (new applicants)",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/green.json",
-      "date_published": "2023-08-24T00:00:00Z",
-      "_open_points": {
-        "verified": true
-      }
-    },
-    {
-      "id": "us/cards/chase/united-business#2023-08-offers-public",
-      "title": "United℠ Business Card: public welcome offer: 75,000 points after $5,000 in 3 months → 50,000 points after $5,000 in 3 months (new applicants)",
-      "content_text": "United℠ Business Card: public welcome offer: 75,000 points after $5,000 in 3 months → 50,000 points after $5,000 in 3 months (new applicants)",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/united-business.json",
-      "date_published": "2023-08-12T00:00:00Z",
-      "_open_points": {
-        "verified": true
-      }
-    },
-    {
-      "id": "us/cards/chase/united-explorer#2023-07-offers-public",
-      "title": "United℠ Explorer Card: public welcome offer: 50,000 points after $3,000 in 3 months → 60,000 points after $3,000 in 3 months (new applicants)",
-      "content_text": "United℠ Explorer Card: public welcome offer: 50,000 points after $3,000 in 3 months → 60,000 points after $3,000 in 3 months (new applicants)",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/united-explorer.json",
-      "date_published": "2023-07-19T00:00:00Z",
-      "_open_points": {
-        "verified": true
-      }
-    },
-    {
-      "id": "us/cards/capital-one/spark-miles#2023-07-earn-car-rentals-portal",
-      "title": "Capital One Spark Miles for Business: earn rate on car-rentals booked through the issuer's travel site: new, 5x (new applicants)",
-      "content_text": "Capital One Spark Miles for Business: earn rate on car-rentals booked through the issuer's travel site: new, 5x (new applicants)",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/capital-one/spark-miles.json",
-      "date_published": "2023-07-16T00:00:00Z",
-      "_open_points": {
-        "verified": true
-      }
-    },
-    {
-      "id": "us/cards/capital-one/spark-miles#2023-07-earn-hotels-portal",
-      "title": "Capital One Spark Miles for Business: earn rate on hotels booked through the issuer's travel site: new, 5x (new applicants)",
-      "content_text": "Capital One Spark Miles for Business: earn rate on hotels booked through the issuer's travel site: new, 5x (new applicants)",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/capital-one/spark-miles.json",
-      "date_published": "2023-07-16T00:00:00Z",
-      "_open_points": {
-        "verified": true
-      }
-    },
-    {
-      "id": "us/cards/capital-one/venture#2023-07-earn-car-rentals-portal",
-      "title": "Capital One Venture Rewards Credit Card: earn rate on car-rentals booked through the issuer's travel site: new, 5x (new applicants)",
-      "content_text": "Capital One Venture Rewards Credit Card: earn rate on car-rentals booked through the issuer's travel site: new, 5x (new applicants)",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/capital-one/venture.json",
-      "date_published": "2023-07-16T00:00:00Z",
-      "_open_points": {
-        "verified": true
-      }
-    },
-    {
-      "id": "us/cards/capital-one/venture#2023-07-earn-hotels-portal",
-      "title": "Capital One Venture Rewards Credit Card: earn rate on hotels booked through the issuer's travel site: new, 5x (new applicants)",
-      "content_text": "Capital One Venture Rewards Credit Card: earn rate on hotels booked through the issuer's travel site: new, 5x (new applicants)",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/capital-one/venture.json",
-      "date_published": "2023-07-16T00:00:00Z",
-      "_open_points": {
-        "verified": true
-      }
-    },
-    {
-      "id": "us/cards/capital-one/ventureone#2023-07-earn-car-rentals-portal",
-      "title": "Capital One VentureOne Rewards Credit Card: earn rate on car-rentals booked through the issuer's travel site: new, 5x (new applicants)",
-      "content_text": "Capital One VentureOne Rewards Credit Card: earn rate on car-rentals booked through the issuer's travel site: new, 5x (new applicants)",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/capital-one/ventureone.json",
-      "date_published": "2023-07-16T00:00:00Z",
-      "_open_points": {
-        "verified": true
-      }
-    },
-    {
-      "id": "us/cards/capital-one/ventureone#2023-07-earn-hotels-portal",
-      "title": "Capital One VentureOne Rewards Credit Card: earn rate on hotels booked through the issuer's travel site: new, 5x (new applicants)",
-      "content_text": "Capital One VentureOne Rewards Credit Card: earn rate on hotels booked through the issuer's travel site: new, 5x (new applicants)",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/capital-one/ventureone.json",
-      "date_published": "2023-07-16T00:00:00Z",
-      "_open_points": {
-        "verified": true
-      }
-    },
-    {
-      "id": "us/cards/chase/ink-business-preferred#2023-07-offers-public",
-      "title": "Ink Business Preferred: public welcome offer: 100,000 points after $15,000 in 3 months → 100,000 points after $8,000 in 3 months (new applicants)",
-      "content_text": "Ink Business Preferred: public welcome offer: 100,000 points after $15,000 in 3 months → 100,000 points after $8,000 in 3 months (new applicants)",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/ink-business-preferred.json",
-      "date_published": "2023-06-29T00:00:00Z",
-      "_open_points": {
-        "verified": true
-      }
-    },
-    {
-      "id": "us/cards/amex/green#2023-06-offers-public",
-      "title": "American Express Green Card: public welcome offer: 45,000 points after $2,000 in 6 months → 60,000 points after $3,000 in 6 months (new applicants)",
-      "content_text": "American Express Green Card: public welcome offer: 45,000 points after $2,000 in 6 months → 60,000 points after $3,000 in 6 months (new applicants)",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/green.json",
-      "date_published": "2023-05-18T00:00:00Z",
-      "_open_points": {
-        "verified": true
-      }
-    },
-    {
-      "id": "us/cards/amex/delta-reserve#2023-04-offers-public",
-      "title": "Delta SkyMiles® Reserve American Express Card: public welcome offer: 50,000 points after $5,000 in 6 months → 90,000 points after $6,000 in 6 months (new applicants)",
-      "content_text": "Delta SkyMiles® Reserve American Express Card: public welcome offer: 50,000 points after $5,000 in 6 months → 90,000 points after $6,000 in 6 months (new applicants)",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/delta-reserve.json",
-      "date_published": "2023-04-22T00:00:00Z",
-      "_open_points": {
-        "verified": true
-      }
-    },
-    {
-      "id": "us/cards/amex/platinum#2023-04-offers-public",
-      "title": "The Platinum Card from American Express: public welcome offer: 100,000 points after $6,000 in 6 months → 80,000 points after $6,000 in 6 months (new applicants)",
-      "content_text": "The Platinum Card from American Express: public welcome offer: 100,000 points after $6,000 in 6 months → 80,000 points after $6,000 in 6 months (new applicants)",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/platinum.json",
-      "date_published": "2023-04-18T00:00:00Z",
-      "_open_points": {
-        "verified": true
-      }
-    },
-    {
-      "id": "us/cards/chase/ink-business-cash#2023-04-offers-public",
-      "title": "Ink Business Cash: public welcome offer: 75,000 points after $7,500 in 3 months → 75,000 points after $6,000 in 3 months (new applicants)",
-      "content_text": "Ink Business Cash: public welcome offer: 75,000 points after $7,500 in 3 months → 75,000 points after $6,000 in 3 months (new applicants)",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/ink-business-cash.json",
-      "date_published": "2023-04-01T00:00:00Z",
-      "_open_points": {
-        "verified": true
-      }
-    },
-    {
-      "id": "us/cards/chase/united-quest#2023-03-offers-public",
-      "title": "United Quest℠ Card: public welcome offer: 80,000 points after $5,000 in 3 months → 60,000 points after $4,000 in 3 months (new applicants)",
-      "content_text": "United Quest℠ Card: public welcome offer: 80,000 points after $5,000 in 3 months → 60,000 points after $4,000 in 3 months (new applicants)",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/united-quest.json",
-      "date_published": "2023-03-27T00:00:00Z",
-      "_open_points": {
-        "verified": true
-      }
-    },
-    {
-      "id": "us/cards/amex/platinum#2023-03-earn-other",
-      "title": "The Platinum Card from American Express: earn rate on other: new, 1x (new applicants)",
-      "content_text": "The Platinum Card from American Express: earn rate on other: new, 1x (new applicants)",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/platinum.json",
-      "date_published": "2023-03-09T00:00:00Z",
-      "_open_points": {
-        "verified": true
-      }
-    },
-    {
-      "id": "us/cards/capital-one/venture#2023-02-annual-fee",
-      "title": "Capital One Venture Rewards Credit Card: annual fee terms changed (new applicants)",
-      "content_text": "Capital One Venture Rewards Credit Card: annual fee terms changed (new applicants)",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/capital-one/venture.json",
-      "date_published": "2023-02-21T00:00:00Z",
-      "_open_points": {
-        "verified": true
-      }
-    },
-    {
-      "id": "us/cards/amex/gold#2023-02-earn-groceries",
-      "title": "American Express Gold Card: earn rate on groceries: new, 4x (new applicants)",
-      "content_text": "American Express Gold Card: earn rate on groceries: new, 4x (new applicants)",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/gold.json",
-      "date_published": "2023-02-15T00:00:00Z",
-      "_open_points": {
-        "verified": true
-      }
-    },
-    {
-      "id": "us/cards/chase/marriott-bountiful#2023-02-offers-public",
-      "title": "Marriott Bonvoy Bountiful® Credit Card: public welcome offer: 125,000 points after $4,000 in 3 months → 85,000 points after $4,000 in 3 months (new applicants)",
-      "content_text": "Marriott Bonvoy Bountiful® Credit Card: public welcome offer: 125,000 points after $4,000 in 3 months → 85,000 points after $4,000 in 3 months (new applicants)",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/marriott-bountiful.json",
-      "date_published": "2023-02-04T00:00:00Z",
-      "_open_points": {
-        "verified": true
-      }
-    },
-    {
-      "id": "us/cards/chase/marriott-bold#2023-02-offers-public",
-      "title": "Marriott Bonvoy Bold® Credit Card: public welcome offer: 60,000 points after $2,000 in 3 months → 30,000 points after $1,000 in 3 months (new applicants)",
-      "content_text": "Marriott Bonvoy Bold® Credit Card: public welcome offer: 60,000 points after $2,000 in 3 months → 30,000 points after $1,000 in 3 months (new applicants)",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/marriott-bold.json",
-      "date_published": "2023-02-03T00:00:00Z",
-      "_open_points": {
-        "verified": true
-      }
-    },
-    {
-      "id": "us/cards/chase/united-club#2023-01-offers-public",
-      "title": "United Club℠ Card: public welcome offer: 100,000 points after $5,000 in 3 months → 80,000 points after $5,000 in 3 months (new applicants)",
-      "content_text": "United Club℠ Card: public welcome offer: 100,000 points after $5,000 in 3 months → 80,000 points after $5,000 in 3 months (new applicants)",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/united-club.json",
-      "date_published": "2023-01-28T00:00:00Z",
-      "_open_points": {
-        "verified": true
-      }
-    },
-    {
-      "id": "us/cards/amex/gold#2023-01-offers-public",
-      "title": "American Express Gold Card: public welcome offer: 50,000 points after $4,000 in 3 months → 60,000 points after $4,000 in 6 months (new applicants)",
-      "content_text": "American Express Gold Card: public welcome offer: 50,000 points after $4,000 in 3 months → 60,000 points after $4,000 in 6 months (new applicants)",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/gold.json",
-      "date_published": "2023-01-03T00:00:00Z",
-      "_open_points": {
-        "verified": true
-      }
-    },
-    {
-      "id": "us/cards/amex/gold#2023-01-offers-public-2",
-      "title": "American Express Gold Card: public welcome offer: 60,000 points after $4,000 in 6 months → 75,000 points after $4,000 in 6 months (new applicants)",
-      "content_text": "American Express Gold Card: public welcome offer: 60,000 points after $4,000 in 6 months → 75,000 points after $4,000 in 6 months (new applicants)",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/gold.json",
-      "date_published": "2023-01-03T00:00:00Z",
-      "_open_points": {
-        "verified": true
-      }
-    },
-    {
-      "id": "us/cards/amex/delta-reserve#2022-12-offers-public",
-      "title": "Delta SkyMiles® Reserve American Express Card: public welcome offer: 125,000 points after $5,000 in 3 months → 50,000 points after $5,000 in 6 months (new applicants)",
-      "content_text": "Delta SkyMiles® Reserve American Express Card: public welcome offer: 125,000 points after $5,000 in 3 months → 50,000 points after $5,000 in 6 months (new applicants)",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/delta-reserve.json",
-      "date_published": "2022-12-25T00:00:00Z",
-      "_open_points": {
-        "verified": true
-      }
-    },
-    {
-      "id": "us/cards/chase/southwest-premier#2022-12-offers-public",
-      "title": "Southwest Rapid Rewards® Premier Credit Card: public welcome offer: 40,000 points after $1,000 in 3 months → 50,000 points after $1,000 in 3 months (new applicants)",
-      "content_text": "Southwest Rapid Rewards® Premier Credit Card: public welcome offer: 40,000 points after $1,000 in 3 months → 50,000 points after $1,000 in 3 months (new applicants)",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/southwest-premier.json",
-      "date_published": "2022-12-04T00:00:00Z",
-      "_open_points": {
-        "verified": true
-      }
-    },
-    {
-      "id": "us/cards/capital-one/venture#2022-11-earn-car-rentals-portal",
-      "title": "Capital One Venture Rewards Credit Card: earn rate on car-rentals booked through the issuer's travel site: new, 5x (new applicants)",
-      "content_text": "Capital One Venture Rewards Credit Card: earn rate on car-rentals booked through the issuer's travel site: new, 5x (new applicants)",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/capital-one/venture.json",
-      "date_published": "2022-11-16T00:00:00Z",
-      "_open_points": {
-        "verified": true
-      }
-    },
-    {
-      "id": "us/cards/capital-one/venture#2022-11-earn-car-rentals-portal-2",
-      "title": "Capital One Venture Rewards Credit Card: earn rate on car-rentals booked through the issuer's travel site: removed (was 5x) (new applicants)",
-      "content_text": "Capital One Venture Rewards Credit Card: earn rate on car-rentals booked through the issuer's travel site: removed (was 5x) (new applicants)",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/capital-one/venture.json",
-      "date_published": "2022-11-16T00:00:00Z",
-      "_open_points": {
-        "verified": true
-      }
-    },
-    {
-      "id": "us/cards/capital-one/venture#2022-11-earn-hotels-portal",
-      "title": "Capital One Venture Rewards Credit Card: earn rate on hotels booked through the issuer's travel site: new, 5x (new applicants)",
-      "content_text": "Capital One Venture Rewards Credit Card: earn rate on hotels booked through the issuer's travel site: new, 5x (new applicants)",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/capital-one/venture.json",
-      "date_published": "2022-11-16T00:00:00Z",
-      "_open_points": {
-        "verified": true
-      }
-    },
-    {
-      "id": "us/cards/capital-one/venture#2022-11-earn-hotels-portal-2",
-      "title": "Capital One Venture Rewards Credit Card: earn rate on hotels booked through the issuer's travel site: removed (was 5x) (new applicants)",
-      "content_text": "Capital One Venture Rewards Credit Card: earn rate on hotels booked through the issuer's travel site: removed (was 5x) (new applicants)",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/capital-one/venture.json",
-      "date_published": "2022-11-16T00:00:00Z",
-      "_open_points": {
-        "verified": true
-      }
-    },
-    {
-      "id": "us/cards/chase/ink-business-unlimited#2023-10-offers-public",
-      "title": "Ink Business Unlimited: public welcome offer: 75,000 points after $7,500 in 3 months → 90,000 points after $6,000 in 3 months (new applicants)",
-      "content_text": "Ink Business Unlimited: public welcome offer: 75,000 points after $7,500 in 3 months → 90,000 points after $6,000 in 3 months (new applicants)",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/ink-business-unlimited.json",
-      "date_published": "2022-10-28T00:00:00Z",
-      "_open_points": {
-        "verified": true
-      }
-    },
-    {
-      "id": "us/cards/chase/southwest-priority#2022-10-offers-public",
-      "title": "Southwest Rapid Rewards® Priority Credit Card: public welcome offer: 75,000 points after $5,000 in 3 months → 50,000 points after $1,000 in 3 months (new applicants)",
-      "content_text": "Southwest Rapid Rewards® Priority Credit Card: public welcome offer: 75,000 points after $5,000 in 3 months → 50,000 points after $1,000 in 3 months (new applicants)",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/southwest-priority.json",
-      "date_published": "2022-10-14T00:00:00Z",
-      "_open_points": {
-        "verified": true
       }
     }
   ]
