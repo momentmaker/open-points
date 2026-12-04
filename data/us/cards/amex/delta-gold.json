@@ -91,10 +91,7 @@
           }
         }
       ],
-      "effective": {
-        "not_after": "2024-11-18",
-        "not_before": "2023-04-20"
-      },
+      "effective": "2024-02-01",
       "key": "2024-11-annual-fee",
       "note": "First shown in the Wayback snapshot of 20240621065234; the snapshot of 20230420024228 still showed the previous value.",
       "sources": [
@@ -105,6 +102,14 @@
           "quote": "Annual Fee : $0 introductory annual fee for the first year, then $150.",
           "type": "primary",
           "url": "https://www.americanexpress.com/us/credit-cards/card/delta-skymiles-gold-american-express-card/"
+        },
+        {
+          "accessed": "2026-12-04",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://awardwallet.com/news/delta-skymiles/delta-credit-card-changes/"
         }
       ]
     }
