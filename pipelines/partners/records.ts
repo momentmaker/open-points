@@ -53,6 +53,7 @@ export interface PartnerReport {
   added: { to: string; row: PartnerRow; sourceKind: SourceKind; cardRatios: CardRatio[] }[];
   changed: { to: string; changes: FieldChange[]; row: PartnerRow; sourceKind: SourceKind }[];
   filled: { to: string; fields: string[]; row: PartnerRow }[];
+  carriersFilled: { carrier: string; program: string }[];
   unchanged: string[];
   missing: string[];
   proposed: Proposal[];
@@ -154,7 +155,7 @@ export function buildWrites(input: { source: string; rows: ResolvedRow[]; today:
   const { source, today, store } = input;
   const writes = new Map<string, Timeline>();
   const aliases: AliasTable = {};
-  const report: PartnerReport = { added: [], changed: [], filled: [], unchanged: [], missing: [], proposed: [], aliasesMatched: [], conflicts: [] };
+  const report: PartnerReport = { added: [], changed: [], filled: [], carriersFilled: [], unchanged: [], missing: [], proposed: [], aliasesMatched: [], conflicts: [] };
   const seen = new Map<string, string>();
   const cite = ({ row, url, sourceKind }: ResolvedRow): Source =>
     sourceKind === "blog"
@@ -203,12 +204,21 @@ export function buildWrites(input: { source: string; rows: ResolvedRow[]; today:
         ),
       );
       if (carrierId) {
-        if (store.read(carrierId)) {
-          report.conflicts.push(`carrier ${proposal.iata} already exists; kept it and did not point it at ${to}`);
-        } else if (writes.has(carrierId)) {
+        const carrier = store.read(carrierId);
+        if (writes.has(carrierId)) {
           report.conflicts.push(`carrier ${proposal.iata} is already proposed in this run for ${writes.get(carrierId)?.initial.state.program}; did not point it at ${to}`);
-        } else {
+        } else if (!carrier) {
           writes.set(carrierId, record("carrier", carrierId, { iata: proposal.iata, name: { en: proposal.carrierName ?? proposal.programName }, program: to }, [citeProposed(resolved)], today));
+        } else if (currentState(carrierId, carrier, today)?.program !== null) {
+          report.conflicts.push(`carrier ${proposal.iata} already exists; kept it and did not point it at ${to}`);
+        } else if (touchedByEvent(carrier, "program")) {
+          report.conflicts.push(`${carrierId}: program is unknown in an earlier state; fill it by hand`);
+        } else {
+          const filled = structuredClone(carrier);
+          filled.initial.state.program = to;
+          filled.initial.sources.push(citeProposed(resolved));
+          writes.set(carrierId, filled);
+          report.carriersFilled.push({ carrier: carrierId, program: to });
         }
       }
     }

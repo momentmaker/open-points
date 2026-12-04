@@ -123,12 +123,39 @@ test("two rows for one partner write one route and report a conflict", () => {
   assert.match(report.conflicts[0], /Aeroplan \(Canada\).*global\/programs\/aeroplan/);
 });
 
-test("a proposed carrier whose code already exists with no known program keeps the existing carrier", () => {
-  const existing: Timeline = { $schema: "x", id: "global/carriers/ba", initial: { effective: "2026-11-30", sources: [], state: { iata: "BA", name: { en: "British Airways" }, program: null } }, events: [] };
+test("a proposed carrier whose code already exists with no program keeps the existing carrier", () => {
+  const existing: Timeline = { $schema: "x", id: "global/carriers/ba", initial: { effective: "2026-11-30", sources: [], state: { iata: "BA", name: { en: "British Airways" }, program: "none" } }, events: [] };
   const proposal = { name: "Avios (Qatar)", kind: "airline" as const, slug: "avios-qatar", programName: "Avios", iata: "BA", carrierName: "British Airways" };
   const { writes, report } = buildWrites({ source: "us/programs/amex-mr", rows: [{ row: row("Avios (Qatar)"), to: "global/programs/avios-qatar", proposal, url: "https://x/partners", sourceKind: "official-page", cardRatios: [] }], today: TODAY, store: store([existing]) });
   assert.equal(writes.has("global/carriers/ba"), false);
   assert.match(report.conflicts[0], /BA.*already/);
+});
+
+const ita = { name: "ITA Airways Volare", kind: "airline" as const, slug: "ita-volare", programName: "Volare", iata: "AZ", carrierName: "ITA Airways" };
+const azSource = { url: "https://alliance.example/members", archive_url: null, type: "primary" as const, kind: "official-page", accessed: "2026-11-30", quote: "ITA Airways" };
+const unknownProgramCarrier = (): Timeline => ({ $schema: "x", id: "global/carriers/az", initial: { effective: "2026-11-30", sources: [azSource], state: { iata: "AZ", name: { en: "ITA Airways" }, program: null } }, events: [] });
+const itaRow = (): ResolvedRow => ({ row: row("ITA Airways Volare"), to: "global/programs/ita-volare", proposal: ita, url: "https://bank.example/partners", sourceKind: "official-page", cardRatios: [] });
+
+test("a carrier whose program is unknown gets the proposed program filled in", () => {
+  const { writes, report } = buildWrites({ source: "us/programs/amex-mr", rows: [itaRow()], today: TODAY, store: store([unknownProgramCarrier()]) });
+  assert.equal(writes.get("global/programs/ita-volare")?.initial.state.operator, "global/carriers/az");
+  const carrier = writes.get("global/carriers/az");
+  assert.equal(carrier?.initial.state.program, "global/programs/ita-volare");
+  assert.deepEqual(carrier?.events, []);
+  assert.deepEqual(carrier?.initial.sources, [azSource, { url: "https://bank.example/partners", archive_url: null, type: "secondary", kind: "official-page", accessed: TODAY, quote: null }]);
+  assert.deepEqual(report.carriersFilled, [{ carrier: "global/carriers/az", program: "global/programs/ita-volare" }]);
+  assert.deepEqual(report.conflicts, []);
+});
+
+test("a carrier whose program an event touches is reported, not filled", () => {
+  const carrier = unknownProgramCarrier();
+  carrier.initial.state.program = "none";
+  carrier.events.push({ key: "unknown", announced: null, effective: "2026-12-01", audience: "all", changes: [{ op: "set", path: "/program", from: "none", to: null }], sources: [], note: "n" });
+  const { writes, report } = buildWrites({ source: "us/programs/amex-mr", rows: [itaRow()], today: TODAY, store: store([carrier]) });
+  assert.equal(writes.has("global/carriers/az"), false);
+  assert.ok(writes.has("global/programs/ita-volare"));
+  assert.deepEqual(report.carriersFilled, []);
+  assert.deepEqual(report.conflicts, ["global/carriers/az: program is unknown in an earlier state; fill it by hand"]);
 });
 
 test("an unknown name whose proposal matches an existing program is reported and its alias recorded", () => {

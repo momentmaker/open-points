@@ -73,3 +73,20 @@ test("a route with a card-specific ratio on the shipped data passes validation",
   for (const timeline of writes.values()) writeTimeline(dataDir, timeline);
   assert.deepEqual(validate(dataDir), []);
 });
+
+test("a carrier given its program by a partner run passes validation", () => {
+  const dataDir = copyOfShippedData();
+  for (const id of ["global/programs/test-only-air-miles", "us/transfers/amex-mr/test-only-air-miles"]) rmSync(join(dataDir, `${id}.json`), { force: true });
+  writeTimeline(dataDir, {
+    $schema: `${SCHEMA_BASE}carrier.schema.json`,
+    id: "global/carriers/q0",
+    initial: { effective: "2026-01-01", sources: [{ url: "https://alliance.example/members", archive_url: null, type: "primary", kind: "official-page", accessed: "2026-01-01", quote: "Test Only Air" }], state: { iata: "Q0", name: { en: "Test Only Air" }, program: null } },
+    events: [],
+  });
+  const proposal = { name: "Test Only Air Miles", kind: "airline" as const, slug: "test-only-air-miles", programName: "Test Only Air Miles", iata: "Q0", carrierName: "Test Only Air" };
+  const row = { partner: "Test Only Air Miles", kind: "airline" as const, ratio_from: 1, ratio_to: 1, minimum: 1000, increment: 1000, fee: null, transfer_time: null, card_ratios: [], quote: "Test Only Air Miles 1:1" };
+  const { writes, report } = buildWrites({ source: "us/programs/amex-mr", rows: [{ row, to: "global/programs/test-only-air-miles", proposal, url: "https://x", sourceKind: "official-page", cardRatios: [] }], today: LONG_AFTER_ANY_RECORDED_DATE, store: diskStore(dataDir) });
+  assert.deepEqual(report.carriersFilled, [{ carrier: "global/carriers/q0", program: "global/programs/test-only-air-miles" }]);
+  for (const timeline of writes.values()) writeTimeline(dataDir, timeline);
+  assert.deepEqual(validate(dataDir), []);
+});
