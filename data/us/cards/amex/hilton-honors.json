@@ -1,0 +1,325 @@
+{
+  "$schema": "https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0/schema/v0/card.schema.json",
+  "id": "us/cards/amex/hilton-honors",
+  "events": [
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 100000,
+                    "program": "global/programs/hilton-honors",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 100000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 6,
+                "rewards": [
+                  {
+                    "points": 100000,
+                    "program": "global/programs/hilton-honors",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 200000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2023-12-05",
+        "not_before": "2021-05-28"
+      },
+      "key": "2023-12-offers-public",
+      "note": "First shown in the Wayback snapshot of 20220922183325; the snapshot of 20220817231001 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-04",
+          "archive_url": "https://web.archive.org/web/20220922183325/https://www.americanexpress.com/us/credit-cards/card/hilton-honors",
+          "kind": "official-page",
+          "quote": "Limited Time Offer Earn 100,000 Hilton Honors Bonus Points",
+          "type": "primary",
+          "url": "https://www.americanexpress.com/us/credit-cards/card/hilton-honors"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 6,
+                "rewards": [
+                  {
+                    "points": 100000,
+                    "program": "global/programs/hilton-honors",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 200000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 6,
+                "rewards": [
+                  {
+                    "points": 70000,
+                    "program": "global/programs/hilton-honors",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 200000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2025-07-11",
+        "not_before": "2024-12-15"
+      },
+      "key": "2025-07-offers-public",
+      "note": "First shown in the Wayback snapshot of 20250201010445; the snapshot of 20250118185143 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-04",
+          "archive_url": "https://web.archive.org/web/20250201010445/https://www.americanexpress.com/us/credit-cards/card/hilton-honors/",
+          "kind": "official-page",
+          "quote": "Earn 70,000 Hilton Honors Bonus Points + a Free Night Reward after you spend $2,000 in purchases on the Hilton Honors American Express Card in the first 6 months of Card Membership.",
+          "type": "primary",
+          "url": "https://www.americanexpress.com/us/credit-cards/card/hilton-honors/"
+        }
+      ]
+    }
+  ],
+  "initial": {
+    "effective": "2019-10-01",
+    "sources": [
+      {
+        "accessed": "2026-12-04",
+        "archive_url": "https://web.archive.org/web/20191001090436/https://www.americanexpress.com/us/credit-cards/card/hilton-honors/",
+        "kind": "official-page",
+        "quote": "Hilton Honors American Express ® Card",
+        "type": "primary",
+        "url": "https://www.americanexpress.com/us/credit-cards/card/hilton-honors/"
+      },
+      {
+        "accessed": "2026-12-04",
+        "archive_url": "https://web.archive.org/web/20191001090436/https://www.americanexpress.com/us/credit-cards/card/hilton-honors/",
+        "kind": "official-page",
+        "quote": "No Foreign Transaction Fees",
+        "type": "primary",
+        "url": "https://www.americanexpress.com/us/credit-cards/card/hilton-honors/"
+      },
+      {
+        "accessed": "2026-12-04",
+        "archive_url": "https://web.archive.org/web/20201014083241/https://www.americanexpress.com/us/credit-cards/card/hilton-honors/",
+        "kind": "official-page",
+        "quote": "Earn 100,000 Bonus Points after you spend $1,000 in purchases on the Hilton Honors American Express ® Card in the first 3 months of Card Membership.",
+        "type": "primary",
+        "url": "https://www.americanexpress.com/us/credit-cards/card/hilton-honors/"
+      },
+      {
+        "accessed": "2026-12-04",
+        "archive_url": "https://web.archive.org/web/20191001090436/https://www.americanexpress.com/us/credit-cards/card/hilton-honors/",
+        "kind": "official-page",
+        "quote": "Earn 5X Hilton Honors Bonus Points for each dollar of eligible purchases on your Card at U.S. restaurants and at U.S. supermarkets.",
+        "type": "primary",
+        "url": "https://www.americanexpress.com/us/credit-cards/card/hilton-honors/"
+      },
+      {
+        "accessed": "2026-12-04",
+        "archive_url": "https://web.archive.org/web/20191001090436/https://www.americanexpress.com/us/credit-cards/card/hilton-honors/",
+        "kind": "official-page",
+        "quote": "Earn 5X Hilton Honors Bonus Points for each dollar of eligible purchases on your Card at U.S. gas stations.",
+        "type": "primary",
+        "url": "https://www.americanexpress.com/us/credit-cards/card/hilton-honors/"
+      },
+      {
+        "accessed": "2026-12-04",
+        "archive_url": "https://web.archive.org/web/20191001090436/https://www.americanexpress.com/us/credit-cards/card/hilton-honors/",
+        "kind": "official-page",
+        "quote": "Earn 7X Hilton Honors Bonus Points for each dollar of eligible purchases charged on your Card directly with a hotel or resort within the Hilton portfolio.",
+        "type": "primary",
+        "url": "https://www.americanexpress.com/us/credit-cards/card/hilton-honors/"
+      },
+      {
+        "accessed": "2026-12-04",
+        "archive_url": "https://web.archive.org/web/20191001090436/https://www.americanexpress.com/us/credit-cards/card/hilton-honors/",
+        "kind": "official-page",
+        "quote": "Earn 3X Hilton Honors Bonus Points for all other eligible purchases on your Card.",
+        "type": "primary",
+        "url": "https://www.americanexpress.com/us/credit-cards/card/hilton-honors/"
+      }
+    ],
+    "state": {
+      "annual_fee": null,
+      "benefits": null,
+      "business": "none",
+      "credits": null,
+      "earn": {
+        "dining": {
+          "auto_top_category": false,
+          "cap": null,
+          "cap_group": null,
+          "category": "dining",
+          "channel": "any",
+          "label": "Earn 5x Points on Groceries & Dining",
+          "min_transaction": null,
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 5,
+          "rotating": false,
+          "rounding": null
+        },
+        "gas": {
+          "auto_top_category": false,
+          "cap": null,
+          "cap_group": null,
+          "category": "gas",
+          "channel": "any",
+          "label": "Earn 5x Points on Gas",
+          "min_transaction": null,
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 5,
+          "rotating": false,
+          "rounding": null
+        },
+        "groceries": {
+          "auto_top_category": false,
+          "cap": null,
+          "cap_group": null,
+          "category": "groceries",
+          "channel": "any",
+          "label": "Earn 5x Points on Groceries & Dining",
+          "min_transaction": null,
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 5,
+          "rotating": false,
+          "rounding": null
+        },
+        "hotels": {
+          "auto_top_category": false,
+          "cap": null,
+          "cap_group": null,
+          "category": "hotels",
+          "channel": "direct",
+          "label": "Earn 7x Points on Hilton Purchases",
+          "min_transaction": null,
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 7,
+          "rotating": false,
+          "rounding": null
+        },
+        "other": {
+          "auto_top_category": false,
+          "cap": null,
+          "cap_group": null,
+          "category": "other",
+          "channel": "any",
+          "label": "Earn 3x Points on Other Purchases",
+          "min_transaction": null,
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 3,
+          "rotating": false,
+          "rounding": null
+        }
+      },
+      "family": "hilton",
+      "fx_fee_bps": 0,
+      "issuer": "us/issuers/amex",
+      "links": {
+        "official": "https://www.americanexpress.com/us/credit-cards/card/hilton-honors/",
+        "terms": null
+      },
+      "name": {
+        "en": "Hilton Honors American Express Card"
+      },
+      "network": "amex",
+      "offers": {
+        "public": {
+          "eligibility_text": null,
+          "tiers": [
+            {
+              "months": 3,
+              "rewards": [
+                {
+                  "points": 100000,
+                  "program": "global/programs/hilton-honors",
+                  "type": "points"
+                }
+              ],
+              "spend": {
+                "amount": 100000,
+                "currency": "USD"
+              }
+            }
+          ],
+          "via": null
+        }
+      },
+      "predecessor": null,
+      "program": "global/programs/hilton-honors",
+      "requires_local_credit_history": null,
+      "segment": "personal",
+      "status": "active"
+    }
+  }
+}
