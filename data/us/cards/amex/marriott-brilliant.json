@@ -1,0 +1,487 @@
+{
+  "$schema": "https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0/schema/v0/card.schema.json",
+  "id": "us/cards/amex/marriott-brilliant",
+  "events": [
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 100000,
+                    "program": "global/programs/marriott-bonvoy",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 500000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 75000,
+                    "program": "global/programs/marriott-bonvoy",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 300000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2025-05-25",
+        "not_before": "2019-03-21"
+      },
+      "key": "2025-05-offers-public",
+      "note": "First shown in the Wayback snapshot of 20190628113237; the snapshot of 20190406023511 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-04",
+          "archive_url": "https://web.archive.org/web/20190628113237/https://www.americanexpress.com/us/credit-cards/card/marriott-bonvoy-brilliant/",
+          "kind": "official-page",
+          "quote": "EARN 75,000 BONUS MARRIOTT BONVOY POINTS after you use your new Card to make $3,000 in purchases within the first 3 months.",
+          "type": "primary",
+          "url": "https://www.americanexpress.com/us/credit-cards/card/marriott-bonvoy-brilliant/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "amount": 45000,
+            "currency": "USD",
+            "first_year_waived": false,
+            "tax_included": null,
+            "waiver_condition": null
+          },
+          "op": "set",
+          "path": "/annual_fee",
+          "to": {
+            "amount": 65000,
+            "currency": "USD",
+            "first_year_waived": false,
+            "tax_included": null,
+            "waiver_condition": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2025-05-25",
+        "not_before": "2021-05-13"
+      },
+      "key": "2025-05-annual-fee",
+      "note": "First shown in the Wayback snapshot of 20220826043753; the snapshot of 20220707032537 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-04",
+          "archive_url": "https://web.archive.org/web/20220826043753/https://www.americanexpress.com/us/credit-cards/card/marriott-bonvoy-brilliant/",
+          "kind": "official-page",
+          "quote": "Annual Fee: $650",
+          "type": "primary",
+          "url": "https://www.americanexpress.com/us/credit-cards/card/marriott-bonvoy-brilliant/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 75000,
+                    "program": "global/programs/marriott-bonvoy",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 300000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 6,
+                "rewards": [
+                  {
+                    "points": 95000,
+                    "program": "global/programs/marriott-bonvoy",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 600000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2025-05-25",
+        "not_before": "2021-05-13"
+      },
+      "key": "2025-05-offers-public-2",
+      "note": "First shown in the Wayback snapshot of 20220826043753; the snapshot of 20220707032537 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-04",
+          "archive_url": "https://web.archive.org/web/20220826043753/https://www.americanexpress.com/us/credit-cards/card/marriott-bonvoy-brilliant/",
+          "kind": "official-page",
+          "quote": "Earn 95,000 Marriott Bonvoy ® Bonus Points after you use your new Card to make $6,000 in purchases within the first 6 months of Card Membership.",
+          "type": "primary",
+          "url": "https://www.americanexpress.com/us/credit-cards/card/marriott-bonvoy-brilliant/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 6,
+                "rewards": [
+                  {
+                    "points": 95000,
+                    "program": "global/programs/marriott-bonvoy",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 600000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 6,
+                "rewards": [
+                  {
+                    "points": 100000,
+                    "program": "global/programs/marriott-bonvoy",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 600000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2025-07-25",
+        "not_before": "2025-01-13"
+      },
+      "key": "2025-07-offers-public",
+      "note": "First shown in the Wayback snapshot of 20250721082310; the snapshot of 20250304093904 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-04",
+          "archive_url": "https://web.archive.org/web/20250721082310/https://www.americanexpress.com/us/credit-cards/card/marriott-bonvoy-brilliant/",
+          "kind": "official-page",
+          "quote": "Earn 100,000 Marriott Bonvoy ® bonus points",
+          "type": "primary",
+          "url": "https://www.americanexpress.com/us/credit-cards/card/marriott-bonvoy-brilliant/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 6,
+                "rewards": [
+                  {
+                    "points": 100000,
+                    "program": "global/programs/marriott-bonvoy",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 600000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 6,
+                "rewards": [
+                  {
+                    "points": 150000,
+                    "program": "global/programs/marriott-bonvoy",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 800000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2026-06-08",
+        "not_before": "2025-05-25"
+      },
+      "key": "2026-06-offers-public",
+      "note": "First shown in the Wayback snapshot of 20260215214317; the snapshot of 20260130033627 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-04",
+          "archive_url": "https://web.archive.org/web/20260215214317/https://www.americanexpress.com/us/credit-cards/card/marriott-bonvoy-brilliant/",
+          "kind": "official-page",
+          "quote": "Earn Up To 150,000 Marriott Bonvoy ® Bonus Points",
+          "type": "primary",
+          "url": "https://www.americanexpress.com/us/credit-cards/card/marriott-bonvoy-brilliant/"
+        }
+      ]
+    }
+  ],
+  "initial": {
+    "effective": "2019-02-26",
+    "sources": [
+      {
+        "accessed": "2026-12-04",
+        "archive_url": "https://web.archive.org/web/20190226135533/https://www.americanexpress.com/us/credit-cards/card/marriott-bonvoy-brilliant",
+        "kind": "official-page",
+        "quote": "Marriott Bonvoy Brilliant™ American Express® Card",
+        "type": "primary",
+        "url": "https://www.americanexpress.com/us/credit-cards/card/marriott-bonvoy-brilliant"
+      },
+      {
+        "accessed": "2026-12-04",
+        "archive_url": "https://web.archive.org/web/20190226135533/https://www.americanexpress.com/us/credit-cards/card/marriott-bonvoy-brilliant",
+        "kind": "official-page",
+        "quote": "$ 450",
+        "type": "primary",
+        "url": "https://www.americanexpress.com/us/credit-cards/card/marriott-bonvoy-brilliant"
+      },
+      {
+        "accessed": "2026-12-04",
+        "archive_url": "https://web.archive.org/web/20200209042310/https://www.americanexpress.com/us/credit-cards/card/marriott-bonvoy-brilliant/",
+        "kind": "official-page",
+        "quote": "NO FOREIGN TRANSACTION FEES¤",
+        "type": "primary",
+        "url": "https://www.americanexpress.com/us/credit-cards/card/marriott-bonvoy-brilliant/"
+      },
+      {
+        "accessed": "2026-12-04",
+        "archive_url": "https://web.archive.org/web/20190226135533/https://www.americanexpress.com/us/credit-cards/card/marriott-bonvoy-brilliant",
+        "kind": "official-page",
+        "quote": "EARN 100,000 BONUS MARRIOTT BONVOY POINTS",
+        "type": "primary",
+        "url": "https://www.americanexpress.com/us/credit-cards/card/marriott-bonvoy-brilliant"
+      },
+      {
+        "accessed": "2026-12-04",
+        "archive_url": "https://web.archive.org/web/20190226135533/https://www.americanexpress.com/us/credit-cards/card/marriott-bonvoy-brilliant",
+        "kind": "official-page",
+        "quote": "EARN 3X MARRIOTT BONVOY POINTS",
+        "type": "primary",
+        "url": "https://www.americanexpress.com/us/credit-cards/card/marriott-bonvoy-brilliant"
+      },
+      {
+        "accessed": "2026-12-04",
+        "archive_url": "https://web.archive.org/web/20190226135533/https://www.americanexpress.com/us/credit-cards/card/marriott-bonvoy-brilliant",
+        "kind": "official-page",
+        "quote": "EARN 6X MARRIOTT BONVOY POINTS",
+        "type": "primary",
+        "url": "https://www.americanexpress.com/us/credit-cards/card/marriott-bonvoy-brilliant"
+      },
+      {
+        "accessed": "2026-12-04",
+        "archive_url": "https://web.archive.org/web/20190226135533/https://www.americanexpress.com/us/credit-cards/card/marriott-bonvoy-brilliant",
+        "kind": "official-page",
+        "quote": "EARN 2X MARRIOTT BONVOY POINTS",
+        "type": "primary",
+        "url": "https://www.americanexpress.com/us/credit-cards/card/marriott-bonvoy-brilliant"
+      }
+    ],
+    "state": {
+      "annual_fee": {
+        "amount": 45000,
+        "currency": "USD",
+        "first_year_waived": false,
+        "tax_included": null,
+        "waiver_condition": null
+      },
+      "benefits": null,
+      "business": "none",
+      "credits": null,
+      "earn": {
+        "dining": {
+          "auto_top_category": false,
+          "cap": null,
+          "cap_group": null,
+          "category": "dining",
+          "channel": "any",
+          "label": "EARN 3X MARRIOTT BONVOY POINTS at U.S. restaurants",
+          "min_transaction": null,
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 3,
+          "rotating": false,
+          "rounding": null
+        },
+        "flights": {
+          "auto_top_category": false,
+          "cap": null,
+          "cap_group": null,
+          "category": "flights",
+          "channel": "direct",
+          "label": "EARN 3X MARRIOTT BONVOY POINTS on flights booked directly with airlines",
+          "min_transaction": null,
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 3,
+          "rotating": false,
+          "rounding": null
+        },
+        "hotels": {
+          "auto_top_category": false,
+          "cap": null,
+          "cap_group": null,
+          "category": "hotels",
+          "channel": "any",
+          "label": "EARN 6X MARRIOTT BONVOY POINTS on eligible purchases at participating Marriott Bonvoy hotels",
+          "min_transaction": null,
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 6,
+          "rotating": false,
+          "rounding": null
+        },
+        "other": {
+          "auto_top_category": false,
+          "cap": null,
+          "cap_group": null,
+          "category": "other",
+          "channel": "any",
+          "label": "EARN 2X MARRIOTT BONVOY POINTS on all other eligible purchases",
+          "min_transaction": null,
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 2,
+          "rotating": false,
+          "rounding": null
+        }
+      },
+      "family": "marriott",
+      "fx_fee_bps": 0,
+      "issuer": "us/issuers/amex",
+      "links": {
+        "official": "https://www.americanexpress.com/us/credit-cards/card/marriott-bonvoy-brilliant/",
+        "terms": null
+      },
+      "name": {
+        "en": "Marriott Bonvoy Brilliant® American Express® Card"
+      },
+      "network": "amex",
+      "offers": {
+        "public": {
+          "eligibility_text": null,
+          "tiers": [
+            {
+              "months": 3,
+              "rewards": [
+                {
+                  "points": 100000,
+                  "program": "global/programs/marriott-bonvoy",
+                  "type": "points"
+                }
+              ],
+              "spend": {
+                "amount": 500000,
+                "currency": "USD"
+              }
+            }
+          ],
+          "via": null
+        }
+      },
+      "predecessor": null,
+      "program": "global/programs/marriott-bonvoy",
+      "requires_local_credit_history": null,
+      "segment": "personal",
+      "status": "active"
+    }
+  }
+}
