@@ -177,10 +177,7 @@
           }
         }
       ],
-      "effective": {
-        "not_after": "2024-05-20",
-        "not_before": "2024-01-18"
-      },
+      "effective": "2024-05-16",
       "key": "2024-05-offers-public",
       "note": "First shown in the Wayback snapshot of 20240520162237; the snapshot of 20240118180824 still showed the previous value.",
       "sources": [
@@ -191,6 +188,14 @@
           "quote": "140,000 Bonus Points After You Spend $4,000 On Purchases In The First 3 Months From Account Opening",
           "type": "primary",
           "url": "https://creditcards.chase.com/business-credit-cards/IHG/business-premier"
+        },
+        {
+          "accessed": "2026-12-04",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://www.uscreditcardguide.com/chase-ihg-premier-business-credit-card/"
         }
       ]
     },
@@ -243,10 +248,7 @@
           }
         }
       ],
-      "effective": {
-        "not_after": "2025-03-27",
-        "not_before": "2024-10-06"
-      },
+      "effective": "2025-03-20",
       "key": "2025-03-offers-public",
       "note": "First shown in the Wayback snapshot of 20250327155034; the snapshot of 20241006111505 still showed the previous value.",
       "sources": [
@@ -257,6 +259,14 @@
           "quote": "Plus, earn 60,000 Bonus Points after spending a total of $9,000 in the first 6 months from account opening for a total of 200,000 Bonus Points",
           "type": "primary",
           "url": "https://creditcards.chase.com/business-credit-cards/IHG/business-premier"
+        },
+        {
+          "accessed": "2026-12-04",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://www.uscreditcardguide.com/chase-ihg-premier-business-credit-card/"
         }
       ]
     },
@@ -299,6 +309,90 @@
           "quote": "Earn 5X points on travel, dining, select business purchases, and at gas stations.",
           "type": "primary",
           "url": "https://creditcards.chase.com/business-credit-cards/IHG/business-premier"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "op": "add",
+          "path": "/earn/advertising",
+          "to": {
+            "auto_top_category": false,
+            "cap": null,
+            "cap_group": null,
+            "category": "advertising",
+            "channel": "any",
+            "label": "5X points on select advertising",
+            "min_transaction": null,
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 5,
+            "rotating": false,
+            "rounding": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2026-08-25",
+        "not_before": "2026-07-15"
+      },
+      "key": "2026-08-earn-advertising",
+      "note": "First shown in the Wayback snapshot of 20260825055029; the snapshot of 20260715152922 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-04",
+          "archive_url": "https://web.archive.org/web/20260825055029/https://creditcards.chase.com/business-credit-cards/IHG/business-premier",
+          "kind": "official-page",
+          "quote": "You’ll earn 5 points for each $1 spent on purchases in the following rewards categories: travel (excluding purchases made at hotels participating in IHG One Rewards that qualify for 10 points as",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/business-credit-cards/IHG/business-premier"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "auto_top_category": false,
+            "cap": null,
+            "cap_group": null,
+            "category": "travel",
+            "channel": "any",
+            "label": "5X points on travel",
+            "min_transaction": null,
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 5,
+            "rotating": false,
+            "rounding": null
+          },
+          "op": "remove",
+          "path": "/earn/travel"
+        }
+      ],
+      "effective": {
+        "not_after": "2026-10-04",
+        "not_before": "2026-09-13"
+      },
+      "key": "2026-10-earn-travel",
+      "note": "First shown in the Wayback snapshot of 20261004022404; the snapshot of 20260913002423 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-04",
+          "archive_url": "https://web.archive.org/web/20261004022404/https://creditcards.chase.com/business-credit-cards/IHG/business",
+          "kind": "official-page",
+          "quote": null,
+          "type": "primary",
+          "url": "https://creditcards.chase.com/business-credit-cards/IHG/business"
         }
       ]
     },
@@ -351,10 +445,7 @@
           }
         }
       ],
-      "effective": {
-        "not_after": "2026-10-04",
-        "not_before": "2026-04-02"
-      },
+      "effective": "2026-10-01",
       "key": "2026-10-offers-public",
       "note": "First shown in the Wayback snapshot of 20261004022404; the snapshot of 20260402120920 still showed the previous value.",
       "sources": [
@@ -365,130 +456,14 @@
           "quote": "New Cardmember Bonus – 190,000 Points: To qualify, you must make $5,000 in purchases during the first 3 months from account opening.",
           "type": "primary",
           "url": "https://creditcards.chase.com/business-credit-cards/IHG/business"
-        }
-      ]
-    },
-    {
-      "announced": null,
-      "audience": "new",
-      "changes": [
-        {
-          "op": "add",
-          "path": "/earn/advertising",
-          "to": {
-            "auto_top_category": false,
-            "cap": null,
-            "cap_group": null,
-            "category": "advertising",
-            "channel": "any",
-            "label": "5X points on select advertising",
-            "min_transaction": null,
-            "per": {
-              "amount": 100,
-              "currency": "USD"
-            },
-            "points": 5,
-            "rotating": false,
-            "rounding": null
-          }
-        }
-      ],
-      "effective": {
-        "not_after": "2026-08-25",
-        "not_before": "2026-07-15"
-      },
-      "key": "2026-08-earn-advertising",
-      "note": "First shown in the Wayback snapshot of 20260825055029; the snapshot of 20260715152922 still showed the previous value.",
-      "sources": [
+        },
         {
           "accessed": "2026-12-04",
-          "archive_url": "https://web.archive.org/web/20260825055029/https://creditcards.chase.com/business-credit-cards/IHG/business-premier",
-          "kind": "official-page",
-          "quote": "You’ll earn 5 points for each $1 spent on purchases in the following rewards categories: travel (excluding purchases made at hotels participating in IHG One Rewards that qualify for 10 points as",
+          "archive_url": null,
+          "kind": "press-release",
+          "quote": "New IHG One Rewards Business Credit Cardmembers can earn 190,000 bonus points",
           "type": "primary",
-          "url": "https://creditcards.chase.com/business-credit-cards/IHG/business-premier"
-        }
-      ]
-    },
-    {
-      "announced": null,
-      "audience": "new",
-      "changes": [
-        {
-          "from": {
-            "amount": 9900,
-            "currency": "USD",
-            "first_year_waived": false,
-            "tax_included": null,
-            "waiver_condition": null
-          },
-          "op": "set",
-          "path": "/annual_fee",
-          "to": {
-            "amount": 20000,
-            "currency": "USD",
-            "first_year_waived": false,
-            "tax_included": null,
-            "waiver_condition": null
-          }
-        }
-      ],
-      "effective": {
-        "not_after": "2026-10-04",
-        "not_before": "2026-09-13"
-      },
-      "key": "2026-10-annual-fee",
-      "note": "First shown in the Wayback snapshot of 20261004022404; the snapshot of 20260913002423 still showed the previous value.",
-      "sources": [
-        {
-          "accessed": "2026-12-04",
-          "archive_url": "https://web.archive.org/web/20261004022404/https://creditcards.chase.com/business-credit-cards/IHG/business",
-          "kind": "official-page",
-          "quote": "$200",
-          "type": "primary",
-          "url": "https://creditcards.chase.com/business-credit-cards/IHG/business"
-        }
-      ]
-    },
-    {
-      "announced": null,
-      "audience": "new",
-      "changes": [
-        {
-          "op": "add",
-          "path": "/earn/car-rentals",
-          "to": {
-            "auto_top_category": false,
-            "cap": null,
-            "cap_group": null,
-            "category": "car-rentals",
-            "channel": "any",
-            "label": "5X points on car rentals",
-            "min_transaction": null,
-            "per": {
-              "amount": 100,
-              "currency": "USD"
-            },
-            "points": 5,
-            "rotating": false,
-            "rounding": null
-          }
-        }
-      ],
-      "effective": {
-        "not_after": "2026-10-04",
-        "not_before": "2026-09-13"
-      },
-      "key": "2026-10-earn-car-rentals",
-      "note": "First shown in the Wayback snapshot of 20261004022404; the snapshot of 20260913002423 still showed the previous value.",
-      "sources": [
-        {
-          "accessed": "2026-12-04",
-          "archive_url": "https://web.archive.org/web/20261004022404/https://creditcards.chase.com/business-credit-cards/IHG/business",
-          "kind": "official-page",
-          "quote": "Earn 5X points on flights booked directly, car rentals, dining, select advertising and at gas stations.",
-          "type": "primary",
-          "url": "https://creditcards.chase.com/business-credit-cards/IHG/business"
+          "url": "https://www.ihgplc.com/en/news-and-media/news-releases/2026/chase-introduces-new-ihg-one-rewards-premier-select-credit-card-and-portfolio"
         }
       ]
     },
@@ -517,10 +492,7 @@
           }
         }
       ],
-      "effective": {
-        "not_after": "2026-10-04",
-        "not_before": "2026-09-13"
-      },
+      "effective": "2026-10-01",
       "key": "2026-10-earn-flights",
       "note": "First shown in the Wayback snapshot of 20261004022404; the snapshot of 20260913002423 still showed the previous value.",
       "sources": [
@@ -531,6 +503,61 @@
           "quote": "Earn 5X points on flights booked directly, car rentals, dining, select advertising and at gas stations.",
           "type": "primary",
           "url": "https://creditcards.chase.com/business-credit-cards/IHG/business"
+        },
+        {
+          "accessed": "2026-12-04",
+          "archive_url": null,
+          "kind": "press-release",
+          "quote": "UPDATED: 5X points on flights booked directly and car rental agencies, plus dining, gas stations and select advertising",
+          "type": "primary",
+          "url": "https://www.ihgplc.com/en/news-and-media/news-releases/2026/chase-introduces-new-ihg-one-rewards-premier-select-credit-card-and-portfolio"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "op": "add",
+          "path": "/earn/car-rentals",
+          "to": {
+            "auto_top_category": false,
+            "cap": null,
+            "cap_group": null,
+            "category": "car-rentals",
+            "channel": "any",
+            "label": "5X points on car rentals",
+            "min_transaction": null,
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 5,
+            "rotating": false,
+            "rounding": null
+          }
+        }
+      ],
+      "effective": "2026-10-01",
+      "key": "2026-10-earn-car-rentals",
+      "note": "First shown in the Wayback snapshot of 20261004022404; the snapshot of 20260913002423 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-04",
+          "archive_url": "https://web.archive.org/web/20261004022404/https://creditcards.chase.com/business-credit-cards/IHG/business",
+          "kind": "official-page",
+          "quote": "Earn 5X points on flights booked directly, car rentals, dining, select advertising and at gas stations.",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/business-credit-cards/IHG/business"
+        },
+        {
+          "accessed": "2026-12-04",
+          "archive_url": null,
+          "kind": "press-release",
+          "quote": "UPDATED: 5X points on flights booked directly and car rental agencies, plus dining, gas stations and select advertising",
+          "type": "primary",
+          "url": "https://www.ihgplc.com/en/news-and-media/news-releases/2026/chase-introduces-new-ihg-one-rewards-premier-select-credit-card-and-portfolio"
         }
       ]
     },
@@ -540,39 +567,42 @@
       "changes": [
         {
           "from": {
-            "auto_top_category": false,
-            "cap": null,
-            "cap_group": null,
-            "category": "travel",
-            "channel": "any",
-            "label": "5X points on travel",
-            "min_transaction": null,
-            "per": {
-              "amount": 100,
-              "currency": "USD"
-            },
-            "points": 5,
-            "rotating": false,
-            "rounding": null
+            "amount": 9900,
+            "currency": "USD",
+            "first_year_waived": false,
+            "tax_included": null,
+            "waiver_condition": null
           },
-          "op": "remove",
-          "path": "/earn/travel"
+          "op": "set",
+          "path": "/annual_fee",
+          "to": {
+            "amount": 20000,
+            "currency": "USD",
+            "first_year_waived": false,
+            "tax_included": null,
+            "waiver_condition": null
+          }
         }
       ],
-      "effective": {
-        "not_after": "2026-10-04",
-        "not_before": "2026-09-13"
-      },
-      "key": "2026-10-earn-travel",
+      "effective": "2026-10-01",
+      "key": "2026-10-annual-fee",
       "note": "First shown in the Wayback snapshot of 20261004022404; the snapshot of 20260913002423 still showed the previous value.",
       "sources": [
         {
           "accessed": "2026-12-04",
           "archive_url": "https://web.archive.org/web/20261004022404/https://creditcards.chase.com/business-credit-cards/IHG/business",
           "kind": "official-page",
-          "quote": null,
+          "quote": "$200",
           "type": "primary",
           "url": "https://creditcards.chase.com/business-credit-cards/IHG/business"
+        },
+        {
+          "accessed": "2026-12-04",
+          "archive_url": null,
+          "kind": "press-release",
+          "quote": "the IHG One Rewards Business Credit Card ($200 Annual Fee) is built for business owners",
+          "type": "primary",
+          "url": "https://www.ihgplc.com/en/news-and-media/news-releases/2026/chase-introduces-new-ihg-one-rewards-premier-select-credit-card-and-portfolio"
         }
       ]
     }
