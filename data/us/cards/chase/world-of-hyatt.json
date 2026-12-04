@@ -1,0 +1,349 @@
+{
+  "$schema": "https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0/schema/v0/card.schema.json",
+  "id": "us/cards/chase/world-of-hyatt",
+  "events": [
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 6,
+                "rewards": [
+                  {
+                    "points": 50000,
+                    "program": "global/programs/world-of-hyatt",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 600000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 30000,
+                    "program": "global/programs/world-of-hyatt",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 300000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2021-02-04",
+        "not_before": "2020-12-02"
+      },
+      "key": "2021-02-offers-public",
+      "note": "First shown in the Wayback snapshot of 20210204144222; the snapshot of 20201202232029 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-04",
+          "archive_url": "https://web.archive.org/web/20210204144222/https://creditcards.chase.com/travel-credit-cards/world-of-hyatt-credit-card",
+          "kind": "official-page",
+          "quote": "30,000 Bonus Points after you spend $3,000 on purchases in your first 3 months from your account opening.",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/travel-credit-cards/world-of-hyatt-credit-card"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "auto_top_category": false,
+            "cap": null,
+            "cap_group": null,
+            "category": "flights",
+            "channel": "direct",
+            "label": "2 Bonus Points per $1 on airline tickets purchased directly from the airline",
+            "min_transaction": null,
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 2,
+            "rotating": false,
+            "rounding": null
+          },
+          "op": "remove",
+          "path": "/earn/flights"
+        }
+      ],
+      "effective": {
+        "not_after": "2026-09-07",
+        "not_before": "2026-08-16"
+      },
+      "key": "2026-09-earn-flights",
+      "note": "First shown in the Wayback snapshot of 20260907151642; the snapshot of 20260816173540 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-04",
+          "archive_url": "https://web.archive.org/web/20260907151642/https://creditcards.chase.com/travel-credit-cards/world-of-hyatt-credit-card",
+          "kind": "official-page",
+          "quote": null,
+          "type": "primary",
+          "url": "https://creditcards.chase.com/travel-credit-cards/world-of-hyatt-credit-card"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "auto_top_category": false,
+            "cap": null,
+            "cap_group": null,
+            "category": "transit",
+            "channel": "any",
+            "label": "2 Bonus Points per $1 on local transit and commuting",
+            "min_transaction": null,
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 2,
+            "rotating": false,
+            "rounding": null
+          },
+          "op": "remove",
+          "path": "/earn/transit"
+        }
+      ],
+      "effective": {
+        "not_after": "2026-09-07",
+        "not_before": "2026-08-16"
+      },
+      "key": "2026-09-earn-transit",
+      "note": "First shown in the Wayback snapshot of 20260907151642; the snapshot of 20260816173540 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-04",
+          "archive_url": "https://web.archive.org/web/20260907151642/https://creditcards.chase.com/travel-credit-cards/world-of-hyatt-credit-card",
+          "kind": "official-page",
+          "quote": null,
+          "type": "primary",
+          "url": "https://creditcards.chase.com/travel-credit-cards/world-of-hyatt-credit-card"
+        }
+      ]
+    }
+  ],
+  "initial": {
+    "effective": "2018-09-28",
+    "sources": [
+      {
+        "accessed": "2026-12-04",
+        "archive_url": "https://web.archive.org/web/20180928154631/https://creditcards.chase.com/travel-credit-cards/world-of-hyatt-credit-card",
+        "kind": "official-page",
+        "quote": "Get complimentary Visa Signature ® Concierge Service 24 hours a day.",
+        "type": "primary",
+        "url": "https://creditcards.chase.com/travel-credit-cards/world-of-hyatt-credit-card"
+      },
+      {
+        "accessed": "2026-12-04",
+        "archive_url": "https://web.archive.org/web/20180928154631/https://creditcards.chase.com/travel-credit-cards/world-of-hyatt-credit-card",
+        "kind": "official-page",
+        "quote": "$95",
+        "type": "primary",
+        "url": "https://creditcards.chase.com/travel-credit-cards/world-of-hyatt-credit-card"
+      },
+      {
+        "accessed": "2026-12-04",
+        "archive_url": "https://web.archive.org/web/20180928154631/https://creditcards.chase.com/travel-credit-cards/world-of-hyatt-credit-card",
+        "kind": "official-page",
+        "quote": "You will pay no foreign transaction fees when you use your card for purchases made outside the United States.",
+        "type": "primary",
+        "url": "https://creditcards.chase.com/travel-credit-cards/world-of-hyatt-credit-card"
+      },
+      {
+        "accessed": "2026-12-04",
+        "archive_url": "https://web.archive.org/web/20190714202506/https://creditcards.chase.com/travel-credit-cards/world-of-hyatt-credit-card",
+        "kind": "official-page",
+        "quote": "You will qualify for 25,000 Bonus Points if you make a total of $6,000 in Purchases within 6 months of account opening (for a possible total of 50,000 Bonus Points).",
+        "type": "primary",
+        "url": "https://creditcards.chase.com/travel-credit-cards/world-of-hyatt-credit-card"
+      },
+      {
+        "accessed": "2026-12-04",
+        "archive_url": "https://web.archive.org/web/20180928154631/https://creditcards.chase.com/travel-credit-cards/world-of-hyatt-credit-card",
+        "kind": "official-page",
+        "quote": "2 Bonus Points per $1 spent at restaurants, on airline tickets purchased directly from the airline, local transit and commuting as well as fitness club and gym memberships.",
+        "type": "primary",
+        "url": "https://creditcards.chase.com/travel-credit-cards/world-of-hyatt-credit-card"
+      },
+      {
+        "accessed": "2026-12-04",
+        "archive_url": "https://web.archive.org/web/20180928154631/https://creditcards.chase.com/travel-credit-cards/world-of-hyatt-credit-card",
+        "kind": "official-page",
+        "quote": "4 Bonus Points per $1 spent on purchases at all Hyatt hotels.",
+        "type": "primary",
+        "url": "https://creditcards.chase.com/travel-credit-cards/world-of-hyatt-credit-card"
+      },
+      {
+        "accessed": "2026-12-04",
+        "archive_url": "https://web.archive.org/web/20180928154631/https://creditcards.chase.com/travel-credit-cards/world-of-hyatt-credit-card",
+        "kind": "official-page",
+        "quote": "1 Bonus Point per $1 spent on purchases anywhere else you use your card.",
+        "type": "primary",
+        "url": "https://creditcards.chase.com/travel-credit-cards/world-of-hyatt-credit-card"
+      }
+    ],
+    "state": {
+      "annual_fee": {
+        "amount": 9500,
+        "currency": "USD",
+        "first_year_waived": false,
+        "tax_included": null,
+        "waiver_condition": null
+      },
+      "benefits": null,
+      "business": "none",
+      "credits": null,
+      "earn": {
+        "dining": {
+          "auto_top_category": false,
+          "cap": null,
+          "cap_group": null,
+          "category": "dining",
+          "channel": "any",
+          "label": "2 Bonus Points per $1 spent at restaurants",
+          "min_transaction": null,
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 2,
+          "rotating": false,
+          "rounding": null
+        },
+        "flights": {
+          "auto_top_category": false,
+          "cap": null,
+          "cap_group": null,
+          "category": "flights",
+          "channel": "direct",
+          "label": "2 Bonus Points per $1 on airline tickets purchased directly from the airline",
+          "min_transaction": null,
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 2,
+          "rotating": false,
+          "rounding": null
+        },
+        "hotels": {
+          "auto_top_category": false,
+          "cap": null,
+          "cap_group": null,
+          "category": "hotels",
+          "channel": "direct",
+          "label": "4 Bonus Points per $1 spent on purchases at all Hyatt hotels",
+          "min_transaction": null,
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 4,
+          "rotating": false,
+          "rounding": null
+        },
+        "other": {
+          "auto_top_category": false,
+          "cap": null,
+          "cap_group": null,
+          "category": "other",
+          "channel": "any",
+          "label": "1 Bonus Point per $1 spent on purchases anywhere else",
+          "min_transaction": null,
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 1,
+          "rotating": false,
+          "rounding": null
+        },
+        "transit": {
+          "auto_top_category": false,
+          "cap": null,
+          "cap_group": null,
+          "category": "transit",
+          "channel": "any",
+          "label": "2 Bonus Points per $1 on local transit and commuting",
+          "min_transaction": null,
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 2,
+          "rotating": false,
+          "rounding": null
+        }
+      },
+      "family": "hyatt",
+      "fx_fee_bps": 0,
+      "issuer": "us/issuers/chase",
+      "links": {
+        "official": "https://creditcards.chase.com/travel-credit-cards/world-of-hyatt-credit-card",
+        "terms": null
+      },
+      "name": {
+        "en": "World of Hyatt Credit Card"
+      },
+      "network": "visa",
+      "offers": {
+        "public": {
+          "eligibility_text": null,
+          "tiers": [
+            {
+              "months": 6,
+              "rewards": [
+                {
+                  "points": 50000,
+                  "program": "global/programs/world-of-hyatt",
+                  "type": "points"
+                }
+              ],
+              "spend": {
+                "amount": 600000,
+                "currency": "USD"
+              }
+            }
+          ],
+          "via": null
+        }
+      },
+      "predecessor": null,
+      "program": "global/programs/world-of-hyatt",
+      "requires_local_credit_history": null,
+      "segment": "personal",
+      "status": "active"
+    }
+  }
+}
