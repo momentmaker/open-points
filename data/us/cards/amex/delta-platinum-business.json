@@ -8,46 +8,6 @@
       "changes": [
         {
           "from": {
-            "amount": 19500,
-            "currency": "USD",
-            "first_year_waived": false,
-            "tax_included": null,
-            "waiver_condition": null
-          },
-          "op": "set",
-          "path": "/annual_fee",
-          "to": {
-            "amount": 35000,
-            "currency": "USD",
-            "first_year_waived": false,
-            "tax_included": null,
-            "waiver_condition": null
-          }
-        }
-      ],
-      "effective": {
-        "not_after": "2025-09-20",
-        "not_before": "2019-10-01"
-      },
-      "key": "2025-09-annual-fee",
-      "note": "First shown in the Wayback snapshot of 20250106024850; the snapshot of 20191001090542 still showed the previous value.",
-      "sources": [
-        {
-          "accessed": "2026-12-05",
-          "archive_url": "https://web.archive.org/web/20250106024850/https://www.americanexpress.com/en-us/business/credit-cards/delta-skymiles-platinum/",
-          "kind": "official-page",
-          "quote": "Annual Fee: $350 ¤",
-          "type": "primary",
-          "url": "https://www.americanexpress.com/en-us/business/credit-cards/delta-skymiles-platinum/"
-        }
-      ]
-    },
-    {
-      "announced": null,
-      "audience": "new",
-      "changes": [
-        {
-          "from": {
             "auto_top_category": false,
             "cap": null,
             "cap_group": null,
@@ -81,6 +41,125 @@
           "quote": null,
           "type": "primary",
           "url": "https://www.americanexpress.com/en-us/business/credit-cards/delta-skymiles-platinum/"
+        }
+      ]
+    },
+    {
+      "announced": "2020-01-29",
+      "audience": "all",
+      "changes": [
+        {
+          "from": {
+            "amount": 19500,
+            "currency": "USD",
+            "first_year_waived": false,
+            "tax_included": null,
+            "waiver_condition": null
+          },
+          "op": "set",
+          "path": "/annual_fee",
+          "to": {
+            "amount": 25000,
+            "currency": "USD",
+            "first_year_waived": false,
+            "tax_included": null,
+            "waiver_condition": null
+          }
+        }
+      ],
+      "effective": "2020-01-30",
+      "key": "2020-01-annual-fee",
+      "note": "Dated from a blog report of the change; the archived card pages between 2019 and 2025 replay blank.",
+      "sources": [
+        {
+          "accessed": "2026-12-05",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://www.doctorofcredit.com/american-express-revamping-delta-cobranded-cards-higher-annual-fees-benefit-changes/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "amount": 25000,
+            "currency": "USD",
+            "first_year_waived": false,
+            "tax_included": null,
+            "waiver_condition": null
+          },
+          "op": "set",
+          "path": "/annual_fee",
+          "to": {
+            "amount": 35000,
+            "currency": "USD",
+            "first_year_waived": false,
+            "tax_included": null,
+            "waiver_condition": null
+          }
+        }
+      ],
+      "effective": "2024-02-01",
+      "key": "2024-02-annual-fee",
+      "note": "Dated from a blog report of the change; the archived Amex page confirms the new fee.",
+      "sources": [
+        {
+          "accessed": "2026-12-05",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://thepointsguy.com/news/delta-credit-card-changes-2024"
+        },
+        {
+          "accessed": "2026-12-05",
+          "archive_url": "https://web.archive.org/web/20250106024850/https://www.americanexpress.com/en-us/business/credit-cards/delta-skymiles-platinum/",
+          "kind": "official-page",
+          "quote": "Annual Fee: $350 ¤",
+          "type": "primary",
+          "url": "https://www.americanexpress.com/en-us/business/credit-cards/delta-skymiles-platinum/"
+        }
+      ]
+    },
+    {
+      "announced": "2024-02-01",
+      "audience": "existing",
+      "changes": [
+        {
+          "from": {
+            "amount": 25000,
+            "currency": "USD",
+            "first_year_waived": false,
+            "tax_included": null,
+            "waiver_condition": null
+          },
+          "op": "set",
+          "path": "/annual_fee",
+          "to": {
+            "amount": 35000,
+            "currency": "USD",
+            "first_year_waived": false,
+            "tax_included": null,
+            "waiver_condition": null
+          }
+        }
+      ],
+      "effective": "2024-05-01",
+      "key": "2024-05-annual-fee-existing",
+      "note": "Existing cardholders pay the new fee at renewals from May 1, 2024.",
+      "sources": [
+        {
+          "accessed": "2026-12-05",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://thepointsguy.com/news/delta-credit-card-changes-2024"
         }
       ]
     }
