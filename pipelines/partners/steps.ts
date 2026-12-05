@@ -18,15 +18,16 @@ export interface Card {
   name: string;
 }
 
-export function cardsIn(dataDir: string): Card[] {
+export function cardsIn(dataDir: string, program: string): Card[] {
   const cards: Card[] = [];
   for (const country of readdirSync(dataDir)) {
     const dir = join(dataDir, country, "cards");
     if (!existsSync(dir)) continue;
     for (const file of readdirSync(dir, { recursive: true }).map(String).filter((f) => f.endsWith(".json")).sort()) {
       const timeline = JSON.parse(readFileSync(join(dir, file), "utf-8")) as Timeline;
-      const name = (replay(timeline, "new").state as { name?: { en?: string } } | null)?.name?.en;
-      if (name) cards.push({ id: timeline.id, name });
+      const state = replay(timeline, "new").state as { name?: { en?: string }; program?: unknown } | null;
+      const name = state?.name?.en;
+      if (name && state.program === program) cards.push({ id: timeline.id, name });
     }
   }
   return cards;

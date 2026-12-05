@@ -1,20 +1,22 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { cpSync, mkdtempSync } from "node:fs";
+import { cpSync, mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
+import { formatJson } from "../../src/canonical.js";
 import type { Timeline } from "../../src/replay.js";
 import type { PartnerRow } from "./extract.js";
 import { buildWrites, diskStore, transferId, type RecordStore, type ResolvedRow } from "./records.js";
 
 const TODAY = "2026-12-05";
+const LONG_AFTER_ANY_RECORDED_DATE = "2999-01-01";
 const row = (partner: string, over: Partial<PartnerRow> = {}): PartnerRow => ({
   partner, kind: "airline", ratio_from: 1, ratio_to: 1, minimum: 1000, increment: 1000, fee: null, transfer_time: null, card_ratios: [], quote: `${partner} 1:1`, ...over,
 });
 
-const transfer = (to: string, ratio = { from: 1, to: 1 }): Timeline => ({
-  $schema: "x", id: transferId("us/programs/amex-mr", to),
-  initial: { effective: "2026-11-30", sources: [], state: { from: "us/programs/amex-mr", to, ratio, block_bonus: null, minimum: 1000, increment: 1000, fee: null, annual_cap: null, transfer_time: null, requires_any_card: null, ratio_by_card: null, status: "active" } },
+const transfer = (to: string, ratio = { from: 1, to: 1 }, from = "us/programs/amex-mr"): Timeline => ({
+  $schema: "x", id: transferId(from, to),
+  initial: { effective: "2026-11-30", sources: [], state: { from, to, ratio, block_bonus: null, minimum: 1000, increment: 1000, fee: null, annual_cap: null, transfer_time: null, requires_any_card: null, ratio_by_card: null, status: "active" } },
   events: [],
 });
 
@@ -26,10 +28,15 @@ function store(records: Timeline[]): RecordStore {
   };
 }
 
-function shippedStore(): RecordStore {
-  const dir = mkdtempSync(join(tmpdir(), "partners-records-"));
-  cpSync(join(import.meta.dirname, "../../data"), join(dir, "data"), { recursive: true });
-  return diskStore(join(dir, "data"));
+function shippedStoreWith(records: Timeline[]): RecordStore {
+  const dir = join(mkdtempSync(join(tmpdir(), "partners-records-")), "data");
+  cpSync(join(import.meta.dirname, "../../data"), dir, { recursive: true });
+  for (const r of records) {
+    const path = join(dir, `${r.id}.json`);
+    mkdirSync(dirname(path), { recursive: true });
+    writeFileSync(path, formatJson(r));
+  }
+  return diskStore(dir);
 }
 
 test("a transfer id joins the country, the source slug and the partner slug", () => {
@@ -45,8 +52,10 @@ test("a new route is written with every required field", () => {
   assert.deepEqual(report.added.map((a) => a.to), ["global/programs/aeroplan"]);
 });
 
-test("an unchanged route writes nothing", () => {
-  const { writes, report } = buildWrites({ source: "us/programs/amex-mr", rows: [{ row: row("Aeroplan"), to: "global/programs/aeroplan", proposal: null, url: "https://x/partners", sourceKind: "official-page", cardRatios: [] }], today: TODAY, store: store([transfer("global/programs/aeroplan")]) });
+test("an unchanged verified route writes nothing", () => {
+  const stored = transfer("global/programs/aeroplan");
+  stored.initial.sources = [{ url: "https://x/partners", archive_url: null, type: "primary", kind: "official-page", accessed: "2026-11-30", quote: "Aeroplan 1:1" }];
+  const { writes, report } = buildWrites({ source: "us/programs/amex-mr", rows: [{ row: row("Aeroplan"), to: "global/programs/aeroplan", proposal: null, url: "https://x/partners", sourceKind: "official-page", cardRatios: [] }], today: TODAY, store: store([stored]) });
   assert.equal(writes.size, 0);
   assert.deepEqual(report.unchanged, ["global/programs/aeroplan"]);
 });
@@ -74,6 +83,15 @@ test("a proposed airline writes its program, carrier and alias", () => {
   assert.equal(report.proposed.length, 1);
 });
 
+test("a program and carrier proposed from an official page cite it as a secondary source", () => {
+  const proposal = { name: "Delta SkyMiles", kind: "airline" as const, slug: "delta-skymiles", programName: "Delta SkyMiles", iata: "DL", carrierName: "Delta Air Lines" };
+  const { writes } = buildWrites({ source: "us/programs/amex-mr", rows: [{ row: row("Delta SkyMiles"), to: "global/programs/delta-skymiles", proposal, url: "https://bank.example/partners", sourceKind: "official-page", cardRatios: [] }], today: TODAY, store: store([]) });
+  for (const id of ["global/programs/delta-skymiles", "global/carriers/dl"]) {
+    assert.deepEqual(writes.get(id)?.initial.sources, [{ url: "https://bank.example/partners", archive_url: null, type: "secondary", kind: "official-page", accessed: TODAY, quote: null }], id);
+  }
+  assert.equal(writes.get("us/transfers/amex-mr/delta-skymiles")?.initial.sources[0].type, "primary");
+});
+
 test("a proposed hotel has no operator and no booking rule", () => {
   const proposal = { name: "Marriott Bonvoy", kind: "hotel" as const, slug: "marriott-bonvoy", programName: "Marriott Bonvoy", iata: null, carrierName: null };
   const { writes } = buildWrites({ source: "us/programs/amex-mr", rows: [{ row: row("Marriott Bonvoy", { kind: "hotel" }), to: "global/programs/marriott-bonvoy", proposal, url: "https://x/partners", sourceKind: "official-page", cardRatios: [] }], today: TODAY, store: store([]) });
@@ -82,6 +100,19 @@ test("a proposed hotel has no operator and no booking rule", () => {
   assert.equal(state.operator, "none");
   assert.equal(state.bookable, "none");
   assert.equal(writes.has("global/carriers/null"), false);
+});
+
+test("an airline proposal with no IATA code writes nothing for its row and is reported", () => {
+  const proposal = { name: "Air Miles", kind: "airline" as const, slug: "air-miles", programName: "Air Miles", iata: null, carrierName: null };
+  const rows: ResolvedRow[] = [
+    { row: row("Air Miles"), to: "global/programs/air-miles", proposal, url: "https://x/partners", sourceKind: "official-page", cardRatios: [] },
+    { row: row("Aeroplan"), to: "global/programs/aeroplan", proposal: null, url: "https://x/partners", sourceKind: "official-page", cardRatios: [] },
+  ];
+  const { writes, aliases, report } = buildWrites({ source: "us/programs/amex-mr", rows, today: TODAY, store: store([]) });
+  assert.deepEqual([...writes.keys()], ["us/transfers/amex-mr/aeroplan"]);
+  assert.deepEqual(aliases, {});
+  assert.deepEqual(report.proposed, []);
+  assert.deepEqual(report.conflicts, ['"Air Miles": proposed as an airline program with no operating airline; write the program by hand (retail for a coalition program) and add an alias']);
 });
 
 test("two rows for one partner write one route and report a conflict", () => {
@@ -94,12 +125,39 @@ test("two rows for one partner write one route and report a conflict", () => {
   assert.match(report.conflicts[0], /Aeroplan \(Canada\).*global\/programs\/aeroplan/);
 });
 
-test("a proposed carrier whose code already exists with no known program keeps the existing carrier", () => {
-  const existing: Timeline = { $schema: "x", id: "global/carriers/ba", initial: { effective: "2026-11-30", sources: [], state: { iata: "BA", name: { en: "British Airways" }, program: null } }, events: [] };
+test("a proposed carrier whose code already exists with no program keeps the existing carrier", () => {
+  const existing: Timeline = { $schema: "x", id: "global/carriers/ba", initial: { effective: "2026-11-30", sources: [], state: { iata: "BA", name: { en: "British Airways" }, program: "none" } }, events: [] };
   const proposal = { name: "Avios (Qatar)", kind: "airline" as const, slug: "avios-qatar", programName: "Avios", iata: "BA", carrierName: "British Airways" };
   const { writes, report } = buildWrites({ source: "us/programs/amex-mr", rows: [{ row: row("Avios (Qatar)"), to: "global/programs/avios-qatar", proposal, url: "https://x/partners", sourceKind: "official-page", cardRatios: [] }], today: TODAY, store: store([existing]) });
   assert.equal(writes.has("global/carriers/ba"), false);
   assert.match(report.conflicts[0], /BA.*already/);
+});
+
+const ita = { name: "ITA Airways Volare", kind: "airline" as const, slug: "ita-volare", programName: "Volare", iata: "AZ", carrierName: "ITA Airways" };
+const azSource = { url: "https://alliance.example/members", archive_url: null, type: "primary" as const, kind: "official-page", accessed: "2026-11-30", quote: "ITA Airways" };
+const unknownProgramCarrier = (): Timeline => ({ $schema: "x", id: "global/carriers/az", initial: { effective: "2026-11-30", sources: [azSource], state: { iata: "AZ", name: { en: "ITA Airways" }, program: null } }, events: [] });
+const itaRow = (): ResolvedRow => ({ row: row("ITA Airways Volare"), to: "global/programs/ita-volare", proposal: ita, url: "https://bank.example/partners", sourceKind: "official-page", cardRatios: [] });
+
+test("a carrier whose program is unknown gets the proposed program filled in", () => {
+  const { writes, report } = buildWrites({ source: "us/programs/amex-mr", rows: [itaRow()], today: TODAY, store: store([unknownProgramCarrier()]) });
+  assert.equal(writes.get("global/programs/ita-volare")?.initial.state.operator, "global/carriers/az");
+  const carrier = writes.get("global/carriers/az");
+  assert.equal(carrier?.initial.state.program, "global/programs/ita-volare");
+  assert.deepEqual(carrier?.events, []);
+  assert.deepEqual(carrier?.initial.sources, [azSource, { url: "https://bank.example/partners", archive_url: null, type: "secondary", kind: "official-page", accessed: TODAY, quote: null }]);
+  assert.deepEqual(report.carriersFilled, [{ carrier: "global/carriers/az", program: "global/programs/ita-volare" }]);
+  assert.deepEqual(report.conflicts, []);
+});
+
+test("a carrier whose program an event touches is reported, not filled", () => {
+  const carrier = unknownProgramCarrier();
+  carrier.initial.state.program = "none";
+  carrier.events.push({ key: "unknown", announced: null, effective: "2026-12-01", audience: "all", changes: [{ op: "set", path: "/program", from: "none", to: null }], sources: [], note: "n" });
+  const { writes, report } = buildWrites({ source: "us/programs/amex-mr", rows: [itaRow()], today: TODAY, store: store([carrier]) });
+  assert.equal(writes.has("global/carriers/az"), false);
+  assert.ok(writes.has("global/programs/ita-volare"));
+  assert.deepEqual(report.carriersFilled, []);
+  assert.deepEqual(report.conflicts, ["global/carriers/az: program is unknown in an earlier state; fill it by hand"]);
 });
 
 test("an unknown name whose proposal matches an existing program is reported and its alias recorded", () => {
@@ -176,7 +234,8 @@ test("two rows sharing a new proposal give one proposed program and no matched a
 
 test("a route on the shipped data stays unchanged when the page states only the ratio", () => {
   const onlyRatio = row("Aeroplan", { minimum: null, increment: null, fee: null, transfer_time: null });
-  const { writes, report } = buildWrites({ source: "us/programs/chase-ur", rows: [{ row: onlyRatio, to: "global/programs/aeroplan", proposal: null, url: "u", sourceKind: "official-page", cardRatios: [] }], today: TODAY, store: shippedStore() });
+  const store = shippedStoreWith([transfer("global/programs/aeroplan", { from: 1, to: 1 }, "us/programs/chase-ur")]);
+  const { writes, report } = buildWrites({ source: "us/programs/chase-ur", rows: [{ row: onlyRatio, to: "global/programs/aeroplan", proposal: null, url: "u", sourceKind: "official-page", cardRatios: [] }], today: LONG_AFTER_ANY_RECORDED_DATE, store });
   assert.equal(writes.size, 0);
   assert.ok(report.unchanged.includes("global/programs/aeroplan"));
 });
@@ -246,7 +305,8 @@ test("two proposals for one carrier code write one carrier and report a conflict
 
 test("a proposal whose carrier already runs a program resolves to that program", () => {
   const proposal = { name: "United Airlines", kind: "airline" as const, slug: "united-airlines", programName: "MileagePlus", iata: "UA", carrierName: "United Airlines" };
-  const { writes, aliases, report } = buildWrites({ source: "us/programs/amex-mr", rows: [{ row: row("United Airlines"), to: "global/programs/united-airlines", proposal, url: "u", sourceKind: "official-page", cardRatios: [] }], today: TODAY, store: shippedStore() });
+  const ua: Timeline = { $schema: "x", id: "global/carriers/ua", initial: { effective: "2026-11-30", sources: [], state: { iata: "UA", name: { en: "United Airlines" }, program: "global/programs/united-mileageplus" } }, events: [] };
+  const { writes, aliases, report } = buildWrites({ source: "us/programs/amex-mr", rows: [{ row: row("United Airlines"), to: "global/programs/united-airlines", proposal, url: "u", sourceKind: "official-page", cardRatios: [] }], today: TODAY, store: store([ua]) });
   assert.equal(writes.has("global/programs/united-airlines"), false);
   assert.equal(writes.has("global/carriers/ua"), false);
   assert.equal(writes.get("us/transfers/amex-mr/united-mileageplus")?.initial.state.to, "global/programs/united-mileageplus");
@@ -374,4 +434,57 @@ test("a changed card ratio keeps the stored ratios of cards the page doesn't men
   const to = change.to;
   assert.deepEqual(Object.keys(to), [INK, SAPPHIRE_RESERVE]);
   assert.deepEqual(to, { [INK]: { from: 1, to: 1 }, [SAPPHIRE_RESERVE]: { from: 5, to: 4 } });
+});
+
+const fromOfficialPage = (over: Partial<PartnerRow> = {}): ResolvedRow => ({ row: row("Aeroplan", over), to: "global/programs/aeroplan", proposal: null, url: "https://bank.example/partners", sourceKind: "official-page", cardRatios: [] });
+const blogOnly = (): Timeline => {
+  const stored = transfer("global/programs/aeroplan");
+  stored.initial.sources = [blogSource];
+  return stored;
+};
+const officialCitation = { url: "https://bank.example/partners", archive_url: null, type: "primary", kind: "official-page", accessed: TODAY, quote: "Aeroplan 1:1" };
+const officialSupport = { url: "https://bank.example/partners", archive_url: null, type: "secondary", kind: "official-page", accessed: TODAY, quote: null };
+
+test("an official page that states every known value of a blog-only route re-verifies it", () => {
+  const { writes, report } = buildWrites({ source: "us/programs/amex-mr", rows: [fromOfficialPage()], today: TODAY, store: store([blogOnly()]) });
+  const written = writes.get("us/transfers/amex-mr/aeroplan");
+  assert.deepEqual(written?.initial.sources, [blogSource, officialCitation]);
+  assert.deepEqual(written?.initial.state, blogOnly().initial.state);
+  assert.deepEqual(written?.events, []);
+  assert.deepEqual(report.reverified, ["global/programs/aeroplan"]);
+  assert.deepEqual(report.unchanged, []);
+});
+
+test("an official page that states only the ratio of a blog-only route that also knows its minimum doesn't re-verify it", () => {
+  const { writes, report } = buildWrites({ source: "us/programs/amex-mr", rows: [fromOfficialPage({ minimum: null, increment: null })], today: TODAY, store: store([blogOnly()]) });
+  assert.equal(writes.size, 0);
+  assert.deepEqual(report.reverified, []);
+  assert.deepEqual(report.unchanged, ["global/programs/aeroplan"]);
+});
+
+test("a blog-only route with events isn't re-verified", () => {
+  const stored = blogOnly();
+  stored.events.push({ key: "min", announced: null, effective: "2026-12-01", audience: "all", changes: [{ op: "set", path: "/minimum", from: 1000, to: 1000 }], sources: [blogSource], note: "n" });
+  const { writes, report } = buildWrites({ source: "us/programs/amex-mr", rows: [fromOfficialPage()], today: TODAY, store: store([stored]) });
+  assert.equal(writes.size, 0);
+  assert.deepEqual(report.reverified, []);
+});
+
+test("an official fill into a blog-only route whose other values the page doesn't state is cited as secondary", () => {
+  const stored = blogOnly();
+  stored.initial.state.minimum = null;
+  const { writes, report } = buildWrites({ source: "us/programs/amex-mr", rows: [fromOfficialPage({ increment: null })], today: TODAY, store: store([stored]) });
+  const written = writes.get("us/transfers/amex-mr/aeroplan");
+  assert.equal(written?.initial.state.minimum, 1000);
+  assert.deepEqual(written?.initial.sources, [blogSource, officialSupport]);
+  assert.deepEqual(report.reverified, []);
+});
+
+test("an official fill into a blog-only route that states every other value too re-verifies it", () => {
+  const stored = blogOnly();
+  stored.initial.state.minimum = null;
+  const { writes, report } = buildWrites({ source: "us/programs/amex-mr", rows: [fromOfficialPage()], today: TODAY, store: store([stored]) });
+  assert.deepEqual(writes.get("us/transfers/amex-mr/aeroplan")?.initial.sources, [blogSource, officialCitation]);
+  assert.deepEqual(report.filled.map((f) => f.fields), [["minimum"]]);
+  assert.deepEqual(report.reverified, ["global/programs/aeroplan"]);
 });

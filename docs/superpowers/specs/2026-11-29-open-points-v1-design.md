@@ -265,7 +265,7 @@ A card is in scope if there is a path from its `program` to any program with `ty
 - `type`: `primary` or `secondary`.
 - `kind`:
   - primary: `official-page` (an issuer's, program's, airline's or alliance's own page), `terms`, `cfpb-agreement`, `press-release`, `program-announcement`
-  - secondary: `blog`, `forum`
+  - secondary: `blog`, `forum`, `official-page` (an official page that supports the record without stating this fact, such as a partner page cited for an airline's IATA code)
 - `quote`: a short supporting excerpt (at most 200 characters). Allowed only on primary sources. Secondary sources are cited by URL only.
 - **Conflicting sources:** keep all of them on the event and explain the chosen value in `note`.
 - **Unverified events and states:** an event, or an initial state, whose sources are all secondary is shown as unverified by every interface. `build/graph.json` marks each row `verified: false` when its initial state or any event in effect on the build date is unverified.

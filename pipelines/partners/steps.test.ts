@@ -1,8 +1,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
 import type { Fetcher } from "../fetch/http.js";
 import { loadOverrides, ScriptedProposer, type OverrideTable, type Proposal } from "./aliases.js";
 import type { PartnerRow } from "./extract.js";
@@ -133,12 +133,34 @@ test("a card name that matches no card is reported and its ratio left out", asyn
   assert.deepEqual(conflicts, ["World of Hyatt: card 'Ritz-Carlton Card' not found; its ratio was left out"]);
 });
 
-test("the card list holds each card's id and English name", () => {
-  const copy = join(mkdtempSync(join(tmpdir(), "partners-cards-")), "data");
-  cpSync(dataDir, copy, { recursive: true });
-  const cards = cardsIn(copy);
-  assert.ok(cards.some((c) => c.id === "us/cards/chase/sapphire-reserve" && c.name === "Chase Sapphire Reserve"));
-  assert.ok(cards.every((c) => c.id.split("/")[1] === "cards"));
+const UR = "us/programs/chase-ur";
+const MR = "us/programs/amex-mr";
+
+function writeCard(dir: string, id: string, name: string, program: string): void {
+  const path = join(dir, `${id}.json`);
+  mkdirSync(dirname(path), { recursive: true });
+  writeFileSync(path, JSON.stringify({ $schema: "x", id, initial: { effective: "2020-01-01", sources: [], state: { name: { en: name }, program } }, events: [] }));
+}
+
+function cardDir(): string {
+  const dir = join(mkdtempSync(join(tmpdir(), "partners-cards-")), "data");
+  writeCard(dir, "us/cards/chase/premier", "Premier", UR);
+  writeCard(dir, "us/cards/amex/premier", "Premier", MR);
+  writeCard(dir, "us/cards/chase/sapphire-reserve", "Chase Sapphire Reserve", UR);
+  return dir;
+}
+
+test("the card list holds the id and English name of each card that earns the source program", () => {
+  assert.deepEqual(cardsIn(cardDir(), UR), [
+    { id: "us/cards/chase/premier", name: "Premier" },
+    { id: "us/cards/chase/sapphire-reserve", name: "Chase Sapphire Reserve" },
+  ]);
+});
+
+test("a card name resolves only to the card that earns the source program", async () => {
+  const { rows, conflicts } = await resolveRows([{ row: withCards([cardRatio("Premier")]), url: "https://a", sourceKind: "official-page" }], { "world of hyatt": "global/programs/world-of-hyatt" }, {}, new ScriptedProposer([]), cardsIn(cardDir(), MR));
+  assert.deepEqual(rows[0].cardRatios, [{ card: "us/cards/amex/premier", ratio: { from: 1, to: 1 } }]);
+  assert.deepEqual(conflicts, []);
 });
 
 test("two card names for the same card keep the first and report the second", async () => {
