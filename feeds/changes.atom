@@ -607,12 +607,6 @@
     <updated>2025-12-22T00:00:00Z</updated>
   </entry>
   <entry>
-    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/amex/delta-reserve-business#2025-12-earn-flights</id>
-    <title>Delta SkyMiles Reserve Business American Express Card: earn rate on flights: 2x → 3x (new applicants)</title>
-    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/delta-reserve-business.json"/>
-    <updated>2025-12-22T00:00:00Z</updated>
-  </entry>
-  <entry>
     <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/southwest-plus#2025-12-offers-public</id>
     <title>Southwest Rapid Rewards® Plus Credit Card: public welcome offer: 85,000 points after $3,000 in 3 months → 50,000 points after $1,000 in 3 months (new applicants) [unverified]</title>
     <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/southwest-plus.json"/>
@@ -1205,5 +1199,11 @@
     <title>IHG One Rewards Business Credit Card: public welcome offer: 140,000 points after $4,000 in 3 months → 200,000 points after $9,000 in 6 months (new applicants)</title>
     <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/ihg-business.json"/>
     <updated>2025-03-20T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/amex/gold#2025-03-offers-public</id>
+    <title>American Express Gold Card: public welcome offer: 90,000 points after $6,000 in 6 months → 100,000 points after $6,000 in 6 months (new applicants)</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/gold.json"/>
+    <updated>2025-03-18T00:00:00Z</updated>
   </entry>
 </feed>
