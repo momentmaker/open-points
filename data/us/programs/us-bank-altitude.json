@@ -1,0 +1,30 @@
+{
+  "$schema": "https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0/schema/v0/program.schema.json",
+  "id": "us/programs/us-bank-altitude",
+  "events": [],
+  "initial": {
+    "effective": "2026-12-05",
+    "sources": [
+      {
+        "accessed": "2026-12-05",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "You may transfer Points you earned to other qualifying U.S. Bank Altitude Reserve Accounts",
+        "type": "primary",
+        "url": "https://rewards.usbank.com/benefits/card/AltitudeReserveBenefits/program-rules"
+      }
+    ],
+    "state": {
+      "bookable": "none",
+      "links": {
+        "official": "https://rewards.usbank.com/benefits/card/AltitudeReserveBenefits"
+      },
+      "name": {
+        "en": "U.S. Bank Altitude Rewards"
+      },
+      "operator": "none",
+      "pooling": "anyone",
+      "type": "bank"
+    }
+  }
+}
