@@ -1,46 +1,237 @@
 {
   "$schema": "https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0/schema/v0/card.schema.json",
   "id": "us/cards/amex/hilton-honors-business",
-  "events": [],
+  "events": [
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "amount": 9500,
+            "currency": "USD",
+            "first_year_waived": false,
+            "tax_included": null,
+            "waiver_condition": null
+          },
+          "op": "set",
+          "path": "/annual_fee",
+          "to": {
+            "amount": 19500,
+            "currency": "USD",
+            "first_year_waived": false,
+            "tax_included": null,
+            "waiver_condition": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2025-01-24",
+        "not_before": "2019-10-01"
+      },
+      "key": "2025-01-annual-fee",
+      "note": "First shown in the Wayback snapshot of 20250114230036; the snapshot of 20191001090547 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-05",
+          "archive_url": "https://web.archive.org/web/20250114230036/https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/hilton-honors/",
+          "kind": "official-page",
+          "quote": "Annual Fee: $195",
+          "type": "primary",
+          "url": "https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/hilton-honors/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "auto_top_category": false,
+            "cap": null,
+            "cap_group": null,
+            "category": "dining",
+            "channel": "any",
+            "label": "6X Points Per dollar on select travel purchases at U.S. restaurants",
+            "min_transaction": null,
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 6,
+            "rotating": false,
+            "rounding": null
+          },
+          "op": "remove",
+          "path": "/earn/dining"
+        }
+      ],
+      "effective": {
+        "not_after": "2025-01-24",
+        "not_before": "2019-10-01"
+      },
+      "key": "2025-01-earn-dining",
+      "note": "First shown in the Wayback snapshot of 20250114230036; the snapshot of 20191001090547 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-05",
+          "archive_url": "https://web.archive.org/web/20250114230036/https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/hilton-honors/",
+          "kind": "official-page",
+          "quote": null,
+          "type": "primary",
+          "url": "https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/hilton-honors/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "auto_top_category": false,
+            "cap": null,
+            "cap_group": null,
+            "category": "gas",
+            "channel": "any",
+            "label": "6X Points Per dollar on select business purchases at U.S. gas stations",
+            "min_transaction": null,
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 6,
+            "rotating": false,
+            "rounding": null
+          },
+          "op": "remove",
+          "path": "/earn/gas"
+        }
+      ],
+      "effective": {
+        "not_after": "2025-01-24",
+        "not_before": "2019-10-01"
+      },
+      "key": "2025-01-earn-gas",
+      "note": "First shown in the Wayback snapshot of 20250114230036; the snapshot of 20191001090547 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-05",
+          "archive_url": "https://web.archive.org/web/20250114230036/https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/hilton-honors/",
+          "kind": "official-page",
+          "quote": null,
+          "type": "primary",
+          "url": "https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/hilton-honors/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "auto_top_category": false,
+            "cap": null,
+            "cap_group": null,
+            "category": "hotels",
+            "channel": "direct",
+            "label": "12X points per dollar for purchases made directly with hotels and resorts in the Hilton portfolio",
+            "min_transaction": null,
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 12,
+            "rotating": false,
+            "rounding": null
+          },
+          "op": "remove",
+          "path": "/earn/hotels"
+        }
+      ],
+      "effective": {
+        "not_after": "2025-01-24",
+        "not_before": "2019-10-01"
+      },
+      "key": "2025-01-earn-hotels",
+      "note": "First shown in the Wayback snapshot of 20250114230036; the snapshot of 20191001090547 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-05",
+          "archive_url": "https://web.archive.org/web/20250114230036/https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/hilton-honors/",
+          "kind": "official-page",
+          "quote": null,
+          "type": "primary",
+          "url": "https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/hilton-honors/"
+        }
+      ]
+    }
+  ],
   "initial": {
-    "effective": "2025-01-14",
+    "effective": "2019-04-01",
     "sources": [
       {
-        "accessed": "2026-12-04",
-        "archive_url": "https://web.archive.org/web/20250114230036/https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/hilton-honors/",
+        "accessed": "2026-12-05",
+        "archive_url": "https://web.archive.org/web/20190401011528/https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/hilton-honors-american-express-business-credit-card-amex",
         "kind": "official-page",
-        "quote": "Hilton Honors American Express Business Credit Card",
+        "quote": "Hilton Honors American Express Business Card",
         "type": "primary",
-        "url": "https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/hilton-honors/"
+        "url": "https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/hilton-honors-american-express-business-credit-card-amex"
       },
       {
-        "accessed": "2026-12-04",
-        "archive_url": "https://web.archive.org/web/20250114230036/https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/hilton-honors/",
+        "accessed": "2026-12-05",
+        "archive_url": "https://web.archive.org/web/20190401011528/https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/hilton-honors-american-express-business-credit-card-amex",
         "kind": "official-page",
-        "quote": "Annual Fee: $195",
+        "quote": "$95 annual fee",
         "type": "primary",
-        "url": "https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/hilton-honors/"
+        "url": "https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/hilton-honors-american-express-business-credit-card-amex"
       },
       {
-        "accessed": "2026-12-04",
-        "archive_url": "https://web.archive.org/web/20250114230036/https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/hilton-honors/",
+        "accessed": "2026-12-05",
+        "archive_url": "https://web.archive.org/web/20190401011528/https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/hilton-honors-american-express-business-credit-card-amex",
         "kind": "official-page",
         "quote": "No Foreign Transaction Fees",
         "type": "primary",
-        "url": "https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/hilton-honors/"
+        "url": "https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/hilton-honors-american-express-business-credit-card-amex"
       },
       {
-        "accessed": "2026-12-04",
-        "archive_url": "https://web.archive.org/web/20250114230036/https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/hilton-honors/",
+        "accessed": "2026-12-05",
+        "archive_url": "https://web.archive.org/web/20190401011528/https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/hilton-honors-american-express-business-credit-card-amex",
         "kind": "official-page",
-        "quote": "on the first $100K in purchases per calendar year, 3X Points thereafter.",
+        "quote": "6X Points Per dollar on select travel purchases at U.S. restaurants",
         "type": "primary",
-        "url": "https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/hilton-honors/"
+        "url": "https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/hilton-honors-american-express-business-credit-card-amex"
+      },
+      {
+        "accessed": "2026-12-05",
+        "archive_url": "https://web.archive.org/web/20190401011528/https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/hilton-honors-american-express-business-credit-card-amex",
+        "kind": "official-page",
+        "quote": "6X Points Per dollar on select business purchases at U.S. gas stations",
+        "type": "primary",
+        "url": "https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/hilton-honors-american-express-business-credit-card-amex"
+      },
+      {
+        "accessed": "2026-12-05",
+        "archive_url": "https://web.archive.org/web/20190401011528/https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/hilton-honors-american-express-business-credit-card-amex",
+        "kind": "official-page",
+        "quote": "12X points per dollar for purchases made directly with hotels and resorts in the Hilton portfolio",
+        "type": "primary",
+        "url": "https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/hilton-honors-american-express-business-credit-card-amex"
+      },
+      {
+        "accessed": "2026-12-05",
+        "archive_url": "https://web.archive.org/web/20190401011528/https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/hilton-honors-american-express-business-credit-card-amex",
+        "kind": "official-page",
+        "quote": "3X Points per dollar on other purchases",
+        "type": "primary",
+        "url": "https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/hilton-honors-american-express-business-credit-card-amex"
       }
     ],
     "state": {
       "annual_fee": {
-        "amount": 19500,
+        "amount": 9500,
         "currency": "USD",
         "first_year_waived": false,
         "tax_included": null,
@@ -50,13 +241,61 @@
       "business": null,
       "credits": null,
       "earn": {
+        "dining": {
+          "auto_top_category": false,
+          "cap": null,
+          "cap_group": null,
+          "category": "dining",
+          "channel": "any",
+          "label": "6X Points Per dollar on select travel purchases at U.S. restaurants",
+          "min_transaction": null,
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 6,
+          "rotating": false,
+          "rounding": null
+        },
+        "gas": {
+          "auto_top_category": false,
+          "cap": null,
+          "cap_group": null,
+          "category": "gas",
+          "channel": "any",
+          "label": "6X Points Per dollar on select business purchases at U.S. gas stations",
+          "min_transaction": null,
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 6,
+          "rotating": false,
+          "rounding": null
+        },
+        "hotels": {
+          "auto_top_category": false,
+          "cap": null,
+          "cap_group": null,
+          "category": "hotels",
+          "channel": "direct",
+          "label": "12X points per dollar for purchases made directly with hotels and resorts in the Hilton portfolio",
+          "min_transaction": null,
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 12,
+          "rotating": false,
+          "rounding": null
+        },
         "other": {
           "auto_top_category": false,
           "cap": null,
           "cap_group": null,
           "category": "other",
           "channel": "any",
-          "label": "3X Points thereafter on other eligible purchases",
+          "label": "3X Points per dollar on other purchases",
           "min_transaction": null,
           "per": {
             "amount": 100,
