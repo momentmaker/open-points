@@ -48,11 +48,11 @@
     "saved": null
   },
   "https://creditcards.chase.com/rewards-credit-cards/sapphire/reserve": {
-    "changed": "2026-12-02",
-    "checked": "2026-12-02",
+    "changed": "2026-12-05",
+    "checked": "2026-12-05",
     "failing": false,
-    "hash": "7082f98f143d4909b30b84396acf414c9732052b0d6771c6199884d676ba2f55",
-    "okStreak": 1,
+    "hash": "19e9c435bc68b0812e0bc58ba3337c448768e85372100594ec9d5380b572b8b8",
+    "okStreak": 2,
     "saved": null
   },
   "https://www.americanexpress.com/en-us/benefits/rewards/membership-rewards/": {
@@ -86,6 +86,38 @@
     "hash": "2d883749d495ec83f6fb15d286f142b4ce12e04441913c3da40dcfe799e796de",
     "okStreak": 1,
     "saved": null
+  },
+  "https://www.americanexpress.com/us/credit-cards/card/delta-skymiles-blue-american-express-card/": {
+    "changed": "2026-12-05",
+    "checked": "2026-12-05",
+    "failing": false,
+    "hash": "8cc702fadc368df8baeaaf98d2daf7d4fb86bacb29183c70970f72a77a552913",
+    "okStreak": 1,
+    "saved": "2026-12-05"
+  },
+  "https://www.americanexpress.com/us/credit-cards/card/delta-skymiles-gold-american-express-card/": {
+    "changed": "2026-12-05",
+    "checked": "2026-12-05",
+    "failing": false,
+    "hash": "fb813d23eead58ef308e076d3f19bb08acd3925845cfbaeadc2116663fe3af57",
+    "okStreak": 1,
+    "saved": "2026-12-05"
+  },
+  "https://www.americanexpress.com/us/credit-cards/card/delta-skymiles-platinum-american-express-card/": {
+    "changed": "2026-12-05",
+    "checked": "2026-12-05",
+    "failing": false,
+    "hash": "486cabc10511c1860a7e033e4ff160424fd9d44e3beb346a4ac0dea9f4cff38d",
+    "okStreak": 1,
+    "saved": "2026-12-05"
+  },
+  "https://www.americanexpress.com/us/credit-cards/card/delta-skymiles-reserve-american-express-card/": {
+    "changed": "2026-12-05",
+    "checked": "2026-12-05",
+    "failing": false,
+    "hash": "e8ac02132c3525bb848b31a1fb703ab6e0d775ccfa72c4a1a4bbf7f4f052cdaf",
+    "okStreak": 1,
+    "saved": "2026-12-05"
   },
   "https://www.americanexpress.com/us/credit-cards/card/gold-card/": {
     "changed": "2026-12-02",
