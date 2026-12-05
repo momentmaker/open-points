@@ -1016,6 +1016,7 @@
     "card": "Delta SkyMiles® Blue American Express Card",
     "render": true,
     "urls": [
+      "https://www.americanexpress.com/us/credit-cards/card/delta-blue/",
       "https://www.americanexpress.com/us/credit-cards/card/delta-skymiles-blue-american-express-card/"
     ],
     "static": {
@@ -1141,6 +1142,7 @@
     "card": "Delta SkyMiles Platinum Business American Express Card",
     "render": true,
     "urls": [
+      "https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/delta-platinum-credit-card/",
       "https://www.americanexpress.com/en-us/business/credit-cards/delta-skymiles-platinum/"
     ],
     "static": {
@@ -1166,6 +1168,7 @@
     "card": "Delta SkyMiles Reserve Business American Express Card",
     "render": true,
     "urls": [
+      "https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/delta-reserve-credit-card/",
       "https://www.americanexpress.com/en-us/business/credit-cards/delta-skymiles-reserve/"
     ],
     "static": {
@@ -1266,6 +1269,7 @@
     "card": "Hilton Honors American Express Business Card",
     "render": true,
     "urls": [
+      "https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/hilton-honors-american-express-business-credit-card-amex/",
       "https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/hilton-honors/"
     ],
     "static": {
