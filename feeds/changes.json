@@ -725,6 +725,16 @@
       }
     },
     {
+      "id": "us/cards/amex/delta-platinum-business#2026-04-earn-flights",
+      "title": "Delta SkyMiles Platinum Business American Express Card: earn rate on flights: removed (was 2x) (new applicants)",
+      "content_text": "Delta SkyMiles Platinum Business American Express Card: earn rate on flights: removed (was 2x) (new applicants)",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/delta-platinum-business.json",
+      "date_published": "2026-04-01T00:00:00Z",
+      "_open_points": {
+        "verified": true
+      }
+    },
+    {
       "id": "us/cards/amex/gold#2026-05-offers-public",
       "title": "American Express Gold Card: public welcome offer: 100,000 points after $6,000 in 6 months → 100,000 points after $8,000 in 6 months (new applicants)",
       "content_text": "American Express Gold Card: public welcome offer: 100,000 points after $6,000 in 6 months → 100,000 points after $8,000 in 6 months (new applicants)",
@@ -985,6 +995,26 @@
       }
     },
     {
+      "id": "us/cards/amex/delta-reserve-business#2025-12-annual-fee",
+      "title": "Delta SkyMiles Reserve Business American Express Card: annual fee: $450 → $650 (new applicants)",
+      "content_text": "Delta SkyMiles Reserve Business American Express Card: annual fee: $450 → $650 (new applicants)",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/delta-reserve-business.json",
+      "date_published": "2025-12-22T00:00:00Z",
+      "_open_points": {
+        "verified": true
+      }
+    },
+    {
+      "id": "us/cards/amex/delta-reserve-business#2025-12-earn-flights",
+      "title": "Delta SkyMiles Reserve Business American Express Card: earn rate on flights: 2x → 3x (new applicants)",
+      "content_text": "Delta SkyMiles Reserve Business American Express Card: earn rate on flights: 2x → 3x (new applicants)",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/delta-reserve-business.json",
+      "date_published": "2025-12-22T00:00:00Z",
+      "_open_points": {
+        "verified": true
+      }
+    },
+    {
       "id": "us/cards/chase/southwest-plus#2025-12-offers-public",
       "title": "Southwest Rapid Rewards® Plus Credit Card: public welcome offer: 85,000 points after $3,000 in 3 months → 50,000 points after $1,000 in 3 months (new applicants)",
       "content_text": "Southwest Rapid Rewards® Plus Credit Card: public welcome offer: 85,000 points after $3,000 in 3 months → 50,000 points after $1,000 in 3 months (new applicants) (unverified: secondary sources only)",
@@ -1190,6 +1220,16 @@
       "content_text": "Marriott Bonvoy Boundless® Credit Card: public welcome offer: 100,000 points after $3,000 in 3 months → 125,000 points after $3,000 in 3 months (new applicants)",
       "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/marriott-boundless.json",
       "date_published": "2025-09-25T00:00:00Z",
+      "_open_points": {
+        "verified": true
+      }
+    },
+    {
+      "id": "us/cards/amex/delta-platinum-business#2025-09-annual-fee",
+      "title": "Delta SkyMiles Platinum Business American Express Card: annual fee: $195 → $350 (new applicants)",
+      "content_text": "Delta SkyMiles Platinum Business American Express Card: annual fee: $195 → $350 (new applicants)",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/delta-platinum-business.json",
+      "date_published": "2025-09-20T00:00:00Z",
       "_open_points": {
         "verified": true
       }
@@ -1962,46 +2002,6 @@
       "date_published": "2025-03-20T00:00:00Z",
       "_open_points": {
         "verified": true
-      }
-    },
-    {
-      "id": "us/cards/amex/gold#2025-03-offers-public",
-      "title": "American Express Gold Card: public welcome offer: 90,000 points after $6,000 in 6 months → 100,000 points after $6,000 in 6 months (new applicants)",
-      "content_text": "American Express Gold Card: public welcome offer: 90,000 points after $6,000 in 6 months → 100,000 points after $6,000 in 6 months (new applicants)",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/gold.json",
-      "date_published": "2025-03-18T00:00:00Z",
-      "_open_points": {
-        "verified": true
-      }
-    },
-    {
-      "id": "us/cards/chase/world-of-hyatt#2025-03-offers-public",
-      "title": "World of Hyatt Credit Card: public welcome offer: 35,000 points after $3,000 in 3 months → 30,000 points after $3,000 in 3 months (new applicants)",
-      "content_text": "World of Hyatt Credit Card: public welcome offer: 35,000 points after $3,000 in 3 months → 30,000 points after $3,000 in 3 months (new applicants) (unverified: secondary sources only)",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/world-of-hyatt.json",
-      "date_published": "2025-03-07T00:00:00Z",
-      "_open_points": {
-        "verified": false
-      }
-    },
-    {
-      "id": "us/cards/amex/hilton-surpass#2025-01-offers-public",
-      "title": "Hilton Honors American Express Surpass® Card: public welcome offer: 170,000 points after $3,000 in 6 months → 130,000 points after $3,000 in 6 months (new applicants)",
-      "content_text": "Hilton Honors American Express Surpass® Card: public welcome offer: 170,000 points after $3,000 in 6 months → 130,000 points after $3,000 in 6 months (new applicants)",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/hilton-surpass.json",
-      "date_published": "2025-01-30T00:00:00Z",
-      "_open_points": {
-        "verified": true
-      }
-    },
-    {
-      "id": "us/cards/chase/world-of-hyatt#2025-01-offers-public",
-      "title": "World of Hyatt Credit Card: public welcome offer: 30,000 points after $3,000 in 3 months → 35,000 points after $3,000 in 3 months (new applicants)",
-      "content_text": "World of Hyatt Credit Card: public welcome offer: 30,000 points after $3,000 in 3 months → 35,000 points after $3,000 in 3 months (new applicants) (unverified: secondary sources only)",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/world-of-hyatt.json",
-      "date_published": "2025-01-10T00:00:00Z",
-      "_open_points": {
-        "verified": false
       }
     }
   ]
