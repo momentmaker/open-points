@@ -41,10 +41,10 @@
   },
   "https://creditcards.chase.com/rewards-credit-cards/sapphire/preferred": {
     "changed": "2026-12-02",
-    "checked": "2026-12-02",
+    "checked": "2026-12-06",
     "failing": false,
     "hash": "9d799b00603ff68f4f4cc9ebedf6024b788b33e7280b49770df17c616bee63be",
-    "okStreak": 1,
+    "okStreak": 2,
     "saved": null
   },
   "https://creditcards.chase.com/rewards-credit-cards/sapphire/reserve": {
@@ -153,10 +153,10 @@
   },
   "https://www.capitalone.com/credit-cards/venture/": {
     "changed": "2026-12-02",
-    "checked": "2026-12-02",
+    "checked": "2026-12-06",
     "failing": false,
     "hash": "558201ee6a6931e1cd9b40a4d20e4fc50f6ef321161c79ecc25de2fb2b364378",
-    "okStreak": 1,
+    "okStreak": 2,
     "saved": null
   },
   "https://www.capitalone.com/credit-cards/ventureone/": {
