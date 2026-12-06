@@ -500,6 +500,69 @@
       "audience": "new",
       "changes": [
         {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 75000,
+                    "program": "us/programs/chase-ur",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 500000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 100000,
+                    "program": "us/programs/chase-ur",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 500000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": "2026-06",
+      "key": "2026-06-offers-public",
+      "note": "From a lead; no primary source confirms it yet.",
+      "sources": [
+        {
+          "accessed": "2026-12-06",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://onemileatatime.com/reviews/credit-cards/chase/chase-sapphire-preferred-bonus/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
           "op": "add",
           "path": "/earn/gas",
           "to": {
@@ -534,6 +597,69 @@
           "quote": "3X points on gas stations, EV charging, and vacation homes at top brands",
           "type": "primary",
           "url": "https://creditcards.chase.com/rewards-credit-cards/sapphire/preferred"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 100000,
+                    "program": "us/programs/chase-ur",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 500000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 75000,
+                    "program": "us/programs/chase-ur",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 500000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": "2026-07",
+      "key": "2026-07-offers-public",
+      "note": "From a lead; no primary source confirms it yet.",
+      "sources": [
+        {
+          "accessed": "2026-12-06",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://onemileatatime.com/reviews/credit-cards/chase/chase-sapphire-preferred-bonus/"
         }
       ]
     }
