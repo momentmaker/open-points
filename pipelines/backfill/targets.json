@@ -1393,6 +1393,7 @@
   "us/cards/citi/strata-premier": {
     "card": "Citi Strata Premier® Card",
     "urls": [
+      "https://www.citi.com/credit-cards/citi-premier-credit-card",
       "https://www.citi.com/credit-cards/citi-strata-premier-credit-card"
     ],
     "static": {
