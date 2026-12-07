@@ -1,0 +1,47 @@
+{
+  "$schema": "https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0/schema/v0/hotel-chart.schema.json",
+  "id": "global/hotel-charts/marriott-bonvoy",
+  "events": [],
+  "initial": {
+    "effective": "2026-12-07",
+    "sources": [
+      {
+        "accessed": "2026-12-07",
+        "archive_url": null,
+        "kind": "blog",
+        "quote": null,
+        "type": "secondary",
+        "url": "https://onemileatatime.com/insights/marriott-bonvoy-award-chart/"
+      },
+      {
+        "accessed": "2026-12-07",
+        "archive_url": null,
+        "kind": "blog",
+        "quote": null,
+        "type": "secondary",
+        "url": "https://awardwallet.com/hotels/marriott-bonvoy/award-chart-history/"
+      },
+      {
+        "accessed": "2026-12-07",
+        "archive_url": null,
+        "kind": "blog",
+        "quote": null,
+        "type": "secondary",
+        "url": "https://upgradedpoints.com/news/marriott-bonvoy-dynamic-pricing-award-chart-removal/"
+      }
+    ],
+    "state": {
+      "categories": null,
+      "dynamic": {
+        "cap": null,
+        "floor": null
+      },
+      "notes": {
+        "free_night": "None of the pages mention a stay-based free night (such as every fifth night free); Free Night Award certificates can be topped up with up to 25,000 points (raised from 15,000 in March 2026).",
+        "other": "Marriott dropped award charts in March 2022 (one page says March 29, another March 30) and went fully dynamic in 2023; unofficial category ranges from blogs (e.g. Cat 1 5,000-18,000, Cat 9 88,000-152,000) are not published by Marriott, and some resorts cost much more."
+      },
+      "pricing": "dynamic",
+      "program": "global/programs/marriott-bonvoy"
+    }
+  }
+}
