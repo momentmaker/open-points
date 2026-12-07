@@ -42,6 +42,7 @@ export interface AwardChartState {
   seasons: Record<string, { start: string; end: string }[]> | null;
   surcharges: { default: Level; by_carrier: Record<string, { level: Level; typical_usd: number | null }> };
   dynamic: { floor: Prices | null; cap: Prices | null } | null;
+  dynamic_carriers: string[];
   notes: Notes;
 }
 
@@ -186,6 +187,10 @@ export function awardPrice(dataset: Dataset, request: AwardRequest, opts: { asOf
       return typeof value === "number" ? value : null;
     };
     return { status: "dynamic", program, floor: pick(state.dynamic?.floor), cap: pick(state.dynamic?.cap), verified: prov.verified, sources: prov.sources };
+  }
+
+  if (state.dynamic_carriers.includes(carrier)) {
+    return { status: "dynamic", program, floor: null, cap: null, verified: prov.verified, sources: prov.sources };
   }
 
   const programState = stateOf(dataset.entities.get(program) as Entity, { asOf }) as { operator?: string } | null;

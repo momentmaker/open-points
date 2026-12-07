@@ -33,6 +33,7 @@ const pagesMarkdown = (pages: ChartPage[]): string[] => ["### Sources", "", ...p
 
 export function awardMarkdown(programName: string, pages: ChartPage[], state: AwardChartState, findings: ChartFindings): string {
   const lines = [`## ${programName} award chart`, "", `Pricing: **${state.pricing}**. One-ways: ${state.one_way ?? "not stated"}. Distance basis: ${state.distance_basis ?? "—"}. Surcharges: ${state.surcharges.default ?? "not stated"}.`, ""];
+  if (state.dynamic_carriers.length > 0) lines.push(`Priced dynamically: ${state.dynamic_carriers.join(", ")}`, "");
   if (state.zones) {
     lines.push("### Zones", "");
     for (const [slug, z] of Object.entries(state.zones)) {

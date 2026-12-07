@@ -57,6 +57,7 @@ export const awardExtractionSchema = z.object({
   surcharges_by_carrier: z.array(z.object({ carrier_code: z.string(), level, typical_usd: z.number().int().nonnegative().nullable() })),
   dynamic_floor: prices.nullable(),
   dynamic_cap: prices.nullable(),
+  dynamic_carrier_codes: z.array(z.string()).describe("Two-character IATA codes of airlines the pages say this program prices dynamically rather than from this chart (for example 'Select Partners' or the program's own flights)"),
   notes: z.object({ stopovers: z.string().nullable(), open_jaw: z.string().nullable(), mixed_cabin: z.string().nullable() }),
   effective: z.string().nullable().describe("YYYY-MM-DD the chart took effect, only if a page states it"),
   effective_future: z.string().nullable().describe("YYYY-MM-DD a future chart starts, only if a page announces one"),
@@ -102,6 +103,7 @@ rows: from and to are zone slugs. symmetric is true unless the chart prices the 
 distance_basis: "segment" if each flight is priced separately and added up (as with Avios), "trip" if the whole journey is priced once; null unless pricing is "chart".
 one_way: "allowed" if one-way awards are sold, "half-round-trip" if a one-way costs half a round-trip, "not-allowed" if only round-trips are sold; null if the pages don't say.
 surcharges_default is the usual level of carrier-imposed surcharges on these awards ("none", "low", "high"), null if not stated; surcharges_by_carrier lists airlines the pages single out, by two-character IATA code, with a typical amount in US dollars if stated.
+dynamic_carrier_codes: two-character IATA codes of airlines the pages say this program prices dynamically rather than from this chart (for example "Select Partners" or the program's own flights); those airlines' prices must not be put in any table.
 notes: one short sentence each on stopover, open-jaw and mixed-cabin rules if the pages state them.
 effective: the date this chart took effect, if a page states it, as YYYY-MM-DD.
 Return the chart in force today. If a page announces a future chart, ignore it except to set effective_future to its start date.
@@ -308,6 +310,12 @@ export function toAwardState(x: AwardExtraction, program: string, knownCarriers:
     else dropped.push(`surcharge for unknown carrier ${s.carrier_code.trim().toUpperCase()}`);
   }
 
+  const dynamicCarriers: string[] = [];
+  for (const code of isChart ? upperSorted(x.dynamic_carrier_codes) : []) {
+    if (knownCarriers.has(carrierId(code))) dynamicCarriers.push(carrierId(code));
+    else dropped.push(`dynamic carrier ${code} is not in the dataset`);
+  }
+
   const state: AwardChartState = {
     program,
     pricing: x.pricing,
@@ -318,6 +326,7 @@ export function toAwardState(x: AwardExtraction, program: string, knownCarriers:
     seasons: isChart ? seasons : null,
     surcharges: { default: x.surcharges_default, by_carrier: byCarrier },
     dynamic: x.pricing === "dynamic" ? { floor: (x.dynamic_floor as Prices | null) ?? null, cap: (x.dynamic_cap as Prices | null) ?? null } : null,
+    dynamic_carriers: dynamicCarriers,
     notes: x.notes,
   };
   return { state: canonicalAwardState(state), dropped };

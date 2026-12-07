@@ -16,6 +16,12 @@ test("the award report shows each table as a markdown table with zones and bands
   assert.match(md, /https:\/\/air\.example\/chart/);
 });
 
+test("the award report names carriers priced dynamically under the pricing line, only when there are some", () => {
+  const listed = awardMarkdown("XA Miles", pages, awardChartState({ dynamic_carriers: ["global/carriers/xb", "global/carriers/xa"] }) as never, none);
+  assert.match(listed, /Surcharges: low\.\n\nPriced dynamically: global\/carriers\/xb, global\/carriers\/xa\n/);
+  assert.doesNotMatch(awardMarkdown("XA Miles", pages, awardChartState() as never, none), /Priced dynamically/);
+});
+
 test("the report lists every finding a reviewer must check", () => {
   const md = awardMarkdown("XA Miles", pages, awardChartState() as never, {
     notices: [],

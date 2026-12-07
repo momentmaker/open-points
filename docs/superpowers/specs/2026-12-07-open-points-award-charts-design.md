@@ -70,6 +70,7 @@ A normal timeline (`initial` plus `events`, parent spec §4.2). The id's slug eq
   "seasons": null,
   "surcharges": { "default": "low", "by_carrier": { "global/carriers/lh": { "level": "high", "typical_usd": 450 } } },
   "dynamic": null,
+  "dynamic_carriers": [],
   "notes": { "stopovers": "One stopover for 5,000 points on one-way awards", "open_jaw": null, "mixed_cabin": null }
 }
 ```
@@ -92,6 +93,7 @@ A normal timeline (`initial` plus `events`, parent spec §4.2). The id's slug eq
 | `seasons` | `null`, or season key → list of `{ start, end }` date ranges |
 | `surcharges` | `default` level (`none`, `low`, `high` or `null`) and per-carrier overrides with an optional `typical_usd` |
 | `dynamic` | For `pricing: "dynamic"`: `{ floor, cap }`, each `null` or a per-cabin price object. Otherwise `null` |
+| `dynamic_carriers` | Required in every pricing mode; carrier ids a `chart` program prices dynamically rather than from its tables (Aeroplan's own flights and Select Partners). `[]` when there are none, and for `dynamic` and `unknown` charts |
 | `notes` | Short text for rules that aren't computed: `stopovers`, `open_jaw`, `mixed_cabin`. Each may be `null` |
 
 Rows within one table must not overlap: for a given zone pair (in either direction for symmetric rows), distance bands may not intersect.
@@ -176,7 +178,7 @@ awardPrice(dataset, {
 Steps:
 1. No chart, or `pricing: "unknown"` → `unknown` (`no-chart`).
 2. The carrier must be bookable by the program: the program's operator, or allowed by its `bookable` field (alliance default, `include`, `exclude`). If not → `not-bookable` (`carrier`).
-3. `pricing: "dynamic"` → `dynamic` with the floor and cap for the cabin.
+3. `pricing: "dynamic"` → `dynamic` with the floor and cap for the cabin. With `pricing: "chart"`, a carrier listed in `dynamic_carriers` (the operator included) → `dynamic` with `floor` and `cap` `null`.
 4. Pick the tables whose `carriers` match (`own` for the operator, `partners` otherwise, or an explicit list). With seasons: if `date` falls in a season, use that season's table; if `date` is given and falls in none, use the `season: null` table; if no `date`, quote every matching season's table and return a `{ min, max }` range.
 5. `distance_basis: "trip"`: resolve the zones of `from` and `to`, compute the trip distance, and find the row. `segment`: price each leg (`from` → `via`… → `to`) the same way and add the prices.
 6. A `"none"` price → `not-bookable` (`cabin`). A `null` price or no row → `unknown` (`no-price` / `no-row`).
@@ -283,3 +285,4 @@ Official chart URLs join the watcher's weekly page list. A changed official page
 - The watcher skips official chart pages that are PDFs, with a warning; it doesn't read PDFs yet.
 - A rerun that replaces a fixed chart (`pricing: "chart"`) with dynamic or unknown pricing is not refused; the PR's "Check these" list opens with it, and also lists each source page that could not be read, with the reason.
 - Extraction returns the chart in force today; a page announcing a future chart sets `effective_future`, and the PR's "Check these" list asks for a rerun from that date. A stated effective date after today is dated today and flagged there too.
+- A chart can name carriers it prices dynamically: `dynamic_carriers` (required, `[]` when none). `awardPrice` returns `dynamic` for them, with no floor or cap, before it looks at any table, the program's own airline included.

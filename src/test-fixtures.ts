@@ -268,6 +268,7 @@ export function awardChartState(overrides: Record<string, unknown> = {}) {
     seasons: null,
     surcharges: { default: "low", by_carrier: { "global/carriers/xb": { level: "high", typical_usd: 450 } } },
     dynamic: null,
+    dynamic_carriers: [],
     notes: { stopovers: "One stopover for 5,000 points", open_jaw: null, mixed_cabin: null },
     ...overrides,
   };

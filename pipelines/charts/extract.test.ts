@@ -52,6 +52,24 @@ test("seasons group by slug; a table naming an unknown season is dropped and rep
   assert.deepEqual(createSchemaValidator().validateState("award-chart", state), []);
 });
 
+test("dynamic carrier codes map to carrier ids; unknown ones are dropped and reported", () => {
+  const { state, dropped } = toAwardState(extraction({ dynamic_carrier_codes: ["nh", "QQ", "NH", " lh "] }), "global/programs/aeroplan", KNOWN);
+  assert.deepEqual(state.dynamic_carriers, ["global/carriers/lh", "global/carriers/nh"]);
+  assert.ok(dropped.includes("dynamic carrier QQ is not in the dataset"));
+  assert.deepEqual(createSchemaValidator().validateState("award-chart", state), []);
+});
+
+test("dynamic carriers are empty unless the chart is priced by table", () => {
+  for (const pricing of ["dynamic", "unknown"] as const) {
+    assert.deepEqual(toAwardState(extraction({ pricing, dynamic_carrier_codes: ["NH"] }), "global/programs/aeroplan", KNOWN).state.dynamic_carriers, []);
+  }
+});
+
+test("the prompt tells the model to leave dynamically priced airlines out of the tables", () => {
+  assert.match(AWARD_SYSTEM_PROMPT, /dynamic_carrier_codes/);
+  assert.match(AWARD_SYSTEM_PROMPT, /must not be put in any table/);
+});
+
 test("dynamic and unknown extractions carry no tables", () => {
   const dynamic = toAwardState(extraction({ pricing: "dynamic", dynamic_floor: prices(5000, 20000) }), "global/programs/delta-skymiles", KNOWN).state;
   assert.equal(dynamic.tables, null);
