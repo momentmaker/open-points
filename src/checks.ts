@@ -89,6 +89,8 @@ function refsOf(kind: Kind, state: State): Ref[] {
       break;
     }
     case "categories":
+    case "award-chart":
+    case "hotel-chart":
     case "airports":
       break;
   }

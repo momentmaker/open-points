@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { kindOfId } from "./kinds.js";
 import { createSchemaValidator, SCHEMA_BASE } from "./schema.js";
-import { airlineProgramState, airportsFile, TEST_AIRPORTS, cardState, event, programState, ruleState, smallWorld, source, timeline, tl, transferState } from "./test-fixtures.js";
+import { airlineProgramState, airportsFile, awardChartState, hotelChartState, TEST_AIRPORTS, cardState, event, programState, ruleState, smallWorld, source, timeline, tl, transferState } from "./test-fixtures.js";
 
 const validator = createSchemaValidator();
 const CARD = "us/cards/test-bank/test-card";
@@ -249,4 +249,39 @@ test("the airports table validates, and a malformed airport does not", () => {
   assert.notDeepEqual(schemas.validateFile("airports", airportsFile([{ ...TEST_AIRPORTS[0], country: "jpn" }])), []);
   assert.notDeepEqual(schemas.validateFile("airports", airportsFile([{ ...TEST_AIRPORTS[0], lat: 91 }])), []);
   assert.notDeepEqual(schemas.validateFile("airports", airportsFile([{ ...TEST_AIRPORTS[0], iata: "hnd" }])), []);
+});
+
+const NO_TABLES = { zones: null, tables: null, seasons: null, distance_basis: null };
+
+test("award charts validate in each pricing mode", () => {
+  const schemas = createSchemaValidator();
+  const cases = [
+    awardChartState(),
+    awardChartState({ ...NO_TABLES, pricing: "dynamic", dynamic: { floor: { economy: 5000, premium: null, business: 20000, first: null }, cap: null } }),
+    awardChartState({ ...NO_TABLES, pricing: "unknown", one_way: null }),
+    awardChartState({ seasons: { peak: [{ start: "2027-03-14", end: "2027-04-06" }] } }),
+    awardChartState({ zones: null, tables: [{ carriers: { carriers: ["global/carriers/xb"] }, trip: "round-trip", season: null, rows: [{ from: null, to: null, symmetric: true, distance: { min: 0, max: 650 }, prices: { economy: 7500, premium: null, business: 15000, first: null } }] }], distance_basis: "segment" }),
+  ];
+  for (const state of cases) assert.deepEqual(schemas.validateState("award-chart", state), [], JSON.stringify(state));
+});
+
+test("award charts reject tables outside chart pricing, bad prices and bad codes", () => {
+  const schemas = createSchemaValidator();
+  const invalid = (state: unknown) => assert.notDeepEqual(schemas.validateState("award-chart", state), [], JSON.stringify(state));
+  invalid(awardChartState({ pricing: "dynamic" }));
+  invalid(awardChartState({ ...NO_TABLES, pricing: "unknown", dynamic: { floor: null, cap: null } }));
+  invalid(awardChartState({ distance_basis: null }));
+  const negative = awardChartState();
+  (negative.tables as any)[0].rows[0].prices.business = -5;
+  invalid(negative);
+  invalid(awardChartState({ zones: { home: { countries: ["usa"], regions: [], regions_exclude: [], airports_include: [], airports_exclude: [] } } }));
+  invalid(awardChartState({ surcharges: { default: "medium", by_carrier: {} } }));
+});
+
+test("hotel charts validate, with categories only when priced by chart", () => {
+  const schemas = createSchemaValidator();
+  assert.deepEqual(schemas.validateState("hotel-chart", hotelChartState()), []);
+  assert.deepEqual(schemas.validateState("hotel-chart", hotelChartState({ pricing: "dynamic", categories: null, dynamic: { floor: 5000, cap: 120000 } })), []);
+  assert.notDeepEqual(schemas.validateState("hotel-chart", hotelChartState({ pricing: "dynamic" })), []);
+  assert.notDeepEqual(schemas.validateState("hotel-chart", hotelChartState({ categories: { "1": { standard: 0 } } })), []);
 });

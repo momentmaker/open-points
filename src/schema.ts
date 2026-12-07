@@ -18,6 +18,8 @@ const FILE_SCHEMA: Record<Kind, string> = {
   "transfer-bonus": "transfer-bonus.schema.json",
   categories: "categories.schema.json",
   airports: "airports.schema.json",
+  "award-chart": "award-chart.schema.json",
+  "hotel-chart": "hotel-chart.schema.json",
 };
 
 const STATE_SCHEMA: Partial<Record<Kind, string>> = {
@@ -28,6 +30,8 @@ const STATE_SCHEMA: Partial<Record<Kind, string>> = {
   carrier: "carrier.state.schema.json",
   alliance: "alliance.state.schema.json",
   rule: "rule.state.schema.json",
+  "award-chart": "award-chart.state.schema.json",
+  "hotel-chart": "hotel-chart.state.schema.json",
 };
 
 export interface SchemaIssue {

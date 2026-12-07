@@ -1,0 +1,131 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0/schema/v0/award-chart.state.schema.json",
+  "type": "object",
+  "required": ["program", "pricing", "one_way", "zones", "tables", "distance_basis", "seasons", "surcharges", "dynamic", "notes"],
+  "properties": {
+    "program": { "$ref": "common.schema.json#/$defs/id" },
+    "pricing": { "enum": ["chart", "dynamic", "unknown"] },
+    "one_way": { "enum": ["allowed", "half-round-trip", "not-allowed", null] },
+    "zones": {
+      "anyOf": [
+        { "type": "object", "minProperties": 1, "propertyNames": { "$ref": "common.schema.json#/$defs/slug" }, "additionalProperties": { "$ref": "#/$defs/zone" } },
+        { "type": "null" }
+      ]
+    },
+    "tables": { "anyOf": [{ "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/table" } }, { "type": "null" }] },
+    "distance_basis": { "enum": ["trip", "segment", null] },
+    "seasons": {
+      "anyOf": [
+        { "type": "object", "minProperties": 1, "propertyNames": { "$ref": "common.schema.json#/$defs/slug" }, "additionalProperties": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/dateRange" } } },
+        { "type": "null" }
+      ]
+    },
+    "surcharges": {
+      "type": "object",
+      "required": ["default", "by_carrier"],
+      "properties": {
+        "default": { "$ref": "#/$defs/level" },
+        "by_carrier": {
+          "type": "object",
+          "propertyNames": { "$ref": "common.schema.json#/$defs/id" },
+          "additionalProperties": {
+            "type": "object",
+            "required": ["level", "typical_usd"],
+            "properties": { "level": { "$ref": "#/$defs/level" }, "typical_usd": { "anyOf": [{ "type": "integer", "minimum": 0 }, { "type": "null" }] } },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "dynamic": {
+      "anyOf": [
+        { "type": "object", "required": ["floor", "cap"], "properties": { "floor": { "$ref": "#/$defs/pricesOrNull" }, "cap": { "$ref": "#/$defs/pricesOrNull" } }, "additionalProperties": false },
+        { "type": "null" }
+      ]
+    },
+    "notes": {
+      "type": "object",
+      "required": ["stopovers", "open_jaw", "mixed_cabin"],
+      "properties": { "stopovers": { "type": ["string", "null"] }, "open_jaw": { "type": ["string", "null"] }, "mixed_cabin": { "type": ["string", "null"] } },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": { "properties": { "pricing": { "const": "chart" } }, "required": ["pricing"] },
+      "then": { "properties": { "tables": { "type": "array" }, "distance_basis": { "enum": ["trip", "segment"] }, "dynamic": { "type": "null" } } },
+      "else": { "properties": { "zones": { "type": "null" }, "tables": { "type": "null" }, "seasons": { "type": "null" }, "distance_basis": { "type": "null" } } }
+    },
+    { "if": { "properties": { "pricing": { "const": "unknown" } }, "required": ["pricing"] }, "then": { "properties": { "dynamic": { "type": "null" } } } }
+  ],
+  "$defs": {
+    "level": { "enum": ["none", "low", "high", null] },
+    "dateRange": {
+      "type": "object",
+      "required": ["start", "end"],
+      "properties": { "start": { "$ref": "common.schema.json#/$defs/fullDate" }, "end": { "$ref": "common.schema.json#/$defs/fullDate" } },
+      "additionalProperties": false
+    },
+    "countries": { "type": "array", "items": { "type": "string", "pattern": "^[A-Z]{2}$" } },
+    "regions": { "type": "array", "items": { "type": "string", "pattern": "^[A-Z]{2}-[A-Z0-9-]{1,6}$" } },
+    "airports": { "type": "array", "items": { "type": "string", "pattern": "^[A-Z0-9]{3}$" } },
+    "zone": {
+      "type": "object",
+      "required": ["countries", "regions", "regions_exclude", "airports_include", "airports_exclude"],
+      "properties": {
+        "countries": { "$ref": "#/$defs/countries" },
+        "regions": { "$ref": "#/$defs/regions" },
+        "regions_exclude": { "$ref": "#/$defs/regions" },
+        "airports_include": { "$ref": "#/$defs/airports" },
+        "airports_exclude": { "$ref": "#/$defs/airports" }
+      },
+      "additionalProperties": false
+    },
+    "price": { "anyOf": [{ "type": "integer", "minimum": 1 }, { "type": "null" }, { "const": "none" }] },
+    "prices": {
+      "type": "object",
+      "required": ["economy", "premium", "business", "first"],
+      "properties": { "economy": { "$ref": "#/$defs/price" }, "premium": { "$ref": "#/$defs/price" }, "business": { "$ref": "#/$defs/price" }, "first": { "$ref": "#/$defs/price" } },
+      "additionalProperties": false
+    },
+    "pricesOrNull": { "anyOf": [{ "$ref": "#/$defs/prices" }, { "type": "null" }] },
+    "carrierSet": {
+      "anyOf": [
+        { "enum": ["own", "partners", "all"] },
+        { "type": "object", "required": ["carriers"], "properties": { "carriers": { "type": "array", "minItems": 1, "items": { "$ref": "common.schema.json#/$defs/id" } } }, "additionalProperties": false }
+      ]
+    },
+    "band": {
+      "type": "object",
+      "required": ["min", "max"],
+      "properties": { "min": { "type": "integer", "minimum": 0 }, "max": { "anyOf": [{ "type": "integer", "minimum": 1 }, { "type": "null" }] } },
+      "additionalProperties": false
+    },
+    "row": {
+      "type": "object",
+      "required": ["from", "to", "symmetric", "distance", "prices"],
+      "properties": {
+        "from": { "anyOf": [{ "$ref": "common.schema.json#/$defs/slug" }, { "type": "null" }] },
+        "to": { "anyOf": [{ "$ref": "common.schema.json#/$defs/slug" }, { "type": "null" }] },
+        "symmetric": { "type": "boolean" },
+        "distance": { "anyOf": [{ "$ref": "#/$defs/band" }, { "type": "null" }] },
+        "prices": { "$ref": "#/$defs/prices" }
+      },
+      "additionalProperties": false
+    },
+    "table": {
+      "type": "object",
+      "required": ["carriers", "trip", "season", "rows"],
+      "properties": {
+        "carriers": { "$ref": "#/$defs/carrierSet" },
+        "trip": { "enum": ["one-way", "round-trip"] },
+        "season": { "anyOf": [{ "$ref": "common.schema.json#/$defs/slug" }, { "type": "null" }] },
+        "rows": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/row" } }
+      },
+      "additionalProperties": false
+    }
+  }
+}

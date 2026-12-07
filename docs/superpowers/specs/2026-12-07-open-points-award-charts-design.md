@@ -85,8 +85,8 @@ A normal timeline (`initial` plus `events`, parent spec §4.2). The id's slug eq
 | `tables[].trip` | The unit the table's prices are quoted in: `one-way` or `round-trip` |
 | `tables[].season` | `null`, or a key of `seasons` |
 | `rows[].from`, `rows[].to` | Zone slugs, or `null` on distance-only charts |
-| `rows[].symmetric` | Default `true`: the row also prices `to` → `from` |
-| `rows[].distance` | `null`, or a band `{ min, max }` in statute miles, inclusive of `min`, exclusive of `max` |
+| `rows[].symmetric` | Required; the pipeline writes `true` unless the chart says otherwise: the row also prices `to` → `from` |
+| `rows[].distance` | `null`, or a band `{ min, max }` in statute miles, inclusive of `min`, exclusive of `max`; `max` may be `null` for "and over" |
 | `rows[].prices` | Per cabin (`economy`, `premium`, `business`, `first`): points, `null` (unknown) or `"none"` (not bookable in that cabin) |
 | `distance_basis` | `trip` (bands apply to the flown distance of the whole trip) or `segment` (each flight is priced on its own and the prices are added, as with Avios) |
 | `seasons` | `null`, or season key → list of `{ start, end }` date ranges |
@@ -228,7 +228,7 @@ Three charts are hand-checked cell by cell and kept as fixtures with their sourc
 
 ### 7.3 Going forward
 
-Official chart URLs join the watcher's weekly page list. The watcher re-extracts a chart only when its page text changed since the last run, and opens a PR with the new version as an event. Cost stays inside the existing $50 monthly cap.
+Official chart URLs join the watcher's weekly page list. A changed official page opens a watcher issue with the diff, as program pages do today; the event PR comes from running `npm run charts` for that program. The watcher does not re-extract in Actions.
 
 ## 8. Build, schema and docs
 
@@ -268,3 +268,15 @@ Official chart URLs join the watcher's weekly page list. The watcher re-extracts
 | A price looks bookable but the seat never is | Out of scope: availability comes from seats.aero in iexj; quotes carry surcharges and notes, not availability |
 | Charts change without notice | Weekly watcher re-extraction on official pages; `asOf` keeps old answers reproducible |
 | Zone definitions on pages are vague ("Asia 1") | Zone check requires named countries; ambiguous ones stay out of the zone and are listed in the PR |
+
+## 11. Refinements during planning
+
+- A distance band's `max` may be `null`: "and over".
+- `rows[].symmetric` is required in the data; the pipeline writes `true` unless the chart says otherwise.
+- A round-trip table with `one_way: "allowed"` or `"half-round-trip"` quotes half, rounded up, with `halved: true`; with `"not-allowed"` or `null` it quotes the round-trip price with `trip: "round-trip"`.
+- When tables name specific carriers (`{ "carriers": [...] }`), they take precedence over the general `own`/`partners`/`all` tables for those carriers.
+- `verified_as_of` is the latest `accessed` date among the primary sources in force.
+- Only countries are name-checked against the source text; ISO 3166-2 regions and airport codes are not.
+- §7.3: a changed official chart page opens a watcher issue with the diff; the event PR comes from `npm run charts`. The watcher does not re-extract in Actions.
+- `canBook` (can a program book a carrier) moves from a closure inside `routes()` to an exported function in `src/routes.ts`, shared by routes and pricing.
+- Program and carrier ids are checked: an unknown program, carrier or airport code is an error naming it.

@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { SCHEMA_BASE } from "./schema.js";
-import { airportsFile, event, ruleState, smallWorld, source, TEST_AIRPORTS, timeline, tl, writeData } from "./test-fixtures.js";
+import { airportsFile, awardChartState, chartWorld, event, ruleState, smallWorld, source, TEST_AIRPORTS, timeline, tl, writeData } from "./test-fixtures.js";
 import { validate } from "./validate.js";
 
 const CARD = "us/cards/test-bank/test-card";
@@ -138,4 +138,11 @@ test("the airports table must be sorted by code with each code once", () => {
   assert.match(validate(writeData(world)).map((i) => i.message).join("\n"), /sorted/);
   world["global/geo/airports"] = airportsFile([TEST_AIRPORTS[0], TEST_AIRPORTS[0]]);
   assert.match(validate(writeData(world)).map((i) => i.message).join("\n"), /more than once/);
+});
+
+test("chart files in data/global/award-charts and hotel-charts load and validate", () => {
+  assert.deepEqual(validate(writeData(chartWorld())), []);
+  const world = chartWorld();
+  world["global/award-charts/xa-miles"] = timeline("award-chart", "global/award-charts/xa-miles", awardChartState({ pricing: "maybe" }));
+  assert.match(validate(writeData(world)).map((i) => i.message).join("\n"), /pricing/);
 });
