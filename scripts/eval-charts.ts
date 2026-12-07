@@ -8,6 +8,7 @@ import { airportIndex } from "../src/geo.js";
 import { ApiAsk, SessionAsk, type StructuredAsk } from "../pipelines/charts/ask.js";
 import { canonicalAwardState, canonicalHotelState, type ChartPage } from "../pipelines/charts/extract.js";
 import { buildChart } from "../pipelines/charts/run.js";
+import { loadTargets } from "../pipelines/charts/sources.js";
 import { Budget } from "../pipelines/extract/budget.js";
 
 interface Golden {
@@ -25,6 +26,7 @@ const via = viaIndex === -1 ? "session" : process.argv[viaIndex + 1];
 if (via !== "session" && via !== "api") throw new Error(`--via must be session or api, got "${via}"`);
 const { dataset } = loadDataset(join(root, "data"));
 const knownCarriers = new Set([...dataset.entities.values()].filter((e) => e.kind === "carrier").map((e) => e.id));
+const targets = loadTargets(join(root, "pipelines/charts/targets.json"));
 const ask: StructuredAsk = via === "api" ? new ApiAsk(new Anthropic(), new Budget(10)) : new SessionAsk();
 const today = new Date().toISOString().slice(0, 10);
 
@@ -45,7 +47,7 @@ for (const file of readdirSync(dir).filter((f) => f.endsWith(".json")).sort()) {
   const pages = golden.pages.map((p) => ({ url: p.url, kind: p.kind, render: p.render, text: readFileSync(join(dir, p.text_file), "utf-8") }));
   let timeline;
   try {
-    ({ timeline } = await buildChart({ program: golden.program, programName: golden.programName, kind: golden.kind, pages, ask, knownCarriers, airports: airportIndex(dataset), existing: null, skipped: [], today, runs: 2 }));
+    ({ timeline } = await buildChart({ program: golden.program, programName: golden.programName, kind: golden.kind, pages, ask, knownCarriers, airports: airportIndex(dataset), existing: null, skipped: [], today, runs: 2, curatedZones: targets[golden.program]?.zones }));
   } catch (error) {
     console.log(`${golden.programName}: ERROR ${error instanceof Error ? error.message : String(error)}`);
     failed += 1;

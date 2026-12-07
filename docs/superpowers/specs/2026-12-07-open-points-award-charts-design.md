@@ -220,6 +220,8 @@ type AwardQuote =
    - **price check:** each extracted price appears in its source's text in some form (`75,000`, `75000`, `75k`, `75K`). Prices not found become `null` and are listed in the PR;
    - **zone check:** each country placed in a zone is named in the source text (by English name or common alias). Unnamed ones are removed and listed;
    - **cross-check:** when official and blog sources both give a cell, they must agree; disagreements are listed and the official value is kept.
+
+   Curated zones: when a program's page names zones only as continents, a maintainer records the zone's members in `targets.json` (`zones.<slug>` with the membership lists, a required `source` URL and an optional `note`). After the checks, a curated zone replaces the extracted zone of the same slug, skips the zone check and is listed under "Check these" with its source. A curated slug the extraction didn't produce is reported and ignored. Overlaps with other zones still fail validation before any write.
 5. **PR.** The record is written (a new file, or an event dated when the source says the chart took effect, else today) and a PR is opened. Its body renders each table as markdown for side-by-side review with the source.
 
 A program the pipeline finds no fixed prices for gets `pricing: "dynamic"` (with a quoted source saying so where one exists) or `unknown`.
@@ -288,3 +290,4 @@ Official chart URLs join the watcher's weekly page list. A changed official page
 - A chart can name carriers it prices dynamically: `dynamic_carriers` (required, `[]` when none). `awardPrice` returns `dynamic` for them, with no floor or cap, before it looks at any table, the program's own airline included.
 - The pipeline extracts twice (`runs: 2` in `npm run charts` and the eval) and unions zone members, because the accuracy gate showed zone members dropped in some single runs while prices were stable. Other disagreements between the runs are flagged in the PR; the chart keeps run 1's values, never a mix of prices.
 - A rerun whose chart no longer lists a carrier the existing chart priced dynamically adds a "Check these" line naming it.
+- A `targets.json` entry may carry curated `zones` (membership lists, required `source` URL, optional `note`); `loadTargets` throws naming the program and zone when one is malformed. The union also lists, per zone, the codes run 2 added, and the "no longer priced dynamically" line appears only when the new chart is priced from the table.

@@ -1,10 +1,12 @@
+import type { AwardChartState } from "../../src/awards.js";
 import type { Airport } from "../../src/geo.js";
 import { isValidFullDate } from "../../src/dates.js";
 import { replay, type Timeline } from "../../src/replay.js";
 import type { StructuredAsk } from "./ask.js";
-import { compareAwardRuns, compareHotelRuns, unionZones } from "./compare.js";
+import { compareAwardRuns, compareHotelRuns, MEMBER_LISTS, unionZones } from "./compare.js";
 import { chartSources, checkAwardPrices, checkDisagreements, checkHotelPrices, checkZones, type UnfoundPrice } from "./check.js";
 import { extractAward, extractHotel, toAwardState, toHotelState, type AwardExtraction, type ReadPage } from "./extract.js";
+import type { CuratedZone } from "./sources.js";
 import { chartTimeline } from "./records.js";
 import { awardMarkdown, hotelMarkdown } from "./report.js";
 
@@ -16,12 +18,27 @@ export interface SkippedPage {
 function notices(input: { existing: Timeline | null; skipped: SkippedPage[]; today: string }, pricing: string, dates: { effective: string | null; effective_future: string | null }, dynamicCarriers: string[] = []): string[] {
   const before = input.existing ? (replay(input.existing, "new").state as { pricing?: string; dynamic_carriers?: string[] }) : undefined;
   const lines = before?.pricing === "chart" && pricing !== "chart" ? [`This replaces a fixed award chart with pricing ${pricing}; confirm the program really changed`] : [];
-  for (const carrier of before?.dynamic_carriers ?? []) {
+  for (const carrier of pricing === "chart" ? (before?.dynamic_carriers ?? []) : []) {
     if (!dynamicCarriers.includes(carrier)) lines.push(`${carrier} is no longer listed as priced dynamically; it will now be priced from the chart`);
   }
   if (dates.effective_future !== null && isValidFullDate(dates.effective_future) && dates.effective_future > input.today) lines.push(`A page announces a new chart from ${dates.effective_future}; rerun on or after that date`);
   if (dates.effective !== null && isValidFullDate(dates.effective) && dates.effective > input.today) lines.push(`The page's effective date ${dates.effective} is in the future; the record is dated today`);
   return [...lines, ...input.skipped.map((page) => `${page.url} could not be read: ${page.reason}`)];
+}
+
+function applyCuratedZones(zones: NonNullable<AwardChartState["zones"]> | null, curated: Record<string, CuratedZone>): { zones: NonNullable<AwardChartState["zones"]> | null; notices: string[] } {
+  const result = zones === null ? null : { ...zones };
+  const notices: string[] = [];
+  for (const [slug, zone] of Object.entries(curated)) {
+    if (result === null || !(slug in result)) {
+      notices.push(`Curated zone ${slug} is not in the extracted chart; ignored`);
+      continue;
+    }
+    const lists = Object.fromEntries(MEMBER_LISTS.map((list) => [list, [...new Set(zone[list].map((code) => code.trim().toUpperCase()))].sort()])) as Record<(typeof MEMBER_LISTS)[number], string[]>;
+    result[slug] = lists;
+    notices.push(`Zone ${slug} uses curated members from ${zone.source}${zone.note ? `: ${zone.note}` : ""}`);
+  }
+  return { zones: result, notices };
 }
 
 export async function buildChart(input: {
@@ -36,6 +53,7 @@ export async function buildChart(input: {
   skipped: SkippedPage[];
   today: string;
   runs?: number;
+  curatedZones?: Record<string, CuratedZone>;
 }): Promise<{ timeline: Timeline | null; markdown: string }> {
   const runs = input.runs ?? 1;
   const texts = input.pages.map((p) => p.text);
@@ -55,7 +73,11 @@ export async function buildChart(input: {
       zoned = { ...firstZoned, extraction: union.extraction };
       runNotices = [...union.notices, ...compareAwardRuns(convert(firstZoned.extraction, priced.unfound).state, convert(zoned2.extraction, priced2.unfound).state)];
     }
-    const { state, dropped } = convert(zoned.extraction, priced.unfound);
+    const converted = convert(zoned.extraction, priced.unfound);
+    const { dropped } = converted;
+    const curated = applyCuratedZones(converted.state.zones, input.curatedZones ?? {});
+    const state = { ...converted.state, zones: curated.zones };
+    runNotices = [...runNotices, ...curated.notices];
     if (state.pricing === "chart" && (state.tables ?? []).length === 0) throw new Error(`${input.programName}: no usable prices found on the pages`);
     const used = [...zoned.extraction.tables.flatMap((t) => t.rows.map((r) => r.page)), ...zoned.extraction.quotes.map((q) => q.page)];
     const sources = chartSources(used, zoned.extraction.quotes, input.pages, input.today);

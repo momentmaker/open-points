@@ -181,3 +181,71 @@ test("a carrier still listed as dynamic is not flagged", async () => {
   const { markdown } = await buildChart({ program: "global/programs/aeroplan", programName: "Aeroplan", kind: "award-chart", pages, ask: askReturning(extraction({ dynamic_carrier_codes: ["LH"] })), knownCarriers: new Set(["global/carriers/lh"]), existing, skipped: [], today: "2026-12-08" });
   assert.doesNotMatch(markdown, /no longer listed/);
 });
+
+const curated = (over: Record<string, unknown> = {}) => ({ countries: [], regions: [], regions_exclude: [], airports_include: [], airports_exclude: [], source: "https://air.example/zones", note: null, ...over });
+const withCurated = (curatedZones: Record<string, ReturnType<typeof curated>>, output: unknown = extraction()) =>
+  buildChart({ program: "global/programs/aeroplan", programName: "Aeroplan", kind: "award-chart", pages, ask: askReturning(output), knownCarriers: new Set(), existing: null, skipped: [], today: "2026-12-08", curatedZones });
+
+test("a curated zone replaces the extracted members and says so", async () => {
+  const { timeline: written, markdown } = await withCurated({ "asia-1": curated({ countries: ["kr", "JP"], note: "from the PDF" }) });
+  assert.deepEqual(zonesOf(written)["asia-1"].countries, ["JP", "KR"]);
+  assert.match(markdown, /- Zone asia-1 uses curated members from https:\/\/air\.example\/zones: from the PDF/);
+});
+
+test("a curated zone without a note omits the colon", async () => {
+  const { markdown } = await withCurated({ "asia-1": curated({ countries: ["JP"] }) });
+  assert.match(markdown, /- Zone asia-1 uses curated members from https:\/\/air\.example\/zones\n/);
+});
+
+test("a curated zone the extraction did not produce is reported and ignored", async () => {
+  const { timeline: written, markdown } = await withCurated({ europe: curated({ countries: ["DE"] }) });
+  assert.equal(zonesOf(written).europe, undefined);
+  assert.match(markdown, /- Curated zone europe is not in the extracted chart; ignored/);
+});
+
+test("curated members the page never names are kept", async () => {
+  const { timeline: written } = await withCurated({ "asia-1": curated({ countries: ["JP", "NZ"] }) });
+  assert.deepEqual(zonesOf(written)["asia-1"].countries, ["JP", "NZ"]);
+});
+
+test("a curated zone that overlaps another zone is left to validation", async () => {
+  const { timeline: written } = await withCurated({ "asia-1": curated({ countries: ["CA"] }) });
+  assert.deepEqual(zonesOf(written)["asia-1"].countries, ["CA"]);
+  assert.deepEqual(zonesOf(written)["north-america"].countries, ["CA"]);
+});
+
+test("curated zones are applied after the two-run union", async () => {
+  const second = extraction({ zones: [zone("North America", ["US", "CA"]), zone("Asia 1", ["JP", "KR"])] });
+  const ask = askSequence([extraction(), second]);
+  const { timeline: written } = await buildChart({ program: "global/programs/aeroplan", programName: "Aeroplan", kind: "award-chart", pages, ask, knownCarriers: new Set(), existing: null, skipped: [], today: "2026-12-08", runs: 2, curatedZones: { "asia-1": curated({ countries: ["TH"] }) } });
+  assert.deepEqual(zonesOf(written)["asia-1"].countries, ["TH"]);
+});
+
+test("the union says which codes run 2 added to a zone", async () => {
+  const first = extraction({ zones: [zone("North America", ["US", "CA"]), zone("Asia 1", ["JP"])] });
+  const second = extraction({ zones: [zone("North America", ["US", "CA"]), zone("Asia 1", ["JP", "KR"])] });
+  const page = [{ ...pages[0], text: `${pages[0].text} Japan Korea` }];
+  const { markdown } = await buildChart({ program: "global/programs/aeroplan", programName: "Aeroplan", kind: "award-chart", pages: page, ask: askSequence([first, second]), knownCarriers: new Set(), existing: null, skipped: [], today: "2026-12-08", runs: 2 });
+  assert.match(markdown, /- Zone asia-1: run 2 added KR\n/);
+});
+
+test("the union says nothing when run 2 adds nothing", async () => {
+  const { markdown } = await twoRuns(extraction(), extraction());
+  assert.doesNotMatch(markdown, /run 2 added/);
+});
+
+test("a dropped dynamic carrier is not flagged when the new pricing is not chart", async () => {
+  const existing = timeline("award-chart", "global/award-charts/aeroplan", awardChartState({ program: "global/programs/aeroplan", dynamic_carriers: ["global/carriers/lh"] })) as Timeline;
+  const { markdown } = await awardRun(extraction({ pricing: "unknown" }), { existing });
+  assert.doesNotMatch(markdown, /no longer listed/);
+  assert.match(markdown, /replaces a fixed award chart/);
+});
+
+test("two page-supported prices that differ keep run 1's and show both values", async () => {
+  const base = extraction();
+  const run = (economy: number) => extraction({ tables: [{ ...base.tables[0], rows: [{ ...base.tables[0].rows[0], prices: { ...base.tables[0].rows[0].prices, economy } }] }] });
+  const both = [{ ...pages[0], text: `${pages[0].text} Economy 75,000 on another route` }];
+  const { timeline: written, markdown } = await buildChart({ program: "global/programs/aeroplan", programName: "Aeroplan", kind: "award-chart", pages: both, ask: askSequence([run(35000), run(75000)]), knownCarriers: new Set(), existing: null, skipped: [], today: "2026-12-08", runs: 2 });
+  assert.equal((written?.initial.state as any).tables[0].rows[0].prices.economy, 35000);
+  assert.match(markdown, /\.economy: run 1 35000, run 2 75000/);
+});

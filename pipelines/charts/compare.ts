@@ -2,7 +2,7 @@ import type { AwardChartState, HotelChartState, Row, Table } from "../../src/awa
 import { canonicalAwardState, canonicalHotelState, slugify, type AwardExtraction } from "./extract.js";
 
 const MAX_LISTED = 10;
-const MEMBER_LISTS = ["countries", "regions", "regions_exclude", "airports_include", "airports_exclude"] as const;
+export const MEMBER_LISTS = ["countries", "regions", "regions_exclude", "airports_include", "airports_exclude"] as const;
 
 type Cells = Map<string, string>;
 
@@ -71,6 +71,7 @@ export const compareHotelRuns = (first: HotelChartState, second: HotelChartState
 
 export function unionZones(first: AwardExtraction, second: AwardExtraction): { extraction: AwardExtraction; notices: string[] } {
   const extraction = structuredClone(first);
+  const notices: string[] = [];
   const secondBySlug = new Map(second.zones.map((z) => [slugify(z.slug), z]));
   const seen = new Set<string>();
   for (const zone of extraction.zones) {
@@ -78,11 +79,15 @@ export function unionZones(first: AwardExtraction, second: AwardExtraction): { e
     seen.add(key);
     const other = secondBySlug.get(key);
     if (!other) continue;
+    const added: string[] = [];
     for (const list of MEMBER_LISTS) {
-      const merged = new Set([...zone[list], ...other[list]].map((code) => code.trim().toUpperCase()));
+      const before = new Set(zone[list].map((code) => code.trim().toUpperCase()));
+      const merged = new Set([...before, ...other[list].map((code) => code.trim().toUpperCase())]);
+      added.push(...[...merged].filter((code) => !before.has(code)));
       zone[list] = [...merged].sort();
     }
+    if (added.length > 0) notices.push(`Zone ${key}: run 2 added ${added.join(", ")}`);
   }
-  const notices = [...secondBySlug.keys()].filter((key) => !seen.has(key)).map((key) => `run 2 also found zone ${key}; not added`);
+  notices.push(...[...secondBySlug.keys()].filter((key) => !seen.has(key)).map((key) => `run 2 also found zone ${key}; not added`));
   return { extraction, notices };
 }
