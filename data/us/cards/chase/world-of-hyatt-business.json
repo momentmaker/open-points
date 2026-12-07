@@ -72,6 +72,43 @@
           "url": "https://www.doctorofcredit.com/chase-world-of-hyatt-business-card-70000-points-with-7000-spend/"
         }
       ]
+    },
+    {
+      "announced": null,
+      "audience": "all",
+      "changes": [
+        {
+          "from": null,
+          "op": "set",
+          "path": "/business",
+          "to": {
+            "personal_guarantee": true,
+            "reports_to_personal_credit": null,
+            "sole_proprietor_ok": true
+          }
+        }
+      ],
+      "effective": "2026-12-06",
+      "key": "2026-12-business-terms",
+      "note": "Recorded from the issuer's own pages as of this date; earlier terms aren't recorded.",
+      "sources": [
+        {
+          "accessed": "2026-12-06",
+          "archive_url": null,
+          "kind": "official-page",
+          "quote": "You, together with the business, are responsible for repaying all balances on the account.",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/business-credit-cards/world-of-hyatt/hyatt-business-card"
+        },
+        {
+          "accessed": "2026-12-06",
+          "archive_url": null,
+          "kind": "official-page",
+          "quote": "Freelancers, sole proprietors and even gig workers can apply for business credit cards.",
+          "type": "primary",
+          "url": "https://www.chase.com/personal/credit-cards/education/basics/business-credit-card-faqs"
+        }
+      ]
     }
   ],
   "initial": {
@@ -132,6 +169,14 @@
         "quote": "Plus, earn 1 Bonus Point per $1 spent on all other purchases.",
         "type": "primary",
         "url": "https://creditcards.chase.com/business-credit-cards/world-of-hyatt/hyatt-business-card"
+      },
+      {
+        "accessed": "2026-12-06",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "World of Hyatt Business Credit Card",
+        "type": "primary",
+        "url": "https://creditcards.chase.com/business-credit-cards/world-of-hyatt/hyatt-business-card"
       }
     ],
     "state": {
@@ -144,7 +189,7 @@
       },
       "benefits": null,
       "business": null,
-      "card_type": null,
+      "card_type": "credit",
       "credits": null,
       "earn": {
         "advertising": {

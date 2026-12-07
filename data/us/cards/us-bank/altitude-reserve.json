@@ -339,6 +339,14 @@
         "quote": "Earn 3X points for every $1 on eligible net travel purchases and mobile wallet spending.",
         "type": "primary",
         "url": "https://www.usbank.com/credit-cards/altitude-reserve-visa-infinite-credit-card.html"
+      },
+      {
+        "accessed": "2026-12-06",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "Use your rewards to lower your credit card balance.",
+        "type": "primary",
+        "url": "https://rewards.usbank.com/benefits/card/AltitudeReserveBenefits"
       }
     ],
     "state": {
@@ -351,7 +359,7 @@
       },
       "benefits": null,
       "business": "none",
-      "card_type": null,
+      "card_type": "credit",
       "credits": null,
       "earn": {
         "travel": {

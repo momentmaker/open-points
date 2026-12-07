@@ -1058,6 +1058,14 @@
         "quote": "You'll earn 1 point for each $1 spent on all other purchases.",
         "type": "primary",
         "url": "https://creditcards.chase.com/credit-cards/chase-sapphire-reserve"
+      },
+      {
+        "accessed": "2026-12-06",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "Chase Sapphire Reserve® Credit Card",
+        "type": "primary",
+        "url": "https://creditcards.chase.com/rewards-credit-cards/sapphire/reserve"
       }
     ],
     "state": {
@@ -1070,7 +1078,7 @@
       },
       "benefits": null,
       "business": "none",
-      "card_type": null,
+      "card_type": "credit",
       "credits": null,
       "earn": {
         "dining": {

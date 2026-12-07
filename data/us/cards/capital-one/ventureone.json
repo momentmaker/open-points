@@ -388,6 +388,14 @@
         "quote": "1.25 miles per dollar on every purchase",
         "type": "primary",
         "url": "http://www.capitalone.com:80/credit-cards/venture-one-rewards/?"
+      },
+      {
+        "accessed": "2026-12-06",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "The actual number of miles you earn will depend on your credit limit and purchase activity.",
+        "type": "primary",
+        "url": "https://www.capitalone.com/credit-cards/ventureone/"
       }
     ],
     "state": {
@@ -400,7 +408,7 @@
       },
       "benefits": null,
       "business": "none",
-      "card_type": null,
+      "card_type": "credit",
       "credits": null,
       "earn": {
         "other": {

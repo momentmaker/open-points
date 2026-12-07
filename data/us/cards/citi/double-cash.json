@@ -201,13 +201,21 @@
         "quote": "Earn 2% cash back on purchases; 1% when you buy plus 1% as you pay",
         "type": "primary",
         "url": "https://www.citi.com/credit-cards/citi-double-cash-credit-card"
+      },
+      {
+        "accessed": "2026-12-06",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "The Citi Double Cash® Card is a Mastercard credit card that provides Cardmembers with cash back rewards.",
+        "type": "primary",
+        "url": "https://www.citi.com/credit-cards/citi-double-cash-credit-card"
       }
     ],
     "state": {
       "annual_fee": null,
       "benefits": null,
       "business": "none",
-      "card_type": null,
+      "card_type": "credit",
       "credits": null,
       "earn": {
         "other": {

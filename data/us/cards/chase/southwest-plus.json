@@ -1738,6 +1738,14 @@
         "quote": "You'll earn 1 point for each $1 spent on all other purchases.",
         "type": "primary",
         "url": "https://creditcards.chase.com/travel-credit-cards/southwest/plus"
+      },
+      {
+        "accessed": "2026-12-06",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "Southwest Rapid Rewards® Plus Credit Card",
+        "type": "primary",
+        "url": "https://creditcards.chase.com/travel-credit-cards/southwest/plus"
       }
     ],
     "state": {
@@ -1750,7 +1758,7 @@
       },
       "benefits": null,
       "business": "none",
-      "card_type": null,
+      "card_type": "credit",
       "credits": null,
       "earn": {
         "car-rentals": {

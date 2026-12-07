@@ -533,6 +533,43 @@
           "url": "https://awardwallet.com/blog/chase-credit-card-offer-history/"
         }
       ]
+    },
+    {
+      "announced": null,
+      "audience": "all",
+      "changes": [
+        {
+          "from": null,
+          "op": "set",
+          "path": "/business",
+          "to": {
+            "personal_guarantee": true,
+            "reports_to_personal_credit": null,
+            "sole_proprietor_ok": true
+          }
+        }
+      ],
+      "effective": "2026-12-06",
+      "key": "2026-12-business-terms",
+      "note": "Recorded from the issuer's own pages as of this date; earlier terms aren't recorded.",
+      "sources": [
+        {
+          "accessed": "2026-12-06",
+          "archive_url": null,
+          "kind": "official-page",
+          "quote": "You, together with the business, are responsible for repaying all balances on the account.",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/business-credit-cards/ink/cash"
+        },
+        {
+          "accessed": "2026-12-06",
+          "archive_url": null,
+          "kind": "official-page",
+          "quote": "Freelancers, sole proprietors and even gig workers can apply for business credit cards.",
+          "type": "primary",
+          "url": "https://www.chase.com/personal/credit-cards/education/basics/business-credit-card-faqs"
+        }
+      ]
     }
   ],
   "initial": {
@@ -577,6 +614,14 @@
         "quote": "Earn 1% cash back on all other purchases–with no limit to the amount you can earn.",
         "type": "primary",
         "url": "https://creditcards.chase.com/credit-cards/small-business/ink-cash"
+      },
+      {
+        "accessed": "2026-12-06",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "Ink Business Cash® Credit Card",
+        "type": "primary",
+        "url": "https://creditcards.chase.com/business-credit-cards/ink/cash"
       }
     ],
     "state": {
@@ -589,7 +634,7 @@
       },
       "benefits": null,
       "business": null,
-      "card_type": null,
+      "card_type": "credit",
       "credits": null,
       "earn": {
         "dining": {

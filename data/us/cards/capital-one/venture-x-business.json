@@ -67,6 +67,51 @@
           "url": "https://www.capitalone.com/small-business/credit-cards/venture-x-business/"
         }
       ]
+    },
+    {
+      "announced": null,
+      "audience": "all",
+      "changes": [
+        {
+          "from": null,
+          "op": "set",
+          "path": "/business",
+          "to": {
+            "personal_guarantee": true,
+            "reports_to_personal_credit": false,
+            "sole_proprietor_ok": true
+          }
+        }
+      ],
+      "effective": "2026-12-06",
+      "key": "2026-12-business-terms",
+      "note": "Recorded from the issuer's own pages as of this date; earlier terms aren't recorded.",
+      "sources": [
+        {
+          "accessed": "2026-12-06",
+          "archive_url": null,
+          "kind": "official-page",
+          "quote": "Venture X Business and Venture Business cards don’t report card usage to the consumer credit bureaus while the account is in good standing",
+          "type": "primary",
+          "url": "https://www.capitalone.com/learn-grow/business-resources/do-capital-one-business-cards-report-to-personal-credit/"
+        },
+        {
+          "accessed": "2026-12-06",
+          "archive_url": null,
+          "kind": "official-page",
+          "quote": "Many business credit cards require a personal guarantee, especially for new or smaller businesses.",
+          "type": "primary",
+          "url": "https://www.capitalone.com/learn-grow/business-resources/business-cards-personal-guarantees/"
+        },
+        {
+          "accessed": "2026-12-06",
+          "archive_url": null,
+          "kind": "official-page",
+          "quote": "Tax ID or Employer ID Number (EIN), or an SSN for sole proprietorships",
+          "type": "primary",
+          "url": "https://www.capitalone.com/small-business/credit-cards/venture-x-business/"
+        }
+      ]
     }
   ],
   "initial": {

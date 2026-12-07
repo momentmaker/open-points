@@ -392,6 +392,14 @@
         "quote": "Yes, 3X points may be earned on travel purchases.",
         "type": "primary",
         "url": "https://creditcards.wellsfargo.com/autograph-visa-credit-card/?sub_channel=WEB&vendor_code=WF"
+      },
+      {
+        "accessed": "2026-12-06",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "Rewards Credit Card",
+        "type": "primary",
+        "url": "https://creditcards.wellsfargo.com/autograph-visa-credit-card/"
       }
     ],
     "state": {
@@ -404,7 +412,7 @@
       },
       "benefits": null,
       "business": "none",
-      "card_type": null,
+      "card_type": "credit",
       "credits": null,
       "earn": {
         "dining": {

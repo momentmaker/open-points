@@ -413,6 +413,14 @@
         "quote": "1X Point on All Other Purchases",
         "type": "primary",
         "url": "https://www.citi.com/credit-cards/citi-premier-credit-card"
+      },
+      {
+        "accessed": "2026-12-06",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "Citi Strata Premier® - Travel Credit Card | Citi.com",
+        "type": "primary",
+        "url": "https://www.citi.com/credit-cards/citi-strata-premier-credit-card"
       }
     ],
     "state": {
@@ -425,7 +433,7 @@
       },
       "benefits": null,
       "business": "none",
-      "card_type": null,
+      "card_type": "credit",
       "credits": null,
       "earn": {
         "dining": {

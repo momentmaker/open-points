@@ -60,6 +60,14 @@
         "quote": "1 point per dollar spent on All Other Purchases",
         "type": "primary",
         "url": "https://www.citi.com/credit-cards/citi-strata-credit-card"
+      },
+      {
+        "accessed": "2026-12-06",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "Stay updated on balance, payments and credit limits via email or text.",
+        "type": "primary",
+        "url": "https://www.citi.com/credit-cards/citi-strata-credit-card"
       }
     ],
     "state": {
@@ -72,7 +80,7 @@
       },
       "benefits": null,
       "business": "none",
-      "card_type": null,
+      "card_type": "credit",
       "credits": null,
       "earn": {
         "car-rentals-portal": {

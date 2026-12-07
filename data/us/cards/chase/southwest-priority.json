@@ -961,6 +961,14 @@
         "quote": "Earn 1 point for every $1 you spend on all other purchases.",
         "type": "primary",
         "url": "https://creditcards.chase.com/travel-credit-cards/southwest/priority"
+      },
+      {
+        "accessed": "2026-12-06",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "Southwest Rapid Rewards® Priority Credit Card",
+        "type": "primary",
+        "url": "https://creditcards.chase.com/travel-credit-cards/southwest/priority"
       }
     ],
     "state": {
@@ -973,7 +981,7 @@
       },
       "benefits": null,
       "business": "none",
-      "card_type": null,
+      "card_type": "credit",
       "credits": null,
       "earn": {
         "flights": {

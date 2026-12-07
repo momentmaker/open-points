@@ -472,6 +472,14 @@
         "quote": "2 miles per $1 spent on all other travel purchases.",
         "type": "primary",
         "url": "https://creditcards.chase.com/travel-credit-cards/united/club-infinite"
+      },
+      {
+        "accessed": "2026-12-06",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "United Club Credit Card",
+        "type": "primary",
+        "url": "https://creditcards.chase.com/travel-credit-cards/united/club-infinite"
       }
     ],
     "state": {
@@ -484,7 +492,7 @@
       },
       "benefits": null,
       "business": "none",
-      "card_type": null,
+      "card_type": "credit",
       "credits": null,
       "earn": {
         "dining": {

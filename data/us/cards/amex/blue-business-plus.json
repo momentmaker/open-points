@@ -120,6 +120,14 @@
         "quote": "2X points on the first $50,000 in purchases each year",
         "type": "primary",
         "url": "https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/american-express-blue-business-plus-credit-card-amex"
+      },
+      {
+        "accessed": "2026-12-06",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "Blue Business Plus Credit Card",
+        "type": "primary",
+        "url": "https://www.americanexpress.com/content/dam/amex/en-us/company/legal/cardmember-agreements/public-site-2022-q4-pdf-cmas/gcs-small-business/blue-business-plus-cc-12-31-2022.pdf"
       }
     ],
     "state": {
@@ -132,7 +140,7 @@
       },
       "benefits": null,
       "business": null,
-      "card_type": null,
+      "card_type": "credit",
       "credits": null,
       "earn": {
         "other": {

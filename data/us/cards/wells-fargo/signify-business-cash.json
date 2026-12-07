@@ -1,7 +1,37 @@
 {
   "$schema": "https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0/schema/v0/card.schema.json",
   "id": "us/cards/wells-fargo/signify-business-cash",
-  "events": [],
+  "events": [
+    {
+      "announced": null,
+      "audience": "all",
+      "changes": [
+        {
+          "from": null,
+          "op": "set",
+          "path": "/business",
+          "to": {
+            "personal_guarantee": null,
+            "reports_to_personal_credit": null,
+            "sole_proprietor_ok": true
+          }
+        }
+      ],
+      "effective": "2026-12-06",
+      "key": "2026-12-business-terms",
+      "note": "Recorded from the issuer's own pages as of this date; earlier terms aren't recorded.",
+      "sources": [
+        {
+          "accessed": "2026-12-06",
+          "archive_url": null,
+          "kind": "official-page",
+          "quote": "(guarantor for the business or a sole proprietor)",
+          "type": "primary",
+          "url": "https://www.wellsfargo.com/biz/business-credit/agreements/signify-business-cash-agreement/"
+        }
+      ]
+    }
+  ],
   "initial": {
     "effective": "2024-04-30",
     "sources": [
@@ -28,6 +58,14 @@
         "quote": "You will earn unlimited 2% cash rewards on purchases made for your business.",
         "type": "primary",
         "url": "https://creditcards.wellsfargo.com/business-credit-cards/signify-business-cash-credit-card/?FPID=7086BAI6000000&product_code=BD&subproduct_code=BCMC&cx_nm=CXNAME_CSMPD_NF&lang=en&linkloc=fnnf&RCTTST=DHKOBZX&sub_channel=WEB&vendor_code=WF"
+      },
+      {
+        "accessed": "2026-12-06",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "A business credit card is a card designed specifically for business purposes.",
+        "type": "primary",
+        "url": "https://creditcards.wellsfargo.com/business-credit-cards/signify-business-cash-credit-card/"
       }
     ],
     "state": {
@@ -40,7 +78,7 @@
       },
       "benefits": null,
       "business": null,
-      "card_type": null,
+      "card_type": "credit",
       "credits": null,
       "earn": {
         "other": {

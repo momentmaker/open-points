@@ -706,6 +706,14 @@
         "quote": "Earn 1 point per dollar spent on all other purchases.",
         "type": "primary",
         "url": "https://creditcards.chase.com/credit-cards/chase-sapphire-preferred"
+      },
+      {
+        "accessed": "2026-12-06",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "Chase Sapphire Preferred® Credit Card",
+        "type": "primary",
+        "url": "https://creditcards.chase.com/rewards-credit-cards/sapphire/preferred"
       }
     ],
     "state": {
@@ -718,7 +726,7 @@
       },
       "benefits": null,
       "business": "none",
-      "card_type": null,
+      "card_type": "credit",
       "credits": null,
       "earn": {
         "dining": {

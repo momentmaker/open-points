@@ -327,6 +327,14 @@
         "quote": "Earn 2 miles for each $1 spent on local transit and commuting",
         "type": "primary",
         "url": "https://creditcards.chase.com/travel-credit-cards/united/united-gateway"
+      },
+      {
+        "accessed": "2026-12-06",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "Travel Credit Card Rewards & Benefits",
+        "type": "primary",
+        "url": "https://creditcards.chase.com/travel-credit-cards/united/united-gateway"
       }
     ],
     "state": {
@@ -339,7 +347,7 @@
       },
       "benefits": null,
       "business": "none",
-      "card_type": null,
+      "card_type": "credit",
       "credits": null,
       "earn": {
         "flights": {
