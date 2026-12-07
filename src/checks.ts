@@ -13,7 +13,7 @@ interface Ref {
 
 const CATEGORIES_ID = "global/taxonomy/categories";
 
-function statesOf(entity: Entity): State[] {
+export function statesOf(entity: Entity): State[] {
   if (!TIMELINE_KINDS.has(entity.kind)) return [entity.json as State];
   const timeline = entity.json as Timeline;
   return [timeline.initial.state, ...(["new", "existing"] as const).flatMap((a) => replaySteps(timeline, a).steps.map((s) => s.state))];
@@ -89,9 +89,19 @@ function refsOf(kind: Kind, state: State): Ref[] {
       break;
     }
     case "categories":
-    case "award-chart":
-    case "hotel-chart":
     case "airports":
+      break;
+    case "award-chart": {
+      add("program", state.program, "program");
+      ((state.tables ?? []) as { carriers: unknown }[]).forEach((table, t) => {
+        const listed = (table.carriers as { carriers?: unknown } | null)?.carriers;
+        if (Array.isArray(listed)) listed.forEach((id, i) => add(`tables[${t}].carriers[${i}]`, id, "carrier"));
+      });
+      for (const id of keysOf((state.surcharges as { by_carrier?: unknown } | null)?.by_carrier)) add(`surcharges.by_carrier.${id}`, id, "carrier");
+      break;
+    }
+    case "hotel-chart":
+      add("program", state.program, "program");
       break;
   }
   return refs;

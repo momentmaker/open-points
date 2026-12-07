@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { SCHEMA_BASE } from "./schema.js";
-import { airportsFile, awardChartState, chartWorld, event, ruleState, smallWorld, source, TEST_AIRPORTS, timeline, tl, writeData } from "./test-fixtures.js";
+import { airportsFile, awardChartState, chartWorld, event, hotelChartState, ruleState, smallWorld, source, TEST_AIRPORTS, timeline, tl, writeData } from "./test-fixtures.js";
 import { validate } from "./validate.js";
 
 const CARD = "us/cards/test-bank/test-card";
@@ -145,4 +145,63 @@ test("chart files in data/global/award-charts and hotel-charts load and validate
   const world = chartWorld();
   world["global/award-charts/xa-miles"] = timeline("award-chart", "global/award-charts/xa-miles", awardChartState({ pricing: "maybe" }));
   assert.match(validate(writeData(world)).map((i) => i.message).join("\n"), /pricing/);
+});
+
+const AWARD = "global/award-charts/xa-miles";
+const messagesFor = (world: Record<string, unknown>) => validate(writeData(world)).map((i) => i.message).join("\n");
+const withChart = (state: Record<string, unknown>) => {
+  const world = chartWorld();
+  world[AWARD] = timeline("award-chart", AWARD, state);
+  return world;
+};
+const chartRows = () => structuredClone(awardChartState().tables) as any[];
+
+test("a chart's program must match its id and have the right type", () => {
+  assert.match(messagesFor(withChart(awardChartState({ program: "global/programs/xc-miles" }))), /does not match/);
+  const world = chartWorld();
+  world["global/hotel-charts/xa-miles"] = timeline("hotel-chart", "global/hotel-charts/xa-miles", hotelChartState({ program: "global/programs/xa-miles" }));
+  assert.match(messagesFor(world), /needs a hotel program/);
+});
+
+test("carrier ids in tables and surcharges must exist", () => {
+  const tables = chartRows();
+  tables[1].carriers = { carriers: ["global/carriers/zz"] };
+  assert.match(messagesFor(withChart(awardChartState({ tables }))), /tables\[1\]\.carriers\[0\] → "global\/carriers\/zz": no such carrier/);
+  assert.match(messagesFor(withChart(awardChartState({ surcharges: { default: null, by_carrier: { "global/carriers/zz": { level: "high", typical_usd: null } } } }))), /no such carrier/);
+});
+
+test("rows must name zones the chart defines, and seasons it lists", () => {
+  const tables = chartRows();
+  tables[0].rows[2].to = "europe";
+  assert.match(messagesFor(withChart(awardChartState({ tables }))), /names zone "europe", which is not in zones/);
+  const seasonal = chartRows();
+  seasonal[0].season = "peak";
+  assert.match(messagesFor(withChart(awardChartState({ tables: seasonal }))), /season "peak", which is not in seasons/);
+});
+
+test("overlapping distance bands for the same pair fail; reverse one-way rows don't", () => {
+  const tables = chartRows();
+  tables[0].rows[1].distance = { min: 5000, max: null };
+  assert.match(messagesFor(withChart(awardChartState({ tables }))), /same distances/);
+  const reversed = chartRows();
+  reversed[0].rows.push({ ...reversed[0].rows[2], from: "hawaii", to: "home", symmetric: false });
+  assert.match(messagesFor(withChart(awardChartState({ tables: reversed }))), /same distances/);
+  const oneWays = chartRows();
+  oneWays[1].rows = [
+    { ...oneWays[1].rows[0], symmetric: false },
+    { ...oneWays[1].rows[0], from: "asia", to: "home", symmetric: false },
+  ];
+  assert.deepEqual(validate(writeData(withChart(awardChartState({ tables: oneWays })))), []);
+});
+
+test("an airport in two zones of one chart fails, naming the zones and the airport", () => {
+  const state = awardChartState();
+  (state.zones as any).home.regions_exclude = [];
+  assert.match(messagesFor(withChart(state)), /zones "hawaii" and "home" both contain HNL/);
+});
+
+test("a season that ends before it starts fails", () => {
+  const tables = chartRows();
+  tables[0].season = "peak";
+  assert.match(messagesFor(withChart(awardChartState({ tables, seasons: { peak: [{ start: "2027-04-06", end: "2027-03-14" }] } }))), /ends before it starts/);
 });
