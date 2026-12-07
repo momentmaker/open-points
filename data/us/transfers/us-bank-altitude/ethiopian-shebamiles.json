@@ -26,7 +26,9 @@
         "to": 1
       },
       "ratio_by_card": null,
-      "requires_any_card": null,
+      "requires_any_card": [
+        "us/cards/us-bank/altitude-reserve"
+      ],
       "status": "active",
       "to": "global/programs/ethiopian-shebamiles",
       "transfer_time": null
