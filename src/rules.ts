@@ -114,9 +114,35 @@ function exclusiveHolding(rule: RuleState, accounts: Account[], asOf: string): O
   return accounts.some((a) => isOpenOn(a, asOf) && inSet(rule.params.while_holding, rule.issuer, a)) ? { status: "blocked", until: null } : null;
 }
 
+function latest(dates: string[]): string | null {
+  return dates.length === 0 ? null : ([...dates].sort().at(-1) ?? null);
+}
+
+function bonusLookback(rule: RuleState, accounts: Account[], asOf: string, candidate: Account): Outcome {
+  const p = rule.params;
+  const matching = accounts.filter((a) => (p.on === "this-card" ? a.id === candidate.id : inSet(p.on, rule.issuer, a)));
+  const recent = (date: string) => date <= asOf && (p.lookback === "lifetime" || inWindow(date, p.lookback, asOf));
+  const until = (date: string) => (p.lookback === "lifetime" ? null : addWindow(date, p.lookback));
+
+  if (p.trigger === "bonus-received") {
+    const dated = matching.map((a) => a.entry.bonus_received).filter((d): d is string => typeof d === "string" && d !== "none" && recent(d));
+    const hit = latest(dated);
+    if (hit) return { status: "blocked", until: until(hit) };
+    return matching.some((a) => a.entry.bonus_received === null && recent(a.entry.opened)) ? { status: "uncertain", until: null } : null;
+  }
+  if (p.trigger === "opened") {
+    const hit = latest(matching.map((a) => a.entry.opened).filter(recent));
+    return hit ? { status: "blocked", until: until(hit) } : null;
+  }
+  const lastHeld = latest(matching.filter((a) => a.entry.opened <= asOf).map((a) => (a.entry.closed === null || a.entry.closed > asOf ? asOf : a.entry.closed)));
+  const stillHeld = matching.some((a) => isOpenOn(a, asOf));
+  return lastHeld && recent(lastHeld) ? { status: "blocked", until: stillHeld ? null : until(lastHeld) } : null;
+}
+
 const EVALUATE: Partial<Record<RuleState["type"], (rule: RuleState, accounts: Account[], asOf: string, candidate: Account) => Outcome>> = {
   "new-account-limit": newAccountLimit,
   "holding-limit": holdingLimit,
+  "bonus-lookback": bonusLookback,
   "exclusive-holding": exclusiveHolding,
 };
 

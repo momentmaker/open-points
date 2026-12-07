@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { loadDataset } from "./dataset.js";
 import { addWindow, eligibility, type HistoryEntry } from "./rules.js";
-import { cardState, issuerState, ruleState, smallWorld, source, timeline, writeData } from "./test-fixtures.js";
+import { cardState, event, issuerState, ruleState, smallWorld, source, timeline, writeData } from "./test-fixtures.js";
 
 const ASOF = "2026-06-15";
 const CARD = "us/cards/test-bank/test-card";
@@ -136,4 +136,62 @@ test("holding limit with card types: known types are filtered, unknown types mak
   assert.equal(run("charge-a", CARD.split("/").pop()!), "likely");
   assert.equal(run("charge-a", "charge-b"), "blocked");
   assert.equal(run("unknown-a", "unknown-b", "unknown-c"), "uncertain");
+});
+
+const lifetime = ruleState({ effect: "no-bonus", type: "bonus-lookback", applies_to: { cards: [CARD] }, params: { lookback: "lifetime", trigger: "held", on: "this-card" }, summary: { en: "Welcome offer not available if you have or have had this card." } });
+const family48 = ruleState({ effect: "no-bonus", type: "bonus-lookback", applies_to: { family: "gems" }, params: { lookback: { months: 48 }, trigger: "bonus-received", on: { family: "gems" } } });
+
+test("a lifetime rule blocks the bonus for anyone who has held the card, with no until", () => {
+  const verdict = eligibility(world({ r: lifetime }), CARD, [opened(CARD, "2015-01-01", { closed: "2016-01-01" })], { asOf: ASOF });
+  assert.deepEqual([verdict.bonus.status, verdict.bonus.reasons[0].until, verdict.approval.status], ["blocked", null, "likely"]);
+  assert.equal(eligibility(world({ r: lifetime }), CARD, [], { asOf: ASOF }).bonus.status, "likely");
+});
+
+test("a 48-month family rule blocks until 48 months after the last family bonus", () => {
+  const history = [opened(SIBLING, "2023-01-01", { bonus_received: "2023-04-10" })];
+  const sib2 = "us/cards/test-bank/sibling-two";
+  const w = smallWorld();
+  w[SIBLING] = timeline("card", SIBLING, cardState({ name: { en: "Sibling" }, family: "gems" }));
+  w[sib2] = timeline("card", sib2, cardState({ name: { en: "Sibling Two" }, family: "gems" }));
+  w["us/rules/test-bank/r"] = timeline("rule", "us/rules/test-bank/r", family48);
+  const verdict = eligibility(loadDataset(writeData(w)).dataset, sib2, history, { asOf: ASOF });
+  assert.deepEqual([verdict.bonus.status, verdict.bonus.reasons[0].until], ["blocked", "2027-04-10"]);
+});
+
+test("an unknown bonus date makes a bonus-received rule uncertain; 'none' clears it", () => {
+  assert.equal(eligibility(world({ r: family48 }), SIBLING, [opened(SIBLING, "2024-01-01", { bonus_received: null })], { asOf: ASOF }).bonus.status, "uncertain");
+  assert.equal(eligibility(world({ r: family48 }), SIBLING, [opened(SIBLING, "2024-01-01", { bonus_received: "none" })], { asOf: ASOF }).bonus.status, "likely");
+});
+
+test("a bonus lookback can name another issuer's cards", () => {
+  const cross = ruleState({ effect: "no-bonus", type: "bonus-lookback", applies_to: { cards: [CARD] }, params: { lookback: { months: 24 }, trigger: "bonus-received", on: { cards: [OTHER] } } });
+  const verdict = eligibility(world({ r: cross }), CARD, [opened(OTHER, "2025-03-01", { bonus_received: "2025-05-01" })], { asOf: ASOF });
+  assert.deepEqual([verdict.bonus.status, verdict.bonus.reasons[0].until], ["blocked", "2027-05-01"]);
+});
+
+test("a discretionary rule makes an otherwise-likely verdict uncertain", () => {
+  const popup = ruleState({ effect: "no-bonus", type: "discretionary", params: {}, summary: { en: "The issuer may decline the bonus at its discretion." } });
+  const verdict = eligibility(world({ r: popup }), CARD, [], { asOf: ASOF });
+  assert.deepEqual([verdict.bonus.status, verdict.bonus.reasons[0].summary], ["uncertain", "The issuer may decline the bonus at its discretion."]);
+});
+
+test("several blocking rules are all listed, each with its own until", () => {
+  const history = ["2024-08-01", "2025-01-01", "2025-06-01", "2026-01-01", "2026-03-01"].map((d) => opened(OTHER, d));
+  const sameIssuer = ruleState({ params: { max_existing: 0, window: { months: 6 }, counts: { issuers: "all", segments: ["personal"], reports_to_personal_credit: null, authorized_user: false } } });
+  const verdict = eligibility(world({ a: ruleState(), b: sameIssuer }), CARD, history, { asOf: ASOF });
+  assert.deepEqual(verdict.approval.reasons.map((r) => [r.rule, r.until]), [["us/rules/test-bank/a", "2026-08-01"], ["us/rules/test-bank/b", "2026-09-01"]]);
+});
+
+test("rules are read as of the date: a rule that starts later doesn't apply yet, and a change applies from its date", () => {
+  const w = smallWorld();
+  const rule = timeline("rule", "us/rules/test-bank/r", ruleState(), [
+    event("2026-07-tighter", "2026-07-01", [{ op: "set", path: "/params/max_existing", from: 4, to: 2 }]),
+  ]);
+  rule.initial.effective = "2026-01-01";
+  w["us/rules/test-bank/r"] = rule;
+  const dataset = loadDataset(writeData(w)).dataset;
+  const three = ["2025-01-01", "2025-06-01", "2026-01-01"].map((d) => opened("us/cards/test-bank/test-card", d));
+  assert.equal(eligibility(dataset, CARD, three, { asOf: "2025-12-01" }).approval.status, "likely");
+  assert.equal(eligibility(dataset, CARD, three, { asOf: "2026-06-15" }).approval.status, "likely");
+  assert.equal(eligibility(dataset, CARD, three, { asOf: "2026-07-15" }).approval.status, "blocked");
 });
