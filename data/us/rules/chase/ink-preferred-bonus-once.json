@@ -1,0 +1,37 @@
+{
+  "$schema": "https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0/schema/v0/rule.schema.json",
+  "id": "us/rules/chase/ink-preferred-bonus-once",
+  "events": [],
+  "initial": {
+    "effective": "2026-12-06",
+    "sources": [
+      {
+        "accessed": "2026-12-06",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "The new cardmember bonus may not be available to you if you have ever had this card",
+        "type": "primary",
+        "url": "https://creditcards.chase.com/business-credit-cards/ink/business-preferred"
+      }
+    ],
+    "state": {
+      "applies_to": {
+        "cards": [
+          "us/cards/chase/ink-business-preferred"
+        ]
+      },
+      "effect": "no-bonus",
+      "issuer": "us/issuers/chase",
+      "params": {
+        "lookback": "lifetime",
+        "on": "this-card",
+        "trigger": "held"
+      },
+      "status": "active",
+      "summary": {
+        "en": "The new cardmember bonus may not be available if you have ever had this card."
+      },
+      "type": "bonus-lookback"
+    }
+  }
+}

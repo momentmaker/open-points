@@ -137,8 +137,10 @@ function holdingLimit(rule: RuleState, accounts: Account[], asOf: string): Outco
   return held.length + unknownCount > p.max_existing ? { status: "uncertain", until: null } : null;
 }
 
-function exclusiveHolding(rule: RuleState, accounts: Account[], asOf: string): Outcome {
-  return accounts.some((a) => isOwn(a) && isOpenOn(a, asOf) && inSet(rule.params.while_holding, rule.issuer, a)) ? { status: "blocked", until: null } : null;
+function exclusiveHolding(rule: RuleState, accounts: Account[], asOf: string, candidate: Account): Outcome {
+  const held = rule.params.while_holding;
+  const matches = (a: Account) => (held === "this-card" ? a.id === candidate.id : inSet(held, rule.issuer, a));
+  return accounts.some((a) => isOwn(a) && isOpenOn(a, asOf) && matches(a)) ? { status: "blocked", until: null } : null;
 }
 
 function latest(dates: string[]): string | null {

@@ -88,7 +88,7 @@
     "exclusiveHolding": {
       "type": "object",
       "required": ["while_holding"],
-      "properties": { "while_holding": { "$ref": "#/$defs/cardSet" } },
+      "properties": { "while_holding": { "anyOf": [{ "const": "this-card" }, { "$ref": "#/$defs/cardSet" }] } },
       "additionalProperties": false
     }
   }

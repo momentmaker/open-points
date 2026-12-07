@@ -1,0 +1,61 @@
+{
+  "$schema": "https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0/schema/v0/rule.schema.json",
+  "id": "us/rules/chase/southwest-personal-not-while-holding",
+  "events": [],
+  "initial": {
+    "effective": "2026-12-06",
+    "sources": [
+      {
+        "accessed": "2026-12-06",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "not available to either (i) current Cardmembers of any Southwest Rapid Rewards® Credit Card, or (ii) previous Cardmembers of any Southwest Rapid Rewards Credit Card who received a new Cardmember",
+        "type": "primary",
+        "url": "https://creditcards.chase.com/travel-credit-cards/southwest/plus"
+      },
+      {
+        "accessed": "2026-12-06",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "not available to either (i) current Cardmembers of any Southwest Rapid Rewards ® Credit Card, or (ii) previous Cardmembers of any Southwest Rapid Rewards Credit Card who received a new Cardmember",
+        "type": "primary",
+        "url": "https://creditcards.chase.com/travel-credit-cards/southwest/premier"
+      },
+      {
+        "accessed": "2026-12-06",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "not available to either (i) current Cardmembers of any Southwest Rapid Rewards ® Credit Card, or (ii) previous Cardmembers of any Southwest Rapid Rewards Credit Card who received a new Cardmember",
+        "type": "primary",
+        "url": "https://creditcards.chase.com/travel-credit-cards/southwest/priority"
+      }
+    ],
+    "state": {
+      "applies_to": {
+        "cards": [
+          "us/cards/chase/southwest-plus",
+          "us/cards/chase/southwest-premier",
+          "us/cards/chase/southwest-priority"
+        ]
+      },
+      "effect": "no-approval",
+      "issuer": "us/issuers/chase",
+      "params": {
+        "while_holding": {
+          "cards": [
+            "us/cards/chase/southwest-plus",
+            "us/cards/chase/southwest-premier",
+            "us/cards/chase/southwest-priority",
+            "us/cards/chase/southwest-premier-business",
+            "us/cards/chase/southwest-performance-business"
+          ]
+        }
+      },
+      "status": "active",
+      "summary": {
+        "en": "Personal Southwest cards aren't available to you while you have any Southwest Rapid Rewards credit card."
+      },
+      "type": "exclusive-holding"
+    }
+  }
+}

@@ -229,6 +229,11 @@ test("a new-account limit must say which card types it counts", () => {
   assert.notDeepEqual(schemas.validateState("rule", ruleState({ params: { ...ruleState().params, counts: { ...counts, card_types: ["debit"] } } })), []);
 });
 
+test("exclusive holding accepts this-card", () => {
+  const schemas = createSchemaValidator();
+  assert.deepEqual(schemas.validateState("rule", ruleState({ type: "exclusive-holding", params: { while_holding: "this-card" } })), []);
+});
+
 test("a rule's parameters must match its type", () => {
   const schemas = createSchemaValidator();
   assert.notDeepEqual(schemas.validateState("rule", ruleState({ type: "holding-limit" })), []);

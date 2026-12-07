@@ -76,7 +76,7 @@ A rule's history is ordinary events. When Citi moves from a 24-month to a 48-mon
    Examples: Amex "have or have had this Card" (lifetime, held, this card); Citi's 48 months since a bonus on the same family; Chase Sapphire's 48 months; Amex family rules ("no Gold bonus if you have or have had the Platinum"); the Marriott rules spanning Chase and Amex, where `on.cards` lists the other issuer's cards.
 4. **`exclusive-holding`**: no approval while holding any of a set of cards.
    ```
-   params: { while_holding: { family: "<slug>" } | { cards: [<card ids>] } }
+   params: { while_holding: "this-card" | { family: "<slug>" } | { cards: [<card ids>] } }
    ```
    Example: Chase allows one Sapphire at a time.
 5. **`discretionary`**: the issuer decides case by case in ways no rule predicts (Amex's application pop-ups). No parameters. The evaluator reports `uncertain` with the summary.

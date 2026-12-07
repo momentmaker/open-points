@@ -1,0 +1,49 @@
+{
+  "$schema": "https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0/schema/v0/rule.schema.json",
+  "id": "us/rules/chase/marriott-bold-boundless-not-while-holding",
+  "events": [],
+  "initial": {
+    "effective": "2026-12-06",
+    "sources": [
+      {
+        "accessed": "2026-12-06",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "not available to you if (1) you currently have any of the following cards or (2) you received a new cardmember bonus for any of the following cards within the last 24 months: Marriott Bonvoy ®",
+        "type": "primary",
+        "url": "https://creditcards.chase.com/travel-credit-cards/marriott-bonvoy/bold"
+      },
+      {
+        "accessed": "2026-12-06",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "not available to you if (1) you currently have any of the following cards or (2) you received a new cardmember bonus for any of the following cards within the last 24 months: Marriott Bonvoy ®",
+        "type": "primary",
+        "url": "https://creditcards.chase.com/travel-credit-cards/marriott-bonvoy/boundless"
+      }
+    ],
+    "state": {
+      "applies_to": {
+        "cards": [
+          "us/cards/chase/marriott-bold",
+          "us/cards/chase/marriott-boundless"
+        ]
+      },
+      "effect": "no-approval",
+      "issuer": "us/issuers/chase",
+      "params": {
+        "while_holding": {
+          "cards": [
+            "us/cards/chase/marriott-bold",
+            "us/cards/chase/marriott-boundless"
+          ]
+        }
+      },
+      "status": "active",
+      "summary": {
+        "en": "The Marriott Bonvoy Bold and Boundless cards aren't available to you while you have either of them."
+      },
+      "type": "exclusive-holding"
+    }
+  }
+}

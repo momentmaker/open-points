@@ -1,0 +1,147 @@
+{
+  "$schema": "https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0/schema/v0/rule.schema.json",
+  "id": "us/rules/chase/not-within-24-months-of-this-cards-bonus",
+  "events": [],
+  "initial": {
+    "effective": "2026-12-06",
+    "sources": [
+      {
+        "accessed": "2026-12-06",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "not available to either (i) current cardmembers of this credit card, or (ii) previous cardmembers of this credit card who received a new cardmember bonus for this credit card within the last 24 months",
+        "type": "primary",
+        "url": "https://creditcards.chase.com/travel-credit-cards/avios/aer-lingus"
+      },
+      {
+        "accessed": "2026-12-06",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "not available to either (i) current cardmembers of this credit card, or (ii) previous cardmembers of this credit card who received a new cardmember bonus for this credit card within the last 24 months",
+        "type": "primary",
+        "url": "https://creditcards.chase.com/travel-credit-cards/avios/british-airways"
+      },
+      {
+        "accessed": "2026-12-06",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "not available to either (i) current cardmembers of this credit card, or (ii) previous cardmembers of this credit card who received a new cardmember bonus for this credit card within the last 24 months",
+        "type": "primary",
+        "url": "https://creditcards.chase.com/cash-back-credit-cards/freedom/flex"
+      },
+      {
+        "accessed": "2026-12-06",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "not available to either (i) current cardmembers of this credit card, or (ii) previous cardmembers of this credit card who received a new cardmember bonus for this credit card within the last 24 months",
+        "type": "primary",
+        "url": "https://creditcards.chase.com/cash-back-credit-cards/freedom/unlimited"
+      },
+      {
+        "accessed": "2026-12-06",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "not available to either (i) current cardmembers of this credit card, or (ii) previous cardmembers of this credit card who received a new cardmember bonus for this credit card within the last 24 months",
+        "type": "primary",
+        "url": "https://creditcards.chase.com/travel-credit-cards/avios/iberia"
+      },
+      {
+        "accessed": "2026-12-06",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "not available to you if (1) you currently have this card or (2) you received a new Cardmember bonus for this card within the last 24 months",
+        "type": "primary",
+        "url": "https://creditcards.chase.com/travel-credit-cards/marriott-bonvoy/bountiful"
+      },
+      {
+        "accessed": "2026-12-06",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "not available to either (i) current Cardmembers of this credit card, or (ii) previous Cardmembers of this credit card who received a new Cardmember bonus for this credit card within the last 24 months",
+        "type": "primary",
+        "url": "https://creditcards.chase.com/business-credit-cards/united/united-business-card"
+      },
+      {
+        "accessed": "2026-12-06",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "not available to either (i) current cardmembers of any United Club SM credit card, or (ii) previous cardmembers of any United Club credit card who received a new Cardmember bonus for this credit card",
+        "type": "primary",
+        "url": "https://creditcards.chase.com/travel-credit-cards/united/club-infinite"
+      },
+      {
+        "accessed": "2026-12-06",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "not available to either (i) current Cardmembers of this credit card, or (ii) previous Cardmembers of this credit card who received a new Cardmember bonus for this credit card within the last 24 months",
+        "type": "primary",
+        "url": "https://creditcards.chase.com/business-credit-cards/united/united-club-business"
+      },
+      {
+        "accessed": "2026-12-06",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "not available to either (i) current cardmembers of this credit card, or (ii) previous cardmembers of this credit card who received a new cardmember bonus for this credit card within the last 24 months",
+        "type": "primary",
+        "url": "https://creditcards.chase.com/travel-credit-cards/united/united-explorer"
+      },
+      {
+        "accessed": "2026-12-06",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "not available to either (i) current cardmembers of this credit card, or (ii) previous cardmembers of this credit card who received a new cardmember bonus for this credit card within the last 24 months",
+        "type": "primary",
+        "url": "https://creditcards.chase.com/travel-credit-cards/united/united-gateway"
+      },
+      {
+        "accessed": "2026-12-06",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "not available to either (i) current cardmembers of this credit card, or (ii) previous cardmembers of this credit card who received a new cardmember bonus for this credit card within the last 24 months",
+        "type": "primary",
+        "url": "https://creditcards.chase.com/travel-credit-cards/united/united-quest"
+      },
+      {
+        "accessed": "2026-12-06",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "not available to either (i) current Cardmembers of this credit card, or (ii) previous Cardmembers of this credit card who received a new Cardmember bonus for this credit card within the last 24 months",
+        "type": "primary",
+        "url": "https://creditcards.chase.com/travel-credit-cards/world-of-hyatt-credit-card"
+      }
+    ],
+    "state": {
+      "applies_to": {
+        "cards": [
+          "us/cards/chase/aer-lingus",
+          "us/cards/chase/british-airways",
+          "us/cards/chase/freedom-flex",
+          "us/cards/chase/freedom-unlimited",
+          "us/cards/chase/iberia",
+          "us/cards/chase/marriott-bountiful",
+          "us/cards/chase/united-business",
+          "us/cards/chase/united-club",
+          "us/cards/chase/united-club-business",
+          "us/cards/chase/united-explorer",
+          "us/cards/chase/united-gateway",
+          "us/cards/chase/united-quest",
+          "us/cards/chase/world-of-hyatt"
+        ]
+      },
+      "effect": "no-approval",
+      "issuer": "us/issuers/chase",
+      "params": {
+        "lookback": {
+          "months": 24
+        },
+        "on": "this-card",
+        "trigger": "bonus-received"
+      },
+      "status": "active",
+      "summary": {
+        "en": "The card isn't available to you if you received its new cardmember bonus in the past 24 months."
+      },
+      "type": "bonus-lookback"
+    }
+  }
+}
