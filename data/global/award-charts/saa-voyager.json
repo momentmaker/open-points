@@ -1,0 +1,49 @@
+{
+  "$schema": "https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0/schema/v0/award-chart.schema.json",
+  "id": "global/award-charts/saa-voyager",
+  "events": [],
+  "initial": {
+    "effective": "2026-12-07",
+    "sources": [
+      {
+        "accessed": "2026-12-07",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "There is no Award chart for Dynamic Awards.",
+        "type": "primary",
+        "url": "https://voyager.flysaa.com/sa-dynamic-award"
+      },
+      {
+        "accessed": "2026-12-07",
+        "archive_url": null,
+        "kind": "blog",
+        "quote": null,
+        "type": "secondary",
+        "url": "https://www.crazy4points.com/programs/south-african-airways"
+      }
+    ],
+    "state": {
+      "distance_basis": null,
+      "dynamic": {
+        "cap": null,
+        "floor": null
+      },
+      "dynamic_carriers": [],
+      "notes": {
+        "mixed_cabin": null,
+        "open_jaw": null,
+        "stopovers": null
+      },
+      "one_way": null,
+      "pricing": "dynamic",
+      "program": "global/programs/saa-voyager",
+      "seasons": null,
+      "surcharges": {
+        "by_carrier": {},
+        "default": null
+      },
+      "tables": null,
+      "zones": null
+    }
+  }
+}
