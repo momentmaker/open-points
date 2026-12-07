@@ -285,3 +285,47 @@ test("a new-account limit with card types counts only those types; an unknown ty
   assert.equal(run("credit-a", "credit-b"), "blocked");
   assert.equal(run("credit-a", "unknown-a"), "uncertain");
 });
+
+function ruleWorld(rule: ReturnType<typeof timeline>) {
+  const w = smallWorld();
+  w[rule.id] = rule;
+  return loadDataset(writeData(w)).dataset;
+}
+
+test("a rule that starts some time in a month is uncertain during that month when it would block", () => {
+  const rule = timeline("rule", "us/rules/test-bank/r", ruleState({ params: { max_existing: 0, window: { months: 6 }, counts: { issuers: "all", segments: ["personal"], reports_to_personal_credit: null, authorized_user: false, card_types: null } } }));
+  rule.initial.effective = "2026-06";
+  const dataset = ruleWorld(rule);
+  const history = [opened(CARD, "2026-05-01")];
+  const during = eligibility(dataset, CARD, history, { asOf: "2026-06-15" });
+  assert.deepEqual(during.approval.reasons.map((r) => [r.rule, r.status, r.until]), [["us/rules/test-bank/r", "uncertain", null]]);
+  assert.equal(eligibility(dataset, CARD, history, { asOf: "2026-05-31" }).approval.status, "likely");
+  assert.equal(eligibility(dataset, CARD, history, { asOf: "2026-06-30" }).approval.status, "blocked");
+  assert.equal(eligibility(dataset, CARD, [], { asOf: "2026-06-15" }).approval.status, "likely");
+});
+
+test("a change dated only to a month is uncertain during that month when it changes the outcome", () => {
+  const rule = timeline("rule", "us/rules/test-bank/r", ruleState(), [event("2026-06-tighter", "2026-06", [{ op: "set", path: "/params/max_existing", from: 4, to: 2 }])]);
+  const dataset = ruleWorld(rule);
+  const three = ["2025-01-01", "2025-06-01", "2026-01-01"].map((d) => opened(CARD, d));
+  assert.equal(eligibility(dataset, CARD, three, { asOf: "2026-06-15" }).approval.status, "uncertain");
+  assert.equal(eligibility(dataset, CARD, three, { asOf: "2026-05-31" }).approval.status, "likely");
+  assert.equal(eligibility(dataset, CARD, three, { asOf: "2026-07-01" }).approval.status, "blocked");
+  assert.equal(eligibility(dataset, CARD, three.slice(0, 2), { asOf: "2026-06-15" }).approval.status, "likely");
+});
+
+test("a pending change that blocks either way stays blocked, until the later of the two dates", () => {
+  const rule = timeline("rule", "us/rules/test-bank/r", ruleState({ params: { max_existing: 0, window: { months: 6 }, counts: { issuers: "all", segments: ["personal"], reports_to_personal_credit: null, authorized_user: false, card_types: null } } }), [
+    event("2026-06-longer", "2026-06", [{ op: "set", path: "/params/window/months", from: 6, to: 12 }]),
+  ]);
+  const verdict = eligibility(ruleWorld(rule), CARD, [opened(CARD, "2026-03-01")], { asOf: "2026-06-15" });
+  assert.deepEqual([verdict.approval.status, verdict.approval.reasons[0].until], ["blocked", "2027-03-01"]);
+});
+
+test("rulesGoverning counts a rule that may already have started", () => {
+  const rule = timeline("rule", "us/rules/test-bank/r", ruleState());
+  rule.initial.effective = "2026-06";
+  const dataset = ruleWorld(rule);
+  assert.deepEqual(rulesGoverning(dataset, CARD, { asOf: "2026-06-15" }), ["us/rules/test-bank/r"]);
+  assert.deepEqual(rulesGoverning(dataset, CARD, { asOf: "2026-05-31" }), []);
+});

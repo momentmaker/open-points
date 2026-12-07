@@ -1,6 +1,6 @@
 import { isValidFullDate } from "./dates.js";
-import { stateOf, type Dataset } from "./dataset.js";
-import { isVerifiedAsOf, type Timeline } from "./replay.js";
+import { stateOf, type Dataset, type Entity } from "./dataset.js";
+import { asOf as replayAsOf, isVerifiedAsOf, type Timeline } from "./replay.js";
 
 export interface HistoryEntry {
   card: string | { issuer: string; segment: "personal" | "business" | "corporate"; reports_to_personal_credit: boolean | null };
@@ -179,6 +179,35 @@ function verdict(reasons: Reason[]): Verdict {
   return { status, reasons };
 }
 
+function ruleStates(entity: Entity, date: string): [RuleState | null, RuleState | null] {
+  const timeline = entity.json as Timeline;
+  return [
+    replayAsOf(timeline, date, "new").state as RuleState | null,
+    replayAsOf(timeline, date, "new", { pending: "apply" }).state as RuleState | null,
+  ];
+}
+
+const governs = (rule: RuleState | null, card: { id: string | null; issuer: string; family: string | null }): rule is RuleState =>
+  rule !== null && rule.status === "active" && inSet(rule.applies_to, rule.issuer, card);
+
+type Finding = { effect: RuleState["effect"]; status: "blocked" | "uncertain"; until: string | null; summary: string };
+
+function evaluate(rule: RuleState | null, accounts: Account[], asOf: string, candidate: Account): Finding | null {
+  if (!governs(rule, candidate)) return null;
+  const outcome: Outcome = rule.type === "discretionary" ? { status: "uncertain", until: null } : (EVALUATE[rule.type]?.(rule, accounts, asOf, candidate) ?? null);
+  return outcome && { effect: rule.effect, ...outcome, summary: rule.summary.en };
+}
+
+const laterUntil = (a: string | null, b: string | null): string | null => (a === null || b === null ? null : a > b ? a : b);
+
+function settle(before: Finding | null, after: Finding | null): Finding[] {
+  if (before === null && after === null) return [];
+  if (before && after && before.effect === after.effect && before.status === after.status) return [{ ...after, until: laterUntil(before.until, after.until) }];
+  const summary = (after ?? before)!.summary;
+  const effects = [...new Set([before?.effect, after?.effect].filter((e): e is RuleState["effect"] => e !== undefined))];
+  return effects.map((effect) => ({ effect, status: "uncertain", until: null, summary }));
+}
+
 export function eligibility(dataset: Dataset, cardId: string, history: HistoryEntry[], opts: { asOf?: string } = {}): Eligibility {
   const asOf = opts.asOf ?? new Date().toISOString().slice(0, 10);
   const candidateInfo = cardInfo(dataset, cardId, asOf);
@@ -187,11 +216,10 @@ export function eligibility(dataset: Dataset, cardId: string, history: HistoryEn
   const reasons: Record<RuleState["effect"], Reason[]> = { "no-approval": [], "no-bonus": [] };
 
   for (const entity of [...dataset.entities.values()].filter((e) => e.kind === "rule").sort((a, b) => a.id.localeCompare(b.id))) {
-    const rule = stateOf(entity, { asOf }) as RuleState | null;
-    if (!rule || rule.status !== "active" || !inSet(rule.applies_to, rule.issuer, candidate)) continue;
-    const outcome: Outcome = rule.type === "discretionary" ? { status: "uncertain", until: null } : (EVALUATE[rule.type]?.(rule, accounts, asOf, candidate) ?? null);
-    if (!outcome) continue;
-    reasons[rule.effect].push({ rule: entity.id, ...outcome, verified: isVerifiedAsOf(entity.json as Timeline, asOf, "new"), summary: rule.summary.en });
+    const [before, after] = ruleStates(entity, asOf).map((rule) => evaluate(rule, accounts, asOf, candidate));
+    for (const { effect, ...finding } of settle(before, after)) {
+      reasons[effect].push({ rule: entity.id, status: finding.status, until: finding.until, verified: isVerifiedAsOf(entity.json as Timeline, asOf, "new"), summary: finding.summary });
+    }
   }
   return { approval: verdict(reasons["no-approval"]), bonus: verdict(reasons["no-bonus"]) };
 }
@@ -200,11 +228,7 @@ export function rulesGoverning(dataset: Dataset, cardId: string, opts: { asOf?: 
   const asOf = opts.asOf ?? new Date().toISOString().slice(0, 10);
   const card = { id: cardId, ...cardInfo(dataset, cardId, asOf) };
   return [...dataset.entities.values()]
-    .filter((e) => e.kind === "rule")
-    .filter((e) => {
-      const rule = stateOf(e, { asOf }) as RuleState | null;
-      return rule !== null && rule.status === "active" && inSet(rule.applies_to, rule.issuer, card);
-    })
+    .filter((e) => e.kind === "rule" && ruleStates(e, asOf).some((rule) => governs(rule, card)))
     .map((e) => e.id)
     .sort();
 }

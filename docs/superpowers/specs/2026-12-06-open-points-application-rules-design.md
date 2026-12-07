@@ -115,6 +115,7 @@ reason = { "rule": "<rule id>", "status": "blocked" | "uncertain",
 ```
 
 - Rules are read as of `asOf` (default today), for new applicants, so a planner can ask about a future application date and see rule changes already recorded.
+- A rule's start or change may be dated only to a month or a year. While `asOf` falls inside such a window the evaluator reads the rule both as before and as after it; if the two give different outcomes the rule is `uncertain` (`until` null). A rule that may already have started also counts as governing a card for the watcher.
 - A verdict is `blocked` if any applicable rule blocks, `uncertain` if none blocks but one is discretionary or lacks a fact, otherwise `likely`. `reasons` lists every rule that blocks or is uncertain.
 - `until` is the date the block lifts given the history alone: for a window, the day the oldest counted account leaves it; for a lookback, the trigger date plus the lookback. It is `null` when the block lifts only by closing a card, or for a lifetime rule.
 - `verified` is the rule's verified status as of `asOf` (`isVerifiedAsOf`), so a planner can present a community rule as "widely reported".
