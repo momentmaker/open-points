@@ -24,8 +24,7 @@
     "zones": {
       "atlantic": {
         "countries": [
-          "IN",
-          "QA"
+          "IN"
         ],
         "regions": [],
         "regions_exclude": [],
@@ -48,7 +47,6 @@
       "pacific": {
         "countries": [
           "AU",
-          "CN",
           "HK",
           "JP",
           "KR",

@@ -16,7 +16,7 @@
     "pricing": "chart",
     "one_way": "allowed",
     "zones": {
-      "japan": {
+      "zone-1": {
         "countries": [
           "JP"
         ],
@@ -25,7 +25,17 @@
         "airports_include": [],
         "airports_exclude": []
       },
-      "south-korea-russia-1": {
+      "zone-10": {
+        "countries": [],
+        "regions": [],
+        "regions_exclude": [],
+        "airports_include": [
+          "PER",
+          "SYD"
+        ],
+        "airports_exclude": []
+      },
+      "zone-2": {
         "countries": [
           "KR"
         ],
@@ -36,7 +46,7 @@
         ],
         "airports_exclude": []
       },
-      "asia-1": {
+      "zone-3": {
         "countries": [],
         "regions": [],
         "regions_exclude": [],
@@ -62,7 +72,7 @@
           "XMN"
         ]
       },
-      "asia-2": {
+      "zone-4": {
         "countries": [],
         "regions": [],
         "regions_exclude": [],
@@ -84,7 +94,7 @@
           "SZB"
         ]
       },
-      "hawaii": {
+      "zone-5": {
         "countries": [],
         "regions": [
           "US-HI"
@@ -93,7 +103,7 @@
         "airports_include": [],
         "airports_exclude": []
       },
-      "north-america": {
+      "zone-6": {
         "countries": [],
         "regions": [],
         "regions_exclude": [],
@@ -118,7 +128,7 @@
           "YVR"
         ]
       },
-      "europe-russia-2": {
+      "zone-7": {
         "countries": [],
         "regions": [],
         "regions_exclude": [],
@@ -151,16 +161,6 @@
           "VST",
           "ZIA"
         ]
-      },
-      "oceania": {
-        "countries": [],
-        "regions": [],
-        "regions_exclude": [],
-        "airports_include": [
-          "PER",
-          "SYD"
-        ],
-        "airports_exclude": []
       }
     },
     "tables": [
@@ -170,8 +170,8 @@
         "season": "low",
         "rows": [
           {
-            "from": "japan",
-            "to": "south-korea-russia-1",
+            "from": "zone-1",
+            "to": "zone-2",
             "symmetric": true,
             "distance": null,
             "prices": {
@@ -182,8 +182,8 @@
             }
           },
           {
-            "from": "japan",
-            "to": "asia-1",
+            "from": "zone-1",
+            "to": "zone-3",
             "symmetric": true,
             "distance": null,
             "prices": {
@@ -194,8 +194,8 @@
             }
           },
           {
-            "from": "japan",
-            "to": "asia-2",
+            "from": "zone-1",
+            "to": "zone-4",
             "symmetric": true,
             "distance": null,
             "prices": {
@@ -206,8 +206,8 @@
             }
           },
           {
-            "from": "japan",
-            "to": "hawaii",
+            "from": "zone-1",
+            "to": "zone-5",
             "symmetric": true,
             "distance": null,
             "prices": {
@@ -218,8 +218,8 @@
             }
           },
           {
-            "from": "japan",
-            "to": "north-america",
+            "from": "zone-1",
+            "to": "zone-6",
             "symmetric": true,
             "distance": null,
             "prices": {
@@ -230,8 +230,8 @@
             }
           },
           {
-            "from": "japan",
-            "to": "europe-russia-2",
+            "from": "zone-1",
+            "to": "zone-7",
             "symmetric": true,
             "distance": null,
             "prices": {
@@ -242,8 +242,8 @@
             }
           },
           {
-            "from": "japan",
-            "to": "oceania",
+            "from": "zone-1",
+            "to": "zone-10",
             "symmetric": true,
             "distance": null,
             "prices": {
@@ -254,8 +254,8 @@
             }
           },
           {
-            "from": "south-korea-russia-1",
-            "to": "asia-1",
+            "from": "zone-2",
+            "to": "zone-3",
             "symmetric": true,
             "distance": null,
             "prices": {
@@ -266,8 +266,8 @@
             }
           },
           {
-            "from": "south-korea-russia-1",
-            "to": "asia-2",
+            "from": "zone-2",
+            "to": "zone-4",
             "symmetric": true,
             "distance": null,
             "prices": {
@@ -278,8 +278,8 @@
             }
           },
           {
-            "from": "south-korea-russia-1",
-            "to": "hawaii",
+            "from": "zone-2",
+            "to": "zone-5",
             "symmetric": true,
             "distance": null,
             "prices": {
@@ -290,8 +290,8 @@
             }
           },
           {
-            "from": "south-korea-russia-1",
-            "to": "north-america",
+            "from": "zone-2",
+            "to": "zone-6",
             "symmetric": true,
             "distance": null,
             "prices": {
@@ -302,8 +302,8 @@
             }
           },
           {
-            "from": "south-korea-russia-1",
-            "to": "europe-russia-2",
+            "from": "zone-2",
+            "to": "zone-7",
             "symmetric": true,
             "distance": null,
             "prices": {
@@ -314,8 +314,8 @@
             }
           },
           {
-            "from": "south-korea-russia-1",
-            "to": "oceania",
+            "from": "zone-2",
+            "to": "zone-10",
             "symmetric": true,
             "distance": null,
             "prices": {
@@ -326,8 +326,8 @@
             }
           },
           {
-            "from": "asia-1",
-            "to": "asia-2",
+            "from": "zone-3",
+            "to": "zone-4",
             "symmetric": true,
             "distance": null,
             "prices": {
@@ -338,8 +338,8 @@
             }
           },
           {
-            "from": "asia-1",
-            "to": "hawaii",
+            "from": "zone-3",
+            "to": "zone-5",
             "symmetric": true,
             "distance": null,
             "prices": {
@@ -350,8 +350,8 @@
             }
           },
           {
-            "from": "asia-1",
-            "to": "north-america",
+            "from": "zone-3",
+            "to": "zone-6",
             "symmetric": true,
             "distance": null,
             "prices": {
@@ -362,8 +362,8 @@
             }
           },
           {
-            "from": "asia-1",
-            "to": "europe-russia-2",
+            "from": "zone-3",
+            "to": "zone-7",
             "symmetric": true,
             "distance": null,
             "prices": {
@@ -374,8 +374,8 @@
             }
           },
           {
-            "from": "asia-1",
-            "to": "oceania",
+            "from": "zone-3",
+            "to": "zone-10",
             "symmetric": true,
             "distance": null,
             "prices": {
@@ -386,8 +386,8 @@
             }
           },
           {
-            "from": "asia-2",
-            "to": "hawaii",
+            "from": "zone-4",
+            "to": "zone-5",
             "symmetric": true,
             "distance": null,
             "prices": {
@@ -398,8 +398,8 @@
             }
           },
           {
-            "from": "asia-2",
-            "to": "north-america",
+            "from": "zone-4",
+            "to": "zone-6",
             "symmetric": true,
             "distance": null,
             "prices": {
@@ -410,8 +410,8 @@
             }
           },
           {
-            "from": "asia-2",
-            "to": "europe-russia-2",
+            "from": "zone-4",
+            "to": "zone-7",
             "symmetric": true,
             "distance": null,
             "prices": {
@@ -422,8 +422,8 @@
             }
           },
           {
-            "from": "asia-2",
-            "to": "oceania",
+            "from": "zone-4",
+            "to": "zone-10",
             "symmetric": true,
             "distance": null,
             "prices": {
@@ -434,8 +434,8 @@
             }
           },
           {
-            "from": "hawaii",
-            "to": "oceania",
+            "from": "zone-5",
+            "to": "zone-10",
             "symmetric": true,
             "distance": null,
             "prices": {
@@ -446,8 +446,8 @@
             }
           },
           {
-            "from": "north-america",
-            "to": "oceania",
+            "from": "zone-6",
+            "to": "zone-10",
             "symmetric": true,
             "distance": null,
             "prices": {
@@ -458,8 +458,8 @@
             }
           },
           {
-            "from": "europe-russia-2",
-            "to": "oceania",
+            "from": "zone-7",
+            "to": "zone-10",
             "symmetric": true,
             "distance": null,
             "prices": {
@@ -477,8 +477,8 @@
         "season": "regular",
         "rows": [
           {
-            "from": "japan",
-            "to": "south-korea-russia-1",
+            "from": "zone-1",
+            "to": "zone-2",
             "symmetric": true,
             "distance": null,
             "prices": {
@@ -489,8 +489,8 @@
             }
           },
           {
-            "from": "japan",
-            "to": "asia-1",
+            "from": "zone-1",
+            "to": "zone-3",
             "symmetric": true,
             "distance": null,
             "prices": {
@@ -501,8 +501,8 @@
             }
           },
           {
-            "from": "japan",
-            "to": "asia-2",
+            "from": "zone-1",
+            "to": "zone-4",
             "symmetric": true,
             "distance": null,
             "prices": {
@@ -513,8 +513,8 @@
             }
           },
           {
-            "from": "japan",
-            "to": "hawaii",
+            "from": "zone-1",
+            "to": "zone-5",
             "symmetric": true,
             "distance": null,
             "prices": {
@@ -525,8 +525,8 @@
             }
           },
           {
-            "from": "japan",
-            "to": "north-america",
+            "from": "zone-1",
+            "to": "zone-6",
             "symmetric": true,
             "distance": null,
             "prices": {
@@ -537,8 +537,8 @@
             }
           },
           {
-            "from": "japan",
-            "to": "europe-russia-2",
+            "from": "zone-1",
+            "to": "zone-7",
             "symmetric": true,
             "distance": null,
             "prices": {
@@ -549,8 +549,8 @@
             }
           },
           {
-            "from": "japan",
-            "to": "oceania",
+            "from": "zone-1",
+            "to": "zone-10",
             "symmetric": true,
             "distance": null,
             "prices": {
@@ -561,8 +561,8 @@
             }
           },
           {
-            "from": "south-korea-russia-1",
-            "to": "asia-1",
+            "from": "zone-2",
+            "to": "zone-3",
             "symmetric": true,
             "distance": null,
             "prices": {
@@ -573,8 +573,8 @@
             }
           },
           {
-            "from": "south-korea-russia-1",
-            "to": "asia-2",
+            "from": "zone-2",
+            "to": "zone-4",
             "symmetric": true,
             "distance": null,
             "prices": {
@@ -585,8 +585,8 @@
             }
           },
           {
-            "from": "south-korea-russia-1",
-            "to": "hawaii",
+            "from": "zone-2",
+            "to": "zone-5",
             "symmetric": true,
             "distance": null,
             "prices": {
@@ -597,8 +597,8 @@
             }
           },
           {
-            "from": "south-korea-russia-1",
-            "to": "north-america",
+            "from": "zone-2",
+            "to": "zone-6",
             "symmetric": true,
             "distance": null,
             "prices": {
@@ -609,8 +609,8 @@
             }
           },
           {
-            "from": "south-korea-russia-1",
-            "to": "europe-russia-2",
+            "from": "zone-2",
+            "to": "zone-7",
             "symmetric": true,
             "distance": null,
             "prices": {
@@ -621,8 +621,8 @@
             }
           },
           {
-            "from": "south-korea-russia-1",
-            "to": "oceania",
+            "from": "zone-2",
+            "to": "zone-10",
             "symmetric": true,
             "distance": null,
             "prices": {
@@ -633,8 +633,8 @@
             }
           },
           {
-            "from": "asia-1",
-            "to": "asia-2",
+            "from": "zone-3",
+            "to": "zone-4",
             "symmetric": true,
             "distance": null,
             "prices": {
@@ -645,8 +645,8 @@
             }
           },
           {
-            "from": "asia-1",
-            "to": "hawaii",
+            "from": "zone-3",
+            "to": "zone-5",
             "symmetric": true,
             "distance": null,
             "prices": {
@@ -657,8 +657,8 @@
             }
           },
           {
-            "from": "asia-1",
-            "to": "north-america",
+            "from": "zone-3",
+            "to": "zone-6",
             "symmetric": true,
             "distance": null,
             "prices": {
@@ -669,8 +669,8 @@
             }
           },
           {
-            "from": "asia-1",
-            "to": "europe-russia-2",
+            "from": "zone-3",
+            "to": "zone-7",
             "symmetric": true,
             "distance": null,
             "prices": {
@@ -681,8 +681,8 @@
             }
           },
           {
-            "from": "asia-1",
-            "to": "oceania",
+            "from": "zone-3",
+            "to": "zone-10",
             "symmetric": true,
             "distance": null,
             "prices": {
@@ -693,8 +693,8 @@
             }
           },
           {
-            "from": "asia-2",
-            "to": "hawaii",
+            "from": "zone-4",
+            "to": "zone-5",
             "symmetric": true,
             "distance": null,
             "prices": {
@@ -705,8 +705,8 @@
             }
           },
           {
-            "from": "asia-2",
-            "to": "north-america",
+            "from": "zone-4",
+            "to": "zone-6",
             "symmetric": true,
             "distance": null,
             "prices": {
@@ -717,8 +717,8 @@
             }
           },
           {
-            "from": "asia-2",
-            "to": "europe-russia-2",
+            "from": "zone-4",
+            "to": "zone-7",
             "symmetric": true,
             "distance": null,
             "prices": {
@@ -729,8 +729,8 @@
             }
           },
           {
-            "from": "asia-2",
-            "to": "oceania",
+            "from": "zone-4",
+            "to": "zone-10",
             "symmetric": true,
             "distance": null,
             "prices": {
@@ -741,8 +741,8 @@
             }
           },
           {
-            "from": "hawaii",
-            "to": "oceania",
+            "from": "zone-5",
+            "to": "zone-10",
             "symmetric": true,
             "distance": null,
             "prices": {
@@ -753,8 +753,8 @@
             }
           },
           {
-            "from": "north-america",
-            "to": "oceania",
+            "from": "zone-6",
+            "to": "zone-10",
             "symmetric": true,
             "distance": null,
             "prices": {
@@ -765,8 +765,8 @@
             }
           },
           {
-            "from": "europe-russia-2",
-            "to": "oceania",
+            "from": "zone-7",
+            "to": "zone-10",
             "symmetric": true,
             "distance": null,
             "prices": {
@@ -784,8 +784,8 @@
         "season": "high",
         "rows": [
           {
-            "from": "japan",
-            "to": "south-korea-russia-1",
+            "from": "zone-1",
+            "to": "zone-2",
             "symmetric": true,
             "distance": null,
             "prices": {
@@ -796,8 +796,8 @@
             }
           },
           {
-            "from": "japan",
-            "to": "asia-1",
+            "from": "zone-1",
+            "to": "zone-3",
             "symmetric": true,
             "distance": null,
             "prices": {
@@ -808,8 +808,8 @@
             }
           },
           {
-            "from": "japan",
-            "to": "asia-2",
+            "from": "zone-1",
+            "to": "zone-4",
             "symmetric": true,
             "distance": null,
             "prices": {
@@ -820,8 +820,8 @@
             }
           },
           {
-            "from": "japan",
-            "to": "hawaii",
+            "from": "zone-1",
+            "to": "zone-5",
             "symmetric": true,
             "distance": null,
             "prices": {
@@ -832,8 +832,8 @@
             }
           },
           {
-            "from": "japan",
-            "to": "north-america",
+            "from": "zone-1",
+            "to": "zone-6",
             "symmetric": true,
             "distance": null,
             "prices": {
@@ -844,8 +844,8 @@
             }
           },
           {
-            "from": "japan",
-            "to": "europe-russia-2",
+            "from": "zone-1",
+            "to": "zone-7",
             "symmetric": true,
             "distance": null,
             "prices": {
@@ -856,8 +856,8 @@
             }
           },
           {
-            "from": "japan",
-            "to": "oceania",
+            "from": "zone-1",
+            "to": "zone-10",
             "symmetric": true,
             "distance": null,
             "prices": {
@@ -868,8 +868,8 @@
             }
           },
           {
-            "from": "south-korea-russia-1",
-            "to": "asia-1",
+            "from": "zone-2",
+            "to": "zone-3",
             "symmetric": true,
             "distance": null,
             "prices": {
@@ -880,8 +880,8 @@
             }
           },
           {
-            "from": "south-korea-russia-1",
-            "to": "asia-2",
+            "from": "zone-2",
+            "to": "zone-4",
             "symmetric": true,
             "distance": null,
             "prices": {
@@ -892,8 +892,8 @@
             }
           },
           {
-            "from": "south-korea-russia-1",
-            "to": "hawaii",
+            "from": "zone-2",
+            "to": "zone-5",
             "symmetric": true,
             "distance": null,
             "prices": {
@@ -904,8 +904,8 @@
             }
           },
           {
-            "from": "south-korea-russia-1",
-            "to": "north-america",
+            "from": "zone-2",
+            "to": "zone-6",
             "symmetric": true,
             "distance": null,
             "prices": {
@@ -916,8 +916,8 @@
             }
           },
           {
-            "from": "south-korea-russia-1",
-            "to": "europe-russia-2",
+            "from": "zone-2",
+            "to": "zone-7",
             "symmetric": true,
             "distance": null,
             "prices": {
@@ -928,8 +928,8 @@
             }
           },
           {
-            "from": "south-korea-russia-1",
-            "to": "oceania",
+            "from": "zone-2",
+            "to": "zone-10",
             "symmetric": true,
             "distance": null,
             "prices": {
@@ -940,8 +940,8 @@
             }
           },
           {
-            "from": "asia-1",
-            "to": "asia-2",
+            "from": "zone-3",
+            "to": "zone-4",
             "symmetric": true,
             "distance": null,
             "prices": {
@@ -952,8 +952,8 @@
             }
           },
           {
-            "from": "asia-1",
-            "to": "hawaii",
+            "from": "zone-3",
+            "to": "zone-5",
             "symmetric": true,
             "distance": null,
             "prices": {
@@ -964,8 +964,8 @@
             }
           },
           {
-            "from": "asia-1",
-            "to": "north-america",
+            "from": "zone-3",
+            "to": "zone-6",
             "symmetric": true,
             "distance": null,
             "prices": {
@@ -976,8 +976,8 @@
             }
           },
           {
-            "from": "asia-1",
-            "to": "europe-russia-2",
+            "from": "zone-3",
+            "to": "zone-7",
             "symmetric": true,
             "distance": null,
             "prices": {
@@ -988,8 +988,8 @@
             }
           },
           {
-            "from": "asia-1",
-            "to": "oceania",
+            "from": "zone-3",
+            "to": "zone-10",
             "symmetric": true,
             "distance": null,
             "prices": {
@@ -1000,8 +1000,8 @@
             }
           },
           {
-            "from": "asia-2",
-            "to": "hawaii",
+            "from": "zone-4",
+            "to": "zone-5",
             "symmetric": true,
             "distance": null,
             "prices": {
@@ -1012,8 +1012,8 @@
             }
           },
           {
-            "from": "asia-2",
-            "to": "north-america",
+            "from": "zone-4",
+            "to": "zone-6",
             "symmetric": true,
             "distance": null,
             "prices": {
@@ -1024,8 +1024,8 @@
             }
           },
           {
-            "from": "asia-2",
-            "to": "europe-russia-2",
+            "from": "zone-4",
+            "to": "zone-7",
             "symmetric": true,
             "distance": null,
             "prices": {
@@ -1036,8 +1036,8 @@
             }
           },
           {
-            "from": "asia-2",
-            "to": "oceania",
+            "from": "zone-4",
+            "to": "zone-10",
             "symmetric": true,
             "distance": null,
             "prices": {
@@ -1048,8 +1048,8 @@
             }
           },
           {
-            "from": "hawaii",
-            "to": "oceania",
+            "from": "zone-5",
+            "to": "zone-10",
             "symmetric": true,
             "distance": null,
             "prices": {
@@ -1060,8 +1060,8 @@
             }
           },
           {
-            "from": "north-america",
-            "to": "oceania",
+            "from": "zone-6",
+            "to": "zone-10",
             "symmetric": true,
             "distance": null,
             "prices": {
@@ -1072,8 +1072,8 @@
             }
           },
           {
-            "from": "europe-russia-2",
-            "to": "oceania",
+            "from": "zone-7",
+            "to": "zone-10",
             "symmetric": true,
             "distance": null,
             "prices": {
@@ -1091,8 +1091,8 @@
         "season": "low",
         "rows": [
           {
-            "from": "japan",
-            "to": "south-korea-russia-1",
+            "from": "zone-1",
+            "to": "zone-2",
             "symmetric": true,
             "distance": null,
             "prices": {
@@ -1103,8 +1103,8 @@
             }
           },
           {
-            "from": "japan",
-            "to": "asia-1",
+            "from": "zone-1",
+            "to": "zone-3",
             "symmetric": true,
             "distance": null,
             "prices": {
@@ -1115,8 +1115,8 @@
             }
           },
           {
-            "from": "japan",
-            "to": "asia-2",
+            "from": "zone-1",
+            "to": "zone-4",
             "symmetric": true,
             "distance": null,
             "prices": {
@@ -1127,8 +1127,8 @@
             }
           },
           {
-            "from": "japan",
-            "to": "hawaii",
+            "from": "zone-1",
+            "to": "zone-5",
             "symmetric": true,
             "distance": null,
             "prices": {
@@ -1139,8 +1139,8 @@
             }
           },
           {
-            "from": "japan",
-            "to": "north-america",
+            "from": "zone-1",
+            "to": "zone-6",
             "symmetric": true,
             "distance": null,
             "prices": {
@@ -1151,8 +1151,8 @@
             }
           },
           {
-            "from": "japan",
-            "to": "europe-russia-2",
+            "from": "zone-1",
+            "to": "zone-7",
             "symmetric": true,
             "distance": null,
             "prices": {
@@ -1163,8 +1163,8 @@
             }
           },
           {
-            "from": "japan",
-            "to": "oceania",
+            "from": "zone-1",
+            "to": "zone-10",
             "symmetric": true,
             "distance": null,
             "prices": {
@@ -1175,8 +1175,8 @@
             }
           },
           {
-            "from": "south-korea-russia-1",
-            "to": "asia-1",
+            "from": "zone-2",
+            "to": "zone-3",
             "symmetric": true,
             "distance": null,
             "prices": {
@@ -1187,8 +1187,8 @@
             }
           },
           {
-            "from": "south-korea-russia-1",
-            "to": "asia-2",
+            "from": "zone-2",
+            "to": "zone-4",
             "symmetric": true,
             "distance": null,
             "prices": {
@@ -1199,8 +1199,8 @@
             }
           },
           {
-            "from": "south-korea-russia-1",
-            "to": "hawaii",
+            "from": "zone-2",
+            "to": "zone-5",
             "symmetric": true,
             "distance": null,
             "prices": {
@@ -1211,8 +1211,8 @@
             }
           },
           {
-            "from": "south-korea-russia-1",
-            "to": "north-america",
+            "from": "zone-2",
+            "to": "zone-6",
             "symmetric": true,
             "distance": null,
             "prices": {
@@ -1223,8 +1223,8 @@
             }
           },
           {
-            "from": "south-korea-russia-1",
-            "to": "europe-russia-2",
+            "from": "zone-2",
+            "to": "zone-7",
             "symmetric": true,
             "distance": null,
             "prices": {
@@ -1235,8 +1235,8 @@
             }
           },
           {
-            "from": "south-korea-russia-1",
-            "to": "oceania",
+            "from": "zone-2",
+            "to": "zone-10",
             "symmetric": true,
             "distance": null,
             "prices": {
@@ -1247,8 +1247,8 @@
             }
           },
           {
-            "from": "asia-1",
-            "to": "asia-2",
+            "from": "zone-3",
+            "to": "zone-4",
             "symmetric": true,
             "distance": null,
             "prices": {
@@ -1259,8 +1259,8 @@
             }
           },
           {
-            "from": "asia-1",
-            "to": "hawaii",
+            "from": "zone-3",
+            "to": "zone-5",
             "symmetric": true,
             "distance": null,
             "prices": {
@@ -1271,8 +1271,8 @@
             }
           },
           {
-            "from": "asia-1",
-            "to": "north-america",
+            "from": "zone-3",
+            "to": "zone-6",
             "symmetric": true,
             "distance": null,
             "prices": {
@@ -1283,8 +1283,8 @@
             }
           },
           {
-            "from": "asia-1",
-            "to": "europe-russia-2",
+            "from": "zone-3",
+            "to": "zone-7",
             "symmetric": true,
             "distance": null,
             "prices": {
@@ -1295,8 +1295,8 @@
             }
           },
           {
-            "from": "asia-1",
-            "to": "oceania",
+            "from": "zone-3",
+            "to": "zone-10",
             "symmetric": true,
             "distance": null,
             "prices": {
@@ -1307,8 +1307,8 @@
             }
           },
           {
-            "from": "asia-2",
-            "to": "hawaii",
+            "from": "zone-4",
+            "to": "zone-5",
             "symmetric": true,
             "distance": null,
             "prices": {
@@ -1319,8 +1319,8 @@
             }
           },
           {
-            "from": "asia-2",
-            "to": "north-america",
+            "from": "zone-4",
+            "to": "zone-6",
             "symmetric": true,
             "distance": null,
             "prices": {
@@ -1331,8 +1331,8 @@
             }
           },
           {
-            "from": "asia-2",
-            "to": "europe-russia-2",
+            "from": "zone-4",
+            "to": "zone-7",
             "symmetric": true,
             "distance": null,
             "prices": {
@@ -1343,8 +1343,8 @@
             }
           },
           {
-            "from": "asia-2",
-            "to": "oceania",
+            "from": "zone-4",
+            "to": "zone-10",
             "symmetric": true,
             "distance": null,
             "prices": {
@@ -1355,8 +1355,8 @@
             }
           },
           {
-            "from": "hawaii",
-            "to": "oceania",
+            "from": "zone-5",
+            "to": "zone-10",
             "symmetric": true,
             "distance": null,
             "prices": {
@@ -1367,8 +1367,8 @@
             }
           },
           {
-            "from": "north-america",
-            "to": "oceania",
+            "from": "zone-6",
+            "to": "zone-10",
             "symmetric": true,
             "distance": null,
             "prices": {
@@ -1379,8 +1379,8 @@
             }
           },
           {
-            "from": "europe-russia-2",
-            "to": "oceania",
+            "from": "zone-7",
+            "to": "zone-10",
             "symmetric": true,
             "distance": null,
             "prices": {
@@ -1398,8 +1398,8 @@
         "season": "regular",
         "rows": [
           {
-            "from": "japan",
-            "to": "south-korea-russia-1",
+            "from": "zone-1",
+            "to": "zone-2",
             "symmetric": true,
             "distance": null,
             "prices": {
@@ -1410,8 +1410,8 @@
             }
           },
           {
-            "from": "japan",
-            "to": "asia-1",
+            "from": "zone-1",
+            "to": "zone-3",
             "symmetric": true,
             "distance": null,
             "prices": {
@@ -1422,8 +1422,8 @@
             }
           },
           {
-            "from": "japan",
-            "to": "asia-2",
+            "from": "zone-1",
+            "to": "zone-4",
             "symmetric": true,
             "distance": null,
             "prices": {
@@ -1434,8 +1434,8 @@
             }
           },
           {
-            "from": "japan",
-            "to": "hawaii",
+            "from": "zone-1",
+            "to": "zone-5",
             "symmetric": true,
             "distance": null,
             "prices": {
@@ -1446,8 +1446,8 @@
             }
           },
           {
-            "from": "japan",
-            "to": "north-america",
+            "from": "zone-1",
+            "to": "zone-6",
             "symmetric": true,
             "distance": null,
             "prices": {
@@ -1458,8 +1458,8 @@
             }
           },
           {
-            "from": "japan",
-            "to": "europe-russia-2",
+            "from": "zone-1",
+            "to": "zone-7",
             "symmetric": true,
             "distance": null,
             "prices": {
@@ -1470,8 +1470,8 @@
             }
           },
           {
-            "from": "japan",
-            "to": "oceania",
+            "from": "zone-1",
+            "to": "zone-10",
             "symmetric": true,
             "distance": null,
             "prices": {
@@ -1482,8 +1482,8 @@
             }
           },
           {
-            "from": "south-korea-russia-1",
-            "to": "asia-1",
+            "from": "zone-2",
+            "to": "zone-3",
             "symmetric": true,
             "distance": null,
             "prices": {
@@ -1494,8 +1494,8 @@
             }
           },
           {
-            "from": "south-korea-russia-1",
-            "to": "asia-2",
+            "from": "zone-2",
+            "to": "zone-4",
             "symmetric": true,
             "distance": null,
             "prices": {
@@ -1506,8 +1506,8 @@
             }
           },
           {
-            "from": "south-korea-russia-1",
-            "to": "hawaii",
+            "from": "zone-2",
+            "to": "zone-5",
             "symmetric": true,
             "distance": null,
             "prices": {
@@ -1518,8 +1518,8 @@
             }
           },
           {
-            "from": "south-korea-russia-1",
-            "to": "north-america",
+            "from": "zone-2",
+            "to": "zone-6",
             "symmetric": true,
             "distance": null,
             "prices": {
@@ -1530,8 +1530,8 @@
             }
           },
           {
-            "from": "south-korea-russia-1",
-            "to": "europe-russia-2",
+            "from": "zone-2",
+            "to": "zone-7",
             "symmetric": true,
             "distance": null,
             "prices": {
@@ -1542,8 +1542,8 @@
             }
           },
           {
-            "from": "south-korea-russia-1",
-            "to": "oceania",
+            "from": "zone-2",
+            "to": "zone-10",
             "symmetric": true,
             "distance": null,
             "prices": {
@@ -1554,8 +1554,8 @@
             }
           },
           {
-            "from": "asia-1",
-            "to": "asia-2",
+            "from": "zone-3",
+            "to": "zone-4",
             "symmetric": true,
             "distance": null,
             "prices": {
@@ -1566,8 +1566,8 @@
             }
           },
           {
-            "from": "asia-1",
-            "to": "hawaii",
+            "from": "zone-3",
+            "to": "zone-5",
             "symmetric": true,
             "distance": null,
             "prices": {
@@ -1578,8 +1578,8 @@
             }
           },
           {
-            "from": "asia-1",
-            "to": "north-america",
+            "from": "zone-3",
+            "to": "zone-6",
             "symmetric": true,
             "distance": null,
             "prices": {
@@ -1590,8 +1590,8 @@
             }
           },
           {
-            "from": "asia-1",
-            "to": "europe-russia-2",
+            "from": "zone-3",
+            "to": "zone-7",
             "symmetric": true,
             "distance": null,
             "prices": {
@@ -1602,8 +1602,8 @@
             }
           },
           {
-            "from": "asia-1",
-            "to": "oceania",
+            "from": "zone-3",
+            "to": "zone-10",
             "symmetric": true,
             "distance": null,
             "prices": {
@@ -1614,8 +1614,8 @@
             }
           },
           {
-            "from": "asia-2",
-            "to": "hawaii",
+            "from": "zone-4",
+            "to": "zone-5",
             "symmetric": true,
             "distance": null,
             "prices": {
@@ -1626,8 +1626,8 @@
             }
           },
           {
-            "from": "asia-2",
-            "to": "north-america",
+            "from": "zone-4",
+            "to": "zone-6",
             "symmetric": true,
             "distance": null,
             "prices": {
@@ -1638,8 +1638,8 @@
             }
           },
           {
-            "from": "asia-2",
-            "to": "europe-russia-2",
+            "from": "zone-4",
+            "to": "zone-7",
             "symmetric": true,
             "distance": null,
             "prices": {
@@ -1650,8 +1650,8 @@
             }
           },
           {
-            "from": "asia-2",
-            "to": "oceania",
+            "from": "zone-4",
+            "to": "zone-10",
             "symmetric": true,
             "distance": null,
             "prices": {
@@ -1662,8 +1662,8 @@
             }
           },
           {
-            "from": "hawaii",
-            "to": "oceania",
+            "from": "zone-5",
+            "to": "zone-10",
             "symmetric": true,
             "distance": null,
             "prices": {
@@ -1674,8 +1674,8 @@
             }
           },
           {
-            "from": "north-america",
-            "to": "oceania",
+            "from": "zone-6",
+            "to": "zone-10",
             "symmetric": true,
             "distance": null,
             "prices": {
@@ -1686,8 +1686,8 @@
             }
           },
           {
-            "from": "europe-russia-2",
-            "to": "oceania",
+            "from": "zone-7",
+            "to": "zone-10",
             "symmetric": true,
             "distance": null,
             "prices": {
@@ -1705,8 +1705,8 @@
         "season": "high",
         "rows": [
           {
-            "from": "japan",
-            "to": "south-korea-russia-1",
+            "from": "zone-1",
+            "to": "zone-2",
             "symmetric": true,
             "distance": null,
             "prices": {
@@ -1717,8 +1717,8 @@
             }
           },
           {
-            "from": "japan",
-            "to": "asia-1",
+            "from": "zone-1",
+            "to": "zone-3",
             "symmetric": true,
             "distance": null,
             "prices": {
@@ -1729,8 +1729,8 @@
             }
           },
           {
-            "from": "japan",
-            "to": "asia-2",
+            "from": "zone-1",
+            "to": "zone-4",
             "symmetric": true,
             "distance": null,
             "prices": {
@@ -1741,8 +1741,8 @@
             }
           },
           {
-            "from": "japan",
-            "to": "hawaii",
+            "from": "zone-1",
+            "to": "zone-5",
             "symmetric": true,
             "distance": null,
             "prices": {
@@ -1753,8 +1753,8 @@
             }
           },
           {
-            "from": "japan",
-            "to": "north-america",
+            "from": "zone-1",
+            "to": "zone-6",
             "symmetric": true,
             "distance": null,
             "prices": {
@@ -1765,8 +1765,8 @@
             }
           },
           {
-            "from": "japan",
-            "to": "europe-russia-2",
+            "from": "zone-1",
+            "to": "zone-7",
             "symmetric": true,
             "distance": null,
             "prices": {
@@ -1777,8 +1777,8 @@
             }
           },
           {
-            "from": "japan",
-            "to": "oceania",
+            "from": "zone-1",
+            "to": "zone-10",
             "symmetric": true,
             "distance": null,
             "prices": {
@@ -1789,8 +1789,8 @@
             }
           },
           {
-            "from": "south-korea-russia-1",
-            "to": "asia-1",
+            "from": "zone-2",
+            "to": "zone-3",
             "symmetric": true,
             "distance": null,
             "prices": {
@@ -1801,8 +1801,8 @@
             }
           },
           {
-            "from": "south-korea-russia-1",
-            "to": "asia-2",
+            "from": "zone-2",
+            "to": "zone-4",
             "symmetric": true,
             "distance": null,
             "prices": {
@@ -1813,8 +1813,8 @@
             }
           },
           {
-            "from": "south-korea-russia-1",
-            "to": "hawaii",
+            "from": "zone-2",
+            "to": "zone-5",
             "symmetric": true,
             "distance": null,
             "prices": {
@@ -1825,8 +1825,8 @@
             }
           },
           {
-            "from": "south-korea-russia-1",
-            "to": "north-america",
+            "from": "zone-2",
+            "to": "zone-6",
             "symmetric": true,
             "distance": null,
             "prices": {
@@ -1837,8 +1837,8 @@
             }
           },
           {
-            "from": "south-korea-russia-1",
-            "to": "europe-russia-2",
+            "from": "zone-2",
+            "to": "zone-7",
             "symmetric": true,
             "distance": null,
             "prices": {
@@ -1849,8 +1849,8 @@
             }
           },
           {
-            "from": "south-korea-russia-1",
-            "to": "oceania",
+            "from": "zone-2",
+            "to": "zone-10",
             "symmetric": true,
             "distance": null,
             "prices": {
@@ -1861,8 +1861,8 @@
             }
           },
           {
-            "from": "asia-1",
-            "to": "asia-2",
+            "from": "zone-3",
+            "to": "zone-4",
             "symmetric": true,
             "distance": null,
             "prices": {
@@ -1873,8 +1873,8 @@
             }
           },
           {
-            "from": "asia-1",
-            "to": "hawaii",
+            "from": "zone-3",
+            "to": "zone-5",
             "symmetric": true,
             "distance": null,
             "prices": {
@@ -1885,8 +1885,8 @@
             }
           },
           {
-            "from": "asia-1",
-            "to": "north-america",
+            "from": "zone-3",
+            "to": "zone-6",
             "symmetric": true,
             "distance": null,
             "prices": {
@@ -1897,8 +1897,8 @@
             }
           },
           {
-            "from": "asia-1",
-            "to": "europe-russia-2",
+            "from": "zone-3",
+            "to": "zone-7",
             "symmetric": true,
             "distance": null,
             "prices": {
@@ -1909,8 +1909,8 @@
             }
           },
           {
-            "from": "asia-1",
-            "to": "oceania",
+            "from": "zone-3",
+            "to": "zone-10",
             "symmetric": true,
             "distance": null,
             "prices": {
@@ -1921,8 +1921,8 @@
             }
           },
           {
-            "from": "asia-2",
-            "to": "hawaii",
+            "from": "zone-4",
+            "to": "zone-5",
             "symmetric": true,
             "distance": null,
             "prices": {
@@ -1933,8 +1933,8 @@
             }
           },
           {
-            "from": "asia-2",
-            "to": "north-america",
+            "from": "zone-4",
+            "to": "zone-6",
             "symmetric": true,
             "distance": null,
             "prices": {
@@ -1945,8 +1945,8 @@
             }
           },
           {
-            "from": "asia-2",
-            "to": "europe-russia-2",
+            "from": "zone-4",
+            "to": "zone-7",
             "symmetric": true,
             "distance": null,
             "prices": {
@@ -1957,8 +1957,8 @@
             }
           },
           {
-            "from": "asia-2",
-            "to": "oceania",
+            "from": "zone-4",
+            "to": "zone-10",
             "symmetric": true,
             "distance": null,
             "prices": {
@@ -1969,8 +1969,8 @@
             }
           },
           {
-            "from": "hawaii",
-            "to": "oceania",
+            "from": "zone-5",
+            "to": "zone-10",
             "symmetric": true,
             "distance": null,
             "prices": {
@@ -1981,8 +1981,8 @@
             }
           },
           {
-            "from": "north-america",
-            "to": "oceania",
+            "from": "zone-6",
+            "to": "zone-10",
             "symmetric": true,
             "distance": null,
             "prices": {
@@ -1993,8 +1993,8 @@
             }
           },
           {
-            "from": "europe-russia-2",
-            "to": "oceania",
+            "from": "zone-7",
+            "to": "zone-10",
             "symmetric": true,
             "distance": null,
             "prices": {
