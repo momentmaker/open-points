@@ -147,8 +147,12 @@ function matchingTables(state: AwardChartState, carrier: string, own: boolean): 
   return all.filter((t) => t.carriers === "all" || t.carriers === (own ? "own" : "partners"));
 }
 
-function pickTables(state: AwardChartState, carrier: string, own: boolean): Table[] {
-  return matchingTables(state, carrier, own).filter((t) => t.season === null);
+function pickTables(state: AwardChartState, carrier: string, own: boolean, date: string | undefined): Table[] {
+  const matching = matchingTables(state, carrier, own);
+  if (date === undefined) return matching;
+  const inSeason = matching.filter((t) => t.season !== null && (state.seasons?.[t.season] ?? []).some((r) => r.start <= date && date <= r.end));
+  if (inSeason.length > 0) return inSeason;
+  return matching.filter((t) => t.season === null);
 }
 
 function tripUnit(trip: Table["trip"], oneWay: AwardChartState["one_way"], points: number) {
@@ -162,7 +166,7 @@ export function awardPrice(dataset: Dataset, request: AwardRequest, opts: { asOf
   const { program, cabin, carrier } = request;
   requireKind(dataset, program, "program", "program");
   requireKind(dataset, carrier, "carrier", "carrier");
-  const stops = airportsFor(dataset, [request.from, request.to]);
+  const stops = airportsFor(dataset, [request.from, ...(request.via ?? []), request.to]);
 
   const entity = dataset.entities.get(`global/award-charts/${slugOf(program)}`);
   const state = entity?.kind === "award-chart" ? (stateOf(entity, { asOf }) as AwardChartState | null) : null;
@@ -181,26 +185,91 @@ export function awardPrice(dataset: Dataset, request: AwardRequest, opts: { asOf
 
   const programState = stateOf(dataset.entities.get(program) as Entity, { asOf }) as { operator?: string } | null;
   const own = programState?.operator === carrier;
-  const tables = pickTables(state, carrier, own);
-  if (tables.length === 0) return { status: "unknown", program, reason: "no-row", detail: `no ${own ? "own-flight" : "partner"} table in ${entity.id}` };
-  const distance = distanceMiles(stops[0], stops[1]);
-  const table = tables[0];
-  const result = priceTable(state, table, [[stops[0], stops[1]]], distance, cabin);
-  if (result.kind === "none") return { status: "not-bookable", program, reason: "cabin" };
-  if (result.kind === "unknown") return { status: "unknown", program, reason: result.reason, detail: result.detail };
-  const unit = tripUnit(table.trip, state.one_way, result.points);
+  const tables = pickTables(state, carrier, own, request.date);
+  if (tables.length === 0) {
+    const when = request.date ? ` for ${request.date}` : "";
+    return { status: "unknown", program, reason: "no-row", detail: `no ${own ? "own-flight" : "partner"} table${when} in ${entity.id}` };
+  }
+  const legs = stops.slice(1).map((to, i) => [stops[i], to] as const);
+  const distance = legs.reduce((sum, [from, to]) => sum + distanceMiles(from, to), 0);
+  const perSegment = state.distance_basis === "segment";
+  const priced: { table: Table; result: Extract<TableResult, { kind: "priced" }> }[] = [];
+  let firstMiss: TableResult | null = null;
+  for (const table of tables) {
+    const result = priceTable(state, table, perSegment ? legs : [[stops[0], stops[stops.length - 1]]], perSegment ? null : distance, cabin);
+    if (result.kind === "priced") priced.push({ table, result });
+    else firstMiss ??= result;
+  }
+  if (priced.length === 0) {
+    if (firstMiss?.kind === "none") return { status: "not-bookable", program, reason: "cabin" };
+    const miss = firstMiss as Extract<TableResult, { kind: "unknown" }>;
+    return { status: "unknown", program, reason: miss.reason, detail: miss.detail };
+  }
+  const units = priced.map(({ table, result }) => tripUnit(table.trip, state.one_way, result.points));
+  const values = units.map((u) => u.points);
+  const min = Math.min(...values);
+  const max = Math.max(...values);
+  const single = priced.length === 1;
   return {
     status: "priced",
     program,
-    ...unit,
-    zones: result.zones,
+    points: min === max ? min : { min, max },
+    trip: units[0].trip,
+    halved: units[0].halved,
+    zones: priced[0].result.zones,
     distance,
-    near_band_edge: result.nearEdge,
-    season: table.season,
+    near_band_edge: priced.some((p) => p.result.nearEdge),
+    season: single ? priced[0].table.season : null,
     surcharges: state.surcharges.by_carrier[carrier] ?? { level: state.surcharges.default, typical_usd: null },
     verified: prov.verified,
     verified_as_of: prov.verified_as_of,
     sources: prov.sources,
     notes: state.notes,
   };
+}
+
+export function awardOptions(dataset: Dataset, request: Omit<AwardRequest, "program">, opts: { asOf?: string } = {}): AwardQuote[] {
+  const asOf = opts.asOf ?? today();
+  const programs = [...dataset.entities.values()]
+    .filter((e) => e.kind === "program" && (stateOf(e, { asOf }) as { type?: string } | null)?.type === "airline")
+    .map((e) => e.id)
+    .filter((id) => canBook(dataset, id, request.carrier, { asOf }))
+    .sort();
+  const rank = (q: AwardQuote) => (q.status === "priced" ? 0 : q.status === "dynamic" ? 1 : 2);
+  const lowest = (q: AwardQuote) => (q.status !== "priced" ? 0 : typeof q.points === "number" ? q.points : q.points.min);
+  return programs
+    .map((program) => awardPrice(dataset, { ...request, program }, { asOf }))
+    .filter((q) => q.status !== "not-bookable")
+    .sort((a, b) => rank(a) - rank(b) || lowest(a) - lowest(b) || a.program.localeCompare(b.program));
+}
+
+export interface HotelChartState {
+  program: string;
+  pricing: "chart" | "dynamic" | "unknown";
+  categories: Record<string, Record<string, number | null>> | null;
+  dynamic: { floor: number | null; cap: number | null } | null;
+  notes: { free_night: string | null; other: string | null };
+}
+
+export type HotelQuote =
+  | { status: "priced"; program: string; points: number | { min: number; max: number }; season: string | null; verified: boolean; verified_as_of: string | null; sources: Source[]; notes: HotelChartState["notes"] }
+  | { status: "dynamic"; program: string; floor: number | null; cap: number | null; verified: boolean; sources: Source[] }
+  | { status: "unknown"; program: string; reason: "no-chart" | "no-category" | "no-price"; detail: string };
+
+export function hotelPrice(dataset: Dataset, request: { program: string; category: string; season?: string }, opts: { asOf?: string } = {}): HotelQuote {
+  const asOf = opts.asOf ?? today();
+  const { program, category, season } = request;
+  requireKind(dataset, program, "program", "program");
+  const entity = dataset.entities.get(`global/hotel-charts/${slugOf(program)}`);
+  const state = entity?.kind === "hotel-chart" ? (stateOf(entity, { asOf }) as HotelChartState | null) : null;
+  if (!entity || !state || state.pricing === "unknown") return { status: "unknown", program, reason: "no-chart", detail: `no hotel chart for ${program} as of ${asOf}` };
+  const prov = provenance(entity, asOf);
+  if (state.pricing === "dynamic") return { status: "dynamic", program, floor: state.dynamic?.floor ?? null, cap: state.dynamic?.cap ?? null, verified: prov.verified, sources: prov.sources };
+  const seasons = state.categories?.[category];
+  if (!seasons) return { status: "unknown", program, reason: "no-category", detail: `category "${category}" is not in ${entity.id}` };
+  const values = season === undefined ? Object.values(seasons).filter((v): v is number => typeof v === "number") : typeof seasons[season] === "number" ? [seasons[season] as number] : [];
+  if (values.length === 0) return { status: "unknown", program, reason: "no-price", detail: `no ${season ?? "known"} price for category "${category}"` };
+  const min = Math.min(...values);
+  const max = Math.max(...values);
+  return { status: "priced", program, points: min === max ? min : { min, max }, season: season ?? null, verified: prov.verified, verified_as_of: prov.verified_as_of, sources: prov.sources, notes: state.notes };
 }
