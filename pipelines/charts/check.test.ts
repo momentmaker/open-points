@@ -16,7 +16,7 @@ test("prices not stated on their page become null and are listed", () => {
   const { extraction: checked, unfound } = checkAwardPrices(extraction(), ["Economy 35,000 only"]);
   assert.equal(checked.tables[0].rows[0].prices.business, null);
   assert.equal(checked.tables[0].rows[0].prices.economy, 35000);
-  assert.deepEqual(unfound, [{ where: "tables[0] North America → Asia 1", cabin: "business", price: 75000, page: 0 }]);
+  assert.deepEqual(unfound, [{ where: "tables[0] North America → Asia 1", cell: { table: 0, row: 0 }, cabin: "business", price: 75000, page: 0 }]);
 });
 
 test("hotel prices are checked the same way", () => {

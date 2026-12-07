@@ -273,12 +273,21 @@ test("an empty airports map leaves airports_include alone", () => {
 });
 
 test("a cabin the price check nulled is not turned into none by a sibling table", () => {
-  const x = cabinTables(null, "none");
-  const { extraction: checked } = checkAwardPrices(cabinTables(1234, "none"), ["Economy 1 Business 2"]);
+  const { extraction: checked, unfound } = checkAwardPrices(cabinTables(1234, "none"), ["Economy 1 Business 2"]);
   assert.equal(checked.tables[0].rows[0].prices.first, null);
-  const { state } = toAwardState(checked, "global/programs/aeroplan", KNOWN, undefined, [{ where: "tables[0] North America → Asia 1", cabin: "first", price: 1234, page: 0 }]);
+  const { state } = toAwardState(checked, "global/programs/aeroplan", KNOWN, undefined, unfound);
   assert.equal(state.tables?.find((t) => t.trip === "one-way")?.rows[0].prices.first, null);
-  assert.equal(toAwardState(x, "global/programs/aeroplan", KNOWN).state.tables?.find((t) => t.trip === "one-way")?.rows[0].prices.first, "none");
+  assert.equal(toAwardState(cabinTables(null, "none"), "global/programs/aeroplan", KNOWN).state.tables?.find((t) => t.trip === "one-way")?.rows[0].prices.first, "none");
+});
+
+test("a checked null stays null when its table is merged with a duplicate table", () => {
+  const x = cabinTables(1234, "none");
+  x.tables.push({ ...x.tables[0], rows: [{ ...x.tables[0].rows[0], from: "Asia 1", to: "Asia 1" }] });
+  const { extraction: checked, unfound } = checkAwardPrices(x, ["Economy 1 Business 2"]);
+  const { state, dropped } = toAwardState(checked, "global/programs/aeroplan", KNOWN, undefined, unfound);
+  assert.ok(dropped.some((d) => d.startsWith("merged 2 tables")));
+  const merged = state.tables?.find((t) => t.trip === "one-way");
+  assert.equal(merged?.rows.find((r) => r.from === "asia-1" && r.to === "north-america")?.prices.first, null);
 });
 
 test("season ranges with malformed or reversed dates are dropped and reported", () => {

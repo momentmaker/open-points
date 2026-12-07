@@ -5,6 +5,7 @@ import type { AwardExtraction, HotelExtraction, ReadPage } from "./extract.js";
 
 export interface UnfoundPrice {
   where: string;
+  cell?: { table: number; row: number };
   cabin: string;
   price: number;
   page: number;
@@ -26,11 +27,11 @@ export function checkAwardPrices(x: AwardExtraction, texts: string[]): { extract
   const copy = structuredClone(x);
   const unfound: UnfoundPrice[] = [];
   copy.tables.forEach((table, t) =>
-    table.rows.forEach((row) => {
+    table.rows.forEach((row, r) => {
       for (const cabin of CABINS) {
         const price = row.prices[cabin];
         if (typeof price !== "number" || statesPrice(texts[row.page] ?? "", price)) continue;
-        unfound.push({ where: `tables[${t}] ${row.from ?? "any"} → ${row.to ?? "any"}`, cabin, price, page: row.page });
+        unfound.push({ where: `tables[${t}] ${row.from ?? "any"} → ${row.to ?? "any"}`, cell: { table: t, row: r }, cabin, price, page: row.page });
         row.prices[cabin] = null;
       }
     }),

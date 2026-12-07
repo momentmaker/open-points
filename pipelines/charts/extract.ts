@@ -282,7 +282,7 @@ export function toAwardState(x: AwardExtraction, program: string, knownCarriers:
       carriers,
       trip: t.trip,
       season,
-      rows: t.rows.map((r) => {
+      rows: t.rows.map((r, rowIndex) => {
         const row: Row = {
           from: r.from === null ? null : slugify(r.from),
           to: r.to === null ? null : slugify(r.to),
@@ -290,8 +290,7 @@ export function toAwardState(x: AwardExtraction, program: string, knownCarriers:
           distance: r.distance_min === null && r.distance_max === null ? null : { min: r.distance_min ?? 0, max: r.distance_max },
           prices: r.prices as Prices,
         };
-        const where = `tables[${tableIndex}] ${r.from ?? "any"} → ${r.to ?? "any"}`;
-        const nulled = unfound.filter((u) => u.where === where).map((u) => u.cabin);
+        const nulled = unfound.filter((u) => u.cell?.table === tableIndex && u.cell.row === rowIndex).map((u) => u.cabin);
         if (nulled.length > 0) checkedNulls.set(row, new Set(nulled));
         return row;
       }),
