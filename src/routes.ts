@@ -54,17 +54,29 @@ function requireKind(dataset: Dataset, id: string, kind: Kind): void {
   if (!entity || entity.kind !== kind) throw new Error(`Unknown ${kind} "${id}"`);
 }
 
+export function canBook(dataset: Dataset, programId: string, carrierId: string, opts: { asOf?: string } = {}): boolean {
+  const at = { asOf: opts.asOf, audience: "new" as const };
+  const entity = dataset.entities.get(programId);
+  const program = entity ? (stateOf(entity, at) as ProgramState | null) : null;
+  if (!program || program.type !== "airline" || program.bookable === "none") return false;
+  const targetSlug = slugOf(carrierId);
+  const { include, exclude } = program.bookable;
+  if (include && Object.hasOwn(include, targetSlug)) return true;
+  if (exclude && Object.hasOwn(exclude, targetSlug)) return false;
+  if (program.operator === carrierId) return true;
+  if (program.bookable.default !== "alliance") return false;
+  const operatorSlug = slugOf(program.operator);
+  return [...dataset.entities.values()]
+    .filter((e) => e.kind === "alliance")
+    .map((e) => stateOf(e, at) as AllianceState | null)
+    .some((a) => a !== null && Object.hasOwn(a.members, operatorSlug) && Object.hasOwn(a.members, targetSlug));
+}
+
 export function routes(dataset: Dataset, fromProgram: string, toCarrier: string, opts: RouteOptions = {}): Route[] {
   requireKind(dataset, fromProgram, "program");
   requireKind(dataset, toCarrier, "carrier");
   const at = { asOf: opts.asOf, audience: "new" as const };
-  const targetSlug = slugOf(toCarrier);
   const entities = [...dataset.entities.values()].sort((a, b) => a.id.localeCompare(b.id));
-
-  const alliances = entities
-    .filter((e) => e.kind === "alliance")
-    .map((e) => stateOf(e, at) as AllianceState | null)
-    .filter((a): a is AllianceState => a !== null);
 
   const outgoing = new Map<string, Hop[]>();
   for (const entity of entities.filter((e) => e.kind === "transfer")) {
@@ -76,19 +88,6 @@ export function routes(dataset: Dataset, fromProgram: string, toCarrier: string,
     outgoing.set(state.from, list);
   }
 
-  const canBook = (programId: string): boolean => {
-    const entity = dataset.entities.get(programId);
-    const program = entity ? (stateOf(entity, at) as ProgramState | null) : null;
-    if (!program || program.type !== "airline" || program.bookable === "none") return false;
-    const { include, exclude } = program.bookable;
-    if (include && Object.hasOwn(include, targetSlug)) return true;
-    if (exclude && Object.hasOwn(exclude, targetSlug)) return false;
-    if (program.operator === toCarrier) return true;
-    if (program.bookable.default !== "alliance") return false;
-    const operatorSlug = slugOf(program.operator);
-    return alliances.some((a) => Object.hasOwn(a.members, operatorSlug) && Object.hasOwn(a.members, targetSlug));
-  };
-
   const allowed = (hop: Hop): boolean =>
     !opts.holding ||
     hop.requires_any_card === null ||
@@ -99,7 +98,7 @@ export function routes(dataset: Dataset, fromProgram: string, toCarrier: string,
   const found: Route[] = [];
   const visited = new Set([fromProgram]);
   const walk = (program: string, hops: Hop[]): void => {
-    if (canBook(program)) found.push({ hops, bookWith: program });
+    if (canBook(dataset, program, toCarrier, { asOf: opts.asOf })) found.push({ hops, bookWith: program });
     if (hops.length >= maxHops) return;
     for (const hop of outgoing.get(program) ?? []) {
       if (visited.has(hop.to) || !allowed(hop)) continue;

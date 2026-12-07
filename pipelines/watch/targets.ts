@@ -1,9 +1,10 @@
-import { readdirSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join, relative } from "node:path";
 import { replay, type Timeline } from "../../src/replay.js";
+import { isPdfUrl } from "../charts/pdf.js";
 
 export interface WatchTarget {
-  kind: "card" | "program";
+  kind: "card" | "program" | "chart";
   id: string;
   file: string;
   name: string;
@@ -29,6 +30,45 @@ function kindOf(file: string): WatchTarget["kind"] | null {
   return null;
 }
 
+type ChartTargetsFile = Record<string, { name: string; pages?: { url: string; kind: string; render: boolean }[] }>;
+
+function chartTargets(root: string, hosts: HostsConfig): WatchTarget[] {
+  const targetsFile = join(root, "pipelines/charts/targets.json");
+  if (!existsSync(targetsFile)) return [];
+  let entries: ChartTargetsFile;
+  try {
+    entries = JSON.parse(readFileSync(targetsFile, "utf-8")) as ChartTargetsFile;
+  } catch (error) {
+    console.warn(`${targetsFile}: chart pages are not watched, the file could not be read: ${(error as Error).message}`);
+    return [];
+  }
+  const charts: WatchTarget[] = [];
+  for (const [program, entry] of Object.entries(entries).sort(([a], [b]) => a.localeCompare(b))) {
+    if (!Array.isArray(entry?.pages)) {
+      console.warn(`${targetsFile}: ${program} has no pages list; skipped`);
+      continue;
+    }
+    const slug = program.slice(program.lastIndexOf("/") + 1);
+    const file = ["award-charts", "hotel-charts"].map((folder) => `data/global/${folder}/${slug}.json`).find((f) => existsSync(join(root, f)));
+    if (!file) continue;
+    for (const page of entry.pages.filter((p) => p.kind === "official-page")) {
+      if (isPdfUrl(page.url)) {
+        console.warn(`${program}: ${page.url} is a PDF; the watcher doesn't read PDFs yet`);
+        continue;
+      }
+      let host: string;
+      try {
+        host = new URL(page.url).host;
+      } catch {
+        console.warn(`${targetsFile}: ${program} has a page URL that does not parse: ${page.url}; skipped`);
+        continue;
+      }
+      charts.push({ kind: "chart", id: file.slice("data/".length, -".json".length), file, name: `${entry.name} award chart`, url: page.url, render: page.render || hosts.render.includes(host), program: null });
+    }
+  }
+  return charts;
+}
+
 export function watchTargets(root: string, hosts: HostsConfig): WatchTarget[] {
   const cards: WatchTarget[] = [];
   const programs: WatchTarget[] = [];
@@ -52,5 +92,5 @@ export function watchTargets(root: string, hosts: HostsConfig): WatchTarget[] {
     }
   }
   const earnedInto = new Set(cards.map((c) => c.program));
-  return [...cards, ...programs.filter((p) => earnedInto.has(p.id))];
+  return [...cards, ...programs.filter((p) => earnedInto.has(p.id)), ...chartTargets(root, hosts)];
 }

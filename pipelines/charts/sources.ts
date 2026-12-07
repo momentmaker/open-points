@@ -1,0 +1,49 @@
+import { readFileSync, writeFileSync } from "node:fs";
+import { z } from "zod";
+import type { Fetcher } from "../fetch/http.js";
+import { pageText } from "../partners/steps.js";
+import type { StructuredAsk } from "./ask.js";
+import type { ChartPage } from "./extract.js";
+import { isPdfUrl, pdfText, type BytesFetch } from "./pdf.js";
+
+export type Targets = Record<string, { name: string; pages: ChartPage[] }>;
+
+export function loadTargets(file: string): Targets {
+  return JSON.parse(readFileSync(file, "utf-8")) as Targets;
+}
+
+export function saveTargets(file: string, targets: Targets): void {
+  const sorted = Object.fromEntries(Object.entries(targets).sort(([a], [b]) => a.localeCompare(b)));
+  writeFileSync(file, `${JSON.stringify(sorted, null, 2)}\n`);
+}
+
+export const SOURCE_SYSTEM_PROMPT = `You find pages that state one loyalty program's award prices. Use web search and web fetch.
+Look first for the program's own award chart pages or PDFs, then established points-and-miles sites (for example One Mile at a Time, Frequent Miler, The Points Guy, Upgraded Points, View from the Wing).
+Return up to 4 pages you fetched that state the prices themselves, not pages that only mention them. kind is "official-page" for the program's own site, "blog" for points sites, "forum" for forums such as FlyerTalk. render is true if the page shows its prices only after JavaScript runs.
+If the program says it prices awards dynamically, return the page that says so.`;
+
+const sourcesSchema = z.object({
+  pages: z.array(z.object({ url: z.string(), kind: z.enum(["official-page", "blog", "forum"]), render: z.boolean() })),
+});
+
+export async function findChartSources(ask: StructuredAsk, programName: string, kind: "airline" | "hotel"): Promise<ChartPage[]> {
+  const { pages } = await ask.ask({ system: SOURCE_SYSTEM_PROMPT, user: `Program: ${programName} (${kind})`, schema: sourcesSchema, where: `sources for ${programName}`, tools: "WebSearch,WebFetch" });
+  return pages.filter((p) => p.url.startsWith("https://")).slice(0, 4);
+}
+
+export async function readSource(page: ChartPage, deps: { fetcher: Fetcher; renderer: { renderUrl(url: string): Promise<string> }; fetchBytes: BytesFetch }): Promise<string> {
+  if (!isPdfUrl(page.url)) return pageText(page, deps.fetcher, deps.renderer);
+  const response = await deps.fetchBytes(page.url);
+  if (response.status !== 200) throw new Error(`${page.url} returned HTTP ${response.status}`);
+  return pdfText(response.bytes);
+}
+
+export function parseChartArgs(argv: string[]): { program: string; dryRun: boolean; via: "session" | "api" } {
+  const usage = "Usage: npm run charts -- <program-id> [--dry-run] [--via session|api]";
+  const viaIndex = argv.indexOf("--via");
+  const via = viaIndex >= 0 ? argv[viaIndex + 1] : "session";
+  if (via !== "session" && via !== "api") throw new Error(usage);
+  const program = argv.find((a, i) => !a.startsWith("--") && (viaIndex < 0 || i !== viaIndex + 1));
+  if (!program) throw new Error(usage);
+  return { program, dryRun: argv.includes("--dry-run"), via };
+}

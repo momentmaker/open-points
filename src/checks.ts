@@ -1,5 +1,5 @@
 import { stateOf, type Dataset, type Entity, type Issue } from "./dataset.js";
-import { TIMELINE_KINDS, type Kind } from "./kinds.js";
+import { AIRPORTS_ID, TIMELINE_KINDS, type Kind } from "./kinds.js";
 import { isValidFullDate, toWindow } from "./dates.js";
 import { replaySteps, type Timeline } from "./replay.js";
 
@@ -13,7 +13,7 @@ interface Ref {
 
 const CATEGORIES_ID = "global/taxonomy/categories";
 
-function statesOf(entity: Entity): State[] {
+export function statesOf(entity: Entity): State[] {
   if (!TIMELINE_KINDS.has(entity.kind)) return [entity.json as State];
   const timeline = entity.json as Timeline;
   return [timeline.initial.state, ...(["new", "existing"] as const).flatMap((a) => replaySteps(timeline, a).steps.map((s) => s.state))];
@@ -89,6 +89,19 @@ function refsOf(kind: Kind, state: State): Ref[] {
       break;
     }
     case "categories":
+    case "airports":
+      break;
+    case "award-chart": {
+      add("program", state.program, "program");
+      ((state.tables ?? []) as { carriers: unknown }[]).forEach((table, t) => {
+        const listed = (table.carriers as { carriers?: unknown } | null)?.carriers;
+        if (Array.isArray(listed)) listed.forEach((id, i) => add(`tables[${t}].carriers[${i}]`, id, "carrier"));
+      });
+      for (const id of keysOf((state.surcharges as { by_carrier?: unknown } | null)?.by_carrier)) add(`surcharges.by_carrier.${id}`, id, "carrier");
+      break;
+    }
+    case "hotel-chart":
+      add("program", state.program, "program");
       break;
   }
   return refs;
@@ -254,5 +267,19 @@ export function checkRuleCards(dataset: Dataset): Issue[] {
       }
     }
   }
+  return issues;
+}
+
+export function checkAirports(dataset: Dataset): Issue[] {
+  const entity = dataset.entities.get(AIRPORTS_ID);
+  if (!entity) return [];
+  const codes = (entity.json as { airports: { iata: string }[] }).airports.map((a) => a.iata);
+  const issues: Issue[] = [];
+  const seen = new Set<string>();
+  codes.forEach((code, i) => {
+    if (seen.has(code)) issues.push({ file: entity.file, message: `airport ${code} is listed more than once` });
+    seen.add(code);
+    if (i > 0 && codes[i - 1] > code) issues.push({ file: entity.file, message: `airports must be sorted by code; ${code} comes after ${codes[i - 1]}` });
+  });
   return issues;
 }

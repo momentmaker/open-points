@@ -47,7 +47,10 @@ open-points/
   data/
     global/
       alliances/star-alliance.json
+      award-charts/aeroplan.json
       carriers/nh.json
+      geo/airports.json
+      hotel-charts/world-of-hyatt.json
       programs/aeroplan.json
       programs/marriott-bonvoy.json
       taxonomy/categories.json
@@ -244,6 +247,10 @@ Multi-hop routes, such as Japanese point-site chains, are separate transfers tha
 **alliance:** `name`, `members` keyed by carrier slug (`"nh": true`), and `members_complete` (`false` while the list is known to be partial). Joining an alliance is an `add` operation; leaving is a `remove`.
 
 **rule**: an issuer's application or bonus rule; see `2026-12-06-open-points-application-rules-design.md`.
+
+**award-chart** / **hotel-chart**: a program's published award prices; see `2026-12-07-open-points-award-charts-design.md`.
+
+**geo/airports.json**: the airports table (OurAirports), not a timeline.
 
 **transfer-bonus** (a plain dated record, not a timeline): `transfer` (transfer id), `percent`, `start`, `end`, `targeted`, `sources`.
 

@@ -156,6 +156,31 @@ export function categoriesFile() {
   };
 }
 
+export function airport(iata: string, country: string, region: string, lat: number, lon: number) {
+  return { iata, name: `${iata} Airport`, country, region, lat, lon };
+}
+
+export const TEST_AIRPORTS = [
+  airport("HND", "JP", "JP-13", 35.5523, 139.78),
+  airport("HNL", "US", "US-HI", 21.3187, -157.9225),
+  airport("ICN", "KR", "KR-28", 37.4691, 126.451),
+  airport("JFK", "US", "US-NY", 40.6398, -73.7789),
+  airport("LHR", "GB", "GB-ENG", 51.4706, -0.4619),
+  airport("LPA", "ES", "ES-CN", 27.9319, -15.3866),
+  airport("MAD", "ES", "ES-M", 40.4719, -3.5626),
+  airport("NRT", "JP", "JP-12", 35.7647, 140.3864),
+  airport("SFO", "US", "US-CA", 37.6189, -122.375),
+];
+
+export function airportsFile(airports: unknown[] = TEST_AIRPORTS) {
+  return {
+    $schema: `${SCHEMA_BASE}airports.schema.json`,
+    id: "global/geo/airports",
+    source: { url: "https://example.com/airports.csv", fetched: "2026-12-07" },
+    airports,
+  };
+}
+
 export function smallWorld(): Record<string, unknown> {
   return {
     "global/taxonomy/categories": categoriesFile(),
@@ -211,4 +236,58 @@ export function writeData(files: Record<string, unknown>, raw: Record<string, st
   for (const [id, json] of Object.entries(files)) writeFile(join(dataDir, `${id}.json`), formatJson(json));
   for (const [rel, text] of Object.entries(raw)) writeFile(join(dataDir, rel), text);
   return dataDir;
+}
+
+export function awardChartState(overrides: Record<string, unknown> = {}) {
+  const zone = (countries: string[], regions: string[] = [], regionsExclude: string[] = []) => ({ countries, regions, regions_exclude: regionsExclude, airports_include: [], airports_exclude: [] });
+  return {
+    program: "global/programs/xa-miles",
+    pricing: "chart",
+    one_way: "allowed",
+    zones: { home: zone(["US"], [], ["US-HI"]), hawaii: zone([], ["US-HI"]), asia: zone(["JP", "KR"]) },
+    tables: [
+      {
+        carriers: "partners",
+        trip: "one-way",
+        season: null,
+        rows: [
+          { from: "home", to: "asia", symmetric: true, distance: { min: 0, max: 6000 }, prices: { economy: 35000, premium: null, business: 75000, first: "none" } },
+          { from: "home", to: "asia", symmetric: true, distance: { min: 6000, max: null }, prices: { economy: 45000, premium: null, business: 87500, first: "none" } },
+          { from: "home", to: "hawaii", symmetric: true, distance: null, prices: { economy: 15000, premium: null, business: 30000, first: "none" } },
+          { from: "asia", to: "asia", symmetric: true, distance: null, prices: { economy: 10000, premium: null, business: 25000, first: "none" } },
+        ],
+      },
+      {
+        carriers: "own",
+        trip: "one-way",
+        season: null,
+        rows: [{ from: "home", to: "asia", symmetric: true, distance: null, prices: { economy: 30000, premium: 50000, business: 70000, first: 110000 } }],
+      },
+    ],
+    distance_basis: "trip",
+    seasons: null,
+    surcharges: { default: "low", by_carrier: { "global/carriers/xb": { level: "high", typical_usd: 450 } } },
+    dynamic: null,
+    notes: { stopovers: "One stopover for 5,000 points", open_jaw: null, mixed_cabin: null },
+    ...overrides,
+  };
+}
+
+export function hotelChartState(overrides: Record<string, unknown> = {}) {
+  return {
+    program: "global/programs/hotel-points",
+    pricing: "chart",
+    categories: { "1": { "off-peak": 3500, standard: 5000, peak: 6500 }, "2": { "off-peak": 6500, standard: 8000, peak: null } },
+    dynamic: null,
+    notes: { free_night: null, other: null },
+    ...overrides,
+  };
+}
+
+export function chartWorld(): Record<string, unknown> {
+  const world = smallWorld();
+  world["global/geo/airports"] = airportsFile();
+  world["global/award-charts/xa-miles"] = timeline("award-chart", "global/award-charts/xa-miles", awardChartState());
+  world["global/hotel-charts/hotel-points"] = timeline("hotel-chart", "global/hotel-charts/hotel-points", hotelChartState());
+  return world;
 }

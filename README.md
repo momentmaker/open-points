@@ -17,4 +17,4 @@ An open dataset of travel credit cards, points programs, transfer partners and a
 
 ## License
 
-Code: MIT (`LICENSE`). Data: Open Database License v1.0 (`LICENSE-DATA`). Credit the data as "Data: open-points (ODbL)" with a link to this repository.
+Code: MIT (`LICENSE`). Data: Open Database License v1.0 (`LICENSE-DATA`). Credit the data as "Data: open-points (ODbL)" with a link to this repository. Airports: [OurAirports](https://ourairports.com/data/) (public domain).

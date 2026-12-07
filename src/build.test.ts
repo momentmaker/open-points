@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { buildOutputs } from "./build.js";
 import { loadDataset } from "./dataset.js";
-import { event, ruleState, smallWorld, source, timeline, tl, writeData } from "./test-fixtures.js";
+import { chartWorld, event, ruleState, smallWorld, source, timeline, tl, writeData } from "./test-fixtures.js";
 
 const CARD = "us/cards/test-bank/test-card";
 
@@ -108,4 +108,16 @@ test("rules appear in the index and current files with verified", () => {
   const files = build(world);
   assert.equal(readJson(files, "current/us/rules/test-bank/five-24.json").verified, true);
   assert.equal(readJson(files, "index.json").entities.find((e: { id: string }) => e.id === "us/rules/test-bank/five-24").kind, "rule");
+});
+
+test("charts are indexed under their program's name, with verified, and airports are copied", () => {
+  const files = build(chartWorld(), "2026-12-08");
+  const index = readJson(files, "index.json").entities as { id: string; name: string | null; verified?: boolean }[];
+  const chart = index.find((e) => e.id === "global/award-charts/xa-miles");
+  assert.equal(chart?.name, "Test Air Miles award chart");
+  assert.equal(chart?.verified, true);
+  assert.equal(index.find((e) => e.id === "global/hotel-charts/hotel-points")?.name, "Hotel Points award chart");
+  assert.equal(index.find((e) => e.id === "global/geo/airports")?.name, "Airports");
+  assert.ok(files.has("current/global/award-charts/xa-miles.json"));
+  assert.ok(files.has("current/global/geo/airports.json"));
 });

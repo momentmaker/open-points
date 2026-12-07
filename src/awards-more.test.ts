@@ -1,0 +1,190 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { awardOptions, awardPrice, hotelPrice } from "./awards.js";
+import { at, AWARD, carrier, datasetWith, setChart, XA } from "./award-fixtures.js";
+import { distanceMiles } from "./geo.js";
+import { airlineProgramState, awardChartState, carrierState, event, hotelChartState, source, timeline } from "./test-fixtures.js";
+
+const base = { program: XA, from: "SFO", to: "HND", cabin: "business" as const, carrier: carrier("xb") };
+const points = (q: unknown) => (q as { points: unknown }).points;
+
+function seasonal() {
+  const state = awardChartState({ seasons: { peak: [{ start: "2027-03-14", end: "2027-04-06" }] } });
+  const peak = structuredClone((state.tables as any)[0]);
+  peak.season = "peak";
+  peak.rows[0].prices.business = 95000;
+  (state.tables as any).push(peak);
+  return state;
+}
+
+test("a date in a season uses that season's table; a date outside uses the regular one", () => {
+  const dataset = datasetWith((w) => setChart(w, seasonal()));
+  const peak = awardPrice(dataset, { ...base, date: "2027-03-20" }, { asOf: "2026-12-07" });
+  assert.equal(points(peak), 95000);
+  assert.equal(peak.status === "priced" && peak.season, "peak");
+  assert.equal(points(awardPrice(dataset, { ...base, date: "2027-05-01" }, { asOf: "2026-12-07" })), 75000);
+});
+
+test("without a date, a seasonal chart quotes a range", () => {
+  const quote = awardPrice(datasetWith((w) => setChart(w, seasonal())), base, { asOf: "2026-12-07" });
+  assert.deepEqual(points(quote), { min: 75000, max: 95000 });
+  assert.equal(quote.status === "priced" && quote.season, null);
+});
+
+test("a date outside every season, when every table is seasonal, is unknown naming the date", () => {
+  const state = seasonal();
+  (state.tables as any).splice(0, 1);
+  const quote = awardPrice(datasetWith((w) => setChart(w, state)), { ...base, date: "2027-05-01" }, { asOf: "2026-12-07" });
+  assert.equal(quote.status === "unknown" && quote.reason, "no-row");
+  assert.match(quote.status === "unknown" ? quote.detail : "", /2027-05-01/);
+});
+
+test("a table naming the carrier wins over the general partner table", () => {
+  const state = awardChartState();
+  const listed = structuredClone((state.tables as any)[0]);
+  listed.carriers = { carriers: [carrier("xb")] };
+  listed.rows[0].prices.business = 60000;
+  (state.tables as any).push(listed);
+  assert.equal(points(awardPrice(datasetWith((w) => setChart(w, state)), base, { asOf: "2026-12-07" })), 60000);
+});
+
+test("a connection adds its legs to the trip distance", () => {
+  const quote = awardPrice(datasetWith(), { ...base, via: ["ICN"] }, { asOf: "2026-12-07" });
+  const flown = distanceMiles(at("SFO"), at("ICN")) + distanceMiles(at("ICN"), at("HND"));
+  assert.equal(quote.status === "priced" && quote.distance, flown);
+  assert.equal(points(quote), 87500);
+});
+
+test("a per-segment chart prices each leg and adds them", () => {
+  const state = awardChartState({
+    zones: null,
+    distance_basis: "segment",
+    tables: [
+      {
+        carriers: "partners",
+        trip: "one-way",
+        season: null,
+        rows: [
+          { from: null, to: null, symmetric: true, distance: { min: 0, max: 1000 }, prices: { economy: 7500, premium: null, business: 20000, first: null } },
+          { from: null, to: null, symmetric: true, distance: { min: 1000, max: 6000 }, prices: { economy: 25000, premium: null, business: 50000, first: null } },
+          { from: null, to: null, symmetric: true, distance: { min: 6000, max: null }, prices: { economy: 35000, premium: null, business: 70000, first: null } },
+        ],
+      },
+    ],
+  });
+  const quote = awardPrice(datasetWith((w) => setChart(w, state)), { ...base, via: ["ICN"] }, { asOf: "2026-12-07" });
+  assert.equal(points(quote), 50000 + 20000);
+  assert.equal(quote.status === "priced" && quote.zones, null);
+});
+
+test("a chart event changes prices from its date, and its sources join the quote", () => {
+  const dataset = datasetWith((w) => {
+    const devalued = structuredClone(awardChartState().tables as any);
+    devalued[0].rows[0].prices.business = 90000;
+    w[AWARD] = timeline("award-chart", AWARD, awardChartState(), [
+      event("devaluation", "2027-01-01", [{ op: "set", path: "/tables", from: awardChartState().tables, to: devalued }], { sources: [source({ url: "https://example.com/new-chart", accessed: "2026-12-20" })] }),
+    ]);
+  });
+  assert.equal(points(awardPrice(dataset, base, { asOf: "2026-12-31" })), 75000);
+  const after = awardPrice(dataset, base, { asOf: "2027-01-02" });
+  assert.equal(points(after), 90000);
+  assert.deepEqual(after.status === "priced" && after.sources.map((s) => s.url), ["https://example.com/card", "https://example.com/new-chart"]);
+  assert.equal(after.status === "priced" && after.verified_as_of, "2026-12-20");
+});
+
+test("awardOptions lists bookable programs: priced by points, then dynamic, then unknown", () => {
+  const dataset = datasetWith((w) => {
+    w["global/programs/xb-plus"] = timeline("program", "global/programs/xb-plus", airlineProgramState("global/carriers/xa"));
+    const cheaper = awardChartState({ program: "global/programs/xb-plus" });
+    (cheaper.tables as any)[0].rows[0].prices.business = 60000;
+    w["global/award-charts/xb-plus"] = timeline("award-chart", "global/award-charts/xb-plus", cheaper);
+    w["global/programs/xb-club"] = timeline("program", "global/programs/xb-club", airlineProgramState("global/carriers/xb"));
+    w["global/award-charts/xb-club"] = timeline("award-chart", "global/award-charts/xb-club", awardChartState({ program: "global/programs/xb-club", pricing: "dynamic", zones: null, tables: null, seasons: null, distance_basis: null, dynamic: { floor: null, cap: null } }));
+    w["global/programs/xb-lite"] = timeline("program", "global/programs/xb-lite", airlineProgramState("global/carriers/xb"));
+  });
+  const { program: _drop, ...request } = base;
+  const quotes = awardOptions(dataset, request, { asOf: "2026-12-07" });
+  assert.deepEqual(quotes.map((q) => [q.program, q.status]), [
+    ["global/programs/xb-plus", "priced"],
+    [XA, "priced"],
+    ["global/programs/xb-club", "dynamic"],
+    ["global/programs/xb-lite", "unknown"],
+  ]);
+});
+
+test("awardOptions is empty for a carrier no program can book", () => {
+  const dataset = datasetWith((w) => {
+    w["global/carriers/xd"] = timeline("carrier", "global/carriers/xd", carrierState("XD"));
+  });
+  const { program: _drop, ...request } = base;
+  assert.deepEqual(awardOptions(dataset, { ...request, carrier: carrier("xd") }, { asOf: "2026-12-07" }), []);
+});
+
+test("hotelPrice quotes a season, or a range over the category's known seasons", () => {
+  const dataset = datasetWith();
+  const program = "global/programs/hotel-points";
+  assert.equal(points(hotelPrice(dataset, { program, category: "1", season: "standard" }, { asOf: "2026-12-07" })), 5000);
+  assert.deepEqual(points(hotelPrice(dataset, { program, category: "1" }, { asOf: "2026-12-07" })), { min: 3500, max: 6500 });
+  const unknownCategory = hotelPrice(dataset, { program, category: "9" }, { asOf: "2026-12-07" });
+  assert.equal(unknownCategory.status === "unknown" && unknownCategory.reason, "no-category");
+  const nullSeason = hotelPrice(dataset, { program, category: "2" }, { asOf: "2026-12-07" });
+  assert.equal(nullSeason.status === "unknown" && nullSeason.reason, "no-price");
+  assert.match(nullSeason.status === "unknown" ? nullSeason.detail : "", /peak/);
+  const unknownPrice = hotelPrice(dataset, { program, category: "2", season: "peak" }, { asOf: "2026-12-07" });
+  assert.equal(unknownPrice.status === "unknown" && unknownPrice.reason, "no-price");
+});
+
+test("hotelPrice reports dynamic programs and programs without a chart", () => {
+  const program = "global/programs/hotel-points";
+  const dynamic = datasetWith((w) => {
+    w["global/hotel-charts/hotel-points"] = timeline("hotel-chart", "global/hotel-charts/hotel-points", hotelChartState({ pricing: "dynamic", categories: null, dynamic: { floor: 5000, cap: 120000 } }));
+  });
+  const quote = hotelPrice(dynamic, { program, category: "1" }, { asOf: "2026-12-07" });
+  assert.equal(quote.status === "dynamic" && quote.floor, 5000);
+  const none = datasetWith((w) => {
+    delete w["global/hotel-charts/hotel-points"];
+  });
+  const missing = hotelPrice(none, { program, category: "1" }, { asOf: "2026-12-07" });
+  assert.equal(missing.status === "unknown" && missing.reason, "no-chart");
+});
+
+function withPeakBusiness(business: number | null) {
+  const state = seasonal();
+  (state.tables as any)[2].rows[0].prices.business = business;
+  return state;
+}
+
+test("an undated quote is unknown when a season's price is unknown", () => {
+  const dataset = datasetWith((w) => setChart(w, withPeakBusiness(null)));
+  const quote = awardPrice(dataset, base, { asOf: "2026-12-07" });
+  assert.equal(quote.status === "unknown" && quote.reason, "no-price");
+  assert.match(quote.status === "unknown" ? quote.detail : "", /peak/);
+  assert.equal(points(awardPrice(dataset, { ...base, date: "2027-05-01" }, { asOf: "2026-12-07" })), 75000);
+});
+
+test("an undated range never mixes one-way and round-trip prices", () => {
+  const state = seasonal();
+  (state.tables as any)[2].trip = "round-trip";
+  (state.tables as any)[2].rows[0].prices.business = 140000;
+  const quote = awardPrice(datasetWith((w) => setChart(w, state)), base, { asOf: "2026-12-07" });
+  assert.equal(points(quote), 75000);
+  assert.equal(quote.status === "priced" && quote.trip, "one-way");
+});
+
+test("awardOptions throws for an unknown carrier or airport", () => {
+  const { program: _drop, ...request } = base;
+  assert.throws(() => awardOptions(datasetWith(), { ...request, carrier: "global/carriers/typo" }), /Unknown carrier/);
+  assert.throws(() => awardOptions(datasetWith(), { ...request, from: "ZZZ" }), /Unknown airport "ZZZ"/);
+});
+
+test("awardPrice and awardOptions throw for a travel date that is not YYYY-MM-DD", () => {
+  const { program: _drop, ...request } = base;
+  const message = /Invalid travel date "2027-03-15T09:00:00Z"; use YYYY-MM-DD/;
+  assert.throws(() => awardPrice(datasetWith(), { ...base, date: "2027-03-15T09:00:00Z" }, { asOf: "2026-12-07" }), message);
+  assert.throws(() => awardOptions(datasetWith(), { ...request, date: "2027-03-15T09:00:00Z" }, { asOf: "2026-12-07" }), message);
+});
+
+test("hotelPrice matches a season written as the chart page writes it", () => {
+  const quote = hotelPrice(datasetWith(), { program: "global/programs/hotel-points", category: "1", season: "Off-Peak" }, { asOf: "2026-12-07" });
+  assert.equal(points(quote), 3500);
+});

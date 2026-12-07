@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0/schema/v0/airports.schema.json",
+  "type": "object",
+  "required": ["$schema", "id", "source", "airports"],
+  "properties": {
+    "$schema": { "const": "https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0/schema/v0/airports.schema.json" },
+    "id": { "const": "global/geo/airports" },
+    "source": {
+      "type": "object",
+      "required": ["url", "fetched"],
+      "properties": { "url": { "type": "string", "format": "uri" }, "fetched": { "$ref": "common.schema.json#/$defs/fullDate" } },
+      "additionalProperties": false
+    },
+    "airports": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["iata", "name", "country", "region", "lat", "lon"],
+        "properties": {
+          "iata": { "type": "string", "pattern": "^[A-Z0-9]{3}$" },
+          "name": { "type": "string", "minLength": 1 },
+          "country": { "type": "string", "pattern": "^[A-Z]{2}$" },
+          "region": { "type": "string", "pattern": "^[A-Z]{2}-[A-Z0-9-]{1,6}$" },
+          "lat": { "type": "number", "minimum": -90, "maximum": 90 },
+          "lon": { "type": "number", "minimum": -180, "maximum": 180 }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

@@ -65,3 +65,71 @@ test("a card closed to new applicants is not watched", () => {
   writeFileSync(join(root, "data/us/cards/amex/green.json"), JSON.stringify(green));
   assert.deepEqual(watchTargets(root, { render: [] }).map((t) => t.id).filter((id) => id.includes("green")), []);
 });
+
+test("official pages of existing charts are watched as chart targets", () => {
+  const root = fixtureRoot();
+  mkdirSync(join(root, "data/global/award-charts"), { recursive: true });
+  mkdirSync(join(root, "pipelines/charts"), { recursive: true });
+  writeFileSync(join(root, "data/global/award-charts/aeroplan.json"), JSON.stringify({ $schema: "x", id: "global/award-charts/aeroplan", initial: { effective: "2026-12-08", state: { program: "global/programs/aeroplan" }, sources: [] }, events: [] }));
+  writeFileSync(join(root, "pipelines/charts/targets.json"), JSON.stringify({
+    "global/programs/aeroplan": { name: "Aeroplan", pages: [{ url: "https://www.aircanada.com/chart", kind: "official-page", render: true }, { url: "https://blog.example/aeroplan", kind: "blog", render: false }] },
+    "global/programs/no-chart-yet": { name: "Later", pages: [{ url: "https://later.example/chart", kind: "official-page", render: false }] },
+  }));
+  const charts = watchTargets(root, { render: [] }).filter((t) => t.kind === "chart");
+  assert.deepEqual(charts, [{ kind: "chart", id: "global/award-charts/aeroplan", file: "data/global/award-charts/aeroplan.json", name: "Aeroplan award chart", url: "https://www.aircanada.com/chart", render: true, program: null }]);
+});
+
+function chartRoot(targetsJson: string): string {
+  const root = fixtureRoot();
+  mkdirSync(join(root, "data/global/award-charts"), { recursive: true });
+  mkdirSync(join(root, "pipelines/charts"), { recursive: true });
+  for (const slug of ["aeroplan", "broken", "nopages"]) {
+    writeFileSync(join(root, `data/global/award-charts/${slug}.json`), JSON.stringify({ $schema: "x", id: `global/award-charts/${slug}`, initial: { effective: "2026-12-08", state: {}, sources: [] }, events: [] }));
+  }
+  writeFileSync(join(root, "pipelines/charts/targets.json"), targetsJson);
+  return root;
+}
+
+const GOOD_ENTRY = { name: "Aeroplan", pages: [{ url: "https://www.aircanada.com/chart", kind: "official-page", render: false }] };
+const CARD_AND_PROGRAM = [
+  ["card", "us/cards/amex/gold"],
+  ["card", "us/cards/amex/gold"],
+  ["program", "us/programs/amex-mr"],
+];
+
+test("a chart page with an unparseable URL is skipped with a warning", (t) => {
+  const warn = t.mock.method(console, "warn", () => {});
+  const root = chartRoot(JSON.stringify({
+    "global/programs/broken": { name: "Broken", pages: [{ url: "not a url", kind: "official-page", render: false }] },
+    "global/programs/aeroplan": GOOD_ENTRY,
+  }));
+  const targets = watchTargets(root, { render: [] });
+  assert.deepEqual(targets.map((t) => [t.kind, t.id]).slice(0, 3), CARD_AND_PROGRAM);
+  assert.deepEqual(targets.filter((t) => t.kind === "chart").map((t) => t.id), ["global/award-charts/aeroplan"]);
+  assert.equal(warn.mock.callCount(), 1);
+});
+
+test("a malformed targets file leaves card and program targets intact", (t) => {
+  const warn = t.mock.method(console, "warn", () => {});
+  const targets = watchTargets(chartRoot("{ not json"), { render: [] });
+  assert.deepEqual(targets.map((t) => [t.kind, t.id]), CARD_AND_PROGRAM);
+  assert.equal(warn.mock.callCount(), 1);
+});
+
+test("a chart entry without pages is skipped with a warning", (t) => {
+  const warn = t.mock.method(console, "warn", () => {});
+  const root = chartRoot(JSON.stringify({ "global/programs/nopages": { name: "No pages" }, "global/programs/aeroplan": GOOD_ENTRY }));
+  const targets = watchTargets(root, { render: [] });
+  assert.deepEqual(targets.filter((t) => t.kind === "chart").map((t) => t.id), ["global/award-charts/aeroplan"]);
+  assert.equal(warn.mock.callCount(), 1);
+});
+
+test("an official PDF chart page is skipped with a warning; the entry's HTML page is kept", (t) => {
+  const warn = t.mock.method(console, "warn", () => {});
+  const root = chartRoot(JSON.stringify({
+    "global/programs/aeroplan": { name: "Aeroplan", pages: [{ url: "https://www.aircanada.com/chart.pdf", kind: "official-page", render: false }, GOOD_ENTRY.pages[0]] },
+  }));
+  const charts = watchTargets(root, { render: [] }).filter((t) => t.kind === "chart");
+  assert.deepEqual(charts.map((t) => t.url), ["https://www.aircanada.com/chart"]);
+  assert.deepEqual(warn.mock.calls.map((c) => c.arguments[0]), ["global/programs/aeroplan: https://www.aircanada.com/chart.pdf is a PDF; the watcher doesn't read PDFs yet"]);
+});

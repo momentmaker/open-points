@@ -4,6 +4,7 @@ import type { Timeline } from "../../src/replay.js";
 import { BudgetExceededError } from "../extract/budget.js";
 import { formatJson } from "../../src/canonical.js";
 import { blobKey } from "./blob.js";
+import type { WatchTarget } from "./targets.js";
 import { checkPage, runPages } from "./check.js";
 import { CARD, deps, earnRate, extraction, OLD_PAGE, NEW_PAGE, PROGRAM, RULES, seen, TIMELINE_WITH_EARN } from "./fixtures.js";
 import type { LiveRead } from "./live.js";
@@ -64,6 +65,16 @@ test("a program page change opens an issue, not a PR", async () => {
   d.status.pages[PROGRAM.url] = { hash: "old", checked: "2026-11-30", changed: null, saved: null, failing: false, okStreak: 0 };
   assert.equal(await checkPage(PROGRAM, d), "program-change");
   assert.equal(d.forge.issues[0].title, "Program page changed: us/programs/amex-mr");
+  assert.equal(d.forge.prs.size, 0);
+});
+
+test("a chart page change opens a chart issue, not a PR", async () => {
+  const CHART: WatchTarget = { kind: "chart", id: "global/award-charts/aeroplan", file: "data/global/award-charts/aeroplan.json", name: "Aeroplan award chart", url: "https://www.aircanada.com/chart", render: false, program: null };
+  const d = deps({ readMain: () => JSON.stringify({ $schema: "x", id: CHART.id, initial: { effective: "2026-12-08", state: {}, sources: [] }, events: [] }) });
+  await d.blobs.put(blobKey(CHART.url), "old chart");
+  d.status.pages[CHART.url] = { hash: "old", checked: "2026-11-30", changed: null, saved: null, failing: false, okStreak: 0 };
+  assert.equal(await checkPage(CHART, d), "program-change");
+  assert.equal(d.forge.issues[0].title, "Award chart page changed: global/award-charts/aeroplan (https://www.aircanada.com/chart)");
   assert.equal(d.forge.prs.size, 0);
 });
 

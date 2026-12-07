@@ -1,0 +1,285 @@
+# open-points: Award charts — Design
+
+**Date:** 2026-12-07
+**Status:** Draft for review
+**Parent spec:** `docs/superpowers/specs/2026-11-29-open-points-v1-design.md` (§4 data model, §4.6 sources)
+**Sibling spec:** `docs/superpowers/specs/2026-12-06-open-points-application-rules-design.md`
+
+## 1. Purpose
+
+A points planner (the first consumer is iexj.com) sequences card applications, then transfers, then an award booking. The last step needs prices: how many points a seat or a hotel night costs in each program. open-points knows which bank currencies reach which programs and which carriers each program can book, but not what anything costs.
+
+This part adds:
+- **award charts as data:** two new timeline kinds, one for airline programs and one for hotel programs, dated and sourced like every other record;
+- **an airports table** so charts can be applied to airport codes;
+- **reference pricing functions** in the library that quote a seat or a night from the charts as of a date.
+
+### Success means
+
+Given an origin, a destination, a cabin and the operating carrier, a consumer can ask every program that can book that carrier what the seat costs, and get back for each one a price (or a range), the surcharge level, whether the price is verified, and its source; or a plain statement that the program prices dynamically, can't book it, or is unknown. Combined with the existing transfer routes, the planner can say "this seat is 75k Aeroplan (from Amex, Chase, Capital One, Bilt) with low surcharges, or 88k LifeMiles (unofficial)".
+
+### Not in this part
+
+- Live award availability and dynamic prices. These come from seats.aero and belong in iexj.
+- Whole-itinerary pricing: stopover charges, mixed-cabin math, exact taxes. Rules for these are recorded as notes, not computed.
+- Which hotel is in which category. `hotelPrice` takes the category as input.
+- Per-hotel peak calendars (Hyatt).
+- Chart history before today. Past devaluations are a later backfill project (the "sweet-spot graveyard").
+
+## 2. Decisions
+
+| Decision | Choice |
+|---|---|
+| Programs | All 48 airline programs and all 9 hotel programs in the dataset (57). Each gets a chart record, even if it only says `dynamic` or `unknown` |
+| Structure | Two new timeline kinds, `award-chart` and `hotel-chart`, one file per program at `global/award-charts/<program-slug>.json` and `global/hotel-charts/<program-slug>.json` |
+| Geography | A generated airports table from OurAirports (public domain) at `global/geo/airports.json`; zones are defined by country, ISO 3166-2 region and airport |
+| Sources | Official charts where published; blog and forum sources otherwise, marked unverified (as with Chase 5/24) |
+| History | Current charts now; changes recorded going forward by the watcher. No backfill in this part |
+| Pricing depth | One-way saver price per cabin, with seasons, own vs partner tables, round-trip-only programs, and surcharge flags. Stopovers, open jaws and mixed cabins are notes |
+| Library | `awardPrice`, `awardOptions` and `hotelPrice` in `src/awards.ts` |
+| Filling | A `charts` pipeline (session by default), with price and zone checks against the source text and a three-chart accuracy gate before the bulk run |
+
+## 3. The award-chart record
+
+A normal timeline (`initial` plus `events`, parent spec §4.2). The id's slug equals the program's slug: `global/award-charts/aeroplan` charts `global/programs/aeroplan`.
+
+### 3.1 State
+
+```jsonc
+{
+  "program": "global/programs/aeroplan",
+  "pricing": "chart",
+  "one_way": "allowed",
+  "zones": {
+    "north-america": { "countries": ["US", "CA", "MX"], "regions": [], "regions_exclude": ["US-HI"], "airports_include": [], "airports_exclude": [] },
+    "hawaii":        { "countries": [], "regions": ["US-HI"], "regions_exclude": [], "airports_include": [], "airports_exclude": [] },
+    "asia-1":        { "countries": ["JP", "KR"], "regions": [], "regions_exclude": [], "airports_include": [], "airports_exclude": [] }
+  },
+  "tables": [
+    {
+      "carriers": "partners",
+      "trip": "one-way",
+      "season": null,
+      "rows": [
+        { "from": "north-america", "to": "asia-1", "symmetric": true, "distance": { "min": 0, "max": 6000 },
+          "prices": { "economy": 35000, "premium": null, "business": 75000, "first": 100000 } }
+      ]
+    }
+  ],
+  "distance_basis": "trip",
+  "seasons": null,
+  "surcharges": { "default": "low", "by_carrier": { "global/carriers/lh": { "level": "high", "typical_usd": 450 } } },
+  "dynamic": null,
+  "notes": { "stopovers": "One stopover for 5,000 points on one-way awards", "open_jaw": null, "mixed_cabin": null }
+}
+```
+
+| Field | Meaning |
+|---|---|
+| `program` | The program id. Must be an airline program |
+| `pricing` | `chart`, `dynamic` or `unknown`. With `dynamic` or `unknown`, `zones`, `tables`, `seasons` and `distance_basis` are `null` |
+| `one_way` | `allowed`, `half-round-trip` (a one-way costs half the round-trip price), `not-allowed`, or `null` |
+| `zones` | Zone slug → membership (§5.2). `null` for charts priced on distance alone |
+| `tables` | A list of price tables, each for one carrier set, one trip unit and one season |
+| `tables[].carriers` | `own` (the program's operator), `partners` (everything else it can book), `all`, or `{ "carriers": [ids] }` |
+| `tables[].trip` | The unit the table's prices are quoted in: `one-way` or `round-trip` |
+| `tables[].season` | `null`, or a key of `seasons` |
+| `rows[].from`, `rows[].to` | Zone slugs, or `null` on distance-only charts |
+| `rows[].symmetric` | Required; the pipeline writes `true` unless the chart says otherwise: the row also prices `to` → `from` |
+| `rows[].distance` | `null`, or a band `{ min, max }` in statute miles, inclusive of `min`, exclusive of `max`; `max` may be `null` for "and over" |
+| `rows[].prices` | Per cabin (`economy`, `premium`, `business`, `first`): points, `null` (unknown) or `"none"` (not bookable in that cabin) |
+| `distance_basis` | `trip` (bands apply to the flown distance of the whole trip) or `segment` (each flight is priced on its own and the prices are added, as with Avios) |
+| `seasons` | `null`, or season key → list of `{ start, end }` date ranges |
+| `surcharges` | `default` level (`none`, `low`, `high` or `null`) and per-carrier overrides with an optional `typical_usd` |
+| `dynamic` | For `pricing: "dynamic"`: `{ floor, cap }`, each `null` or a per-cabin price object. Otherwise `null` |
+| `notes` | Short text for rules that aren't computed: `stopovers`, `open_jaw`, `mixed_cabin`. Each may be `null` |
+
+Rows within one table must not overlap: for a given zone pair (in either direction for symmetric rows), distance bands may not intersect.
+
+### 3.2 Events
+
+Events follow parent spec §4.2. The pipeline writes whole-subtree replacements (`/tables`, `/zones`, `/surcharges`) rather than single-cell patches, so each event is one chart version; the PR shows which cells changed.
+
+## 4. The hotel-chart record
+
+Same timeline shape, at `global/hotel-charts/<program-slug>.json`.
+
+```jsonc
+{
+  "program": "global/programs/world-of-hyatt",
+  "pricing": "chart",
+  "categories": {
+    "1": { "off-peak": 3500, "standard": 5000, "peak": 6500 },
+    "2": { "off-peak": 6500, "standard": 8000, "peak": 9500 }
+  },
+  "dynamic": null,
+  "notes": { "free_night": "Every 5th night free on award stays", "other": null }
+}
+```
+
+| Field | Meaning |
+|---|---|
+| `program` | Must be a hotel program |
+| `pricing` | `chart`, `dynamic` or `unknown` |
+| `categories` | Category key → season key → points (or `null`). `null` unless `pricing` is `chart` |
+| `dynamic` | For `dynamic`: `{ floor, cap }`, each a number or `null` |
+| `notes` | `free_night` and `other`, each text or `null` |
+
+## 5. Airports and zones
+
+### 5.1 The airports table
+
+`data/global/geo/airports.json`, kind `airports`, a generated non-timeline file like the taxonomy. `npm run airports` builds it from OurAirports' `airports.csv` (public domain), keeping airports that have an IATA code, scheduled service, and type `large_airport` or `medium_airport`.
+
+```jsonc
+{
+  "source": { "url": "https://davidmegginson.github.io/ourairports-data/airports.csv", "fetched": "2026-12-07" },
+  "airports": [
+    { "iata": "HND", "name": "Tokyo Haneda International Airport", "country": "JP", "region": "JP-13", "lat": 35.5523, "lon": 139.78 }
+  ]
+}
+```
+
+Sorted by `iata`; codes unique. Refreshed by hand and shipped as a normal data PR; the watcher doesn't track it.
+
+### 5.2 Zone membership
+
+A zone is `{ countries, regions, regions_exclude, airports_include, airports_exclude }`. Countries are ISO 3166-1 alpha-2, regions ISO 3166-2, airports IATA codes. An airport is in a zone when:
+
+1. its code is in `airports_include` → in; in `airports_exclude` → out;
+2. otherwise, its region is in `regions` → in; in `regions_exclude` → out;
+3. otherwise, its country is in `countries` → in.
+
+Validation resolves every airport in the table against every chart: an airport may be in at most one zone per chart. Airports in no zone are allowed; pricing them returns `unknown` with reason `no-zone`.
+
+### 5.3 Distance
+
+Great-circle distance between airports in statute miles (haversine, Earth radius 3,958.8 mi), rounded to the nearest mile. With `via`, the trip distance is the sum of its legs. If the distance is within 1% of a band edge, the quote carries `near_band_edge: true`.
+
+## 6. The pricing functions
+
+In `src/awards.ts`. Each reads charts as of `asOf` (default today) with the same timeline replay used everywhere else.
+
+### 6.1 awardPrice
+
+```ts
+awardPrice(dataset, {
+  program: string,          // a program id
+  from: string, to: string, // IATA codes
+  via?: string[],           // connection airports, in order
+  cabin: "economy" | "premium" | "business" | "first",
+  carrier: string,          // the operating carrier id
+  date?: string,            // travel date, for seasons
+}, { asOf?: string }): AwardQuote
+```
+
+Steps:
+1. No chart, or `pricing: "unknown"` → `unknown` (`no-chart`).
+2. The carrier must be bookable by the program: the program's operator, or allowed by its `bookable` field (alliance default, `include`, `exclude`). If not → `not-bookable` (`carrier`).
+3. `pricing: "dynamic"` → `dynamic` with the floor and cap for the cabin.
+4. Pick the tables whose `carriers` match (`own` for the operator, `partners` otherwise, or an explicit list). With seasons: if `date` falls in a season, use that season's table; if `date` is given and falls in none, use the `season: null` table; if no `date`, quote every matching season's table and return a `{ min, max }` range.
+5. `distance_basis: "trip"`: resolve the zones of `from` and `to`, compute the trip distance, and find the row. `segment`: price each leg (`from` → `via`… → `to`) the same way and add the prices.
+6. A `"none"` price → `not-bookable` (`cabin`). A `null` price or no row → `unknown` (`no-price` / `no-row`).
+7. Trip unit: a `round-trip` table with `one_way: "half-round-trip"` returns half the price with `halved: true`; with `not-allowed` it returns the round-trip price with `trip: "round-trip"`.
+
+```ts
+type AwardQuote =
+  | { status: "priced"; program: string; points: number | { min: number; max: number };
+      trip: "one-way" | "round-trip"; halved: boolean;
+      zones: { from: string | null; to: string | null } | null; distance: number; near_band_edge: boolean;
+      season: string | null; surcharges: { level: "none" | "low" | "high" | null; typical_usd: number | null };
+      verified: boolean; verified_as_of: string | null; sources: Source[]; notes: Notes }
+  | { status: "dynamic"; program: string; floor: number | null; cap: number | null; verified: boolean; sources: Source[] }
+  | { status: "not-bookable"; program: string; reason: "carrier" | "cabin" }
+  | { status: "unknown"; program: string; reason: "no-chart" | "no-zone" | "no-row" | "no-price"; detail: string };
+```
+
+`verified` follows parent spec §4.6: true if any source of the chart version in force is primary.
+
+### 6.2 awardOptions
+
+`awardOptions(dataset, { from, to, via?, cabin, carrier, date? }, { asOf })` quotes every airline program that can book `carrier` and returns the quotes in order: `priced` by points (a range sorts by its `min`), then `dynamic`, then `unknown`. `not-bookable` quotes are left out.
+
+### 6.3 hotelPrice
+
+`hotelPrice(dataset, { program, category, season? }, { asOf })` returns `priced` (a number when `season` is given, else a `{ min, max }` over the category's seasons), `dynamic` (floor and cap), or `unknown` (`no-chart`, `no-category`, `no-price`).
+
+## 7. Filling the charts
+
+### 7.1 The pipeline
+
+`npm run charts -- <program-id> [--dry-run] [--via session|api]`, session by default.
+
+1. **Sources.** `pipelines/charts/targets.json` lists, per program, the official chart URLs and known blog guides. With no official URL, a session web search finds blog and forum sources, as the partners pipeline does.
+2. **Text.** Pages are read with the existing fetcher and renderer. PDFs are read with `pdfjs-dist` (new dependency).
+3. **Extraction.** Opus extracts the chart state (§3.1 or §4) from the text against a zod schema.
+4. **Checks**, before anything is written:
+   - each source's quote is found on its page (existing quote check);
+   - **price check:** each extracted price appears in its source's text in some form (`75,000`, `75000`, `75k`, `75K`). Prices not found become `null` and are listed in the PR;
+   - **zone check:** each country placed in a zone is named in the source text (by English name or common alias). Unnamed ones are removed and listed;
+   - **cross-check:** when official and blog sources both give a cell, they must agree; disagreements are listed and the official value is kept.
+5. **PR.** The record is written (a new file, or an event dated when the source says the chart took effect, else today) and a PR is opened. Its body renders each table as markdown for side-by-side review with the source.
+
+A program the pipeline finds no fixed prices for gets `pricing: "dynamic"` (with a quoted source saying so where one exists) or `unknown`.
+
+### 7.2 Accuracy gate
+
+Three charts are hand-checked cell by cell and kept as fixtures with their source text: Aeroplan (zones and distance bands), ANA (round-trip, own vs partner, seasons) and World of Hyatt (hotel categories and seasons). The bulk run over all 57 programs starts only when the pipeline reproduces all three exactly.
+
+### 7.3 Going forward
+
+Official chart URLs join the watcher's weekly page list. A changed official page opens a watcher issue with the diff, as program pages do today; the event PR comes from running `npm run charts` for that program. The watcher does not re-extract in Actions.
+
+## 8. Build, schema and docs
+
+- New schemas: `award-chart.schema.json` / `award-chart.state.schema.json`, `hotel-chart.schema.json` / `hotel-chart.state.schema.json`, `airports.schema.json`.
+- `award-chart` and `hotel-chart` join the kinds and `TIMELINE_KINDS` (folders `award-charts`, `hotel-charts`); `airports` joins the kinds as a non-timeline kind (folder `geo`).
+- **Checks:** `program` exists, has the right type (airline or hotel) and matches the id's slug; carrier ids in `tables` and `surcharges` exist; zone keys used in rows exist; no airport in two zones; no overlapping rows; `seasons` keys used by tables exist.
+- Charts appear in `build/index.json` and `build/current/` with `verified`. The airports table is copied to `build/` as is.
+- The parent spec gets §4.4 entries for both chart kinds and the airports table; the README credits OurAirports.
+
+## 9. Testing
+
+- **Schema:** valid and invalid fixtures for both chart kinds and the airports table; `dynamic` and `unknown` charts must have null tables.
+- **Checks:** an airport in two zones fails; precedence airport > region > country (Hawaii, Canary Islands); overlapping bands fail; unknown zone keys and season keys fail.
+- **Pricing,** on small hand-made fixture charts, not live data:
+  - zone pairs in both directions, and `symmetric: false`;
+  - distance bands, band edges (min inclusive, max exclusive) and the 1% `near_band_edge` flag;
+  - `via` legs under `trip` and `segment` bases;
+  - `half-round-trip` halving and `not-allowed` round-trip quotes;
+  - seasons with a date inside, a date outside, and no date (range);
+  - own vs partner tables, and a carrier the program can't book;
+  - `"none"` vs `null` cabin prices;
+  - a dynamic program's floor and cap;
+  - `asOf` before and after a chart event returns the old and new prices;
+  - `awardOptions` ordering, ranges sorted by `min`, not-bookable left out;
+  - `hotelPrice` with and without a season.
+- **Pipeline,** on recorded pages and model outputs: price-check formats, nulling unfound prices, zone-check removal, official-vs-blog disagreement.
+- **Accuracy gate:** the three golden charts, as an opt-in live test like the extraction accuracy set.
+- **Live smoke check** after the bulk run, reported rather than asserted: SFO→HND business on ANA via Aeroplan returns `priced`.
+
+## 10. Risks
+
+| Risk | Mitigation |
+|---|---|
+| The model misreads a chart table | Price and zone checks against the source text; three-chart gate; PRs render tables for human comparison |
+| Blog charts are out of date or approximate | Marked unverified; official sources replace them; the watcher tracks official pages |
+| Programs measure distance differently | Statute great-circle miles; `near_band_edge` flags the ambiguous cases |
+| A price looks bookable but the seat never is | Out of scope: availability comes from seats.aero in iexj; quotes carry surcharges and notes, not availability |
+| Charts change without notice | Weekly watcher re-extraction on official pages; `asOf` keeps old answers reproducible |
+| Zone definitions on pages are vague ("Asia 1") | Zone check requires named countries; ambiguous ones stay out of the zone and are listed in the PR |
+
+## 11. Refinements during planning
+
+- A distance band's `max` may be `null`: "and over".
+- `rows[].symmetric` is required in the data; the pipeline writes `true` unless the chart says otherwise.
+- A round-trip table with `one_way: "half-round-trip"` quotes half, rounded up, with `halved: true`; with `"allowed"`, `"not-allowed"` or `null` it quotes the round-trip price with `trip: "round-trip"`.
+- When tables name specific carriers (`{ "carriers": [...] }`), they take precedence over the general `own`/`partners`/`all` tables for those carriers.
+- `verified_as_of` is the latest `accessed` date among the primary sources in force.
+- Only countries are name-checked against the source text; ISO 3166-2 regions and airport codes are not.
+- §7.3: a changed official chart page opens a watcher issue with the diff; the event PR comes from `npm run charts`. The watcher does not re-extract in Actions.
+- `canBook` (can a program book a carrier) moves from a closure inside `routes()` to an exported function in `src/routes.ts`, shared by routes and pricing.
+- Program and carrier ids are checked: an unknown program, carrier or airport code is an error naming it.
+- The watcher skips official chart pages that are PDFs, with a warning; it doesn't read PDFs yet.
+- A rerun that replaces a fixed chart (`pricing: "chart"`) with dynamic or unknown pricing is not refused; the PR's "Check these" list opens with it, and also lists each source page that could not be read, with the reason.
+- Extraction returns the chart in force today; a page announcing a future chart sets `effective_future`, and the PR's "Check these" list asks for a rerun from that date. A stated effective date after today is dated today and flagged there too.
