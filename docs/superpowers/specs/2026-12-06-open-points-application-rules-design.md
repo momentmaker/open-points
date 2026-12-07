@@ -58,10 +58,11 @@ A rule's history is ordinary events. When Citi moves from a 24-month to a 48-mon
              counts: { issuers: "all" | "same",
                        segments: ["personal", "business", ...],
                        reports_to_personal_credit: true | null,
-                       authorized_user: true | false } }
+                       authorized_user: true | false,
+                       card_types: ["credit", "charge"] | null } }
    ```
-   Examples: Chase 5/24 (`max_existing` 4, 24 months, all issuers, personal-reporting accounts, authorized-user accounts counted); Capital One one per 6 months; Amex two credit cards per 90 days.
-2. **`holding-limit`**: at most `max` open accounts with this issuer at once.
+   Examples: Chase 5/24 (`max_existing` 4, 24 months, all issuers, personal-reporting accounts, authorized-user accounts counted); Capital One one per 6 months; Amex two credit cards per 90 days (`card_types: ["credit"]`, so charge cards don't count).
+2. **`holding-limit`**: at most `max_existing` open accounts with this issuer at once.
    ```
    params: { max_existing, counts: { segments: [...], card_types: ["credit", "charge"] | null } }
    ```
@@ -82,7 +83,7 @@ A rule's history is ordinary events. When Citi moves from a 24-month to a 48-mon
 
 Authorized-user accounts count only for `new-account-limit`, and only when its `counts.authorized_user` is true; `holding-limit`, `exclusive-holding` and `bonus-lookback` ignore them.
 
-`card_types` in `holding-limit` needs a card attribute the dataset doesn't have yet (credit versus charge). It is added to the card state as part of this work, `null` where unknown.
+`card_types` in `new-account-limit` and `holding-limit` needs a card attribute the dataset doesn't have yet (credit versus charge). It is added to the card state as part of this work, `null` where unknown. When a rule sets `card_types`, an account whose card type is unknown (including any card outside the dataset) makes the rule `uncertain` if it could change the outcome.
 
 ## 4. The evaluator
 

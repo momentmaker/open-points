@@ -103,11 +103,17 @@ function newAccountLimit(rule: RuleState, accounts: Account[], asOf: string): Ou
     if (p.counts.issuers === "same" && a.issuer !== rule.issuer) return false;
     if (!p.counts.segments.includes(a.segment)) return false;
     if (!p.counts.authorized_user && a.entry.authorized_user) return false;
+    let unknown = false;
     if (p.counts.reports_to_personal_credit === true) {
-      if (a.reportsToPersonal === null) { unknownCount++; return false; }
-      if (!a.reportsToPersonal) return false;
+      if (a.reportsToPersonal === null) unknown = true;
+      else if (!a.reportsToPersonal) return false;
     }
-    return true;
+    if (p.counts.card_types) {
+      if (a.cardType === null) unknown = true;
+      else if (!p.counts.card_types.includes(a.cardType)) return false;
+    }
+    if (unknown) unknownCount++;
+    return !unknown;
   });
   if (counted.length > p.max_existing) {
     const dates = counted.map((a) => a.entry.opened).sort();

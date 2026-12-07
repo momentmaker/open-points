@@ -69,7 +69,7 @@ test("accounts outside the dataset count by issuer and segment; an unknown repor
 });
 
 test("a same-issuer limit ignores other issuers' accounts", () => {
-  const rule = ruleState({ params: { max_existing: 0, window: { months: 6 }, counts: { issuers: "same", segments: ["personal"], reports_to_personal_credit: null, authorized_user: false } } });
+  const rule = ruleState({ params: { max_existing: 0, window: { months: 6 }, counts: { issuers: "same", segments: ["personal"], reports_to_personal_credit: null, authorized_user: false, card_types: null } } });
   assert.equal(eligibility(world({ r: rule }), CARD, [opened(OTHER, "2026-05-01")], { asOf: ASOF }).approval.status, "likely");
   const blocked = eligibility(world({ r: rule }), CARD, [opened(SIBLING, "2026-05-01")], { asOf: ASOF });
   assert.deepEqual([blocked.approval.status, blocked.approval.reasons[0].until], ["blocked", "2026-11-01"]);
@@ -177,7 +177,7 @@ test("a discretionary rule makes an otherwise-likely verdict uncertain", () => {
 
 test("several blocking rules are all listed, each with its own until", () => {
   const history = ["2024-08-01", "2025-01-01", "2025-06-01", "2026-01-01", "2026-03-01"].map((d) => opened(OTHER, d));
-  const sameIssuer = ruleState({ params: { max_existing: 0, window: { months: 6 }, counts: { issuers: "all", segments: ["personal"], reports_to_personal_credit: null, authorized_user: false } } });
+  const sameIssuer = ruleState({ params: { max_existing: 0, window: { months: 6 }, counts: { issuers: "all", segments: ["personal"], reports_to_personal_credit: null, authorized_user: false, card_types: null } } });
   const verdict = eligibility(world({ a: ruleState(), b: sameIssuer }), CARD, history, { asOf: ASOF });
   assert.deepEqual(verdict.approval.reasons.map((r) => [r.rule, r.until]), [["us/rules/test-bank/a", "2026-08-01"], ["us/rules/test-bank/b", "2026-09-01"]]);
 });
@@ -198,7 +198,7 @@ test("rules are read as of the date: a rule that starts later doesn't apply yet,
 
 test("a rule that starts on a date doesn't apply the day before", () => {
   const w = smallWorld();
-  const rule = timeline("rule", "us/rules/test-bank/r", ruleState({ params: { max_existing: 0, window: { months: 6 }, counts: { issuers: "all", segments: ["personal"], reports_to_personal_credit: null, authorized_user: false } } }));
+  const rule = timeline("rule", "us/rules/test-bank/r", ruleState({ params: { max_existing: 0, window: { months: 6 }, counts: { issuers: "all", segments: ["personal"], reports_to_personal_credit: null, authorized_user: false, card_types: null } } }));
   rule.initial.effective = "2026-01-01";
   w["us/rules/test-bank/r"] = rule;
   const dataset = loadDataset(writeData(w)).dataset;
@@ -231,7 +231,7 @@ test("an outside entry's issuer matches a dataset issuer by id or by name, ignor
 });
 
 test("an outside entry with an unmatched issuer name counts for every-issuer limits, never same-issuer ones", () => {
-  const limit = (issuers: string) => ruleState({ params: { max_existing: 0, window: { months: 6 }, counts: { issuers, segments: ["personal"], reports_to_personal_credit: null, authorized_user: false } } });
+  const limit = (issuers: string) => ruleState({ params: { max_existing: 0, window: { months: 6 }, counts: { issuers, segments: ["personal"], reports_to_personal_credit: null, authorized_user: false, card_types: null } } });
   const history = [opened({ issuer: "Discover", segment: "personal", reports_to_personal_credit: true }, "2026-05-01")];
   assert.equal(eligibility(world({ r: limit("all") }), CARD, history, { asOf: ASOF }).approval.status, "blocked");
   assert.equal(eligibility(world({ r: limit("same") }), CARD, history, { asOf: ASOF }).approval.status, "likely");
@@ -270,4 +270,18 @@ test("an unknown bonus is uncertain while the account was open inside the lookba
 test("under a lifetime bonus-received rule, any account with an unknown bonus is uncertain", () => {
   const ever = ruleState({ effect: "no-bonus", type: "bonus-lookback", applies_to: { cards: [CARD] }, params: { lookback: "lifetime", trigger: "bonus-received", on: "this-card" } });
   assert.equal(eligibility(world({ r: ever }), CARD, [opened(CARD, "2010-01-01", { closed: "2011-01-01", bonus_received: null })], { asOf: ASOF }).bonus.status, "uncertain");
+});
+
+test("a new-account limit with card types counts only those types; an unknown type is uncertain", () => {
+  const twoNinety = ruleState({ params: { max_existing: 1, window: { days: 90 }, counts: { issuers: "same", segments: ["personal", "business"], reports_to_personal_credit: null, authorized_user: false, card_types: ["credit"] } } });
+  const w = smallWorld();
+  for (const [slug, type] of [["charge-a", "charge"], ["charge-b", "charge"], ["credit-a", "credit"], ["credit-b", "credit"], ["unknown-a", null]] as const) {
+    w[`us/cards/test-bank/${slug}`] = timeline("card", `us/cards/test-bank/${slug}`, cardState({ name: { en: slug }, card_type: type }));
+  }
+  w["us/rules/test-bank/r"] = timeline("rule", "us/rules/test-bank/r", twoNinety);
+  const dataset = loadDataset(writeData(w)).dataset;
+  const run = (a: string, b: string) => eligibility(dataset, CARD, [opened(`us/cards/test-bank/${a}`, "2026-05-01"), opened(`us/cards/test-bank/${b}`, "2026-06-01")], { asOf: ASOF }).approval.status;
+  assert.equal(run("charge-a", "charge-b"), "likely");
+  assert.equal(run("credit-a", "credit-b"), "blocked");
+  assert.equal(run("credit-a", "unknown-a"), "uncertain");
 });

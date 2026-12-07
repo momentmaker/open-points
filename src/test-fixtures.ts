@@ -45,7 +45,7 @@ export function ruleState(overrides: Record<string, unknown> = {}) {
     params: {
       max_existing: 4,
       window: { months: 24 },
-      counts: { issuers: "all", segments: ["personal", "business"], reports_to_personal_credit: true, authorized_user: true },
+      counts: { issuers: "all", segments: ["personal", "business"], reports_to_personal_credit: true, authorized_user: true, card_types: null },
     },
     summary: { en: "Applications are usually denied with 5 or more new personal accounts in 24 months." },
     status: "active",

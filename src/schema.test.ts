@@ -219,6 +219,16 @@ test("each rule type validates with its own parameters", () => {
   for (const state of cases) assert.deepEqual(schemas.validateState("rule", state), [], JSON.stringify(state));
 });
 
+test("a new-account limit must say which card types it counts", () => {
+  const schemas = createSchemaValidator();
+  const { card_types: _omit, ...counts } = ruleState().params.counts as Record<string, unknown>;
+  assert.notDeepEqual(schemas.validateState("rule", ruleState({ params: { ...ruleState().params, counts } })), []);
+  for (const card_types of [["credit"], ["credit", "charge"], null]) {
+    assert.deepEqual(schemas.validateState("rule", ruleState({ params: { ...ruleState().params, counts: { ...counts, card_types } } })), [], JSON.stringify(card_types));
+  }
+  assert.notDeepEqual(schemas.validateState("rule", ruleState({ params: { ...ruleState().params, counts: { ...counts, card_types: ["debit"] } } })), []);
+});
+
 test("a rule's parameters must match its type", () => {
   const schemas = createSchemaValidator();
   assert.notDeepEqual(schemas.validateState("rule", ruleState({ type: "holding-limit" })), []);

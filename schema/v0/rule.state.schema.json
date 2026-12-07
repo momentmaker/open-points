@@ -36,6 +36,7 @@
       ]
     },
     "segments": { "type": "array", "minItems": 1, "items": { "enum": ["personal", "business", "corporate"] } },
+    "cardTypes": { "anyOf": [{ "type": "array", "minItems": 1, "items": { "enum": ["credit", "charge"] } }, { "type": "null" }] },
     "newAccountLimit": {
       "type": "object",
       "required": ["max_existing", "window", "counts"],
@@ -44,12 +45,13 @@
         "window": { "$ref": "#/$defs/window" },
         "counts": {
           "type": "object",
-          "required": ["issuers", "segments", "reports_to_personal_credit", "authorized_user"],
+          "required": ["issuers", "segments", "reports_to_personal_credit", "authorized_user", "card_types"],
           "properties": {
             "issuers": { "enum": ["all", "same"] },
             "segments": { "$ref": "#/$defs/segments" },
             "reports_to_personal_credit": { "enum": [true, null] },
-            "authorized_user": { "type": "boolean" }
+            "authorized_user": { "type": "boolean" },
+            "card_types": { "$ref": "#/$defs/cardTypes" }
           },
           "additionalProperties": false
         }
@@ -66,7 +68,7 @@
           "required": ["segments", "card_types"],
           "properties": {
             "segments": { "$ref": "#/$defs/segments" },
-            "card_types": { "anyOf": [{ "type": "array", "minItems": 1, "items": { "enum": ["credit", "charge"] } }, { "type": "null" }] }
+            "card_types": { "$ref": "#/$defs/cardTypes" }
           },
           "additionalProperties": false
         }
