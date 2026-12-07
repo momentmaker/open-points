@@ -1,0 +1,127 @@
+{
+  "$schema": "https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0/schema/v0/hotel-chart.schema.json",
+  "id": "global/hotel-charts/world-of-hyatt",
+  "events": [],
+  "initial": {
+    "effective": "2026-05-20",
+    "sources": [
+      {
+        "accessed": "2026-12-07",
+        "archive_url": null,
+        "kind": "blog",
+        "quote": null,
+        "type": "secondary",
+        "url": "https://thepointsguy.com/loyalty-programs/ultimate-guide-world-of-hyatt"
+      }
+    ],
+    "state": {
+      "categories": {
+        "1": {
+          "low": 4500,
+          "lowest": 3000,
+          "moderate": 6000,
+          "top": 9000,
+          "upper": 7500
+        },
+        "2": {
+          "low": 7500,
+          "lowest": 6000,
+          "moderate": 10000,
+          "top": 15000,
+          "upper": 12000
+        },
+        "3": {
+          "low": 12000,
+          "lowest": 8000,
+          "moderate": 15000,
+          "top": 20000,
+          "upper": 17500
+        },
+        "4": {
+          "low": 15000,
+          "lowest": 12000,
+          "moderate": 20000,
+          "top": 25000,
+          "upper": 22500
+        },
+        "5": {
+          "low": 20000,
+          "lowest": 15000,
+          "moderate": 25000,
+          "top": 35000,
+          "upper": 30000
+        },
+        "6": {
+          "low": 25000,
+          "lowest": 20000,
+          "moderate": 30000,
+          "top": 40000,
+          "upper": 35000
+        },
+        "7": {
+          "low": 30000,
+          "lowest": 25000,
+          "moderate": 35000,
+          "top": 55000,
+          "upper": 45000
+        },
+        "8": {
+          "low": 45000,
+          "lowest": 35000,
+          "moderate": 55000,
+          "top": 75000,
+          "upper": 65000
+        },
+        "A": {
+          "low": 15000,
+          "lowest": 12000,
+          "moderate": 20000,
+          "top": 25000,
+          "upper": 22500
+        },
+        "B": {
+          "low": 20000,
+          "lowest": 15000,
+          "moderate": 25000,
+          "top": 35000,
+          "upper": 30000
+        },
+        "C": {
+          "low": 25000,
+          "lowest": 20000,
+          "moderate": 30000,
+          "top": 40000,
+          "upper": 35000
+        },
+        "D": {
+          "low": 30000,
+          "lowest": 25000,
+          "moderate": 35000,
+          "top": 55000,
+          "upper": 45000
+        },
+        "E": {
+          "low": 45000,
+          "lowest": 35000,
+          "moderate": 55000,
+          "top": 75000,
+          "upper": 65000
+        },
+        "F": {
+          "low": 55000,
+          "lowest": 45000,
+          "moderate": 65000,
+          "top": 85000,
+          "upper": 75000
+        }
+      },
+      "dynamic": null,
+      "notes": {
+        "free_night": null,
+        "other": "Categories 1-8 are standard rooms at Hyatt hotels; A-F are standard rooms at all-inclusive resorts for two people. Mr & Mrs Smith, Homes & Hideaways and the Venetian/Palazzo have changing prices instead of fixed chart prices. Hyatt announced changes on Nov. 18, 2026, starting Jan. 1, 2027, but the page doesn't list them."
+      },
+      "pricing": "chart",
+      "program": "global/programs/world-of-hyatt"
+    }
+  }
+}
