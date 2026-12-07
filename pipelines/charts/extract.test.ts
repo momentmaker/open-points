@@ -2,6 +2,8 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { createSchemaValidator } from "../../src/schema.js";
 import { AWARD_SYSTEM_PROMPT, canonicalAwardState, canonicalHotelState, chartMessage, slugify, toAwardState, toHotelState, type HotelExtraction } from "./extract.js";
+import type { Airport } from "../../src/geo.js";
+import { airport } from "../../src/test-fixtures.js";
 import { extraction, prices } from "./fixtures.js";
 
 const KNOWN = new Set(["global/carriers/lh", "global/carriers/nh"]);
@@ -195,7 +197,71 @@ test("canonicalHotelState orders categories and season keys", () => {
 test("the award prompt states the distance, airport and N/A conventions", () => {
   for (const sentence of [
     "distance_max is the first mileage NOT in the band: a band printed 0–4,000 followed by 4,001–6,000 is distance_min 0, distance_max 4001, then 4001 and 6001.",
-    "When a zone is defined by cities or airports rather than countries, list their IATA airport codes in airports_include (use the metropolitan airports a city is served by, e.g. Tokyo is HND and NRT).",
+    "When a zone is defined by cities or airports rather than countries, list their IATA airport codes in airports_include (use every airport in the city's IATA metropolitan area, e.g. Tokyo (TYO) is HND and NRT, London (LON) is LHR, LGW, STN, LTN, LCY and SEN). When a zone is named for a country or part of one, such as South Korea or Hawaii, list that country or region code too.",
+    "slug is the zone's own name; when the chart numbers its zones, slug is the number, as in zone-1 for \"Japan (Zone 1)\".",
+    "When the pages give separate season calendars for different routes, list every calendar's date ranges under the season names they share.",
     'If the chart marks a cabin as not available (N/A, —) for a zone pair, that cabin\'s price is "none".',
   ]) assert.ok(AWARD_SYSTEM_PROMPT.includes(sentence), sentence);
+});
+
+const AIRPORTS = new Map<string, Airport>([
+  ["ICN", airport("ICN", "KR", "KR-11", 37.4691, 126.451)],
+  ["GMP", airport("GMP", "KR", "KR-11", 37.5583, 126.7906)],
+  ["VVO", airport("VVO", "RU", "RU-PRI", 43.399, 132.148)],
+  ["HNL", airport("HNL", "US", "US-HI", 21.3187, -157.9225)],
+  ["KTI", airport("KTI", "KH", "KH-8", 11.2, 104.9)],
+]);
+
+const withZone = (zone: Partial<ReturnType<typeof extraction>["zones"][number]>) => extraction({ zones: [{ ...extraction().zones[0], countries: [], ...zone }] });
+
+test("airports already inside a zone's countries or regions are dropped from airports_include", () => {
+  const korea = toAwardState(withZone({ countries: ["KR"], airports_include: ["ICN", "GMP", "VVO"] }), "global/programs/aeroplan", KNOWN, AIRPORTS);
+  assert.deepEqual(korea.state.zones?.["north-america"].airports_include, ["VVO"]);
+  const hawaii = toAwardState(withZone({ regions: ["US-HI"], airports_include: ["HNL"] }), "global/programs/aeroplan", KNOWN, AIRPORTS);
+  assert.deepEqual(hawaii.state.zones?.["north-america"].airports_include, []);
+});
+
+test("an airport code missing from the airports table is dropped and reported", () => {
+  const { state, dropped } = toAwardState(withZone({ airports_include: ["PNH", "KTI"] }), "global/programs/aeroplan", KNOWN, AIRPORTS);
+  assert.deepEqual(state.zones?.["north-america"].airports_include, ["KTI"]);
+  assert.ok(dropped.some((d) => d.includes("PNH")));
+});
+
+test("without an airports table, airports_include is left as extracted", () => {
+  const { state } = toAwardState(withZone({ airports_include: ["PNH"] }), "global/programs/aeroplan", KNOWN);
+  assert.deepEqual(state.zones?.["north-america"].airports_include, ["PNH"]);
+});
+
+const cabinTables = (oneWayFirst: number | null, roundTripFirst: number | "none") => {
+  const x = extraction();
+  const row = (trip: "one-way" | "round-trip", first: number | "none" | null) => ({ ...x.tables[0].rows[0], prices: { economy: 1, premium: null, business: 2, first } });
+  x.tables = [
+    { ...x.tables[0], trip: "one-way", rows: [row("one-way", oneWayFirst)] },
+    { ...x.tables[0], trip: "round-trip", rows: [row("round-trip", roundTripFirst)] },
+  ];
+  return x;
+};
+
+test('a cabin missing from the one-way table becomes "none" when the round-trip table for the same carriers and season marks it "none"', () => {
+  const { state, dropped } = toAwardState(cabinTables(null, "none"), "global/programs/aeroplan", KNOWN);
+  const oneWay = state.tables?.find((t) => t.trip === "one-way");
+  assert.equal(oneWay?.rows[0].prices.first, "none");
+  assert.ok(dropped.some((d) => /first/.test(d) && /none/.test(d)));
+});
+
+test("a missing cabin stays null when the sibling table gives it a price", () => {
+  const { state } = toAwardState(cabinTables(null, 90000 as never), "global/programs/aeroplan", KNOWN);
+  assert.equal(state.tables?.find((t) => t.trip === "one-way")?.rows[0].prices.first, null);
+});
+
+test("canonicalAwardState coalesces overlapping and adjacent ranges in a season", () => {
+  const base = toAwardState(extraction(), "global/programs/aeroplan", KNOWN).state;
+  const ranges = (list: [string, string][]) => ({ ...base, seasons: { peak: list.map(([start, end]) => ({ start, end })) } });
+  const merged = canonicalAwardState(ranges([["2027-02-07", "2027-03-31"], ["2027-04-01", "2027-04-11"]]));
+  assert.deepEqual(merged.seasons?.peak, [{ start: "2027-02-07", end: "2027-04-11" }]);
+  const overlap = canonicalAwardState(ranges([["2026-01-05", "2026-02-13"], ["2026-01-06", "2026-02-28"]]));
+  assert.deepEqual(overlap.seasons?.peak, [{ start: "2026-01-05", end: "2026-02-28" }]);
+  const apart = canonicalAwardState(ranges([["2026-01-01", "2026-01-03"], ["2026-01-05", "2026-01-06"]]));
+  assert.equal(apart.seasons?.peak.length, 2);
+  assert.deepEqual(canonicalAwardState(merged), merged);
 });

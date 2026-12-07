@@ -1,3 +1,4 @@
+import type { Airport } from "../../src/geo.js";
 import { isValidFullDate } from "../../src/dates.js";
 import { replay, type Timeline } from "../../src/replay.js";
 import type { StructuredAsk } from "./ask.js";
@@ -26,6 +27,7 @@ export async function buildChart(input: {
   pages: ReadPage[];
   ask: StructuredAsk;
   knownCarriers: Set<string>;
+  airports?: Map<string, Airport>;
   existing: Timeline | null;
   skipped: SkippedPage[];
   today: string;
@@ -36,7 +38,7 @@ export async function buildChart(input: {
     const raw = await extractAward(input.ask, input.programName, input.today, input.pages);
     const priced = checkAwardPrices(raw, texts);
     const zoned = checkZones(priced.extraction, texts);
-    const { state, dropped } = toAwardState(zoned.extraction, input.program, input.knownCarriers);
+    const { state, dropped } = toAwardState(zoned.extraction, input.program, input.knownCarriers, input.airports);
     if (state.pricing === "chart" && (state.tables ?? []).length === 0) throw new Error(`${input.programName}: no usable prices found on the pages`);
     const used = [...zoned.extraction.tables.flatMap((t) => t.rows.map((r) => r.page)), ...zoned.extraction.quotes.map((q) => q.page)];
     const sources = chartSources(used, zoned.extraction.quotes, input.pages, input.today);

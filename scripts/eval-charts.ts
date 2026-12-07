@@ -4,6 +4,7 @@ import { join } from "node:path";
 import { isDeepStrictEqual } from "node:util";
 import type { AwardChartState, HotelChartState } from "../src/awards.js";
 import { loadDataset } from "../src/dataset.js";
+import { airportIndex } from "../src/geo.js";
 import { ApiAsk, SessionAsk, type StructuredAsk } from "../pipelines/charts/ask.js";
 import { canonicalAwardState, canonicalHotelState, type ChartPage } from "../pipelines/charts/extract.js";
 import { buildChart } from "../pipelines/charts/run.js";
@@ -44,7 +45,7 @@ for (const file of readdirSync(dir).filter((f) => f.endsWith(".json")).sort()) {
   const pages = golden.pages.map((p) => ({ url: p.url, kind: p.kind, render: p.render, text: readFileSync(join(dir, p.text_file), "utf-8") }));
   let timeline;
   try {
-    ({ timeline } = await buildChart({ program: golden.program, programName: golden.programName, kind: golden.kind, pages, ask, knownCarriers, existing: null, skipped: [], today }));
+    ({ timeline } = await buildChart({ program: golden.program, programName: golden.programName, kind: golden.kind, pages, ask, knownCarriers, airports: airportIndex(dataset), existing: null, skipped: [], today }));
   } catch (error) {
     console.log(`${golden.programName}: ERROR ${error instanceof Error ? error.message : String(error)}`);
     failed += 1;

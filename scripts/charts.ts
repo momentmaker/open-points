@@ -6,6 +6,7 @@ import { dirname, join } from "node:path";
 import { promisify } from "node:util";
 import { formatJson } from "../src/canonical.js";
 import { loadDataset, stateOf } from "../src/dataset.js";
+import { airportIndex } from "../src/geo.js";
 import type { Timeline } from "../src/replay.js";
 import { ensureCleanBase, openPullRequest, type Run } from "../pipelines/backfill/pr.js";
 import { ApiAsk, SessionAsk, type StructuredAsk } from "../pipelines/charts/ask.js";
@@ -68,7 +69,7 @@ try {
   const path = join(dataDir, `${id}.json`);
   const existing = existsSync(path) ? (JSON.parse(readFileSync(path, "utf-8")) as Timeline) : null;
   const knownCarriers = new Set([...dataset.entities.values()].filter((e) => e.kind === "carrier").map((e) => e.id));
-  const { timeline, markdown } = await buildChart({ program, programName, kind, pages: read, ask, knownCarriers, existing, skipped, today });
+  const { timeline, markdown } = await buildChart({ program, programName, kind, pages: read, ask, knownCarriers, airports: airportIndex(dataset), existing, skipped, today });
   console.log(markdown);
   if (!timeline) {
     console.log("Chart unchanged; no PR.");

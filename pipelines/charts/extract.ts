@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { CABINS, type AwardChartState, type CarrierSet, type HotelChartState, type Prices, type Row, type Table } from "../../src/awards.js";
+import { inZone, type Airport } from "../../src/geo.js";
 import type { StructuredAsk } from "./ask.js";
 
 export interface ChartPage {
@@ -93,8 +94,8 @@ export type HotelExtraction = z.infer<typeof hotelExtractionSchema>;
 export const AWARD_SYSTEM_PROMPT = `You read one airline loyalty program's award prices from the numbered pages given and return them as structured data.
 
 pricing: "chart" if the pages give fixed points prices for award seats; "dynamic" if they say prices vary with demand (give any stated minimum per cabin as dynamic_floor and maximum as dynamic_cap); "unknown" if they say neither.
-zones: one per zone the chart names. slug is the zone's own name. countries are the ISO 3166-1 alpha-2 codes of the countries a page names in that zone; list only countries a page names. When a zone is defined by cities or airports rather than countries, list their IATA airport codes in airports_include (use the metropolitan airports a city is served by, e.g. Tokyo is HND and NRT). Use regions (ISO 3166-2: Hawaii is US-HI, Alaska US-AK, the Canary Islands ES-CN) and the exclude lists only when a page splits a country. If the chart prices by distance alone, return no zones and leave every row's from and to null.
-tables: one per combination of carriers, trip unit and season the chart distinguishes. carriers is "own" for the program's own airline, "partners" for partner airlines, "all" when one table covers both, and "listed" with carrier_codes when a table covers named airlines only. trip is the unit the prices are quoted in. season is null unless prices are seasonal; season names must match the seasons list.
+zones: one per zone the chart names. slug is the zone's own name; when the chart numbers its zones, slug is the number, as in zone-1 for "Japan (Zone 1)". countries are the ISO 3166-1 alpha-2 codes of the countries a page names in that zone; list only countries a page names. When a zone is defined by cities or airports rather than countries, list their IATA airport codes in airports_include (use every airport in the city's IATA metropolitan area, e.g. Tokyo (TYO) is HND and NRT, London (LON) is LHR, LGW, STN, LTN, LCY and SEN). When a zone is named for a country or part of one, such as South Korea or Hawaii, list that country or region code too. Use regions (ISO 3166-2: Hawaii is US-HI, Alaska US-AK, the Canary Islands ES-CN) and the exclude lists only when a page splits a country. If the chart prices by distance alone, return no zones and leave every row's from and to null.
+tables: one per combination of carriers, trip unit and season the chart distinguishes. carriers is "own" for the program's own airline, "partners" for partner airlines, "all" when one table covers both, and "listed" with carrier_codes when a table covers named airlines only. trip is the unit the prices are quoted in. season is null unless prices are seasonal; season names must match the seasons list. When the pages give separate season calendars for different routes, list every calendar's date ranges under the season names they share.
 rows: from and to are zone slugs. symmetric is true unless the chart prices the reverse direction differently. distance_min and distance_max are the row's band in miles (distance_max null for "and over"). distance_max is the first mileage NOT in the band: a band printed 0–4,000 followed by 4,001–6,000 is distance_min 0, distance_max 4001, then 4001 and 6001. Both null when the row has no band. prices per cabin (economy, premium for premium economy, business, first): the points, "none" if the chart says that cabin can't be booked, null if the chart doesn't give it. If the chart marks a cabin as not available (N/A, —) for a zone pair, that cabin's price is "none". page is the number of the page the row's prices are copied from; prefer official pages.
 distance_basis: "segment" if each flight is priced separately and added up (as with Avios), "trip" if the whole journey is priced once; null unless pricing is "chart".
 one_way: "allowed" if one-way awards are sold, "half-round-trip" if a one-way costs half a round-trip, "not-allowed" if only round-trips are sold; null if the pages don't say.
@@ -147,6 +148,24 @@ function mergeTables(tables: Table[], dropped: string[]): Table[] {
   return [...byKey.values()].map((m) => m.table);
 }
 
+const rowKey = (row: Row): string => JSON.stringify([row.from, row.to, row.distance]);
+
+function fillNoneFromSiblings(tables: Table[], dropped: string[]): void {
+  for (const table of tables) {
+    const siblings = tables.filter((o) => o !== table && JSON.stringify([o.carriers, o.season]) === JSON.stringify([table.carriers, table.season]));
+    for (const row of table.rows) {
+      const key = rowKey(canonicalRow(row));
+      for (const cabin of CABINS) {
+        if (row.prices[cabin] !== null) continue;
+        const marked = siblings.some((o) => o.rows.some((other) => rowKey(canonicalRow(other)) === key && other.prices[cabin] === "none"));
+        if (!marked) continue;
+        row.prices[cabin] = "none";
+        dropped.push(`${cabin} for ${row.from ?? "any"} to ${row.to ?? "any"} in the ${table.trip} table set to none: the same carriers' other table marks it none`);
+      }
+    }
+  }
+}
+
 const compareNullsFirst = <T extends string | number>(a: T | null, b: T | null): number => (a === b ? 0 : a === null ? -1 : b === null ? 1 : a < b ? -1 : 1);
 
 function canonicalRow(row: Row): Row {
@@ -158,11 +177,23 @@ const compareRows = (a: Row, b: Row): number => compareNullsFirst(a.from, b.from
 
 const tableSortKey = (t: Table): string => JSON.stringify([t.carriers, t.trip, t.season ?? ""]);
 
+const nextDay = (date: string): string => new Date(Date.parse(`${date}T00:00:00Z`) + 86_400_000).toISOString().slice(0, 10);
+
+function coalesceRanges(ranges: { start: string; end: string }[]): { start: string; end: string }[] {
+  const sorted = [...ranges].sort((a, b) => compareNullsFirst(a.start, b.start) || compareNullsFirst(a.end, b.end));
+  const out: { start: string; end: string }[] = [];
+  for (const range of sorted) {
+    const last = out[out.length - 1];
+    if (last && range.start <= nextDay(last.end)) last.end = range.end > last.end ? range.end : last.end;
+    else out.push({ ...range });
+  }
+  return out;
+}
+
 export function canonicalAwardState(state: AwardChartState): AwardChartState {
   const tables = state.tables === null ? null : state.tables.map((t) => ({ ...t, rows: t.rows.map(canonicalRow).sort(compareRows) })).sort((a, b) => compareNullsFirst(tableSortKey(a), tableSortKey(b)));
   const seasons = state.seasons === null ? null : Object.fromEntries(Object.entries(state.seasons).map(([name, ranges]) => {
-    const unique = new Map(ranges.map((r) => [`${r.start}|${r.end}`, r]));
-    return [name, [...unique.values()].sort((a, b) => compareNullsFirst(a.start, b.start) || compareNullsFirst(a.end, b.end))];
+    return [name, coalesceRanges(ranges)];
   }));
   return { ...state, tables, seasons };
 }
@@ -173,7 +204,21 @@ export function canonicalHotelState(state: HotelChartState): HotelChartState {
   return { ...state, categories };
 }
 
-export function toAwardState(x: AwardExtraction, program: string, knownCarriers: Set<string>): { state: AwardChartState; dropped: string[] } {
+type ZoneLists = NonNullable<AwardChartState["zones"]>[string];
+
+function tidyAirportsInclude(slug: string, zone: ZoneLists, airports: Map<string, Airport>, dropped: string[]): string[] {
+  const withoutIncludes = { ...zone, airports_include: [] };
+  return zone.airports_include.filter((code) => {
+    const airport = airports.get(code);
+    if (!airport) {
+      dropped.push(`airport ${code} dropped from zone ${slug}: it is not in the airports table`);
+      return false;
+    }
+    return !inZone(airport, withoutIncludes);
+  });
+}
+
+export function toAwardState(x: AwardExtraction, program: string, knownCarriers: Set<string>, airports?: Map<string, Airport>): { state: AwardChartState; dropped: string[] } {
   const dropped: string[] = [];
   const isChart = x.pricing === "chart";
   const zoneMap = new Map<string, NonNullable<AwardChartState["zones"]>[string]>();
@@ -184,7 +229,9 @@ export function toAwardState(x: AwardExtraction, program: string, knownCarriers:
     } else if (zoneMap.has(key)) {
       dropped.push(`zone "${z.slug}" dropped: its slug "${key}" repeats an earlier zone`);
     } else {
-      zoneMap.set(key, { countries: upperSorted(z.countries), regions: upperSorted(z.regions), regions_exclude: upperSorted(z.regions_exclude), airports_include: upperSorted(z.airports_include), airports_exclude: upperSorted(z.airports_exclude) });
+      const zone = { countries: upperSorted(z.countries), regions: upperSorted(z.regions), regions_exclude: upperSorted(z.regions_exclude), airports_include: upperSorted(z.airports_include), airports_exclude: upperSorted(z.airports_exclude) };
+      if (airports) zone.airports_include = tidyAirportsInclude(key, zone, airports, dropped);
+      zoneMap.set(key, zone);
     }
   }
   const zones = zoneMap.size > 0 ? Object.fromEntries([...zoneMap].sort(([a], [b]) => a.localeCompare(b))) : null;
@@ -237,6 +284,7 @@ export function toAwardState(x: AwardExtraction, program: string, knownCarriers:
   }
 
   const merged = mergeTables(tables, dropped);
+  fillNoneFromSiblings(merged, dropped);
   if (isChart && x.distance_basis === null) dropped.push("distance basis not stated; assumed trip (check: Avios-style charts price each flight)");
 
   const byCarrier: AwardChartState["surcharges"]["by_carrier"] = {};
