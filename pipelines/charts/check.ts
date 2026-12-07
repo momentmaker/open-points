@@ -113,6 +113,8 @@ export function checkDisagreements(x: AwardExtraction, texts: string[]): AwardEx
   return x.disagreements.filter((d) => statesPrice(texts[d.official_page] ?? "", d.official) && statesPrice(texts[d.other_page] ?? "", d.other));
 }
 
+const MIN_QUOTE = 8;
+
 export function chartSources(pagesUsed: number[], quotes: { page: number; quote: string }[], pages: ReadPage[], today: string): Source[] {
   return [...new Set(pagesUsed)]
     .filter((i) => pages[i] !== undefined)
@@ -120,7 +122,7 @@ export function chartSources(pagesUsed: number[], quotes: { page: number; quote:
     .map((i) => {
       const page = pages[i];
       const official = page.kind === "official-page";
-      const quote = official ? (quotes.find((q) => q.page === i && compactForMatch(page.text).includes(compactForMatch(q.quote)))?.quote ?? null) : null;
+      const quote = official ? (quotes.find((q) => q.page === i && compactForMatch(q.quote).length >= MIN_QUOTE && compactForMatch(page.text).includes(compactForMatch(q.quote)))?.quote ?? null) : null;
       return { url: page.url, archive_url: null, type: quote !== null ? "primary" : "secondary", kind: page.kind, accessed: today, quote };
     });
 }

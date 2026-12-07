@@ -1,5 +1,5 @@
 import { isDeepStrictEqual } from "node:util";
-import { isValidFullDate } from "../../src/dates.js";
+import { isValidFullDate, toWindow } from "../../src/dates.js";
 import { replay, type Source, type Timeline } from "../../src/replay.js";
 import { SCHEMA_BASE } from "../../src/schema.js";
 
@@ -12,10 +12,13 @@ export function chartTimeline(input: {
   effective: string | null;
   today: string;
 }): Timeline | null {
-  const effective = input.effective !== null && isValidFullDate(input.effective) && input.effective <= input.today ? input.effective : input.today;
+  const stated = input.effective !== null && isValidFullDate(input.effective) && input.effective <= input.today ? input.effective : null;
   if (!input.existing) {
+    const effective = stated ?? input.today;
     return { $schema: `${SCHEMA_BASE}${input.kind}.schema.json`, id: input.id, initial: { effective, state: input.state, sources: input.sources }, events: [] };
   }
+  const latestPlaced = [input.existing.initial.effective, ...input.existing.events.map((e) => e.effective)].map((d) => toWindow(d).end).sort().at(-1) ?? "";
+  const effective = stated !== null && stated > latestPlaced ? stated : input.today;
   const current = replay(input.existing, "new").state as Record<string, unknown>;
   const keys = [...new Set([...Object.keys(current), ...Object.keys(input.state)])].sort();
   const changes = keys

@@ -57,3 +57,12 @@ test("official pages with a verified quote are primary; blogs are secondary with
     ["https://air.example/other", "secondary", "official-page", null],
   ]);
 });
+
+test("an empty or tiny quote never makes an official page primary", () => {
+  const pages = [
+    { url: "https://air.example/a", kind: "official-page" as const, render: false, text: "Business class 75,000 miles" },
+    { url: "https://air.example/b", kind: "official-page" as const, render: false, text: "Business class 75,000 miles" },
+  ];
+  const sources = chartSources([0, 1], [{ page: 0, quote: "" }, { page: 1, quote: "e" }], pages, "2026-12-08");
+  assert.deepEqual(sources.map((s) => [s.type, s.quote]), [["secondary", null], ["secondary", null]]);
+});

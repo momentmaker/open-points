@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { replay, type Source } from "../../src/replay.js";
-import { awardChartState, source, timeline } from "../../src/test-fixtures.js";
+import { awardChartState, event, source, timeline } from "../../src/test-fixtures.js";
 import { chartTimeline } from "./records.js";
 
 const ID = "global/award-charts/xa-miles";
@@ -24,4 +24,18 @@ test("an unchanged chart writes nothing; a changed one adds an event of top-leve
   assert.equal(updated?.events.length, 1);
   assert.deepEqual(updated?.events[0], { key: "chart-2026-12-08", announced: null, effective: "2026-12-08", audience: "all", changes: [{ op: "set", path: "/one_way", from: "allowed", to: "not-allowed" }], sources: [source()], note: null });
   assert.deepEqual(replay(updated as never, "new").state, next);
+});
+
+test("a stated date that is not after the last placed date falls back to today", () => {
+  const existing = timeline("award-chart", ID, awardChartState(), [event("old", "2025-05-01", [{ op: "set", path: "/one_way", from: "allowed", to: "not-allowed" }])]) as never;
+  const next = awardChartState({ one_way: "allowed" });
+  const updated = chartTimeline({ ...base, existing, state: next, effective: "2024-12-01" });
+  assert.equal(updated?.events[1].effective, "2026-12-08");
+  assert.deepEqual(replay(updated as never, "new").state, next);
+});
+
+test("a stated date after the last placed date is used", () => {
+  const existing = timeline("award-chart", ID, awardChartState(), [event("old", "2025-05-01", [{ op: "set", path: "/one_way", from: "allowed", to: "not-allowed" }])]) as never;
+  const updated = chartTimeline({ ...base, existing, state: awardChartState({ one_way: "allowed" }), effective: "2026-06-01" });
+  assert.equal(updated?.events[1].effective, "2026-06-01");
 });
