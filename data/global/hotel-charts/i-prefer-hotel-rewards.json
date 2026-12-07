@@ -1,0 +1,36 @@
+{
+  "$schema": "https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0/schema/v0/hotel-chart.schema.json",
+  "id": "global/hotel-charts/i-prefer-hotel-rewards",
+  "events": [],
+  "initial": {
+    "effective": "2026-12-07",
+    "sources": [
+      {
+        "accessed": "2026-12-07",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "Starting at just 15,000 points, I Prefer Members can book free nights at participating properties around the world.",
+        "type": "primary",
+        "url": "https://preferredhotels.com/offer/i-prefer-reward-nights"
+      },
+      {
+        "accessed": "2026-12-07",
+        "archive_url": null,
+        "kind": "blog",
+        "quote": null,
+        "type": "secondary",
+        "url": "https://awardwallet.com/hotels/i-prefer-hotel-rewards/"
+      }
+    ],
+    "state": {
+      "categories": null,
+      "dynamic": null,
+      "notes": {
+        "free_night": null,
+        "other": "Reward nights start at 15,000 points per night at participating properties; a blog saw six price levels (15k, 30k, 50k, 75k, 100k, 150k), but no official chart is published."
+      },
+      "pricing": "unknown",
+      "program": "global/programs/i-prefer-hotel-rewards"
+    }
+  }
+}
