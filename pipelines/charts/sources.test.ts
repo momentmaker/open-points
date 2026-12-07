@@ -1,0 +1,52 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { mkdtempSync, readFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import type { AskRequest, StructuredAsk } from "./ask.js";
+import { findChartSources, loadTargets, readSource, saveTargets } from "./sources.js";
+
+const scripted = (output: unknown): StructuredAsk & { seen: AskRequest<unknown>[] } => {
+  const seen: AskRequest<unknown>[] = [];
+  return {
+    seen,
+    ask: async <T>(req: AskRequest<T>) => {
+      seen.push(req as AskRequest<unknown>);
+      return req.schema.parse(output);
+    },
+    report: () => ({ calls: 0, inputTokens: 0, outputTokens: 0, usd: 0, apiEquivalentUsd: 0 }),
+  };
+};
+
+test("the finder searches the web and keeps up to four https pages", async () => {
+  const ask = scripted({ pages: [
+    { url: "https://www.aircanada.com/aeroplan/chart", kind: "official-page", render: true },
+    { url: "http://insecure.example/chart", kind: "blog", render: false },
+    { url: "https://a.example/1", kind: "blog", render: false },
+    { url: "https://a.example/2", kind: "blog", render: false },
+    { url: "https://a.example/3", kind: "forum", render: false },
+    { url: "https://a.example/4", kind: "blog", render: false },
+  ] });
+  const pages = await findChartSources(ask, "Aeroplan", "airline");
+  assert.equal(ask.seen[0].tools, "WebSearch,WebFetch");
+  assert.deepEqual(pages.map((p) => p.url), ["https://www.aircanada.com/aeroplan/chart", "https://a.example/1", "https://a.example/2", "https://a.example/3"]);
+});
+
+test("targets round-trip through disk with sorted keys", () => {
+  const file = join(mkdtempSync(join(tmpdir(), "targets-")), "targets.json");
+  saveTargets(file, { "global/programs/b": { name: "B", pages: [] }, "global/programs/a": { name: "A", pages: [] } });
+  assert.match(readFileSync(file, "utf-8"), /^\{\n  "global\/programs\/a"/);
+  assert.deepEqual(Object.keys(loadTargets(file)), ["global/programs/a", "global/programs/b"]);
+});
+
+test("PDF links are read as PDFs; other pages through the fetcher", async () => {
+  const calls: string[] = [];
+  const deps = {
+    fetcher: { get: async (url: string) => (calls.push(`get ${url}`), { status: 200, body: "<p>Business 75,000</p>", url, fetchedAt: "x" }) },
+    renderer: { renderUrl: async (url: string) => (calls.push(`render ${url}`), "<p>rendered</p>") },
+    fetchBytes: async (url: string) => (calls.push(`pdf ${url}`), { status: 404, bytes: new Uint8Array() }),
+  };
+  assert.match(await readSource({ url: "https://a.example/chart", kind: "blog", render: false }, deps as never), /Business 75,000/);
+  await assert.rejects(readSource({ url: "https://a.example/chart.pdf", kind: "official-page", render: false }, deps as never), /HTTP 404/);
+  assert.deepEqual(calls, ["get https://a.example/chart", "pdf https://a.example/chart.pdf"]);
+});

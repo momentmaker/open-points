@@ -16,6 +16,7 @@
     "snapshot": "tsx scripts/snapshot.ts",
     "eval:accuracy": "tsx scripts/eval-accuracy.ts",
     "backfill": "tsx scripts/backfill.ts",
+    "charts": "tsx scripts/charts.ts",
     "partners": "tsx scripts/partners.ts",
     "alliances": "tsx scripts/alliances.ts",
     "airports": "tsx scripts/airports.ts",
