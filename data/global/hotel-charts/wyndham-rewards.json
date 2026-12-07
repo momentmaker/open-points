@@ -1,0 +1,57 @@
+{
+  "$schema": "https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0/schema/v0/hotel-chart.schema.json",
+  "id": "global/hotel-charts/wyndham-rewards",
+  "events": [],
+  "initial": {
+    "effective": "2026-09-15",
+    "sources": [
+      {
+        "accessed": "2026-12-07",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "Choose how you want to redeem your points with four simple free night tiers—5,000, 15,000, 30,000, or 45,000 points per bedroom—available at thousands of Hotels by Wyndham worldwide.",
+        "type": "primary",
+        "url": "https://www.wyndhamhotels.com/wyndham-rewards/redeem"
+      },
+      {
+        "accessed": "2026-12-07",
+        "archive_url": null,
+        "kind": "blog",
+        "quote": null,
+        "type": "secondary",
+        "url": "https://onemileatatime.com/news/wyndham-rewards-award-chart-changes/"
+      },
+      {
+        "accessed": "2026-12-07",
+        "archive_url": null,
+        "kind": "blog",
+        "quote": null,
+        "type": "secondary",
+        "url": "https://upgradedpoints.com/news/wyndham-4-award-tiers-changes/"
+      }
+    ],
+    "state": {
+      "categories": {
+        "Tier 1": {
+          "standard": 5000
+        },
+        "Tier 2": {
+          "standard": 15000
+        },
+        "Tier 3": {
+          "standard": 30000
+        },
+        "Tier 4": {
+          "standard": 45000
+        }
+      },
+      "dynamic": null,
+      "notes": {
+        "free_night": null,
+        "other": "Prices are per bedroom at club resorts and vacation rentals, Caesars properties cost 15,000–45,000 points and add resort fees that can't be paid with points, and Wyndham credit cardholders get 10–25% off award prices."
+      },
+      "pricing": "chart",
+      "program": "global/programs/wyndham-rewards"
+    }
+  }
+}
