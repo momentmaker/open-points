@@ -194,32 +194,34 @@ export function awardPrice(dataset: Dataset, request: AwardRequest, opts: { asOf
   const distance = legs.reduce((sum, [from, to]) => sum + distanceMiles(from, to), 0);
   const perSegment = state.distance_basis === "segment";
   const priced: { table: Table; result: Extract<TableResult, { kind: "priced" }> }[] = [];
-  let firstMiss: TableResult | null = null;
   for (const table of tables) {
     const result = priceTable(state, table, perSegment ? legs : [[stops[0], stops[stops.length - 1]]], perSegment ? null : distance, cabin);
     if (result.kind === "priced") priced.push({ table, result });
-    else firstMiss ??= result;
+    else if (result.kind === "unknown") {
+      const detail = tables.length > 1 ? `${result.detail} (${table.season ?? "regular"} table); give a travel date` : result.detail;
+      return { status: "unknown", program, reason: result.reason, detail };
+    }
   }
-  if (priced.length === 0) {
-    if (firstMiss?.kind === "none") return { status: "not-bookable", program, reason: "cabin" };
-    const miss = firstMiss as Extract<TableResult, { kind: "unknown" }>;
-    return { status: "unknown", program, reason: miss.reason, detail: miss.detail };
-  }
-  const units = priced.map(({ table, result }) => tripUnit(table.trip, state.one_way, result.points));
+  if (priced.length === 0) return { status: "not-bookable", program, reason: "cabin" };
+  const allUnits = priced.map((p) => ({ p, unit: tripUnit(p.table.trip, state.one_way, p.result.points) }));
+  const oneWay = allUnits.filter((x) => x.unit.trip === "one-way");
+  const chosen = oneWay.length > 0 ? oneWay : allUnits;
+  const units = chosen.map((x) => x.unit);
   const values = units.map((u) => u.points);
   const min = Math.min(...values);
   const max = Math.max(...values);
-  const single = priced.length === 1;
+  const single = chosen.length === 1;
+  const first = chosen[0].p;
   return {
     status: "priced",
     program,
     points: min === max ? min : { min, max },
     trip: units[0].trip,
     halved: units[0].halved,
-    zones: priced[0].result.zones,
+    zones: first.result.zones,
     distance,
-    near_band_edge: priced.some((p) => p.result.nearEdge),
-    season: single ? priced[0].table.season : null,
+    near_band_edge: chosen.some((x) => x.p.result.nearEdge),
+    season: single ? first.table.season : null,
     surcharges: state.surcharges.by_carrier[carrier] ?? { level: state.surcharges.default, typical_usd: null },
     verified: prov.verified,
     verified_as_of: prov.verified_as_of,
@@ -230,6 +232,8 @@ export function awardPrice(dataset: Dataset, request: AwardRequest, opts: { asOf
 
 export function awardOptions(dataset: Dataset, request: Omit<AwardRequest, "program">, opts: { asOf?: string } = {}): AwardQuote[] {
   const asOf = opts.asOf ?? today();
+  requireKind(dataset, request.carrier, "carrier", "carrier");
+  airportsFor(dataset, [request.from, ...(request.via ?? []), request.to]);
   const programs = [...dataset.entities.values()]
     .filter((e) => e.kind === "program" && (stateOf(e, { asOf }) as { type?: string } | null)?.type === "airline")
     .map((e) => e.id)
@@ -267,6 +271,8 @@ export function hotelPrice(dataset: Dataset, request: { program: string; categor
   if (state.pricing === "dynamic") return { status: "dynamic", program, floor: state.dynamic?.floor ?? null, cap: state.dynamic?.cap ?? null, verified: prov.verified, sources: prov.sources };
   const seasons = state.categories?.[category];
   if (!seasons) return { status: "unknown", program, reason: "no-category", detail: `category "${category}" is not in ${entity.id}` };
+  const missing = season === undefined ? Object.keys(seasons).filter((k) => typeof seasons[k] !== "number") : [];
+  if (missing.length > 0) return { status: "unknown", program, reason: "no-price", detail: `no ${missing.join(", ")} price for category "${category}"; give a season` };
   const values = season === undefined ? Object.values(seasons).filter((v): v is number => typeof v === "number") : typeof seasons[season] === "number" ? [seasons[season] as number] : [];
   if (values.length === 0) return { status: "unknown", program, reason: "no-price", detail: `no ${season ?? "known"} price for category "${category}"` };
   const min = Math.min(...values);

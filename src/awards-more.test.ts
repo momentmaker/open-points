@@ -52,7 +52,7 @@ test("a connection adds its legs to the trip distance", () => {
   const quote = awardPrice(datasetWith(), { ...base, via: ["ICN"] }, { asOf: "2026-12-07" });
   const flown = distanceMiles(at("SFO"), at("ICN")) + distanceMiles(at("ICN"), at("HND"));
   assert.equal(quote.status === "priced" && quote.distance, flown);
-  assert.equal(points(quote), flown >= 6000 ? 87500 : 75000);
+  assert.equal(points(quote), 87500);
 });
 
 test("a per-segment chart prices each leg and adds them", () => {
@@ -125,9 +125,11 @@ test("hotelPrice quotes a season, or a range over the category's known seasons",
   const program = "global/programs/hotel-points";
   assert.equal(points(hotelPrice(dataset, { program, category: "1", season: "standard" }, { asOf: "2026-12-07" })), 5000);
   assert.deepEqual(points(hotelPrice(dataset, { program, category: "1" }, { asOf: "2026-12-07" })), { min: 3500, max: 6500 });
-  assert.deepEqual(points(hotelPrice(dataset, { program, category: "2" }, { asOf: "2026-12-07" })), { min: 6500, max: 8000 });
   const unknownCategory = hotelPrice(dataset, { program, category: "9" }, { asOf: "2026-12-07" });
   assert.equal(unknownCategory.status === "unknown" && unknownCategory.reason, "no-category");
+  const nullSeason = hotelPrice(dataset, { program, category: "2" }, { asOf: "2026-12-07" });
+  assert.equal(nullSeason.status === "unknown" && nullSeason.reason, "no-price");
+  assert.match(nullSeason.status === "unknown" ? nullSeason.detail : "", /peak/);
   const unknownPrice = hotelPrice(dataset, { program, category: "2", season: "peak" }, { asOf: "2026-12-07" });
   assert.equal(unknownPrice.status === "unknown" && unknownPrice.reason, "no-price");
 });
@@ -144,4 +146,33 @@ test("hotelPrice reports dynamic programs and programs without a chart", () => {
   });
   const missing = hotelPrice(none, { program, category: "1" }, { asOf: "2026-12-07" });
   assert.equal(missing.status === "unknown" && missing.reason, "no-chart");
+});
+
+function withPeakBusiness(business: number | null) {
+  const state = seasonal();
+  (state.tables as any)[2].rows[0].prices.business = business;
+  return state;
+}
+
+test("an undated quote is unknown when a season's price is unknown", () => {
+  const dataset = datasetWith((w) => setChart(w, withPeakBusiness(null)));
+  const quote = awardPrice(dataset, base, { asOf: "2026-12-07" });
+  assert.equal(quote.status === "unknown" && quote.reason, "no-price");
+  assert.match(quote.status === "unknown" ? quote.detail : "", /peak/);
+  assert.equal(points(awardPrice(dataset, { ...base, date: "2027-05-01" }, { asOf: "2026-12-07" })), 75000);
+});
+
+test("an undated range never mixes one-way and round-trip prices", () => {
+  const state = seasonal();
+  (state.tables as any)[2].trip = "round-trip";
+  (state.tables as any)[2].rows[0].prices.business = 140000;
+  const quote = awardPrice(datasetWith((w) => setChart(w, state)), base, { asOf: "2026-12-07" });
+  assert.equal(points(quote), 75000);
+  assert.equal(quote.status === "priced" && quote.trip, "one-way");
+});
+
+test("awardOptions throws for an unknown carrier or airport", () => {
+  const { program: _drop, ...request } = base;
+  assert.throws(() => awardOptions(datasetWith(), { ...request, carrier: "global/carriers/typo" }), /Unknown carrier/);
+  assert.throws(() => awardOptions(datasetWith(), { ...request, from: "ZZZ" }), /Unknown airport "ZZZ"/);
 });
