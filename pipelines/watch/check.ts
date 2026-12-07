@@ -133,7 +133,7 @@ async function compareWithData(
   const issues = checkTimeline(deps.validator, updated);
   if (issues.length > 0) throw new PageProblem(`the change would break the timeline: ${issues[0]}`);
   const touchesOffer = changes.some((c) => c.path.startsWith("/offers"));
-  const rules = target.kind === "card" && touchesOffer ? (deps.rulesFor?.(target.id) ?? []) : [];
+  const rules = target.kind === "card" && touchesOffer ? governingRules(target.id, deps) : [];
   const url = await deps.forge.upsertPr({
     branch: branchFor(target.id, "watch"),
     file: target.file,
@@ -144,6 +144,15 @@ async function compareWithData(
   recordPending();
   deps.log(`${target.id}: change → ${url}`);
   return { outcome: "changed", removalsPending };
+}
+
+function governingRules(cardId: string, deps: PageDeps): string[] {
+  try {
+    return deps.rulesFor?.(cardId) ?? [];
+  } catch (error) {
+    deps.log(`${cardId}: could not list the rules that govern it: ${(error as Error).message}`);
+    return [];
+  }
 }
 
 async function markOk(target: WatchTarget, deps: PageDeps): Promise<void> {
