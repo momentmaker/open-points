@@ -319,3 +319,18 @@ test("a zone filled by curation is not flagged as empty", async () => {
   const { markdown } = await withCurated({ "asia-1": curated({ countries: ["JP"] }) }, extraction({ zones: [zone("North America", ["US", "CA"]), zone("Asia 1", [])] }));
   assert.doesNotMatch(markdown, /has no members/);
 });
+
+const seasonal = (end: string) => {
+  const base = extraction();
+  return extraction({ seasons: [{ slug: "Peak", start: "2025-01-01", end }], tables: [{ ...base.tables[0], season: "Peak" }] });
+};
+
+test("a season whose ranges all ended before today is flagged as possibly out of date", async () => {
+  const { markdown } = await awardRun(seasonal("2025-12-31"));
+  assert.match(markdown, /- Season peak ends 2025-12-31, before today; the chart may be out of date\n/);
+});
+
+test("a season still running today is not flagged", async () => {
+  const { markdown } = await awardRun(seasonal("2026-12-08"));
+  assert.doesNotMatch(markdown, /before today/);
+});

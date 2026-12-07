@@ -35,6 +35,13 @@ function emptyZoneNotices(state: AwardChartState): string[] {
     });
 }
 
+function staleSeasonNotices(state: AwardChartState, today: string): string[] {
+  return Object.entries(state.seasons ?? {}).flatMap(([key, ranges]) => {
+    const last = ranges.map((r) => r.end).sort().at(-1);
+    return last !== undefined && last < today ? [`Season ${key} ends ${last}, before today; the chart may be out of date`] : [];
+  });
+}
+
 function applyCuratedZones(zones: NonNullable<AwardChartState["zones"]> | null, curated: Record<string, CuratedZone>, airports?: Map<string, Airport>): { zones: NonNullable<AwardChartState["zones"]> | null; notices: string[] } {
   const result = zones === null ? null : { ...zones };
   const notices: string[] = [];
@@ -96,7 +103,7 @@ export async function buildChart(input: {
     const { dropped } = converted;
     const curated = applyCuratedZones(converted.state.zones, input.curatedZones ?? {}, input.airports);
     const state = { ...converted.state, zones: curated.zones };
-    runNotices = [...runNotices, ...curated.notices, ...emptyZoneNotices(state as AwardChartState)];
+    runNotices = [...runNotices, ...curated.notices, ...emptyZoneNotices(state as AwardChartState), ...staleSeasonNotices(state as AwardChartState, input.today)];
     if (state.pricing === "chart" && (state.tables ?? []).length === 0) throw new Error(`${input.programName}: no usable prices found on the pages`);
     const used = [...zoned.extraction.tables.flatMap((t) => t.rows.map((r) => r.page)), ...zoned.extraction.quotes.map((q) => q.page)];
     const sources = chartSources(used, zoned.extraction.quotes, input.pages, input.today);
