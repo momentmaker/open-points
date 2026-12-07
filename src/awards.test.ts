@@ -118,3 +118,24 @@ test('a round-trip table with one_way "allowed" quotes the round-trip price', ()
   assert.equal(quote.status === "priced" && quote.trip, "round-trip");
   assert.equal(quote.status === "priced" && quote.halved, false);
 });
+
+test("a distance-only table prices partner flights between airports in no zone; own flights still price by zone", () => {
+  const tables = structuredClone(awardChartState().tables) as any[];
+  tables[0] = {
+    carriers: "partners",
+    trip: "one-way",
+    season: null,
+    rows: [
+      { from: null, to: null, symmetric: true, distance: { min: 0, max: 1000 }, prices: { economy: 10000, premium: null, business: 20000, first: "none" } },
+      { from: null, to: null, symmetric: true, distance: { min: 1000, max: null }, prices: { economy: 20000, premium: null, business: 40000, first: "none" } },
+    ],
+  };
+  const dataset = datasetWith((world) => setChart(world, awardChartState({ tables })));
+  const partner = ask(dataset, { from: "LHR", to: "MAD" });
+  assert.equal(partner.status, "priced");
+  if (partner.status === "priced") assert.equal(partner.points, 20000);
+  const own = ask(dataset, { from: "SFO", to: "HND", carrier: carrier("xa") });
+  assert.equal(own.status, "priced");
+  if (own.status === "priced") assert.deepEqual(own.zones, { from: "home", to: "asia" });
+  assert.equal(ask(dataset, { from: "LHR", to: "HND", carrier: carrier("xa") }).status, "unknown");
+});

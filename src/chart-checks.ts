@@ -33,6 +33,8 @@ const overlaps = (a: Band | null, b: Band | null): boolean =>
 const samePair = (a: ChartRow, b: ChartRow): boolean =>
   (a.from === b.from && a.to === b.to) || ((a.symmetric || b.symmetric) && a.from === b.to && a.to === b.from);
 
+const isDistanceOnly = (row: ChartRow): boolean => row.from === null && row.to === null && row.distance !== null;
+
 function checkTables(state: ChartState, report: (message: string) => void): void {
   const zones = state.zones ?? null;
   const zoneKeys = new Set(Object.keys(zones ?? {}));
@@ -47,8 +49,13 @@ function checkTables(state: ChartState, report: (message: string) => void): void
     if (first === undefined) firstWithKey.set(key, t);
     else report(`tables[${first}] and tables[${t}] have the same carriers, trip and season; merge them`);
     if (table.season !== null && !seasonKeys.has(table.season)) report(`tables[${t}] uses season "${table.season}", which is not in seasons`);
+    const distanceOnly = table.rows.filter(isDistanceOnly);
+    if (zones !== null && distanceOnly.length > 0 && distanceOnly.length < table.rows.length) {
+      report(`tables[${t}] mixes zone rows and distance-only rows; split them`);
+    }
     table.rows.forEach((row, r) => {
-      for (const end of [row.from, row.to]) {
+      const allowedDistanceOnly = zones !== null && isDistanceOnly(row);
+      for (const end of allowedDistanceOnly ? [] : [row.from, row.to]) {
         if (zones === null && end !== null) report(`tables[${t}].rows[${r}] names zone "${end}" but the chart has no zones`);
         if (zones !== null && (end === null || !zoneKeys.has(end))) report(`tables[${t}].rows[${r}] names zone "${end}", which is not in zones`);
       }

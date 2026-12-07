@@ -219,6 +219,7 @@ test("the award prompt states the distance, airport and N/A conventions", () => 
     "When a zone is defined by cities or airports rather than countries, list their IATA airport codes in airports_include (use every airport in the city's IATA metropolitan area, e.g. Tokyo (TYO) is HND and NRT, London (LON) is LHR, LGW, STN, LTN, LCY and SEN). When a zone is named for a country or part of one, such as South Korea or Hawaii, list that country or region code too.",
     "slug is the zone's own name; when the chart numbers its zones, slug is the number, as in zone-1 for \"Japan (Zone 1)\".",
     "When the pages give separate season calendars for different routes, list every calendar's date ranges under the season names they share.",
+    "A table that prices by distance regardless of zones (common for partner awards) leaves from and to null on every row, even when the chart also has zones.",
     'If the chart marks a cabin as not available (N/A, —) for a zone pair, that cabin\'s price is "none".',
   ]) assert.ok(AWARD_SYSTEM_PROMPT.includes(sentence), sentence);
 });

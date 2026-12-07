@@ -199,6 +199,44 @@ test("overlapping distance bands for the same pair fail; reverse one-way rows do
   assert.deepEqual(validate(writeData(withChart(awardChartState({ tables: oneWays })))), []);
 });
 
+const distanceOnlyTable = () => ({
+  carriers: "all",
+  trip: "one-way",
+  season: null,
+  rows: [
+    { from: null, to: null, symmetric: true, distance: { min: 0, max: 2000 }, prices: { economy: 10000, premium: null, business: 20000, first: "none" } },
+    { from: null, to: null, symmetric: true, distance: { min: 2000, max: null }, prices: { economy: 20000, premium: null, business: 40000, first: "none" } },
+  ],
+});
+
+test("a zoned chart may carry a separate distance-only table", () => {
+  const tables = chartRows();
+  tables[0].carriers = "own";
+  tables[1].carriers = { carriers: ["global/carriers/xa"] };
+  tables.push({ ...distanceOnlyTable(), carriers: "partners" });
+  assert.equal(messagesFor(withChart(awardChartState({ tables }))), "");
+});
+
+test("a table mixing distance-only and zone rows fails", () => {
+  const tables = chartRows();
+  tables[0].rows.push(distanceOnlyTable().rows[0]);
+  assert.match(messagesFor(withChart(awardChartState({ tables }))), /tables\[0\] mixes zone rows and distance-only rows; split them/);
+});
+
+test("a row with exactly one null zone fails in a zoned chart", () => {
+  const tables = chartRows();
+  tables[0].rows[2].to = null;
+  assert.match(messagesFor(withChart(awardChartState({ tables }))), /names zone "null"/);
+});
+
+test("overlapping distance-only bands fail", () => {
+  const tables = chartRows();
+  const extra = distanceOnlyTable();
+  extra.rows[1].distance = { min: 1500, max: null };
+  tables.push({ ...extra, carriers: "partners" });
+  assert.match(messagesFor(withChart(awardChartState({ tables }))), /same distances/);
+});
+
 test("an airport in two zones of one chart fails, naming the zones and the airport", () => {
   const state = awardChartState();
   (state.zones as any).home.regions_exclude = [];
