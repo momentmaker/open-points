@@ -224,6 +224,26 @@ function tidyAirportsInclude(slug: string, zone: ZoneLists, airports: Map<string
   });
 }
 
+function carveOutOwnZones(zoneMap: Map<string, ZoneLists>, airports: Map<string, Airport> | undefined, dropped: string[]): void {
+  for (const [keyA, a] of zoneMap) {
+    for (const [keyB, b] of zoneMap) {
+      if (keyA === keyB) continue;
+      for (const region of b.regions) {
+        const country = region.split("-")[0];
+        if (!a.countries.includes(country) || b.countries.includes(country) || a.regions.includes(region) || a.regions_exclude.includes(region)) continue;
+        a.regions_exclude = upperSorted([...a.regions_exclude, region]);
+        dropped.push(`carved ${region} out of zone ${keyA} (zone ${keyB} lists it)`);
+      }
+      for (const code of b.airports_include) {
+        const airport = airports?.get(code);
+        if (!airport || b.countries.includes(airport.country) || a.airports_include.includes(code) || a.airports_exclude.includes(code) || !inZone(airport, a)) continue;
+        a.airports_exclude = upperSorted([...a.airports_exclude, code]);
+        dropped.push(`carved ${code} out of zone ${keyA} (zone ${keyB} lists it)`);
+      }
+    }
+  }
+}
+
 export function toAwardState(x: AwardExtraction, program: string, knownCarriers: Set<string>, airports?: Map<string, Airport>, unfound: UnfoundPrice[] = []): { state: AwardChartState; dropped: string[] } {
   const dropped: string[] = [];
   const isChart = x.pricing === "chart";
@@ -236,9 +256,12 @@ export function toAwardState(x: AwardExtraction, program: string, knownCarriers:
       dropped.push(`zone "${z.slug}" dropped: its slug "${key}" repeats an earlier zone`);
     } else {
       const zone = { countries: upperSorted(z.countries), regions: upperSorted(z.regions), regions_exclude: upperSorted(z.regions_exclude), airports_include: upperSorted(z.airports_include), airports_exclude: upperSorted(z.airports_exclude) };
-      if (airports && airports.size > 0) zone.airports_include = tidyAirportsInclude(key, zone, airports, dropped);
       zoneMap.set(key, zone);
     }
+  }
+  carveOutOwnZones(zoneMap, airports, dropped);
+  if (airports && airports.size > 0) {
+    for (const [key, zone] of zoneMap) zone.airports_include = tidyAirportsInclude(key, zone, airports, dropped);
   }
   const zones = zoneMap.size > 0 ? Object.fromEntries([...zoneMap].sort(([a], [b]) => a.localeCompare(b))) : null;
   const seasonMap = new Map<string, { start: string; end: string }[]>();
