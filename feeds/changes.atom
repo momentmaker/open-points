@@ -1039,18 +1039,6 @@
     <updated>2025-07-11T00:00:00Z</updated>
   </entry>
   <entry>
-    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/citi/double-cash#2025-07-earn-car-rentals-portal</id>
-    <title>Citi Double Cash® Card: earn rate on car-rentals booked through the issuer's travel site: new, 5x (new applicants)</title>
-    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/citi/double-cash.json"/>
-    <updated>2025-07-09T00:00:00Z</updated>
-  </entry>
-  <entry>
-    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/citi/double-cash#2025-07-earn-hotels-portal</id>
-    <title>Citi Double Cash® Card: earn rate on hotels booked through the issuer's travel site: new, 5x (new applicants)</title>
-    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/citi/double-cash.json"/>
-    <updated>2025-07-09T00:00:00Z</updated>
-  </entry>
-  <entry>
     <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/sapphire-preferred#2025-07-offers-public</id>
     <title>Chase Sapphire Preferred: public welcome offer: 60,000 points after $4,000 in 3 months → 75,000 points after $5,000 in 3 months (new applicants)</title>
     <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/sapphire-preferred.json"/>
@@ -1141,6 +1129,30 @@
     <updated>2025-05-25T00:00:00Z</updated>
   </entry>
   <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/citi/double-cash#2025-05-earn-car-rentals-portal-existing</id>
+    <title>Citi Double Cash® Card: earn rate on car-rentals booked through the issuer's travel site: new, 5x (existing cardholders) [unverified]</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/citi/double-cash.json"/>
+    <updated>2025-05-18T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/citi/double-cash#2025-05-earn-hotels-portal-existing</id>
+    <title>Citi Double Cash® Card: earn rate on hotels booked through the issuer's travel site: new, 5x (existing cardholders) [unverified]</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/citi/double-cash.json"/>
+    <updated>2025-05-18T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/citi/double-cash#2025-07-earn-car-rentals-portal</id>
+    <title>Citi Double Cash® Card: earn rate on car-rentals booked through the issuer's travel site: new, 5x (new applicants)</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/citi/double-cash.json"/>
+    <updated>2025-05-18T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/citi/double-cash#2025-07-earn-hotels-portal</id>
+    <title>Citi Double Cash® Card: earn rate on hotels booked through the issuer's travel site: new, 5x (new applicants)</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/citi/double-cash.json"/>
+    <updated>2025-05-18T00:00:00Z</updated>
+  </entry>
+  <entry>
     <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/british-airways#2025-04-offers-public</id>
     <title>British Airways Visa Signature® Credit Card: public welcome offer: 75,000 points after $5,000 in 3 months → 100,000 points after $7,500 in 6 months (new applicants) [unverified]</title>
     <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/british-airways.json"/>
@@ -1193,17 +1205,5 @@
     <title>United Quest℠ Card: earn rate on hotels booked through the issuer's travel site: new, 5x (new applicants)</title>
     <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/united-quest.json"/>
     <updated>2025-03-24T00:00:00Z</updated>
-  </entry>
-  <entry>
-    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/ihg-business#2025-03-offers-public</id>
-    <title>IHG One Rewards Business Credit Card: public welcome offer: 140,000 points after $4,000 in 3 months → 200,000 points after $9,000 in 6 months (new applicants)</title>
-    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/ihg-business.json"/>
-    <updated>2025-03-20T00:00:00Z</updated>
-  </entry>
-  <entry>
-    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/amex/gold#2025-03-offers-public</id>
-    <title>American Express Gold Card: public welcome offer: 90,000 points after $6,000 in 6 months → 100,000 points after $6,000 in 6 months (new applicants)</title>
-    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/gold.json"/>
-    <updated>2025-03-18T00:00:00Z</updated>
   </entry>
 </feed>
