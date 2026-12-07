@@ -212,3 +212,34 @@ test("rulesGoverning lists the active rules that apply to a card", () => {
   assert.deepEqual(rulesGoverning(w, CARD, { asOf: ASOF }), ["us/rules/test-bank/five-24"]);
   assert.deepEqual(rulesGoverning(w, SIBLING, { asOf: ASOF }), ["us/rules/test-bank/five-24", "us/rules/test-bank/gems"]);
 });
+
+test("a history date that isn't a real YYYY-MM-DD date fails with the entry's card and the value", () => {
+  const w = world({ "five-24": ruleState() });
+  assert.throws(() => eligibility(w, CARD, [opened(OTHER, "2026-4-1")], { asOf: ASOF }), /us\/cards\/other-bank\/other-card.*opened "2026-4-1"/);
+  assert.throws(() => eligibility(w, CARD, [opened(OTHER, "2025-01-01", { closed: "04/01/2026" })], { asOf: ASOF }), /other-card.*closed "04\/01\/2026"/);
+  assert.throws(() => eligibility(w, CARD, [opened({ issuer: "Discover", segment: "personal", reports_to_personal_credit: true }, "2025-01-01", { bonus_received: "2025-02-30" })], { asOf: ASOF }), /Discover.*bonus_received "2025-02-30"/);
+  assert.throws(() => eligibility(w, CARD, [{ card: OTHER } as unknown as HistoryEntry], { asOf: ASOF }), /other-card.*opened/);
+});
+
+test("an outside entry's issuer matches a dataset issuer by id or by name, ignoring case", () => {
+  const rule = ruleState({ type: "holding-limit", params: { max_existing: 1, counts: { segments: ["personal"], card_types: null } } });
+  const outside = (issuer: string) => opened({ issuer, segment: "personal", reports_to_personal_credit: true }, "2020-01-01");
+  const run = (issuer: string) => eligibility(world({ r: rule }), CARD, [outside(issuer), outside(issuer)], { asOf: ASOF }).approval.status;
+  assert.equal(run("us/issuers/test-bank"), "blocked");
+  assert.equal(run("Test Bank"), "blocked");
+  assert.equal(run("test bank"), "blocked");
+});
+
+test("an outside entry with an unmatched issuer name counts for every-issuer limits, never same-issuer ones", () => {
+  const limit = (issuers: string) => ruleState({ params: { max_existing: 0, window: { months: 6 }, counts: { issuers, segments: ["personal"], reports_to_personal_credit: null, authorized_user: false } } });
+  const history = [opened({ issuer: "Discover", segment: "personal", reports_to_personal_credit: true }, "2026-05-01")];
+  assert.equal(eligibility(world({ r: limit("all") }), CARD, history, { asOf: ASOF }).approval.status, "blocked");
+  assert.equal(eligibility(world({ r: limit("same") }), CARD, history, { asOf: ASOF }).approval.status, "likely");
+});
+
+test("an outside personal card always reports to personal credit", () => {
+  const four = ["2025-01-01", "2025-06-01", "2026-01-01", "2026-03-01"].map((d) => opened(OTHER, d));
+  const personal = (reports: boolean | null) => opened({ issuer: "Discover", segment: "personal", reports_to_personal_credit: reports }, "2026-04-01");
+  assert.equal(eligibility(world({ "five-24": ruleState() }), CARD, [...four, personal(null)], { asOf: ASOF }).approval.status, "blocked");
+  assert.equal(eligibility(world({ "five-24": ruleState() }), CARD, [...four, personal(false)], { asOf: ASOF }).approval.status, "blocked");
+});

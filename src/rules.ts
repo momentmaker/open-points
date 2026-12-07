@@ -1,3 +1,4 @@
+import { isValidFullDate } from "./dates.js";
 import { stateOf, type Dataset } from "./dataset.js";
 import { isVerifiedAsOf, type Timeline } from "./replay.js";
 
@@ -61,9 +62,28 @@ function cardInfo(dataset: Dataset, id: string, asOf: string) {
   };
 }
 
-function account(dataset: Dataset, entry: HistoryEntry, asOf: string): Account {
+function checkDates(entry: HistoryEntry, index: number): void {
+  const card = typeof entry.card === "string" ? entry.card : entry.card?.issuer;
+  const dates: [string, unknown][] = [["opened", entry.opened]];
+  if (entry.closed !== null) dates.push(["closed", entry.closed]);
+  if (entry.bonus_received !== null && entry.bonus_received !== "none") dates.push(["bonus_received", entry.bonus_received]);
+  for (const [field, value] of dates) {
+    if (typeof value !== "string" || !isValidFullDate(value)) throw new Error(`history[${index}] (${card}): ${field} "${value}" must be a real YYYY-MM-DD date`);
+  }
+}
+
+function issuerId(dataset: Dataset, issuer: string): string {
+  if (dataset.entities.get(issuer)?.kind === "issuer") return issuer;
+  const name = issuer.toLowerCase();
+  const match = [...dataset.entities.values()].find((e) => e.kind === "issuer" && (stateOf(e) as { name?: { en?: string } } | null)?.name?.en?.toLowerCase() === name);
+  return match?.id ?? issuer;
+}
+
+function account(dataset: Dataset, entry: HistoryEntry, index: number, asOf: string): Account {
+  checkDates(entry, index);
   if (typeof entry.card === "string") return { id: entry.card, ...cardInfo(dataset, entry.card, asOf), entry };
-  return { id: null, issuer: entry.card.issuer, family: null, segment: entry.card.segment, reportsToPersonal: entry.card.reports_to_personal_credit, cardType: null, entry };
+  const { issuer, segment, reports_to_personal_credit } = entry.card;
+  return { id: null, issuer: issuerId(dataset, issuer), family: null, segment, reportsToPersonal: segment === "personal" ? true : reports_to_personal_credit, cardType: null, entry };
 }
 
 function inSet(set: CardSet, ruleIssuer: string, card: { id: string | null; issuer: string; family: string | null }): boolean {
@@ -155,7 +175,7 @@ export function eligibility(dataset: Dataset, cardId: string, history: HistoryEn
   const asOf = opts.asOf ?? new Date().toISOString().slice(0, 10);
   const candidateInfo = cardInfo(dataset, cardId, asOf);
   const candidate: Account = { id: cardId, ...candidateInfo, entry: { card: cardId, opened: asOf, closed: null, bonus_received: "none", authorized_user: false } };
-  const accounts = history.map((entry) => account(dataset, entry, asOf));
+  const accounts = history.map((entry, index) => account(dataset, entry, index, asOf));
   const reasons: Record<RuleState["effect"], Reason[]> = { "no-approval": [], "no-bonus": [] };
 
   for (const entity of [...dataset.entities.values()].filter((e) => e.kind === "rule").sort((a, b) => a.id.localeCompare(b.id))) {
