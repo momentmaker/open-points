@@ -329,3 +329,18 @@ test("rulesGoverning counts a rule that may already have started", () => {
   assert.deepEqual(rulesGoverning(dataset, CARD, { asOf: "2026-06-15" }), ["us/rules/test-bank/r"]);
   assert.deepEqual(rulesGoverning(dataset, CARD, { asOf: "2026-05-31" }), []);
 });
+
+test("an opened-trigger lookback blocks until the lookback after the latest matching opening", () => {
+  const ninety = ruleState({ effect: "no-bonus", type: "bonus-lookback", applies_to: { cards: [CARD] }, params: { lookback: { days: 90 }, trigger: "opened", on: { cards: [OTHER] } } });
+  const verdict = eligibility(world({ r: ninety }), CARD, [opened(OTHER, "2026-01-01"), opened(OTHER, "2026-04-01")], { asOf: ASOF });
+  assert.deepEqual([verdict.bonus.status, verdict.bonus.reasons[0].until], ["blocked", "2026-06-30"]);
+  assert.equal(eligibility(world({ r: ninety }), CARD, [opened(OTHER, "2026-03-01")], { asOf: ASOF }).bonus.status, "likely");
+});
+
+test("a held-trigger lookback with a window: an open card blocks with no until, a closed one until the lookback after closing", () => {
+  const thirty = ruleState({ effect: "no-bonus", type: "bonus-lookback", applies_to: { cards: [CARD] }, params: { lookback: { days: 30 }, trigger: "held", on: { cards: [OTHER] } } });
+  const run = (closed: string | null) => eligibility(world({ r: thirty }), CARD, [opened(OTHER, "2020-01-01", { closed })], { asOf: ASOF }).bonus;
+  assert.deepEqual([run(null).status, run(null).reasons[0].until], ["blocked", null]);
+  assert.deepEqual([run("2026-06-01").status, run("2026-06-01").reasons[0].until], ["blocked", "2026-07-01"]);
+  assert.equal(run("2026-05-01").status, "likely");
+});

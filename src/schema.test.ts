@@ -235,4 +235,5 @@ test("a rule's parameters must match its type", () => {
   assert.notDeepEqual(schemas.validateState("rule", ruleState({ type: "bonus-lookback", params: { lookback: "forever", trigger: "held", on: "this-card" } })), []);
   assert.notDeepEqual(schemas.validateState("rule", ruleState({ effect: "maybe" })), []);
   assert.notDeepEqual(schemas.validateState("rule", ruleState({ params: { ...ruleState().params, max_existing: -1 } })), []);
+  assert.notDeepEqual(schemas.validateState("rule", ruleState({ type: "discretionary", params: { max_existing: 1 } })), []);
 });
