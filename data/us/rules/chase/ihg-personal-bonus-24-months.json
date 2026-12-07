@@ -1,0 +1,53 @@
+{
+  "$schema": "https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0/schema/v0/rule.schema.json",
+  "id": "us/rules/chase/ihg-personal-bonus-24-months",
+  "events": [],
+  "initial": {
+    "effective": "2026-12-06",
+    "sources": [
+      {
+        "accessed": "2026-12-06",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "not available to either (i) current cardmembers of any personal IHG One Rewards Credit Card, or (ii) previous cardmembers of any personal IHG One Rewards Credit Card who received a new cardmember",
+        "type": "primary",
+        "url": "https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/one-rewards"
+      },
+      {
+        "accessed": "2026-12-06",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "not available to either (i) current cardmembers of any personal IHG One Rewards Credit Card, or (ii) previous cardmembers of any personal IHG One Rewards Credit Card who received a new cardmember",
+        "type": "primary",
+        "url": "https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/premier"
+      }
+    ],
+    "state": {
+      "applies_to": {
+        "cards": [
+          "us/cards/chase/ihg-one-rewards",
+          "us/cards/chase/ihg-premier"
+        ]
+      },
+      "effect": "no-approval",
+      "issuer": "us/issuers/chase",
+      "params": {
+        "lookback": {
+          "months": 24
+        },
+        "on": {
+          "cards": [
+            "us/cards/chase/ihg-one-rewards",
+            "us/cards/chase/ihg-premier"
+          ]
+        },
+        "trigger": "bonus-received"
+      },
+      "status": "active",
+      "summary": {
+        "en": "Personal IHG One Rewards cards aren't available to you if you received a personal IHG card's new cardmember bonus in the past 24 months."
+      },
+      "type": "bonus-lookback"
+    }
+  }
+}

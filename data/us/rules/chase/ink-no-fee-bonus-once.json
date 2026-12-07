@@ -1,0 +1,51 @@
+{
+  "$schema": "https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0/schema/v0/rule.schema.json",
+  "id": "us/rules/chase/ink-no-fee-bonus-once",
+  "events": [],
+  "initial": {
+    "effective": "2026-12-06",
+    "sources": [
+      {
+        "accessed": "2026-12-06",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "The new cardmember bonus may not be available to you if you have ever had this card or any other Chase for Business card without an annual fee",
+        "type": "primary",
+        "url": "https://creditcards.chase.com/business-credit-cards/ink/cash"
+      },
+      {
+        "accessed": "2026-12-06",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "The new cardmember bonus may not be available to you if you have ever had this card or any other Chase for Business card without an annual fee",
+        "type": "primary",
+        "url": "https://creditcards.chase.com/business-credit-cards/ink/unlimited"
+      }
+    ],
+    "state": {
+      "applies_to": {
+        "cards": [
+          "us/cards/chase/ink-business-cash",
+          "us/cards/chase/ink-business-unlimited"
+        ]
+      },
+      "effect": "no-bonus",
+      "issuer": "us/issuers/chase",
+      "params": {
+        "lookback": "lifetime",
+        "on": {
+          "cards": [
+            "us/cards/chase/ink-business-cash",
+            "us/cards/chase/ink-business-unlimited"
+          ]
+        },
+        "trigger": "held"
+      },
+      "status": "active",
+      "summary": {
+        "en": "The new cardmember bonus may not be available if you have ever had this card or another no-annual-fee Chase business card."
+      },
+      "type": "bonus-lookback"
+    }
+  }
+}

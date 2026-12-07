@@ -1,0 +1,66 @@
+{
+  "$schema": "https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0/schema/v0/rule.schema.json",
+  "id": "us/rules/chase/two-personal-cards-in-30-days",
+  "events": [],
+  "initial": {
+    "effective": "2026-12-06",
+    "sources": [
+      {
+        "accessed": "2026-12-06",
+        "archive_url": null,
+        "kind": "blog",
+        "quote": null,
+        "type": "secondary",
+        "url": "https://onemileatatime.com/reviews/credit-cards/chase/chase-5-24-rule/"
+      }
+    ],
+    "state": {
+      "applies_to": {
+        "cards": [
+          "us/cards/chase/aer-lingus",
+          "us/cards/chase/british-airways",
+          "us/cards/chase/freedom-flex",
+          "us/cards/chase/freedom-unlimited",
+          "us/cards/chase/iberia",
+          "us/cards/chase/ihg-one-rewards",
+          "us/cards/chase/ihg-premier",
+          "us/cards/chase/marriott-bold",
+          "us/cards/chase/marriott-boundless",
+          "us/cards/chase/marriott-bountiful",
+          "us/cards/chase/sapphire-preferred",
+          "us/cards/chase/sapphire-reserve",
+          "us/cards/chase/southwest-plus",
+          "us/cards/chase/southwest-premier",
+          "us/cards/chase/southwest-priority",
+          "us/cards/chase/united-club",
+          "us/cards/chase/united-explorer",
+          "us/cards/chase/united-gateway",
+          "us/cards/chase/united-quest",
+          "us/cards/chase/world-of-hyatt"
+        ]
+      },
+      "effect": "no-approval",
+      "issuer": "us/issuers/chase",
+      "params": {
+        "counts": {
+          "authorized_user": false,
+          "card_types": null,
+          "issuers": "same",
+          "reports_to_personal_credit": null,
+          "segments": [
+            "personal"
+          ]
+        },
+        "max_existing": 1,
+        "window": {
+          "days": 30
+        }
+      },
+      "status": "active",
+      "summary": {
+        "en": "Chase usually approves at most two personal cards in 30 days. Widely reported; Chase doesn't publish it."
+      },
+      "type": "new-account-limit"
+    }
+  }
+}

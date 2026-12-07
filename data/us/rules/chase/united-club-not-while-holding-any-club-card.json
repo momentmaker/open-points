@@ -1,0 +1,40 @@
+{
+  "$schema": "https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0/schema/v0/rule.schema.json",
+  "id": "us/rules/chase/united-club-not-while-holding-any-club-card",
+  "events": [],
+  "initial": {
+    "effective": "2026-12-06",
+    "sources": [
+      {
+        "accessed": "2026-12-06",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "not available to either (i) current cardmembers of any United Club SM credit card, or (ii) previous cardmembers of any United Club credit card who received a new Cardmember bonus for this credit card",
+        "type": "primary",
+        "url": "https://creditcards.chase.com/travel-credit-cards/united/club-infinite"
+      }
+    ],
+    "state": {
+      "applies_to": {
+        "cards": [
+          "us/cards/chase/united-club"
+        ]
+      },
+      "effect": "no-approval",
+      "issuer": "us/issuers/chase",
+      "params": {
+        "while_holding": {
+          "cards": [
+            "us/cards/chase/united-club",
+            "us/cards/chase/united-club-business"
+          ]
+        }
+      },
+      "status": "active",
+      "summary": {
+        "en": "The United Club card isn't available to you while you have any United Club credit card."
+      },
+      "type": "exclusive-holding"
+    }
+  }
+}

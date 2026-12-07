@@ -1,0 +1,43 @@
+{
+  "$schema": "https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0/schema/v0/rule.schema.json",
+  "id": "us/rules/chase/sapphire-bonus-once-per-card",
+  "events": [],
+  "initial": {
+    "effective": "2026-12-06",
+    "sources": [
+      {
+        "accessed": "2026-12-06",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "The new cardmember bonus may not be available to you if you previously held this card or received a new cardmember bonus for this card",
+        "type": "primary",
+        "url": "https://creditcards.chase.com/rewards-credit-cards/sapphire/preferred"
+      },
+      {
+        "accessed": "2026-12-06",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "The new cardmember bonus may not be available to you if you previously held this card or received a new cardmember bonus for this card",
+        "type": "primary",
+        "url": "https://creditcards.chase.com/rewards-credit-cards/sapphire/reserve"
+      }
+    ],
+    "state": {
+      "applies_to": {
+        "family": "sapphire"
+      },
+      "effect": "no-bonus",
+      "issuer": "us/issuers/chase",
+      "params": {
+        "lookback": "lifetime",
+        "on": "this-card",
+        "trigger": "held"
+      },
+      "status": "active",
+      "summary": {
+        "en": "The new cardmember bonus may not be available if you previously held this Sapphire card or received its bonus."
+      },
+      "type": "bonus-lookback"
+    }
+  }
+}

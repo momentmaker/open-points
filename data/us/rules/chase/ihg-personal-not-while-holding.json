@@ -1,0 +1,49 @@
+{
+  "$schema": "https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0/schema/v0/rule.schema.json",
+  "id": "us/rules/chase/ihg-personal-not-while-holding",
+  "events": [],
+  "initial": {
+    "effective": "2026-12-06",
+    "sources": [
+      {
+        "accessed": "2026-12-06",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "not available to either (i) current cardmembers of any personal IHG One Rewards Credit Card, or (ii) previous cardmembers of any personal IHG One Rewards Credit Card who received a new cardmember",
+        "type": "primary",
+        "url": "https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/one-rewards"
+      },
+      {
+        "accessed": "2026-12-06",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "not available to either (i) current cardmembers of any personal IHG One Rewards Credit Card, or (ii) previous cardmembers of any personal IHG One Rewards Credit Card who received a new cardmember",
+        "type": "primary",
+        "url": "https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/premier"
+      }
+    ],
+    "state": {
+      "applies_to": {
+        "cards": [
+          "us/cards/chase/ihg-one-rewards",
+          "us/cards/chase/ihg-premier"
+        ]
+      },
+      "effect": "no-approval",
+      "issuer": "us/issuers/chase",
+      "params": {
+        "while_holding": {
+          "cards": [
+            "us/cards/chase/ihg-one-rewards",
+            "us/cards/chase/ihg-premier"
+          ]
+        }
+      },
+      "status": "active",
+      "summary": {
+        "en": "Personal IHG One Rewards cards aren't available to you while you have any personal IHG One Rewards card."
+      },
+      "type": "exclusive-holding"
+    }
+  }
+}
