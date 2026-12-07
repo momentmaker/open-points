@@ -76,6 +76,8 @@ function refsOf(kind: Kind, state: State): Ref[] {
     case "transfer-bonus":
       add("transfer", state.transfer, "transfer");
       break;
+    case "rule":
+      break;
     case "categories":
       break;
   }

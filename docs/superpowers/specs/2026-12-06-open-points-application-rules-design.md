@@ -50,18 +50,20 @@ A rule's history is ordinary events. When Citi moves from a 24-month to a 48-mon
 
 ### 3.1 Types
 
-1. **`new-account-limit`**: at most `max` accounts opened within a window.
+`max_existing` is the most qualifying accounts a person can already have and still be approved. A rule blocks when the count is greater than `max_existing`: 5/24 is 4, Capital One's one per six months is 0, Amex's 2/90 is 1, Capital One's two personal cards is 1.
+
+1. **`new-account-limit`**: at most `max_existing` accounts opened within a window.
    ```
-   params: { max, window: { months } | { days },
+   params: { max_existing, window: { months } | { days },
              counts: { issuers: "all" | "same",
                        segments: ["personal", "business", ...],
                        reports_to_personal_credit: true | null,
                        authorized_user: true | false } }
    ```
-   Examples: Chase 5/24 (`max` 4, 24 months, all issuers, personal-reporting accounts, authorized-user accounts counted); Capital One one per 6 months; Amex two credit cards per 90 days.
+   Examples: Chase 5/24 (`max_existing` 4, 24 months, all issuers, personal-reporting accounts, authorized-user accounts counted); Capital One one per 6 months; Amex two credit cards per 90 days.
 2. **`holding-limit`**: at most `max` open accounts with this issuer at once.
    ```
-   params: { max, counts: { segments: [...], card_types: ["credit", "charge"] | null } }
+   params: { max_existing, counts: { segments: [...], card_types: ["credit", "charge"] | null } }
    ```
    Example: Capital One's two personal cards.
 3. **`bonus-lookback`**: no bonus if a trigger happened within the lookback, or ever.
@@ -90,11 +92,11 @@ A list of accounts the person has opened:
 { "card": "<open-points card id>" | { "issuer": "<issuer id or name>", "segment": "personal" | "business", "reports_to_personal_credit": true | false | null },
   "opened": "YYYY-MM-DD",
   "closed": null | "YYYY-MM-DD",
-  "bonus_received": null | "YYYY-MM-DD",
+  "bonus_received": "YYYY-MM-DD" | "none" | null,
   "authorized_user": false }
 ```
 
-Cards outside the dataset (a Discover card, a store card) still count toward rules like 5/24, so an entry can describe a card by issuer and segment instead of an id. `bonus_received: null` means "none or unknown"; a rule that needs it reports `uncertain` rather than guessing.
+Cards outside the dataset (a Discover card, a store card) still count toward rules like 5/24, so an entry can describe a card by issuer and segment instead of an id. `bonus_received: "none"` means a bonus was never received and `null` means unknown; a rule that needs it reports `uncertain` rather than guessing.
 
 ### 4.2 Output
 

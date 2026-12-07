@@ -36,6 +36,23 @@ export function timeline(kind: string, id: string, state: Record<string, unknown
   };
 }
 
+export function ruleState(overrides: Record<string, unknown> = {}) {
+  return {
+    issuer: "us/issuers/test-bank",
+    effect: "no-approval",
+    applies_to: { issuer: true },
+    type: "new-account-limit",
+    params: {
+      max_existing: 4,
+      window: { months: 24 },
+      counts: { issuers: "all", segments: ["personal", "business"], reports_to_personal_credit: true, authorized_user: true },
+    },
+    summary: { en: "Applications are usually denied with 5 or more new personal accounts in 24 months." },
+    status: "active",
+    ...overrides,
+  };
+}
+
 export function cardState(overrides: Record<string, unknown> = {}) {
   return {
     name: { en: "Test Card" },

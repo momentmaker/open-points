@@ -1,4 +1,4 @@
-export type Kind = "card" | "program" | "issuer" | "transfer" | "carrier" | "alliance" | "transfer-bonus" | "categories";
+export type Kind = "card" | "program" | "issuer" | "transfer" | "carrier" | "alliance" | "rule" | "transfer-bonus" | "categories";
 
 export const KIND_BY_FOLDER: Readonly<Record<string, Kind>> = {
   cards: "card",
@@ -7,11 +7,12 @@ export const KIND_BY_FOLDER: Readonly<Record<string, Kind>> = {
   transfers: "transfer",
   carriers: "carrier",
   alliances: "alliance",
+  rules: "rule",
   "transfer-bonuses": "transfer-bonus",
   taxonomy: "categories",
 };
 
-export const TIMELINE_KINDS: ReadonlySet<Kind> = new Set<Kind>(["card", "program", "issuer", "transfer", "carrier", "alliance"]);
+export const TIMELINE_KINDS: ReadonlySet<Kind> = new Set<Kind>(["card", "program", "issuer", "transfer", "carrier", "alliance", "rule"]);
 
 export function kindOfId(id: string): Kind | null {
   const segments = id.split("/");
