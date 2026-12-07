@@ -1,0 +1,37 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { awardChartState, hotelChartState } from "../../src/test-fixtures.js";
+import { awardMarkdown, hotelMarkdown } from "./report.js";
+
+const pages = [{ url: "https://air.example/chart", kind: "official-page" as const, render: false }];
+const none = { unfound: [], removed: [], dropped: [], disagreements: [] };
+
+test("the award report shows each table as a markdown table with zones and bands", () => {
+  const md = awardMarkdown("XA Miles", pages, awardChartState() as never, none);
+  assert.match(md, /## XA Miles award chart/);
+  assert.match(md, /### Partners, one-way/);
+  assert.match(md, /\| home \| asia \| 0–6,000 \| 35,000 \| — \| 75,000 \| none \|/);
+  assert.match(md, /\| home \| asia \| 6,000\+ \|/);
+  assert.match(md, /- \*\*home\*\*: US; not US-HI/);
+  assert.match(md, /https:\/\/air\.example\/chart/);
+});
+
+test("the report lists every finding a reviewer must check", () => {
+  const md = awardMarkdown("XA Miles", pages, awardChartState() as never, {
+    unfound: [{ where: "tables[0] home → asia", cabin: "business", price: 75000, page: 0 }],
+    removed: [{ zone: "asia", country: "CN" }],
+    dropped: ["surcharge for unknown carrier ZZ"],
+    disagreements: [{ from: "home", to: "asia", cabin: "business", official: 75000, official_page: 0, other: 70000, other_page: 1 }],
+  });
+  assert.match(md, /75,000 \(business, tables\[0\] home → asia\) is not on page 0; left unknown/);
+  assert.match(md, /CN removed from zone asia/);
+  assert.match(md, /surcharge for unknown carrier ZZ/);
+  assert.match(md, /page 0 says 75,000; page 1 says 70,000/);
+});
+
+test("the hotel report shows a category by season table", () => {
+  const md = hotelMarkdown("Hotel Points", pages, hotelChartState() as never, none);
+  assert.match(md, /\| Category \| off-peak \| peak \| standard \|/);
+  assert.match(md, /\| 1 \| 3,500 \| 6,500 \| 5,000 \|/);
+  assert.match(md, /\| 2 \| 6,500 \| — \| 8,000 \|/);
+});

@@ -1,0 +1,126 @@
+import { CABINS } from "../../src/awards.js";
+import type { Source } from "../../src/replay.js";
+import { compactForMatch } from "../text/text.js";
+import type { AwardExtraction, HotelExtraction, ReadPage } from "./extract.js";
+
+export interface UnfoundPrice {
+  where: string;
+  cabin: string;
+  price: number;
+  page: number;
+}
+
+const escape = (s: string): string => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+function priceForms(n: number): string[] {
+  const forms = [n.toLocaleString("en-US"), String(n)];
+  if (n >= 1000 && n % 500 === 0) forms.push(`${n / 1000}k`, `${n / 1000}K`);
+  return forms;
+}
+
+export function statesPrice(text: string, n: number): boolean {
+  return priceForms(n).some((form) => new RegExp(`(?<![0-9.,])${escape(form)}(?![0-9]|[.,][0-9])`).test(text));
+}
+
+export function checkAwardPrices(x: AwardExtraction, texts: string[]): { extraction: AwardExtraction; unfound: UnfoundPrice[] } {
+  const copy = structuredClone(x);
+  const unfound: UnfoundPrice[] = [];
+  copy.tables.forEach((table, t) =>
+    table.rows.forEach((row) => {
+      for (const cabin of CABINS) {
+        const price = row.prices[cabin];
+        if (typeof price !== "number" || statesPrice(texts[row.page] ?? "", price)) continue;
+        unfound.push({ where: `tables[${t}] ${row.from ?? "any"} → ${row.to ?? "any"}`, cabin, price, page: row.page });
+        row.prices[cabin] = null;
+      }
+    }),
+  );
+  for (const key of ["dynamic_floor", "dynamic_cap"] as const) {
+    const prices = copy[key];
+    if (!prices) continue;
+    for (const cabin of CABINS) {
+      const price = prices[cabin];
+      if (typeof price !== "number" || texts.some((text) => statesPrice(text, price))) continue;
+      unfound.push({ where: key, cabin, price, page: -1 });
+      prices[cabin] = null;
+    }
+  }
+  return { extraction: copy, unfound };
+}
+
+export function checkHotelPrices(x: HotelExtraction, texts: string[]): { extraction: HotelExtraction; unfound: UnfoundPrice[] } {
+  const copy = structuredClone(x);
+  const unfound: UnfoundPrice[] = [];
+  for (const category of copy.categories) {
+    for (const entry of category.prices) {
+      if (entry.points === null || statesPrice(texts[category.page] ?? "", entry.points)) continue;
+      unfound.push({ where: `category ${category.category}`, cabin: entry.season, price: entry.points, page: category.page });
+      entry.points = null;
+    }
+  }
+  for (const key of ["dynamic_floor", "dynamic_cap"] as const) {
+    const value = copy[key];
+    if (value !== null && !texts.some((text) => statesPrice(text, value))) {
+      unfound.push({ where: key, cabin: "night", price: value, page: -1 });
+      copy[key] = null;
+    }
+  }
+  return { extraction: copy, unfound };
+}
+
+const ALIASES: Record<string, string[]> = {
+  US: ["USA", "U.S.", "United States of America", "continental US", "contiguous US"],
+  GB: ["UK", "U.K.", "Great Britain", "Britain", "England"],
+  KR: ["Korea", "Republic of Korea"],
+  AE: ["UAE", "United Arab Emirates"],
+  CZ: ["Czech Republic"],
+  TR: ["Turkey", "Türkiye"],
+  HK: ["Hong Kong"],
+  MO: ["Macau", "Macao"],
+  TW: ["Taiwan"],
+  VN: ["Vietnam"],
+  RU: ["Russia"],
+  CN: ["China", "Mainland China"],
+};
+const displayNames = new Intl.DisplayNames(["en"], { type: "region" });
+
+export function countryNames(code: string): string[] {
+  const upper = code.trim().toUpperCase();
+  const name = displayNames.of(upper);
+  return [...(name && name !== upper ? [name] : []), ...(ALIASES[upper] ?? [])];
+}
+
+function namesCountry(text: string, code: string): boolean {
+  const lower = text.toLowerCase();
+  return countryNames(code).some((name) => new RegExp(`(?<![a-z])${escape(name.toLowerCase())}(?![a-z])`).test(lower));
+}
+
+export function checkZones(x: AwardExtraction, texts: string[]): { extraction: AwardExtraction; removed: { zone: string; country: string }[] } {
+  const all = texts.join("\n");
+  const copy = structuredClone(x);
+  const removed: { zone: string; country: string }[] = [];
+  for (const zone of copy.zones) {
+    zone.countries = zone.countries.filter((code) => {
+      if (namesCountry(all, code)) return true;
+      removed.push({ zone: zone.slug, country: code.trim().toUpperCase() });
+      return false;
+    });
+  }
+  return { extraction: copy, removed };
+}
+
+export function checkDisagreements(x: AwardExtraction, texts: string[]): AwardExtraction["disagreements"] {
+  return x.disagreements.filter((d) => statesPrice(texts[d.official_page] ?? "", d.official) && statesPrice(texts[d.other_page] ?? "", d.other));
+}
+
+export function chartSources(pagesUsed: number[], quotes: { page: number; quote: string }[], pages: ReadPage[], today: string): Source[] {
+  return [...new Set(pagesUsed)]
+    .filter((i) => pages[i] !== undefined)
+    .sort((a, b) => a - b)
+    .map((i) => {
+      const page = pages[i];
+      const official = page.kind === "official-page";
+      const quote = official ? (quotes.find((q) => q.page === i && compactForMatch(page.text).includes(compactForMatch(q.quote)))?.quote ?? null) : null;
+      return { url: page.url, archive_url: null, type: quote !== null ? "primary" : "secondary", kind: page.kind, accessed: today, quote };
+    });
+}
