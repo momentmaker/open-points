@@ -156,6 +156,14 @@
         "quote": "Earn unlimited 2X miles on every purchase.",
         "type": "primary",
         "url": "https://www.capitalone.com/small-business/credit-cards/venture-x-business/"
+      },
+      {
+        "accessed": "2026-12-07",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "No preset spending limit cards, like Venture X Business, don’t have a fixed line like a traditional credit card",
+        "type": "primary",
+        "url": "https://www.capitalone.com/small-business/credit-cards/venture-x-business/"
       }
     ],
     "state": {
@@ -168,7 +176,7 @@
       },
       "benefits": null,
       "business": null,
-      "card_type": null,
+      "card_type": "charge",
       "credits": null,
       "earn": {
         "car-rentals-portal": {

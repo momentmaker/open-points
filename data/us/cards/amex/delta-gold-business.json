@@ -659,6 +659,14 @@
         "quote": "1 Mile ‡ On every eligible dollar spent on purchases.",
         "type": "primary",
         "url": "https://www.americanexpress.com/en-us/business/credit-cards/delta-skymiles-gold"
+      },
+      {
+        "accessed": "2026-12-07",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "APR on purchases will be a variable rate",
+        "type": "primary",
+        "url": "https://www.americanexpress.com/en-us/business/credit-cards/delta-skymiles-gold/"
       }
     ],
     "state": {
@@ -671,7 +679,7 @@
       },
       "benefits": null,
       "business": null,
-      "card_type": null,
+      "card_type": "credit",
       "credits": null,
       "earn": {
         "advertising": {
