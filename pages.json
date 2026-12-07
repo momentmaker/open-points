@@ -1,130 +1,384 @@
 {
-  "https://creditcards.chase.com/business-credit-cards/ink/business-preferred": {
-    "changed": "2026-12-02",
-    "checked": "2026-12-02",
+  "https://creditcards.chase.com/business-credit-cards/IHG/business": {
+    "changed": "2026-12-07",
+    "checked": "2026-12-07",
     "failing": false,
-    "hash": "1cabd31d4b81182c24481c885433affd98a10ad90198756b1971a7f0d63b9bd4",
+    "hash": "ad58a7b4df6d32b860118afab8fc7cc9cc044db8db7bdb0970e5c1e929d05f64",
     "okStreak": 1,
+    "saved": "2026-12-07"
+  },
+  "https://creditcards.chase.com/business-credit-cards/ink/business-preferred": {
+    "changed": "2026-12-07",
+    "checked": "2026-12-07",
+    "failing": false,
+    "hash": "9295910c52a7b2c2596d38c9c30a1e057fd4b2ee11b3dad09d190d8d3f966d52",
+    "okStreak": 2,
     "saved": "2026-12-02"
   },
   "https://creditcards.chase.com/business-credit-cards/ink/cash": {
-    "changed": "2026-12-02",
-    "checked": "2026-12-02",
+    "changed": "2026-12-07",
+    "checked": "2026-12-07",
     "failing": false,
-    "hash": "773c8e8a23c9fa4d6ff22822e5db6f07e9d357f5b8b1fd3ce4d6def8365dd3f4",
-    "okStreak": 1,
+    "hash": "05b59db3b3a32e25023650c6a3897b3a42f82a59cf2da6228c4e3325edc84c54",
+    "okStreak": 2,
     "saved": "2026-12-02"
   },
   "https://creditcards.chase.com/business-credit-cards/ink/unlimited": {
-    "changed": "2026-12-02",
-    "checked": "2026-12-02",
+    "changed": "2026-12-07",
+    "checked": "2026-12-07",
     "failing": false,
-    "hash": "6dc03182ed8900dd943da17e0e7a9e113a5de954a4dd36ddd787c132cc035aa9",
-    "okStreak": 1,
+    "hash": "c28b13dd7ef6f7c45d01b2c594a75f4d271e490545840e3eb2171a745703c971",
+    "okStreak": 2,
     "saved": "2026-12-02"
   },
-  "https://creditcards.chase.com/cash-back-credit-cards/freedom/flex": {
-    "changed": "2026-12-02",
-    "checked": "2026-12-02",
+  "https://creditcards.chase.com/business-credit-cards/southwest/performance-business": {
+    "changed": "2026-12-07",
+    "checked": "2026-12-07",
     "failing": false,
-    "hash": "a8202a69381c3f96fac2a17d777fce7c1e82142dea81a0d2ad0a3fe1cb05d135",
+    "hash": "31e67f25f2ba0efa731146f72dafc432244ce49be424077816966fedbf5e9108",
     "okStreak": 1,
+    "saved": null
+  },
+  "https://creditcards.chase.com/business-credit-cards/southwest/premier-business": {
+    "changed": "2026-12-07",
+    "checked": "2026-12-07",
+    "failing": false,
+    "hash": "df9b2b57888f1116000927b0b8265eec888a71b2e187e577afb23656e0a72fe3",
+    "okStreak": 1,
+    "saved": "2026-12-07"
+  },
+  "https://creditcards.chase.com/business-credit-cards/united/united-business-card": {
+    "changed": "2026-12-07",
+    "checked": "2026-12-07",
+    "failing": false,
+    "hash": "e40ab76245b1f822102f61483fab7a187c4cae8d4c59f2e608826e565cdf2017",
+    "okStreak": 1,
+    "saved": null
+  },
+  "https://creditcards.chase.com/business-credit-cards/united/united-club-business": {
+    "changed": "2026-12-07",
+    "checked": "2026-12-07",
+    "failing": false,
+    "hash": "f0ac8ed66dedc9338a1021de5f677185c848f12c7fc23ebcf8cff35e860ef74b",
+    "okStreak": 1,
+    "saved": null
+  },
+  "https://creditcards.chase.com/business-credit-cards/world-of-hyatt/hyatt-business-card": {
+    "changed": "2026-12-07",
+    "checked": "2026-12-07",
+    "failing": false,
+    "hash": "9e6c9e4bc410a110b4e224bae6ec72481228242c6a8fe532f6159a8987393729",
+    "okStreak": 1,
+    "saved": null
+  },
+  "https://creditcards.chase.com/cash-back-credit-cards/freedom/flex": {
+    "changed": "2026-12-07",
+    "checked": "2026-12-07",
+    "failing": false,
+    "hash": "08b06ef508986a3392115fc3019186685a6fcd7c6416773831c12290a35fc8d3",
+    "okStreak": 2,
     "saved": "2026-12-02"
   },
   "https://creditcards.chase.com/cash-back-credit-cards/freedom/unlimited": {
-    "changed": "2026-12-02",
-    "checked": "2026-12-02",
+    "changed": "2026-12-07",
+    "checked": "2026-12-07",
     "failing": false,
-    "hash": "61f89fe8125ee4f3582fa2acda10b505376b1004dc353ee21f90e0252c15e3e9",
-    "okStreak": 1,
+    "hash": "82d89df6348645a41afcb48a6afcec05d459fe6da5d48ca00ed8deedaa2e17e8",
+    "okStreak": 2,
     "saved": "2026-12-02"
   },
   "https://creditcards.chase.com/rewards-credit-cards/sapphire/preferred": {
     "changed": "2026-12-02",
-    "checked": "2026-12-06",
+    "checked": "2026-12-07",
     "failing": false,
     "hash": "9d799b00603ff68f4f4cc9ebedf6024b788b33e7280b49770df17c616bee63be",
-    "okStreak": 2,
+    "okStreak": 3,
     "saved": null
   },
   "https://creditcards.chase.com/rewards-credit-cards/sapphire/reserve": {
     "changed": "2026-12-05",
-    "checked": "2026-12-05",
+    "checked": "2026-12-07",
     "failing": false,
     "hash": "19e9c435bc68b0812e0bc58ba3337c448768e85372100594ec9d5380b572b8b8",
-    "okStreak": 2,
+    "okStreak": 3,
+    "saved": null
+  },
+  "https://creditcards.chase.com/travel-credit-cards/avios/aer-lingus": {
+    "changed": "2026-12-07",
+    "checked": "2026-12-07",
+    "failing": false,
+    "hash": "487abcc2491fc2fbea18bbb7b357c72841bc2fa4a41a7921241c3b48b73a3752",
+    "okStreak": 1,
+    "saved": "2026-12-07"
+  },
+  "https://creditcards.chase.com/travel-credit-cards/avios/british-airways": {
+    "changed": "2026-12-07",
+    "checked": "2026-12-07",
+    "failing": false,
+    "hash": "caafb4e1c71c31669b26cff52357cbe381daa31a656d20afa96bcba0104d0a2a",
+    "okStreak": 1,
+    "saved": null
+  },
+  "https://creditcards.chase.com/travel-credit-cards/avios/iberia": {
+    "changed": "2026-12-07",
+    "checked": "2026-12-07",
+    "failing": false,
+    "hash": "82ab00e49038c7ba1f0b6879090f1d1c9e651d8aff5c892bf39312406fce60c9",
+    "okStreak": 1,
+    "saved": "2026-12-07"
+  },
+  "https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/one-rewards": {
+    "changed": "2026-12-07",
+    "checked": "2026-12-07",
+    "failing": false,
+    "hash": "136f0f218d015ebe4f3f5726cc702bc2df0977cd6b32f6da8b803160dcbfe3c9",
+    "okStreak": 1,
+    "saved": null
+  },
+  "https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/premier": {
+    "changed": "2026-12-07",
+    "checked": "2026-12-07",
+    "failing": false,
+    "hash": "601ee5ebe839490b27730f00c90938096b8c5563553a5e598524f96767195018",
+    "okStreak": 1,
+    "saved": null
+  },
+  "https://creditcards.chase.com/travel-credit-cards/marriott-bonvoy/bold": {
+    "changed": "2026-12-07",
+    "checked": "2026-12-07",
+    "failing": false,
+    "hash": "30583ea1040996a99cb80bfc49f7f3f35007321a75c424fe5ebcc040e40e207b",
+    "okStreak": 1,
+    "saved": "2026-12-07"
+  },
+  "https://creditcards.chase.com/travel-credit-cards/marriott-bonvoy/boundless": {
+    "changed": "2026-12-07",
+    "checked": "2026-12-07",
+    "failing": false,
+    "hash": "7be647125976f2375f344a4502c54006218431128f0bb9ec07bb8bae5b73df1d",
+    "okStreak": 1,
+    "saved": null
+  },
+  "https://creditcards.chase.com/travel-credit-cards/marriott-bonvoy/bountiful": {
+    "changed": "2026-12-07",
+    "checked": "2026-12-07",
+    "failing": false,
+    "hash": "24c183792d6315d0232fb1643553f4199b068ca112e39ce17e6c1cdfb748202e",
+    "okStreak": 1,
+    "saved": null
+  },
+  "https://creditcards.chase.com/travel-credit-cards/southwest/plus": {
+    "changed": "2026-12-07",
+    "checked": "2026-12-07",
+    "failing": false,
+    "hash": "a5114772f19ebe4d438296e5157bd0cd70154102665de0dfe0acde84981eee31",
+    "okStreak": 1,
+    "saved": "2026-12-07"
+  },
+  "https://creditcards.chase.com/travel-credit-cards/southwest/premier": {
+    "changed": "2026-12-07",
+    "checked": "2026-12-07",
+    "failing": false,
+    "hash": "4f1b0d14087061d68e3f36a296e3a4db2b6e80f549567448a5fba2174d2f877e",
+    "okStreak": 1,
+    "saved": "2026-12-07"
+  },
+  "https://creditcards.chase.com/travel-credit-cards/southwest/priority": {
+    "changed": "2026-12-07",
+    "checked": "2026-12-07",
+    "failing": false,
+    "hash": "c91676385ede97d238bd29a8cf5e74f952d2ff4f89ea1f00af032916a12c88a6",
+    "okStreak": 1,
+    "saved": "2026-12-07"
+  },
+  "https://creditcards.chase.com/travel-credit-cards/united/club-infinite": {
+    "changed": "2026-12-07",
+    "checked": "2026-12-07",
+    "failing": false,
+    "hash": "100043aff5b06f69573d4ed37c2923761230ce753c0b14f07582ce7e1993640b",
+    "okStreak": 1,
+    "saved": null
+  },
+  "https://creditcards.chase.com/travel-credit-cards/united/united-explorer": {
+    "changed": "2026-12-07",
+    "checked": "2026-12-07",
+    "failing": false,
+    "hash": "c9594468a0fa2f432af4c3404365aa9b118934000975201c875a4feac2ddd2f8",
+    "okStreak": 1,
+    "saved": null
+  },
+  "https://creditcards.chase.com/travel-credit-cards/united/united-gateway": {
+    "changed": "2026-12-07",
+    "checked": "2026-12-07",
+    "failing": false,
+    "hash": "ef3ce157bdefc259a443ece84361b0752e6631f03f0d020abfc598974b261350",
+    "okStreak": 1,
+    "saved": null
+  },
+  "https://creditcards.chase.com/travel-credit-cards/united/united-quest": {
+    "changed": "2026-12-07",
+    "checked": "2026-12-07",
+    "failing": false,
+    "hash": "1576a89b3aa510a5fb357443fcb9e8ccfb71c25b0f2d3b30ceb9cf20481c3cc1",
+    "okStreak": 1,
+    "saved": null
+  },
+  "https://creditcards.chase.com/travel-credit-cards/world-of-hyatt-credit-card": {
+    "changed": "2026-12-07",
+    "checked": "2026-12-07",
+    "failing": false,
+    "hash": "cb8a7bc2010e6bf85a9ae133e3a82d834d739ca43feb132ee7802b6d1e294e01",
+    "okStreak": 1,
+    "saved": null
+  },
+  "https://creditcards.wellsfargo.com/active-cash-credit-card/": {
+    "changed": "2026-12-07",
+    "checked": "2026-12-07",
+    "failing": false,
+    "hash": "5e3025f412ace398b0c2da2accd7c787364be0bc6252a444634786bf85d951bc",
+    "okStreak": 1,
+    "saved": "2026-12-07"
+  },
+  "https://creditcards.wellsfargo.com/autograph-journey-visa-credit-card/": {
+    "changed": "2026-12-07",
+    "checked": "2026-12-07",
+    "failing": false,
+    "hash": "7cd6ba4858661589e75e4df7eecdc0c25ead7401db7a444180b02c0790aec4e8",
+    "okStreak": 1,
+    "saved": "2026-12-07"
+  },
+  "https://creditcards.wellsfargo.com/autograph-visa-credit-card/": {
+    "changed": null,
+    "checked": "2026-12-07",
+    "failing": false,
+    "hash": null,
+    "okStreak": 1,
+    "pendingRemovals": [
+      "/earn/gas",
+      "/earn/internet-cable-phone",
+      "/earn/streaming",
+      "/earn/transit"
+    ],
+    "saved": "2026-12-07"
+  },
+  "https://creditcards.wellsfargo.com/business-credit-cards/signify-business-cash-credit-card/": {
+    "changed": "2026-12-07",
+    "checked": "2026-12-07",
+    "failing": false,
+    "hash": "9225617ee5f62e795ce23809db53ac417b02df2c21dfae61531b95b837ab3764",
+    "okStreak": 1,
     "saved": null
   },
   "https://www.americanexpress.com/en-us/benefits/rewards/membership-rewards/": {
     "changed": "2026-12-02",
-    "checked": "2026-12-02",
+    "checked": "2026-12-07",
     "failing": false,
     "hash": "69227da4463d452cbf87f001140412eeb4419f9369fffb037e03a3a796f53dc9",
+    "okStreak": 2,
+    "saved": null
+  },
+  "https://www.americanexpress.com/en-us/business/credit-cards/delta-skymiles-gold/": {
+    "changed": "2026-12-07",
+    "checked": "2026-12-07",
+    "failing": false,
+    "hash": "5a67e59eaff53e91bc2c041b08334ce7f4329495c733f6ddb743fbd463f19915",
+    "okStreak": 1,
+    "saved": null
+  },
+  "https://www.americanexpress.com/en-us/business/credit-cards/delta-skymiles-platinum/": {
+    "changed": "2026-12-07",
+    "checked": "2026-12-07",
+    "failing": false,
+    "hash": "f517fa7bae9827a706c9bce8c538e4b8c346bd77a67069fea9b7a2aa0379ee1c",
+    "okStreak": 1,
+    "saved": "2026-12-07"
+  },
+  "https://www.americanexpress.com/en-us/business/credit-cards/delta-skymiles-reserve/": {
+    "changed": "2026-12-07",
+    "checked": "2026-12-07",
+    "failing": false,
+    "hash": "eca7effc41c4de2658651671c330ea66a3cc28729775b696a9f1eb8ed50a3105",
     "okStreak": 1,
     "saved": null
   },
   "https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/american-express-blue-business-plus-credit-card-amex/": {
     "changed": "2026-12-02",
-    "checked": "2026-12-02",
+    "checked": "2026-12-07",
     "failing": false,
     "hash": "0f06501df411019e57a6b719bab45d7b8a093b4c385d3cc8be19d3c08ed641de",
-    "okStreak": 1,
+    "okStreak": 2,
     "saved": "2026-12-02"
   },
   "https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/american-express-business-gold-card-amex/": {
-    "changed": "2026-12-02",
-    "checked": "2026-12-02",
+    "changed": "2026-12-07",
+    "checked": "2026-12-07",
     "failing": false,
-    "hash": "69da02ed1478a3353cadfd3af6ed04e2aeeec26e689e06f1f47a0a6789bbb6c3",
-    "okStreak": 1,
-    "saved": "2026-12-02"
+    "hash": "226f47da5ce9ec53d88e633c47049a9b933b152638b3cc8f1b50abe39bda24fb",
+    "okStreak": 2,
+    "saved": "2026-12-07"
   },
   "https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/american-express-business-platinum-credit-card-amex/": {
-    "changed": "2026-12-02",
-    "checked": "2026-12-02",
+    "changed": "2026-12-07",
+    "checked": "2026-12-07",
     "failing": false,
-    "hash": "2d883749d495ec83f6fb15d286f142b4ce12e04441913c3da40dcfe799e796de",
+    "hash": "64a1a5cc0d889a8f6acde514d185887629bc4b298116f6ccc6fa8b48bc233253",
+    "okStreak": 2,
+    "saved": "2026-12-07"
+  },
+  "https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/amex-marriott-bonvoy-business-credit-card/": {
+    "changed": "2026-12-07",
+    "checked": "2026-12-07",
+    "failing": false,
+    "hash": "84af72d9eb30da98061791043293f695502738ea70b8db56cd16efbc2c3f626d",
     "okStreak": 1,
     "saved": null
   },
+  "https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/hilton-honors/": {
+    "changed": "2026-12-07",
+    "checked": "2026-12-07",
+    "failing": false,
+    "hash": "0f6b0fa7ebdfdc278f342ac7392974ec411a6ce01af094b9e679364ce63c645c",
+    "okStreak": 1,
+    "saved": "2026-12-07"
+  },
   "https://www.americanexpress.com/us/credit-cards/card/delta-skymiles-blue-american-express-card/": {
     "changed": "2026-12-05",
-    "checked": "2026-12-05",
+    "checked": "2026-12-07",
     "failing": false,
     "hash": "8cc702fadc368df8baeaaf98d2daf7d4fb86bacb29183c70970f72a77a552913",
-    "okStreak": 1,
+    "okStreak": 2,
     "saved": "2026-12-05"
   },
   "https://www.americanexpress.com/us/credit-cards/card/delta-skymiles-gold-american-express-card/": {
-    "changed": "2026-12-05",
-    "checked": "2026-12-05",
+    "changed": "2026-12-07",
+    "checked": "2026-12-07",
     "failing": false,
-    "hash": "fb813d23eead58ef308e076d3f19bb08acd3925845cfbaeadc2116663fe3af57",
-    "okStreak": 1,
-    "saved": "2026-12-05"
+    "hash": "131154841eca7b428bec3b86f60872dd909bfd761dd5ca89f271ad1bef383e3e",
+    "okStreak": 2,
+    "saved": "2026-12-07"
   },
   "https://www.americanexpress.com/us/credit-cards/card/delta-skymiles-platinum-american-express-card/": {
     "changed": "2026-12-05",
-    "checked": "2026-12-05",
+    "checked": "2026-12-07",
     "failing": false,
     "hash": "486cabc10511c1860a7e033e4ff160424fd9d44e3beb346a4ac0dea9f4cff38d",
-    "okStreak": 1,
+    "okStreak": 2,
     "saved": "2026-12-05"
   },
   "https://www.americanexpress.com/us/credit-cards/card/delta-skymiles-reserve-american-express-card/": {
     "changed": "2026-12-05",
-    "checked": "2026-12-05",
+    "checked": "2026-12-07",
     "failing": false,
     "hash": "e8ac02132c3525bb848b31a1fb703ab6e0d775ccfa72c4a1a4bbf7f4f052cdaf",
-    "okStreak": 1,
+    "okStreak": 2,
     "saved": "2026-12-05"
   },
   "https://www.americanexpress.com/us/credit-cards/card/gold-card/": {
     "changed": "2026-12-02",
-    "checked": "2026-12-02",
+    "checked": "2026-12-07",
     "failing": false,
     "hash": "17eeb1d1d8b670b3a8bd2036941bf961dd6f73105190d5d0878afa99737017c9",
-    "okStreak": 1,
+    "okStreak": 2,
     "saved": null
   },
   "https://www.americanexpress.com/us/credit-cards/card/green/": {
@@ -135,44 +389,116 @@
     "okStreak": 0,
     "saved": null
   },
+  "https://www.americanexpress.com/us/credit-cards/card/hilton-honors-aspire/": {
+    "changed": "2026-12-07",
+    "checked": "2026-12-07",
+    "failing": false,
+    "hash": "89091f91c2e3ffc8f46c4451d01ffa82f4f45e2fa6791afc55ed4e775962253b",
+    "okStreak": 1,
+    "saved": "2026-12-07"
+  },
+  "https://www.americanexpress.com/us/credit-cards/card/hilton-honors-surpass/": {
+    "changed": "2026-12-07",
+    "checked": "2026-12-07",
+    "failing": false,
+    "hash": "02e47c7b84980cd9fdc10666756f8702fbd3be4f899d9756ddf6f0b887737948",
+    "okStreak": 1,
+    "saved": "2026-12-07"
+  },
+  "https://www.americanexpress.com/us/credit-cards/card/hilton-honors/": {
+    "changed": "2026-12-07",
+    "checked": "2026-12-07",
+    "failing": false,
+    "hash": "52c3271331510fd0e6c670c18b201b35ebf6ab1183fe38c537d7a1b94294bb6a",
+    "okStreak": 1,
+    "saved": null
+  },
+  "https://www.americanexpress.com/us/credit-cards/card/marriott-bonvoy-bevy/": {
+    "changed": "2026-12-07",
+    "checked": "2026-12-07",
+    "failing": false,
+    "hash": "4b2035f0c0883070b5703f350ebf17840dd2de26ebb7fe8b89e4bb2a30c31921",
+    "okStreak": 1,
+    "saved": "2026-12-07"
+  },
+  "https://www.americanexpress.com/us/credit-cards/card/marriott-bonvoy-brilliant/": {
+    "changed": "2026-12-07",
+    "checked": "2026-12-07",
+    "failing": false,
+    "hash": "e2780c3daeaf6eb4f4ec5d369aa60ed3b7c4a9236a412cabaff51012d63a888d",
+    "okStreak": 1,
+    "saved": null
+  },
   "https://www.americanexpress.com/us/credit-cards/card/platinum/": {
     "changed": "2026-12-02",
-    "checked": "2026-12-02",
+    "checked": "2026-12-07",
     "failing": false,
     "hash": "ad9728dfd54952822549b73f4fdf7004b27772080018ffddd40165b38debb53d",
+    "okStreak": 2,
+    "saved": null
+  },
+  "https://www.bilt.com/card/blue": {
+    "changed": "2026-12-07",
+    "checked": "2026-12-07",
+    "failing": false,
+    "hash": "1f5a485cc129b312f69edc53b010aae3199388fe7debb16e4b6a0b540adcb103",
+    "okStreak": 1,
+    "saved": null
+  },
+  "https://www.bilt.com/card/obsidian": {
+    "changed": "2026-12-07",
+    "checked": "2026-12-07",
+    "failing": false,
+    "hash": "b7a2c94a8e1e30cd56ff026a54b9186f9b4890b4d6b1b6e54060d5417e304caa",
+    "okStreak": 1,
+    "saved": "2026-12-07"
+  },
+  "https://www.bilt.com/card/palladium": {
+    "changed": "2026-12-07",
+    "checked": "2026-12-07",
+    "failing": false,
+    "hash": "d4a510ee74e7b2418749e92b545ba6099514d754a46bca546509cfb1f845c6ee",
+    "okStreak": 1,
+    "saved": "2026-12-07"
+  },
+  "https://www.bilt.com/rewards": {
+    "changed": "2026-12-07",
+    "checked": "2026-12-07",
+    "failing": false,
+    "hash": "8807fcfe038e9922da6ed523c9d9dc14141f8926ed23a718cb4be1f6336e2c13",
     "okStreak": 1,
     "saved": null
   },
   "https://www.capitalone.com/credit-cards/venture-x/": {
-    "changed": "2026-12-02",
-    "checked": "2026-12-02",
+    "changed": "2026-12-07",
+    "checked": "2026-12-07",
     "failing": false,
-    "hash": "53e9a6d760936f79bf0a5e20c6b6a868b4e1d6f9bfec57815746fb3981ce5149",
-    "okStreak": 1,
-    "saved": null
+    "hash": "ce17863e1ba3802db625f3445ed6e7a79fb0fdf7ed132d4cdd21946c13fcd7f1",
+    "okStreak": 2,
+    "saved": "2026-12-07"
   },
   "https://www.capitalone.com/credit-cards/venture/": {
     "changed": "2026-12-02",
-    "checked": "2026-12-06",
+    "checked": "2026-12-07",
     "failing": false,
     "hash": "558201ee6a6931e1cd9b40a4d20e4fc50f6ef321161c79ecc25de2fb2b364378",
-    "okStreak": 2,
+    "okStreak": 3,
     "saved": null
   },
   "https://www.capitalone.com/credit-cards/ventureone/": {
-    "changed": "2026-12-02",
-    "checked": "2026-12-02",
+    "changed": "2026-12-07",
+    "checked": "2026-12-07",
     "failing": false,
-    "hash": "00aa73723a3d93868e318d3535d967be80082911d0a92c2c103a2d94b68c4472",
-    "okStreak": 1,
-    "saved": "2026-12-02"
+    "hash": "ea71f5a4b80fb33257c43558f0cbab768151ead550acbee8dc441c1fcbc902d5",
+    "okStreak": 2,
+    "saved": "2026-12-07"
   },
   "https://www.capitalone.com/learn-grow/money-management/venture-miles-transfer-partnerships/": {
     "changed": "2026-12-02",
-    "checked": "2026-12-02",
+    "checked": "2026-12-07",
     "failing": false,
     "hash": "730bedb03280bf8cfe969dbe839e844253a542997f6b400d85902f58e3a5df86",
-    "okStreak": 1,
+    "okStreak": 2,
     "saved": null
   },
   "https://www.capitalone.com/small-business/credit-cards/spark-miles-select/": {
@@ -191,19 +517,91 @@
     "okStreak": 0,
     "saved": "2026-12-02"
   },
-  "https://www.capitalone.com/small-business/credit-cards/venture-x-business/": {
-    "changed": "2026-12-02",
-    "checked": "2026-12-02",
+  "https://www.capitalone.com/small-business/credit-cards/venture-business/": {
+    "changed": "2026-12-07",
+    "checked": "2026-12-07",
     "failing": false,
-    "hash": "2c042950ec7a999dfe3ce344e920d87ac5ae68fa41f191f5bc071eebfe2d0487",
+    "hash": "383ead0954b23e5610a85a4fc3c7c2d75145bd620709e072f8213ddb8d079cd3",
     "okStreak": 1,
     "saved": null
   },
+  "https://www.capitalone.com/small-business/credit-cards/venture-x-business/": {
+    "changed": "2026-12-07",
+    "checked": "2026-12-07",
+    "failing": false,
+    "hash": "86592d5ee4ccc1e189a9ad56f00e70898deeac1e27d4a5205f1dcce5c4bfa691",
+    "okStreak": 2,
+    "saved": null
+  },
+  "https://www.capitalone.com/small-business/credit-cards/ventureone-business/": {
+    "changed": "2026-12-07",
+    "checked": "2026-12-07",
+    "failing": false,
+    "hash": "1d528569f21d49619a97f57669174f2549e159b009dfe7d35f93aede62dca9c4",
+    "okStreak": 1,
+    "saved": "2026-12-07"
+  },
   "https://www.chase.com/personal/credit-cards/ultimate-rewards": {
     "changed": "2026-12-02",
-    "checked": "2026-12-02",
+    "checked": "2026-12-07",
     "failing": false,
     "hash": "331cbaa2d61634dcb4825a0b41b3f0d6bbb76dda31167fcdcc5ebb73cc82ea7d",
+    "okStreak": 2,
+    "saved": null
+  },
+  "https://www.citi.com/credit-cards/citi-double-cash-credit-card": {
+    "changed": "2026-12-07",
+    "checked": "2026-12-07",
+    "failing": false,
+    "hash": "b1d9e54775860a71446664347307de94f2a37fe0cc7e17a016a0d8cfc1956823",
+    "okStreak": 1,
+    "saved": null
+  },
+  "https://www.citi.com/credit-cards/citi-strata-credit-card": {
+    "changed": "2026-12-07",
+    "checked": "2026-12-07",
+    "failing": false,
+    "hash": "be3e79b87f77d68cf1ef3228ccfeba813751e38b2b48aaaa5b3fc91176c12ece",
+    "okStreak": 1,
+    "saved": "2026-12-07"
+  },
+  "https://www.citi.com/credit-cards/citi-strata-elite-credit-card": {
+    "changed": "2026-12-07",
+    "checked": "2026-12-07",
+    "failing": false,
+    "hash": "57e6b204165dbb12574b3a8f251faa17e1f0c57be2709188d5ddff65f323b531",
+    "okStreak": 1,
+    "saved": "2026-12-07"
+  },
+  "https://www.citi.com/credit-cards/citi-strata-premier-credit-card": {
+    "changed": "2026-12-07",
+    "checked": "2026-12-07",
+    "failing": false,
+    "hash": "d2d3ff4831615efa5faa5d61ce5d2293407c4f0b916eedad2a15eb5a9e7a72be",
+    "okStreak": 1,
+    "saved": "2026-12-07"
+  },
+  "https://www.thankyou.com/": {
+    "changed": null,
+    "checked": null,
+    "failing": true,
+    "hash": null,
+    "okStreak": 0,
+    "saved": null
+  },
+  "https://www.united.com/en/us/fly/mileageplus.html": {
+    "changed": null,
+    "checked": null,
+    "failing": true,
+    "hash": null,
+    "okStreak": 0,
+    "saved": null
+  },
+  "https://www.wellsfargo.com/rewards/": {
+    "changed": "2026-12-07",
+    "checked": "2026-12-07",
+    "failing": false,
+    "hash": "29a253e8263d24204dd4134753ceff82c5fbfdf61fe7de5f89868cbf06810474",
     "okStreak": 1,
     "saved": null
   }
