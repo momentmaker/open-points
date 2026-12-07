@@ -29,6 +29,41 @@ function kindOf(file: string): WatchTarget["kind"] | null {
   return null;
 }
 
+type ChartTargetsFile = Record<string, { name: string; pages?: { url: string; kind: string; render: boolean }[] }>;
+
+function chartTargets(root: string, hosts: HostsConfig): WatchTarget[] {
+  const targetsFile = join(root, "pipelines/charts/targets.json");
+  if (!existsSync(targetsFile)) return [];
+  let entries: ChartTargetsFile;
+  try {
+    entries = JSON.parse(readFileSync(targetsFile, "utf-8")) as ChartTargetsFile;
+  } catch (error) {
+    console.warn(`${targetsFile}: chart pages are not watched, the file could not be read: ${(error as Error).message}`);
+    return [];
+  }
+  const charts: WatchTarget[] = [];
+  for (const [program, entry] of Object.entries(entries).sort(([a], [b]) => a.localeCompare(b))) {
+    if (!Array.isArray(entry?.pages)) {
+      console.warn(`${targetsFile}: ${program} has no pages list; skipped`);
+      continue;
+    }
+    const slug = program.slice(program.lastIndexOf("/") + 1);
+    const file = ["award-charts", "hotel-charts"].map((folder) => `data/global/${folder}/${slug}.json`).find((f) => existsSync(join(root, f)));
+    if (!file) continue;
+    for (const page of entry.pages.filter((p) => p.kind === "official-page")) {
+      let host: string;
+      try {
+        host = new URL(page.url).host;
+      } catch {
+        console.warn(`${targetsFile}: ${program} has a page URL that does not parse: ${page.url}; skipped`);
+        continue;
+      }
+      charts.push({ kind: "chart", id: file.slice("data/".length, -".json".length), file, name: `${entry.name} award chart`, url: page.url, render: page.render || hosts.render.includes(host), program: null });
+    }
+  }
+  return charts;
+}
+
 export function watchTargets(root: string, hosts: HostsConfig): WatchTarget[] {
   const cards: WatchTarget[] = [];
   const programs: WatchTarget[] = [];
@@ -52,16 +87,5 @@ export function watchTargets(root: string, hosts: HostsConfig): WatchTarget[] {
     }
   }
   const earnedInto = new Set(cards.map((c) => c.program));
-  const charts: WatchTarget[] = [];
-  const targetsFile = join(root, "pipelines/charts/targets.json");
-  const chartTargets = existsSync(targetsFile) ? (JSON.parse(readFileSync(targetsFile, "utf-8")) as Record<string, { name: string; pages: { url: string; kind: string; render: boolean }[] }>) : {};
-  for (const [program, entry] of Object.entries(chartTargets).sort(([a], [b]) => a.localeCompare(b))) {
-    const slug = program.slice(program.lastIndexOf("/") + 1);
-    const file = ["award-charts", "hotel-charts"].map((folder) => `data/global/${folder}/${slug}.json`).find((f) => existsSync(join(root, f)));
-    if (!file) continue;
-    for (const page of entry.pages.filter((p) => p.kind === "official-page")) {
-      charts.push({ kind: "chart", id: file.slice("data/".length, -".json".length), file, name: `${entry.name} award chart`, url: page.url, render: page.render || hosts.render.includes(new URL(page.url).host), program: null });
-    }
-  }
-  return [...cards, ...programs.filter((p) => earnedInto.has(p.id)), ...charts];
+  return [...cards, ...programs.filter((p) => earnedInto.has(p.id)), ...chartTargets(root, hosts)];
 }

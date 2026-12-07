@@ -78,3 +78,48 @@ test("official pages of existing charts are watched as chart targets", () => {
   const charts = watchTargets(root, { render: [] }).filter((t) => t.kind === "chart");
   assert.deepEqual(charts, [{ kind: "chart", id: "global/award-charts/aeroplan", file: "data/global/award-charts/aeroplan.json", name: "Aeroplan award chart", url: "https://www.aircanada.com/chart", render: true, program: null }]);
 });
+
+function chartRoot(targetsJson: string): string {
+  const root = fixtureRoot();
+  mkdirSync(join(root, "data/global/award-charts"), { recursive: true });
+  mkdirSync(join(root, "pipelines/charts"), { recursive: true });
+  for (const slug of ["aeroplan", "broken", "nopages"]) {
+    writeFileSync(join(root, `data/global/award-charts/${slug}.json`), JSON.stringify({ $schema: "x", id: `global/award-charts/${slug}`, initial: { effective: "2026-12-08", state: {}, sources: [] }, events: [] }));
+  }
+  writeFileSync(join(root, "pipelines/charts/targets.json"), targetsJson);
+  return root;
+}
+
+const GOOD_ENTRY = { name: "Aeroplan", pages: [{ url: "https://www.aircanada.com/chart", kind: "official-page", render: false }] };
+const CARD_AND_PROGRAM = [
+  ["card", "us/cards/amex/gold"],
+  ["card", "us/cards/amex/gold"],
+  ["program", "us/programs/amex-mr"],
+];
+
+test("a chart page with an unparseable URL is skipped with a warning", (t) => {
+  const warn = t.mock.method(console, "warn", () => {});
+  const root = chartRoot(JSON.stringify({
+    "global/programs/broken": { name: "Broken", pages: [{ url: "not a url", kind: "official-page", render: false }] },
+    "global/programs/aeroplan": GOOD_ENTRY,
+  }));
+  const targets = watchTargets(root, { render: [] });
+  assert.deepEqual(targets.map((t) => [t.kind, t.id]).slice(0, 3), CARD_AND_PROGRAM);
+  assert.deepEqual(targets.filter((t) => t.kind === "chart").map((t) => t.id), ["global/award-charts/aeroplan"]);
+  assert.equal(warn.mock.callCount(), 1);
+});
+
+test("a malformed targets file leaves card and program targets intact", (t) => {
+  const warn = t.mock.method(console, "warn", () => {});
+  const targets = watchTargets(chartRoot("{ not json"), { render: [] });
+  assert.deepEqual(targets.map((t) => [t.kind, t.id]), CARD_AND_PROGRAM);
+  assert.equal(warn.mock.callCount(), 1);
+});
+
+test("a chart entry without pages is skipped with a warning", (t) => {
+  const warn = t.mock.method(console, "warn", () => {});
+  const root = chartRoot(JSON.stringify({ "global/programs/nopages": { name: "No pages" }, "global/programs/aeroplan": GOOD_ENTRY }));
+  const targets = watchTargets(root, { render: [] });
+  assert.deepEqual(targets.filter((t) => t.kind === "chart").map((t) => t.id), ["global/award-charts/aeroplan"]);
+  assert.equal(warn.mock.callCount(), 1);
+});
