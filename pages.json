@@ -36,15 +36,15 @@
     "checked": "2026-12-07",
     "failing": false,
     "hash": "31e67f25f2ba0efa731146f72dafc432244ce49be424077816966fedbf5e9108",
-    "okStreak": 1,
+    "okStreak": 2,
     "saved": null
   },
   "https://creditcards.chase.com/business-credit-cards/southwest/premier-business": {
     "changed": "2026-12-07",
     "checked": "2026-12-07",
     "failing": false,
-    "hash": "df9b2b57888f1116000927b0b8265eec888a71b2e187e577afb23656e0a72fe3",
-    "okStreak": 1,
+    "hash": "e78d7f76deaab487f61eb9f543e0cf715a160e9f2a48d4c2519e2e111ddbf2b0",
+    "okStreak": 2,
     "saved": "2026-12-07"
   },
   "https://creditcards.chase.com/business-credit-cards/united/united-business-card": {
@@ -172,7 +172,7 @@
     "checked": "2026-12-07",
     "failing": false,
     "hash": "a5114772f19ebe4d438296e5157bd0cd70154102665de0dfe0acde84981eee31",
-    "okStreak": 1,
+    "okStreak": 2,
     "saved": "2026-12-07"
   },
   "https://creditcards.chase.com/travel-credit-cards/southwest/premier": {
@@ -180,15 +180,15 @@
     "checked": "2026-12-07",
     "failing": false,
     "hash": "4f1b0d14087061d68e3f36a296e3a4db2b6e80f549567448a5fba2174d2f877e",
-    "okStreak": 1,
+    "okStreak": 2,
     "saved": "2026-12-07"
   },
   "https://creditcards.chase.com/travel-credit-cards/southwest/priority": {
     "changed": "2026-12-07",
     "checked": "2026-12-07",
     "failing": false,
-    "hash": "c91676385ede97d238bd29a8cf5e74f952d2ff4f89ea1f00af032916a12c88a6",
-    "okStreak": 1,
+    "hash": "62ce0c76315ce8f00eaa9cdfd6028a35ac43f469e1429401e8e7e8c292a688e0",
+    "okStreak": 2,
     "saved": "2026-12-07"
   },
   "https://creditcards.chase.com/travel-credit-cards/united/club-infinite": {
@@ -337,8 +337,8 @@
     "changed": "2026-12-07",
     "checked": "2026-12-07",
     "failing": false,
-    "hash": "0f6b0fa7ebdfdc278f342ac7392974ec411a6ce01af094b9e679364ce63c645c",
-    "okStreak": 1,
+    "hash": "181db8341624378da4c04f8973689dc1670fefb331cf062bdd9aceed8d123c56",
+    "okStreak": 2,
     "saved": "2026-12-07"
   },
   "https://www.americanexpress.com/us/credit-cards/card/delta-skymiles-blue-american-express-card/": {
@@ -394,7 +394,7 @@
     "checked": "2026-12-07",
     "failing": false,
     "hash": "89091f91c2e3ffc8f46c4451d01ffa82f4f45e2fa6791afc55ed4e775962253b",
-    "okStreak": 1,
+    "okStreak": 2,
     "saved": "2026-12-07"
   },
   "https://www.americanexpress.com/us/credit-cards/card/hilton-honors-surpass/": {
@@ -402,7 +402,7 @@
     "checked": "2026-12-07",
     "failing": false,
     "hash": "02e47c7b84980cd9fdc10666756f8702fbd3be4f899d9756ddf6f0b887737948",
-    "okStreak": 1,
+    "okStreak": 2,
     "saved": "2026-12-07"
   },
   "https://www.americanexpress.com/us/credit-cards/card/hilton-honors/": {
@@ -410,7 +410,7 @@
     "checked": "2026-12-07",
     "failing": false,
     "hash": "52c3271331510fd0e6c670c18b201b35ebf6ab1183fe38c537d7a1b94294bb6a",
-    "okStreak": 1,
+    "okStreak": 2,
     "saved": null
   },
   "https://www.americanexpress.com/us/credit-cards/card/marriott-bonvoy-bevy/": {
