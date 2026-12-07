@@ -1,6 +1,7 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join, relative } from "node:path";
 import { replay, type Timeline } from "../../src/replay.js";
+import { isPdfUrl } from "../charts/pdf.js";
 
 export interface WatchTarget {
   kind: "card" | "program" | "chart";
@@ -51,6 +52,10 @@ function chartTargets(root: string, hosts: HostsConfig): WatchTarget[] {
     const file = ["award-charts", "hotel-charts"].map((folder) => `data/global/${folder}/${slug}.json`).find((f) => existsSync(join(root, f)));
     if (!file) continue;
     for (const page of entry.pages.filter((p) => p.kind === "official-page")) {
+      if (isPdfUrl(page.url)) {
+        console.warn(`${program}: ${page.url} is a PDF; the watcher doesn't read PDFs yet`);
+        continue;
+      }
       let host: string;
       try {
         host = new URL(page.url).host;

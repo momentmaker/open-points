@@ -123,3 +123,13 @@ test("a chart entry without pages is skipped with a warning", (t) => {
   assert.deepEqual(targets.filter((t) => t.kind === "chart").map((t) => t.id), ["global/award-charts/aeroplan"]);
   assert.equal(warn.mock.callCount(), 1);
 });
+
+test("an official PDF chart page is skipped with a warning; the entry's HTML page is kept", (t) => {
+  const warn = t.mock.method(console, "warn", () => {});
+  const root = chartRoot(JSON.stringify({
+    "global/programs/aeroplan": { name: "Aeroplan", pages: [{ url: "https://www.aircanada.com/chart.pdf", kind: "official-page", render: false }, GOOD_ENTRY.pages[0]] },
+  }));
+  const charts = watchTargets(root, { render: [] }).filter((t) => t.kind === "chart");
+  assert.deepEqual(charts.map((t) => t.url), ["https://www.aircanada.com/chart"]);
+  assert.deepEqual(warn.mock.calls.map((c) => c.arguments[0]), ["global/programs/aeroplan: https://www.aircanada.com/chart.pdf is a PDF; the watcher doesn't read PDFs yet"]);
+});
