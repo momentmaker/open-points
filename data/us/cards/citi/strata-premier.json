@@ -7,6 +7,258 @@
       "audience": "new",
       "changes": [
         {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 60000,
+                    "program": "us/programs/citi-thankyou",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 400000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 80000,
+                    "program": "us/programs/citi-thankyou",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 400000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": "2021-07-08",
+      "key": "2021-07-offers-public",
+      "note": "From a lead; no primary source confirms it yet.",
+      "sources": [
+        {
+          "accessed": "2026-12-07",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://awardwallet.com/credit-cards/citi-credit-card-offer-history/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 80000,
+                    "program": "us/programs/citi-thankyou",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 400000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 60000,
+                    "program": "us/programs/citi-thankyou",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 400000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": "2022-01-13",
+      "key": "2022-01-offers-public",
+      "note": "From a lead; no primary source confirms it yet.",
+      "sources": [
+        {
+          "accessed": "2026-12-07",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://awardwallet.com/credit-cards/citi-credit-card-offer-history/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 60000,
+                    "program": "us/programs/citi-thankyou",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 400000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 80000,
+                    "program": "us/programs/citi-thankyou",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 400000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": "2022-06-14",
+      "key": "2022-06-offers-public",
+      "note": "From a lead; no primary source confirms it yet.",
+      "sources": [
+        {
+          "accessed": "2026-12-07",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://awardwallet.com/credit-cards/citi-credit-card-offer-history/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 80000,
+                    "program": "us/programs/citi-thankyou",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 400000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 60000,
+                    "program": "us/programs/citi-thankyou",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 400000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": "2023-01-10",
+      "key": "2023-01-offers-public",
+      "note": "From a lead; no primary source confirms it yet.",
+      "sources": [
+        {
+          "accessed": "2026-12-07",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://awardwallet.com/credit-cards/citi-credit-card-offer-history/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
           "op": "add",
           "path": "/earn/car-rentals-portal",
           "to": {
