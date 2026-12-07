@@ -266,9 +266,12 @@ export type HotelQuote =
   | { status: "dynamic"; program: string; floor: number | null; cap: number | null; verified: boolean; sources: Source[] }
   | { status: "unknown"; program: string; reason: "no-chart" | "no-category" | "no-price"; detail: string };
 
+const seasonSlug = (text: string): string => text.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+
 export function hotelPrice(dataset: Dataset, request: { program: string; category: string; season?: string }, opts: { asOf?: string } = {}): HotelQuote {
   const asOf = opts.asOf ?? today();
-  const { program, category, season } = request;
+  const { program, category } = request;
+  const season = request.season === undefined ? undefined : seasonSlug(request.season);
   requireKind(dataset, program, "program", "program");
   const entity = dataset.entities.get(`global/hotel-charts/${slugOf(program)}`);
   const state = entity?.kind === "hotel-chart" ? (stateOf(entity, { asOf }) as HotelChartState | null) : null;

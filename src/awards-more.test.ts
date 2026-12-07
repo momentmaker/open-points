@@ -183,3 +183,8 @@ test("awardPrice and awardOptions throw for a travel date that is not YYYY-MM-DD
   assert.throws(() => awardPrice(datasetWith(), { ...base, date: "2027-03-15T09:00:00Z" }, { asOf: "2026-12-07" }), message);
   assert.throws(() => awardOptions(datasetWith(), { ...request, date: "2027-03-15T09:00:00Z" }, { asOf: "2026-12-07" }), message);
 });
+
+test("hotelPrice matches a season written as the chart page writes it", () => {
+  const quote = hotelPrice(datasetWith(), { program: "global/programs/hotel-points", category: "1", season: "Off-Peak" }, { asOf: "2026-12-07" });
+  assert.equal(points(quote), 3500);
+});
