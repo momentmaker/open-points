@@ -224,7 +224,7 @@ function tidyAirportsInclude(slug: string, zone: ZoneLists, airports: Map<string
   });
 }
 
-function carveOutOwnZones(zoneMap: Map<string, ZoneLists>, airports: Map<string, Airport> | undefined, dropped: string[]): void {
+function carveOutOwnZones(zoneMap: Map<string, ZoneLists>, airports: Map<string, Airport> | undefined, carved: string[]): void {
   for (const [keyA, a] of zoneMap) {
     for (const [keyB, b] of zoneMap) {
       if (keyA === keyB) continue;
@@ -232,19 +232,19 @@ function carveOutOwnZones(zoneMap: Map<string, ZoneLists>, airports: Map<string,
         const country = region.split("-")[0];
         if (!a.countries.includes(country) || b.countries.includes(country) || a.regions.includes(region) || a.regions_exclude.includes(region)) continue;
         a.regions_exclude = upperSorted([...a.regions_exclude, region]);
-        dropped.push(`carved ${region} out of zone ${keyA} (zone ${keyB} lists it)`);
+        carved.push(`Zone ${keyA} now excludes ${region} because zone ${keyB} lists it; confirm the chart prices ${region} from ${keyB}`);
       }
       for (const code of b.airports_include) {
         const airport = airports?.get(code);
-        if (!airport || b.countries.includes(airport.country) || a.airports_include.includes(code) || a.airports_exclude.includes(code) || !inZone(airport, a)) continue;
+        if (!airport || b.countries.includes(airport.country) || a.airports_include.includes(code) || a.airports_exclude.includes(code) || !a.countries.includes(airport.country)) continue;
         a.airports_exclude = upperSorted([...a.airports_exclude, code]);
-        dropped.push(`carved ${code} out of zone ${keyA} (zone ${keyB} lists it)`);
+        carved.push(`Zone ${keyA} now excludes ${code} because zone ${keyB} lists it; confirm the chart prices ${code} from ${keyB}`);
       }
     }
   }
 }
 
-export function toAwardState(x: AwardExtraction, program: string, knownCarriers: Set<string>, airports?: Map<string, Airport>, unfound: UnfoundPrice[] = []): { state: AwardChartState; dropped: string[] } {
+export function toAwardState(x: AwardExtraction, program: string, knownCarriers: Set<string>, airports?: Map<string, Airport>, unfound: UnfoundPrice[] = []): { state: AwardChartState; dropped: string[]; carved: string[] } {
   const dropped: string[] = [];
   const isChart = x.pricing === "chart";
   const zoneMap = new Map<string, NonNullable<AwardChartState["zones"]>[string]>();
@@ -259,7 +259,8 @@ export function toAwardState(x: AwardExtraction, program: string, knownCarriers:
       zoneMap.set(key, zone);
     }
   }
-  carveOutOwnZones(zoneMap, airports, dropped);
+  const carved: string[] = [];
+  carveOutOwnZones(zoneMap, airports, carved);
   if (airports && airports.size > 0) {
     for (const [key, zone] of zoneMap) zone.airports_include = tidyAirportsInclude(key, zone, airports, dropped);
   }
@@ -352,7 +353,7 @@ export function toAwardState(x: AwardExtraction, program: string, knownCarriers:
     dynamic_carriers: dynamicCarriers,
     notes: x.notes,
   };
-  return { state: canonicalAwardState(state), dropped };
+  return { state: canonicalAwardState(state), dropped, carved };
 }
 
 const CATEGORY_NAME = /^[A-Za-z0-9][A-Za-z0-9 .-]*$/;

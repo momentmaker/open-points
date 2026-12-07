@@ -346,12 +346,8 @@ const aadvantage = () => {
 };
 
 test("a region with its own zone is carved out of the country zone and reported", () => {
-  const { state, dropped } = toAwardState(aadvantage(), "global/programs/xa-miles", KNOWN, AIRPORTS);
+  const { state } = toAwardState(aadvantage(), "global/programs/xa-miles", KNOWN, AIRPORTS);
   assert.deepEqual(state.zones?.["us-canada"].regions_exclude, ["US-AK", "US-HI"]);
-  assert.deepEqual(dropped.filter((d) => d.startsWith("carved")), [
-    "carved US-HI out of zone us-canada (zone hawaii lists it)",
-    "carved US-AK out of zone us-canada (zone alaska lists it)",
-  ]);
 });
 
 test("a carved chart passes validation against the airports table", () => {
@@ -364,18 +360,38 @@ test("a carved chart passes validation against the airports table", () => {
 
 test("an airport another zone includes is carved out of the country zone by airport", () => {
   const x = extraction({ zones: [zoneOf({ slug: "mainland", countries: ["US"] }), zoneOf({ slug: "islands", airports_include: ["HNL"] })] });
-  const { state, dropped } = toAwardState(x, "global/programs/xa-miles", KNOWN, AIRPORTS);
+  const { state, carved } = toAwardState(x, "global/programs/xa-miles", KNOWN, AIRPORTS);
   assert.deepEqual(state.zones?.mainland.airports_exclude, ["HNL"]);
-  assert.ok(dropped.includes("carved HNL out of zone mainland (zone islands lists it)"));
+  assert.deepEqual(carved, ["Zone mainland now excludes HNL because zone islands lists it; confirm the chart prices HNL from islands"]);
 });
 
 test("two zones that both list a country are not carved and still fail validation", () => {
   const x = extraction({ zones: [zoneOf({ slug: "east", countries: ["JP"] }), zoneOf({ slug: "west", countries: ["JP"] })] });
   x.tables[0].rows = [{ ...x.tables[0].rows[0], from: "east", to: "west" }];
-  const { state, dropped } = toAwardState(x, "global/programs/xa-miles", KNOWN, AIRPORTS);
+  const { state, carved } = toAwardState(x, "global/programs/xa-miles", KNOWN, AIRPORTS);
   assert.deepEqual(state.zones?.east.regions_exclude, []);
-  assert.deepEqual(dropped.filter((d) => d.startsWith("carved")), []);
+  assert.deepEqual(carved, []);
   const chart = timeline("award-chart", "global/award-charts/xa-miles", state as unknown as Record<string, unknown>);
   const issues = validateWrites(writeData(chartWorld()), new Map([[chart.id, chart as never]]));
   assert.match(issues.map((i) => i.message).join("\n"), /zones "east" and "west" both contain/);
+});
+
+test("an airport is not carved out of a zone defined only by a region", () => {
+  const x = extraction({ zones: [zoneOf({ slug: "hawaii", regions: ["US-HI"] }), zoneOf({ slug: "asia", countries: ["JP"], airports_include: ["HNL"] })] });
+  x.tables[0].rows = [{ ...x.tables[0].rows[0], from: "hawaii", to: "asia" }];
+  const { state, carved } = toAwardState({ ...x, surcharges_by_carrier: [] }, "global/programs/xa-miles", KNOWN, AIRPORTS);
+  assert.deepEqual(state.zones?.hawaii.airports_exclude, []);
+  assert.deepEqual(carved, []);
+  const chart = timeline("award-chart", "global/award-charts/xa-miles", state as unknown as Record<string, unknown>);
+  const issues = validateWrites(writeData(chartWorld()), new Map([[chart.id, chart as never]]));
+  assert.match(issues.map((i) => i.message).join("\n"), /zones "asia" and "hawaii" both contain HNL/);
+});
+
+test("carves are returned as confirm-this notices, not routine dropped lines", () => {
+  const { dropped, carved } = toAwardState(aadvantage(), "global/programs/xa-miles", KNOWN, AIRPORTS);
+  assert.deepEqual(carved, [
+    "Zone us-canada now excludes US-HI because zone hawaii lists it; confirm the chart prices US-HI from hawaii",
+    "Zone us-canada now excludes US-AK because zone alaska lists it; confirm the chart prices US-AK from alaska",
+  ]);
+  assert.deepEqual(dropped.filter((d) => d.startsWith("carved")), []);
 });

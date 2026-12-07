@@ -139,3 +139,11 @@ test("a distance-only table prices partner flights between airports in no zone; 
   if (own.status === "priced") assert.deepEqual(own.zones, { from: "home", to: "asia" });
   assert.equal(ask(dataset, { from: "LHR", to: "HND", carrier: carrier("xa") }).status, "unknown");
 });
+
+test("a chart without zones quotes zones as null from and to for a single flight", () => {
+  const tables = [
+    { carriers: "partners", trip: "one-way", season: null, rows: [{ from: null, to: null, symmetric: true, distance: { min: 0, max: null }, prices: { economy: 10000, premium: null, business: 20000, first: "none" } }] },
+  ];
+  const quote = ask(datasetWith((world) => setChart(world, awardChartState({ zones: null, tables }))));
+  assert.equal(quote.status === "priced" && JSON.stringify(quote.zones), JSON.stringify({ from: null, to: null }));
+});

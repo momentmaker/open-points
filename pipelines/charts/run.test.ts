@@ -50,7 +50,7 @@ test("buildChart refuses a chart whose tables have no rows", async () => {
   );
 });
 
-const awardRun = (output: unknown, over: { existing?: Timeline | null; skipped?: { url: string; reason: string }[] } = {}) =>
+const awardRun = (output: unknown, over: { existing?: Timeline | null; skipped?: { url: string; reason: string }[]; pages?: typeof pages } = {}) =>
   buildChart({ program: "global/programs/aeroplan", programName: "Aeroplan", kind: "award-chart", pages, ask: askReturning(output), knownCarriers: new Set(), existing: null, skipped: [], today: "2026-12-08", ...over });
 
 test("replacing a fixed chart with unknown pricing is the first thing to check", async () => {
@@ -297,4 +297,15 @@ test("a curated zone that overlaps another zone fails validation of the written 
   assert.ok(written);
   const issues = validateWrites(writeData(chartWorld()), new Map([[written.id, written]]));
   assert.match(issues.map((i) => i.message).join("\n"), /zones "asia-1" and "north-america" both contain HNL, JFK, SFO/);
+});
+
+test("a carved zone is listed first under Check these", async () => {
+  const x = extraction({ surcharges_by_carrier: [], zones: [
+    { ...extraction().zones[0], slug: "mainland", countries: ["US"] },
+    { ...extraction().zones[0], slug: "hawaii", countries: [], regions: ["US-HI"] },
+  ] });
+  x.tables[0].rows = [{ ...x.tables[0].rows[0], from: "mainland", to: "hawaii" }];
+  const withUs = [{ ...pages[0], text: `${pages[0].text} United States` }];
+  const { markdown } = await awardRun(x, { pages: withUs });
+  assert.match(markdown, /### Check these\n\n(- .*\n)*- Zone mainland now excludes US-HI because zone hawaii lists it; confirm the chart prices US-HI from hawaii\n/);
 });

@@ -237,6 +237,35 @@ test("overlapping distance-only bands fail", () => {
   assert.match(messagesFor(withChart(awardChartState({ tables }))), /same distances/);
 });
 
+test("a zone table and a distance-only table for the same carriers fail", () => {
+  const clash = /tables\[(\d)\] and tables\[(\d)\] price the same carriers by zone and by distance; keep one/;
+  const partners = chartRows();
+  partners.push({ ...distanceOnlyTable(), carriers: "all" });
+  assert.match(messagesFor(withChart(awardChartState({ tables: partners }))), clash);
+  const own = chartRows();
+  own.splice(0, 1);
+  own.push({ ...distanceOnlyTable(), carriers: "all" });
+  assert.match(messagesFor(withChart(awardChartState({ tables: own }))), clash);
+  const listed = chartRows();
+  listed.push({ ...distanceOnlyTable(), carriers: { carriers: ["global/carriers/xb"] } });
+  assert.match(messagesFor(withChart(awardChartState({ tables: listed }))), clash);
+});
+
+test("a partners distance-only table beside an own zone table is valid", () => {
+  const tables = chartRows();
+  tables.splice(0, 1);
+  tables.push({ ...distanceOnlyTable(), carriers: "partners" });
+  assert.equal(messagesFor(withChart(awardChartState({ tables }))), "");
+});
+
+test("a null/null row with no band is not reported as a mix", () => {
+  const tables = chartRows();
+  tables[0].rows = [distanceOnlyTable().rows[0], { ...distanceOnlyTable().rows[1], distance: null }];
+  const messages = messagesFor(withChart(awardChartState({ tables })));
+  assert.match(messages, /names zone "null"/);
+  assert.doesNotMatch(messages, /mixes/);
+});
+
 test("an airport in two zones of one chart fails, naming the zones and the airport", () => {
   const state = awardChartState();
   (state.zones as any).home.regions_exclude = [];

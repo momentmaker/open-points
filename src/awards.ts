@@ -141,7 +141,7 @@ function priceTable(state: AwardChartState, table: Table, legs: (readonly [Airpo
     if (price === null) return { kind: "unknown", reason: "no-price", detail: `the ${cabin} price for ${label} is unknown` };
     total += price;
     nearEdge ||= nearBandEdge(row.distance, distance);
-    zones = legs.length === 1 && !distanceOnly ? { from: zoneFrom, to: zoneTo } : null;
+    zones = legs.length === 1 ? { from: zoneFrom, to: zoneTo } : null;
   }
   return { kind: "priced", points: total, zones, nearEdge };
 }
