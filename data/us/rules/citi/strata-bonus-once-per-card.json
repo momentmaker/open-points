@@ -1,0 +1,55 @@
+{
+  "$schema": "https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0/schema/v0/rule.schema.json",
+  "id": "us/rules/citi/strata-bonus-once-per-card",
+  "events": [],
+  "initial": {
+    "effective": "2026-12-06",
+    "sources": [
+      {
+        "accessed": "2026-12-06",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "New account bonus offer is not available if you currently have or previously had a Citi Strata® or a Citi Strata Student account.",
+        "type": "primary",
+        "url": "https://www.citi.com/credit-cards/citi-strata-credit-card"
+      },
+      {
+        "accessed": "2026-12-06",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "New account bonus offer is not available if you currently have or previously had a Citi Strata Elite® account.",
+        "type": "primary",
+        "url": "https://www.citi.com/credit-cards/citi-strata-elite-credit-card"
+      },
+      {
+        "accessed": "2026-12-06",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "New account bonus offer is not available if you currently have or previously had a Citi Strata Premier®",
+        "type": "primary",
+        "url": "https://www.citi.com/credit-cards/citi-strata-premier-credit-card"
+      }
+    ],
+    "state": {
+      "applies_to": {
+        "cards": [
+          "us/cards/citi/strata",
+          "us/cards/citi/strata-elite",
+          "us/cards/citi/strata-premier"
+        ]
+      },
+      "effect": "no-bonus",
+      "issuer": "us/issuers/citi",
+      "params": {
+        "lookback": "lifetime",
+        "on": "this-card",
+        "trigger": "held"
+      },
+      "status": "active",
+      "summary": {
+        "en": "No new account bonus if you currently have or previously had that Citi Strata card."
+      },
+      "type": "bonus-lookback"
+    }
+  }
+}

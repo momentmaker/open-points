@@ -1,0 +1,57 @@
+{
+  "$schema": "https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0/schema/v0/rule.schema.json",
+  "id": "us/rules/wells-fargo/personal-bonus-48-months-same-card",
+  "events": [],
+  "initial": {
+    "effective": "2026-12-06",
+    "sources": [
+      {
+        "accessed": "2026-12-06",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "if you have the card product you are applying for or opened one within the last 48 months",
+        "type": "primary",
+        "url": "https://creditcards.wellsfargo.com/active-cash-credit-card/"
+      },
+      {
+        "accessed": "2026-12-06",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "if you have the card product you are applying for or opened one within the last 48 months",
+        "type": "primary",
+        "url": "https://creditcards.wellsfargo.com/autograph-visa-credit-card/"
+      },
+      {
+        "accessed": "2026-12-06",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "if you have the card product you are applying for or opened one within the last 48 months",
+        "type": "primary",
+        "url": "https://creditcards.wellsfargo.com/autograph-journey-visa-credit-card/"
+      }
+    ],
+    "state": {
+      "applies_to": {
+        "cards": [
+          "us/cards/wells-fargo/active-cash",
+          "us/cards/wells-fargo/autograph",
+          "us/cards/wells-fargo/autograph-journey"
+        ]
+      },
+      "effect": "no-bonus",
+      "issuer": "us/issuers/wells-fargo",
+      "params": {
+        "lookback": {
+          "months": 48
+        },
+        "on": "this-card",
+        "trigger": "opened"
+      },
+      "status": "active",
+      "summary": {
+        "en": "You may not get the bonus if you have the card or opened it within the last 48 months, even if closed."
+      },
+      "type": "bonus-lookback"
+    }
+  }
+}
