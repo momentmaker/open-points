@@ -890,6 +890,14 @@
         "quote": "2 miles per dollar on every purchase",
         "type": "primary",
         "url": "http://www.capitalone.com:80/credit-cards/venture-rewards/"
+      },
+      {
+        "accessed": "2026-12-07",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "Purchase rate 19.74% - 28.74% variable APR",
+        "type": "primary",
+        "url": "https://www.capitalone.com/credit-cards/venture/"
       }
     ],
     "state": {
@@ -902,7 +910,7 @@
       },
       "benefits": null,
       "business": "none",
-      "card_type": null,
+      "card_type": "credit",
       "credits": null,
       "earn": {
         "other": {
