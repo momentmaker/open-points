@@ -334,3 +334,36 @@ test("a season still running today is not flagged", async () => {
   const { markdown } = await awardRun(seasonal("2026-12-08"));
   assert.doesNotMatch(markdown, /before today/);
 });
+
+const seaPage = [{ ...pages[0], text: `${pages[0].text} Thailand Vietnam Singapore Malaysia Germany France Spain` }];
+const seaRun = (first: string[], secondSlug: string, second: string[]) => {
+  const base = extraction();
+  const rowTo = (to: string) => ({ ...base.tables[0], rows: [{ ...base.tables[0].rows[0], from: "North America", to }] });
+  const na = zone("North America", ["US", "CA"]);
+  return buildChart({
+    program: "global/programs/aeroplan", programName: "Aeroplan", kind: "award-chart", pages: seaPage,
+    ask: askSequence([extraction({ zones: [na, zone("southeast-asia", first)], tables: [rowTo("southeast-asia")] }), extraction({ zones: [na, zone(secondSlug, second)], tables: [rowTo(secondSlug)] })]),
+    knownCarriers: new Set(), existing: null, skipped: [], today: "2026-12-08", runs: 2,
+  });
+};
+
+test("a run 2 zone with another name and the same members is matched to the run 1 zone", async () => {
+  const { timeline: written, markdown } = await seaRun(["TH", "VN", "SG"], "sudeste-asiatico", ["TH", "VN", "SG", "MY"]);
+  assert.deepEqual(zonesOf(written)["southeast-asia"].countries, ["MY", "SG", "TH", "VN"]);
+  assert.equal(zonesOf(written)["sudeste-asiatico"], undefined);
+  assert.match(markdown, /- run 2 zone sudeste-asiatico matched run 1 zone southeast-asia\n/);
+  assert.doesNotMatch(markdown, /not added/);
+  assert.doesNotMatch(markdown, /disagree/);
+});
+
+test("a run 2 zone overlapping a run 1 zone by less than half stays unmatched", async () => {
+  const { timeline: written, markdown } = await seaRun(["TH", "VN", "SG"], "other", ["TH", "DE", "FR", "ES"]);
+  assert.deepEqual(zonesOf(written)["southeast-asia"].countries, ["SG", "TH", "VN"]);
+  assert.match(markdown, /- run 2 also found zone other; not added/);
+  assert.doesNotMatch(markdown, /matched run 1 zone/);
+});
+
+test("a run 1 zone already matched by slug is not taken by another run 2 zone", async () => {
+  const { markdown } = await seaRun(["TH", "VN", "SG"], "southeast-asia", ["TH", "VN", "SG"]);
+  assert.doesNotMatch(markdown, /matched run 1 zone|not added|disagree/);
+});

@@ -69,6 +69,57 @@ function disagreementNotice(diffs: string[]): string[] {
 export const compareAwardRuns = (first: AwardChartState, second: AwardChartState): string[] => disagreementNotice(differences(awardCells(first), awardCells(second)));
 export const compareHotelRuns = (first: HotelChartState, second: HotelChartState): string[] => disagreementNotice(differences(hotelCells(first), hotelCells(second)));
 
+const MATCH_THRESHOLD = 0.5;
+
+const memberSet = (zone: AwardExtraction["zones"][number]): Set<string> =>
+  new Set([...zone.countries, ...zone.regions, ...zone.airports_include].map((code) => code.trim().toUpperCase()));
+
+function jaccard(a: Set<string>, b: Set<string>): number {
+  const shared = [...a].filter((code) => b.has(code)).length;
+  const total = new Set([...a, ...b]).size;
+  return total === 0 ? 0 : shared / total;
+}
+
+export function alignZones(first: AwardExtraction, second: AwardExtraction): { aligned: AwardExtraction; notices: string[] } {
+  const firstZones = new Map(first.zones.map((z) => [slugify(z.slug), z]));
+  const claimed = new Set<string>();
+  const mapping = new Map<string, string>();
+  for (const zone of second.zones) {
+    const key = slugify(zone.slug);
+    if (firstZones.has(key) && !claimed.has(key)) {
+      claimed.add(key);
+      mapping.set(key, key);
+    }
+  }
+  for (const zone of second.zones) {
+    const key = slugify(zone.slug);
+    if (mapping.has(key)) continue;
+    const members = memberSet(zone);
+    let best: { slug: string; score: number } | null = null;
+    for (const [slug, candidate] of firstZones) {
+      if (claimed.has(slug)) continue;
+      const score = jaccard(members, memberSet(candidate));
+      if (score >= MATCH_THRESHOLD && (best === null || score > best.score)) best = { slug, score };
+    }
+    if (best) {
+      claimed.add(best.slug);
+      mapping.set(key, best.slug);
+    }
+  }
+  const renamed = [...mapping].filter(([from, to]) => from !== to);
+  if (renamed.length === 0) return { aligned: second, notices: [] };
+  const rename = (name: string | null): string | null => (name === null ? null : (mapping.get(slugify(name)) ?? name));
+  const aligned = structuredClone(second);
+  for (const zone of aligned.zones) zone.slug = mapping.get(slugify(zone.slug)) ?? zone.slug;
+  for (const table of aligned.tables) {
+    for (const row of table.rows) {
+      row.from = rename(row.from);
+      row.to = rename(row.to);
+    }
+  }
+  return { aligned, notices: renamed.map(([from, to]) => `run 2 zone ${from} matched run 1 zone ${to}`) };
+}
+
 export function unionZones(first: AwardExtraction, second: AwardExtraction, replaced: Set<string> = new Set()): { extraction: AwardExtraction; notices: string[] } {
   const extraction = structuredClone(first);
   const notices: string[] = [];

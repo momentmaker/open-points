@@ -3,7 +3,7 @@ import type { Airport } from "../../src/geo.js";
 import { isValidFullDate } from "../../src/dates.js";
 import { replay, type Timeline } from "../../src/replay.js";
 import type { StructuredAsk } from "./ask.js";
-import { compareAwardRuns, compareHotelRuns, MEMBER_LISTS, unionZones } from "./compare.js";
+import { alignZones, compareAwardRuns, compareHotelRuns, MEMBER_LISTS, unionZones } from "./compare.js";
 import { chartSources, checkAwardPrices, checkDisagreements, checkHotelPrices, checkZones, type UnfoundPrice } from "./check.js";
 import { extractAward, extractHotel, toAwardState, toHotelState, type AwardExtraction, type ReadPage } from "./extract.js";
 import type { CuratedZone } from "./sources.js";
@@ -90,10 +90,11 @@ export async function buildChart(input: {
       const raw2 = await extractAward(input.ask, input.programName, input.today, input.pages);
       const priced2 = checkAwardPrices(raw2, texts);
       const zoned2 = checkZones(priced2.extraction, texts);
-      const union = unionZones(firstZoned.extraction, zoned2.extraction, new Set(Object.keys(input.curatedZones ?? {})));
+      const { aligned, notices: alignNotices } = alignZones(firstZoned.extraction, zoned2.extraction);
+      const union = unionZones(firstZoned.extraction, aligned, new Set(Object.keys(input.curatedZones ?? {})));
       zoned = { ...firstZoned, extraction: union.extraction };
-      const state2 = convert(zoned2.extraction, priced2.unfound).state;
-      runNotices = [...union.notices, ...compareAwardRuns(convert(firstZoned.extraction, priced.unfound).state, state2)];
+      const state2 = convert(aligned, priced2.unfound).state;
+      runNotices = [...alignNotices, ...union.notices, ...compareAwardRuns(convert(firstZoned.extraction, priced.unfound).state, state2)];
       dynamicFromRun2 = state2.dynamic_carriers;
     }
     const converted = convert(zoned.extraction, priced.unfound);
