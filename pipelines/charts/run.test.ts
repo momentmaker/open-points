@@ -74,6 +74,16 @@ test("a page announcing a future chart is flagged to rerun from that date", asyn
   assert.match(markdown, /- A page announces a new chart from 2027-03-01; rerun on or after that date/);
 });
 
+test("an announced chart date that is not a full date is ignored", async () => {
+  const { markdown } = await awardRun(extraction({ effective_future: "soon" }));
+  assert.doesNotMatch(markdown, /announces a new chart/);
+});
+
+test("an announced chart date that is not after today is ignored", async () => {
+  const { markdown } = await awardRun(extraction({ effective_future: "2020-01-01" }));
+  assert.doesNotMatch(markdown, /announces a new chart/);
+});
+
 test("a hotel page announcing a future chart is flagged too", async () => {
   const hotel = { pricing: "chart", categories: [{ category: "1", prices: [{ season: "Standard", points: 35000 }], page: 0 }], dynamic_floor: null, dynamic_cap: null, notes: { free_night: null, other: null }, effective: null, effective_future: "2027-03-01", quotes: [] };
   const { markdown } = await buildChart({ program: "global/programs/hotel-points", programName: "Hotel Points", kind: "hotel-chart", pages, ask: askReturning(hotel), knownCarriers: new Set(), existing: null, skipped: [], today: "2026-12-08" });

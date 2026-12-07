@@ -123,8 +123,8 @@ export function slugify(text: string): string {
 const upperSorted = (codes: string[]): string[] => [...new Set(codes.map((c) => c.trim().toUpperCase()))].sort();
 const carrierId = (code: string): string => `global/carriers/${code.trim().toLowerCase()}`;
 
-export function chartMessage(programName: string, pages: ReadPage[]): string {
-  return [`Program: ${programName}`, "", ...pages.flatMap((p, i) => [`<page number="${i}" kind="${p.kind}" url="${p.url}">`, p.text, "</page>", ""])].join("\n");
+export function chartMessage(programName: string, today: string, pages: ReadPage[]): string {
+  return [`Program: ${programName}`, `Today: ${today}`, "", ...pages.flatMap((p, i) => [`<page number="${i}" kind="${p.kind}" url="${p.url}">`, p.text, "</page>", ""])].join("\n");
 }
 
 const tableKey = (t: Table): string => JSON.stringify([t.carriers, t.trip, t.season]);
@@ -276,10 +276,10 @@ export function toHotelState(x: HotelExtraction, program: string): { state: Hote
   };
 }
 
-export function extractAward(ask: StructuredAsk, programName: string, pages: ReadPage[]): Promise<AwardExtraction> {
-  return ask.ask({ system: AWARD_SYSTEM_PROMPT, user: chartMessage(programName, pages), schema: awardExtractionSchema, where: `award chart for ${programName}` });
+export function extractAward(ask: StructuredAsk, programName: string, today: string, pages: ReadPage[]): Promise<AwardExtraction> {
+  return ask.ask({ system: AWARD_SYSTEM_PROMPT, user: chartMessage(programName, today, pages), schema: awardExtractionSchema, where: `award chart for ${programName}` });
 }
 
-export function extractHotel(ask: StructuredAsk, programName: string, pages: ReadPage[]): Promise<HotelExtraction> {
-  return ask.ask({ system: HOTEL_SYSTEM_PROMPT, user: chartMessage(programName, pages), schema: hotelExtractionSchema, where: `hotel chart for ${programName}` });
+export function extractHotel(ask: StructuredAsk, programName: string, today: string, pages: ReadPage[]): Promise<HotelExtraction> {
+  return ask.ask({ system: HOTEL_SYSTEM_PROMPT, user: chartMessage(programName, today, pages), schema: hotelExtractionSchema, where: `hotel chart for ${programName}` });
 }

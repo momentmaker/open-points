@@ -77,9 +77,14 @@ test("a hotel extraction becomes a valid hotel chart", () => {
 });
 
 test("chartMessage numbers the pages and labels their kind", () => {
-  const message = chartMessage("Aeroplan", [{ url: "https://a.example/chart", kind: "official-page", render: false, text: "Business 75,000" }]);
+  const message = chartMessage("Aeroplan", "2026-12-08", [{ url: "https://a.example/chart", kind: "official-page", render: false, text: "Business 75,000" }]);
   assert.match(message, /^Program: Aeroplan/);
   assert.match(message, /<page number="0" kind="official-page" url="https:\/\/a.example\/chart">\nBusiness 75,000\n<\/page>/);
+});
+
+test("chartMessage tells the model today's date right after the program", () => {
+  const message = chartMessage("Aeroplan", "2026-12-08", []);
+  assert.match(message, /^Program: Aeroplan\nToday: 2026-12-08\n/);
 });
 
 test("a table with no rows is dropped and reported", () => {
