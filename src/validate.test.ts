@@ -170,6 +170,11 @@ test("carrier ids in tables and surcharges must exist", () => {
   assert.match(messagesFor(withChart(awardChartState({ surcharges: { default: null, by_carrier: { "global/carriers/zz": { level: "high", typical_usd: null } } } }))), /no such carrier/);
 });
 
+test("dynamic carrier ids must exist", () => {
+  assert.match(messagesFor(withChart(awardChartState({ dynamic_carriers: ["global/carriers/zz"] }))), /dynamic_carriers\[0\] → "global\/carriers\/zz": no such carrier/);
+  assert.equal(messagesFor(withChart(awardChartState({ dynamic_carriers: ["global/carriers/xb"] }))), "");
+});
+
 test("rows must name zones the chart defines, and seasons it lists", () => {
   const tables = chartRows();
   tables[0].rows[2].to = "europe";

@@ -112,6 +112,42 @@ test("awardOptions lists bookable programs: priced by points, then dynamic, then
   ]);
 });
 
+test("a carrier listed as dynamic in a chart is dynamic, the operator included, while others stay priced", () => {
+  const dataset = datasetWith((w) => setChart(w, awardChartState({ dynamic_carriers: [carrier("xb"), carrier("xa")] })));
+  const ask = (c: string) => awardPrice(dataset, { ...base, carrier: carrier(c) }, { asOf: "2026-12-07" });
+  const partner = ask("xb");
+  assert.equal(partner.status, "dynamic");
+  assert.deepEqual(partner.status === "dynamic" && [partner.floor, partner.cap, partner.verified], [null, null, true]);
+  assert.equal(partner.status === "dynamic" && partner.sources.length > 0, true);
+  assert.equal(ask("xa").status, "dynamic");
+  const unlisted = awardPrice(datasetWith((w) => setChart(w, awardChartState({ dynamic_carriers: [carrier("xa")] }))), base, { asOf: "2026-12-07" });
+  assert.equal(unlisted.status, "priced");
+});
+
+test("a dynamic carrier still has to be bookable", () => {
+  const dataset = datasetWith((w) => {
+    w["global/carriers/xd"] = timeline("carrier", "global/carriers/xd", carrierState("XD"));
+    setChart(w, awardChartState({ dynamic_carriers: [carrier("xd")] }));
+  });
+  const quote = awardPrice(dataset, { ...base, carrier: carrier("xd") }, { asOf: "2026-12-07" });
+  assert.equal(quote.status, "not-bookable");
+});
+
+test("awardOptions sorts a chart's dynamic-carrier quote with the other dynamic ones", () => {
+  const dataset = datasetWith((w) => {
+    w["global/programs/xb-plus"] = timeline("program", "global/programs/xb-plus", airlineProgramState("global/carriers/xa"));
+    w["global/award-charts/xb-plus"] = timeline("award-chart", "global/award-charts/xb-plus", awardChartState({ program: "global/programs/xb-plus", dynamic_carriers: [carrier("xb")] }));
+    w["global/programs/xb-lite"] = timeline("program", "global/programs/xb-lite", airlineProgramState("global/carriers/xb"));
+  });
+  const { program: _drop, ...request } = base;
+  const quotes = awardOptions(dataset, request, { asOf: "2026-12-07" });
+  assert.deepEqual(quotes.map((q) => [q.program, q.status]), [
+    [XA, "priced"],
+    ["global/programs/xb-plus", "dynamic"],
+    ["global/programs/xb-lite", "unknown"],
+  ]);
+});
+
 test("awardOptions is empty for a carrier no program can book", () => {
   const dataset = datasetWith((w) => {
     w["global/carriers/xd"] = timeline("carrier", "global/carriers/xd", carrierState("XD"));

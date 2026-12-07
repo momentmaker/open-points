@@ -70,6 +70,7 @@ A normal timeline (`initial` plus `events`, parent spec §4.2). The id's slug eq
   "seasons": null,
   "surcharges": { "default": "low", "by_carrier": { "global/carriers/lh": { "level": "high", "typical_usd": 450 } } },
   "dynamic": null,
+  "dynamic_carriers": [],
   "notes": { "stopovers": "One stopover for 5,000 points on one-way awards", "open_jaw": null, "mixed_cabin": null }
 }
 ```
@@ -92,6 +93,7 @@ A normal timeline (`initial` plus `events`, parent spec §4.2). The id's slug eq
 | `seasons` | `null`, or season key → list of `{ start, end }` date ranges |
 | `surcharges` | `default` level (`none`, `low`, `high` or `null`) and per-carrier overrides with an optional `typical_usd` |
 | `dynamic` | For `pricing: "dynamic"`: `{ floor, cap }`, each `null` or a per-cabin price object. Otherwise `null` |
+| `dynamic_carriers` | Required in every pricing mode; carrier ids a `chart` program prices dynamically rather than from its tables (Aeroplan's own flights and Select Partners). `[]` when there are none, and for `dynamic` and `unknown` charts |
 | `notes` | Short text for rules that aren't computed: `stopovers`, `open_jaw`, `mixed_cabin`. Each may be `null` |
 
 Rows within one table must not overlap: for a given zone pair (in either direction for symmetric rows), distance bands may not intersect.
@@ -176,7 +178,7 @@ awardPrice(dataset, {
 Steps:
 1. No chart, or `pricing: "unknown"` → `unknown` (`no-chart`).
 2. The carrier must be bookable by the program: the program's operator, or allowed by its `bookable` field (alliance default, `include`, `exclude`). If not → `not-bookable` (`carrier`).
-3. `pricing: "dynamic"` → `dynamic` with the floor and cap for the cabin.
+3. `pricing: "dynamic"` → `dynamic` with the floor and cap for the cabin. With `pricing: "chart"`, a carrier listed in `dynamic_carriers` (the operator included) → `dynamic` with `floor` and `cap` `null`.
 4. Pick the tables whose `carriers` match (`own` for the operator, `partners` otherwise, or an explicit list). With seasons: if `date` falls in a season, use that season's table; if `date` is given and falls in none, use the `season: null` table; if no `date`, quote every matching season's table and return a `{ min, max }` range.
 5. `distance_basis: "trip"`: resolve the zones of `from` and `to`, compute the trip distance, and find the row. `segment`: price each leg (`from` → `via`… → `to`) the same way and add the prices.
 6. A `"none"` price → `not-bookable` (`cabin`). A `null` price or no row → `unknown` (`no-price` / `no-row`).
@@ -212,12 +214,14 @@ type AwardQuote =
 
 1. **Sources.** `pipelines/charts/targets.json` lists, per program, the official chart URLs and known blog guides. With no official URL, a session web search finds blog and forum sources, as the partners pipeline does.
 2. **Text.** Pages are read with the existing fetcher and renderer. PDFs are read with `pdfjs-dist` (new dependency).
-3. **Extraction.** Opus extracts the chart state (§3.1 or §4) from the text against a zod schema.
+3. **Extraction.** Opus extracts the chart state (§3.1 or §4) from the text against a zod schema, twice with the same pages and prompt. Each run goes through the checks below on its own. The written state is run 1's, except that each zone present in both runs gets the sorted union of both runs' checked membership lists (in the accuracy runs zone members were sometimes dropped while prices were stable). A zone only in run 2 is reported, not added. The runs' tables, seasons, one-way rule, distance basis, dynamic carriers and pricing are compared; any difference is listed under "Check these" (up to 10 cells) and the chart keeps run 1's values.
 4. **Checks**, before anything is written:
    - each source's quote is found on its page (existing quote check);
    - **price check:** each extracted price appears in its source's text in some form (`75,000`, `75000`, `75k`, `75K`). Prices not found become `null` and are listed in the PR;
    - **zone check:** each country placed in a zone is named in the source text (by English name or common alias). Unnamed ones are removed and listed;
    - **cross-check:** when official and blog sources both give a cell, they must agree; disagreements are listed and the official value is kept.
+
+   Curated zones: when a program's page names zones only as continents, a maintainer records the zone's members in `targets.json` (`zones.<slug>` with the membership lists, a required `source` URL and an optional `note`). After the checks, a curated zone replaces the extracted zone of the same slug, skips the zone check and is listed under "Check these" with its source. A curated slug the extraction didn't produce is reported and ignored. Overlaps with other zones still fail validation before any write.
 5. **PR.** The record is written (a new file, or an event dated when the source says the chart took effect, else today) and a PR is opened. Its body renders each table as markdown for side-by-side review with the source.
 
 A program the pipeline finds no fixed prices for gets `pricing: "dynamic"` (with a quoted source saying so where one exists) or `unknown`.
@@ -283,3 +287,9 @@ Official chart URLs join the watcher's weekly page list. A changed official page
 - The watcher skips official chart pages that are PDFs, with a warning; it doesn't read PDFs yet.
 - A rerun that replaces a fixed chart (`pricing: "chart"`) with dynamic or unknown pricing is not refused; the PR's "Check these" list opens with it, and also lists each source page that could not be read, with the reason.
 - Extraction returns the chart in force today; a page announcing a future chart sets `effective_future`, and the PR's "Check these" list asks for a rerun from that date. A stated effective date after today is dated today and flagged there too.
+- A chart can name carriers it prices dynamically: `dynamic_carriers` (required, `[]` when none). `awardPrice` returns `dynamic` for them, with no floor or cap, before it looks at any table, the program's own airline included.
+- The pipeline extracts twice (`runs: 2` in `npm run charts` and the eval) and unions zone members, because the accuracy gate showed zone members dropped in some single runs while prices were stable. Other disagreements between the runs are flagged in the PR; the chart keeps run 1's values, never a mix of prices.
+- A rerun whose chart no longer lists a carrier the existing chart priced dynamically adds a "Check these" line naming it.
+- A `targets.json` entry may carry curated `zones` (membership lists, required `source` URL, optional `note`); `loadTargets` throws naming the program and zone when one is malformed. The union also lists, per zone, the codes run 2 added, and the "no longer priced dynamically" line appears only when the new chart is priced from the table.
+- A curated zone in `targets.json` is strict: an unknown key (a misspelled `airport_exclude`) makes `loadTargets` throw naming the program, zone and key, and zone keys must be slugs. Curated airport codes missing from the airports table are listed under "Check these".
+- A carrier only run 2 marks as dynamic is written as dynamic (the written `dynamic_carriers` is the sorted union of both runs') and flagged, so a disagreement fails toward dynamic, never toward a table price.

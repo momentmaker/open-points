@@ -259,6 +259,8 @@ test("award charts validate in each pricing mode", () => {
     awardChartState(),
     awardChartState({ ...NO_TABLES, pricing: "dynamic", dynamic: { floor: { economy: 5000, premium: null, business: 20000, first: null }, cap: null } }),
     awardChartState({ ...NO_TABLES, pricing: "unknown", one_way: null }),
+    awardChartState({ dynamic_carriers: ["global/carriers/xb", "global/carriers/xa"] }),
+    awardChartState({ ...NO_TABLES, pricing: "dynamic", dynamic: { floor: null, cap: null }, dynamic_carriers: [] }),
     awardChartState({ seasons: { peak: [{ start: "2027-03-14", end: "2027-04-06" }] } }),
     awardChartState({ zones: null, tables: [{ carriers: { carriers: ["global/carriers/xb"] }, trip: "round-trip", season: null, rows: [{ from: null, to: null, symmetric: true, distance: { min: 0, max: 650 }, prices: { economy: 7500, premium: null, business: 15000, first: null } }] }], distance_basis: "segment" }),
   ];
@@ -271,6 +273,11 @@ test("award charts reject tables outside chart pricing, bad prices and bad codes
   invalid(awardChartState({ pricing: "dynamic" }));
   invalid(awardChartState({ ...NO_TABLES, pricing: "unknown", dynamic: { floor: null, cap: null } }));
   invalid(awardChartState({ distance_basis: null }));
+  invalid(awardChartState({ dynamic_carriers: ["UA"] }));
+  invalid(awardChartState({ dynamic_carriers: ["global/carriers/xb", "global/carriers/xb"] }));
+  const missing: Record<string, unknown> = awardChartState();
+  delete missing.dynamic_carriers;
+  invalid(missing);
   const negative = awardChartState();
   (negative.tables as any)[0].rows[0].prices.business = -5;
   invalid(negative);

@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { mkdtempSync, readFileSync } from "node:fs";
+import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import type { AskRequest, StructuredAsk } from "./ask.js";
@@ -61,4 +61,31 @@ test("bad arguments print the usage", () => {
   assert.throws(() => parseChartArgs(["--via", "web", "global/programs/aeroplan"]), /Usage/);
   assert.throws(() => parseChartArgs(["global/programs/aeroplan", "--via"]), /Usage/);
   assert.throws(() => parseChartArgs([]), /Usage/);
+});
+
+const targetsWith = (zones: unknown) => {
+  const file = join(mkdtempSync(join(tmpdir(), "targets-")), "targets.json");
+  writeFileSync(file, JSON.stringify({ "global/programs/a": { name: "A", pages: [], zones } }));
+  return file;
+};
+
+test("a curated zone loads with missing lists defaulted to empty", () => {
+  const loaded = loadTargets(targetsWith({ europe: { countries: ["DE", "FR"], source: "https://a.example/zones", note: null } }));
+  assert.deepEqual(loaded["global/programs/a"].zones?.europe, { countries: ["DE", "FR"], regions: [], regions_exclude: [], airports_include: [], airports_exclude: [], source: "https://a.example/zones", note: null });
+});
+
+test("a curated zone without a source throws naming the program and zone", () => {
+  assert.throws(() => loadTargets(targetsWith({ europe: { countries: ["DE"] } })), /global\/programs\/a.*europe.*source/);
+});
+
+test("a curated zone with a non-list member field throws naming the program and zone", () => {
+  assert.throws(() => loadTargets(targetsWith({ europe: { countries: "DE", source: "https://a.example/zones" } })), /global\/programs\/a.*europe/);
+});
+
+test("a curated zone with an unknown key throws naming the program, zone and key", () => {
+  assert.throws(() => loadTargets(targetsWith({ europe: { countries: ["JP"], airport_exclude: ["NRT"], source: "https://a.example/zones" } })), /global\/programs\/a.*europe.*airport_exclude/);
+});
+
+test("a curated zone key that is not a slug throws naming the program and key", () => {
+  assert.throws(() => loadTargets(targetsWith({ "Asia 1": { countries: ["JP"], source: "https://a.example/zones" } })), /global\/programs\/a.*"Asia 1"/);
 });

@@ -25,6 +25,7 @@ export function extraction(over: Partial<AwardExtraction> = {}): AwardExtraction
     surcharges_by_carrier: [{ carrier_code: "LH", level: "high", typical_usd: 450 }, { carrier_code: "ZZ", level: "high", typical_usd: null }],
     dynamic_floor: null,
     dynamic_cap: null,
+    dynamic_carrier_codes: [],
     notes: { stopovers: "5,000 points", open_jaw: null, mixed_cabin: null },
     effective: null,
     effective_future: null,
