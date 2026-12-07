@@ -1,0 +1,60 @@
+{
+  "$schema": "https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0/schema/v0/rule.schema.json",
+  "id": "us/rules/capital-one/venture-bonus-48-months-venture-x",
+  "events": [],
+  "initial": {
+    "effective": "2026-12-06",
+    "sources": [
+      {
+        "accessed": "2026-12-06",
+        "archive_url": null,
+        "kind": "blog",
+        "quote": null,
+        "type": "secondary",
+        "url": "https://upgradedpoints.com/credit-cards/reviews/capital-one-venture-x/welcome-offer-eligibility-changes/"
+      },
+      {
+        "accessed": "2026-12-06",
+        "archive_url": null,
+        "kind": "blog",
+        "quote": null,
+        "type": "secondary",
+        "url": "https://www.thepointsguy.com/credit-cards/capital-one-venture-cards-new-eligibility-rules/"
+      },
+      {
+        "accessed": "2026-12-06",
+        "archive_url": null,
+        "kind": "blog",
+        "quote": null,
+        "type": "secondary",
+        "url": "https://frequentmiler.com/complete-guide-to-credit-card-application-rules-by-bank/"
+      }
+    ],
+    "state": {
+      "applies_to": {
+        "cards": [
+          "us/cards/capital-one/venture"
+        ]
+      },
+      "effect": "no-bonus",
+      "issuer": "us/issuers/capital-one",
+      "params": {
+        "lookback": {
+          "months": 48
+        },
+        "on": {
+          "cards": [
+            "us/cards/capital-one/venture",
+            "us/cards/capital-one/venture-x"
+          ]
+        },
+        "trigger": "bonus-received"
+      },
+      "status": "active",
+      "summary": {
+        "en": "No Venture bonus if you received a Venture or Venture X new cardmember bonus in the past 48 months."
+      },
+      "type": "bonus-lookback"
+    }
+  }
+}

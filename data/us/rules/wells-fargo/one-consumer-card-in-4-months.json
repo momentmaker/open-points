@@ -1,0 +1,65 @@
+{
+  "$schema": "https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0/schema/v0/rule.schema.json",
+  "id": "us/rules/wells-fargo/one-consumer-card-in-4-months",
+  "events": [],
+  "initial": {
+    "effective": "2026-12-06",
+    "sources": [
+      {
+        "accessed": "2026-12-06",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "You may not qualify for an additional Wells Fargo-branded consumer credit card",
+        "type": "primary",
+        "url": "https://creditcards.wellsfargo.com/active-cash-credit-card/"
+      },
+      {
+        "accessed": "2026-12-06",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "You may not qualify for an additional Wells Fargo-branded consumer credit card",
+        "type": "primary",
+        "url": "https://creditcards.wellsfargo.com/autograph-visa-credit-card/"
+      },
+      {
+        "accessed": "2026-12-06",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "You may not qualify for an additional Wells Fargo-branded consumer credit card",
+        "type": "primary",
+        "url": "https://creditcards.wellsfargo.com/autograph-journey-visa-credit-card/"
+      }
+    ],
+    "state": {
+      "applies_to": {
+        "cards": [
+          "us/cards/wells-fargo/active-cash",
+          "us/cards/wells-fargo/autograph",
+          "us/cards/wells-fargo/autograph-journey"
+        ]
+      },
+      "effect": "no-approval",
+      "issuer": "us/issuers/wells-fargo",
+      "params": {
+        "counts": {
+          "authorized_user": false,
+          "card_types": null,
+          "issuers": "same",
+          "reports_to_personal_credit": null,
+          "segments": [
+            "personal"
+          ]
+        },
+        "max_existing": 0,
+        "window": {
+          "months": 4
+        }
+      },
+      "status": "active",
+      "summary": {
+        "en": "You may not qualify for another Wells Fargo consumer credit card if you opened one in the last 4 months; blogs report 6 months."
+      },
+      "type": "new-account-limit"
+    }
+  }
+}

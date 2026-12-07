@@ -1,0 +1,35 @@
+{
+  "$schema": "https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0/schema/v0/rule.schema.json",
+  "id": "us/rules/wells-fargo/signify-business-cash-one-account-per-company",
+  "events": [],
+  "initial": {
+    "effective": "2026-12-06",
+    "sources": [
+      {
+        "accessed": "2026-12-06",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "A single company cannot have more than one Signify Business Cash® Card account, even if different owners apply separately.",
+        "type": "primary",
+        "url": "https://creditcards.wellsfargo.com/business-credit-cards/signify-business-cash-credit-card/"
+      }
+    ],
+    "state": {
+      "applies_to": {
+        "cards": [
+          "us/cards/wells-fargo/signify-business-cash"
+        ]
+      },
+      "effect": "no-approval",
+      "issuer": "us/issuers/wells-fargo",
+      "params": {
+        "while_holding": "this-card"
+      },
+      "status": "active",
+      "summary": {
+        "en": "A single company cannot have more than one Signify Business Cash account."
+      },
+      "type": "exclusive-holding"
+    }
+  }
+}

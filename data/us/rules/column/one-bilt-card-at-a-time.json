@@ -1,0 +1,43 @@
+{
+  "$schema": "https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0/schema/v0/rule.schema.json",
+  "id": "us/rules/column/one-bilt-card-at-a-time",
+  "events": [],
+  "initial": {
+    "effective": "2026-12-06",
+    "sources": [
+      {
+        "accessed": "2026-12-06",
+        "archive_url": null,
+        "kind": "blog",
+        "quote": null,
+        "type": "secondary",
+        "url": "https://thepointsparty.com/articles/bilt-card-upgrade-downgrade"
+      }
+    ],
+    "state": {
+      "applies_to": {
+        "cards": [
+          "us/cards/bilt/blue",
+          "us/cards/bilt/obsidian",
+          "us/cards/bilt/palladium"
+        ]
+      },
+      "effect": "no-approval",
+      "issuer": "us/issuers/column",
+      "params": {
+        "while_holding": {
+          "cards": [
+            "us/cards/bilt/blue",
+            "us/cards/bilt/obsidian",
+            "us/cards/bilt/palladium"
+          ]
+        }
+      },
+      "status": "active",
+      "summary": {
+        "en": "Each member can have only one Bilt Card at a time; switching is a product change, not a new application."
+      },
+      "type": "exclusive-holding"
+    }
+  }
+}

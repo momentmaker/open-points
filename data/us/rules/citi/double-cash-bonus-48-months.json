@@ -1,0 +1,39 @@
+{
+  "$schema": "https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0/schema/v0/rule.schema.json",
+  "id": "us/rules/citi/double-cash-bonus-48-months",
+  "events": [],
+  "initial": {
+    "effective": "2026-12-06",
+    "sources": [
+      {
+        "accessed": "2026-12-06",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "for a Citi Double Cash account in the past 48 months",
+        "type": "primary",
+        "url": "https://www.citi.com/credit-cards/citi-double-cash-credit-card"
+      }
+    ],
+    "state": {
+      "applies_to": {
+        "cards": [
+          "us/cards/citi/double-cash"
+        ]
+      },
+      "effect": "no-bonus",
+      "issuer": "us/issuers/citi",
+      "params": {
+        "lookback": {
+          "months": 48
+        },
+        "on": "this-card",
+        "trigger": "bonus-received"
+      },
+      "status": "active",
+      "summary": {
+        "en": "No bonus if you received a new account bonus for a Citi Double Cash account, or converted a card that earned one, in the past 48 months."
+      },
+      "type": "bonus-lookback"
+    }
+  }
+}

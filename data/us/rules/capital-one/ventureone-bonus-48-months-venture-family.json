@@ -1,0 +1,45 @@
+{
+  "$schema": "https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0/schema/v0/rule.schema.json",
+  "id": "us/rules/capital-one/ventureone-bonus-48-months-venture-family",
+  "events": [],
+  "initial": {
+    "effective": "2026-12-06",
+    "sources": [
+      {
+        "accessed": "2026-12-06",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "You are not eligible for this product if you have received a new cardmember bonus for the Capital One VentureOne card",
+        "type": "primary",
+        "url": "https://www.capitalone.com/credit-cards/ventureone/"
+      }
+    ],
+    "state": {
+      "applies_to": {
+        "cards": [
+          "us/cards/capital-one/ventureone"
+        ]
+      },
+      "effect": "no-bonus",
+      "issuer": "us/issuers/capital-one",
+      "params": {
+        "lookback": {
+          "months": 48
+        },
+        "on": {
+          "cards": [
+            "us/cards/capital-one/ventureone",
+            "us/cards/capital-one/venture",
+            "us/cards/capital-one/venture-x"
+          ]
+        },
+        "trigger": "bonus-received"
+      },
+      "status": "active",
+      "summary": {
+        "en": "No VentureOne bonus if you received a VentureOne, Venture or Venture X new cardmember bonus in the past 48 months."
+      },
+      "type": "bonus-lookback"
+    }
+  }
+}
