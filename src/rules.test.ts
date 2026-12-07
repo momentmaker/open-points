@@ -91,6 +91,14 @@ test("exclusive holding blocks while a listed card is open", () => {
   assert.equal(eligibility(w, CARD, [opened(SIBLING, "2020-01-01")], { asOf: ASOF }).approval.status, "likely");
 });
 
+test("exclusive holding can name the card being applied for", () => {
+  const rule = ruleState({ type: "exclusive-holding", applies_to: { family: "gems" }, params: { while_holding: "this-card" } });
+  const w = world({ r: rule });
+  assert.equal(eligibility(w, SIBLING, [opened(SIBLING, "2020-01-01")], { asOf: ASOF }).approval.status, "blocked");
+  assert.equal(eligibility(w, SIBLING, [opened(SIBLING, "2020-01-01", { closed: "2025-01-01" })], { asOf: ASOF }).approval.status, "likely");
+  assert.equal(eligibility(w, SIBLING, [opened(CARD, "2020-01-01")], { asOf: ASOF }).approval.status, "likely");
+});
+
 test("an unverified rule's reason says so", () => {
   const w = smallWorld();
   const blog = source({ type: "secondary", kind: "blog", quote: null, url: "https://blog.example/5-24" });
