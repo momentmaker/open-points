@@ -127,6 +127,14 @@
         "quote": "Earn 2X points for every $1 you spend on all other purchases.",
         "type": "primary",
         "url": "https://creditcards.chase.com/travel-credit-cards/marriott-bonvoy/bountiful"
+      },
+      {
+        "accessed": "2026-12-06",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "Marriott Bonvoy Bountiful® Credit Card",
+        "type": "primary",
+        "url": "https://creditcards.chase.com/travel-credit-cards/marriott-bonvoy/bountiful"
       }
     ],
     "state": {
@@ -139,7 +147,7 @@
       },
       "benefits": null,
       "business": "none",
-      "card_type": null,
+      "card_type": "credit",
       "credits": null,
       "earn": {
         "dining": {

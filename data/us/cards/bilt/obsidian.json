@@ -68,6 +68,14 @@
         "quote": "2X on other travel",
         "type": "primary",
         "url": "https://www.bilt.com/card/obsidian"
+      },
+      {
+        "accessed": "2026-12-06",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "keeping your credit line free for everyday spending.",
+        "type": "primary",
+        "url": "https://www.bilt.com/card/obsidian"
       }
     ],
     "state": {
@@ -80,7 +88,7 @@
       },
       "benefits": null,
       "business": "none",
-      "card_type": null,
+      "card_type": "credit",
       "credits": null,
       "earn": {
         "dining": {

@@ -110,6 +110,14 @@
         "quote": "Earn 5% on travel purchased through Chase Ultimate Rewards.",
         "type": "primary",
         "url": "https://creditcards.chase.com/cash-back-credit-cards/freedom/flex"
+      },
+      {
+        "accessed": "2026-12-06",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "Chase Freedom Flex® Credit Card",
+        "type": "primary",
+        "url": "https://creditcards.chase.com/cash-back-credit-cards/freedom/flex"
       }
     ],
     "state": {
@@ -122,7 +130,7 @@
       },
       "benefits": null,
       "business": "none",
-      "card_type": null,
+      "card_type": "credit",
       "credits": null,
       "earn": {
         "dining": {

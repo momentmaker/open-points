@@ -116,6 +116,51 @@
           "url": "https://www.capitalone.com/about/newsroom/venture-business-rebrand/"
         }
       ]
+    },
+    {
+      "announced": null,
+      "audience": "all",
+      "changes": [
+        {
+          "from": null,
+          "op": "set",
+          "path": "/business",
+          "to": {
+            "personal_guarantee": true,
+            "reports_to_personal_credit": true,
+            "sole_proprietor_ok": true
+          }
+        }
+      ],
+      "effective": "2026-12-06",
+      "key": "2026-12-business-terms",
+      "note": "Recorded from the issuer's own pages as of this date; earlier terms aren't recorded.",
+      "sources": [
+        {
+          "accessed": "2026-12-06",
+          "archive_url": null,
+          "kind": "official-page",
+          "quote": "VentureOne Business, Spark Cash Select and Spark Classic cards do report primary cardholder activity to the personal credit bureaus",
+          "type": "primary",
+          "url": "https://www.capitalone.com/learn-grow/business-resources/do-capital-one-business-cards-report-to-personal-credit/"
+        },
+        {
+          "accessed": "2026-12-06",
+          "archive_url": null,
+          "kind": "official-page",
+          "quote": "Many business credit cards require a personal guarantee, especially for new or smaller businesses.",
+          "type": "primary",
+          "url": "https://www.capitalone.com/learn-grow/business-resources/business-cards-personal-guarantees/"
+        },
+        {
+          "accessed": "2026-12-06",
+          "archive_url": null,
+          "kind": "official-page",
+          "quote": "Most issuers allow applicants to use their legal name and Social Security number (SSN) during the application process.",
+          "type": "primary",
+          "url": "https://www.capitalone.com/learn-grow/business-resources/business-credit-cards-sole-proprietors/"
+        }
+      ]
     }
   ],
   "initial": {
@@ -160,6 +205,14 @@
         "quote": "Earn unlimited 1.5X miles on every purchase, with no annual fee",
         "type": "primary",
         "url": "https://www.capitalone.com/small-business/credit-cards/spark-miles-select/"
+      },
+      {
+        "accessed": "2026-12-06",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "Pay in full or carry a portion of your balance, subject to a variable APR of 25.99%.",
+        "type": "primary",
+        "url": "https://www.capitalone.com/small-business/credit-cards/spark-miles-select/"
       }
     ],
     "state": {
@@ -172,7 +225,7 @@
       },
       "benefits": null,
       "business": null,
-      "card_type": null,
+      "card_type": "credit",
       "credits": null,
       "earn": {
         "other": {

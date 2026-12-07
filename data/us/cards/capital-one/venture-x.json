@@ -187,6 +187,14 @@
         "quote": "plus unlimited 2X miles on all other purchases",
         "type": "primary",
         "url": "https://www.capitalone.com/credit-cards/venture-x/"
+      },
+      {
+        "accessed": "2026-12-06",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "19.74% - 28.74% variable APR",
+        "type": "primary",
+        "url": "https://www.capitalone.com/credit-cards/venture-x/"
       }
     ],
     "state": {
@@ -199,7 +207,7 @@
       },
       "benefits": null,
       "business": "none",
-      "card_type": null,
+      "card_type": "credit",
       "credits": null,
       "earn": {
         "car-rentals-portal": {

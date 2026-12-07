@@ -52,13 +52,21 @@
         "quote": "1.5 points per dollar spent on All Other Purchases",
         "type": "primary",
         "url": "https://www.citi.com/credit-cards/citi-strata-elite-credit-card"
+      },
+      {
+        "accessed": "2026-12-06",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "Citi Strata Elite® - Travel Credit Card | Citi.com",
+        "type": "primary",
+        "url": "https://www.citi.com/credit-cards/citi-strata-elite-credit-card"
       }
     ],
     "state": {
       "annual_fee": null,
       "benefits": null,
       "business": "none",
-      "card_type": null,
+      "card_type": "credit",
       "credits": null,
       "earn": {
         "car-rentals-portal": {

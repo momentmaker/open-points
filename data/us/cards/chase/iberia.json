@@ -592,6 +592,14 @@
         "quote": "You'll earn 1 Avios point for each $1 spent on all other purchases.",
         "type": "primary",
         "url": "https://creditcards.chase.com/travel-credit-cards/avios/iberia"
+      },
+      {
+        "accessed": "2026-12-06",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "Iberia Visa Signature® Credit Card",
+        "type": "primary",
+        "url": "https://creditcards.chase.com/travel-credit-cards/avios/iberia"
       }
     ],
     "state": {
@@ -604,7 +612,7 @@
       },
       "benefits": null,
       "business": "none",
-      "card_type": null,
+      "card_type": "credit",
       "credits": null,
       "earn": {
         "flights": {

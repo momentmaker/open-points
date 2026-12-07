@@ -111,6 +111,14 @@
         "quote": "Other Travel: 3 points (1 base plus 2 bonus points) are earned per $1 spent",
         "type": "primary",
         "url": "https://creditcards.wellsfargo.com/autograph-journey-visa-credit-card?RCTTST=DHKOBZX&sub_channel=WEB&vendor_code=WF"
+      },
+      {
+        "accessed": "2026-12-06",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "The Wells Fargo Autograph Journey Credit Card can be used for business travel, as it offers rewards with hotels, with airlines and on dining.",
+        "type": "primary",
+        "url": "https://creditcards.wellsfargo.com/autograph-journey-visa-credit-card/"
       }
     ],
     "state": {
@@ -123,7 +131,7 @@
       },
       "benefits": null,
       "business": "none",
-      "card_type": null,
+      "card_type": "credit",
       "credits": null,
       "earn": {
         "dining": {

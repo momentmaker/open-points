@@ -52,6 +52,14 @@
         "quote": "1X on everything else",
         "type": "primary",
         "url": "https://www.bilt.com/card/blue"
+      },
+      {
+        "accessed": "2026-12-06",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "keeping your credit line free for everyday spending.",
+        "type": "primary",
+        "url": "https://www.bilt.com/card/blue"
       }
     ],
     "state": {
@@ -64,7 +72,7 @@
       },
       "benefits": null,
       "business": "none",
-      "card_type": null,
+      "card_type": "credit",
       "credits": null,
       "earn": {
         "flights-portal": {

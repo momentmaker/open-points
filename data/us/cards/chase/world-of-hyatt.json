@@ -594,6 +594,14 @@
         "quote": "1 Bonus Point per $1 spent on purchases anywhere else you use your card.",
         "type": "primary",
         "url": "https://creditcards.chase.com/travel-credit-cards/world-of-hyatt-credit-card"
+      },
+      {
+        "accessed": "2026-12-06",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "World of Hyatt Credit Card",
+        "type": "primary",
+        "url": "https://creditcards.chase.com/travel-credit-cards/world-of-hyatt-credit-card"
       }
     ],
     "state": {
@@ -606,7 +614,7 @@
       },
       "benefits": null,
       "business": "none",
-      "card_type": null,
+      "card_type": "credit",
       "credits": null,
       "earn": {
         "dining": {

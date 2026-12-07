@@ -36,6 +36,14 @@
         "quote": "Earn unlimited 2% cash rewards on purchases",
         "type": "primary",
         "url": "https://creditcards.wellsfargo.com/active-cash-credit-card/?sub_channel=REF&vendor_code=WF"
+      },
+      {
+        "accessed": "2026-12-06",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "Active Cash® Credit Card",
+        "type": "primary",
+        "url": "https://creditcards.wellsfargo.com/active-cash-credit-card/"
       }
     ],
     "state": {
@@ -48,7 +56,7 @@
       },
       "benefits": null,
       "business": "none",
-      "card_type": null,
+      "card_type": "credit",
       "credits": null,
       "earn": {
         "other": {

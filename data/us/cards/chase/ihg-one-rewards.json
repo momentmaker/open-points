@@ -405,6 +405,14 @@
         "quote": "You'll earn 2 points for each $1 spent on all other purchases.",
         "type": "primary",
         "url": "https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/traveler"
+      },
+      {
+        "accessed": "2026-12-06",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "IHG One Rewards Credit Card",
+        "type": "primary",
+        "url": "https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/one-rewards"
       }
     ],
     "state": {
@@ -417,7 +425,7 @@
       },
       "benefits": null,
       "business": "none",
-      "card_type": null,
+      "card_type": "credit",
       "credits": null,
       "earn": {
         "dining": {

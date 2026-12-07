@@ -361,6 +361,14 @@
         "quote": "This equates to $0.015 in Cash Back rewards, which is equal to 1.5 points, for each $1 spent.",
         "type": "primary",
         "url": "https://creditcards.chase.com/credit-cards/chase-freedom-unlimited"
+      },
+      {
+        "accessed": "2026-12-06",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "Chase Freedom Unlimited® Credit Card",
+        "type": "primary",
+        "url": "https://creditcards.chase.com/cash-back-credit-cards/freedom/unlimited"
       }
     ],
     "state": {
@@ -373,7 +381,7 @@
       },
       "benefits": null,
       "business": "none",
-      "card_type": null,
+      "card_type": "credit",
       "credits": null,
       "earn": {
         "other": {

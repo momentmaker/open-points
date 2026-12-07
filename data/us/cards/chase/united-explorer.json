@@ -441,6 +441,14 @@
         "quote": "1 mile per $1 spent on all other purchases.",
         "type": "primary",
         "url": "https://creditcards.chase.com/travel-credit-cards/united/united-explorer"
+      },
+      {
+        "accessed": "2026-12-06",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "United Explorer Credit Card",
+        "type": "primary",
+        "url": "https://creditcards.chase.com/travel-credit-cards/united/united-explorer"
       }
     ],
     "state": {
@@ -453,7 +461,7 @@
       },
       "benefits": null,
       "business": "none",
-      "card_type": null,
+      "card_type": "credit",
       "credits": null,
       "earn": {
         "dining": {

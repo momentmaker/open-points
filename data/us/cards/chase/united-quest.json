@@ -445,6 +445,14 @@
         "quote": "2 miles per $1 spent on all other travel",
         "type": "primary",
         "url": "https://creditcards.chase.com/travel-credit-cards/united/united-quest"
+      },
+      {
+        "accessed": "2026-12-06",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "Travel Credit Card Rewards & Benefits",
+        "type": "primary",
+        "url": "https://creditcards.chase.com/travel-credit-cards/united/united-quest"
       }
     ],
     "state": {
@@ -457,7 +465,7 @@
       },
       "benefits": null,
       "business": "none",
-      "card_type": null,
+      "card_type": "credit",
       "credits": null,
       "earn": {
         "dining": {
