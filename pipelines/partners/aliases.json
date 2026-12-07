@@ -24,8 +24,11 @@
   "ana mileage club": "global/programs/ana-mileage-club",
   "asiana airlines asiana club": "global/programs/asiana-club",
   "atmos rewards": "global/programs/atmos-rewards",
+  "atmos rewards alaska airlines and hawaiian airlines": "global/programs/atmos-rewards",
   "avianca lifemiles": "global/programs/avianca-lifemiles",
   "british airways club": "global/programs/ba-executive-club",
+  "british airways executive club": "global/programs/ba-executive-club",
+  "cathay pacific": "global/programs/cathay-asia-miles",
   "cathay pacific asia miles": "global/programs/cathay-asia-miles",
   "cathay pacific cathay": "global/programs/cathay-asia-miles",
   "china airlines dynasty flyer": "global/programs/china-airlines-dynasty-flyer",
@@ -56,6 +59,7 @@
   "iberia club": "global/programs/iberia-club",
   "iberia plus": "global/programs/iberia-club",
   "ihg hotels and resorts one rewards": "global/programs/ihg-one-rewards",
+  "ihg one rewards": "global/programs/ihg-one-rewards",
   "intermiles": "global/programs/intermiles",
   "japan airlines jal mileage bank": "global/programs/jal-mileage-bank",
   "japan airlines mileage bank": "global/programs/jal-mileage-bank",
@@ -95,5 +99,6 @@
   "virgin australia velocity frequent flyer": "global/programs/velocity-frequent-flyer",
   "virgin red": "global/programs/virgin-red",
   "vueling club": "global/programs/vueling-club",
+  "world of hyatt": "global/programs/world-of-hyatt",
   "wyndham rewards": "global/programs/wyndham-rewards"
 }
