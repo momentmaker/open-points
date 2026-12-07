@@ -156,6 +156,31 @@ export function categoriesFile() {
   };
 }
 
+export function airport(iata: string, country: string, region: string, lat: number, lon: number) {
+  return { iata, name: `${iata} Airport`, country, region, lat, lon };
+}
+
+export const TEST_AIRPORTS = [
+  airport("HND", "JP", "JP-13", 35.5523, 139.78),
+  airport("HNL", "US", "US-HI", 21.3187, -157.9225),
+  airport("ICN", "KR", "KR-28", 37.4691, 126.451),
+  airport("JFK", "US", "US-NY", 40.6398, -73.7789),
+  airport("LHR", "GB", "GB-ENG", 51.4706, -0.4619),
+  airport("LPA", "ES", "ES-CN", 27.9319, -15.3866),
+  airport("MAD", "ES", "ES-M", 40.4719, -3.5626),
+  airport("NRT", "JP", "JP-12", 35.7647, 140.3864),
+  airport("SFO", "US", "US-CA", 37.6189, -122.375),
+];
+
+export function airportsFile(airports: unknown[] = TEST_AIRPORTS) {
+  return {
+    $schema: `${SCHEMA_BASE}airports.schema.json`,
+    id: "global/geo/airports",
+    source: { url: "https://example.com/airports.csv", fetched: "2026-12-07" },
+    airports,
+  };
+}
+
 export function smallWorld(): Record<string, unknown> {
   return {
     "global/taxonomy/categories": categoriesFile(),

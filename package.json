@@ -18,6 +18,7 @@
     "backfill": "tsx scripts/backfill.ts",
     "partners": "tsx scripts/partners.ts",
     "alliances": "tsx scripts/alliances.ts",
+    "airports": "tsx scripts/airports.ts",
     "as-of": "tsx scripts/as-of.ts",
     "costs": "tsx scripts/costs.ts",
     "leads": "tsx scripts/leads.ts",

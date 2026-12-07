@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { kindOfId } from "./kinds.js";
 import { createSchemaValidator, SCHEMA_BASE } from "./schema.js";
-import { airlineProgramState, cardState, event, programState, ruleState, smallWorld, source, timeline, tl, transferState } from "./test-fixtures.js";
+import { airlineProgramState, airportsFile, TEST_AIRPORTS, cardState, event, programState, ruleState, smallWorld, source, timeline, tl, transferState } from "./test-fixtures.js";
 
 const validator = createSchemaValidator();
 const CARD = "us/cards/test-bank/test-card";
@@ -241,4 +241,12 @@ test("a rule's parameters must match its type", () => {
   assert.notDeepEqual(schemas.validateState("rule", ruleState({ effect: "maybe" })), []);
   assert.notDeepEqual(schemas.validateState("rule", ruleState({ params: { ...ruleState().params, max_existing: -1 } })), []);
   assert.notDeepEqual(schemas.validateState("rule", ruleState({ type: "discretionary", params: { max_existing: 1 } })), []);
+});
+
+test("the airports table validates, and a malformed airport does not", () => {
+  const schemas = createSchemaValidator();
+  assert.deepEqual(schemas.validateFile("airports", airportsFile()), []);
+  assert.notDeepEqual(schemas.validateFile("airports", airportsFile([{ ...TEST_AIRPORTS[0], country: "jpn" }])), []);
+  assert.notDeepEqual(schemas.validateFile("airports", airportsFile([{ ...TEST_AIRPORTS[0], lat: 91 }])), []);
+  assert.notDeepEqual(schemas.validateFile("airports", airportsFile([{ ...TEST_AIRPORTS[0], iata: "hnd" }])), []);
 });

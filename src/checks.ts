@@ -1,5 +1,5 @@
 import { stateOf, type Dataset, type Entity, type Issue } from "./dataset.js";
-import { TIMELINE_KINDS, type Kind } from "./kinds.js";
+import { AIRPORTS_ID, TIMELINE_KINDS, type Kind } from "./kinds.js";
 import { isValidFullDate, toWindow } from "./dates.js";
 import { replaySteps, type Timeline } from "./replay.js";
 
@@ -89,6 +89,7 @@ function refsOf(kind: Kind, state: State): Ref[] {
       break;
     }
     case "categories":
+    case "airports":
       break;
   }
   return refs;
@@ -254,5 +255,19 @@ export function checkRuleCards(dataset: Dataset): Issue[] {
       }
     }
   }
+  return issues;
+}
+
+export function checkAirports(dataset: Dataset): Issue[] {
+  const entity = dataset.entities.get(AIRPORTS_ID);
+  if (!entity) return [];
+  const codes = (entity.json as { airports: { iata: string }[] }).airports.map((a) => a.iata);
+  const issues: Issue[] = [];
+  const seen = new Set<string>();
+  codes.forEach((code, i) => {
+    if (seen.has(code)) issues.push({ file: entity.file, message: `airport ${code} is listed more than once` });
+    seen.add(code);
+    if (i > 0 && codes[i - 1] > code) issues.push({ file: entity.file, message: `airports must be sorted by code; ${code} comes after ${codes[i - 1]}` });
+  });
   return issues;
 }

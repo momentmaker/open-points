@@ -17,6 +17,7 @@ const FILE_SCHEMA: Record<Kind, string> = {
   rule: "rule.schema.json",
   "transfer-bonus": "transfer-bonus.schema.json",
   categories: "categories.schema.json",
+  airports: "airports.schema.json",
 };
 
 const STATE_SCHEMA: Partial<Record<Kind, string>> = {
