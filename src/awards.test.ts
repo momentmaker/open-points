@@ -109,3 +109,12 @@ test("round-trip tables are halved when one-ways are allowed, else quoted round-
   assert.equal(round.status === "priced" && round.points, 75000);
   assert.equal(round.status === "priced" && round.trip, "round-trip");
 });
+
+test('a round-trip table with one_way "allowed" quotes the round-trip price', () => {
+  const allowed = awardChartState({ one_way: "allowed" });
+  (allowed.tables as any)[0].trip = "round-trip";
+  const quote = ask(datasetWith((w) => setChart(w, allowed)));
+  assert.equal(quote.status === "priced" && quote.points, 75000);
+  assert.equal(quote.status === "priced" && quote.trip, "round-trip");
+  assert.equal(quote.status === "priced" && quote.halved, false);
+});

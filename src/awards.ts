@@ -153,7 +153,7 @@ function pickTables(state: AwardChartState, carrier: string, own: boolean): Tabl
 
 function tripUnit(trip: Table["trip"], oneWay: AwardChartState["one_way"], points: number) {
   if (trip === "one-way") return { points, trip: "one-way" as const, halved: false };
-  if (oneWay === "half-round-trip" || oneWay === "allowed") return { points: Math.ceil(points / 2), trip: "one-way" as const, halved: true };
+  if (oneWay === "half-round-trip") return { points: Math.ceil(points / 2), trip: "one-way" as const, halved: true };
   return { points, trip: "round-trip" as const, halved: false };
 }
 
