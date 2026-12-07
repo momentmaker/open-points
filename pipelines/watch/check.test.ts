@@ -244,3 +244,34 @@ test("a first check holds back a missing earn rate and the next check confirms i
   const timeline = JSON.parse(d.forge.prs.get("watch/us-cards-amex-gold")?.content ?? "{}") as Timeline;
   assert.deepEqual(timeline.events.map((e) => e.changes[0].path), ["/earn/dining"]);
 });
+
+test("an offer change names the rules that govern the card in the PR body", async () => {
+  const base = extraction(32500);
+  const offer = { points: 60000, spend_minor: 400000, currency: "USD", months: 6 };
+  const extracted = { ...base, extracted: { ...base.extracted, public_offer: { value: offer, quote: "Earn 60,000 points" } } } as typeof base;
+  const d = deps({ extracted, rulesFor: () => ["us/rules/chase/five-24"] });
+  await seen(d, OLD_PAGE);
+  assert.equal(await checkPage(CARD, d), "changed");
+  const body = d.forge.prs.get("watch/us-cards-amex-gold")?.bodies[0] ?? "";
+  assert.match(body, /\*\*Rules that govern this card:\*\* us\/rules\/chase\/five-24/);
+  assert.match(body, /Check whether the offer's eligibility wording changed any of them\./);
+});
+
+test("an offer change still opens its PR when listing the governing rules fails", async () => {
+  const base = extraction(32500);
+  const offer = { points: 60000, spend_minor: 400000, currency: "USD", months: 6 };
+  const extracted = { ...base, extracted: { ...base.extracted, public_offer: { value: offer, quote: "Earn 60,000 points" } } } as typeof base;
+  const logs: string[] = [];
+  const d = deps({ extracted, log: (line) => logs.push(line), rulesFor: () => { throw new Error("rule us/rules/chase/x has no applies_to"); } });
+  await seen(d, OLD_PAGE);
+  assert.equal(await checkPage(CARD, d), "changed");
+  assert.doesNotMatch(d.forge.prs.get("watch/us-cards-amex-gold")?.bodies[0] ?? "", /Rules that govern/);
+  assert.match(logs.join("\n"), /could not list the rules.*has no applies_to/);
+});
+
+test("a fee-only change does not mention rules", async () => {
+  const d = deps({ rulesFor: () => ["us/rules/chase/five-24"] });
+  await seen(d, OLD_PAGE);
+  assert.equal(await checkPage(CARD, d), "changed");
+  assert.doesNotMatch(d.forge.prs.get("watch/us-cards-amex-gold")?.bodies[0] ?? "", /Rules that govern/);
+});

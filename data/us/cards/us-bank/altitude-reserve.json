@@ -1,0 +1,414 @@
+{
+  "$schema": "https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0/schema/v0/card.schema.json",
+  "id": "us/cards/us-bank/altitude-reserve",
+  "events": [
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "op": "add",
+          "path": "/earn/car-rentals-portal",
+          "to": {
+            "auto_top_category": false,
+            "cap": null,
+            "cap_group": null,
+            "category": "car-rentals",
+            "channel": "portal",
+            "label": "5X points on prepaid car rentals booked directly in the Altitude Rewards Center",
+            "min_transaction": null,
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 5,
+            "rotating": false,
+            "rounding": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2020-03-03",
+        "not_before": "2020-02-17"
+      },
+      "key": "2020-03-earn-car-rentals-portal",
+      "note": "First shown in the Wayback snapshot of 20200303070453; the snapshot of 20200217050235 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-07",
+          "archive_url": "https://web.archive.org/web/20200303070453/https://www.usbank.com/credit-cards/altitude-reserve-visa-infinite-credit-card.html",
+          "kind": "official-page",
+          "quote": "Earn 5X points on prepaid hotels and car rentals booked directly in the Altitude Rewards Center.",
+          "type": "primary",
+          "url": "https://www.usbank.com/credit-cards/altitude-reserve-visa-infinite-credit-card.html"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "op": "add",
+          "path": "/earn/hotels-portal",
+          "to": {
+            "auto_top_category": false,
+            "cap": null,
+            "cap_group": null,
+            "category": "hotels",
+            "channel": "portal",
+            "label": "5X points on prepaid hotels booked directly in the Altitude Rewards Center",
+            "min_transaction": null,
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 5,
+            "rotating": false,
+            "rounding": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2020-03-03",
+        "not_before": "2020-02-17"
+      },
+      "key": "2020-03-earn-hotels-portal",
+      "note": "First shown in the Wayback snapshot of 20200303070453; the snapshot of 20200217050235 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-07",
+          "archive_url": "https://web.archive.org/web/20200303070453/https://www.usbank.com/credit-cards/altitude-reserve-visa-infinite-credit-card.html",
+          "kind": "official-page",
+          "quote": "Earn 5X points on prepaid hotels and car rentals booked directly in the Altitude Rewards Center.",
+          "type": "primary",
+          "url": "https://www.usbank.com/credit-cards/altitude-reserve-visa-infinite-credit-card.html"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "op": "add",
+          "path": "/earn/other",
+          "to": {
+            "auto_top_category": false,
+            "cap": null,
+            "cap_group": null,
+            "category": "other",
+            "channel": "any",
+            "label": "1X on all other eligible purchases",
+            "min_transaction": null,
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 1,
+            "rotating": false,
+            "rounding": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2022-05-28",
+        "not_before": "2022-04-13"
+      },
+      "key": "2022-05-earn-other",
+      "note": "First shown in the Wayback snapshot of 20220528194816; the snapshot of 20220413122407 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-07",
+          "archive_url": "https://web.archive.org/web/20220528194816/https://www.usbank.com/credit-cards/altitude-reserve-visa-infinite-credit-card.html",
+          "kind": "official-page",
+          "quote": "1X on all other eligible purchases",
+          "type": "primary",
+          "url": "https://www.usbank.com/credit-cards/altitude-reserve-visa-infinite-credit-card.html"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "auto_top_category": false,
+            "cap": null,
+            "cap_group": null,
+            "category": "car-rentals",
+            "channel": "portal",
+            "label": "5X points on prepaid car rentals booked directly in the Altitude Rewards Center",
+            "min_transaction": null,
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 5,
+            "rotating": false,
+            "rounding": null
+          },
+          "op": "remove",
+          "path": "/earn/car-rentals-portal"
+        }
+      ],
+      "effective": {
+        "not_after": "2024-02-23",
+        "not_before": "2024-02-19"
+      },
+      "key": "2024-02-earn-car-rentals-portal",
+      "note": "First shown in the Wayback snapshot of 20240223201503; the snapshot of 20240219180442 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-07",
+          "archive_url": "https://web.archive.org/web/20240223201503/https://www.usbank.com/credit-cards/altitude-reserve-visa-infinite-credit-card.html",
+          "kind": "official-page",
+          "quote": null,
+          "type": "primary",
+          "url": "https://www.usbank.com/credit-cards/altitude-reserve-visa-infinite-credit-card.html"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "auto_top_category": false,
+            "cap": null,
+            "cap_group": null,
+            "category": "hotels",
+            "channel": "portal",
+            "label": "5X points on prepaid hotels booked directly in the Altitude Rewards Center",
+            "min_transaction": null,
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 5,
+            "rotating": false,
+            "rounding": null
+          },
+          "op": "remove",
+          "path": "/earn/hotels-portal"
+        }
+      ],
+      "effective": {
+        "not_after": "2024-02-23",
+        "not_before": "2024-02-19"
+      },
+      "key": "2024-02-earn-hotels-portal",
+      "note": "First shown in the Wayback snapshot of 20240223201503; the snapshot of 20240219180442 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-07",
+          "archive_url": "https://web.archive.org/web/20240223201503/https://www.usbank.com/credit-cards/altitude-reserve-visa-infinite-credit-card.html",
+          "kind": "official-page",
+          "quote": null,
+          "type": "primary",
+          "url": "https://www.usbank.com/credit-cards/altitude-reserve-visa-infinite-credit-card.html"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "op": "add",
+          "path": "/earn/car-rentals-portal",
+          "to": {
+            "auto_top_category": false,
+            "cap": null,
+            "cap_group": null,
+            "category": "car-rentals",
+            "channel": "portal",
+            "label": "5X points on prepaid hotels and car rentals booked directly in the Altitude Rewards Center",
+            "min_transaction": null,
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 5,
+            "rotating": false,
+            "rounding": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2024-07-18",
+        "not_before": "2024-07-15"
+      },
+      "key": "2024-07-earn-car-rentals-portal",
+      "note": "First shown in the Wayback snapshot of 20240718022642; the snapshot of 20240715155701 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-07",
+          "archive_url": "https://web.archive.org/web/20240718022642/https://www.usbank.com/credit-cards/altitude-reserve-visa-infinite-credit-card.html",
+          "kind": "official-page",
+          "quote": "earn 5X points on prepaid hotels and car rentals booked directly in the Altitude Rewards Center",
+          "type": "primary",
+          "url": "https://www.usbank.com/credit-cards/altitude-reserve-visa-infinite-credit-card.html"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "op": "add",
+          "path": "/earn/hotels-portal",
+          "to": {
+            "auto_top_category": false,
+            "cap": null,
+            "cap_group": null,
+            "category": "hotels",
+            "channel": "portal",
+            "label": "5X points on prepaid hotels and car rentals booked directly in the Altitude Rewards Center",
+            "min_transaction": null,
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 5,
+            "rotating": false,
+            "rounding": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2024-07-18",
+        "not_before": "2024-07-15"
+      },
+      "key": "2024-07-earn-hotels-portal",
+      "note": "First shown in the Wayback snapshot of 20240718022642; the snapshot of 20240715155701 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-07",
+          "archive_url": "https://web.archive.org/web/20240718022642/https://www.usbank.com/credit-cards/altitude-reserve-visa-infinite-credit-card.html",
+          "kind": "official-page",
+          "quote": "earn 5X points on prepaid hotels and car rentals booked directly in the Altitude Rewards Center",
+          "type": "primary",
+          "url": "https://www.usbank.com/credit-cards/altitude-reserve-visa-infinite-credit-card.html"
+        }
+      ]
+    }
+  ],
+  "initial": {
+    "effective": "2019-01-20",
+    "sources": [
+      {
+        "accessed": "2026-12-07",
+        "archive_url": "https://web.archive.org/web/20190120150313/https://www.usbank.com/credit-cards/altitude-reserve-visa-infinite-credit-card.html",
+        "kind": "official-page",
+        "quote": "Altitude™ Reserve Visa Infinite® Card",
+        "type": "primary",
+        "url": "https://www.usbank.com/credit-cards/altitude-reserve-visa-infinite-credit-card.html"
+      },
+      {
+        "accessed": "2026-12-07",
+        "archive_url": "https://web.archive.org/web/20190120150313/https://www.usbank.com/credit-cards/altitude-reserve-visa-infinite-credit-card.html",
+        "kind": "official-page",
+        "quote": "$400 annual fee; $75 for each additional card.",
+        "type": "primary",
+        "url": "https://www.usbank.com/credit-cards/altitude-reserve-visa-infinite-credit-card.html"
+      },
+      {
+        "accessed": "2026-12-07",
+        "archive_url": "https://web.archive.org/web/20190120150313/https://www.usbank.com/credit-cards/altitude-reserve-visa-infinite-credit-card.html",
+        "kind": "official-page",
+        "quote": "No Foreign Transaction fees.",
+        "type": "primary",
+        "url": "https://www.usbank.com/credit-cards/altitude-reserve-visa-infinite-credit-card.html"
+      },
+      {
+        "accessed": "2026-12-07",
+        "archive_url": "https://web.archive.org/web/20190120150313/https://www.usbank.com/credit-cards/altitude-reserve-visa-infinite-credit-card.html",
+        "kind": "official-page",
+        "quote": "Starting with an enrollment bonus of 50,000 points worth $750 on travel. Just spend $4,500 in the first 90 days of account opening.",
+        "type": "primary",
+        "url": "https://www.usbank.com/credit-cards/altitude-reserve-visa-infinite-credit-card.html"
+      },
+      {
+        "accessed": "2026-12-07",
+        "archive_url": "https://web.archive.org/web/20190120150313/https://www.usbank.com/credit-cards/altitude-reserve-visa-infinite-credit-card.html",
+        "kind": "official-page",
+        "quote": "Earn 3X points for every $1 on eligible net travel purchases and mobile wallet spending.",
+        "type": "primary",
+        "url": "https://www.usbank.com/credit-cards/altitude-reserve-visa-infinite-credit-card.html"
+      }
+    ],
+    "state": {
+      "annual_fee": {
+        "amount": 40000,
+        "currency": "USD",
+        "first_year_waived": false,
+        "tax_included": null,
+        "waiver_condition": null
+      },
+      "benefits": null,
+      "business": "none",
+      "card_type": null,
+      "credits": null,
+      "earn": {
+        "travel": {
+          "auto_top_category": false,
+          "cap": null,
+          "cap_group": null,
+          "category": "travel",
+          "channel": "any",
+          "label": "3X points for every $1 on eligible net travel purchases",
+          "min_transaction": null,
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 3,
+          "rotating": false,
+          "rounding": null
+        }
+      },
+      "family": "altitude",
+      "fx_fee_bps": 0,
+      "issuer": "us/issuers/us-bank",
+      "links": {
+        "official": "https://rewards.usbank.com/benefits/card/AltitudeReserveBenefits",
+        "terms": null
+      },
+      "name": {
+        "en": "U.S. Bank Altitude® Reserve Visa Infinite® Card"
+      },
+      "network": "visa",
+      "offers": {
+        "public": {
+          "eligibility_text": null,
+          "tiers": [
+            {
+              "months": 3,
+              "rewards": [
+                {
+                  "points": 50000,
+                  "program": "us/programs/us-bank-altitude",
+                  "type": "points"
+                }
+              ],
+              "spend": {
+                "amount": 450000,
+                "currency": "USD"
+              }
+            }
+          ],
+          "via": null
+        }
+      },
+      "predecessor": null,
+      "program": "us/programs/us-bank-altitude",
+      "requires_local_credit_history": null,
+      "segment": "personal",
+      "status": "closed-to-new"
+    }
+  }
+}

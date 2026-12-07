@@ -27,6 +27,7 @@ const TRACKED_PATHS = ["/network", "/annual_fee", "/fx_fee_bps", "/offers/public
 
 export function baseState(target: BackfillTarget): Record<string, unknown> {
   return {
+    card_type: null,
     annual_fee: null,
     fx_fee_bps: null,
     earn: null,

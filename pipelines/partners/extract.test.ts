@@ -126,8 +126,8 @@ test("a row the model gives without card ratios has none", () => {
   assert.deepEqual(partnerRowSchema.parse(withoutCards).card_ratios, []);
 });
 
-test("the prompt asks for each card's own ratio next to the general one", () => {
-  assert.match(PARTNER_SYSTEM_PROMPT, /When the page states that holders of a particular card get a different ratio for a partner, put the general ratio in ratio_from\/ratio_to and list each card's ratio in card_ratios with the card's name as written\./);
+test("the prompt takes the best ratio as the general one and lists other cards' ratios separately", () => {
+  assert.match(PARTNER_SYSTEM_PROMPT, /When the page gives different ratios for different cards \(for example a premium-card column and a no-annual-fee column\), the best ratio is the general one: put it in ratio_from\/ratio_to and list each card with a different ratio in card_ratios\./);
 });
 
 test("a card ratio whose quote is on the page is kept", () => {

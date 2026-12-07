@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { buildOutputs } from "./build.js";
 import { loadDataset } from "./dataset.js";
-import { event, smallWorld, source, tl, writeData } from "./test-fixtures.js";
+import { event, ruleState, smallWorld, source, timeline, tl, writeData } from "./test-fixtures.js";
 
 const CARD = "us/cards/test-bank/test-card";
 
@@ -100,4 +100,12 @@ test("graph.json edges carry card-specific ratios", () => {
   tl(world, XA_ROUTE).initial.state.ratio_by_card = { [CARD]: { from: 1, to: 2 } };
   assert.deepEqual(edge(build(world), XA_ROUTE).ratio_by_card, { [CARD]: { from: 1, to: 2 } });
   assert.equal(edge(build(smallWorld()), XA_ROUTE).ratio_by_card, null);
+});
+
+test("rules appear in the index and current files with verified", () => {
+  const world = smallWorld();
+  world["us/rules/test-bank/five-24"] = timeline("rule", "us/rules/test-bank/five-24", ruleState());
+  const files = build(world);
+  assert.equal(readJson(files, "current/us/rules/test-bank/five-24.json").verified, true);
+  assert.equal(readJson(files, "index.json").entities.find((e: { id: string }) => e.id === "us/rules/test-bank/five-24").kind, "rule");
 });

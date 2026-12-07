@@ -1,0 +1,55 @@
+{
+  "$schema": "https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0/schema/v0/transfer.schema.json",
+  "id": "us/transfers/citi-thankyou/royal-orchid-plus",
+  "events": [],
+  "initial": {
+    "effective": "2026-12-07",
+    "sources": [
+      {
+        "accessed": "2026-12-07",
+        "archive_url": null,
+        "kind": "blog",
+        "quote": null,
+        "type": "secondary",
+        "url": "https://upgradedpoints.com/credit-cards/citi-thankyou-points-transfer-partners/"
+      },
+      {
+        "accessed": "2026-12-07",
+        "archive_url": null,
+        "kind": "blog",
+        "quote": null,
+        "type": "secondary",
+        "url": "https://upgradedpoints.com/credit-cards/citi-thankyou-points-transfer-partners/"
+      }
+    ],
+    "state": {
+      "annual_cap": null,
+      "block_bonus": null,
+      "fee": null,
+      "from": "us/programs/citi-thankyou",
+      "increment": null,
+      "minimum": 1000,
+      "ratio": {
+        "from": 1,
+        "to": 1
+      },
+      "ratio_by_card": {
+        "us/cards/citi/double-cash": {
+          "from": 10,
+          "to": 7
+        },
+        "us/cards/citi/strata": {
+          "from": 10,
+          "to": 7
+        }
+      },
+      "requires_any_card": null,
+      "status": "active",
+      "to": "global/programs/royal-orchid-plus",
+      "transfer_time": {
+        "max_hours": 96,
+        "min_hours": 96
+      }
+    }
+  }
+}

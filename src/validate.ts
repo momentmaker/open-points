@@ -1,6 +1,6 @@
 import { existsSync } from "node:fs";
 import { formatJson } from "./canonical.js";
-import { checkDates, checkIdentity, checkReferences, checkScope } from "./checks.js";
+import { checkDates, checkIdentity, checkReferences, checkRuleCards, checkScope } from "./checks.js";
 import { loadDataset, type Entity, type Issue } from "./dataset.js";
 import { TIMELINE_KINDS } from "./kinds.js";
 import { findOverlaps, replaySteps, type Audience, type Timeline } from "./replay.js";
@@ -53,7 +53,7 @@ export function validate(dataDir: string): Issue[] {
   }
 
   const checked = { entities: sound };
-  issues.push(...checkIdentity(checked), ...checkDates(checked), ...checkReferences(checked, dataset));
+  issues.push(...checkIdentity(checked), ...checkDates(checked), ...checkReferences(checked, dataset), ...checkRuleCards(checked));
   const graphIsSound = [...dataset.entities.values()].every((e) => (e.kind !== "program" && e.kind !== "transfer") || sound.has(e.id));
   if (graphIsSound) issues.push(...checkScope(checked));
   return issues.sort((a, b) => a.file.localeCompare(b.file) || a.message.localeCompare(b.message));

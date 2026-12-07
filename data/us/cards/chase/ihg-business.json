@@ -693,6 +693,7 @@
       },
       "benefits": null,
       "business": null,
+      "card_type": null,
       "credits": null,
       "earn": {
         "advertising": {
