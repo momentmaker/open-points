@@ -2,9 +2,10 @@ import Anthropic from "@anthropic-ai/sdk";
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { isDeepStrictEqual } from "node:util";
+import type { AwardChartState, HotelChartState } from "../src/awards.js";
 import { loadDataset } from "../src/dataset.js";
 import { ApiAsk, SessionAsk, type StructuredAsk } from "../pipelines/charts/ask.js";
-import type { ChartPage } from "../pipelines/charts/extract.js";
+import { canonicalAwardState, canonicalHotelState, type ChartPage } from "../pipelines/charts/extract.js";
 import { buildChart } from "../pipelines/charts/run.js";
 import { Budget } from "../pipelines/extract/budget.js";
 
@@ -41,9 +42,17 @@ let failed = 0;
 for (const file of readdirSync(dir).filter((f) => f.endsWith(".json")).sort()) {
   const golden = JSON.parse(readFileSync(join(dir, file), "utf-8")) as Golden;
   const pages = golden.pages.map((p) => ({ url: p.url, kind: p.kind, render: p.render, text: readFileSync(join(dir, p.text_file), "utf-8") }));
-  const { timeline } = await buildChart({ program: golden.program, programName: golden.programName, kind: golden.kind, pages, ask, knownCarriers, existing: null, skipped: [], today });
+  let timeline;
+  try {
+    ({ timeline } = await buildChart({ program: golden.program, programName: golden.programName, kind: golden.kind, pages, ask, knownCarriers, existing: null, skipped: [], today }));
+  } catch (error) {
+    console.log(`${golden.programName}: ERROR ${error instanceof Error ? error.message : String(error)}`);
+    failed += 1;
+    continue;
+  }
   const { notes: _actualNotes, ...actual } = (timeline?.initial.state ?? {}) as Record<string, unknown>;
-  const { notes: _expectedNotes, ...expected } = golden.expected;
+  const canonicalExpected = golden.kind === "award-chart" ? canonicalAwardState(golden.expected as unknown as AwardChartState) : canonicalHotelState(golden.expected as unknown as HotelChartState);
+  const { notes: _expectedNotes, ...expected } = canonicalExpected as unknown as Record<string, unknown>;
   const out: string[] = [];
   diff("", expected, actual, out);
   console.log(`${golden.programName}: ${out.length === 0 ? "match" : `MISMATCH (${out.length} cells)`}`);

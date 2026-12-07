@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { CABINS, type AwardChartState, type CarrierSet, type HotelChartState, type Prices, type Table } from "../../src/awards.js";
+import { CABINS, type AwardChartState, type CarrierSet, type HotelChartState, type Prices, type Row, type Table } from "../../src/awards.js";
 import type { StructuredAsk } from "./ask.js";
 
 export interface ChartPage {
@@ -93,9 +93,9 @@ export type HotelExtraction = z.infer<typeof hotelExtractionSchema>;
 export const AWARD_SYSTEM_PROMPT = `You read one airline loyalty program's award prices from the numbered pages given and return them as structured data.
 
 pricing: "chart" if the pages give fixed points prices for award seats; "dynamic" if they say prices vary with demand (give any stated minimum per cabin as dynamic_floor and maximum as dynamic_cap); "unknown" if they say neither.
-zones: one per zone the chart names. slug is the zone's own name. countries are the ISO 3166-1 alpha-2 codes of the countries a page names in that zone; list only countries a page names. Use regions (ISO 3166-2: Hawaii is US-HI, Alaska US-AK, the Canary Islands ES-CN) and the exclude lists only when a page splits a country. If the chart prices by distance alone, return no zones and leave every row's from and to null.
+zones: one per zone the chart names. slug is the zone's own name. countries are the ISO 3166-1 alpha-2 codes of the countries a page names in that zone; list only countries a page names. When a zone is defined by cities or airports rather than countries, list their IATA airport codes in airports_include (use the metropolitan airports a city is served by, e.g. Tokyo is HND and NRT). Use regions (ISO 3166-2: Hawaii is US-HI, Alaska US-AK, the Canary Islands ES-CN) and the exclude lists only when a page splits a country. If the chart prices by distance alone, return no zones and leave every row's from and to null.
 tables: one per combination of carriers, trip unit and season the chart distinguishes. carriers is "own" for the program's own airline, "partners" for partner airlines, "all" when one table covers both, and "listed" with carrier_codes when a table covers named airlines only. trip is the unit the prices are quoted in. season is null unless prices are seasonal; season names must match the seasons list.
-rows: from and to are zone slugs. symmetric is true unless the chart prices the reverse direction differently. distance_min and distance_max are the row's band in miles (distance_max null for "and over"); both null when the row has no band. prices per cabin (economy, premium for premium economy, business, first): the points, "none" if the chart says that cabin can't be booked, null if the chart doesn't give it. page is the number of the page the row's prices are copied from; prefer official pages.
+rows: from and to are zone slugs. symmetric is true unless the chart prices the reverse direction differently. distance_min and distance_max are the row's band in miles (distance_max null for "and over"). distance_max is the first mileage NOT in the band: a band printed 0–4,000 followed by 4,001–6,000 is distance_min 0, distance_max 4001, then 4001 and 6001. Both null when the row has no band. prices per cabin (economy, premium for premium economy, business, first): the points, "none" if the chart says that cabin can't be booked, null if the chart doesn't give it. If the chart marks a cabin as not available (N/A, —) for a zone pair, that cabin's price is "none". page is the number of the page the row's prices are copied from; prefer official pages.
 distance_basis: "segment" if each flight is priced separately and added up (as with Avios), "trip" if the whole journey is priced once; null unless pricing is "chart".
 one_way: "allowed" if one-way awards are sold, "half-round-trip" if a one-way costs half a round-trip, "not-allowed" if only round-trips are sold; null if the pages don't say.
 surcharges_default is the usual level of carrier-imposed surcharges on these awards ("none", "low", "high"), null if not stated; surcharges_by_carrier lists airlines the pages single out, by two-character IATA code, with a typical amount in US dollars if stated.
@@ -145,6 +145,32 @@ function mergeTables(tables: Table[], dropped: string[]): Table[] {
     if (count > 1) dropped.push(`merged ${count} tables for ${carriersLabel(table.carriers)} ${table.trip} ${table.season ?? "regular"}`);
   }
   return [...byKey.values()].map((m) => m.table);
+}
+
+const compareNullsFirst = <T extends string | number>(a: T | null, b: T | null): number => (a === b ? 0 : a === null ? -1 : b === null ? 1 : a < b ? -1 : 1);
+
+function canonicalRow(row: Row): Row {
+  const swap = row.symmetric && row.from !== null && row.to !== null && row.from > row.to;
+  return swap ? { ...row, from: row.to, to: row.from } : row;
+}
+
+const compareRows = (a: Row, b: Row): number => compareNullsFirst(a.from, b.from) || compareNullsFirst(a.to, b.to) || compareNullsFirst(a.distance?.min ?? null, b.distance?.min ?? null);
+
+const tableSortKey = (t: Table): string => JSON.stringify([t.carriers, t.trip, t.season ?? ""]);
+
+export function canonicalAwardState(state: AwardChartState): AwardChartState {
+  const tables = state.tables === null ? null : state.tables.map((t) => ({ ...t, rows: t.rows.map(canonicalRow).sort(compareRows) })).sort((a, b) => compareNullsFirst(tableSortKey(a), tableSortKey(b)));
+  const seasons = state.seasons === null ? null : Object.fromEntries(Object.entries(state.seasons).map(([name, ranges]) => {
+    const unique = new Map(ranges.map((r) => [`${r.start}|${r.end}`, r]));
+    return [name, [...unique.values()].sort((a, b) => compareNullsFirst(a.start, b.start) || compareNullsFirst(a.end, b.end))];
+  }));
+  return { ...state, tables, seasons };
+}
+
+export function canonicalHotelState(state: HotelChartState): HotelChartState {
+  if (state.categories === null) return state;
+  const categories = Object.fromEntries(Object.entries(state.categories).sort(([a], [b]) => compareNullsFirst(a, b)).map(([name, seasons]) => [name, Object.fromEntries(Object.entries(seasons).sort(([a], [b]) => compareNullsFirst(a, b)))]));
+  return { ...state, categories };
 }
 
 export function toAwardState(x: AwardExtraction, program: string, knownCarriers: Set<string>): { state: AwardChartState; dropped: string[] } {
@@ -232,7 +258,7 @@ export function toAwardState(x: AwardExtraction, program: string, knownCarriers:
     dynamic: x.pricing === "dynamic" ? { floor: (x.dynamic_floor as Prices | null) ?? null, cap: (x.dynamic_cap as Prices | null) ?? null } : null,
     notes: x.notes,
   };
-  return { state, dropped };
+  return { state: canonicalAwardState(state), dropped };
 }
 
 const CATEGORY_NAME = /^[A-Za-z0-9][A-Za-z0-9 .-]*$/;
@@ -265,13 +291,13 @@ export function toHotelState(x: HotelExtraction, program: string): { state: Hote
     categories[name] = seasons;
   }
   return {
-    state: {
+    state: canonicalHotelState({
       program,
       pricing: x.pricing,
       categories: isChart && Object.keys(categories).length > 0 ? categories : null,
       dynamic: x.pricing === "dynamic" ? { floor: x.dynamic_floor, cap: x.dynamic_cap } : null,
       notes: x.notes,
-    },
+    }),
     dropped,
   };
 }
