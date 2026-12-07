@@ -1,4 +1,119 @@
 {
+  "global/programs/aadvantage": {
+    "name": "AAdvantage",
+    "pages": [
+      {
+        "url": "https://awardfares.com/blog/aadvantage-guide/",
+        "kind": "blog",
+        "render": false
+      },
+      {
+        "url": "https://awardwallet.com/airlines/american-aadvantage/aa-award-chart/",
+        "kind": "blog",
+        "render": false
+      },
+      {
+        "url": "https://10xtravel.com/american-airlines-aadvantage-award-charts/",
+        "kind": "blog",
+        "render": false
+      }
+    ]
+  },
+  "global/programs/accor-live-limitless": {
+    "name": "Accor Live Limitless",
+    "pages": [
+      {
+        "url": "https://all.accor.com/a/en/loyalty-program/legal/terms-and-conditions.html",
+        "kind": "official-page",
+        "render": false
+      },
+      {
+        "url": "https://all.accor.com/a/en/offers/meapac/save-with-reward-points.html",
+        "kind": "official-page",
+        "render": false
+      },
+      {
+        "url": "https://onemileatatime.com/guides/accor-live-limitless-points/",
+        "kind": "blog",
+        "render": false
+      },
+      {
+        "url": "https://upgradedpoints.com/news/accor-points-promo/",
+        "kind": "blog",
+        "render": false
+      }
+    ]
+  },
+  "global/programs/aegean-miles-bonus": {
+    "name": "Miles+Bonus",
+    "pages": [
+      {
+        "url": "https://10xtravel.com/aegean-airlines-milesbonus-award-charts/",
+        "kind": "blog",
+        "render": false
+      },
+      {
+        "url": "https://upgradedpoints.com/travel/airlines/best-ways-to-redeem-aegean-airlines-miles-bonus-miles/",
+        "kind": "blog",
+        "render": false
+      },
+      {
+        "url": "https://travel-dealz.com/blog/aegean-miles-bonus-sweet-spots/",
+        "kind": "blog",
+        "render": false
+      }
+    ]
+  },
+  "global/programs/aerclub": {
+    "name": "AerClub",
+    "pages": [
+      {
+        "url": "https://www.aerlingus.com/aerclub/spending-avios/buy-reward-flight/",
+        "kind": "official-page",
+        "render": true
+      },
+      {
+        "url": "https://upgradedpoints.com/travel/airlines/how-to-redeem-aer-lingus-avios/",
+        "kind": "blog",
+        "render": false
+      },
+      {
+        "url": "https://10xtravel.com/aer-lingus-aerclub-award-charts/",
+        "kind": "blog",
+        "render": false
+      },
+      {
+        "url": "https://princeoftravel.com/points-programs/aer-lingus-aerclub/",
+        "kind": "blog",
+        "render": false
+      }
+    ]
+  },
+  "global/programs/aeromexico-rewards": {
+    "name": "Aeromexico Rewards",
+    "pages": [
+      {
+        "url": "https://cmsbusiness.aeromexicorewards.com/mx/corp/utiliza/boletos-rewards/boletos-rewards/",
+        "kind": "official-page",
+        "render": false
+      },
+      {
+        "url": "https://awardfares.com/blog/aeromexico-guide/",
+        "kind": "blog",
+        "render": false
+      },
+      {
+        "url": "https://10xtravel.com/aeromexico-rewards-award-charts/",
+        "kind": "blog",
+        "render": false
+      },
+      {
+        "url": "https://thepointsguy.com/loyalty-programs/ultimate-guide-to-aeromexico-club-premier",
+        "kind": "blog",
+        "render": false
+      }
+    ]
+  },
   "global/programs/aeroplan": {
     "name": "Aeroplan",
     "pages": [
@@ -14,6 +129,81 @@
       }
     ]
   },
+  "global/programs/air-china-phoenixmiles": {
+    "name": "PhoenixMiles",
+    "pages": [
+      {
+        "url": "https://static.airchina.com.cn/download/pdf/en_PDF/putong_EN.pdf",
+        "kind": "official-page",
+        "render": false
+      },
+      {
+        "url": "https://www.verylvke.com/en/2026/12/05/wide-open-availability-air-china-first-business-awards-between-london-and-beijing/",
+        "kind": "blog",
+        "render": false
+      },
+      {
+        "url": "https://upgradedpoints.com/travel/airlines/air-china-phoenixmiles-loyalty-program/",
+        "kind": "blog",
+        "render": false
+      },
+      {
+        "url": "https://www.rewardexpert.com/blog/air-china-phoenixmiles-review/",
+        "kind": "blog",
+        "render": false
+      }
+    ]
+  },
+  "global/programs/air-new-zealand-airpoints": {
+    "name": "Airpoints",
+    "pages": [
+      {
+        "url": "https://www.airnewzealand.com/en-nz/airline-partner-reward-chart",
+        "kind": "official-page",
+        "render": false
+      },
+      {
+        "url": "https://www.airnewzealand.com.au/airline-partner-reward-chart",
+        "kind": "official-page",
+        "render": false
+      },
+      {
+        "url": "https://www.pointhacks.com.au/airpoints/using-airpoints-dollars-partner-airlines/",
+        "kind": "blog",
+        "render": false
+      },
+      {
+        "url": "https://www.australianfrequentflyer.com.au/best-airpoints-dollars-redemptions/",
+        "kind": "blog",
+        "render": false
+      }
+    ]
+  },
+  "global/programs/airasia-big": {
+    "name": "AirAsia BIG",
+    "pages": [
+      {
+        "url": "https://support.airasia.com/s/article/rewards-thailand-points-booking-redemption-faqs?language=en_GB",
+        "kind": "official-page",
+        "render": true
+      },
+      {
+        "url": "https://support.airasia.com/s/article/Rewards-Malaysia-Redeem-with-airasia-points?language=en_GB",
+        "kind": "official-page",
+        "render": true
+      },
+      {
+        "url": "https://www.imoney.my/articles/how-much-is-an-airasia-big-point-really-worth-2",
+        "kind": "blog",
+        "render": false
+      },
+      {
+        "url": "https://dealy.my/blog/airasia-points-rewards-guide",
+        "kind": "blog",
+        "render": false
+      }
+    ]
+  },
   "global/programs/ana-mileage-club": {
     "name": "ANA Mileage Club",
     "pages": [
@@ -24,11 +214,1066 @@
       }
     ]
   },
+  "global/programs/asiana-club": {
+    "name": "Asiana Club",
+    "pages": [
+      {
+        "url": "https://10xtravel.com/asiana-airlines-asiana-club-award-charts/",
+        "kind": "blog",
+        "render": false
+      },
+      {
+        "url": "https://awardwallet.com/airlines/asiana-award-stopover-routing-rules/",
+        "kind": "blog",
+        "render": false
+      },
+      {
+        "url": "https://upgradedpoints.com/travel/airlines/asiana-airlines-asiana-club-loyalty-program/",
+        "kind": "blog",
+        "render": false
+      }
+    ]
+  },
+  "global/programs/atmos-rewards": {
+    "name": "Atmos Rewards",
+    "pages": [
+      {
+        "url": "https://www.alaskaair.com/atmosrewards/content/use-points/award-charts",
+        "kind": "official-page",
+        "render": true
+      },
+      {
+        "url": "https://onemileatatime.com/guides/redeem-alaska-atmos-rewards-points/",
+        "kind": "blog",
+        "render": false
+      },
+      {
+        "url": "https://10xtravel.com/atmos-award-charts/",
+        "kind": "blog",
+        "render": false
+      },
+      {
+        "url": "https://awardfares.com/blog/atmos-rewards-guide/",
+        "kind": "blog",
+        "render": false
+      }
+    ]
+  },
+  "global/programs/avianca-lifemiles": {
+    "name": "LifeMiles",
+    "pages": [
+      {
+        "url": "https://frequentmiler.com/avianca-sucks-some-of-the-life-out-of-lifemiles/",
+        "kind": "blog",
+        "render": false
+      },
+      {
+        "url": "https://upgradedpoints.com/news/lifemiles-award-chart-changes/",
+        "kind": "blog",
+        "render": false
+      },
+      {
+        "url": "https://frequentmiler.com/lifemiles-has-increased-some-award-costs-reduced-others-45k-business-class-to-uk-ireland/",
+        "kind": "blog",
+        "render": false
+      },
+      {
+        "url": "https://upgradedpoints.com/travel/airlines/avianca-lifemiles-loyalty-program/",
+        "kind": "blog",
+        "render": false
+      }
+    ]
+  },
+  "global/programs/ba-executive-club": {
+    "name": "Executive Club",
+    "pages": [
+      {
+        "url": "https://www.turningleftforless.com/british-airways-short-haul-award-chart/",
+        "kind": "blog",
+        "render": false
+      },
+      {
+        "url": "https://awardtravelfinder.com/award-charts/british-airways",
+        "kind": "blog",
+        "render": false
+      },
+      {
+        "url": "https://milelion.com/2025/12/16/details-british-airways-avios-award-devaluation/",
+        "kind": "blog",
+        "render": false
+      },
+      {
+        "url": "https://thepointsguy.com/news/british-airways-2025-avios-devaluation/",
+        "kind": "blog",
+        "render": false
+      }
+    ]
+  },
+  "global/programs/cathay-asia-miles": {
+    "name": "Asia Miles",
+    "pages": [
+      {
+        "url": "https://www.australianfrequentflyer.com.au/cathay-pacific-award-charts/",
+        "kind": "blog",
+        "render": false
+      },
+      {
+        "url": "https://suitesmile.com/blog/2026/05/02/cathay-pacific-asia-miles-award-charts/",
+        "kind": "blog",
+        "render": false
+      },
+      {
+        "url": "https://mainlymiles.com/2026/04/11/cathay-pacific-adjusts-asia-miles-award-rates-from-may-2026/",
+        "kind": "blog",
+        "render": false
+      }
+    ]
+  },
+  "global/programs/china-airlines-dynasty-flyer": {
+    "name": "Dynasty Flyer",
+    "pages": [
+      {
+        "url": "https://www.china-airlines.com/us/en/member/miles/redeem/reward-ticket",
+        "kind": "official-page",
+        "render": true
+      },
+      {
+        "url": "https://www.china-airlines.com/nz/en/about-china-airlines/media/news/20260506.html",
+        "kind": "official-page",
+        "render": false
+      },
+      {
+        "url": "https://helloaxel.com/en/airlines/china-airlines",
+        "kind": "blog",
+        "render": false
+      }
+    ]
+  },
+  "global/programs/china-eastern-eastern-miles": {
+    "name": "Eastern Miles",
+    "pages": [
+      {
+        "url": "https://easternmiles.ceair.com/member/huiyuanshouce/app/US-jfdh/exchangeAviation.html?20200916=",
+        "kind": "official-page",
+        "render": false
+      },
+      {
+        "url": "https://upgradedpoints.com/travel/airlines/best-ways-to-redeem-china-eastern-airlines-eastern-miles-points/",
+        "kind": "blog",
+        "render": false
+      },
+      {
+        "url": "https://www.rewardexpert.com/blog/china-eastern-airlines-eastern-miles-program-review/",
+        "kind": "blog",
+        "render": false
+      }
+    ]
+  },
+  "global/programs/china-southern-sky-pearl-club": {
+    "name": "Sky Pearl Club",
+    "pages": [
+      {
+        "url": "https://skypearl.csair.com/en/redemption/ticket_cz.html",
+        "kind": "official-page",
+        "render": false
+      },
+      {
+        "url": "https://skypearl.csair.com/en/redemption/upgrade_cz.html",
+        "kind": "official-page",
+        "render": false
+      },
+      {
+        "url": "https://upgradedpoints.com/travel/airlines/best-ways-to-redeem-china-southern-miles/",
+        "kind": "blog",
+        "render": false
+      }
+    ]
+  },
+  "global/programs/choice-privileges": {
+    "name": "Choice Privileges",
+    "pages": [
+      {
+        "url": "https://onemileatatime.com/deals/buy-choice-privileges-points/",
+        "kind": "blog",
+        "render": false
+      },
+      {
+        "url": "https://frequentmiler.com/choice-privileges-complete-guide/",
+        "kind": "blog",
+        "render": false
+      },
+      {
+        "url": "https://awardwallet.com/hotels/choice-privileges/",
+        "kind": "blog",
+        "render": false
+      },
+      {
+        "url": "https://upgradedpoints.com/travel/hotels/best-ways-to-redeem-choice-privileges-hotel-rewards-points/",
+        "kind": "blog",
+        "render": false
+      }
+    ]
+  },
+  "global/programs/copa-connectmiles": {
+    "name": "ConnectMiles",
+    "pages": [
+      {
+        "url": "https://www.crazy4points.com/programs/copa",
+        "kind": "blog",
+        "render": false
+      },
+      {
+        "url": "https://10xtravel.com/copa-airlines-connectmiles-award-charts/",
+        "kind": "blog",
+        "render": false
+      },
+      {
+        "url": "https://awardwallet.com/airlines/copa-connectmiles/",
+        "kind": "blog",
+        "render": false
+      }
+    ]
+  },
+  "global/programs/delta-skymiles": {
+    "name": "SkyMiles",
+    "pages": [
+      {
+        "url": "https://www.delta.com/us/en/skymiles/how-to-use-miles/travel-with-miles",
+        "kind": "official-page",
+        "render": false
+      },
+      {
+        "url": "https://thepointsguy.com/loyalty-programs/5-things-to-know-delta-skymiles",
+        "kind": "blog",
+        "render": false
+      },
+      {
+        "url": "https://awardfares.com/blog/skymiles-guide/",
+        "kind": "blog",
+        "render": false
+      }
+    ]
+  },
+  "global/programs/emirates-skywards": {
+    "name": "Emirates Skywards",
+    "pages": [
+      {
+        "url": "https://frequentmiler.com/emirates-makes-overnight-changes-to-partner-award-chart-for-the-better/",
+        "kind": "blog",
+        "render": false
+      },
+      {
+        "url": "https://awardwallet.com/news/airlines/emirates-partner-award-chart-changes-2026",
+        "kind": "blog",
+        "render": false
+      },
+      {
+        "url": "https://upgradedpoints.com/news/emirates-skywards-partner-award-chart-update-2026/",
+        "kind": "blog",
+        "render": false
+      },
+      {
+        "url": "https://awardwallet.com/news/airlines/emirates-qantas-partner-award-chart-changes/",
+        "kind": "blog",
+        "render": false
+      }
+    ]
+  },
+  "global/programs/ethiopian-shebamiles": {
+    "name": "ShebaMiles",
+    "pages": [
+      {
+        "url": "https://shebamiles.ethiopianairlines.com/spend-miles/star-alliance-award-chart",
+        "kind": "official-page",
+        "render": true
+      },
+      {
+        "url": "https://shebamiles.ethiopianairlines.com/miles/spend-miles",
+        "kind": "official-page",
+        "render": false
+      },
+      {
+        "url": "https://pointbagel.com/programs/ethiopian",
+        "kind": "blog",
+        "render": false
+      },
+      {
+        "url": "https://awardfares.com/programs/ethiopian-sheba-miles",
+        "kind": "blog",
+        "render": false
+      }
+    ]
+  },
+  "global/programs/etihad-guest": {
+    "name": "Etihad Guest",
+    "pages": [
+      {
+        "url": "https://upgradedpoints.com/travel/airlines/how-to-redeem-etihad-guest-miles/",
+        "kind": "blog",
+        "render": false
+      },
+      {
+        "url": "https://10xtravel.com/etihad-guest-award-charts/",
+        "kind": "blog",
+        "render": false
+      },
+      {
+        "url": "https://www.australianfrequentflyer.com.au/etihad-guest-award-charts-2024/",
+        "kind": "blog",
+        "render": false
+      },
+      {
+        "url": "https://awardfares.com/blog/etihad-guest-guide/",
+        "kind": "blog",
+        "render": false
+      }
+    ]
+  },
+  "global/programs/eva-air-infinity-mileage-lands": {
+    "name": "Infinity MileageLands",
+    "pages": [
+      {
+        "url": "https://10xtravel.com/eva-air-infinity-mileagelands-award-charts/",
+        "kind": "blog",
+        "render": false
+      },
+      {
+        "url": "https://aaronmileseng.com/en/eva-air-infinity-mileagelands-guide-en/",
+        "kind": "blog",
+        "render": false
+      },
+      {
+        "url": "https://milelion.com/2024/12/21/eva-air-infinity-mileagelands-an-underrated-programme-with-great-sweet-spots/",
+        "kind": "blog",
+        "render": false
+      },
+      {
+        "url": "https://awardfares.com/programs/eva-infinity-mileage-lands",
+        "kind": "blog",
+        "render": false
+      }
+    ]
+  },
+  "global/programs/finnair-plus": {
+    "name": "Finnair Plus",
+    "pages": [
+      {
+        "url": "https://www.finnair.com/en/finnair-plus/collect-and-use-avios/use-avios-on-finnair-award-flights",
+        "kind": "official-page",
+        "render": false
+      },
+      {
+        "url": "https://www.finnair.com/us-en/finnair-plus/collect-and-use-avios/use-avios-on-award-flights-with-partners",
+        "kind": "official-page",
+        "render": false
+      },
+      {
+        "url": "https://upgradedpoints.com/travel/airlines/best-ways-to-redeem-finnair-plus-avios/",
+        "kind": "blog",
+        "render": false
+      },
+      {
+        "url": "https://awardfares.com/blog/finnair-plus-guide/",
+        "kind": "blog",
+        "render": false
+      }
+    ]
+  },
+  "global/programs/flying-blue": {
+    "name": "Flying Blue",
+    "pages": [
+      {
+        "url": "https://princeoftravel.com/deals/air-france-klm-flying-blue-promo-rewards/",
+        "kind": "blog",
+        "render": false
+      },
+      {
+        "url": "https://awardwallet.com/news/flying-blue/award-pricing-changes-2023/",
+        "kind": "blog",
+        "render": false
+      },
+      {
+        "url": "https://awardtravelfinder.com/award-charts/flying-blue",
+        "kind": "blog",
+        "render": false
+      }
+    ]
+  },
+  "global/programs/frontier-miles": {
+    "name": "FRONTIER Miles",
+    "pages": [
+      {
+        "url": "https://www.flyfrontier.com/frontiermiles/how-to-use-miles/",
+        "kind": "official-page",
+        "render": false
+      },
+      {
+        "url": "https://www.flyfrontier.com/myfrontier/frontier-miles/use-miles/",
+        "kind": "official-page",
+        "render": false
+      },
+      {
+        "url": "https://thepointsguy.com/loyalty-programs/ultimate-guide-frontier-miles",
+        "kind": "blog",
+        "render": false
+      },
+      {
+        "url": "https://thepointsguy.com/airline/frontier-business-bundle-worth-it",
+        "kind": "blog",
+        "render": false
+      }
+    ]
+  },
+  "global/programs/gulf-air-falconflyer": {
+    "name": "Falconflyer",
+    "pages": [
+      {
+        "url": "https://falconflyer.gulfair.com/#/mileagecalculator?lang=en",
+        "kind": "official-page",
+        "render": true
+      },
+      {
+        "url": "https://www.rewardexpert.com/blog/gulf-air-falconflyer-program-review/",
+        "kind": "blog",
+        "render": false
+      },
+      {
+        "url": "https://bolehmiles.com/2026/10/07/gulf-air-adds-kul-sin-fifth-freedom-flight-and-opens-a-new-daily-route-to-bahrain/",
+        "kind": "blog",
+        "render": false
+      }
+    ]
+  },
+  "global/programs/hainan-fortune-wings-club": {
+    "name": "Fortune Wings Club",
+    "pages": [
+      {
+        "url": "https://ffp.hnair.com/FFPClub/en/jpjh/jlbxw/201809/t20180913_25594.html",
+        "kind": "official-page",
+        "render": false
+      },
+      {
+        "url": "https://ffp.hnair.com/FFPClub/en/xfjf/jfdhxz/index.html",
+        "kind": "official-page",
+        "render": false
+      },
+      {
+        "url": "https://10xtravel.com/hainan-airline-fortune-wings-club-award-charts/",
+        "kind": "blog",
+        "render": false
+      },
+      {
+        "url": "https://upgradedpoints.com/travel/airlines/best-ways-to-redeem-hainan-airlines-miles/",
+        "kind": "blog",
+        "render": false
+      }
+    ]
+  },
+  "global/programs/hilton-honors": {
+    "name": "Hilton Honors",
+    "pages": [
+      {
+        "url": "https://onemileatatime.com/guides/hilton-honors-points/",
+        "kind": "blog",
+        "render": false
+      },
+      {
+        "url": "https://onemileatatime.com/news/hilton-honors-increases-points-costs/",
+        "kind": "blog",
+        "render": false
+      },
+      {
+        "url": "https://thriftytraveler.com/news/hotels/hilton-raises-award-rates-2026/",
+        "kind": "blog",
+        "render": false
+      }
+    ]
+  },
+  "global/programs/i-prefer-hotel-rewards": {
+    "name": "I Prefer Hotel Rewards",
+    "pages": [
+      {
+        "url": "https://preferredhotels.com/offer/i-prefer-reward-nights",
+        "kind": "official-page",
+        "render": false
+      },
+      {
+        "url": "https://awardwallet.com/hotels/i-prefer-hotel-rewards/",
+        "kind": "blog",
+        "render": false
+      },
+      {
+        "url": "https://upgradedpoints.com/travel/hotels/preferred-hotels-resorts-i-prefer-hotel-rewards-loyalty-program/",
+        "kind": "blog",
+        "render": false
+      }
+    ]
+  },
+  "global/programs/iberia-club": {
+    "name": "Iberia Club",
+    "pages": [
+      {
+        "url": "https://www.headforpoints.com/2025/06/23/iberia-devalues-avios-reward-chart/",
+        "kind": "blog",
+        "render": false
+      },
+      {
+        "url": "https://upgradedpoints.com/travel/airlines/best-ways-to-redeem-iberia-club-avios/",
+        "kind": "blog",
+        "render": false
+      },
+      {
+        "url": "https://frequentmiler.com/best-uses-of-avios-british-airways-iberia-qatar-aer-lingus-finnair/",
+        "kind": "blog",
+        "render": false
+      },
+      {
+        "url": "https://www.aviosintelligence.com/zones",
+        "kind": "blog",
+        "render": false
+      }
+    ]
+  },
+  "global/programs/ihg-one-rewards": {
+    "name": "IHG One Rewards",
+    "pages": [
+      {
+        "url": "https://www.ihg.com/onerewards/content/us/en/reward-nights-pointsandcash",
+        "kind": "official-page",
+        "render": false
+      },
+      {
+        "url": "https://thepointsguy.com/loyalty-programs/ihg-one-rewards",
+        "kind": "blog",
+        "render": false
+      },
+      {
+        "url": "https://frequentmiler.com/ihg-rewards-complete-guide/",
+        "kind": "blog",
+        "render": false
+      },
+      {
+        "url": "https://awardwallet.com/hotels/ihg-one-rewards/dynamic-award-pricing/",
+        "kind": "blog",
+        "render": false
+      }
+    ]
+  },
+  "global/programs/jal-mileage-bank": {
+    "name": "JAL Mileage Bank",
+    "pages": [
+      {
+        "url": "https://10xtravel.com/jal-mileage-bank-award-charts/",
+        "kind": "blog",
+        "render": false
+      },
+      {
+        "url": "https://thriftytraveler.com/guides/points/japan-airlines-mileage-bank/",
+        "kind": "blog",
+        "render": false
+      },
+      {
+        "url": "https://awardwallet.com/airlines/japan-airlines-mileage-bank/",
+        "kind": "blog",
+        "render": false
+      }
+    ]
+  },
+  "global/programs/jetblue-trueblue": {
+    "name": "TrueBlue",
+    "pages": [
+      {
+        "url": "https://www.jetblue.com/trueblue/using-points",
+        "kind": "official-page",
+        "render": true
+      },
+      {
+        "url": "https://www.jetblue.com/help/trueblue-basics",
+        "kind": "official-page",
+        "render": true
+      },
+      {
+        "url": "https://awardwallet.com/airlines/jetblue-trueblue/partner-award-chart/",
+        "kind": "blog",
+        "render": false
+      },
+      {
+        "url": "https://10xtravel.com/jetblue-trueblue-award-pricing/",
+        "kind": "blog",
+        "render": false
+      }
+    ]
+  },
+  "global/programs/korean-air-skypass": {
+    "name": "SKYPASS",
+    "pages": [
+      {
+        "url": "https://awardwallet.com/airlines/korean-air-award-chart/",
+        "kind": "blog",
+        "render": false
+      },
+      {
+        "url": "https://upgradedpoints.com/travel/airlines/airline-peak-and-off-peak-award-charts/",
+        "kind": "blog",
+        "render": false
+      },
+      {
+        "url": "https://awardlocker.com/blog/korean-air-skypass-guide",
+        "kind": "blog",
+        "render": false
+      }
+    ]
+  },
+  "global/programs/latam-pass": {
+    "name": "LATAM Pass",
+    "pages": [
+      {
+        "url": "https://pointsnav.com/reward-programs/latam-airlines",
+        "kind": "blog",
+        "render": false
+      },
+      {
+        "url": "https://upgradedpoints.com/travel/airlines/best-ways-to-redeem-latam-pass-miles/",
+        "kind": "blog",
+        "render": false
+      },
+      {
+        "url": "https://thepointsguy.com/loyalty-programs/latam-pass-rewards",
+        "kind": "blog",
+        "render": false
+      },
+      {
+        "url": "https://onemileatatime.com/guides/redeem-points-miles-flights-within-south-america/",
+        "kind": "blog",
+        "render": false
+      }
+    ]
+  },
+  "global/programs/leading-hotels-of-the-world-leaders-club": {
+    "name": "Leading Hotels of the World Leaders Club",
+    "pages": [
+      {
+        "url": "https://www.crazy4points.com/programs/leading-hotels",
+        "kind": "blog",
+        "render": false
+      },
+      {
+        "url": "https://onemileatatime.com/guides/leading-hotels-of-the-world-leaders-club/",
+        "kind": "blog",
+        "render": false
+      },
+      {
+        "url": "https://roundstorunways.substack.com/p/leading-hotels-world-leaders-club-points",
+        "kind": "blog",
+        "render": false
+      },
+      {
+        "url": "https://pointsnav.com/reward-programs/leaders-club",
+        "kind": "blog",
+        "render": false
+      }
+    ]
+  },
+  "global/programs/malaysia-airlines-enrich": {
+    "name": "Enrich",
+    "pages": [
+      {
+        "url": "https://bolehmiles.com/enrich-redemption-chart/",
+        "kind": "blog",
+        "render": false
+      },
+      {
+        "url": "https://money.com.my/guides/how-to-redeem-credit-card-points-malaysia",
+        "kind": "blog",
+        "render": false
+      },
+      {
+        "url": "https://awardfares.com/programs/malaysia-airlines-enrich",
+        "kind": "blog",
+        "render": false
+      },
+      {
+        "url": "https://ma-prod65.adobecqms.net/my/en/enrich/enrich/partners/airlines/mag/malaysia-airlines/redeem-point.html",
+        "kind": "official-page",
+        "render": false
+      }
+    ]
+  },
+  "global/programs/marriott-bonvoy": {
+    "name": "Marriott Bonvoy",
+    "pages": [
+      {
+        "url": "https://www.marriott.com/loyalty/terms/default.mi",
+        "kind": "official-page",
+        "render": false
+      },
+      {
+        "url": "https://onemileatatime.com/insights/marriott-bonvoy-award-chart/",
+        "kind": "blog",
+        "render": false
+      },
+      {
+        "url": "https://awardwallet.com/hotels/marriott-bonvoy/award-chart-history/",
+        "kind": "blog",
+        "render": false
+      },
+      {
+        "url": "https://upgradedpoints.com/news/marriott-bonvoy-dynamic-pricing-award-chart-removal/",
+        "kind": "blog",
+        "render": false
+      }
+    ]
+  },
+  "global/programs/qantas-frequent-flyer": {
+    "name": "Qantas Frequent Flyer",
+    "pages": [
+      {
+        "url": "https://www.pointhacks.com.au/news/qantas-new-reward-seat-tables-2025/",
+        "kind": "blog",
+        "render": false
+      },
+      {
+        "url": "https://awardtravelfinder.com/award-charts/qantas",
+        "kind": "blog",
+        "render": false
+      },
+      {
+        "url": "https://awardfares.com/blog/qantas-frequent-flyer-guide/",
+        "kind": "blog",
+        "render": false
+      },
+      {
+        "url": "https://rewardsthatfly.com.au/guides/qantas-frequent-flyer-guide-2026",
+        "kind": "blog",
+        "render": false
+      }
+    ]
+  },
+  "global/programs/qatar-privilege-club": {
+    "name": "Qatar Airways Privilege Club",
+    "pages": [
+      {
+        "url": "https://thepointsguy.com/loyalty-programs/qatar-airways-privilege-club",
+        "kind": "blog",
+        "render": false
+      },
+      {
+        "url": "https://upgradedpoints.com/travel/airlines/best-ways-to-redeem-qatar-avios/",
+        "kind": "blog",
+        "render": false
+      },
+      {
+        "url": "https://awardwallet.com/airlines/qatar-avios-award-chart/",
+        "kind": "blog",
+        "render": false
+      },
+      {
+        "url": "https://10xtravel.com/qatar-airways-privilege-club-award-charts/",
+        "kind": "blog",
+        "render": false
+      }
+    ]
+  },
+  "global/programs/royal-brunei-royal-skies": {
+    "name": "Royal Skies",
+    "pages": [
+      {
+        "url": "https://www.flyroyalbrunei.com/brunei/en/royal-skies/mileage-calculator/show-me-where-i-can-fly-to/",
+        "kind": "official-page",
+        "render": true
+      },
+      {
+        "url": "https://www.flyroyalbrunei.com/brunei/en/royal-skies/mileage-calculator/how-many-miles-to-upgrade/",
+        "kind": "official-page",
+        "render": true
+      },
+      {
+        "url": "https://www.flyroyalbrunei.com/brunei/en/royal-skies/using-miles/flight-reward/",
+        "kind": "official-page",
+        "render": false
+      },
+      {
+        "url": "https://www.crazy4points.com/programs/royal-brunei",
+        "kind": "blog",
+        "render": false
+      }
+    ]
+  },
+  "global/programs/royal-orchid-plus": {
+    "name": "Royal Orchid Plus",
+    "pages": [
+      {
+        "url": "https://10xtravel.com/thai-airways-royal-orchid-plus-award-charts/",
+        "kind": "blog",
+        "render": false
+      },
+      {
+        "url": "https://upgradedpoints.com/travel/airlines/best-ways-to-redeem-thai-airways-royal-orchid-plus-miles/",
+        "kind": "blog",
+        "render": false
+      },
+      {
+        "url": "https://awardfares.com/programs/thai-airways-royal-orchid-plus",
+        "kind": "blog",
+        "render": false
+      }
+    ]
+  },
+  "global/programs/saa-voyager": {
+    "name": "Voyager",
+    "pages": [
+      {
+        "url": "https://voyager.flysaa.com/sa-dynamic-award",
+        "kind": "official-page",
+        "render": false
+      },
+      {
+        "url": "https://voyager.flysaa.com/saa-award",
+        "kind": "official-page",
+        "render": false
+      },
+      {
+        "url": "https://upgradedpoints.com/travel/airlines/best-ways-to-redeem-south-african-airways-voyager-miles/",
+        "kind": "blog",
+        "render": false
+      },
+      {
+        "url": "https://www.crazy4points.com/programs/south-african-airways",
+        "kind": "blog",
+        "render": false
+      }
+    ]
+  },
+  "global/programs/saudia-alfursan": {
+    "name": "Alfursan",
+    "pages": [
+      {
+        "url": "https://www.saudia.com/loyalty-program/about-alfursan-program/alfursan-miles/miles-redemption",
+        "kind": "official-page",
+        "render": true
+      },
+      {
+        "url": "https://www.saudia.com/loyalty-program/about-alfursan-program/alfursan-miles/miles-redemption/skyteam-reward-table",
+        "kind": "official-page",
+        "render": true
+      },
+      {
+        "url": "https://10xtravel.com/saudia-alfursan-miles-award-charts/",
+        "kind": "blog",
+        "render": false
+      },
+      {
+        "url": "https://awardfares.com/programs/saudia-alfursan",
+        "kind": "blog",
+        "render": false
+      }
+    ]
+  },
+  "global/programs/singapore-airlines-krisflyer": {
+    "name": "KrisFlyer",
+    "pages": [
+      {
+        "url": "https://mainlymiles.com/2025/11/19/singapore-airlines-krisflyer-award-prices-by-route-2/",
+        "kind": "blog",
+        "render": false
+      },
+      {
+        "url": "https://awardtravelfinder.com/singapore-krisflyer-guides",
+        "kind": "blog",
+        "render": false
+      },
+      {
+        "url": "https://suitesmile.com/blog/2025/08/25/krisflyer-devaluation-miles-singapore-airlines-2025/",
+        "kind": "blog",
+        "render": false
+      }
+    ]
+  },
+  "global/programs/southwest-rapid-rewards": {
+    "name": "Rapid Rewards",
+    "pages": [
+      {
+        "url": "https://www.southwest.com/rapidrewards/how-to-redeem",
+        "kind": "official-page",
+        "render": false
+      },
+      {
+        "url": "https://www.point.me/insights/how-much-are-southwest-rapid-rewards-points-worth/",
+        "kind": "blog",
+        "render": false
+      },
+      {
+        "url": "https://awardwallet.com/blog/southwest-rapid-rewards-guide",
+        "kind": "blog",
+        "render": false
+      }
+    ]
+  },
+  "global/programs/tap-miles-and-go": {
+    "name": "TAP Miles&Go",
+    "pages": [
+      {
+        "url": "https://www.flytap.com/en-it/terms-and-conditions-miles-and-go",
+        "kind": "official-page",
+        "render": false
+      },
+      {
+        "url": "https://publish-p133109-e1368204.adobeaemcloud.com/content/dam/tap/media/global/PDFs/TAP%20Miles%26Go/utilizar-milhas/Comprar%20bilhete/TAP/2026/Table-Award-Ticket-Values-EN-v2.pdf",
+        "kind": "official-page",
+        "render": false
+      },
+      {
+        "url": "https://publish-p133109-e1368204.adobeaemcloud.com/content/dam/tap/media/global/PDFs/TAP%20Miles%26Go/utilizar-milhas/Comprar%20bilhete/Star%20Alliance/2026/en-tabela-star-alliance-mai2026.pdf",
+        "kind": "official-page",
+        "render": false
+      },
+      {
+        "url": "https://awardhack.com/award-programs/tap-miles-and-go",
+        "kind": "blog",
+        "render": false
+      }
+    ]
+  },
+  "global/programs/turkish-airlines-miles-and-smiles": {
+    "name": "Miles&Smiles",
+    "pages": [
+      {
+        "url": "https://awardfares.com/blog/miles-and-smiles-guide/",
+        "kind": "blog",
+        "render": false
+      },
+      {
+        "url": "https://10xtravel.com/turkish-airlines-award-charts/",
+        "kind": "blog",
+        "render": false
+      },
+      {
+        "url": "https://frequentmiler.com/best-uses-for-turkish-miles-smiles-miles/",
+        "kind": "blog",
+        "render": false
+      }
+    ]
+  },
+  "global/programs/united-mileageplus": {
+    "name": "MileagePlus",
+    "pages": [
+      {
+        "url": "https://www.loyaltytip.com/airline/united-airlines/united-mileageplus-award-chart/",
+        "kind": "blog",
+        "render": false
+      },
+      {
+        "url": "https://viewfromthewing.com/united-airlines-raises-saver-business-class-awards-to-europe-even-cardholders-need-more-miles/",
+        "kind": "blog",
+        "render": false
+      },
+      {
+        "url": "https://10xtravel.com/united-airlines-mileageplus-award-charts/",
+        "kind": "blog",
+        "render": false
+      },
+      {
+        "url": "https://awardwallet.com/airlines/united-mileageplus/partner-award-chart/",
+        "kind": "blog",
+        "render": false
+      }
+    ]
+  },
+  "global/programs/velocity-frequent-flyer": {
+    "name": "Velocity Frequent Flyer",
+    "pages": [
+      {
+        "url": "https://www.velocityfrequentflyer.com/flying-status/use-points-for-flights",
+        "kind": "official-page",
+        "render": false
+      },
+      {
+        "url": "https://awardfares.com/blog/velocity-guide/",
+        "kind": "blog",
+        "render": false
+      },
+      {
+        "url": "https://10xtravel.com/virgin-australia-velocity-frequent-flyer-award-charts/",
+        "kind": "blog",
+        "render": false
+      }
+    ]
+  },
+  "global/programs/virgin-atlantic-flying-club": {
+    "name": "Flying Club",
+    "pages": [
+      {
+        "url": "https://www.virginatlantic.com/flying-club/spend-points/reward-seats",
+        "kind": "official-page",
+        "render": false
+      },
+      {
+        "url": "https://www.virginatlantic.com/flying-club/spend-points/reward-seats/saver-reward-seats",
+        "kind": "official-page",
+        "render": false
+      },
+      {
+        "url": "https://frequentmiler.com/virgin-atlantic-still-has-award-charts-and-theyre-pretty-good/",
+        "kind": "blog",
+        "render": false
+      },
+      {
+        "url": "https://awardfares.com/blog/flying-club-guide/",
+        "kind": "blog",
+        "render": false
+      }
+    ]
+  },
+  "global/programs/vueling-club": {
+    "name": "Vueling Club",
+    "pages": [
+      {
+        "url": "https://www.headforpoints.com/2025/10/27/how-to-earn-and-spend-avios-on-vueling-flights-3/",
+        "kind": "blog",
+        "render": false
+      },
+      {
+        "url": "https://10xtravel.com/vueling-club-program-guide/",
+        "kind": "blog",
+        "render": false
+      },
+      {
+        "url": "https://maxyourtrip.com/vueling-club-avios/",
+        "kind": "blog",
+        "render": false
+      }
+    ]
+  },
   "global/programs/world-of-hyatt": {
     "name": "World of Hyatt",
     "pages": [
       {
         "url": "https://thepointsguy.com/loyalty-programs/ultimate-guide-world-of-hyatt",
+        "kind": "blog",
+        "render": false
+      }
+    ]
+  },
+  "global/programs/wyndham-rewards": {
+    "name": "Wyndham Rewards",
+    "pages": [
+      {
+        "url": "https://www.wyndhamhotels.com/wyndham-rewards/redeem",
+        "kind": "official-page",
+        "render": false
+      },
+      {
+        "url": "https://onemileatatime.com/news/wyndham-rewards-award-chart-changes/",
+        "kind": "blog",
+        "render": false
+      },
+      {
+        "url": "https://upgradedpoints.com/news/wyndham-4-award-tiers-changes/",
+        "kind": "blog",
+        "render": false
+      },
+      {
+        "url": "https://awardwallet.com/news/wyndham-rewards/new-four-tier-award-pricing/",
         "kind": "blog",
         "render": false
       }
