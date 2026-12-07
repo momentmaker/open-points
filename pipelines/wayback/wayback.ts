@@ -16,14 +16,20 @@ type Located = Pick<Snapshot, "timestamp" | "original">;
 const CDX_ENDPOINT = "https://web.archive.org/cdx/search/cdx";
 const ASSET = /\.(js|css|png|jpe?g|gif|svg|ico|webp|woff2?|ttf|json|xml|pdf)(\?|$)/i;
 
+const ANY_QUERY = "?*";
+
+const pageOf = (url: string): string => url.split("?")[0].replace(/\/+$/, "").toLowerCase();
+
 export function cdxUrl(pageUrl: string, to?: string): string {
+  const anyQuery = pageUrl.endsWith(ANY_QUERY);
   const params = new URLSearchParams({
-    url: pageUrl,
+    url: anyQuery ? pageUrl.slice(0, -ANY_QUERY.length).replace(/\/+$/, "") : pageUrl,
     output: "json",
     fl: "timestamp,original,statuscode,digest",
     filter: "statuscode:200",
     collapse: "digest",
   });
+  if (anyQuery) params.set("matchType", "prefix");
   if (to) params.set("to", to);
   return `${CDX_ENDPOINT}?${params}`;
 }
@@ -108,7 +114,10 @@ export function snapshotDate(s: Pick<Snapshot, "timestamp">): string {
 export async function listSnapshots(fetcher: Fetcher, pageUrl: string, to?: string): Promise<Snapshot[]> {
   const response = await fetcher.get(cdxUrl(pageUrl, to));
   if (response.status !== 200) throw new Error(`CDX query failed (${response.status}) for ${pageUrl}`);
-  return parseCdx(response.body);
+  const snapshots = parseCdx(response.body);
+  if (!pageUrl.endsWith(ANY_QUERY)) return snapshots;
+  const page = pageOf(pageUrl);
+  return snapshots.filter((s) => pageOf(s.original) === page);
 }
 
 export async function listSnapshotsForUrls(fetcher: Fetcher, urls: string[], to?: string): Promise<Snapshot[]> {

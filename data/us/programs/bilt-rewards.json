@@ -1,0 +1,38 @@
+{
+  "$schema": "https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0/schema/v0/program.schema.json",
+  "id": "us/programs/bilt-rewards",
+  "events": [],
+  "initial": {
+    "effective": "2026-12-05",
+    "sources": [
+      {
+        "accessed": "2026-12-05",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": null,
+        "type": "primary",
+        "url": "https://www.bilt.com/rewards"
+      },
+      {
+        "accessed": "2026-12-05",
+        "archive_url": null,
+        "kind": "blog",
+        "quote": null,
+        "type": "secondary",
+        "url": "https://travel-on-points.com/combine-credit-card-points/"
+      }
+    ],
+    "state": {
+      "bookable": "none",
+      "links": {
+        "official": "https://www.bilt.com/rewards"
+      },
+      "name": {
+        "en": "Bilt Rewards"
+      },
+      "operator": "none",
+      "pooling": "none",
+      "type": "bank"
+    }
+  }
+}
