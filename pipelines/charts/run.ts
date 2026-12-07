@@ -1,3 +1,4 @@
+import { isValidFullDate } from "../../src/dates.js";
 import { replay, type Timeline } from "../../src/replay.js";
 import type { StructuredAsk } from "./ask.js";
 import { chartSources, checkAwardPrices, checkDisagreements, checkHotelPrices, checkZones } from "./check.js";
@@ -10,10 +11,12 @@ export interface SkippedPage {
   reason: string;
 }
 
-function notices(existing: Timeline | null, pricing: string, skipped: SkippedPage[]): string[] {
-  const before = existing ? (replay(existing, "new").state as { pricing?: string }).pricing : undefined;
-  const replaced = before === "chart" && pricing !== "chart" ? [`This replaces a fixed award chart with pricing ${pricing}; confirm the program really changed`] : [];
-  return [...replaced, ...skipped.map((page) => `${page.url} could not be read: ${page.reason}`)];
+function notices(input: { existing: Timeline | null; skipped: SkippedPage[]; today: string }, pricing: string, dates: { effective: string | null; effective_future: string | null }): string[] {
+  const before = input.existing ? (replay(input.existing, "new").state as { pricing?: string }).pricing : undefined;
+  const lines = before === "chart" && pricing !== "chart" ? [`This replaces a fixed award chart with pricing ${pricing}; confirm the program really changed`] : [];
+  if (dates.effective_future !== null) lines.push(`A page announces a new chart from ${dates.effective_future}; rerun on or after that date`);
+  if (dates.effective !== null && isValidFullDate(dates.effective) && dates.effective > input.today) lines.push(`The page's effective date ${dates.effective} is in the future; the record is dated today`);
+  return [...lines, ...input.skipped.map((page) => `${page.url} could not be read: ${page.reason}`)];
 }
 
 export async function buildChart(input: {
@@ -38,7 +41,7 @@ export async function buildChart(input: {
     const used = [...zoned.extraction.tables.flatMap((t) => t.rows.map((r) => r.page)), ...zoned.extraction.quotes.map((q) => q.page)];
     const sources = chartSources(used, zoned.extraction.quotes, input.pages, input.today);
     if (sources.length === 0) throw new Error(`${input.programName}: no page supports the chart; check the sources`);
-    const findings = { notices: notices(input.existing, state.pricing, input.skipped), unfound: priced.unfound, removed: zoned.removed, dropped, disagreements: checkDisagreements(raw, texts) };
+    const findings = { notices: notices(input, state.pricing, raw), unfound: priced.unfound, removed: zoned.removed, dropped, disagreements: checkDisagreements(raw, texts) };
     return { timeline: chartTimeline({ kind: input.kind, id, existing: input.existing, state: state as never, sources, effective: raw.effective, today: input.today }), markdown: awardMarkdown(input.programName, input.pages, state, findings) };
   }
   const raw = await extractHotel(input.ask, input.programName, input.pages);
@@ -48,6 +51,6 @@ export async function buildChart(input: {
   const used = [...priced.extraction.categories.map((c) => c.page), ...priced.extraction.quotes.map((q) => q.page)];
   const sources = chartSources(used, priced.extraction.quotes, input.pages, input.today);
   if (sources.length === 0) throw new Error(`${input.programName}: no page supports the chart; check the sources`);
-  const findings = { notices: notices(input.existing, state.pricing, input.skipped), unfound: priced.unfound, removed: [], dropped, disagreements: [] };
+  const findings = { notices: notices(input, state.pricing, raw), unfound: priced.unfound, removed: [], dropped, disagreements: [] };
   return { timeline: chartTimeline({ kind: input.kind, id, existing: input.existing, state: state as never, sources, effective: raw.effective, today: input.today }), markdown: hotelMarkdown(input.programName, input.pages, state, findings) };
 }

@@ -282,3 +282,4 @@ Official chart URLs join the watcher's weekly page list. A changed official page
 - Program and carrier ids are checked: an unknown program, carrier or airport code is an error naming it.
 - The watcher skips official chart pages that are PDFs, with a warning; it doesn't read PDFs yet.
 - A rerun that replaces a fixed chart (`pricing: "chart"`) with dynamic or unknown pricing is not refused; the PR's "Check these" list opens with it, and also lists each source page that could not be read, with the reason.
+- Extraction returns the chart in force today; a page announcing a future chart sets `effective_future`, and the PR's "Check these" list asks for a rerun from that date. A stated effective date after today is dated today and flagged there too.

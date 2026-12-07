@@ -68,6 +68,7 @@ test("a hotel extraction becomes a valid hotel chart", () => {
     dynamic_cap: null,
     notes: { free_night: null, other: null },
     effective: null,
+    effective_future: null,
     quotes: [],
   };
   const { state } = toHotelState(x, "global/programs/world-of-hyatt");
@@ -120,6 +121,7 @@ test("hotel pieces that cannot validate are dropped and reported", () => {
     dynamic_cap: null,
     notes: { free_night: null, other: null },
     effective: null,
+    effective_future: null,
     quotes: [],
   };
   const { state, dropped } = toHotelState(x, "global/programs/world-of-hyatt");

@@ -56,6 +56,7 @@ export const awardExtractionSchema = z.object({
   dynamic_cap: prices.nullable(),
   notes: z.object({ stopovers: z.string().nullable(), open_jaw: z.string().nullable(), mixed_cabin: z.string().nullable() }),
   effective: z.string().nullable().describe("YYYY-MM-DD the chart took effect, only if a page states it"),
+  effective_future: z.string().nullable().describe("YYYY-MM-DD a future chart starts, only if a page announces one"),
   quotes: z.array(z.object({ page: z.number().int().nonnegative(), quote: z.string() })),
   disagreements: z.array(
     z.object({
@@ -84,6 +85,7 @@ export const hotelExtractionSchema = z.object({
   dynamic_cap: z.number().int().positive().nullable(),
   notes: z.object({ free_night: z.string().nullable(), other: z.string().nullable() }),
   effective: z.string().nullable(),
+  effective_future: z.string().nullable().describe("YYYY-MM-DD a future chart starts, only if a page announces one"),
   quotes: z.array(z.object({ page: z.number().int().nonnegative(), quote: z.string() })),
 });
 export type HotelExtraction = z.infer<typeof hotelExtractionSchema>;
@@ -99,6 +101,7 @@ one_way: "allowed" if one-way awards are sold, "half-round-trip" if a one-way co
 surcharges_default is the usual level of carrier-imposed surcharges on these awards ("none", "low", "high"), null if not stated; surcharges_by_carrier lists airlines the pages single out, by two-character IATA code, with a typical amount in US dollars if stated.
 notes: one short sentence each on stopover, open-jaw and mixed-cabin rules if the pages state them.
 effective: the date this chart took effect, if a page states it, as YYYY-MM-DD.
+Return the chart in force today. If a page announces a future chart, ignore it except to set effective_future to its start date.
 quotes: for each page you used, one short line copied exactly from it, such as a table row.
 disagreements: when an official page and another page give different prices for the same row and cabin, list both with their page numbers.
 Only report what the pages state.`;
@@ -109,6 +112,7 @@ pricing: "chart" if the pages give fixed points prices per hotel category; "dyna
 categories: one per hotel category, named as the chart names it ("1", "A", "Tier 2"). prices lists each season the chart prices (for example off-peak, standard, peak) with its points per night, null if the chart doesn't give it. page is the number of the page the prices are copied from; prefer official pages.
 notes: free_night is one short sentence on any free-night benefit on award stays (such as every fifth night free); other is one short sentence on anything else a planner must know.
 effective: the date this chart took effect, if a page states it, as YYYY-MM-DD.
+Return the chart in force today. If a page announces a future chart, ignore it except to set effective_future to its start date.
 quotes: for each page you used, one short line copied exactly from it.
 Only report what the pages state.`;
 

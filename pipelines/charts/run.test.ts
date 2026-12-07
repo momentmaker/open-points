@@ -62,3 +62,20 @@ test("source pages that could not be read are listed to check", async () => {
   const { markdown } = await awardRun(extraction(), { skipped: [{ url: "https://air.example/partners.pdf", reason: "HTTP 403" }] });
   assert.match(markdown, /- https:\/\/air\.example\/partners\.pdf could not be read: HTTP 403/);
 });
+
+test("a future effective date is dated today and flagged", async () => {
+  const { timeline: written, markdown } = await awardRun(extraction({ effective: "2099-01-01" }));
+  assert.equal(written?.initial.effective, "2026-12-08");
+  assert.match(markdown, /- The page's effective date 2099-01-01 is in the future; the record is dated today/);
+});
+
+test("a page announcing a future chart is flagged to rerun from that date", async () => {
+  const { markdown } = await awardRun(extraction({ effective_future: "2027-03-01" }));
+  assert.match(markdown, /- A page announces a new chart from 2027-03-01; rerun on or after that date/);
+});
+
+test("a hotel page announcing a future chart is flagged too", async () => {
+  const hotel = { pricing: "chart", categories: [{ category: "1", prices: [{ season: "Standard", points: 35000 }], page: 0 }], dynamic_floor: null, dynamic_cap: null, notes: { free_night: null, other: null }, effective: null, effective_future: "2027-03-01", quotes: [] };
+  const { markdown } = await buildChart({ program: "global/programs/hotel-points", programName: "Hotel Points", kind: "hotel-chart", pages, ask: askReturning(hotel), knownCarriers: new Set(), existing: null, skipped: [], today: "2026-12-08" });
+  assert.match(markdown, /- A page announces a new chart from 2027-03-01; rerun on or after that date/);
+});

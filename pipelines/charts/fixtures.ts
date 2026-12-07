@@ -27,6 +27,7 @@ export function extraction(over: Partial<AwardExtraction> = {}): AwardExtraction
     dynamic_cap: null,
     notes: { stopovers: "5,000 points", open_jaw: null, mixed_cabin: null },
     effective: null,
+    effective_future: null,
     quotes: [{ page: 0, quote: "Business 75,000" }],
     disagreements: [],
     ...over,

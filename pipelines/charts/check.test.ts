@@ -20,7 +20,7 @@ test("prices not stated on their page become null and are listed", () => {
 });
 
 test("hotel prices are checked the same way", () => {
-  const x = { pricing: "chart" as const, categories: [{ category: "1", prices: [{ season: "standard", points: 5000 }, { season: "peak", points: 6500 }], page: 0 }], dynamic_floor: null, dynamic_cap: null, notes: { free_night: null, other: null }, effective: null, quotes: [] };
+  const x = { pricing: "chart" as const, categories: [{ category: "1", prices: [{ season: "standard", points: 5000 }, { season: "peak", points: 6500 }], page: 0 }], dynamic_floor: null, dynamic_cap: null, notes: { free_night: null, other: null }, effective: null, effective_future: null, quotes: [] };
   const { extraction: checked, unfound } = checkHotelPrices(x, ["Category 1: 5,000 points"]);
   assert.deepEqual(checked.categories[0].prices, [{ season: "standard", points: 5000 }, { season: "peak", points: null }]);
   assert.equal(unfound.length, 1);
