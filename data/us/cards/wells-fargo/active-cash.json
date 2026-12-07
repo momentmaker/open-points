@@ -1,0 +1,89 @@
+{
+  "$schema": "https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0/schema/v0/card.schema.json",
+  "id": "us/cards/wells-fargo/active-cash",
+  "events": [],
+  "initial": {
+    "effective": "2021-07-01",
+    "sources": [
+      {
+        "accessed": "2026-12-07",
+        "archive_url": "https://web.archive.org/web/20210701062205/https://creditcards.wellsfargo.com/active-cash-credit-card/?sub_channel=REF&vendor_code=WF",
+        "kind": "official-page",
+        "quote": "Read the Wells Fargo Active Cash Visa Card Agreement",
+        "type": "primary",
+        "url": "https://creditcards.wellsfargo.com/active-cash-credit-card/?sub_channel=REF&vendor_code=WF"
+      },
+      {
+        "accessed": "2026-12-07",
+        "archive_url": "https://web.archive.org/web/20210701062205/https://creditcards.wellsfargo.com/active-cash-credit-card/?sub_channel=REF&vendor_code=WF",
+        "kind": "official-page",
+        "quote": "$0 Annual Fee",
+        "type": "primary",
+        "url": "https://creditcards.wellsfargo.com/active-cash-credit-card/?sub_channel=REF&vendor_code=WF"
+      },
+      {
+        "accessed": "2026-12-07",
+        "archive_url": "https://web.archive.org/web/20220402011804/https://creditcards.wellsfargo.com/active-cash-credit-card/?sub_channel=SEO&vendor_code=G",
+        "kind": "official-page",
+        "quote": "There is a 3% fee for each foreign transaction amount converted to U.S. dollars.",
+        "type": "primary",
+        "url": "https://creditcards.wellsfargo.com/active-cash-credit-card/?sub_channel=SEO&vendor_code=G"
+      },
+      {
+        "accessed": "2026-12-07",
+        "archive_url": "https://web.archive.org/web/20210701062205/https://creditcards.wellsfargo.com/active-cash-credit-card/?sub_channel=REF&vendor_code=WF",
+        "kind": "official-page",
+        "quote": "Earn unlimited 2% cash rewards on purchases",
+        "type": "primary",
+        "url": "https://creditcards.wellsfargo.com/active-cash-credit-card/?sub_channel=REF&vendor_code=WF"
+      }
+    ],
+    "state": {
+      "annual_fee": {
+        "amount": 0,
+        "currency": "USD",
+        "first_year_waived": false,
+        "tax_included": null,
+        "waiver_condition": null
+      },
+      "benefits": null,
+      "business": "none",
+      "credits": null,
+      "earn": {
+        "other": {
+          "auto_top_category": false,
+          "cap": null,
+          "cap_group": null,
+          "category": "other",
+          "channel": "any",
+          "label": "Earn unlimited 2% cash rewards on purchases",
+          "min_transaction": null,
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 2,
+          "rotating": false,
+          "rounding": null
+        }
+      },
+      "family": "active-cash",
+      "fx_fee_bps": 300,
+      "issuer": "us/issuers/wells-fargo",
+      "links": {
+        "official": "https://creditcards.wellsfargo.com/active-cash-credit-card/",
+        "terms": null
+      },
+      "name": {
+        "en": "Wells Fargo Active Cash® Card"
+      },
+      "network": "visa",
+      "offers": null,
+      "predecessor": null,
+      "program": "us/programs/wells-fargo-rewards",
+      "requires_local_credit_history": null,
+      "segment": "personal",
+      "status": "active"
+    }
+  }
+}
