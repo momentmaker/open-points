@@ -1365,5 +1365,293 @@
         "terms": null
       }
     }
+  },
+  "us/cards/citi/strata-elite": {
+    "card": "Citi Strata Elite® Card",
+    "urls": [
+      "https://www.citi.com/credit-cards/citi-strata-elite-credit-card"
+    ],
+    "static": {
+      "name": {
+        "en": "Citi Strata Elite® Card"
+      },
+      "issuer": "us/issuers/citi",
+      "network": "mastercard",
+      "segment": "personal",
+      "family": "strata",
+      "status": "active",
+      "predecessor": null,
+      "program": "us/programs/citi-thankyou",
+      "business": "none",
+      "requires_local_credit_history": null,
+      "links": {
+        "official": "https://www.citi.com/credit-cards/citi-strata-elite-credit-card",
+        "terms": null
+      }
+    }
+  },
+  "us/cards/citi/strata-premier": {
+    "card": "Citi Strata Premier® Card",
+    "urls": [
+      "https://www.citi.com/credit-cards/citi-strata-premier-credit-card"
+    ],
+    "static": {
+      "name": {
+        "en": "Citi Strata Premier® Card"
+      },
+      "issuer": "us/issuers/citi",
+      "network": "mastercard",
+      "segment": "personal",
+      "family": "strata",
+      "status": "active",
+      "predecessor": null,
+      "program": "us/programs/citi-thankyou",
+      "business": "none",
+      "requires_local_credit_history": null,
+      "links": {
+        "official": "https://www.citi.com/credit-cards/citi-strata-premier-credit-card",
+        "terms": null
+      }
+    }
+  },
+  "us/cards/citi/strata": {
+    "card": "Citi Strata® Card",
+    "urls": [
+      "https://www.citi.com/credit-cards/citi-strata-credit-card"
+    ],
+    "static": {
+      "name": {
+        "en": "Citi Strata® Card"
+      },
+      "issuer": "us/issuers/citi",
+      "network": "mastercard",
+      "segment": "personal",
+      "family": "strata",
+      "status": "active",
+      "predecessor": null,
+      "program": "us/programs/citi-thankyou",
+      "business": "none",
+      "requires_local_credit_history": null,
+      "links": {
+        "official": "https://www.citi.com/credit-cards/citi-strata-credit-card",
+        "terms": null
+      }
+    }
+  },
+  "us/cards/citi/double-cash": {
+    "card": "Citi Double Cash® Card",
+    "urls": [
+      "https://www.citi.com/credit-cards/citi-double-cash-credit-card"
+    ],
+    "static": {
+      "name": {
+        "en": "Citi Double Cash® Card"
+      },
+      "issuer": "us/issuers/citi",
+      "network": "mastercard",
+      "segment": "personal",
+      "family": "double-cash",
+      "status": "active",
+      "predecessor": null,
+      "program": "us/programs/citi-thankyou",
+      "business": "none",
+      "requires_local_credit_history": null,
+      "links": {
+        "official": "https://www.citi.com/credit-cards/citi-double-cash-credit-card",
+        "terms": null
+      }
+    }
+  },
+  "us/cards/wells-fargo/autograph": {
+    "card": "Wells Fargo Autograph Visa® Card",
+    "urls": [
+      "https://creditcards.wellsfargo.com/autograph-visa-credit-card/"
+    ],
+    "static": {
+      "name": {
+        "en": "Wells Fargo Autograph Visa® Card"
+      },
+      "issuer": "us/issuers/wells-fargo",
+      "network": "visa",
+      "segment": "personal",
+      "family": "autograph",
+      "status": "active",
+      "predecessor": null,
+      "program": "us/programs/wells-fargo-rewards",
+      "business": "none",
+      "requires_local_credit_history": null,
+      "links": {
+        "official": "https://creditcards.wellsfargo.com/autograph-visa-credit-card/",
+        "terms": null
+      }
+    }
+  },
+  "us/cards/wells-fargo/autograph-journey": {
+    "card": "Wells Fargo Autograph Journey Visa® Card",
+    "urls": [
+      "https://creditcards.wellsfargo.com/autograph-journey-visa-credit-card/"
+    ],
+    "static": {
+      "name": {
+        "en": "Wells Fargo Autograph Journey Visa® Card"
+      },
+      "issuer": "us/issuers/wells-fargo",
+      "network": "visa",
+      "segment": "personal",
+      "family": "autograph",
+      "status": "active",
+      "predecessor": null,
+      "program": "us/programs/wells-fargo-rewards",
+      "business": "none",
+      "requires_local_credit_history": null,
+      "links": {
+        "official": "https://creditcards.wellsfargo.com/autograph-journey-visa-credit-card/",
+        "terms": null
+      }
+    }
+  },
+  "us/cards/wells-fargo/active-cash": {
+    "card": "Wells Fargo Active Cash® Card",
+    "urls": [
+      "https://creditcards.wellsfargo.com/active-cash-credit-card/"
+    ],
+    "static": {
+      "name": {
+        "en": "Wells Fargo Active Cash® Card"
+      },
+      "issuer": "us/issuers/wells-fargo",
+      "network": "visa",
+      "segment": "personal",
+      "family": "active-cash",
+      "status": "active",
+      "predecessor": null,
+      "program": "us/programs/wells-fargo-rewards",
+      "business": "none",
+      "requires_local_credit_history": null,
+      "links": {
+        "official": "https://creditcards.wellsfargo.com/active-cash-credit-card/",
+        "terms": null
+      }
+    }
+  },
+  "us/cards/wells-fargo/signify-business-cash": {
+    "card": "Wells Fargo Signify Business Cash℠ Card",
+    "urls": [
+      "https://creditcards.wellsfargo.com/business-credit-cards/signify-business-cash-credit-card/"
+    ],
+    "static": {
+      "name": {
+        "en": "Wells Fargo Signify Business Cash℠ Card"
+      },
+      "issuer": "us/issuers/wells-fargo",
+      "network": "visa",
+      "segment": "business",
+      "family": "signify",
+      "status": "active",
+      "predecessor": null,
+      "program": "us/programs/wells-fargo-rewards",
+      "business": null,
+      "requires_local_credit_history": null,
+      "links": {
+        "official": "https://creditcards.wellsfargo.com/business-credit-cards/signify-business-cash-credit-card/",
+        "terms": null
+      }
+    }
+  },
+  "us/cards/bilt/blue": {
+    "card": "Bilt Blue Card",
+    "urls": [
+      "https://www.bilt.com/card/blue"
+    ],
+    "static": {
+      "name": {
+        "en": "Bilt Blue Card"
+      },
+      "issuer": "us/issuers/column",
+      "network": "mastercard",
+      "segment": "personal",
+      "family": "bilt",
+      "status": "active",
+      "predecessor": null,
+      "program": "us/programs/bilt-rewards",
+      "business": "none",
+      "requires_local_credit_history": null,
+      "links": {
+        "official": "https://www.bilt.com/card/blue",
+        "terms": null
+      }
+    }
+  },
+  "us/cards/bilt/obsidian": {
+    "card": "Bilt Obsidian Card",
+    "urls": [
+      "https://www.bilt.com/card/obsidian"
+    ],
+    "static": {
+      "name": {
+        "en": "Bilt Obsidian Card"
+      },
+      "issuer": "us/issuers/column",
+      "network": "mastercard",
+      "segment": "personal",
+      "family": "bilt",
+      "status": "active",
+      "predecessor": null,
+      "program": "us/programs/bilt-rewards",
+      "business": "none",
+      "requires_local_credit_history": null,
+      "links": {
+        "official": "https://www.bilt.com/card/obsidian",
+        "terms": null
+      }
+    }
+  },
+  "us/cards/bilt/palladium": {
+    "card": "Bilt Palladium Card",
+    "urls": [
+      "https://www.bilt.com/card/palladium"
+    ],
+    "static": {
+      "name": {
+        "en": "Bilt Palladium Card"
+      },
+      "issuer": "us/issuers/column",
+      "network": "mastercard",
+      "segment": "personal",
+      "family": "bilt",
+      "status": "active",
+      "predecessor": null,
+      "program": "us/programs/bilt-rewards",
+      "business": "none",
+      "requires_local_credit_history": null,
+      "links": {
+        "official": "https://www.bilt.com/card/palladium",
+        "terms": null
+      }
+    }
+  },
+  "us/cards/us-bank/altitude-reserve": {
+    "card": "U.S. Bank Altitude® Reserve Visa Infinite® Card",
+    "urls": [
+      "https://www.usbank.com/credit-cards/altitude-reserve-visa-infinite-credit-card.html"
+    ],
+    "static": {
+      "name": {
+        "en": "U.S. Bank Altitude® Reserve Visa Infinite® Card"
+      },
+      "issuer": "us/issuers/us-bank",
+      "network": "visa",
+      "segment": "personal",
+      "family": "altitude",
+      "status": "closed-to-new",
+      "predecessor": null,
+      "program": "us/programs/us-bank-altitude",
+      "business": "none",
+      "requires_local_credit_history": null,
+      "links": {
+        "official": "https://rewards.usbank.com/benefits/card/AltitudeReserveBenefits",
+        "terms": null
+      }
+    }
   }
 }
