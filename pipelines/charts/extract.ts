@@ -126,22 +126,35 @@ export function chartMessage(programName: string, pages: ReadPage[]): string {
 export function toAwardState(x: AwardExtraction, program: string, knownCarriers: Set<string>): { state: AwardChartState; dropped: string[] } {
   const dropped: string[] = [];
   const isChart = x.pricing === "chart";
-  const zones = isChart && x.zones.length > 0
-    ? Object.fromEntries(
-        [...x.zones]
-          .map((z) => [slugify(z.slug), { countries: upperSorted(z.countries), regions: upperSorted(z.regions), regions_exclude: upperSorted(z.regions_exclude), airports_include: upperSorted(z.airports_include), airports_exclude: upperSorted(z.airports_exclude) }] as const)
-          .sort(([a], [b]) => a.localeCompare(b)),
-      )
-    : null;
+  const zoneMap = new Map<string, NonNullable<AwardChartState["zones"]>[string]>();
+  for (const z of isChart ? x.zones : []) {
+    const key = slugify(z.slug);
+    if (key === "") {
+      dropped.push(`zone "${z.slug}" dropped: its name has no letters or digits`);
+    } else if (zoneMap.has(key)) {
+      dropped.push(`zone "${z.slug}" dropped: its slug "${key}" repeats an earlier zone`);
+    } else {
+      zoneMap.set(key, { countries: upperSorted(z.countries), regions: upperSorted(z.regions), regions_exclude: upperSorted(z.regions_exclude), airports_include: upperSorted(z.airports_include), airports_exclude: upperSorted(z.airports_exclude) });
+    }
+  }
+  const zones = zoneMap.size > 0 ? Object.fromEntries([...zoneMap].sort(([a], [b]) => a.localeCompare(b))) : null;
   const seasonMap = new Map<string, { start: string; end: string }[]>();
   for (const s of isChart ? x.seasons : []) {
     const key = slugify(s.slug);
+    if (key === "") {
+      dropped.push(`season "${s.slug}" dropped: its name has no letters or digits`);
+      continue;
+    }
     seasonMap.set(key, [...(seasonMap.get(key) ?? []), { start: s.start, end: s.end }]);
   }
   const seasons = seasonMap.size > 0 ? Object.fromEntries([...seasonMap].sort(([a], [b]) => a.localeCompare(b))) : null;
 
   const tables: AwardChartState["tables"] = [];
   for (const t of isChart ? x.tables : []) {
+    if (t.rows.length === 0) {
+      dropped.push(`a ${t.carriers} ${t.trip} table with no rows dropped`);
+      continue;
+    }
     const season = t.season === null ? null : slugify(t.season);
     if (season !== null && !seasonMap.has(season)) {
       dropped.push(`table for season "${season}" dropped: the pages give no dates for that season`);
@@ -195,20 +208,44 @@ export function toAwardState(x: AwardExtraction, program: string, knownCarriers:
   return { state, dropped };
 }
 
+const CATEGORY_NAME = /^[A-Za-z0-9][A-Za-z0-9 .-]*$/;
+
 export function toHotelState(x: HotelExtraction, program: string): { state: HotelChartState; dropped: string[] } {
+  const dropped: string[] = [];
   const isChart = x.pricing === "chart";
-  const categories = isChart
-    ? Object.fromEntries(x.categories.map((c) => [c.category.trim(), Object.fromEntries(c.prices.map((p) => [slugify(p.season), p.points]))]))
-    : null;
+  const categories: Record<string, Record<string, number | null>> = {};
+  for (const c of isChart ? x.categories : []) {
+    const name = c.category.trim();
+    if (!CATEGORY_NAME.test(name)) {
+      dropped.push(`category "${c.category}" dropped: its name is not a valid category name`);
+      continue;
+    }
+    if (name in categories) {
+      dropped.push(`category "${name}" dropped: it repeats an earlier category`);
+      continue;
+    }
+    const seasons: Record<string, number | null> = {};
+    for (const p of c.prices) {
+      const key = slugify(p.season);
+      if (key === "") dropped.push(`season "${p.season}" of category "${name}" dropped: its name has no letters or digits`);
+      else if (key in seasons) dropped.push(`season "${p.season}" of category "${name}" dropped: it repeats an earlier season`);
+      else seasons[key] = p.points;
+    }
+    if (Object.keys(seasons).length === 0) {
+      dropped.push(`category "${name}" dropped: it has no prices`);
+      continue;
+    }
+    categories[name] = seasons;
+  }
   return {
     state: {
       program,
       pricing: x.pricing,
-      categories: categories && Object.keys(categories).length > 0 ? categories : null,
+      categories: isChart && Object.keys(categories).length > 0 ? categories : null,
       dynamic: x.pricing === "dynamic" ? { floor: x.dynamic_floor, cap: x.dynamic_cap } : null,
       notes: x.notes,
     },
-    dropped: [],
+    dropped,
   };
 }
 

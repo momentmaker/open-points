@@ -80,3 +80,50 @@ test("chartMessage numbers the pages and labels their kind", () => {
   assert.match(message, /^Program: Aeroplan/);
   assert.match(message, /<page number="0" kind="official-page" url="https:\/\/a.example\/chart">\nBusiness 75,000\n<\/page>/);
 });
+
+test("a table with no rows is dropped and reported", () => {
+  const x = extraction();
+  x.tables.push({ ...x.tables[0], carriers: "own", rows: [] });
+  const { state, dropped } = toAwardState(x, "global/programs/aeroplan", KNOWN);
+  assert.equal(state.tables?.length, 1);
+  assert.ok(dropped.includes("a own one-way table with no rows dropped"));
+  const empty = extraction();
+  empty.tables[0].rows = [];
+  const only = toAwardState(empty, "global/programs/aeroplan", KNOWN);
+  assert.deepEqual(only.state.tables, []);
+  assert.ok(only.dropped.includes("a partners one-way table with no rows dropped"));
+});
+
+test("zones whose slugs collide or are empty, and empty season slugs, are dropped and reported", () => {
+  const base = extraction().zones[1];
+  const x = extraction({
+    zones: [base, { ...base, slug: "asia-1" }, { ...base, slug: "!!!" }],
+    seasons: [{ slug: "???", start: "2027-03-14", end: "2027-04-06" }],
+  });
+  const { state, dropped } = toAwardState(x, "global/programs/aeroplan", KNOWN);
+  assert.deepEqual(Object.keys(state.zones ?? {}), ["asia-1"]);
+  assert.equal(dropped.filter((d) => /zone/.test(d)).length, 2);
+  assert.ok(dropped.some((d) => /season/.test(d)));
+  assert.equal(state.seasons, null);
+});
+
+test("hotel pieces that cannot validate are dropped and reported", () => {
+  const x: HotelExtraction = {
+    pricing: "chart",
+    categories: [
+      { category: "1/2", prices: [{ season: "Standard", points: 5000 }], page: 0 },
+      { category: "2", prices: [], page: 0 },
+      { category: "1", prices: [{ season: "Standard", points: 5000 }, { season: "—", points: 1 }, { season: "standard", points: 9 }], page: 0 },
+      { category: "1", prices: [{ season: "Peak", points: 7000 }], page: 0 },
+    ],
+    dynamic_floor: null,
+    dynamic_cap: null,
+    notes: { free_night: null, other: null },
+    effective: null,
+    quotes: [],
+  };
+  const { state, dropped } = toHotelState(x, "global/programs/world-of-hyatt");
+  assert.deepEqual(state.categories, { "1": { standard: 5000 } });
+  assert.equal(dropped.length, 5);
+  assert.deepEqual(createSchemaValidator().validateState("hotel-chart", state), []);
+});
