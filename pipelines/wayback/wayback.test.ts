@@ -92,3 +92,23 @@ test("snapshots from several URLs are merged in time order", async () => {
   const merged = await listSnapshotsForUrls(fetcher, ["https://x.test/old", "https://x.test/new"]);
   assert.deepEqual(merged.map((s) => s.digest), ["B", "A", "C"]);
 });
+
+test("a URL ending in ?* asks for the page with any query string", () => {
+  const params = new URL(cdxUrl("https://creditcards.example.com/card/?*")).searchParams;
+  assert.equal(params.get("url"), "https://creditcards.example.com/card");
+  assert.equal(params.get("matchType"), "prefix");
+});
+
+test("a ?* URL keeps captures of that page, with or without a query string, and nothing under it", async () => {
+  const rows = [
+    ["timestamp", "original", "statuscode", "digest"],
+    ["20230101000000", "https://creditcards.example.com/card/?utm=a", "200", "d1"],
+    ["20230401000000", "https://creditcards.example.com/card?ref=b", "200", "d2"],
+    ["20230701000000", "https://creditcards.example.com/card", "200", "d3"],
+    ["20231001000000", "https://creditcards.example.com/card/streaming/", "200", "d4"],
+    ["20231101000000", "https://creditcards.example.com/card-business/", "200", "d5"],
+  ];
+  const fetcher = { get: async (url: string) => ({ url, status: 200, fetchedAt: "", body: JSON.stringify(rows) }) };
+  const found = await listSnapshots(fetcher, "https://creditcards.example.com/card/?*");
+  assert.deepEqual(found.map((s) => s.digest), ["d1", "d2", "d3"]);
+});

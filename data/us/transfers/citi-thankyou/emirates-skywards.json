@@ -12,6 +12,14 @@
         "quote": null,
         "type": "secondary",
         "url": "https://upgradedpoints.com/credit-cards/citi-thankyou-points-transfer-partners/"
+      },
+      {
+        "accessed": "2026-12-07",
+        "archive_url": null,
+        "kind": "blog",
+        "quote": null,
+        "type": "secondary",
+        "url": "https://upgradedpoints.com/credit-cards/citi-thankyou-points-transfer-partners/"
       }
     ],
     "state": {
@@ -25,7 +33,16 @@
         "from": 5,
         "to": 4
       },
-      "ratio_by_card": null,
+      "ratio_by_card": {
+        "us/cards/citi/double-cash": {
+          "from": 25,
+          "to": 14
+        },
+        "us/cards/citi/strata": {
+          "from": 25,
+          "to": 14
+        }
+      },
       "requires_any_card": null,
       "status": "active",
       "to": "global/programs/emirates-skywards",

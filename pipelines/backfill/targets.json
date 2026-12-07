@@ -1393,6 +1393,7 @@
   "us/cards/citi/strata-premier": {
     "card": "Citi Strata Premier® Card",
     "urls": [
+      "https://www.citi.com/credit-cards/citi-premier-credit-card",
       "https://www.citi.com/credit-cards/citi-strata-premier-credit-card"
     ],
     "static": {
@@ -1465,7 +1466,7 @@
   "us/cards/wells-fargo/autograph": {
     "card": "Wells Fargo Autograph Visa® Card",
     "urls": [
-      "https://creditcards.wellsfargo.com/autograph-visa-credit-card/"
+      "https://creditcards.wellsfargo.com/autograph-visa-credit-card/?*"
     ],
     "static": {
       "name": {
@@ -1489,7 +1490,7 @@
   "us/cards/wells-fargo/autograph-journey": {
     "card": "Wells Fargo Autograph Journey Visa® Card",
     "urls": [
-      "https://creditcards.wellsfargo.com/autograph-journey-visa-credit-card/"
+      "https://creditcards.wellsfargo.com/autograph-journey-visa-credit-card/?*"
     ],
     "static": {
       "name": {
@@ -1513,7 +1514,7 @@
   "us/cards/wells-fargo/active-cash": {
     "card": "Wells Fargo Active Cash® Card",
     "urls": [
-      "https://creditcards.wellsfargo.com/active-cash-credit-card/"
+      "https://creditcards.wellsfargo.com/active-cash-credit-card/?*"
     ],
     "static": {
       "name": {
@@ -1537,7 +1538,7 @@
   "us/cards/wells-fargo/signify-business-cash": {
     "card": "Wells Fargo Signify Business Cash℠ Card",
     "urls": [
-      "https://creditcards.wellsfargo.com/business-credit-cards/signify-business-cash-credit-card/"
+      "https://creditcards.wellsfargo.com/business-credit-cards/signify-business-cash-credit-card/?*"
     ],
     "static": {
       "name": {

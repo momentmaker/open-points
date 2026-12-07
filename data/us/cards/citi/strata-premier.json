@@ -1,57 +1,418 @@
 {
   "$schema": "https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0/schema/v0/card.schema.json",
   "id": "us/cards/citi/strata-premier",
-  "events": [],
+  "events": [
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 60000,
+                    "program": "us/programs/citi-thankyou",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 400000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 80000,
+                    "program": "us/programs/citi-thankyou",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 400000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": "2021-07-08",
+      "key": "2021-07-offers-public",
+      "note": "From a lead; no primary source confirms it yet.",
+      "sources": [
+        {
+          "accessed": "2026-12-07",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://awardwallet.com/credit-cards/citi-credit-card-offer-history/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 80000,
+                    "program": "us/programs/citi-thankyou",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 400000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 60000,
+                    "program": "us/programs/citi-thankyou",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 400000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": "2022-01-13",
+      "key": "2022-01-offers-public",
+      "note": "From a lead; no primary source confirms it yet.",
+      "sources": [
+        {
+          "accessed": "2026-12-07",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://awardwallet.com/credit-cards/citi-credit-card-offer-history/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 60000,
+                    "program": "us/programs/citi-thankyou",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 400000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 80000,
+                    "program": "us/programs/citi-thankyou",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 400000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": "2022-06-14",
+      "key": "2022-06-offers-public",
+      "note": "From a lead; no primary source confirms it yet.",
+      "sources": [
+        {
+          "accessed": "2026-12-07",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://awardwallet.com/credit-cards/citi-credit-card-offer-history/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 80000,
+                    "program": "us/programs/citi-thankyou",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 400000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 60000,
+                    "program": "us/programs/citi-thankyou",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 400000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": "2023-01-10",
+      "key": "2023-01-offers-public",
+      "note": "From a lead; no primary source confirms it yet.",
+      "sources": [
+        {
+          "accessed": "2026-12-07",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://awardwallet.com/credit-cards/citi-credit-card-offer-history/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "op": "add",
+          "path": "/earn/car-rentals-portal",
+          "to": {
+            "auto_top_category": false,
+            "cap": null,
+            "cap_group": null,
+            "category": "car-rentals",
+            "channel": "portal",
+            "label": "10 ThankYou Points per $1 on Car Rentals booked through CitiTravel.com",
+            "min_transaction": null,
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 10,
+            "rotating": false,
+            "rounding": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2024-05-13",
+        "not_before": "2024-05-08"
+      },
+      "key": "2024-05-earn-car-rentals-portal",
+      "note": "First shown in the Wayback snapshot of 20240513040603; the snapshot of 20240508012158 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-07",
+          "archive_url": "https://web.archive.org/web/20240513040603/https://www.citi.com/credit-cards/citi-strata-premier-credit-card",
+          "kind": "official-page",
+          "quote": "Earn a total of 10 ThankYou ® Points per $1 spent on Hotel, Car Rentals and Attractions booked through CitiTravel.com.",
+          "type": "primary",
+          "url": "https://www.citi.com/credit-cards/citi-strata-premier-credit-card"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "op": "add",
+          "path": "/earn/hotels-portal",
+          "to": {
+            "auto_top_category": false,
+            "cap": null,
+            "cap_group": null,
+            "category": "hotels",
+            "channel": "portal",
+            "label": "10 ThankYou Points per $1 on Hotels booked through CitiTravel.com",
+            "min_transaction": null,
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 10,
+            "rotating": false,
+            "rounding": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2024-05-13",
+        "not_before": "2024-05-08"
+      },
+      "key": "2024-05-earn-hotels-portal",
+      "note": "First shown in the Wayback snapshot of 20240513040603; the snapshot of 20240508012158 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-07",
+          "archive_url": "https://web.archive.org/web/20240513040603/https://www.citi.com/credit-cards/citi-strata-premier-credit-card",
+          "kind": "official-page",
+          "quote": "Earn a total of 10 ThankYou ® Points per $1 spent on Hotel, Car Rentals and Attractions booked through CitiTravel.com.",
+          "type": "primary",
+          "url": "https://www.citi.com/credit-cards/citi-strata-premier-credit-card"
+        }
+      ]
+    }
+  ],
   "initial": {
-    "effective": "2024-05-13",
+    "effective": "2021-03-02",
     "sources": [
       {
         "accessed": "2026-12-07",
-        "archive_url": "https://web.archive.org/web/20240513040603/https://www.citi.com/credit-cards/citi-strata-premier-credit-card",
+        "archive_url": "https://web.archive.org/web/20210302104936/https://www.citi.com/credit-cards/citi-premier-credit-card",
         "kind": "official-page",
-        "quote": "The Citi Strata Premier ℠ Card is a Mastercard ® .",
+        "quote": "The Citi Premier ® Card is a Mastercard ®",
         "type": "primary",
-        "url": "https://www.citi.com/credit-cards/citi-strata-premier-credit-card"
+        "url": "https://www.citi.com/credit-cards/citi-premier-credit-card"
       },
       {
         "accessed": "2026-12-07",
-        "archive_url": "https://web.archive.org/web/20240513040603/https://www.citi.com/credit-cards/citi-strata-premier-credit-card",
+        "archive_url": "https://web.archive.org/web/20210302104936/https://www.citi.com/credit-cards/citi-premier-credit-card",
         "kind": "official-page",
-        "quote": "Annual fee: $95",
+        "quote": "The Citi Premier ® Card has a $95 annual fee",
         "type": "primary",
-        "url": "https://www.citi.com/credit-cards/citi-strata-premier-credit-card"
+        "url": "https://www.citi.com/credit-cards/citi-premier-credit-card"
       },
       {
         "accessed": "2026-12-07",
-        "archive_url": "https://web.archive.org/web/20240513040603/https://www.citi.com/credit-cards/citi-strata-premier-credit-card",
+        "archive_url": "https://web.archive.org/web/20210302104936/https://www.citi.com/credit-cards/citi-premier-credit-card",
         "kind": "official-page",
-        "quote": "There are no foreign transaction fees 1 with the Citi Strata Premier ℠ Card.",
+        "quote": "There are no foreign transaction fees 1 with the Citi Premier ® Card.",
         "type": "primary",
-        "url": "https://www.citi.com/credit-cards/citi-strata-premier-credit-card"
+        "url": "https://www.citi.com/credit-cards/citi-premier-credit-card"
       },
       {
         "accessed": "2026-12-07",
-        "archive_url": "https://web.archive.org/web/20240513040603/https://www.citi.com/credit-cards/citi-strata-premier-credit-card",
+        "archive_url": "https://web.archive.org/web/20210302104936/https://www.citi.com/credit-cards/citi-premier-credit-card",
         "kind": "official-page",
-        "quote": "Earn a total of 10 ThankYou ® Points per $1 spent on Hotel, Car Rentals and Attractions booked through CitiTravel.com.",
+        "quote": "Earn 60,000 Bonus Points after spending $4,000 in purchases with your card within the first 3 months of account opening.",
         "type": "primary",
-        "url": "https://www.citi.com/credit-cards/citi-strata-premier-credit-card"
+        "url": "https://www.citi.com/credit-cards/citi-premier-credit-card"
       },
       {
         "accessed": "2026-12-07",
-        "archive_url": "https://web.archive.org/web/20240513040603/https://www.citi.com/credit-cards/citi-strata-premier-credit-card",
+        "archive_url": "https://web.archive.org/web/20210302104936/https://www.citi.com/credit-cards/citi-premier-credit-card",
         "kind": "official-page",
-        "quote": "Earn 3X points per $1 on Air Travel and Other Hotel Purchases, at Restaurants, Supermarkets, Gas Stations and – newly added – EV Charging Stations.",
+        "quote": "3X Points at Restaurants",
         "type": "primary",
-        "url": "https://www.citi.com/credit-cards/citi-strata-premier-credit-card"
+        "url": "https://www.citi.com/credit-cards/citi-premier-credit-card"
       },
       {
         "accessed": "2026-12-07",
-        "archive_url": "https://web.archive.org/web/20240513040603/https://www.citi.com/credit-cards/citi-strata-premier-credit-card",
+        "archive_url": "https://web.archive.org/web/20210302104936/https://www.citi.com/credit-cards/citi-premier-credit-card",
         "kind": "official-page",
-        "quote": "Earn 1X point per $1 on All Other Purchases.",
+        "quote": "3X Points on Air Travel and Hotels",
         "type": "primary",
-        "url": "https://www.citi.com/credit-cards/citi-strata-premier-credit-card"
+        "url": "https://www.citi.com/credit-cards/citi-premier-credit-card"
+      },
+      {
+        "accessed": "2026-12-07",
+        "archive_url": "https://web.archive.org/web/20210302104936/https://www.citi.com/credit-cards/citi-premier-credit-card",
+        "kind": "official-page",
+        "quote": "3X Points at Gas Stations",
+        "type": "primary",
+        "url": "https://www.citi.com/credit-cards/citi-premier-credit-card"
+      },
+      {
+        "accessed": "2026-12-07",
+        "archive_url": "https://web.archive.org/web/20210302104936/https://www.citi.com/credit-cards/citi-premier-credit-card",
+        "kind": "official-page",
+        "quote": "3X Points at Supermarkets",
+        "type": "primary",
+        "url": "https://www.citi.com/credit-cards/citi-premier-credit-card"
+      },
+      {
+        "accessed": "2026-12-07",
+        "archive_url": "https://web.archive.org/web/20210302104936/https://www.citi.com/credit-cards/citi-premier-credit-card",
+        "kind": "official-page",
+        "quote": "1X Point on All Other Purchases",
+        "type": "primary",
+        "url": "https://www.citi.com/credit-cards/citi-premier-credit-card"
       }
     ],
     "state": {
@@ -67,29 +428,13 @@
       "card_type": null,
       "credits": null,
       "earn": {
-        "car-rentals-portal": {
-          "auto_top_category": false,
-          "cap": null,
-          "cap_group": null,
-          "category": "car-rentals",
-          "channel": "portal",
-          "label": "10 ThankYou Points per $1 on Car Rentals booked through CitiTravel.com",
-          "min_transaction": null,
-          "per": {
-            "amount": 100,
-            "currency": "USD"
-          },
-          "points": 10,
-          "rotating": false,
-          "rounding": null
-        },
         "dining": {
           "auto_top_category": false,
           "cap": null,
           "cap_group": null,
           "category": "dining",
           "channel": "any",
-          "label": "3X points per $1 at Restaurants",
+          "label": "3X Points at Restaurants",
           "min_transaction": null,
           "per": {
             "amount": 100,
@@ -105,7 +450,7 @@
           "cap_group": null,
           "category": "flights",
           "channel": "any",
-          "label": "3X points per $1 on Air Travel",
+          "label": "3X Points on Air Travel",
           "min_transaction": null,
           "per": {
             "amount": 100,
@@ -121,7 +466,7 @@
           "cap_group": null,
           "category": "gas",
           "channel": "any",
-          "label": "3X points per $1 at Gas Stations and EV Charging Stations",
+          "label": "3X Points at Gas Stations",
           "min_transaction": null,
           "per": {
             "amount": 100,
@@ -137,7 +482,7 @@
           "cap_group": null,
           "category": "groceries",
           "channel": "any",
-          "label": "3X points per $1 at Supermarkets",
+          "label": "3X Points at Supermarkets",
           "min_transaction": null,
           "per": {
             "amount": 100,
@@ -153,7 +498,7 @@
           "cap_group": null,
           "category": "hotels",
           "channel": "any",
-          "label": "3X points per $1 on Other Hotel Purchases",
+          "label": "3X Points on Hotels",
           "min_transaction": null,
           "per": {
             "amount": 100,
@@ -163,29 +508,13 @@
           "rotating": false,
           "rounding": null
         },
-        "hotels-portal": {
-          "auto_top_category": false,
-          "cap": null,
-          "cap_group": null,
-          "category": "hotels",
-          "channel": "portal",
-          "label": "10 ThankYou Points per $1 on Hotels booked through CitiTravel.com",
-          "min_transaction": null,
-          "per": {
-            "amount": 100,
-            "currency": "USD"
-          },
-          "points": 10,
-          "rotating": false,
-          "rounding": null
-        },
         "other": {
           "auto_top_category": false,
           "cap": null,
           "cap_group": null,
           "category": "other",
           "channel": "any",
-          "label": "1X point per $1 on All Other Purchases",
+          "label": "1X Point on All Other Purchases",
           "min_transaction": null,
           "per": {
             "amount": 100,
@@ -207,7 +536,28 @@
         "en": "Citi Strata Premier® Card"
       },
       "network": "mastercard",
-      "offers": null,
+      "offers": {
+        "public": {
+          "eligibility_text": null,
+          "tiers": [
+            {
+              "months": 3,
+              "rewards": [
+                {
+                  "points": 60000,
+                  "program": "us/programs/citi-thankyou",
+                  "type": "points"
+                }
+              ],
+              "spend": {
+                "amount": 400000,
+                "currency": "USD"
+              }
+            }
+          ],
+          "via": null
+        }
+      },
       "predecessor": null,
       "program": "us/programs/citi-thankyou",
       "requires_local_credit_history": null,
