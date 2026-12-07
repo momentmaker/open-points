@@ -269,6 +269,14 @@
         "quote": "3X Points per dollar on other purchases",
         "type": "primary",
         "url": "https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/hilton-honors-american-express-business-credit-card-amex"
+      },
+      {
+        "accessed": "2026-12-07",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "APR on purchases will be a variable rate",
+        "type": "primary",
+        "url": "https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/hilton-honors/"
       }
     ],
     "state": {
@@ -281,7 +289,7 @@
       },
       "benefits": null,
       "business": null,
-      "card_type": null,
+      "card_type": "credit",
       "credits": null,
       "earn": {
         "dining": {
