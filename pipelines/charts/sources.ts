@@ -37,3 +37,13 @@ export async function readSource(page: ChartPage, deps: { fetcher: Fetcher; rend
   if (response.status !== 200) throw new Error(`${page.url} returned HTTP ${response.status}`);
   return pdfText(response.bytes);
 }
+
+export function parseChartArgs(argv: string[]): { program: string; dryRun: boolean; via: "session" | "api" } {
+  const usage = "Usage: npm run charts -- <program-id> [--dry-run] [--via session|api]";
+  const viaIndex = argv.indexOf("--via");
+  const via = viaIndex >= 0 ? argv[viaIndex + 1] : "session";
+  if (via !== "session" && via !== "api") throw new Error(usage);
+  const program = argv.find((a, i) => !a.startsWith("--") && (viaIndex < 0 || i !== viaIndex + 1));
+  if (!program) throw new Error(usage);
+  return { program, dryRun: argv.includes("--dry-run"), via };
+}

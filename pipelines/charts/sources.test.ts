@@ -4,7 +4,7 @@ import { mkdtempSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import type { AskRequest, StructuredAsk } from "./ask.js";
-import { findChartSources, loadTargets, readSource, saveTargets } from "./sources.js";
+import { findChartSources, loadTargets, parseChartArgs, readSource, saveTargets } from "./sources.js";
 
 const scripted = (output: unknown): StructuredAsk & { seen: AskRequest<unknown>[] } => {
   const seen: AskRequest<unknown>[] = [];
@@ -49,4 +49,16 @@ test("PDF links are read as PDFs; other pages through the fetcher", async () => 
   assert.match(await readSource({ url: "https://a.example/chart", kind: "blog", render: false }, deps as never), /Business 75,000/);
   await assert.rejects(readSource({ url: "https://a.example/chart.pdf", kind: "official-page", render: false }, deps as never), /HTTP 404/);
   assert.deepEqual(calls, ["get https://a.example/chart", "pdf https://a.example/chart.pdf"]);
+});
+
+test("the program id is found with or without --via", () => {
+  assert.deepEqual(parseChartArgs(["global/programs/aeroplan"]), { program: "global/programs/aeroplan", via: "session", dryRun: false });
+  assert.deepEqual(parseChartArgs(["global/programs/aeroplan", "--dry-run", "--via", "api"]), { program: "global/programs/aeroplan", via: "api", dryRun: true });
+  assert.equal(parseChartArgs(["--via", "api", "global/programs/aeroplan"]).program, "global/programs/aeroplan");
+});
+
+test("bad arguments print the usage", () => {
+  assert.throws(() => parseChartArgs(["--via", "web", "global/programs/aeroplan"]), /Usage/);
+  assert.throws(() => parseChartArgs(["global/programs/aeroplan", "--via"]), /Usage/);
+  assert.throws(() => parseChartArgs([]), /Usage/);
 });

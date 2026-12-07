@@ -11,7 +11,7 @@ import { ensureCleanBase, openPullRequest, type Run } from "../pipelines/backfil
 import { ApiAsk, SessionAsk, type StructuredAsk } from "../pipelines/charts/ask.js";
 import { fetchBytes } from "../pipelines/charts/pdf.js";
 import { buildChart } from "../pipelines/charts/run.js";
-import { findChartSources, loadTargets, readSource, saveTargets } from "../pipelines/charts/sources.js";
+import { findChartSources, loadTargets, parseChartArgs, readSource, saveTargets } from "../pipelines/charts/sources.js";
 import { formatCost, recordRun } from "../pipelines/cost/cost.js";
 import { Budget } from "../pipelines/extract/budget.js";
 import { DiskCache } from "../pipelines/fetch/cache.js";
@@ -20,12 +20,7 @@ import { restoreTree, validateWrites, validationSummary } from "../pipelines/par
 import { PlaywrightRenderer } from "../pipelines/render/playwright.js";
 
 const root = join(import.meta.dirname, "..");
-const args = process.argv.slice(2);
-const viaIndex = args.indexOf("--via");
-const via = viaIndex >= 0 ? args[viaIndex + 1] : "session";
-const program = args.find((a, i) => !a.startsWith("--") && i !== viaIndex + 1);
-const dryRun = args.includes("--dry-run");
-if (!program || (via !== "session" && via !== "api")) throw new Error("Usage: npm run charts -- <program-id> [--dry-run] [--via session|api]");
+const { program, dryRun, via } = parseChartArgs(process.argv.slice(2));
 
 const dataDir = join(root, "data");
 const { dataset } = loadDataset(dataDir);
