@@ -159,18 +159,21 @@ export function asOf(
   timeline: Timeline,
   date: string,
   audience: Audience,
+  opts: { pending?: "skip" | "apply" } = {},
 ): { state: State | null; uncertain: string[]; errors: ReplayError[] } {
   if (!isValidFullDate(date)) throw new Error(`asOf date "${date}" must be a real YYYY-MM-DD date`);
+  const applyPending = opts.pending === "apply";
   const errors: ReplayError[] = [];
   const initial = initialWindow(timeline, errors);
-  if (!initial || date < initial.end) return { state: null, uncertain: [], errors };
+  if (!initial || date < (applyPending ? initial.start : initial.end)) return { state: null, uncertain: [], errors };
 
   let state = structuredClone(timeline.initial.state);
   const uncertain = new Set<string>();
   for (const { event, window } of placeEvents(timeline, initial.start, errors)) {
     if (!appliesTo(event, audience)) continue;
-    if (window.end <= date) state = applyEvent(state, event, errors);
-    else if (window.start <= date) for (const change of event.changes) uncertain.add(change.path);
+    const pending = window.start <= date && date < window.end;
+    if (window.end <= date || (pending && applyPending)) state = applyEvent(state, event, errors);
+    if (pending) for (const change of event.changes) uncertain.add(change.path);
   }
   return { state, uncertain: [...uncertain].sort(), errors };
 }

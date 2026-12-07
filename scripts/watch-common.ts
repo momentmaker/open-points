@@ -4,6 +4,8 @@ import { appendFileSync, mkdtempSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { promisify } from "node:util";
+import { loadDataset } from "../src/dataset.js";
+import { rulesGoverning } from "../src/rules.js";
 import { createSchemaValidator } from "../src/schema.js";
 import type { Run } from "../pipelines/backfill/pr.js";
 import { Budget } from "../pipelines/extract/budget.js";
@@ -62,6 +64,7 @@ export async function openWatch(opts: { runBudgetUsd: (config: WatchConfig) => n
   const fetcher = new PoliteFetcher({ cache: new DiskCache(mkdtempSync(join(tmpdir(), "watch-fetch-"))) });
   const targets = watchTargets(root, readJson<HostsConfig>("watch/hosts.json")).filter((t) => !opts.onlyCard || t.id === opts.onlyCard);
   if (targets.length === 0) throw new Error(opts.onlyCard ? `No watched pages for ${opts.onlyCard}` : "No watched pages");
+  const { dataset } = loadDataset(join(root, "data"));
   const deps: PageDeps = {
     pages: new LivePageReader(fetcher, renderer),
     blobs: dryRun ? new DiskBlobStore(join(root, ".cache/watch/blobs")) : new R2BlobStore(r2ConfigFromEnv()),
@@ -75,6 +78,7 @@ export async function openWatch(opts: { runBudgetUsd: (config: WatchConfig) => n
     today,
     save: dryRun ? async () => null : (url) => savePage(url),
     readMain: (file) => readFileSync(join(root, file), "utf-8"),
+    rulesFor: (id) => rulesGoverning(dataset, id),
     log,
   };
   return { root, today, dryRun, config, status, statusStore, budget, client, forge, renderer, fetcher, deps, targets, lines, readJson, log };

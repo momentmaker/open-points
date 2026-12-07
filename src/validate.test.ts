@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { SCHEMA_BASE } from "./schema.js";
-import { event, smallWorld, source, tl, writeData } from "./test-fixtures.js";
+import { event, ruleState, smallWorld, source, timeline, tl, writeData } from "./test-fixtures.js";
 import { validate } from "./validate.js";
 
 const CARD = "us/cards/test-bank/test-card";
@@ -120,4 +120,12 @@ test("a coarse window that can still be pending after a later event on the same 
     event("march", "2021-03-01", [{ op: "set", path: "/annual_fee/amount", from: 15000, to: 20000 }]),
   ];
   assert.match(messages(world), /event "year" .*event "march" .*\/annual_fee\/amount/);
+});
+
+test("a rule file in data/us/rules/ is loaded and validated like other timelines", () => {
+  const world = smallWorld();
+  world["us/rules/test-bank/five-24"] = timeline("rule", "us/rules/test-bank/five-24", ruleState());
+  assert.deepEqual(validate(writeData(world)), []);
+  world["us/rules/test-bank/five-24"] = timeline("rule", "us/rules/test-bank/five-24", ruleState({ effect: "maybe" }));
+  assert.match(validate(writeData(world)).map((i) => i.message).join("\n"), /effect/);
 });

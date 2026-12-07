@@ -4,7 +4,7 @@
   "type": "object",
   "required": [
     "name", "issuer", "network", "segment", "family", "status", "predecessor", "program", "annual_fee",
-    "fx_fee_bps", "earn", "credits", "benefits", "business", "requires_local_credit_history", "offers", "links"
+    "fx_fee_bps", "earn", "credits", "benefits", "business", "requires_local_credit_history", "card_type", "offers", "links"
   ],
   "properties": {
     "name": { "$ref": "common.schema.json#/$defs/localizedName" },
@@ -26,6 +26,7 @@
     "benefits": { "anyOf": [{ "$ref": "#/$defs/benefitMap" }, { "type": "null" }] },
     "business": { "anyOf": [{ "$ref": "#/$defs/business" }, { "$ref": "common.schema.json#/$defs/none" }, { "type": "null" }] },
     "requires_local_credit_history": { "type": ["boolean", "null"] },
+    "card_type": { "enum": ["credit", "charge", null] },
     "offers": { "anyOf": [{ "$ref": "#/$defs/offerMap" }, { "type": "null" }] },
     "links": {
       "type": "object",

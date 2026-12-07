@@ -37,6 +37,7 @@ export function GOLD_STATE(): Record<string, unknown> {
     program: "us/programs/amex-mr",
     business: "none",
     requires_local_credit_history: null,
+    card_type: null,
     links: { official: "https://www.americanexpress.com/gold/", terms: null },
     annual_fee: fee(32500),
     fx_fee_bps: null,

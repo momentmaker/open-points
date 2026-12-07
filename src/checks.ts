@@ -1,4 +1,4 @@
-import type { Dataset, Entity, Issue } from "./dataset.js";
+import { stateOf, type Dataset, type Entity, type Issue } from "./dataset.js";
 import { TIMELINE_KINDS, type Kind } from "./kinds.js";
 import { isValidFullDate, toWindow } from "./dates.js";
 import { replaySteps, type Timeline } from "./replay.js";
@@ -76,6 +76,18 @@ function refsOf(kind: Kind, state: State): Ref[] {
     case "transfer-bonus":
       add("transfer", state.transfer, "transfer");
       break;
+    case "rule": {
+      add("issuer", state.issuer, "issuer");
+      const cardsIn = (field: string, set: unknown) => {
+        const cards = (set as { cards?: unknown })?.cards;
+        if (Array.isArray(cards)) cards.forEach((card, i) => add(`${field}.cards[${i}]`, card, "card"));
+      };
+      cardsIn("applies_to", state.applies_to);
+      const params = (state.params ?? {}) as { on?: unknown; while_holding?: unknown };
+      cardsIn("params.on", params.on);
+      cardsIn("params.while_holding", params.while_holding);
+      break;
+    }
     case "categories":
       break;
   }
@@ -197,6 +209,49 @@ export function checkScope(dataset: Dataset): Issue[] {
         file: card.file,
         message: `program ${programs.join(", ")} cannot reach any airline program through transfers, so this card is out of scope`,
       });
+    }
+  }
+  return issues;
+}
+
+function issuerFamilies(dataset: Dataset): Set<string> {
+  const families = new Set<string>();
+  for (const card of dataset.entities.values()) {
+    if (card.kind !== "card") continue;
+    for (const state of statesOf(card)) families.add(`${state.issuer} ${state.family}`);
+  }
+  return families;
+}
+
+export function checkRuleCards(dataset: Dataset): Issue[] {
+  const issues: Issue[] = [];
+  const families = issuerFamilies(dataset);
+  for (const entity of dataset.entities.values()) {
+    if (entity.kind !== "rule") continue;
+    for (const state of statesOf(entity)) {
+      const issuer = state.issuer as string;
+      const params = (state.params ?? {}) as { on?: unknown; while_holding?: { cards?: string[]; family?: string } };
+      const cards = [
+        ...(((state.applies_to as { cards?: string[] }).cards ?? []).map((id) => ["applies_to", id] as const)),
+        ...((params.while_holding?.cards ?? []).map((id) => ["params.while_holding", id] as const)),
+      ];
+      for (const [field, id] of cards) {
+        const card = dataset.entities.get(id);
+        const cardIssuer = card ? (stateOf(card) as { issuer?: string } | null)?.issuer : undefined;
+        if (cardIssuer && cardIssuer !== issuer) {
+          issues.push({ file: entity.file, message: `${entity.id}: ${field} names ${id}, a card of ${cardIssuer}, but the rule is ${issuer}'s` });
+        }
+      }
+      const named = [
+        ["applies_to.family", (state.applies_to as { family?: string }).family],
+        ["params.on.family", typeof params.on === "object" && params.on !== null ? (params.on as { family?: string }).family : undefined],
+        ["params.while_holding.family", params.while_holding?.family],
+      ] as const;
+      for (const [field, family] of named) {
+        if (family !== undefined && !families.has(`${issuer} ${family}`)) {
+          issues.push({ file: entity.file, message: `${entity.id}: ${field} "${family}" is not the family of any ${issuer} card` });
+        }
+      }
     }
   }
   return issues;
