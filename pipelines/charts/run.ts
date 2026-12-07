@@ -31,7 +31,7 @@ function emptyZoneNotices(state: AwardChartState): string[] {
     .filter(([, zone]) => zone.countries.length + zone.regions.length + zone.airports_include.length === 0)
     .map(([slug]) => {
       const rows = (state.tables ?? []).flatMap((t) => t.rows).filter((r) => r.from === slug || r.to === slug).length;
-      return `Zone ${slug} has no members; ${rows} rows naming it can never match`;
+      return `Zone ${slug} has no members; ${rows} ${rows === 1 ? "row" : "rows"} naming it can never match`;
     });
 }
 

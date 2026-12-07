@@ -80,34 +80,43 @@ function jaccard(a: Set<string>, b: Set<string>): number {
   return total === 0 ? 0 : shared / total;
 }
 
+const sharesMember = (a: Set<string>, b: Set<string>): boolean => [...a].some((code) => b.has(code));
+
 export function alignZones(first: AwardExtraction, second: AwardExtraction): { aligned: AwardExtraction; notices: string[] } {
-  const firstZones = new Map(first.zones.map((z) => [slugify(z.slug), z]));
-  const claimed = new Set<string>();
+  const firstZones = new Map(first.zones.map((z) => [slugify(z.slug), memberSet(z)]));
+  const claimedFirst = new Set<string>();
   const mapping = new Map<string, string>();
+  const notices: string[] = [];
+  const secondMembers = new Map<string, Set<string>>();
   for (const zone of second.zones) {
     const key = slugify(zone.slug);
-    if (firstZones.has(key) && !claimed.has(key)) {
-      claimed.add(key);
-      mapping.set(key, key);
-    }
-  }
-  for (const zone of second.zones) {
-    const key = slugify(zone.slug);
-    if (mapping.has(key)) continue;
     const members = memberSet(zone);
-    let best: { slug: string; score: number } | null = null;
-    for (const [slug, candidate] of firstZones) {
-      if (claimed.has(slug)) continue;
-      const score = jaccard(members, memberSet(candidate));
-      if (score >= MATCH_THRESHOLD && (best === null || score > best.score)) best = { slug, score };
-    }
-    if (best) {
-      claimed.add(best.slug);
-      mapping.set(key, best.slug);
-    }
+    secondMembers.set(key, members);
+    const theirs = firstZones.get(key);
+    if (theirs === undefined || claimedFirst.has(key)) continue;
+    claimedFirst.add(key);
+    mapping.set(key, key);
+    if ((members.size > 0 || theirs.size > 0) && jaccard(members, theirs) < MATCH_THRESHOLD) notices.push(`run 1 and run 2 both name zone ${key} but list different members; check it`);
+  }
+  const pairs: { from: string; to: string; score: number }[] = [];
+  for (const [from, members] of secondMembers) {
+    if (mapping.has(from)) continue;
+    const scored = [...firstZones].map(([to, theirs]) => ({ from, to, score: jaccard(members, theirs) })).filter((p) => p.score >= MATCH_THRESHOLD);
+    const best = Math.max(0, ...scored.map((p) => p.score));
+    const top = scored.filter((p) => p.score === best);
+    if (top.length !== 1) continue;
+    const overlapping = [...firstZones].filter(([, theirs]) => sharesMember(members, theirs)).map(([to]) => to);
+    if (overlapping.some((to) => to !== top[0].to)) continue;
+    pairs.push(top[0]);
+  }
+  pairs.sort((x, y) => y.score - x.score || x.to.localeCompare(y.to) || x.from.localeCompare(y.from));
+  for (const pair of pairs) {
+    if (claimedFirst.has(pair.to) || mapping.has(pair.from)) continue;
+    claimedFirst.add(pair.to);
+    mapping.set(pair.from, pair.to);
   }
   const renamed = [...mapping].filter(([from, to]) => from !== to);
-  if (renamed.length === 0) return { aligned: second, notices: [] };
+  if (renamed.length === 0) return { aligned: second, notices };
   const rename = (name: string | null): string | null => (name === null ? null : (mapping.get(slugify(name)) ?? name));
   const aligned = structuredClone(second);
   for (const zone of aligned.zones) zone.slug = mapping.get(slugify(zone.slug)) ?? zone.slug;
@@ -117,7 +126,7 @@ export function alignZones(first: AwardExtraction, second: AwardExtraction): { a
       row.to = rename(row.to);
     }
   }
-  return { aligned, notices: renamed.map(([from, to]) => `run 2 zone ${from} matched run 1 zone ${to}`) };
+  return { aligned, notices: [...notices, ...renamed.map(([from, to]) => `run 2 zone ${from} matched run 1 zone ${to}`)] };
 }
 
 export function unionZones(first: AwardExtraction, second: AwardExtraction, replaced: Set<string> = new Set()): { extraction: AwardExtraction; notices: string[] } {
