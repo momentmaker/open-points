@@ -214,21 +214,42 @@ export function checkScope(dataset: Dataset): Issue[] {
   return issues;
 }
 
+function issuerFamilies(dataset: Dataset): Set<string> {
+  const families = new Set<string>();
+  for (const card of dataset.entities.values()) {
+    if (card.kind !== "card") continue;
+    for (const state of statesOf(card)) families.add(`${state.issuer} ${state.family}`);
+  }
+  return families;
+}
+
 export function checkRuleCards(dataset: Dataset): Issue[] {
   const issues: Issue[] = [];
+  const families = issuerFamilies(dataset);
   for (const entity of dataset.entities.values()) {
     if (entity.kind !== "rule") continue;
     for (const state of statesOf(entity)) {
       const issuer = state.issuer as string;
+      const params = (state.params ?? {}) as { on?: unknown; while_holding?: { cards?: string[]; family?: string } };
       const cards = [
         ...(((state.applies_to as { cards?: string[] }).cards ?? []).map((id) => ["applies_to", id] as const)),
-        ...((((state.params ?? {}) as { while_holding?: { cards?: string[] } }).while_holding?.cards ?? []).map((id) => ["params.while_holding", id] as const)),
+        ...((params.while_holding?.cards ?? []).map((id) => ["params.while_holding", id] as const)),
       ];
       for (const [field, id] of cards) {
         const card = dataset.entities.get(id);
         const cardIssuer = card ? (stateOf(card) as { issuer?: string } | null)?.issuer : undefined;
         if (cardIssuer && cardIssuer !== issuer) {
           issues.push({ file: entity.file, message: `${entity.id}: ${field} names ${id}, a card of ${cardIssuer}, but the rule is ${issuer}'s` });
+        }
+      }
+      const named = [
+        ["applies_to.family", (state.applies_to as { family?: string }).family],
+        ["params.on.family", typeof params.on === "object" && params.on !== null ? (params.on as { family?: string }).family : undefined],
+        ["params.while_holding.family", params.while_holding?.family],
+      ] as const;
+      for (const [field, family] of named) {
+        if (family !== undefined && !families.has(`${issuer} ${family}`)) {
+          issues.push({ file: entity.file, message: `${entity.id}: ${field} "${family}" is not the family of any ${issuer} card` });
         }
       }
     }

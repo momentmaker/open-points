@@ -131,3 +131,29 @@ test("a rule applies only to its own issuer's cards, but a bonus lookback may na
   assert.match(text, /us\/rules\/test-bank\/wrong.*applies_to.*us\/cards\/other-bank\/other-card.*us\/issuers\/other-bank/);
   assert.doesNotMatch(text, /cross/);
 });
+
+test("a rule's while_holding cards must be its own issuer's", () => {
+  const world = smallWorld();
+  world["us/issuers/other-bank"] = timeline("issuer", "us/issuers/other-bank", issuerState({ name: { en: "Other" } }));
+  world["us/cards/other-bank/other-card"] = timeline("card", "us/cards/other-bank/other-card", cardState({ issuer: "us/issuers/other-bank" }));
+  world["us/rules/test-bank/r"] = timeline("rule", "us/rules/test-bank/r", ruleState({ type: "exclusive-holding", params: { while_holding: { cards: ["us/cards/other-bank/other-card"] } } }));
+  assert.match(messages(checkRuleCards(load(world))), /us\/rules\/test-bank\/r.*params\.while_holding.*us\/cards\/other-bank\/other-card.*us\/issuers\/other-bank/);
+});
+
+test("a rule's families must belong to some card of its issuer, in any state", () => {
+  const world = smallWorld();
+  world["us/issuers/other-bank"] = timeline("issuer", "us/issuers/other-bank", issuerState({ name: { en: "Other" } }));
+  world["us/cards/other-bank/other-card"] = timeline("card", "us/cards/other-bank/other-card", cardState({ issuer: "us/issuers/other-bank", family: "rubies" }));
+  world["us/cards/test-bank/gem-card"] = timeline("card", "us/cards/test-bank/gem-card", cardState({ family: "none" }), [
+    event("renamed", "2024-01-01", [{ op: "set", path: "/family", from: "none", to: "gems" }]),
+  ]);
+  world["us/rules/test-bank/ok"] = timeline("rule", "us/rules/test-bank/ok", ruleState({ type: "exclusive-holding", applies_to: { family: "gems" }, params: { while_holding: { family: "gems" } } }));
+  world["us/rules/test-bank/typo"] = timeline("rule", "us/rules/test-bank/typo", ruleState({ applies_to: { family: "gemz" } }));
+  world["us/rules/test-bank/on"] = timeline("rule", "us/rules/test-bank/on", ruleState({ effect: "no-bonus", type: "bonus-lookback", params: { lookback: { months: 48 }, trigger: "bonus-received", on: { family: "rubies" } } }));
+  world["us/rules/test-bank/holding"] = timeline("rule", "us/rules/test-bank/holding", ruleState({ type: "exclusive-holding", params: { while_holding: { family: "opals" } } }));
+  const text = messages(checkRuleCards(load(world)));
+  assert.match(text, /us\/rules\/test-bank\/typo: applies_to\.family "gemz" is not the family of any us\/issuers\/test-bank card/);
+  assert.match(text, /us\/rules\/test-bank\/on: params\.on\.family "rubies" is not the family of any us\/issuers\/test-bank card/);
+  assert.match(text, /us\/rules\/test-bank\/holding: params\.while_holding\.family "opals"/);
+  assert.doesNotMatch(text, /test-bank\/ok/);
+});
