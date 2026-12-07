@@ -66,3 +66,24 @@ test("an empty or tiny quote never makes an official page primary", () => {
   const sources = chartSources([0, 1], [{ page: 0, quote: "" }, { page: 1, quote: "e" }], pages, "2026-12-08");
   assert.deepEqual(sources.map((s) => [s.type, s.quote]), [["secondary", null], ["secondary", null]]);
 });
+
+test("country names match across '&'/'and', 'St.'/'Saint', accents and parenthesised parts", () => {
+  const cases: [string, string][] = [
+    ["BA", "Bosnia and Herzegovina"],
+    ["TT", "Trinidad and Tobago"],
+    ["LC", "Saint Lucia"],
+    ["CW", "Curacao"],
+    ["MM", "Myanmar"],
+    ["KN", "St Kitts and Nevis"],
+  ];
+  for (const [code, text] of cases) {
+    const x = extraction({ zones: [{ ...extraction().zones[0], countries: [code] }] });
+    const { extraction: checked, removed } = checkZones(x, [`Caribbean and Asia: ${text}.`]);
+    assert.deepEqual([code, checked.zones[0].countries, removed], [code, [code], []]);
+  }
+});
+
+test("a parenthesised list on the page still names its countries", () => {
+  const x = extraction({ zones: [{ ...extraction().zones[0], countries: ["JP", "KR"] }] });
+  assert.deepEqual(checkZones(x, ["Asia 1 (Japan, Korea)"]).removed, []);
+});

@@ -81,6 +81,15 @@ const ALIASES: Record<string, string[]> = {
   VN: ["Vietnam"],
   RU: ["Russia"],
   CN: ["China", "Mainland China"],
+  CW: ["Curacao"],
+  BQ: ["Bonaire"],
+  MM: ["Burma", "Myanmar"],
+  CI: ["Ivory Coast", "Cote d'Ivoire"],
+  CD: ["Democratic Republic of the Congo", "DR Congo"],
+  CG: ["Republic of the Congo", "Congo"],
+  PS: ["Palestine"],
+  VA: ["Vatican", "Vatican City"],
+  SZ: ["Swaziland", "Eswatini"],
 };
 const displayNames = new Intl.DisplayNames(["en"], { type: "region" });
 
@@ -90,13 +99,31 @@ export function countryNames(code: string): string[] {
   return [...(name && name !== upper ? [name] : []), ...(ALIASES[upper] ?? [])];
 }
 
-function namesCountry(text: string, code: string): boolean {
-  const lower = text.toLowerCase();
-  return countryNames(code).some((name) => new RegExp(`(?<![a-z])${escape(name.toLowerCase())}(?![a-z])`).test(lower));
+function normalizeNames(text: string): string {
+  return text
+    .normalize("NFD")
+    .replace(/\p{M}/gu, "")
+    .replace(/[\u2018\u2019\u02BC]/g, "'")
+    .replace(/\s*&\s*/g, " and ")
+    .replace(/\bSt\.?\s+/gi, "Saint ")
+    .replace(/\s+/g, " ")
+    .toLowerCase();
+}
+
+function nameForms(name: string): string[] {
+  const bare = normalizeNames(name.replace(/\([^)]*\)/g, " ")).trim();
+  return bare.includes(" - ") ? [bare, ...bare.split(" - ").map((side) => side.trim())] : [bare];
+}
+
+function namesCountry(normalizedText: string, code: string): boolean {
+  return countryNames(code)
+    .flatMap(nameForms)
+    .filter((name) => name !== "")
+    .some((name) => new RegExp(`(?<![a-z])${escape(name)}(?![a-z])`).test(normalizedText));
 }
 
 export function checkZones(x: AwardExtraction, texts: string[]): { extraction: AwardExtraction; removed: { zone: string; country: string }[] } {
-  const all = texts.join("\n");
+  const all = normalizeNames(texts.join("\n").replace(/[()]/g, " "));
   const copy = structuredClone(x);
   const removed: { zone: string; country: string }[] = [];
   for (const zone of copy.zones) {
