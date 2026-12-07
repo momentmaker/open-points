@@ -1,0 +1,160 @@
+{
+  "$schema": "https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0/schema/v0/card.schema.json",
+  "id": "us/cards/citi/double-cash",
+  "events": [
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "op": "add",
+          "path": "/earn/car-rentals-portal",
+          "to": {
+            "auto_top_category": false,
+            "cap": null,
+            "cap_group": null,
+            "category": "car-rentals",
+            "channel": "portal",
+            "label": "5% total cash back on car rentals booked on the Citi Travel portal",
+            "min_transaction": null,
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 5,
+            "rotating": false,
+            "rounding": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2025-07-09",
+        "not_before": "2025-05-17"
+      },
+      "key": "2025-07-earn-car-rentals-portal",
+      "note": "First shown in the Wayback snapshot of 20250709102225; the snapshot of 20250517225405 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-07",
+          "archive_url": "https://web.archive.org/web/20250709102225/https://www.citi.com/credit-cards/citi-double-cash-credit-card",
+          "kind": "official-page",
+          "quote": "Earn 5% total cash back on hotel, car rental, and attractions when booked on the Citi Travel ® portal.",
+          "type": "primary",
+          "url": "https://www.citi.com/credit-cards/citi-double-cash-credit-card"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "op": "add",
+          "path": "/earn/hotels-portal",
+          "to": {
+            "auto_top_category": false,
+            "cap": null,
+            "cap_group": null,
+            "category": "hotels",
+            "channel": "portal",
+            "label": "5% total cash back on hotels booked on the Citi Travel portal",
+            "min_transaction": null,
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 5,
+            "rotating": false,
+            "rounding": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2025-07-09",
+        "not_before": "2025-05-17"
+      },
+      "key": "2025-07-earn-hotels-portal",
+      "note": "First shown in the Wayback snapshot of 20250709102225; the snapshot of 20250517225405 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-07",
+          "archive_url": "https://web.archive.org/web/20250709102225/https://www.citi.com/credit-cards/citi-double-cash-credit-card",
+          "kind": "official-page",
+          "quote": "Earn 5% total cash back on hotel, car rental, and attractions when booked on the Citi Travel ® portal.",
+          "type": "primary",
+          "url": "https://www.citi.com/credit-cards/citi-double-cash-credit-card"
+        }
+      ]
+    }
+  ],
+  "initial": {
+    "effective": "2021-02-27",
+    "sources": [
+      {
+        "accessed": "2026-12-07",
+        "archive_url": "https://web.archive.org/web/20210227141455/https://www.citi.com/credit-cards/citi-double-cash-credit-card",
+        "kind": "official-page",
+        "quote": "The Citi ® Double Cash Card is a Mastercard ® credit card",
+        "type": "primary",
+        "url": "https://www.citi.com/credit-cards/citi-double-cash-credit-card"
+      },
+      {
+        "accessed": "2026-12-07",
+        "archive_url": "https://web.archive.org/web/20210227141455/https://www.citi.com/credit-cards/citi-double-cash-credit-card",
+        "kind": "official-page",
+        "quote": "Fee for foreign purchases – 3% of the U.S. dollar amount of each purchase.",
+        "type": "primary",
+        "url": "https://www.citi.com/credit-cards/citi-double-cash-credit-card"
+      },
+      {
+        "accessed": "2026-12-07",
+        "archive_url": "https://web.archive.org/web/20210227141455/https://www.citi.com/credit-cards/citi-double-cash-credit-card",
+        "kind": "official-page",
+        "quote": "Earn 2% cash back on purchases; 1% when you buy plus 1% as you pay",
+        "type": "primary",
+        "url": "https://www.citi.com/credit-cards/citi-double-cash-credit-card"
+      }
+    ],
+    "state": {
+      "annual_fee": null,
+      "benefits": null,
+      "business": "none",
+      "credits": null,
+      "earn": {
+        "other": {
+          "auto_top_category": false,
+          "cap": null,
+          "cap_group": null,
+          "category": "other",
+          "channel": "any",
+          "label": "Earn 2% cash back on purchases; 1% when you buy plus 1% as you pay",
+          "min_transaction": null,
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 2,
+          "rotating": false,
+          "rounding": null
+        }
+      },
+      "family": "double-cash",
+      "fx_fee_bps": 300,
+      "issuer": "us/issuers/citi",
+      "links": {
+        "official": "https://www.citi.com/credit-cards/citi-double-cash-credit-card",
+        "terms": null
+      },
+      "name": {
+        "en": "Citi Double Cash® Card"
+      },
+      "network": "mastercard",
+      "offers": null,
+      "predecessor": null,
+      "program": "us/programs/citi-thankyou",
+      "requires_local_credit_history": null,
+      "segment": "personal",
+      "status": "active"
+    }
+  }
+}
