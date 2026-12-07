@@ -1,0 +1,81 @@
+{
+  "$schema": "https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0/schema/v0/card.schema.json",
+  "id": "us/cards/wells-fargo/signify-business-cash",
+  "events": [],
+  "initial": {
+    "effective": "2024-04-30",
+    "sources": [
+      {
+        "accessed": "2026-12-07",
+        "archive_url": "https://web.archive.org/web/20240430001839/https://creditcards.wellsfargo.com/business-credit-cards/signify-business-cash-credit-card/?FPID=7086BAI6000000&product_code=BD&subproduct_code=BCMC&cx_nm=CXNAME_CSMPD_NF&lang=en&linkloc=fnnf&RCTTST=DHKOBZX&sub_channel=WEB&vendor_code=WF",
+        "kind": "official-page",
+        "quote": "Payment is required with an eligible Wells Fargo Signify Business Mastercard ®",
+        "type": "primary",
+        "url": "https://creditcards.wellsfargo.com/business-credit-cards/signify-business-cash-credit-card/?FPID=7086BAI6000000&product_code=BD&subproduct_code=BCMC&cx_nm=CXNAME_CSMPD_NF&lang=en&linkloc=fnnf&RCTTST=DHKOBZX&sub_channel=WEB&vendor_code=WF"
+      },
+      {
+        "accessed": "2026-12-07",
+        "archive_url": "https://web.archive.org/web/20240430001839/https://creditcards.wellsfargo.com/business-credit-cards/signify-business-cash-credit-card/?FPID=7086BAI6000000&product_code=BD&subproduct_code=BCMC&cx_nm=CXNAME_CSMPD_NF&lang=en&linkloc=fnnf&RCTTST=DHKOBZX&sub_channel=WEB&vendor_code=WF",
+        "kind": "official-page",
+        "quote": "There is a $0 annual fee for the Signify Business Cash service mark ℠ Card by Wells Fargo.",
+        "type": "primary",
+        "url": "https://creditcards.wellsfargo.com/business-credit-cards/signify-business-cash-credit-card/?FPID=7086BAI6000000&product_code=BD&subproduct_code=BCMC&cx_nm=CXNAME_CSMPD_NF&lang=en&linkloc=fnnf&RCTTST=DHKOBZX&sub_channel=WEB&vendor_code=WF"
+      },
+      {
+        "accessed": "2026-12-07",
+        "archive_url": "https://web.archive.org/web/20240430001839/https://creditcards.wellsfargo.com/business-credit-cards/signify-business-cash-credit-card/?FPID=7086BAI6000000&product_code=BD&subproduct_code=BCMC&cx_nm=CXNAME_CSMPD_NF&lang=en&linkloc=fnnf&RCTTST=DHKOBZX&sub_channel=WEB&vendor_code=WF",
+        "kind": "official-page",
+        "quote": "You will earn unlimited 2% cash rewards on purchases made for your business.",
+        "type": "primary",
+        "url": "https://creditcards.wellsfargo.com/business-credit-cards/signify-business-cash-credit-card/?FPID=7086BAI6000000&product_code=BD&subproduct_code=BCMC&cx_nm=CXNAME_CSMPD_NF&lang=en&linkloc=fnnf&RCTTST=DHKOBZX&sub_channel=WEB&vendor_code=WF"
+      }
+    ],
+    "state": {
+      "annual_fee": {
+        "amount": 0,
+        "currency": "USD",
+        "first_year_waived": false,
+        "tax_included": null,
+        "waiver_condition": null
+      },
+      "benefits": null,
+      "business": null,
+      "credits": null,
+      "earn": {
+        "other": {
+          "auto_top_category": false,
+          "cap": null,
+          "cap_group": null,
+          "category": "other",
+          "channel": "any",
+          "label": "Earn unlimited 2% cash rewards on purchases made for your business",
+          "min_transaction": null,
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 2,
+          "rotating": false,
+          "rounding": null
+        }
+      },
+      "family": "signify",
+      "fx_fee_bps": null,
+      "issuer": "us/issuers/wells-fargo",
+      "links": {
+        "official": "https://creditcards.wellsfargo.com/business-credit-cards/signify-business-cash-credit-card/",
+        "terms": null
+      },
+      "name": {
+        "en": "Wells Fargo Signify Business Cash℠ Card"
+      },
+      "network": "mastercard",
+      "offers": null,
+      "predecessor": null,
+      "program": "us/programs/wells-fargo-rewards",
+      "requires_local_credit_history": null,
+      "segment": "business",
+      "status": "active"
+    }
+  }
+}
