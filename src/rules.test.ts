@@ -195,3 +195,14 @@ test("rules are read as of the date: a rule that starts later doesn't apply yet,
   assert.equal(eligibility(dataset, CARD, three, { asOf: "2026-06-15" }).approval.status, "likely");
   assert.equal(eligibility(dataset, CARD, three, { asOf: "2026-07-15" }).approval.status, "blocked");
 });
+
+test("a rule that starts on a date doesn't apply the day before", () => {
+  const w = smallWorld();
+  const rule = timeline("rule", "us/rules/test-bank/r", ruleState({ params: { max_existing: 0, window: { months: 6 }, counts: { issuers: "all", segments: ["personal"], reports_to_personal_credit: null, authorized_user: false } } }));
+  rule.initial.effective = "2026-01-01";
+  w["us/rules/test-bank/r"] = rule;
+  const dataset = loadDataset(writeData(w)).dataset;
+  const history = [opened(CARD, "2025-11-01")];
+  assert.equal(eligibility(dataset, CARD, history, { asOf: "2025-12-31" }).approval.status, "likely");
+  assert.equal(eligibility(dataset, CARD, history, { asOf: "2026-01-01" }).approval.status, "blocked");
+});
