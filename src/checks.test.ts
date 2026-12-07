@@ -1,8 +1,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { checkIdentity, checkReferences, checkScope } from "./checks.js";
+import { checkIdentity, checkReferences, checkRuleCards, checkScope } from "./checks.js";
 import { loadDataset } from "./dataset.js";
-import { airlineProgramState, cardState, event, smallWorld, timeline, tl, writeData } from "./test-fixtures.js";
+import { airlineProgramState, cardState, event, issuerState, ruleState, smallWorld, timeline, tl, writeData } from "./test-fixtures.js";
 
 const CARD = "us/cards/test-bank/test-card";
 
@@ -108,4 +108,26 @@ test("an airline program operated by a missing carrier is reported", () => {
   const world = smallWorld();
   world["global/programs/zz-miles"] = timeline("program", "global/programs/zz-miles", airlineProgramState("global/carriers/zz"));
   assert.match(messages(checkReferences(load(world))), /operator → "global\/carriers\/zz": no such carrier/);
+});
+
+test("a rule's issuer and card ids must exist", () => {
+  const world = smallWorld();
+  world["us/rules/test-bank/r"] = timeline("rule", "us/rules/test-bank/r", ruleState({ issuer: "us/issuers/nope", applies_to: { cards: ["us/cards/test-bank/nope"] } }));
+  const text = messages(checkReferences(load(world)));
+  assert.match(text, /issuer → "us\/issuers\/nope": no such issuer/);
+  assert.match(text, /applies_to\.cards\[0\] → "us\/cards\/test-bank\/nope": no such card/);
+});
+
+test("a rule applies only to its own issuer's cards, but a bonus lookback may name other issuers' cards", () => {
+  const world = smallWorld();
+  world["us/issuers/other-bank"] = timeline("issuer", "us/issuers/other-bank", issuerState({ name: { en: "Other" } }));
+  world["us/cards/other-bank/other-card"] = timeline("card", "us/cards/other-bank/other-card", cardState({ issuer: "us/issuers/other-bank" }));
+  world["us/rules/test-bank/wrong"] = timeline("rule", "us/rules/test-bank/wrong", ruleState({ applies_to: { cards: ["us/cards/other-bank/other-card"] } }));
+  world["us/rules/test-bank/cross"] = timeline("rule", "us/rules/test-bank/cross", ruleState({
+    effect: "no-bonus", type: "bonus-lookback", applies_to: { cards: ["us/cards/test-bank/test-card"] },
+    params: { lookback: { months: 24 }, trigger: "bonus-received", on: { cards: ["us/cards/other-bank/other-card"] } },
+  }));
+  const text = messages(checkRuleCards(load(world)));
+  assert.match(text, /us\/rules\/test-bank\/wrong.*applies_to.*us\/cards\/other-bank\/other-card.*us\/issuers\/other-bank/);
+  assert.doesNotMatch(text, /cross/);
 });
