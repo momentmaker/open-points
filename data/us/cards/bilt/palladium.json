@@ -1,0 +1,206 @@
+{
+  "$schema": "https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0/schema/v0/card.schema.json",
+  "id": "us/cards/bilt/palladium",
+  "events": [],
+  "initial": {
+    "effective": "2026-07-20",
+    "sources": [
+      {
+        "accessed": "2026-12-07",
+        "archive_url": "https://web.archive.org/web/20260720042016/https://www.bilt.com/card/palladium",
+        "kind": "official-page",
+        "quote": "World Legend Mastercard",
+        "type": "primary",
+        "url": "https://www.bilt.com/card/palladium"
+      },
+      {
+        "accessed": "2026-12-07",
+        "archive_url": "https://web.archive.org/web/20260720042016/https://www.bilt.com/card/palladium",
+        "kind": "official-page",
+        "quote": "The Bilt Palladium Card is a $495/year† World Legend Mastercard",
+        "type": "primary",
+        "url": "https://www.bilt.com/card/palladium"
+      },
+      {
+        "accessed": "2026-12-07",
+        "archive_url": "https://web.archive.org/web/20261204022326/https://www.bilt.com/card/palladium",
+        "kind": "official-page",
+        "quote": "No foreign transaction fees",
+        "type": "primary",
+        "url": "https://www.bilt.com/card/palladium"
+      },
+      {
+        "accessed": "2026-12-07",
+        "archive_url": "https://web.archive.org/web/20260720042016/https://www.bilt.com/card/palladium",
+        "kind": "official-page",
+        "quote": "Welcome offer: 50,000 Bilt Points + Gold status after $4,000 in non-housing purchases in the first 90 days from account opening",
+        "type": "primary",
+        "url": "https://www.bilt.com/card/palladium"
+      },
+      {
+        "accessed": "2026-12-07",
+        "archive_url": "https://web.archive.org/web/20260720042016/https://www.bilt.com/card/palladium",
+        "kind": "official-page",
+        "quote": "Earns up to 5X on Bilt dining",
+        "type": "primary",
+        "url": "https://www.bilt.com/card/palladium"
+      },
+      {
+        "accessed": "2026-12-07",
+        "archive_url": "https://web.archive.org/web/20260720042016/https://www.bilt.com/card/palladium",
+        "kind": "official-page",
+        "quote": "4X on hotels and 3X on flights through Bilt Travel",
+        "type": "primary",
+        "url": "https://www.bilt.com/card/palladium"
+      },
+      {
+        "accessed": "2026-12-07",
+        "archive_url": "https://web.archive.org/web/20260720042016/https://www.bilt.com/card/palladium",
+        "kind": "official-page",
+        "quote": "2X points on all everyday purchases",
+        "type": "primary",
+        "url": "https://www.bilt.com/card/palladium"
+      },
+      {
+        "accessed": "2026-12-07",
+        "archive_url": "https://web.archive.org/web/20261204022326/https://www.bilt.com/card/palladium",
+        "kind": "official-page",
+        "quote": "Other travel 1 1X 2X 2X",
+        "type": "primary",
+        "url": "https://www.bilt.com/card/palladium"
+      }
+    ],
+    "state": {
+      "annual_fee": {
+        "amount": 49500,
+        "currency": "USD",
+        "first_year_waived": false,
+        "tax_included": null,
+        "waiver_condition": null
+      },
+      "benefits": null,
+      "business": "none",
+      "credits": null,
+      "earn": {
+        "dining": {
+          "auto_top_category": false,
+          "cap": null,
+          "cap_group": null,
+          "category": "dining",
+          "channel": "any",
+          "label": "up to 5X on Bilt dining",
+          "min_transaction": null,
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 5,
+          "rotating": false,
+          "rounding": null
+        },
+        "flights-portal": {
+          "auto_top_category": false,
+          "cap": null,
+          "cap_group": null,
+          "category": "flights",
+          "channel": "portal",
+          "label": "3X on flights through Bilt Travel",
+          "min_transaction": null,
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 3,
+          "rotating": false,
+          "rounding": null
+        },
+        "hotels-portal": {
+          "auto_top_category": false,
+          "cap": null,
+          "cap_group": null,
+          "category": "hotels",
+          "channel": "portal",
+          "label": "4X on hotels through Bilt Travel",
+          "min_transaction": null,
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 4,
+          "rotating": false,
+          "rounding": null
+        },
+        "other": {
+          "auto_top_category": false,
+          "cap": null,
+          "cap_group": null,
+          "category": "other",
+          "channel": "any",
+          "label": "2X points on all everyday purchases",
+          "min_transaction": null,
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 2,
+          "rotating": false,
+          "rounding": null
+        },
+        "travel": {
+          "auto_top_category": false,
+          "cap": null,
+          "cap_group": null,
+          "category": "travel",
+          "channel": "any",
+          "label": "Other travel 2X",
+          "min_transaction": null,
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 2,
+          "rotating": false,
+          "rounding": null
+        }
+      },
+      "family": "bilt",
+      "fx_fee_bps": 0,
+      "issuer": "us/issuers/column",
+      "links": {
+        "official": "https://www.bilt.com/card/palladium",
+        "terms": null
+      },
+      "name": {
+        "en": "Bilt Palladium Card"
+      },
+      "network": "mastercard",
+      "offers": {
+        "public": {
+          "eligibility_text": null,
+          "tiers": [
+            {
+              "months": 3,
+              "rewards": [
+                {
+                  "points": 50000,
+                  "program": "us/programs/bilt-rewards",
+                  "type": "points"
+                }
+              ],
+              "spend": {
+                "amount": 400000,
+                "currency": "USD"
+              }
+            }
+          ],
+          "via": null
+        }
+      },
+      "predecessor": null,
+      "program": "us/programs/bilt-rewards",
+      "requires_local_credit_history": null,
+      "segment": "personal",
+      "status": "active"
+    }
+  }
+}
