@@ -1,0 +1,209 @@
+{
+  "$schema": "https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0/schema/v0/card.schema.json",
+  "id": "us/cards/citi/strata",
+  "events": [],
+  "initial": {
+    "effective": "2025-07-29",
+    "sources": [
+      {
+        "accessed": "2026-12-07",
+        "archive_url": "https://web.archive.org/web/20250729190029/https://www.citi.com/credit-cards/citi-strata-credit-card",
+        "kind": "official-page",
+        "quote": "The Citi Strata ℠ Card is a Mastercard ® .",
+        "type": "primary",
+        "url": "https://www.citi.com/credit-cards/citi-strata-credit-card"
+      },
+      {
+        "accessed": "2026-12-07",
+        "archive_url": "https://web.archive.org/web/20251007062225/https://www.citi.com/credit-cards/citi-strata-credit-card?",
+        "kind": "official-page",
+        "quote": "$0",
+        "type": "primary",
+        "url": "https://www.citi.com/credit-cards/citi-strata-credit-card?"
+      },
+      {
+        "accessed": "2026-12-07",
+        "archive_url": "https://web.archive.org/web/20250729190029/https://www.citi.com/credit-cards/citi-strata-credit-card",
+        "kind": "official-page",
+        "quote": "5 points per dollar spent on Hotels, Car Rentals, and Attractions booked on cititravel.com",
+        "type": "primary",
+        "url": "https://www.citi.com/credit-cards/citi-strata-credit-card"
+      },
+      {
+        "accessed": "2026-12-07",
+        "archive_url": "https://web.archive.org/web/20250729190029/https://www.citi.com/credit-cards/citi-strata-credit-card",
+        "kind": "official-page",
+        "quote": "2 points per dollar spent at Restaurants",
+        "type": "primary",
+        "url": "https://www.citi.com/credit-cards/citi-strata-credit-card"
+      },
+      {
+        "accessed": "2026-12-07",
+        "archive_url": "https://web.archive.org/web/20250729190029/https://www.citi.com/credit-cards/citi-strata-credit-card",
+        "kind": "official-page",
+        "quote": "3 points per dollar spent on Select Transit and at Gas & EV Charging Stations",
+        "type": "primary",
+        "url": "https://www.citi.com/credit-cards/citi-strata-credit-card"
+      },
+      {
+        "accessed": "2026-12-07",
+        "archive_url": "https://web.archive.org/web/20250729190029/https://www.citi.com/credit-cards/citi-strata-credit-card",
+        "kind": "official-page",
+        "quote": "3 points per dollar spent at Supermarkets",
+        "type": "primary",
+        "url": "https://www.citi.com/credit-cards/citi-strata-credit-card"
+      },
+      {
+        "accessed": "2026-12-07",
+        "archive_url": "https://web.archive.org/web/20250729190029/https://www.citi.com/credit-cards/citi-strata-credit-card",
+        "kind": "official-page",
+        "quote": "1 point per dollar spent on All Other Purchases",
+        "type": "primary",
+        "url": "https://www.citi.com/credit-cards/citi-strata-credit-card"
+      }
+    ],
+    "state": {
+      "annual_fee": {
+        "amount": 0,
+        "currency": "USD",
+        "first_year_waived": false,
+        "tax_included": null,
+        "waiver_condition": null
+      },
+      "benefits": null,
+      "business": "none",
+      "credits": null,
+      "earn": {
+        "car-rentals-portal": {
+          "auto_top_category": false,
+          "cap": null,
+          "cap_group": null,
+          "category": "car-rentals",
+          "channel": "portal",
+          "label": "5 points per dollar spent on Car Rentals booked on cititravel.com",
+          "min_transaction": null,
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 5,
+          "rotating": false,
+          "rounding": null
+        },
+        "dining": {
+          "auto_top_category": false,
+          "cap": null,
+          "cap_group": null,
+          "category": "dining",
+          "channel": "any",
+          "label": "2 points per dollar spent at Restaurants",
+          "min_transaction": null,
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 2,
+          "rotating": false,
+          "rounding": null
+        },
+        "gas": {
+          "auto_top_category": false,
+          "cap": null,
+          "cap_group": null,
+          "category": "gas",
+          "channel": "any",
+          "label": "3 points per dollar spent at Gas & EV Charging Stations",
+          "min_transaction": null,
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 3,
+          "rotating": false,
+          "rounding": null
+        },
+        "groceries": {
+          "auto_top_category": false,
+          "cap": null,
+          "cap_group": null,
+          "category": "groceries",
+          "channel": "any",
+          "label": "3 points per dollar spent at Supermarkets",
+          "min_transaction": null,
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 3,
+          "rotating": false,
+          "rounding": null
+        },
+        "hotels-portal": {
+          "auto_top_category": false,
+          "cap": null,
+          "cap_group": null,
+          "category": "hotels",
+          "channel": "portal",
+          "label": "5 points per dollar spent on Hotels booked on cititravel.com",
+          "min_transaction": null,
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 5,
+          "rotating": false,
+          "rounding": null
+        },
+        "other": {
+          "auto_top_category": false,
+          "cap": null,
+          "cap_group": null,
+          "category": "other",
+          "channel": "any",
+          "label": "1 point per dollar spent on All Other Purchases",
+          "min_transaction": null,
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 1,
+          "rotating": false,
+          "rounding": null
+        },
+        "transit": {
+          "auto_top_category": false,
+          "cap": null,
+          "cap_group": null,
+          "category": "transit",
+          "channel": "any",
+          "label": "3 points per dollar spent on Select Transit",
+          "min_transaction": null,
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 3,
+          "rotating": false,
+          "rounding": null
+        }
+      },
+      "family": "strata",
+      "fx_fee_bps": null,
+      "issuer": "us/issuers/citi",
+      "links": {
+        "official": "https://www.citi.com/credit-cards/citi-strata-credit-card",
+        "terms": null
+      },
+      "name": {
+        "en": "Citi Strata® Card"
+      },
+      "network": "mastercard",
+      "offers": null,
+      "predecessor": null,
+      "program": "us/programs/citi-thankyou",
+      "requires_local_credit_history": null,
+      "segment": "personal",
+      "status": "active"
+    }
+  }
+}
