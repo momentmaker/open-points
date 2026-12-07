@@ -57,6 +57,7 @@ open-points/
       transfers/chase-ur/united-mileageplus.json
       transfer-bonuses/2026-03-amex-mr-virgin-atlantic.json
       cards/chase/sapphire-reserve.json
+      rules/chase/five-24.json
     ca/ …
     jp/ …
   schema/v0/*.schema.json
@@ -176,6 +177,7 @@ Money is always `{ "amount": <integer minor units>, "currency": "<ISO 4217>" }`,
 **card:**
 - `name`, `issuer`, `network` (`visa`, `mastercard`, `amex`, `discover`, `jcb` or `diners`)
 - `segment`: `personal`, `business` or `corporate`
+- `card_type`: `credit`, `charge` or `null`
 - `family`: a slug linking related cards, for example personal and business versions of the same card; `"none"` or `null`
 - `status`: `active`, `closed-to-new`, `product-change-only` or `discontinued`
 - `predecessor`: card id, `"none"` or `null`
@@ -240,6 +242,8 @@ Multi-hop routes, such as Japanese point-site chains, are separate transfers tha
 **carrier:** `name`, `iata`, `program` (program id, `"none"` or `null`).
 
 **alliance:** `name`, `members` keyed by carrier slug (`"nh": true`), and `members_complete` (`false` while the list is known to be partial). Joining an alliance is an `add` operation; leaving is a `remove`.
+
+**rule**: an issuer's application or bonus rule; see `2026-12-06-open-points-application-rules-design.md`.
 
 **transfer-bonus** (a plain dated record, not a timeline): `transfer` (transfer id), `percent`, `start`, `end`, `targeted`, `sources`.
 

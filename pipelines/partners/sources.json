@@ -66,5 +66,45 @@
         "kind": "blog"
       }
     ]
+  },
+  "us/programs/citi-thankyou": {
+    "name": "Citi ThankYou Rewards",
+    "pages": [
+      {
+        "url": "https://upgradedpoints.com/credit-cards/citi-thankyou-points-transfer-partners/",
+        "render": false,
+        "kind": "blog"
+      }
+    ]
+  },
+  "us/programs/wells-fargo-rewards": {
+    "name": "Wells Fargo Rewards",
+    "pages": [
+      {
+        "url": "https://upgradedpoints.com/credit-cards/wells-fargo-rewards-transfer-partners/",
+        "render": false,
+        "kind": "blog"
+      }
+    ]
+  },
+  "us/programs/bilt-rewards": {
+    "name": "Bilt Rewards",
+    "pages": [
+      {
+        "url": "https://upgradedpoints.com/credit-cards/bilt-rewards-transfer-partners/",
+        "render": false,
+        "kind": "blog"
+      }
+    ]
+  },
+  "us/programs/us-bank-altitude": {
+    "name": "U.S. Bank Altitude Rewards",
+    "pages": [
+      {
+        "url": "https://www.nextcard.com/articles/us-bank-transfer-partners-guide",
+        "render": false,
+        "kind": "blog"
+      }
+    ]
   }
 }

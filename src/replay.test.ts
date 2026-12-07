@@ -55,6 +55,21 @@ test("a date inside an event's window keeps the old value and marks the field un
   assert.deepEqual(after.uncertain, []);
 });
 
+test("asOf can assume that pending changes have already happened", () => {
+  const timeline = feeTimeline([ev("fee-2020", "2020-01", "all", [{ op: "set", path: "/fee", from: 450, to: 550 }])]);
+  const during = asOf(timeline, "2020-01-15", "new", { pending: "apply" });
+  assert.equal(during.state?.fee, 550);
+  assert.deepEqual(during.uncertain, ["/fee"]);
+  assert.equal(asOf(timeline, "2019-12-31", "new", { pending: "apply" }).state?.fee, 450);
+});
+
+test("asOf can assume that a pending initial state has already started", () => {
+  const timeline = { ...feeTimeline([]), initial: { effective: "2016-08", state: { fee: 450 }, sources: [] } };
+  assert.equal(asOf(timeline, "2016-08-15", "new").state, null);
+  assert.equal(asOf(timeline, "2016-08-15", "new", { pending: "apply" }).state?.fee, 450);
+  assert.equal(asOf(timeline, "2016-07-31", "new", { pending: "apply" }).state, null);
+});
+
 test("a missing earlier event is reported and the later event is skipped", () => {
   const timeline = feeTimeline([ev("fee-2025-new", "2025-06-23", "new", [{ op: "set", path: "/fee", from: 550, to: 795 }])]);
   const { state, errors } = replay(timeline, "new");

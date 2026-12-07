@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { kindOfId } from "./kinds.js";
 import { createSchemaValidator, SCHEMA_BASE } from "./schema.js";
-import { airlineProgramState, cardState, event, programState, smallWorld, source, timeline, tl, transferState } from "./test-fixtures.js";
+import { airlineProgramState, cardState, event, programState, ruleState, smallWorld, source, timeline, tl, transferState } from "./test-fixtures.js";
 
 const validator = createSchemaValidator();
 const CARD = "us/cards/test-bank/test-card";
@@ -194,4 +194,46 @@ test("\"none\" and null are accepted for min_transaction and cap_group", () => {
 
 test("a cap_group must be a slug", () => {
   assertRejected("card", cardWithEarn((rate) => { rate.min_transaction = null; rate.cap_group = "Bonus 2X"; }));
+});
+
+test("a card state needs card_type, which is credit, charge or null", () => {
+  const schemas = createSchemaValidator();
+  const { card_type: _omit, ...withoutType } = cardState();
+  assert.notDeepEqual(schemas.validateState("card", withoutType), []);
+  for (const value of ["credit", "charge", null]) assert.deepEqual(schemas.validateState("card", { ...cardState(), card_type: value }), []);
+  assert.notDeepEqual(schemas.validateState("card", { ...cardState(), card_type: "debit" }), []);
+});
+
+test("each rule type validates with its own parameters", () => {
+  const schemas = createSchemaValidator();
+  const cases = [
+    ruleState(),
+    ruleState({ type: "holding-limit", params: { max_existing: 1, counts: { segments: ["personal"], card_types: null } } }),
+    ruleState({ effect: "no-bonus", type: "bonus-lookback", params: { lookback: "lifetime", trigger: "held", on: "this-card" } }),
+    ruleState({ effect: "no-bonus", type: "bonus-lookback", params: { lookback: { months: 48 }, trigger: "bonus-received", on: { family: "sapphire" } } }),
+    ruleState({ type: "exclusive-holding", params: { while_holding: { cards: ["us/cards/test-bank/test-card"] } } }),
+    ruleState({ type: "discretionary", params: {} }),
+    ruleState({ applies_to: { family: "sapphire" } }),
+    ruleState({ applies_to: { cards: ["us/cards/test-bank/test-card"] } }),
+  ];
+  for (const state of cases) assert.deepEqual(schemas.validateState("rule", state), [], JSON.stringify(state));
+});
+
+test("a new-account limit must say which card types it counts", () => {
+  const schemas = createSchemaValidator();
+  const { card_types: _omit, ...counts } = ruleState().params.counts as Record<string, unknown>;
+  assert.notDeepEqual(schemas.validateState("rule", ruleState({ params: { ...ruleState().params, counts } })), []);
+  for (const card_types of [["credit"], ["credit", "charge"], null]) {
+    assert.deepEqual(schemas.validateState("rule", ruleState({ params: { ...ruleState().params, counts: { ...counts, card_types } } })), [], JSON.stringify(card_types));
+  }
+  assert.notDeepEqual(schemas.validateState("rule", ruleState({ params: { ...ruleState().params, counts: { ...counts, card_types: ["debit"] } } })), []);
+});
+
+test("a rule's parameters must match its type", () => {
+  const schemas = createSchemaValidator();
+  assert.notDeepEqual(schemas.validateState("rule", ruleState({ type: "holding-limit" })), []);
+  assert.notDeepEqual(schemas.validateState("rule", ruleState({ type: "bonus-lookback", params: { lookback: "forever", trigger: "held", on: "this-card" } })), []);
+  assert.notDeepEqual(schemas.validateState("rule", ruleState({ effect: "maybe" })), []);
+  assert.notDeepEqual(schemas.validateState("rule", ruleState({ params: { ...ruleState().params, max_existing: -1 } })), []);
+  assert.notDeepEqual(schemas.validateState("rule", ruleState({ type: "discretionary", params: { max_existing: 1 } })), []);
 });

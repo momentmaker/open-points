@@ -1,0 +1,27 @@
+{
+  "$schema": "https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0/schema/v0/issuer.schema.json",
+  "id": "us/issuers/us-bank",
+  "events": [],
+  "initial": {
+    "effective": "2026-12-05",
+    "sources": [
+      {
+        "accessed": "2026-12-05",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": null,
+        "type": "primary",
+        "url": "https://www.usbank.com"
+      }
+    ],
+    "state": {
+      "links": {
+        "official": "https://www.usbank.com"
+      },
+      "name": {
+        "en": "U.S. Bank"
+      },
+      "parent": "none"
+    }
+  }
+}
