@@ -214,7 +214,7 @@ type AwardQuote =
 
 1. **Sources.** `pipelines/charts/targets.json` lists, per program, the official chart URLs and known blog guides. With no official URL, a session web search finds blog and forum sources, as the partners pipeline does.
 2. **Text.** Pages are read with the existing fetcher and renderer. PDFs are read with `pdfjs-dist` (new dependency).
-3. **Extraction.** Opus extracts the chart state (§3.1 or §4) from the text against a zod schema.
+3. **Extraction.** Opus extracts the chart state (§3.1 or §4) from the text against a zod schema, twice with the same pages and prompt. Each run goes through the checks below on its own. The written state is run 1's, except that each zone present in both runs gets the sorted union of both runs' checked membership lists (the model sometimes drops zone members, never invented prices). A zone only in run 2 is reported, not added. The runs' tables, seasons, one-way rule, distance basis, dynamic carriers and pricing are compared; any difference is listed under "Check these" (up to 10 cells) and the chart keeps run 1's values.
 4. **Checks**, before anything is written:
    - each source's quote is found on its page (existing quote check);
    - **price check:** each extracted price appears in its source's text in some form (`75,000`, `75000`, `75k`, `75K`). Prices not found become `null` and are listed in the PR;
@@ -286,3 +286,5 @@ Official chart URLs join the watcher's weekly page list. A changed official page
 - A rerun that replaces a fixed chart (`pricing: "chart"`) with dynamic or unknown pricing is not refused; the PR's "Check these" list opens with it, and also lists each source page that could not be read, with the reason.
 - Extraction returns the chart in force today; a page announcing a future chart sets `effective_future`, and the PR's "Check these" list asks for a rerun from that date. A stated effective date after today is dated today and flagged there too.
 - A chart can name carriers it prices dynamically: `dynamic_carriers` (required, `[]` when none). `awardPrice` returns `dynamic` for them, with no floor or cap, before it looks at any table, the program's own airline included.
+- The pipeline extracts twice (`runs: 2` in `npm run charts` and the eval) and unions zone members, because the accuracy gate showed zone members dropped in some single runs while prices were stable. Other disagreements between the runs are flagged in the PR; the chart keeps run 1's values, never a mix of prices.
+- A rerun whose chart no longer lists a carrier the existing chart priced dynamically adds a "Check these" line naming it.

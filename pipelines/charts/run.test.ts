@@ -89,3 +89,95 @@ test("a hotel page announcing a future chart is flagged too", async () => {
   const { markdown } = await buildChart({ program: "global/programs/hotel-points", programName: "Hotel Points", kind: "hotel-chart", pages, ask: askReturning(hotel), knownCarriers: new Set(), existing: null, skipped: [], today: "2026-12-08" });
   assert.match(markdown, /- A page announces a new chart from 2027-03-01; rerun on or after that date/);
 });
+
+const askSequence = (outputs: unknown[]): StructuredAsk & { calls: () => number } => {
+  let n = 0;
+  return {
+    ask: async <T>(req: AskRequest<T>) => req.schema.parse(outputs[Math.min(n++, outputs.length - 1)]),
+    report: () => ({ calls: n, inputTokens: 0, outputTokens: 0, usd: 0, apiEquivalentUsd: 0 }),
+    calls: () => n,
+  };
+};
+
+const zone = (slug: string, countries: string[]) => ({ slug, name: slug, countries, regions: [], regions_exclude: [], airports_include: [], airports_exclude: [] });
+const twoRuns = (first: unknown, second: unknown, over: { existing?: Timeline | null } = {}) => {
+  const ask = askSequence([first, second]);
+  return buildChart({ program: "global/programs/aeroplan", programName: "Aeroplan", kind: "award-chart", pages, ask, knownCarriers: new Set(["global/carriers/lh"]), existing: null, skipped: [], today: "2026-12-08", runs: 2, ...over });
+};
+const zonesOf = (written: Timeline | null) => (written?.initial.state as any).zones;
+
+test("a country found only in run 2 is added to that zone", async () => {
+  const first = extraction({ zones: [zone("North America", ["US", "CA"]), zone("Asia 1", [])] });
+  const second = extraction({ zones: [zone("North America", ["US", "CA"]), zone("Asia 1", ["JP"])] });
+  const { timeline: written } = await twoRuns(first, second);
+  assert.deepEqual(zonesOf(written)["asia-1"].countries, ["JP"]);
+});
+
+test("a country run 2 adds that no page names is still removed", async () => {
+  const second = extraction({ zones: [zone("North America", ["US", "CA"]), zone("Asia 1", ["JP", "FR"])] });
+  const { timeline: written, markdown } = await twoRuns(extraction(), second);
+  assert.deepEqual(zonesOf(written)["asia-1"].countries, ["JP"]);
+  assert.doesNotMatch(markdown, /disagree/);
+});
+
+test("a price that differs between runs is flagged and run 1's price is kept", async () => {
+  const base = extraction();
+  const changed = extraction({ tables: [{ ...base.tables[0], rows: [{ ...base.tables[0].rows[0], prices: { ...base.tables[0].rows[0].prices, economy: 35000, business: 70000 } }] }], quotes: [{ page: 0, quote: "Business 75,000" }] });
+  const { timeline: written, markdown } = await twoRuns(extraction(), changed);
+  assert.equal((written?.initial.state as any).tables[0].rows[0].prices.business, 75000);
+  assert.match(markdown, /- The two extractions disagree on 1 cells; the chart uses the first run\n  - tables\[partners, one-way, all seasons\]\.asia-1>north-america any\.business: run 1 75000, run 2 null\n/);
+});
+
+test("a zone only in run 2 is reported and not added", async () => {
+  const second = extraction({ zones: [...extraction().zones, zone("Europe", ["DE"])] });
+  const { timeline: written, markdown } = await twoRuns(extraction(), second);
+  assert.equal(zonesOf(written).europe, undefined);
+  assert.match(markdown, /- run 2 also found zone europe; not added/);
+});
+
+test("the union keeps each run airports, leaving an overlap to the validator", async () => {
+  const withAirport = (airport: string[]) => ({ ...zone("Asia 1", ["JP"]), airports_include: airport });
+  const first = extraction({ zones: [zone("North America", ["US", "CA"]), withAirport(["SFO"])] });
+  const second = extraction({ zones: [{ ...zone("North America", ["US", "CA"]), airports_include: ["SFO"] }, zone("Asia 1", ["JP"])] });
+  const { timeline: written } = await twoRuns(first, second);
+  assert.equal(zonesOf(written)["north-america"].airports_include.includes("SFO"), true);
+  assert.equal(zonesOf(written)["asia-1"].airports_include.includes("SFO"), true);
+});
+
+test("runs omitted extracts once", async () => {
+  const ask = askSequence([extraction(), extraction()]);
+  await buildChart({ program: "global/programs/aeroplan", programName: "Aeroplan", kind: "award-chart", pages, ask, knownCarriers: new Set(), existing: null, skipped: [], today: "2026-12-08" });
+  assert.equal(ask.calls(), 1);
+});
+
+test("two runs extract twice", async () => {
+  const ask = askSequence([extraction(), extraction()]);
+  const { markdown } = await buildChart({ program: "global/programs/aeroplan", programName: "Aeroplan", kind: "award-chart", pages, ask, knownCarriers: new Set(), existing: null, skipped: [], today: "2026-12-08", runs: 2 });
+  assert.equal(ask.calls(), 2);
+  assert.doesNotMatch(markdown, /disagree/);
+});
+
+test("runs that differ on dynamic carriers are flagged", async () => {
+  const { markdown } = await twoRuns(extraction(), extraction({ dynamic_carrier_codes: ["LH"] }));
+  assert.match(markdown, /disagree on 1 cells/);
+  assert.match(markdown, /dynamic_carriers: run 1 \[\], run 2 \["global\/carriers\/lh"\]/);
+});
+
+test("hotel runs that differ on a category price are flagged", async () => {
+  const hotel = (points: number) => ({ pricing: "chart", categories: [{ category: "1", prices: [{ season: "Standard", points }], page: 0 }], dynamic_floor: null, dynamic_cap: null, notes: { free_night: null, other: null }, effective: null, effective_future: null, quotes: [] });
+  const ask = askSequence([hotel(35000), hotel(30000)]);
+  const { markdown } = await buildChart({ program: "global/programs/hotel-points", programName: "Hotel Points", kind: "hotel-chart", pages, ask, knownCarriers: new Set(), existing: null, skipped: [], today: "2026-12-08", runs: 2 });
+  assert.match(markdown, /disagree on \d+ cells/);
+});
+
+test("a carrier dropped from the dynamic list is flagged against the existing chart", async () => {
+  const existing = timeline("award-chart", "global/award-charts/aeroplan", awardChartState({ program: "global/programs/aeroplan", dynamic_carriers: ["global/carriers/lh"] })) as Timeline;
+  const { markdown } = await awardRun(extraction(), { existing });
+  assert.match(markdown, /- global\/carriers\/lh is no longer listed as priced dynamically; it will now be priced from the chart/);
+});
+
+test("a carrier still listed as dynamic is not flagged", async () => {
+  const existing = timeline("award-chart", "global/award-charts/aeroplan", awardChartState({ program: "global/programs/aeroplan", dynamic_carriers: ["global/carriers/lh"] })) as Timeline;
+  const { markdown } = await buildChart({ program: "global/programs/aeroplan", programName: "Aeroplan", kind: "award-chart", pages, ask: askReturning(extraction({ dynamic_carrier_codes: ["LH"] })), knownCarriers: new Set(["global/carriers/lh"]), existing, skipped: [], today: "2026-12-08" });
+  assert.doesNotMatch(markdown, /no longer listed/);
+});
