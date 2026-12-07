@@ -4,7 +4,7 @@ import { awardChartState, hotelChartState } from "../../src/test-fixtures.js";
 import { awardMarkdown, hotelMarkdown } from "./report.js";
 
 const pages = [{ url: "https://air.example/chart", kind: "official-page" as const, render: false }];
-const none = { unfound: [], removed: [], dropped: [], disagreements: [] };
+const none = { notices: [], unfound: [], removed: [], dropped: [], disagreements: [] };
 
 test("the award report shows each table as a markdown table with zones and bands", () => {
   const md = awardMarkdown("XA Miles", pages, awardChartState() as never, none);
@@ -18,6 +18,7 @@ test("the award report shows each table as a markdown table with zones and bands
 
 test("the report lists every finding a reviewer must check", () => {
   const md = awardMarkdown("XA Miles", pages, awardChartState() as never, {
+    notices: [],
     unfound: [{ where: "tables[0] home → asia", cabin: "business", price: 75000, page: 0 }],
     removed: [{ zone: "asia", country: "CN" }],
     dropped: ["surcharge for unknown carrier ZZ"],

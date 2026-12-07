@@ -3,6 +3,7 @@ import type { UnfoundPrice } from "./check.js";
 import type { AwardExtraction, ChartPage } from "./extract.js";
 
 export interface ChartFindings {
+  notices: string[];
   unfound: UnfoundPrice[];
   removed: { zone: string; country: string }[];
   dropped: string[];
@@ -19,6 +20,7 @@ function tableTitle(table: Table): string {
 
 function findingsMarkdown(f: ChartFindings): string[] {
   const lines = [
+    ...f.notices.map((notice) => `- ${notice}`),
     ...f.unfound.map((u) => `- ${n(u.price)} (${u.cabin}, ${u.where}) is not on page ${u.page}; left unknown`),
     ...f.removed.map((r) => `- ${r.country} removed from zone ${r.zone}: no page names it`),
     ...f.dropped.map((d) => `- ${d}`),

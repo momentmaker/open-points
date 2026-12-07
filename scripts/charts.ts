@@ -10,7 +10,7 @@ import type { Timeline } from "../src/replay.js";
 import { ensureCleanBase, openPullRequest, type Run } from "../pipelines/backfill/pr.js";
 import { ApiAsk, SessionAsk, type StructuredAsk } from "../pipelines/charts/ask.js";
 import { fetchBytes } from "../pipelines/charts/pdf.js";
-import { buildChart } from "../pipelines/charts/run.js";
+import { buildChart, type SkippedPage } from "../pipelines/charts/run.js";
 import { findChartSources, loadTargets, parseChartArgs, readSource, saveTargets } from "../pipelines/charts/sources.js";
 import { formatCost, recordRun } from "../pipelines/cost/cost.js";
 import { Budget } from "../pipelines/extract/budget.js";
@@ -53,11 +53,14 @@ try {
     console.log(`Found sources:\n${pages.map((p) => `- ${p.url} (${p.kind})`).join("\n")}`);
   }
   const read = [];
+  const skipped: SkippedPage[] = [];
   for (const page of targets[program].pages) {
     try {
       read.push({ ...page, text: await readSource(page, { fetcher, renderer, fetchBytes }) });
     } catch (error) {
-      console.log(`Skipped ${page.url}: ${error instanceof Error ? error.message : error}`);
+      const reason = error instanceof Error ? error.message : String(error);
+      skipped.push({ url: page.url, reason });
+      console.log(`Skipped ${page.url}: ${reason}`);
     }
   }
   if (read.length === 0) throw new Error(`None of ${programName}'s source pages could be read`);
@@ -65,7 +68,7 @@ try {
   const path = join(dataDir, `${id}.json`);
   const existing = existsSync(path) ? (JSON.parse(readFileSync(path, "utf-8")) as Timeline) : null;
   const knownCarriers = new Set([...dataset.entities.values()].filter((e) => e.kind === "carrier").map((e) => e.id));
-  const { timeline, markdown } = await buildChart({ program, programName, kind, pages: read, ask, knownCarriers, existing, today });
+  const { timeline, markdown } = await buildChart({ program, programName, kind, pages: read, ask, knownCarriers, existing, skipped, today });
   console.log(markdown);
   if (!timeline) {
     console.log("Chart unchanged; no PR.");
