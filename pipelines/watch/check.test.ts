@@ -74,7 +74,7 @@ test("a chart page change opens a chart issue, not a PR", async () => {
   await d.blobs.put(blobKey(CHART.url), "old chart");
   d.status.pages[CHART.url] = { hash: "old", checked: "2026-11-30", changed: null, saved: null, failing: false, okStreak: 0 };
   assert.equal(await checkPage(CHART, d), "program-change");
-  assert.equal(d.forge.issues[0].title, "Award chart page changed: global/award-charts/aeroplan");
+  assert.equal(d.forge.issues[0].title, "Award chart page changed: global/award-charts/aeroplan (https://www.aircanada.com/chart)");
   assert.equal(d.forge.prs.size, 0);
 });
 
