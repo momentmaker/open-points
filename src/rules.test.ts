@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { loadDataset } from "./dataset.js";
-import { addWindow, eligibility, type HistoryEntry } from "./rules.js";
+import { addWindow, eligibility, rulesGoverning, type HistoryEntry } from "./rules.js";
 import { cardState, event, issuerState, ruleState, smallWorld, source, timeline, writeData } from "./test-fixtures.js";
 
 const ASOF = "2026-06-15";
@@ -205,4 +205,10 @@ test("a rule that starts on a date doesn't apply the day before", () => {
   const history = [opened(CARD, "2025-11-01")];
   assert.equal(eligibility(dataset, CARD, history, { asOf: "2025-12-31" }).approval.status, "likely");
   assert.equal(eligibility(dataset, CARD, history, { asOf: "2026-01-01" }).approval.status, "blocked");
+});
+
+test("rulesGoverning lists the active rules that apply to a card", () => {
+  const w = world({ "five-24": ruleState(), gems: ruleState({ applies_to: { family: "gems" } }), ended: ruleState({ status: "ended" }) });
+  assert.deepEqual(rulesGoverning(w, CARD, { asOf: ASOF }), ["us/rules/test-bank/five-24"]);
+  assert.deepEqual(rulesGoverning(w, SIBLING, { asOf: ASOF }), ["us/rules/test-bank/five-24", "us/rules/test-bank/gems"]);
 });

@@ -30,6 +30,7 @@ export interface PageDeps {
   today: string;
   save: (url: string) => Promise<string | null>;
   readMain: (file: string) => string;
+  rulesFor?: (cardId: string) => string[];
   log: (line: string) => void;
 }
 
@@ -76,7 +77,7 @@ function lastRecordedDate(timeline: Timeline): string {
   return [windowEnd(timeline.initial.effective), ...timeline.events.map((e) => windowEnd(e.effective))].sort().at(-1) as string;
 }
 
-function prBody(target: WatchTarget, ctx: { reason: string; diff: LineDiff | null; archiveUrl: string | null; lastChecked: string; today: string; changes: string[]; baseline: boolean }): string {
+function prBody(target: WatchTarget, ctx: { reason: string; diff: LineDiff | null; archiveUrl: string | null; lastChecked: string; today: string; changes: string[]; baseline: boolean; rules: string[] }): string {
   const opening = ctx.baseline
     ? `The watcher's first check of ${target.url} on ${ctx.today} found the page differs from our data. The change happened after ${ctx.lastChecked}, the last date our data records; narrow it with a lead if you can.`
     : `The watcher saw a change on ${target.url} on ${ctx.today} (last unchanged check: ${ctx.lastChecked}).`;
@@ -89,6 +90,7 @@ function prBody(target: WatchTarget, ctx: { reason: string; diff: LineDiff | nul
     "**Changes:**",
     ...ctx.changes.map((c) => `- ${c}`),
     ...(ctx.diff ? ["", "**Changed lines (excerpt):**", "```diff", diffExcerpt(ctx.diff), "```"] : []),
+    ...(ctx.rules.length > 0 ? ["", `**Rules that govern this card:** ${ctx.rules.join(", ")}`, "Check whether the offer's eligibility wording changed any of them."] : []),
   ].join("\n");
 }
 
@@ -130,12 +132,14 @@ async function compareWithData(
   const updated = watchEvents(timeline, changes, { url: target.url, archiveUrl: ctx.archiveUrl, quotes: factQuotes(extracted), lastChecked, today: deps.today, firstCheck: baseline });
   const issues = checkTimeline(deps.validator, updated);
   if (issues.length > 0) throw new PageProblem(`the change would break the timeline: ${issues[0]}`);
+  const touchesOffer = changes.some((c) => c.path.startsWith("/offers"));
+  const rules = target.kind === "card" && touchesOffer ? (deps.rulesFor?.(target.id) ?? []) : [];
   const url = await deps.forge.upsertPr({
     branch: branchFor(target.id, "watch"),
     file: target.file,
     content: formatJson(updated),
     title: `watch: ${target.id}`,
-    body: prBody(target, { ...ctx, lastChecked, baseline, today: deps.today, changes: changes.map(describeChange) }),
+    body: prBody(target, { ...ctx, lastChecked, baseline, today: deps.today, changes: changes.map(describeChange), rules }),
   });
   recordPending();
   deps.log(`${target.id}: change → ${url}`);

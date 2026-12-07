@@ -167,3 +167,16 @@ export function eligibility(dataset: Dataset, cardId: string, history: HistoryEn
   }
   return { approval: verdict(reasons["no-approval"]), bonus: verdict(reasons["no-bonus"]) };
 }
+
+export function rulesGoverning(dataset: Dataset, cardId: string, opts: { asOf?: string } = {}): string[] {
+  const asOf = opts.asOf ?? new Date().toISOString().slice(0, 10);
+  const card = { id: cardId, ...cardInfo(dataset, cardId, asOf) };
+  return [...dataset.entities.values()]
+    .filter((e) => e.kind === "rule")
+    .filter((e) => {
+      const rule = stateOf(e, { asOf }) as RuleState | null;
+      return rule !== null && rule.status === "active" && inSet(rule.applies_to, rule.issuer, card);
+    })
+    .map((e) => e.id)
+    .sort();
+}
