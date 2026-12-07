@@ -599,6 +599,55 @@
           "url": "https://www.americanexpress.com/en-us/business/credit-cards/delta-skymiles-gold/"
         }
       ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": null,
+          "op": "set",
+          "path": "/offers",
+          "to": {
+            "public": {
+              "eligibility_text": null,
+              "tiers": [
+                {
+                  "months": 6,
+                  "rewards": [
+                    {
+                      "points": 85000,
+                      "program": "global/programs/delta-skymiles",
+                      "type": "points"
+                    }
+                  ],
+                  "spend": {
+                    "amount": 600000,
+                    "currency": "USD"
+                  }
+                }
+              ],
+              "via": null
+            }
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2026-12-07",
+        "not_before": "2026-10-19"
+      },
+      "key": "2026-12-offers",
+      "note": "Seen by the watcher's first check on 2026-12-07; our data's last recorded date before that was 2026-10-19.",
+      "sources": [
+        {
+          "accessed": "2026-12-07",
+          "archive_url": null,
+          "kind": "official-page",
+          "quote": "AS HIGH AS 85,000 Bonus Miles",
+          "type": "primary",
+          "url": "https://www.americanexpress.com/en-us/business/credit-cards/delta-skymiles-gold/"
+        }
+      ]
     }
   ],
   "initial": {
