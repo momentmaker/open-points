@@ -1,0 +1,73 @@
+{
+  "$schema": "https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0/schema/v0/rule.schema.json",
+  "id": "us/rules/amex/bonus-once-this-card",
+  "events": [],
+  "initial": {
+    "effective": "2026-12-06",
+    "sources": [
+      {
+        "accessed": "2026-12-06",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "You may not be eligible for a welcome offer if you have or have had this Card or previous versions of this Card.",
+        "type": "primary",
+        "url": "https://www.americanexpress.com/us/credit-cards/card-application/apply/prospect/terms/delta-skymiles-reserve-american-express-card/91101-10-0"
+      },
+      {
+        "accessed": "2026-12-06",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "You may not be eligible to receive a welcome offer if you have or have had this Card or previous versions of these Cards.",
+        "type": "primary",
+        "url": "https://www.americanexpress.com/us/credit-cards/card-application/apply/prospect/terms/hilton-honors-credit-card/26129-10-0"
+      },
+      {
+        "accessed": "2026-12-06",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "You may not be eligible to receive a welcome offer if you have or have had this Card or previous versions of these Cards.",
+        "type": "primary",
+        "url": "https://www.americanexpress.com/us/credit-cards/card-application/apply/prospect/terms/hilton-honors-aspire-credit-card/26129-10-0"
+      },
+      {
+        "accessed": "2026-12-06",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "You may not be eligible to receive a welcome offer if you have or have had this Card, the Hilton Honors Amex Ascend Card, or previous versions of these Cards.",
+        "type": "primary",
+        "url": "https://www.americanexpress.com/us/credit-cards/card-application/apply/member/terms/hilton-honors-surpass-credit-card/36182-11-0/"
+      },
+      {
+        "accessed": "2026-12-06",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "You may not be eligible to receive a welcome offer if you have or have had this Card or the Starwood Preferred Guest® American Express Luxury Card or previous versions of these Cards.",
+        "type": "primary",
+        "url": "https://www.americanexpress.com/us/credit-cards/card-application/apply/prospect/terms/marriott-bonvoy-brilliant-card/25330-10-0"
+      }
+    ],
+    "state": {
+      "applies_to": {
+        "cards": [
+          "us/cards/amex/delta-reserve",
+          "us/cards/amex/hilton-honors",
+          "us/cards/amex/hilton-aspire",
+          "us/cards/amex/hilton-surpass",
+          "us/cards/amex/marriott-brilliant"
+        ]
+      },
+      "effect": "no-bonus",
+      "issuer": "us/issuers/amex",
+      "params": {
+        "lookback": "lifetime",
+        "on": "this-card",
+        "trigger": "held"
+      },
+      "status": "active",
+      "summary": {
+        "en": "No welcome offer if you have or have had this card (or its previous versions)."
+      },
+      "type": "bonus-lookback"
+    }
+  }
+}

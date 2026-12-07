@@ -412,6 +412,14 @@
         "quote": "EARN 2X MARRIOTT BONVOY POINTS",
         "type": "primary",
         "url": "https://www.americanexpress.com/us/credit-cards/card/marriott-bonvoy-brilliant"
+      },
+      {
+        "accessed": "2026-12-06",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "variable APR on purchases",
+        "type": "primary",
+        "url": "https://www.americanexpress.com/us/credit-cards/card/marriott-bonvoy-brilliant/"
       }
     ],
     "state": {
@@ -424,7 +432,7 @@
       },
       "benefits": null,
       "business": "none",
-      "card_type": null,
+      "card_type": "credit",
       "credits": null,
       "earn": {
         "dining": {

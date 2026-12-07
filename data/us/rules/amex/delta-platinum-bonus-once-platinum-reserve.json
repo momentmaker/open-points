@@ -1,0 +1,42 @@
+{
+  "$schema": "https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0/schema/v0/rule.schema.json",
+  "id": "us/rules/amex/delta-platinum-bonus-once-platinum-reserve",
+  "events": [],
+  "initial": {
+    "effective": "2026-12-06",
+    "sources": [
+      {
+        "accessed": "2026-12-06",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "if you have or have had the Delta SkyMiles® Reserve American Express Card or previous versions of these Cards.",
+        "type": "primary",
+        "url": "https://www.americanexpress.com/us/credit-cards/card-application/apply/prospect/terms/delta-skymiles-platinum-american-express-card/28810-10-0"
+      }
+    ],
+    "state": {
+      "applies_to": {
+        "cards": [
+          "us/cards/amex/delta-platinum"
+        ]
+      },
+      "effect": "no-bonus",
+      "issuer": "us/issuers/amex",
+      "params": {
+        "lookback": "lifetime",
+        "on": {
+          "cards": [
+            "us/cards/amex/delta-platinum",
+            "us/cards/amex/delta-reserve"
+          ]
+        },
+        "trigger": "held"
+      },
+      "status": "active",
+      "summary": {
+        "en": "No Delta SkyMiles Platinum welcome offer if you have or have had the Platinum or Reserve personal Delta card."
+      },
+      "type": "bonus-lookback"
+    }
+  }
+}

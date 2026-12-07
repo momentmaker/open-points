@@ -52,13 +52,21 @@
         "quote": "EARN 1 MILE ON ALL OTHER ELIGIBLE PURCHASES",
         "type": "primary",
         "url": "https://www.americanexpress.com/us/credit-cards/card/delta-blue/"
+      },
+      {
+        "accessed": "2026-12-06",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "variable APR on purchases",
+        "type": "primary",
+        "url": "https://www.americanexpress.com/us/credit-cards/card/delta-skymiles-blue-american-express-card/"
       }
     ],
     "state": {
       "annual_fee": null,
       "benefits": null,
       "business": "none",
-      "card_type": null,
+      "card_type": "credit",
       "credits": null,
       "earn": {
         "dining": {

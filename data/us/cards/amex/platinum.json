@@ -774,6 +774,14 @@
         "quote": "Earn 1X Points on All Other Eligible Purchases",
         "type": "primary",
         "url": "https://www.americanexpress.com/us/credit-cards/card/platinum/"
+      },
+      {
+        "accessed": "2026-12-06",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "has no Preset Spending Limit",
+        "type": "primary",
+        "url": "https://www.americanexpress.com/us/credit-cards/card/platinum/"
       }
     ],
     "state": {
@@ -786,7 +794,7 @@
       },
       "benefits": null,
       "business": "none",
-      "card_type": null,
+      "card_type": "charge",
       "credits": null,
       "earn": {
         "flights": {

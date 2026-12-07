@@ -987,6 +987,14 @@
         "quote": "1X points on other purchases",
         "type": "primary",
         "url": "https://www.americanexpress.com/us/small-business/credit-cards/business-gold-rewards"
+      },
+      {
+        "accessed": "2026-12-06",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "No Preset Spending Limit can give you flexibility in ways traditional credit cards don't",
+        "type": "primary",
+        "url": "https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/american-express-business-gold-card-amex/"
       }
     ],
     "state": {
@@ -999,7 +1007,7 @@
       },
       "benefits": null,
       "business": null,
-      "card_type": null,
+      "card_type": "charge",
       "credits": null,
       "earn": {
         "advertising": {

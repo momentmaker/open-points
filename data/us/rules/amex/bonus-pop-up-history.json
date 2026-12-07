@@ -1,0 +1,151 @@
+{
+  "$schema": "https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0/schema/v0/rule.schema.json",
+  "id": "us/rules/amex/bonus-pop-up-history",
+  "events": [],
+  "initial": {
+    "effective": "2026-12-06",
+    "sources": [
+      {
+        "accessed": "2026-12-06",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "You also may not be eligible to receive a welcome offer based on various factors, such as your history with credit card balance transfers, your history as an American Express Card Member,",
+        "type": "primary",
+        "url": "https://www.americanexpress.com/us/credit-cards/card-application/apply/prospect/terms/marriott-bonvoy-bevy-card/25330-10-0"
+      },
+      {
+        "accessed": "2026-12-06",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "You also may not be eligible to receive a welcome offer based on various factors, such as your history with credit card balance transfers, your history as an American Express Card Member,",
+        "type": "primary",
+        "url": "https://www.americanexpress.com/us/credit-cards/card-application/apply/prospect/terms/marriott-bonvoy-brilliant-card/25330-10-0"
+      },
+      {
+        "accessed": "2026-12-06",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "You also may not be eligible to receive a welcome offer based on various factors, such as your history with credit card balance transfers, your history as an American Express Card Member,",
+        "type": "primary",
+        "url": "https://www.americanexpress.com/us/credit-cards/card-application/apply/prospect/terms/delta-skymiles-blue-american-express-card/26129-10-0"
+      },
+      {
+        "accessed": "2026-12-06",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "You also may not be eligible for a welcome offer based on various factors, such as your history with credit card balance transfers, your history as an American Express Card Member, the number of",
+        "type": "primary",
+        "url": "https://www.americanexpress.com/us/credit-cards/card-application/apply/prospect/terms/delta-skymiles-gold-american-express-card/91101-10-0"
+      },
+      {
+        "accessed": "2026-12-06",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "You also may not be eligible for a welcome offer based on various factors, such as your history with credit card balance transfers, your history as an American Express Card Member,",
+        "type": "primary",
+        "url": "https://www.americanexpress.com/us/credit-cards/card-application/apply/prospect/terms/delta-skymiles-reserve-american-express-card/91101-10-0"
+      },
+      {
+        "accessed": "2026-12-06",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "Welcome offers vary and you may not be eligible for an offer.",
+        "type": "primary",
+        "url": "https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/american-express-blue-business-plus-credit-card-amex/"
+      },
+      {
+        "accessed": "2026-12-06",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "Welcome offers vary and you may not be eligible for an offer.",
+        "type": "primary",
+        "url": "https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/american-express-business-gold-card-amex/"
+      },
+      {
+        "accessed": "2026-12-06",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "Welcome offers vary and you may not be eligible for an offer.",
+        "type": "primary",
+        "url": "https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/american-express-business-platinum-credit-card-amex/"
+      },
+      {
+        "accessed": "2026-12-06",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "Welcome offers vary and you may not be eligible for an offer.",
+        "type": "primary",
+        "url": "https://www.americanexpress.com/en-us/business/credit-cards/delta-skymiles-gold/"
+      },
+      {
+        "accessed": "2026-12-06",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "Welcome offers vary and you may not be eligible for an offer.",
+        "type": "primary",
+        "url": "https://www.americanexpress.com/us/credit-cards/card/delta-skymiles-gold-american-express-card/"
+      },
+      {
+        "accessed": "2026-12-06",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "Welcome offers vary and you may not be eligible for an offer.",
+        "type": "primary",
+        "url": "https://www.americanexpress.com/en-us/business/credit-cards/delta-skymiles-platinum/"
+      },
+      {
+        "accessed": "2026-12-06",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "Welcome offers vary and you may not be eligible for an offer.",
+        "type": "primary",
+        "url": "https://www.americanexpress.com/us/credit-cards/card/delta-skymiles-platinum-american-express-card/"
+      },
+      {
+        "accessed": "2026-12-06",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "Welcome offers vary and you may not be eligible for an offer.",
+        "type": "primary",
+        "url": "https://www.americanexpress.com/en-us/business/credit-cards/delta-skymiles-reserve/"
+      },
+      {
+        "accessed": "2026-12-06",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "Welcome offers vary and you may not be eligible for an offer.",
+        "type": "primary",
+        "url": "https://www.americanexpress.com/us/credit-cards/card/delta-skymiles-reserve-american-express-card/"
+      },
+      {
+        "accessed": "2026-12-06",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "Welcome offers vary and you may not be eligible for an offer.",
+        "type": "primary",
+        "url": "https://www.americanexpress.com/us/credit-cards/card/gold-card/"
+      },
+      {
+        "accessed": "2026-12-06",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "Welcome offers vary and you may not be eligible for an offer.",
+        "type": "primary",
+        "url": "https://www.americanexpress.com/us/credit-cards/card/platinum/"
+      }
+    ],
+    "state": {
+      "applies_to": {
+        "issuer": true
+      },
+      "effect": "no-bonus",
+      "issuer": "us/issuers/amex",
+      "params": {},
+      "status": "active",
+      "summary": {
+        "en": "Amex may withhold the welcome offer based on your balance-transfer history, your history as a Card Member, how many cards you have opened and closed, and other factors; it may warn you before you apply."
+      },
+      "type": "discretionary"
+    }
+  }
+}

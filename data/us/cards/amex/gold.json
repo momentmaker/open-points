@@ -832,6 +832,14 @@
         "quote": "Earn 4X Membership Rewards ® points at US supermarkets, on up to $25,000 per year in purchases.",
         "type": "primary",
         "url": "https://www.americanexpress.com/us/credit-cards/card/gold-card/"
+      },
+      {
+        "accessed": "2026-12-06",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "has No Preset Spending Limit",
+        "type": "primary",
+        "url": "https://www.americanexpress.com/us/credit-cards/card/gold-card/"
       }
     ],
     "state": {
@@ -844,7 +852,7 @@
       },
       "benefits": null,
       "business": "none",
-      "card_type": null,
+      "card_type": "charge",
       "credits": null,
       "earn": {
         "dining": {

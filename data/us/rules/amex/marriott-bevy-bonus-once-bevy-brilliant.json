@@ -1,0 +1,42 @@
+{
+  "$schema": "https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0/schema/v0/rule.schema.json",
+  "id": "us/rules/amex/marriott-bevy-bonus-once-bevy-brilliant",
+  "events": [],
+  "initial": {
+    "effective": "2026-12-06",
+    "sources": [
+      {
+        "accessed": "2026-12-06",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "You may not be eligible to receive a welcome offer if you have or have had this Card, the Marriott Bonvoy Brilliant® American Express® Card or previous versions of these Cards.",
+        "type": "primary",
+        "url": "https://www.americanexpress.com/us/credit-cards/card-application/apply/prospect/terms/marriott-bonvoy-bevy-card/25330-10-0"
+      }
+    ],
+    "state": {
+      "applies_to": {
+        "cards": [
+          "us/cards/amex/marriott-bevy"
+        ]
+      },
+      "effect": "no-bonus",
+      "issuer": "us/issuers/amex",
+      "params": {
+        "lookback": "lifetime",
+        "on": {
+          "cards": [
+            "us/cards/amex/marriott-bevy",
+            "us/cards/amex/marriott-brilliant"
+          ]
+        },
+        "trigger": "held"
+      },
+      "status": "active",
+      "summary": {
+        "en": "No Marriott Bonvoy Bevy welcome offer if you have or have had the Bevy or the Brilliant."
+      },
+      "type": "bonus-lookback"
+    }
+  }
+}
