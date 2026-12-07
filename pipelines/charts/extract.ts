@@ -1,0 +1,221 @@
+import { z } from "zod";
+import { CABINS, type AwardChartState, type CarrierSet, type HotelChartState, type Prices } from "../../src/awards.js";
+import type { StructuredAsk } from "./ask.js";
+
+export interface ChartPage {
+  url: string;
+  kind: "official-page" | "blog" | "forum";
+  render: boolean;
+}
+export interface ReadPage extends ChartPage {
+  text: string;
+}
+
+const price = z.union([z.number().int().positive(), z.literal("none")]).nullable().describe('Points; "none" if this cabin cannot be booked here; null if not stated');
+const prices = z.object({ economy: price, premium: price, business: price, first: price });
+const level = z.enum(["none", "low", "high"]);
+
+export const awardExtractionSchema = z.object({
+  pricing: z.enum(["chart", "dynamic", "unknown"]),
+  one_way: z.enum(["allowed", "half-round-trip", "not-allowed"]).nullable(),
+  distance_basis: z.enum(["trip", "segment"]).nullable(),
+  zones: z.array(
+    z.object({
+      slug: z.string(),
+      name: z.string(),
+      countries: z.array(z.string()).describe("ISO 3166-1 alpha-2 codes of countries a page names in this zone"),
+      regions: z.array(z.string()).describe("ISO 3166-2 codes of parts of countries put in this zone, such as US-HI"),
+      regions_exclude: z.array(z.string()),
+      airports_include: z.array(z.string()),
+      airports_exclude: z.array(z.string()),
+    }),
+  ),
+  tables: z.array(
+    z.object({
+      carriers: z.enum(["own", "partners", "all", "listed"]),
+      carrier_codes: z.array(z.string()).describe("Two-character IATA codes when carriers is listed"),
+      trip: z.enum(["one-way", "round-trip"]),
+      season: z.string().nullable(),
+      rows: z.array(
+        z.object({
+          from: z.string().nullable(),
+          to: z.string().nullable(),
+          symmetric: z.boolean(),
+          distance_min: z.number().int().nonnegative().nullable(),
+          distance_max: z.number().int().positive().nullable(),
+          prices,
+          page: z.number().int().nonnegative().describe("Number of the page these prices are copied from"),
+        }),
+      ),
+    }),
+  ),
+  seasons: z.array(z.object({ slug: z.string(), start: z.string(), end: z.string() })),
+  surcharges_default: level.nullable(),
+  surcharges_by_carrier: z.array(z.object({ carrier_code: z.string(), level, typical_usd: z.number().int().nonnegative().nullable() })),
+  dynamic_floor: prices.nullable(),
+  dynamic_cap: prices.nullable(),
+  notes: z.object({ stopovers: z.string().nullable(), open_jaw: z.string().nullable(), mixed_cabin: z.string().nullable() }),
+  effective: z.string().nullable().describe("YYYY-MM-DD the chart took effect, only if a page states it"),
+  quotes: z.array(z.object({ page: z.number().int().nonnegative(), quote: z.string() })),
+  disagreements: z.array(
+    z.object({
+      from: z.string().nullable(),
+      to: z.string().nullable(),
+      cabin: z.enum(CABINS as [string, ...string[]]),
+      official: z.number().int().positive(),
+      official_page: z.number().int().nonnegative(),
+      other: z.number().int().positive(),
+      other_page: z.number().int().nonnegative(),
+    }),
+  ),
+});
+export type AwardExtraction = z.infer<typeof awardExtractionSchema>;
+
+export const hotelExtractionSchema = z.object({
+  pricing: z.enum(["chart", "dynamic", "unknown"]),
+  categories: z.array(
+    z.object({
+      category: z.string(),
+      prices: z.array(z.object({ season: z.string(), points: z.number().int().positive().nullable() })),
+      page: z.number().int().nonnegative(),
+    }),
+  ),
+  dynamic_floor: z.number().int().positive().nullable(),
+  dynamic_cap: z.number().int().positive().nullable(),
+  notes: z.object({ free_night: z.string().nullable(), other: z.string().nullable() }),
+  effective: z.string().nullable(),
+  quotes: z.array(z.object({ page: z.number().int().nonnegative(), quote: z.string() })),
+});
+export type HotelExtraction = z.infer<typeof hotelExtractionSchema>;
+
+export const AWARD_SYSTEM_PROMPT = `You read one airline loyalty program's award prices from the numbered pages given and return them as structured data.
+
+pricing: "chart" if the pages give fixed points prices for award seats; "dynamic" if they say prices vary with demand (give any stated minimum per cabin as dynamic_floor and maximum as dynamic_cap); "unknown" if they say neither.
+zones: one per zone the chart names. slug is the zone's own name. countries are the ISO 3166-1 alpha-2 codes of the countries a page names in that zone; list only countries a page names. Use regions (ISO 3166-2: Hawaii is US-HI, Alaska US-AK, the Canary Islands ES-CN) and the exclude lists only when a page splits a country. If the chart prices by distance alone, return no zones and leave every row's from and to null.
+tables: one per combination of carriers, trip unit and season the chart distinguishes. carriers is "own" for the program's own airline, "partners" for partner airlines, "all" when one table covers both, and "listed" with carrier_codes when a table covers named airlines only. trip is the unit the prices are quoted in. season is null unless prices are seasonal; season names must match the seasons list.
+rows: from and to are zone slugs. symmetric is true unless the chart prices the reverse direction differently. distance_min and distance_max are the row's band in miles (distance_max null for "and over"); both null when the row has no band. prices per cabin (economy, premium for premium economy, business, first): the points, "none" if the chart says that cabin can't be booked, null if the chart doesn't give it. page is the number of the page the row's prices are copied from; prefer official pages.
+distance_basis: "segment" if each flight is priced separately and added up (as with Avios), "trip" if the whole journey is priced once; null unless pricing is "chart".
+one_way: "allowed" if one-way awards are sold, "half-round-trip" if a one-way costs half a round-trip, "not-allowed" if only round-trips are sold; null if the pages don't say.
+surcharges_default is the usual level of carrier-imposed surcharges on these awards ("none", "low", "high"), null if not stated; surcharges_by_carrier lists airlines the pages single out, by two-character IATA code, with a typical amount in US dollars if stated.
+notes: one short sentence each on stopover, open-jaw and mixed-cabin rules if the pages state them.
+effective: the date this chart took effect, if a page states it, as YYYY-MM-DD.
+quotes: for each page you used, one short line copied exactly from it, such as a table row.
+disagreements: when an official page and another page give different prices for the same row and cabin, list both with their page numbers.
+Only report what the pages state.`;
+
+export const HOTEL_SYSTEM_PROMPT = `You read one hotel loyalty program's award night prices from the numbered pages given and return them as structured data.
+
+pricing: "chart" if the pages give fixed points prices per hotel category; "dynamic" if prices vary with demand (give any stated minimum and maximum per night as dynamic_floor and dynamic_cap); "unknown" if they say neither.
+categories: one per hotel category, named as the chart names it ("1", "A", "Tier 2"). prices lists each season the chart prices (for example off-peak, standard, peak) with its points per night, null if the chart doesn't give it. page is the number of the page the prices are copied from; prefer official pages.
+notes: free_night is one short sentence on any free-night benefit on award stays (such as every fifth night free); other is one short sentence on anything else a planner must know.
+effective: the date this chart took effect, if a page states it, as YYYY-MM-DD.
+quotes: for each page you used, one short line copied exactly from it.
+Only report what the pages state.`;
+
+export function slugify(text: string): string {
+  return text.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+}
+
+const upperSorted = (codes: string[]): string[] => [...new Set(codes.map((c) => c.trim().toUpperCase()))].sort();
+const carrierId = (code: string): string => `global/carriers/${code.trim().toLowerCase()}`;
+
+export function chartMessage(programName: string, pages: ReadPage[]): string {
+  return [`Program: ${programName}`, "", ...pages.flatMap((p, i) => [`<page number="${i}" kind="${p.kind}" url="${p.url}">`, p.text, "</page>", ""])].join("\n");
+}
+
+export function toAwardState(x: AwardExtraction, program: string, knownCarriers: Set<string>): { state: AwardChartState; dropped: string[] } {
+  const dropped: string[] = [];
+  const isChart = x.pricing === "chart";
+  const zones = isChart && x.zones.length > 0
+    ? Object.fromEntries(
+        [...x.zones]
+          .map((z) => [slugify(z.slug), { countries: upperSorted(z.countries), regions: upperSorted(z.regions), regions_exclude: upperSorted(z.regions_exclude), airports_include: upperSorted(z.airports_include), airports_exclude: upperSorted(z.airports_exclude) }] as const)
+          .sort(([a], [b]) => a.localeCompare(b)),
+      )
+    : null;
+  const seasonMap = new Map<string, { start: string; end: string }[]>();
+  for (const s of isChart ? x.seasons : []) {
+    const key = slugify(s.slug);
+    seasonMap.set(key, [...(seasonMap.get(key) ?? []), { start: s.start, end: s.end }]);
+  }
+  const seasons = seasonMap.size > 0 ? Object.fromEntries([...seasonMap].sort(([a], [b]) => a.localeCompare(b))) : null;
+
+  const tables: AwardChartState["tables"] = [];
+  for (const t of isChart ? x.tables : []) {
+    const season = t.season === null ? null : slugify(t.season);
+    if (season !== null && !seasonMap.has(season)) {
+      dropped.push(`table for season "${season}" dropped: the pages give no dates for that season`);
+      continue;
+    }
+    let carriers: CarrierSet = t.carriers === "listed" ? { carriers: [] } : t.carriers;
+    if (t.carriers === "listed") {
+      const ids = upperSorted(t.carrier_codes).map((code) => {
+        if (!knownCarriers.has(carrierId(code))) dropped.push(`table carrier ${code} is not in the dataset`);
+        return carrierId(code);
+      }).filter((id) => knownCarriers.has(id));
+      if (ids.length === 0) {
+        dropped.push("a table for listed carriers dropped: none of its carriers are in the dataset");
+        continue;
+      }
+      carriers = { carriers: ids };
+    }
+    tables.push({
+      carriers,
+      trip: t.trip,
+      season,
+      rows: t.rows.map((r) => ({
+        from: r.from === null ? null : slugify(r.from),
+        to: r.to === null ? null : slugify(r.to),
+        symmetric: r.symmetric,
+        distance: r.distance_min === null && r.distance_max === null ? null : { min: r.distance_min ?? 0, max: r.distance_max },
+        prices: r.prices as Prices,
+      })),
+    });
+  }
+
+  const byCarrier: AwardChartState["surcharges"]["by_carrier"] = {};
+  for (const s of x.surcharges_by_carrier) {
+    const id = carrierId(s.carrier_code);
+    if (knownCarriers.has(id)) byCarrier[id] = { level: s.level, typical_usd: s.typical_usd };
+    else dropped.push(`surcharge for unknown carrier ${s.carrier_code.trim().toUpperCase()}`);
+  }
+
+  const state: AwardChartState = {
+    program,
+    pricing: x.pricing,
+    one_way: x.one_way,
+    zones,
+    tables: isChart ? tables : null,
+    distance_basis: isChart ? (x.distance_basis ?? "trip") : null,
+    seasons: isChart ? seasons : null,
+    surcharges: { default: x.surcharges_default, by_carrier: byCarrier },
+    dynamic: x.pricing === "dynamic" ? { floor: (x.dynamic_floor as Prices | null) ?? null, cap: (x.dynamic_cap as Prices | null) ?? null } : null,
+    notes: x.notes,
+  };
+  return { state, dropped };
+}
+
+export function toHotelState(x: HotelExtraction, program: string): { state: HotelChartState; dropped: string[] } {
+  const isChart = x.pricing === "chart";
+  const categories = isChart
+    ? Object.fromEntries(x.categories.map((c) => [c.category.trim(), Object.fromEntries(c.prices.map((p) => [slugify(p.season), p.points]))]))
+    : null;
+  return {
+    state: {
+      program,
+      pricing: x.pricing,
+      categories: categories && Object.keys(categories).length > 0 ? categories : null,
+      dynamic: x.pricing === "dynamic" ? { floor: x.dynamic_floor, cap: x.dynamic_cap } : null,
+      notes: x.notes,
+    },
+    dropped: [],
+  };
+}
+
+export function extractAward(ask: StructuredAsk, programName: string, pages: ReadPage[]): Promise<AwardExtraction> {
+  return ask.ask({ system: AWARD_SYSTEM_PROMPT, user: chartMessage(programName, pages), schema: awardExtractionSchema, where: `award chart for ${programName}` });
+}
+
+export function extractHotel(ask: StructuredAsk, programName: string, pages: ReadPage[]): Promise<HotelExtraction> {
+  return ask.ask({ system: HOTEL_SYSTEM_PROMPT, user: chartMessage(programName, pages), schema: hotelExtractionSchema, where: `hotel chart for ${programName}` });
+}
