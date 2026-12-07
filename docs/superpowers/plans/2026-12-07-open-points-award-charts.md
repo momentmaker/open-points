@@ -26,7 +26,7 @@
 **Spec refinements adopted here (Task 2 updates the spec to match):**
 - A distance band's `max` may be `null`: "and over".
 - `rows[].symmetric` is required in the data (the pipeline writes `true` unless the chart says otherwise).
-- A round-trip table with `one_way: "allowed"` or `"half-round-trip"` quotes half, rounded up, with `halved: true`; with `"not-allowed"` or `null` it quotes the round-trip price with `trip: "round-trip"`.
+- A round-trip table with `one_way: "half-round-trip"` quotes half, rounded up, with `halved: true`; with `"allowed"`, `"not-allowed"` or `null` it quotes the round-trip price with `trip: "round-trip"` (the chart doesn't state a one-way price). (Corrected during Task 5 review to match spec §6.1 step 7.)
 - When tables name specific carriers (`{ "carriers": [...] }`), they take precedence over the general `own`/`partners`/`all` tables for those carriers.
 - `verified_as_of` is the latest `accessed` date among the primary sources in force.
 - Only countries are name-checked against the source text; ISO 3166-2 regions and airport codes are not.
