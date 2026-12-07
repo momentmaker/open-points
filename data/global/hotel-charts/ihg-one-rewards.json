@@ -1,0 +1,47 @@
+{
+  "$schema": "https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0/schema/v0/hotel-chart.schema.json",
+  "id": "global/hotel-charts/ihg-one-rewards",
+  "events": [],
+  "initial": {
+    "effective": "2026-12-07",
+    "sources": [
+      {
+        "accessed": "2026-12-07",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "As of November 2022, Reward Nights can be redeemed for as few as 5,000 points per night.",
+        "type": "primary",
+        "url": "https://www.ihg.com/onerewards/content/us/en/reward-nights-pointsandcash"
+      },
+      {
+        "accessed": "2026-12-07",
+        "archive_url": null,
+        "kind": "blog",
+        "quote": null,
+        "type": "secondary",
+        "url": "https://thepointsguy.com/loyalty-programs/ihg-one-rewards"
+      },
+      {
+        "accessed": "2026-12-07",
+        "archive_url": null,
+        "kind": "blog",
+        "quote": null,
+        "type": "secondary",
+        "url": "https://frequentmiler.com/ihg-rewards-complete-guide/"
+      }
+    ],
+    "state": {
+      "categories": null,
+      "dynamic": {
+        "cap": null,
+        "floor": 5000
+      },
+      "notes": {
+        "free_night": "Holders of the IHG Premier, Premier Select and Business cards get every fourth award night free on stays of 4+ nights (the no-fee IHG card requires $5,000 annual spend from 1/1/27).",
+        "other": "Points needed vary daily by hotel and demand, and cancelled Points & Cash bookings refund points only, not the cash portion."
+      },
+      "pricing": "dynamic",
+      "program": "global/programs/ihg-one-rewards"
+    }
+  }
+}
