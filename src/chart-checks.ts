@@ -33,7 +33,39 @@ const overlaps = (a: Band | null, b: Band | null): boolean =>
 const samePair = (a: ChartRow, b: ChartRow): boolean =>
   (a.from === b.from && a.to === b.to) || ((a.symmetric || b.symmetric) && a.from === b.to && a.to === b.from);
 
-function checkTables(state: ChartState, report: (message: string) => void): void {
+const isDistanceOnly = (row: ChartRow): boolean => row.from === null && row.to === null && row.distance !== null;
+
+const isDistanceOnlyTable = (table: ChartTable): boolean => table.rows.length > 0 && table.rows.every(isDistanceOnly);
+const isZoneTable = (table: ChartTable): boolean => !isDistanceOnlyTable(table) && table.rows.some((r) => r.from !== null || r.to !== null);
+
+function carrierList(carriers: unknown): string[] | null {
+  const list = (carriers as { carriers?: unknown } | null)?.carriers;
+  return Array.isArray(list) ? (list as string[]) : null;
+}
+
+function carriersClash(a: unknown, b: unknown, operator: string | undefined): boolean {
+  if (a === "all" || b === "all") return true;
+  const listA = carrierList(a);
+  const listB = carrierList(b);
+  if (listA && listB) return listA.some((c) => listB.includes(c));
+  const [list, general] = listA ? [listA, b] : listB ? [listB, a] : [null, null];
+  if (list === null) return a === b;
+  if (operator === undefined) return true;
+  return general === "own" ? list.includes(operator) : list.some((c) => c !== operator);
+}
+
+function checkTableClashes(tables: ChartTable[], operator: string | undefined, report: (message: string) => void): void {
+  tables.forEach((distanceTable, d) => {
+    if (!isDistanceOnlyTable(distanceTable)) return;
+    tables.forEach((zoneTable, z) => {
+      if (isZoneTable(zoneTable) && carriersClash(distanceTable.carriers, zoneTable.carriers, operator)) {
+        report(`tables[${Math.min(d, z)}] and tables[${Math.max(d, z)}] price the same carriers by zone and by distance; keep one`);
+      }
+    });
+  });
+}
+
+function checkTables(state: ChartState, operator: string | undefined, report: (message: string) => void): void {
   const zones = state.zones ?? null;
   const zoneKeys = new Set(Object.keys(zones ?? {}));
   const seasonKeys = new Set(Object.keys(state.seasons ?? {}));
@@ -47,8 +79,14 @@ function checkTables(state: ChartState, report: (message: string) => void): void
     if (first === undefined) firstWithKey.set(key, t);
     else report(`tables[${first}] and tables[${t}] have the same carriers, trip and season; merge them`);
     if (table.season !== null && !seasonKeys.has(table.season)) report(`tables[${t}] uses season "${table.season}", which is not in seasons`);
+    const withBand = table.rows.filter(isDistanceOnly).length;
+    const namingZones = table.rows.filter((r) => r.from !== null || r.to !== null).length;
+    if (zones !== null && withBand > 0 && namingZones > 0) {
+      report(`tables[${t}] mixes zone rows and distance-only rows; split them`);
+    }
     table.rows.forEach((row, r) => {
-      for (const end of [row.from, row.to]) {
+      const allowedDistanceOnly = zones !== null && isDistanceOnly(row);
+      for (const end of allowedDistanceOnly ? [] : [row.from, row.to]) {
         if (zones === null && end !== null) report(`tables[${t}].rows[${r}] names zone "${end}" but the chart has no zones`);
         if (zones !== null && (end === null || !zoneKeys.has(end))) report(`tables[${t}].rows[${r}] names zone "${end}", which is not in zones`);
       }
@@ -61,6 +99,7 @@ function checkTables(state: ChartState, report: (message: string) => void): void
       }
     });
   });
+  if (zones !== null) checkTableClashes(state.tables ?? [], operator, report);
 }
 
 function checkZoneOverlap(zones: Record<string, Zone>, airports: Airport[], report: (message: string) => void): void {
@@ -95,7 +134,8 @@ export function checkCharts(dataset: Dataset): Issue[] {
       const type = program?.kind === "program" ? (stateOf(program) as { type?: string } | null)?.type : undefined;
       if (type !== undefined && type !== expectedType) report(`program ${state.program} is a ${type} program; a ${entity.kind} needs a ${expectedType} program`);
       if (entity.kind === "hotel-chart") continue;
-      checkTables(state, report);
+      const operator = program?.kind === "program" ? (stateOf(program) as { operator?: string } | null)?.operator : undefined;
+      checkTables(state, operator, report);
       if (state.zones) checkZoneOverlap(state.zones, airports, report);
     }
   }

@@ -58,6 +58,16 @@ test("official pages with a verified quote are primary; blogs are secondary with
   ]);
 });
 
+test("a quote over 200 characters is cut at the last whitespace and stays a verified prefix", () => {
+  const long = Array.from({ length: 50 }, (_, i) => `word${i}`).join(" ").slice(0, 300);
+  const pages = [{ url: "https://air.example/chart", kind: "official-page" as const, render: false, text: `intro ${long} outro` }];
+  const [source] = chartSources([0], [{ page: 0, quote: `  ${long}  ` }], pages, "2026-12-08");
+  assert.equal(source.type, "primary");
+  assert.ok(source.quote !== null && source.quote.length <= 200 && source.quote.length > 150);
+  assert.ok(long.startsWith(source.quote ?? ""));
+  assert.ok(!/\s$/.test(source.quote ?? ""));
+});
+
 test("an empty or tiny quote never makes an official page primary", () => {
   const pages = [
     { url: "https://air.example/a", kind: "official-page" as const, render: false, text: "Business class 75,000 miles" },

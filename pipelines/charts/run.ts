@@ -83,7 +83,7 @@ export async function buildChart(input: {
     const converted = convert(zoned.extraction, priced.unfound);
     const onlyRun2 = dynamicFromRun2.filter((id) => !converted.state.dynamic_carriers.includes(id));
     converted.state = { ...converted.state, dynamic_carriers: [...new Set([...converted.state.dynamic_carriers, ...dynamicFromRun2])].sort() };
-    runNotices = [...runNotices, ...onlyRun2.map((id) => `Run 2 also marks ${id} as priced dynamically; treated as dynamic`)];
+    runNotices = [...converted.carved, ...runNotices, ...onlyRun2.map((id) => `Run 2 also marks ${id} as priced dynamically; treated as dynamic`)];
     const { dropped } = converted;
     const curated = applyCuratedZones(converted.state.zones, input.curatedZones ?? {}, input.airports);
     const state = { ...converted.state, zones: curated.zones };

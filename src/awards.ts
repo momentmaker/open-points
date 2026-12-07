@@ -122,11 +122,12 @@ function priceTable(state: AwardChartState, table: Table, legs: (readonly [Airpo
   let total = 0;
   let nearEdge = false;
   let zones: { from: string | null; to: string | null } | null = null;
+  const distanceOnly = table.rows.length > 0 && table.rows.every((r) => r.from === null && r.to === null && r.distance !== null);
   for (const [from, to] of legs) {
     const distance = tripDistance ?? distanceMiles(from, to);
     let zoneFrom: string | null = null;
     let zoneTo: string | null = null;
-    if (state.zones) {
+    if (state.zones && !distanceOnly) {
       zoneFrom = zonesOf(from, state.zones)[0] ?? null;
       zoneTo = zonesOf(to, state.zones)[0] ?? null;
       const missing = zoneFrom === null ? from : zoneTo === null ? to : null;

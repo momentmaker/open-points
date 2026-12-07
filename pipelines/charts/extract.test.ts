@@ -3,7 +3,8 @@ import assert from "node:assert/strict";
 import { createSchemaValidator } from "../../src/schema.js";
 import { AWARD_SYSTEM_PROMPT, canonicalAwardState, canonicalHotelState, chartMessage, slugify, toAwardState, toHotelState, type HotelExtraction } from "./extract.js";
 import type { Airport } from "../../src/geo.js";
-import { airport } from "../../src/test-fixtures.js";
+import { airport, airportsFile, chartWorld, TEST_AIRPORTS, timeline, writeData } from "../../src/test-fixtures.js";
+import { validateWrites } from "../partners/steps.js";
 import { checkAwardPrices } from "./check.js";
 import { extraction, prices } from "./fixtures.js";
 
@@ -219,6 +220,8 @@ test("the award prompt states the distance, airport and N/A conventions", () => 
     "When a zone is defined by cities or airports rather than countries, list their IATA airport codes in airports_include (use every airport in the city's IATA metropolitan area, e.g. Tokyo (TYO) is HND and NRT, London (LON) is LHR, LGW, STN, LTN, LCY and SEN). When a zone is named for a country or part of one, such as South Korea or Hawaii, list that country or region code too.",
     "slug is the zone's own name; when the chart numbers its zones, slug is the number, as in zone-1 for \"Japan (Zone 1)\".",
     "When the pages give separate season calendars for different routes, list every calendar's date ranges under the season names they share.",
+    "A table that prices by distance regardless of zones (common for partner awards) leaves from and to null on every row, even when the chart also has zones.",
+    "When a chart splits one country into several zones (for example US West Coast and US East), list each zone's ISO 3166-2 regions or its airports, never the whole country in more than one zone.",
     'If the chart marks a cabin as not available (N/A, —) for a zone pair, that cabin\'s price is "none".',
   ]) assert.ok(AWARD_SYSTEM_PROMPT.includes(sentence), sentence);
 });
@@ -326,4 +329,70 @@ test("canonicalAwardState does not throw on an invalid season range", () => {
   const bad = { ...base, seasons: { peak: [{ start: "2026-13-01", end: "2026-13-05" }, { start: "2027-03-01", end: "2027-03-05" }, { start: "2027-03-06", end: "2027-03-09" }] } };
   const out = canonicalAwardState(bad);
   assert.deepEqual(out.seasons?.peak.filter((r) => r.start === "2027-03-01"), [{ start: "2027-03-01", end: "2027-03-09" }]);
+});
+
+const zoneOf = (over: Partial<ReturnType<typeof extraction>["zones"][number]>) => ({ ...extraction().zones[0], countries: [], ...over });
+
+const aadvantage = () => {
+  const x = extraction({
+    zones: [
+      zoneOf({ slug: "us-canada", countries: ["US", "CA"] }),
+      zoneOf({ slug: "hawaii", regions: ["US-HI"] }),
+      zoneOf({ slug: "alaska", regions: ["US-AK"] }),
+      zoneOf({ slug: "asia", countries: ["JP"] }),
+    ],
+  });
+  x.tables[0].rows = [{ ...x.tables[0].rows[0], from: "us-canada", to: "asia" }];
+  return x;
+};
+
+test("a region with its own zone is carved out of the country zone and reported", () => {
+  const { state } = toAwardState(aadvantage(), "global/programs/xa-miles", KNOWN, AIRPORTS);
+  assert.deepEqual(state.zones?.["us-canada"].regions_exclude, ["US-AK", "US-HI"]);
+});
+
+test("a carved chart passes validation against the airports table", () => {
+  const { state } = toAwardState({ ...aadvantage(), surcharges_by_carrier: [] }, "global/programs/xa-miles", KNOWN, AIRPORTS);
+  const world = chartWorld();
+  world["global/geo/airports"] = airportsFile([airport("ANC", "US", "US-AK", 61.1743, -149.9962), ...TEST_AIRPORTS]);
+  const chart = timeline("award-chart", "global/award-charts/xa-miles", state as unknown as Record<string, unknown>);
+  assert.deepEqual(validateWrites(writeData(world), new Map([[chart.id, chart as never]])), []);
+});
+
+test("an airport another zone includes is carved out of the country zone by airport", () => {
+  const x = extraction({ zones: [zoneOf({ slug: "mainland", countries: ["US"] }), zoneOf({ slug: "islands", airports_include: ["HNL"] })] });
+  const { state, carved } = toAwardState(x, "global/programs/xa-miles", KNOWN, AIRPORTS);
+  assert.deepEqual(state.zones?.mainland.airports_exclude, ["HNL"]);
+  assert.deepEqual(carved, ["Zone mainland now excludes HNL because zone islands lists it; confirm the chart prices HNL from islands"]);
+});
+
+test("two zones that both list a country are not carved and still fail validation", () => {
+  const x = extraction({ zones: [zoneOf({ slug: "east", countries: ["JP"] }), zoneOf({ slug: "west", countries: ["JP"] })] });
+  x.tables[0].rows = [{ ...x.tables[0].rows[0], from: "east", to: "west" }];
+  const { state, carved } = toAwardState(x, "global/programs/xa-miles", KNOWN, AIRPORTS);
+  assert.deepEqual(state.zones?.east.regions_exclude, []);
+  assert.deepEqual(carved, []);
+  const chart = timeline("award-chart", "global/award-charts/xa-miles", state as unknown as Record<string, unknown>);
+  const issues = validateWrites(writeData(chartWorld()), new Map([[chart.id, chart as never]]));
+  assert.match(issues.map((i) => i.message).join("\n"), /zones "east" and "west" both contain/);
+});
+
+test("an airport is not carved out of a zone defined only by a region", () => {
+  const x = extraction({ zones: [zoneOf({ slug: "hawaii", regions: ["US-HI"] }), zoneOf({ slug: "asia", countries: ["JP"], airports_include: ["HNL"] })] });
+  x.tables[0].rows = [{ ...x.tables[0].rows[0], from: "hawaii", to: "asia" }];
+  const { state, carved } = toAwardState({ ...x, surcharges_by_carrier: [] }, "global/programs/xa-miles", KNOWN, AIRPORTS);
+  assert.deepEqual(state.zones?.hawaii.airports_exclude, []);
+  assert.deepEqual(carved, []);
+  const chart = timeline("award-chart", "global/award-charts/xa-miles", state as unknown as Record<string, unknown>);
+  const issues = validateWrites(writeData(chartWorld()), new Map([[chart.id, chart as never]]));
+  assert.match(issues.map((i) => i.message).join("\n"), /zones "asia" and "hawaii" both contain HNL/);
+});
+
+test("carves are returned as confirm-this notices, not routine dropped lines", () => {
+  const { dropped, carved } = toAwardState(aadvantage(), "global/programs/xa-miles", KNOWN, AIRPORTS);
+  assert.deepEqual(carved, [
+    "Zone us-canada now excludes US-HI because zone hawaii lists it; confirm the chart prices US-HI from hawaii",
+    "Zone us-canada now excludes US-AK because zone alaska lists it; confirm the chart prices US-AK from alaska",
+  ]);
+  assert.deepEqual(dropped.filter((d) => d.startsWith("carved")), []);
 });
