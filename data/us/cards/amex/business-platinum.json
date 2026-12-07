@@ -824,6 +824,14 @@
         "quote": "2X points for each dollar of eligible purchases made when you book on the American Express Travel website",
         "type": "primary",
         "url": "https://www.americanexpress.com/us/small-business/credit-cards/business-platinum"
+      },
+      {
+        "accessed": "2026-12-06",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "You must pay in full any charge or a portion of a charge that is not added to a Pay Over Time balance",
+        "type": "primary",
+        "url": "https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/american-express-business-platinum-credit-card-amex/"
       }
     ],
     "state": {
@@ -836,7 +844,7 @@
       },
       "benefits": null,
       "business": null,
-      "card_type": null,
+      "card_type": "charge",
       "credits": null,
       "earn": {
         "other": {

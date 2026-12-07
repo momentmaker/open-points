@@ -1,0 +1,45 @@
+{
+  "$schema": "https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0/schema/v0/rule.schema.json",
+  "id": "us/rules/amex/platinum-bonus-once-this-card",
+  "events": [],
+  "initial": {
+    "effective": "2026-12-06",
+    "sources": [
+      {
+        "accessed": "2026-12-06",
+        "archive_url": null,
+        "kind": "blog",
+        "quote": null,
+        "type": "secondary",
+        "url": "https://thepointsguy.com/credit-cards/american-express-bonus-lifetime-restrictions"
+      },
+      {
+        "accessed": "2026-12-06",
+        "archive_url": null,
+        "kind": "blog",
+        "quote": null,
+        "type": "secondary",
+        "url": "https://upgradedpoints.com/credit-cards/reviews/american-express-platinum-card/welcome-offer-eligibility-changes/"
+      }
+    ],
+    "state": {
+      "applies_to": {
+        "cards": [
+          "us/cards/amex/platinum"
+        ]
+      },
+      "effect": "no-bonus",
+      "issuer": "us/issuers/amex",
+      "params": {
+        "lookback": "lifetime",
+        "on": "this-card",
+        "trigger": "held"
+      },
+      "status": "active",
+      "summary": {
+        "en": "No Platinum Card welcome offer if you have or have had it (the Schwab and Morgan Stanley versions are named too but are not in the dataset)."
+      },
+      "type": "bonus-lookback"
+    }
+  }
+}

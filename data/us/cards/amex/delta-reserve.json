@@ -526,6 +526,14 @@
         "quote": "Earn 1 mile per dollar for purchases you make with your Card",
         "type": "primary",
         "url": "https://www.americanexpress.com/us/credit-cards/card/delta-skymiles-reserve-american-express-card/"
+      },
+      {
+        "accessed": "2026-12-06",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "variable APR on purchases",
+        "type": "primary",
+        "url": "https://www.americanexpress.com/us/credit-cards/card/delta-skymiles-reserve-american-express-card/"
       }
     ],
     "state": {
@@ -538,7 +546,7 @@
       },
       "benefits": null,
       "business": "none",
-      "card_type": null,
+      "card_type": "credit",
       "credits": null,
       "earn": {
         "flights": {

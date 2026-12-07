@@ -387,13 +387,21 @@
         "quote": "Earn 3X Hilton Honors Bonus Points for all other eligible purchases on your Card.",
         "type": "primary",
         "url": "https://www.americanexpress.com/us/credit-cards/card/hilton-honors/"
+      },
+      {
+        "accessed": "2026-12-06",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "variable APR on purchases",
+        "type": "primary",
+        "url": "https://www.americanexpress.com/us/credit-cards/card/hilton-honors/"
       }
     ],
     "state": {
       "annual_fee": null,
       "benefits": null,
       "business": "none",
-      "card_type": null,
+      "card_type": "credit",
       "credits": null,
       "earn": {
         "dining": {

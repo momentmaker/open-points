@@ -1,0 +1,42 @@
+{
+  "$schema": "https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0/schema/v0/rule.schema.json",
+  "id": "us/rules/amex/gold-bonus-once-gold-platinum",
+  "events": [],
+  "initial": {
+    "effective": "2026-12-06",
+    "sources": [
+      {
+        "accessed": "2026-12-06",
+        "archive_url": null,
+        "kind": "blog",
+        "quote": null,
+        "type": "secondary",
+        "url": "https://thepointsguy.com/credit-cards/american-express-bonus-lifetime-restrictions"
+      }
+    ],
+    "state": {
+      "applies_to": {
+        "cards": [
+          "us/cards/amex/gold"
+        ]
+      },
+      "effect": "no-bonus",
+      "issuer": "us/issuers/amex",
+      "params": {
+        "lookback": "lifetime",
+        "on": {
+          "cards": [
+            "us/cards/amex/gold",
+            "us/cards/amex/platinum"
+          ]
+        },
+        "trigger": "held"
+      },
+      "status": "active",
+      "summary": {
+        "en": "No Gold Card welcome offer if you have or have had the Gold Card or the Platinum Card (widely reported)."
+      },
+      "type": "bonus-lookback"
+    }
+  }
+}

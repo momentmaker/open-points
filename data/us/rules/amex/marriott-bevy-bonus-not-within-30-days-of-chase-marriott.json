@@ -1,0 +1,45 @@
+{
+  "$schema": "https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0/schema/v0/rule.schema.json",
+  "id": "us/rules/amex/marriott-bevy-bonus-not-within-30-days-of-chase-marriott",
+  "events": [],
+  "initial": {
+    "effective": "2026-12-06",
+    "sources": [
+      {
+        "accessed": "2026-12-06",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "or the Marriott Rewards Business® Credit Card from Chase in the last 30 days, (ii) have acquired the Marriott Bonvoy",
+        "type": "primary",
+        "url": "https://www.americanexpress.com/us/credit-cards/card-application/apply/prospect/terms/marriott-bonvoy-bevy-card/25330-10-0"
+      }
+    ],
+    "state": {
+      "applies_to": {
+        "cards": [
+          "us/cards/amex/marriott-bevy"
+        ]
+      },
+      "effect": "no-bonus",
+      "issuer": "us/issuers/amex",
+      "params": {
+        "lookback": {
+          "days": 30
+        },
+        "on": {
+          "cards": [
+            "us/cards/chase/marriott-bold",
+            "us/cards/chase/marriott-boundless",
+            "us/cards/chase/marriott-bountiful"
+          ]
+        },
+        "trigger": "held"
+      },
+      "status": "active",
+      "summary": {
+        "en": "No Marriott Bonvoy Bevy welcome offer if you have or have had a Chase Marriott Bonvoy Bold, Boundless or Bountiful in the last 30 days."
+      },
+      "type": "bonus-lookback"
+    }
+  }
+}
