@@ -1,0 +1,123 @@
+{
+  "program": "global/programs/world-of-hyatt",
+  "programName": "World of Hyatt",
+  "kind": "hotel-chart",
+  "pages": [
+    {
+      "url": "https://thepointsguy.com/loyalty-programs/ultimate-guide-world-of-hyatt",
+      "kind": "blog",
+      "render": false,
+      "text_file": "world-of-hyatt.page-0.txt"
+    }
+  ],
+  "read_on": "2026-12-08",
+  "expected": {
+    "program": "global/programs/world-of-hyatt",
+    "pricing": "chart",
+    "categories": {
+      "1": {
+        "lowest": 3000,
+        "low": 4500,
+        "moderate": 6000,
+        "upper": 7500,
+        "top": 9000
+      },
+      "2": {
+        "lowest": 6000,
+        "low": 7500,
+        "moderate": 10000,
+        "upper": 12000,
+        "top": 15000
+      },
+      "3": {
+        "lowest": 8000,
+        "low": 12000,
+        "moderate": 15000,
+        "upper": 17500,
+        "top": 20000
+      },
+      "4": {
+        "lowest": 12000,
+        "low": 15000,
+        "moderate": 20000,
+        "upper": 22500,
+        "top": 25000
+      },
+      "5": {
+        "lowest": 15000,
+        "low": 20000,
+        "moderate": 25000,
+        "upper": 30000,
+        "top": 35000
+      },
+      "6": {
+        "lowest": 20000,
+        "low": 25000,
+        "moderate": 30000,
+        "upper": 35000,
+        "top": 40000
+      },
+      "7": {
+        "lowest": 25000,
+        "low": 30000,
+        "moderate": 35000,
+        "upper": 45000,
+        "top": 55000
+      },
+      "8": {
+        "lowest": 35000,
+        "low": 45000,
+        "moderate": 55000,
+        "upper": 65000,
+        "top": 75000
+      },
+      "A": {
+        "lowest": 12000,
+        "low": 15000,
+        "moderate": 20000,
+        "upper": 22500,
+        "top": 25000
+      },
+      "B": {
+        "lowest": 15000,
+        "low": 20000,
+        "moderate": 25000,
+        "upper": 30000,
+        "top": 35000
+      },
+      "C": {
+        "lowest": 20000,
+        "low": 25000,
+        "moderate": 30000,
+        "upper": 35000,
+        "top": 40000
+      },
+      "D": {
+        "lowest": 25000,
+        "low": 30000,
+        "moderate": 35000,
+        "upper": 45000,
+        "top": 55000
+      },
+      "E": {
+        "lowest": 35000,
+        "low": 45000,
+        "moderate": 55000,
+        "upper": 65000,
+        "top": 75000
+      },
+      "F": {
+        "lowest": 45000,
+        "low": 55000,
+        "moderate": 65000,
+        "upper": 75000,
+        "top": 85000
+      }
+    },
+    "dynamic": null,
+    "notes": {
+      "free_night": null,
+      "other": "Categories A–F are the all-inclusive standard-room chart (double occupancy); five tiers since May 20, 2026."
+    }
+  }
+}

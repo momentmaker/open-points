@@ -1,0 +1,2270 @@
+{
+  "program": "global/programs/ana-mileage-club",
+  "programName": "ANA Mileage Club",
+  "kind": "award-chart",
+  "pages": [
+    {
+      "url": "https://www.ana.co.jp/en/jp/guide/amc/award/international/terms/",
+      "kind": "official-page",
+      "render": false,
+      "text_file": "ana-mileage-club.page-0.txt"
+    }
+  ],
+  "read_on": "2026-12-08",
+  "expected": {
+    "program": "global/programs/ana-mileage-club",
+    "pricing": "chart",
+    "one_way": "allowed",
+    "zones": {
+      "japan": {
+        "countries": [
+          "JP"
+        ],
+        "regions": [],
+        "regions_exclude": [],
+        "airports_include": [],
+        "airports_exclude": []
+      },
+      "south-korea-russia-1": {
+        "countries": [
+          "KR"
+        ],
+        "regions": [],
+        "regions_exclude": [],
+        "airports_include": [
+          "VVO"
+        ],
+        "airports_exclude": []
+      },
+      "asia-1": {
+        "countries": [],
+        "regions": [],
+        "regions_exclude": [],
+        "airports_exclude": [],
+        "airports_include": [
+          "CAN",
+          "CTU",
+          "DLC",
+          "HGH",
+          "HKG",
+          "MNL",
+          "PEK",
+          "PKX",
+          "PVG",
+          "SHA",
+          "SHE",
+          "SZX",
+          "TAO",
+          "TFU",
+          "TPE",
+          "TSA",
+          "WUH",
+          "XMN"
+        ]
+      },
+      "asia-2": {
+        "countries": [],
+        "regions": [],
+        "regions_exclude": [],
+        "airports_exclude": [],
+        "airports_include": [
+          "BKK",
+          "BOM",
+          "CGK",
+          "DEL",
+          "DMK",
+          "HAN",
+          "HLP",
+          "KTI",
+          "KUL",
+          "MAA",
+          "RGN",
+          "SGN",
+          "SIN",
+          "SZB"
+        ]
+      },
+      "hawaii": {
+        "countries": [],
+        "regions": [
+          "US-HI"
+        ],
+        "regions_exclude": [],
+        "airports_include": [],
+        "airports_exclude": []
+      },
+      "north-america": {
+        "countries": [],
+        "regions": [],
+        "regions_exclude": [],
+        "airports_exclude": [],
+        "airports_include": [
+          "BWI",
+          "DCA",
+          "EWR",
+          "HOU",
+          "IAD",
+          "IAH",
+          "JFK",
+          "LAX",
+          "LGA",
+          "MDW",
+          "MEX",
+          "NLU",
+          "ORD",
+          "SEA",
+          "SFO",
+          "SJC",
+          "YVR"
+        ]
+      },
+      "europe-russia-2": {
+        "countries": [],
+        "regions": [],
+        "regions_exclude": [],
+        "airports_exclude": [],
+        "airports_include": [
+          "ARN",
+          "BGY",
+          "BMA",
+          "BRU",
+          "CDG",
+          "DME",
+          "DUS",
+          "FRA",
+          "IST",
+          "LCY",
+          "LGW",
+          "LHR",
+          "LIN",
+          "LTN",
+          "MUC",
+          "MXP",
+          "NYO",
+          "ORY",
+          "SAW",
+          "SEN",
+          "STN",
+          "SVO",
+          "VIE",
+          "VKO",
+          "VST",
+          "ZIA"
+        ]
+      },
+      "oceania": {
+        "countries": [],
+        "regions": [],
+        "regions_exclude": [],
+        "airports_include": [
+          "PER",
+          "SYD"
+        ],
+        "airports_exclude": []
+      }
+    },
+    "tables": [
+      {
+        "carriers": "own",
+        "trip": "round-trip",
+        "season": "low",
+        "rows": [
+          {
+            "from": "japan",
+            "to": "south-korea-russia-1",
+            "symmetric": true,
+            "distance": null,
+            "prices": {
+              "economy": 12000,
+              "premium": "none",
+              "business": 36000,
+              "first": "none"
+            }
+          },
+          {
+            "from": "japan",
+            "to": "asia-1",
+            "symmetric": true,
+            "distance": null,
+            "prices": {
+              "economy": 17000,
+              "premium": 30000,
+              "business": 48000,
+              "first": "none"
+            }
+          },
+          {
+            "from": "japan",
+            "to": "asia-2",
+            "symmetric": true,
+            "distance": null,
+            "prices": {
+              "economy": 30000,
+              "premium": 46000,
+              "business": 80000,
+              "first": 115000
+            }
+          },
+          {
+            "from": "japan",
+            "to": "hawaii",
+            "symmetric": true,
+            "distance": null,
+            "prices": {
+              "economy": 35000,
+              "premium": 53000,
+              "business": 80000,
+              "first": 120000
+            }
+          },
+          {
+            "from": "japan",
+            "to": "north-america",
+            "symmetric": true,
+            "distance": null,
+            "prices": {
+              "economy": 40000,
+              "premium": 62000,
+              "business": 100000,
+              "first": 150000
+            }
+          },
+          {
+            "from": "japan",
+            "to": "europe-russia-2",
+            "symmetric": true,
+            "distance": null,
+            "prices": {
+              "economy": 45000,
+              "premium": 67000,
+              "business": 110000,
+              "first": 165000
+            }
+          },
+          {
+            "from": "japan",
+            "to": "oceania",
+            "symmetric": true,
+            "distance": null,
+            "prices": {
+              "economy": 37000,
+              "premium": 54000,
+              "business": 80000,
+              "first": "none"
+            }
+          },
+          {
+            "from": "south-korea-russia-1",
+            "to": "asia-1",
+            "symmetric": true,
+            "distance": null,
+            "prices": {
+              "economy": 27000,
+              "premium": 39000,
+              "business": 63000,
+              "first": "none"
+            }
+          },
+          {
+            "from": "south-korea-russia-1",
+            "to": "asia-2",
+            "symmetric": true,
+            "distance": null,
+            "prices": {
+              "economy": 40000,
+              "premium": 55000,
+              "business": 95000,
+              "first": 145000
+            }
+          },
+          {
+            "from": "south-korea-russia-1",
+            "to": "hawaii",
+            "symmetric": true,
+            "distance": null,
+            "prices": {
+              "economy": 40000,
+              "premium": 60000,
+              "business": 95000,
+              "first": 150000
+            }
+          },
+          {
+            "from": "south-korea-russia-1",
+            "to": "north-america",
+            "symmetric": true,
+            "distance": null,
+            "prices": {
+              "economy": 45000,
+              "premium": 66000,
+              "business": 108000,
+              "first": 165000
+            }
+          },
+          {
+            "from": "south-korea-russia-1",
+            "to": "europe-russia-2",
+            "symmetric": true,
+            "distance": null,
+            "prices": {
+              "economy": 50000,
+              "premium": 71000,
+              "business": 119000,
+              "first": 180000
+            }
+          },
+          {
+            "from": "south-korea-russia-1",
+            "to": "oceania",
+            "symmetric": true,
+            "distance": null,
+            "prices": {
+              "economy": 40000,
+              "premium": 62000,
+              "business": 95000,
+              "first": "none"
+            }
+          },
+          {
+            "from": "asia-1",
+            "to": "asia-2",
+            "symmetric": true,
+            "distance": null,
+            "prices": {
+              "economy": 40000,
+              "premium": 55000,
+              "business": 95000,
+              "first": 145000
+            }
+          },
+          {
+            "from": "asia-1",
+            "to": "hawaii",
+            "symmetric": true,
+            "distance": null,
+            "prices": {
+              "economy": 40000,
+              "premium": 60000,
+              "business": 95000,
+              "first": 150000
+            }
+          },
+          {
+            "from": "asia-1",
+            "to": "north-america",
+            "symmetric": true,
+            "distance": null,
+            "prices": {
+              "economy": 45000,
+              "premium": 66000,
+              "business": 108000,
+              "first": 165000
+            }
+          },
+          {
+            "from": "asia-1",
+            "to": "europe-russia-2",
+            "symmetric": true,
+            "distance": null,
+            "prices": {
+              "economy": 50000,
+              "premium": 71000,
+              "business": 119000,
+              "first": 180000
+            }
+          },
+          {
+            "from": "asia-1",
+            "to": "oceania",
+            "symmetric": true,
+            "distance": null,
+            "prices": {
+              "economy": 40000,
+              "premium": 62000,
+              "business": 95000,
+              "first": "none"
+            }
+          },
+          {
+            "from": "asia-2",
+            "to": "hawaii",
+            "symmetric": true,
+            "distance": null,
+            "prices": {
+              "economy": 50000,
+              "premium": 75000,
+              "business": 124000,
+              "first": 186000
+            }
+          },
+          {
+            "from": "asia-2",
+            "to": "north-america",
+            "symmetric": true,
+            "distance": null,
+            "prices": {
+              "economy": 55000,
+              "premium": 84000,
+              "business": 137000,
+              "first": 200000
+            }
+          },
+          {
+            "from": "asia-2",
+            "to": "europe-russia-2",
+            "symmetric": true,
+            "distance": null,
+            "prices": {
+              "economy": 60000,
+              "premium": 88000,
+              "business": 148000,
+              "first": 215000
+            }
+          },
+          {
+            "from": "asia-2",
+            "to": "oceania",
+            "symmetric": true,
+            "distance": null,
+            "prices": {
+              "economy": 50000,
+              "premium": 78000,
+              "business": 124000,
+              "first": 190000
+            }
+          },
+          {
+            "from": "hawaii",
+            "to": "oceania",
+            "symmetric": true,
+            "distance": null,
+            "prices": {
+              "economy": 50000,
+              "premium": 84000,
+              "business": 130000,
+              "first": 180000
+            }
+          },
+          {
+            "from": "north-america",
+            "to": "oceania",
+            "symmetric": true,
+            "distance": null,
+            "prices": {
+              "economy": 60000,
+              "premium": 88000,
+              "business": 137000,
+              "first": 210000
+            }
+          },
+          {
+            "from": "europe-russia-2",
+            "to": "oceania",
+            "symmetric": true,
+            "distance": null,
+            "prices": {
+              "economy": 65000,
+              "premium": 95000,
+              "business": 161000,
+              "first": 225000
+            }
+          }
+        ]
+      },
+      {
+        "carriers": "own",
+        "trip": "round-trip",
+        "season": "regular",
+        "rows": [
+          {
+            "from": "japan",
+            "to": "south-korea-russia-1",
+            "symmetric": true,
+            "distance": null,
+            "prices": {
+              "economy": 15000,
+              "premium": "none",
+              "business": 41000,
+              "first": "none"
+            }
+          },
+          {
+            "from": "japan",
+            "to": "asia-1",
+            "symmetric": true,
+            "distance": null,
+            "prices": {
+              "economy": 20000,
+              "premium": 33000,
+              "business": 53000,
+              "first": "none"
+            }
+          },
+          {
+            "from": "japan",
+            "to": "asia-2",
+            "symmetric": true,
+            "distance": null,
+            "prices": {
+              "economy": 35000,
+              "premium": 51000,
+              "business": 85000,
+              "first": 120000
+            }
+          },
+          {
+            "from": "japan",
+            "to": "hawaii",
+            "symmetric": true,
+            "distance": null,
+            "prices": {
+              "economy": 40000,
+              "premium": 58000,
+              "business": 85000,
+              "first": 140000
+            }
+          },
+          {
+            "from": "japan",
+            "to": "north-america",
+            "symmetric": true,
+            "distance": null,
+            "prices": {
+              "economy": 50000,
+              "premium": 72000,
+              "business": 105000,
+              "first": 170000
+            }
+          },
+          {
+            "from": "japan",
+            "to": "europe-russia-2",
+            "symmetric": true,
+            "distance": null,
+            "prices": {
+              "economy": 55000,
+              "premium": 77000,
+              "business": 115000,
+              "first": 190000
+            }
+          },
+          {
+            "from": "japan",
+            "to": "oceania",
+            "symmetric": true,
+            "distance": null,
+            "prices": {
+              "economy": 45000,
+              "premium": 62000,
+              "business": 90000,
+              "first": "none"
+            }
+          },
+          {
+            "from": "south-korea-russia-1",
+            "to": "asia-1",
+            "symmetric": true,
+            "distance": null,
+            "prices": {
+              "economy": 30000,
+              "premium": 42000,
+              "business": 67000,
+              "first": "none"
+            }
+          },
+          {
+            "from": "south-korea-russia-1",
+            "to": "asia-2",
+            "symmetric": true,
+            "distance": null,
+            "prices": {
+              "economy": 45000,
+              "premium": 60000,
+              "business": 99000,
+              "first": 150000
+            }
+          },
+          {
+            "from": "south-korea-russia-1",
+            "to": "hawaii",
+            "symmetric": true,
+            "distance": null,
+            "prices": {
+              "economy": 50000,
+              "premium": 70000,
+              "business": 107000,
+              "first": 189000
+            }
+          },
+          {
+            "from": "south-korea-russia-1",
+            "to": "north-america",
+            "symmetric": true,
+            "distance": null,
+            "prices": {
+              "economy": 55000,
+              "premium": 76000,
+              "business": 114000,
+              "first": 185000
+            }
+          },
+          {
+            "from": "south-korea-russia-1",
+            "to": "europe-russia-2",
+            "symmetric": true,
+            "distance": null,
+            "prices": {
+              "economy": 60000,
+              "premium": 81000,
+              "business": 123000,
+              "first": 205000
+            }
+          },
+          {
+            "from": "south-korea-russia-1",
+            "to": "oceania",
+            "symmetric": true,
+            "distance": null,
+            "prices": {
+              "economy": 50000,
+              "premium": 72000,
+              "business": 101000,
+              "first": "none"
+            }
+          },
+          {
+            "from": "asia-1",
+            "to": "asia-2",
+            "symmetric": true,
+            "distance": null,
+            "prices": {
+              "economy": 45000,
+              "premium": 60000,
+              "business": 99000,
+              "first": 150000
+            }
+          },
+          {
+            "from": "asia-1",
+            "to": "hawaii",
+            "symmetric": true,
+            "distance": null,
+            "prices": {
+              "economy": 50000,
+              "premium": 70000,
+              "business": 107000,
+              "first": 189000
+            }
+          },
+          {
+            "from": "asia-1",
+            "to": "north-america",
+            "symmetric": true,
+            "distance": null,
+            "prices": {
+              "economy": 55000,
+              "premium": 76000,
+              "business": 114000,
+              "first": 185000
+            }
+          },
+          {
+            "from": "asia-1",
+            "to": "europe-russia-2",
+            "symmetric": true,
+            "distance": null,
+            "prices": {
+              "economy": 60000,
+              "premium": 81000,
+              "business": 123000,
+              "first": 205000
+            }
+          },
+          {
+            "from": "asia-1",
+            "to": "oceania",
+            "symmetric": true,
+            "distance": null,
+            "prices": {
+              "economy": 50000,
+              "premium": 72000,
+              "business": 101000,
+              "first": "none"
+            }
+          },
+          {
+            "from": "asia-2",
+            "to": "hawaii",
+            "symmetric": true,
+            "distance": null,
+            "prices": {
+              "economy": 60000,
+              "premium": 85000,
+              "business": 136000,
+              "first": 228000
+            }
+          },
+          {
+            "from": "asia-2",
+            "to": "north-america",
+            "symmetric": true,
+            "distance": null,
+            "prices": {
+              "economy": 65000,
+              "premium": 94000,
+              "business": 143000,
+              "first": 222000
+            }
+          },
+          {
+            "from": "asia-2",
+            "to": "europe-russia-2",
+            "symmetric": true,
+            "distance": null,
+            "prices": {
+              "economy": 70000,
+              "premium": 98000,
+              "business": 152000,
+              "first": 242000
+            }
+          },
+          {
+            "from": "asia-2",
+            "to": "oceania",
+            "symmetric": true,
+            "distance": null,
+            "prices": {
+              "economy": 60000,
+              "premium": 88000,
+              "business": 133000,
+              "first": 195000
+            }
+          },
+          {
+            "from": "hawaii",
+            "to": "oceania",
+            "symmetric": true,
+            "distance": null,
+            "prices": {
+              "economy": 60000,
+              "premium": 94000,
+              "business": 140000,
+              "first": 219000
+            }
+          },
+          {
+            "from": "north-america",
+            "to": "oceania",
+            "symmetric": true,
+            "distance": null,
+            "prices": {
+              "economy": 70000,
+              "premium": 98000,
+              "business": 153000,
+              "first": 230000
+            }
+          },
+          {
+            "from": "europe-russia-2",
+            "to": "oceania",
+            "symmetric": true,
+            "distance": null,
+            "prices": {
+              "economy": 75000,
+              "premium": 105000,
+              "business": 164000,
+              "first": 250000
+            }
+          }
+        ]
+      },
+      {
+        "carriers": "own",
+        "trip": "round-trip",
+        "season": "high",
+        "rows": [
+          {
+            "from": "japan",
+            "to": "south-korea-russia-1",
+            "symmetric": true,
+            "distance": null,
+            "prices": {
+              "economy": 24000,
+              "premium": "none",
+              "business": 50000,
+              "first": "none"
+            }
+          },
+          {
+            "from": "japan",
+            "to": "asia-1",
+            "symmetric": true,
+            "distance": null,
+            "prices": {
+              "economy": 30000,
+              "premium": 47000,
+              "business": 65000,
+              "first": "none"
+            }
+          },
+          {
+            "from": "japan",
+            "to": "asia-2",
+            "symmetric": true,
+            "distance": null,
+            "prices": {
+              "economy": 50000,
+              "premium": 71000,
+              "business": 95000,
+              "first": 171000
+            }
+          },
+          {
+            "from": "japan",
+            "to": "hawaii",
+            "symmetric": true,
+            "distance": null,
+            "prices": {
+              "economy": 65000,
+              "premium": 88000,
+              "business": 135000,
+              "first": 240000
+            }
+          },
+          {
+            "from": "japan",
+            "to": "north-america",
+            "symmetric": true,
+            "distance": null,
+            "prices": {
+              "economy": 72000,
+              "premium": 101000,
+              "business": 165000,
+              "first": 300000
+            }
+          },
+          {
+            "from": "japan",
+            "to": "europe-russia-2",
+            "symmetric": true,
+            "distance": null,
+            "prices": {
+              "economy": 78000,
+              "premium": 107000,
+              "business": 180000,
+              "first": 330000
+            }
+          },
+          {
+            "from": "japan",
+            "to": "oceania",
+            "symmetric": true,
+            "distance": null,
+            "prices": {
+              "economy": 65000,
+              "premium": 88000,
+              "business": 135000,
+              "first": "none"
+            }
+          },
+          {
+            "from": "south-korea-russia-1",
+            "to": "asia-1",
+            "symmetric": true,
+            "distance": null,
+            "prices": {
+              "economy": 44000,
+              "premium": 56000,
+              "business": 81000,
+              "first": "none"
+            }
+          },
+          {
+            "from": "south-korea-russia-1",
+            "to": "asia-2",
+            "symmetric": true,
+            "distance": null,
+            "prices": {
+              "economy": 64000,
+              "premium": 80000,
+              "business": 111000,
+              "first": 201000
+            }
+          },
+          {
+            "from": "south-korea-russia-1",
+            "to": "hawaii",
+            "symmetric": true,
+            "distance": null,
+            "prices": {
+              "economy": 81000,
+              "premium": 102000,
+              "business": 161000,
+              "first": 276000
+            }
+          },
+          {
+            "from": "south-korea-russia-1",
+            "to": "north-america",
+            "symmetric": true,
+            "distance": null,
+            "prices": {
+              "economy": 79000,
+              "premium": 105000,
+              "business": 173000,
+              "first": 315000
+            }
+          },
+          {
+            "from": "south-korea-russia-1",
+            "to": "europe-russia-2",
+            "symmetric": true,
+            "distance": null,
+            "prices": {
+              "economy": 85000,
+              "premium": 111000,
+              "business": 188000,
+              "first": 345000
+            }
+          },
+          {
+            "from": "south-korea-russia-1",
+            "to": "oceania",
+            "symmetric": true,
+            "distance": null,
+            "prices": {
+              "economy": 72000,
+              "premium": 98000,
+              "business": 148000,
+              "first": "none"
+            }
+          },
+          {
+            "from": "asia-1",
+            "to": "asia-2",
+            "symmetric": true,
+            "distance": null,
+            "prices": {
+              "economy": 64000,
+              "premium": 80000,
+              "business": 111000,
+              "first": 201000
+            }
+          },
+          {
+            "from": "asia-1",
+            "to": "hawaii",
+            "symmetric": true,
+            "distance": null,
+            "prices": {
+              "economy": 81000,
+              "premium": 102000,
+              "business": 161000,
+              "first": 276000
+            }
+          },
+          {
+            "from": "asia-1",
+            "to": "north-america",
+            "symmetric": true,
+            "distance": null,
+            "prices": {
+              "economy": 79000,
+              "premium": 105000,
+              "business": 173000,
+              "first": 315000
+            }
+          },
+          {
+            "from": "asia-1",
+            "to": "europe-russia-2",
+            "symmetric": true,
+            "distance": null,
+            "prices": {
+              "economy": 85000,
+              "premium": 111000,
+              "business": 188000,
+              "first": 345000
+            }
+          },
+          {
+            "from": "asia-1",
+            "to": "oceania",
+            "symmetric": true,
+            "distance": null,
+            "prices": {
+              "economy": 72000,
+              "premium": 98000,
+              "business": 148000,
+              "first": "none"
+            }
+          },
+          {
+            "from": "asia-2",
+            "to": "hawaii",
+            "symmetric": true,
+            "distance": null,
+            "prices": {
+              "economy": 94000,
+              "premium": 127000,
+              "business": 191000,
+              "first": 339000
+            }
+          },
+          {
+            "from": "asia-2",
+            "to": "north-america",
+            "symmetric": true,
+            "distance": null,
+            "prices": {
+              "economy": 92000,
+              "premium": 130000,
+              "business": 204000,
+              "first": 368000
+            }
+          },
+          {
+            "from": "asia-2",
+            "to": "europe-russia-2",
+            "symmetric": true,
+            "distance": null,
+            "prices": {
+              "economy": 98000,
+              "premium": 135000,
+              "business": 218000,
+              "first": 398000
+            }
+          },
+          {
+            "from": "asia-2",
+            "to": "oceania",
+            "symmetric": true,
+            "distance": null,
+            "prices": {
+              "economy": 85000,
+              "premium": 123000,
+              "business": 181000,
+              "first": 252000
+            }
+          },
+          {
+            "from": "hawaii",
+            "to": "oceania",
+            "symmetric": true,
+            "distance": null,
+            "prices": {
+              "economy": 88000,
+              "premium": 135000,
+              "business": 215000,
+              "first": 275000
+            }
+          },
+          {
+            "from": "north-america",
+            "to": "oceania",
+            "symmetric": true,
+            "distance": null,
+            "prices": {
+              "economy": 98000,
+              "premium": 136000,
+              "business": 216000,
+              "first": 360000
+            }
+          },
+          {
+            "from": "europe-russia-2",
+            "to": "oceania",
+            "symmetric": true,
+            "distance": null,
+            "prices": {
+              "economy": 104000,
+              "premium": 144000,
+              "business": 250000,
+              "first": 390000
+            }
+          }
+        ]
+      },
+      {
+        "carriers": "own",
+        "trip": "one-way",
+        "season": "low",
+        "rows": [
+          {
+            "from": "japan",
+            "to": "south-korea-russia-1",
+            "symmetric": true,
+            "distance": null,
+            "prices": {
+              "economy": 6000,
+              "premium": "none",
+              "business": 18000,
+              "first": "none"
+            }
+          },
+          {
+            "from": "japan",
+            "to": "asia-1",
+            "symmetric": true,
+            "distance": null,
+            "prices": {
+              "economy": 8500,
+              "premium": 15000,
+              "business": 24000,
+              "first": "none"
+            }
+          },
+          {
+            "from": "japan",
+            "to": "asia-2",
+            "symmetric": true,
+            "distance": null,
+            "prices": {
+              "economy": 15000,
+              "premium": 23000,
+              "business": 40000,
+              "first": 57500
+            }
+          },
+          {
+            "from": "japan",
+            "to": "hawaii",
+            "symmetric": true,
+            "distance": null,
+            "prices": {
+              "economy": 17500,
+              "premium": 26500,
+              "business": 40000,
+              "first": 60000
+            }
+          },
+          {
+            "from": "japan",
+            "to": "north-america",
+            "symmetric": true,
+            "distance": null,
+            "prices": {
+              "economy": 20000,
+              "premium": 31000,
+              "business": 50000,
+              "first": 75000
+            }
+          },
+          {
+            "from": "japan",
+            "to": "europe-russia-2",
+            "symmetric": true,
+            "distance": null,
+            "prices": {
+              "economy": 22500,
+              "premium": 33500,
+              "business": 55000,
+              "first": 82500
+            }
+          },
+          {
+            "from": "japan",
+            "to": "oceania",
+            "symmetric": true,
+            "distance": null,
+            "prices": {
+              "economy": 18500,
+              "premium": 27000,
+              "business": 40000,
+              "first": "none"
+            }
+          },
+          {
+            "from": "south-korea-russia-1",
+            "to": "asia-1",
+            "symmetric": true,
+            "distance": null,
+            "prices": {
+              "economy": 13500,
+              "premium": 19500,
+              "business": 31500,
+              "first": "none"
+            }
+          },
+          {
+            "from": "south-korea-russia-1",
+            "to": "asia-2",
+            "symmetric": true,
+            "distance": null,
+            "prices": {
+              "economy": 20000,
+              "premium": 27500,
+              "business": 47500,
+              "first": 72500
+            }
+          },
+          {
+            "from": "south-korea-russia-1",
+            "to": "hawaii",
+            "symmetric": true,
+            "distance": null,
+            "prices": {
+              "economy": 20000,
+              "premium": 30000,
+              "business": 47500,
+              "first": 75000
+            }
+          },
+          {
+            "from": "south-korea-russia-1",
+            "to": "north-america",
+            "symmetric": true,
+            "distance": null,
+            "prices": {
+              "economy": 22500,
+              "premium": 33000,
+              "business": 54000,
+              "first": 82500
+            }
+          },
+          {
+            "from": "south-korea-russia-1",
+            "to": "europe-russia-2",
+            "symmetric": true,
+            "distance": null,
+            "prices": {
+              "economy": 25000,
+              "premium": 35500,
+              "business": 59500,
+              "first": 90000
+            }
+          },
+          {
+            "from": "south-korea-russia-1",
+            "to": "oceania",
+            "symmetric": true,
+            "distance": null,
+            "prices": {
+              "economy": 20000,
+              "premium": 31000,
+              "business": 47500,
+              "first": "none"
+            }
+          },
+          {
+            "from": "asia-1",
+            "to": "asia-2",
+            "symmetric": true,
+            "distance": null,
+            "prices": {
+              "economy": 20000,
+              "premium": 27500,
+              "business": 47500,
+              "first": 72500
+            }
+          },
+          {
+            "from": "asia-1",
+            "to": "hawaii",
+            "symmetric": true,
+            "distance": null,
+            "prices": {
+              "economy": 20000,
+              "premium": 30000,
+              "business": 47500,
+              "first": 75000
+            }
+          },
+          {
+            "from": "asia-1",
+            "to": "north-america",
+            "symmetric": true,
+            "distance": null,
+            "prices": {
+              "economy": 22500,
+              "premium": 33000,
+              "business": 54000,
+              "first": 82500
+            }
+          },
+          {
+            "from": "asia-1",
+            "to": "europe-russia-2",
+            "symmetric": true,
+            "distance": null,
+            "prices": {
+              "economy": 25000,
+              "premium": 35500,
+              "business": 59500,
+              "first": 90000
+            }
+          },
+          {
+            "from": "asia-1",
+            "to": "oceania",
+            "symmetric": true,
+            "distance": null,
+            "prices": {
+              "economy": 20000,
+              "premium": 31000,
+              "business": 47500,
+              "first": "none"
+            }
+          },
+          {
+            "from": "asia-2",
+            "to": "hawaii",
+            "symmetric": true,
+            "distance": null,
+            "prices": {
+              "economy": 25000,
+              "premium": 37500,
+              "business": 62000,
+              "first": 93000
+            }
+          },
+          {
+            "from": "asia-2",
+            "to": "north-america",
+            "symmetric": true,
+            "distance": null,
+            "prices": {
+              "economy": 27500,
+              "premium": 42000,
+              "business": 68500,
+              "first": 100000
+            }
+          },
+          {
+            "from": "asia-2",
+            "to": "europe-russia-2",
+            "symmetric": true,
+            "distance": null,
+            "prices": {
+              "economy": 30000,
+              "premium": 44000,
+              "business": 74000,
+              "first": 107500
+            }
+          },
+          {
+            "from": "asia-2",
+            "to": "oceania",
+            "symmetric": true,
+            "distance": null,
+            "prices": {
+              "economy": 25000,
+              "premium": 39000,
+              "business": 62000,
+              "first": 95000
+            }
+          },
+          {
+            "from": "hawaii",
+            "to": "oceania",
+            "symmetric": true,
+            "distance": null,
+            "prices": {
+              "economy": 25000,
+              "premium": 42000,
+              "business": 65000,
+              "first": 90000
+            }
+          },
+          {
+            "from": "north-america",
+            "to": "oceania",
+            "symmetric": true,
+            "distance": null,
+            "prices": {
+              "economy": 30000,
+              "premium": 44000,
+              "business": 68500,
+              "first": 105000
+            }
+          },
+          {
+            "from": "europe-russia-2",
+            "to": "oceania",
+            "symmetric": true,
+            "distance": null,
+            "prices": {
+              "economy": 32500,
+              "premium": 47500,
+              "business": 80500,
+              "first": 112500
+            }
+          }
+        ]
+      },
+      {
+        "carriers": "own",
+        "trip": "one-way",
+        "season": "regular",
+        "rows": [
+          {
+            "from": "japan",
+            "to": "south-korea-russia-1",
+            "symmetric": true,
+            "distance": null,
+            "prices": {
+              "economy": 7500,
+              "premium": "none",
+              "business": 20500,
+              "first": "none"
+            }
+          },
+          {
+            "from": "japan",
+            "to": "asia-1",
+            "symmetric": true,
+            "distance": null,
+            "prices": {
+              "economy": 10000,
+              "premium": 16500,
+              "business": 26500,
+              "first": "none"
+            }
+          },
+          {
+            "from": "japan",
+            "to": "asia-2",
+            "symmetric": true,
+            "distance": null,
+            "prices": {
+              "economy": 17500,
+              "premium": 25500,
+              "business": 42500,
+              "first": 60000
+            }
+          },
+          {
+            "from": "japan",
+            "to": "hawaii",
+            "symmetric": true,
+            "distance": null,
+            "prices": {
+              "economy": 20000,
+              "premium": 29000,
+              "business": 42500,
+              "first": 70000
+            }
+          },
+          {
+            "from": "japan",
+            "to": "north-america",
+            "symmetric": true,
+            "distance": null,
+            "prices": {
+              "economy": 25000,
+              "premium": 36000,
+              "business": 52500,
+              "first": 85000
+            }
+          },
+          {
+            "from": "japan",
+            "to": "europe-russia-2",
+            "symmetric": true,
+            "distance": null,
+            "prices": {
+              "economy": 27500,
+              "premium": 38500,
+              "business": 57500,
+              "first": 95000
+            }
+          },
+          {
+            "from": "japan",
+            "to": "oceania",
+            "symmetric": true,
+            "distance": null,
+            "prices": {
+              "economy": 22500,
+              "premium": 31000,
+              "business": 45000,
+              "first": "none"
+            }
+          },
+          {
+            "from": "south-korea-russia-1",
+            "to": "asia-1",
+            "symmetric": true,
+            "distance": null,
+            "prices": {
+              "economy": 15000,
+              "premium": 21000,
+              "business": 33500,
+              "first": "none"
+            }
+          },
+          {
+            "from": "south-korea-russia-1",
+            "to": "asia-2",
+            "symmetric": true,
+            "distance": null,
+            "prices": {
+              "economy": 22500,
+              "premium": 30000,
+              "business": 49500,
+              "first": 75000
+            }
+          },
+          {
+            "from": "south-korea-russia-1",
+            "to": "hawaii",
+            "symmetric": true,
+            "distance": null,
+            "prices": {
+              "economy": 25000,
+              "premium": 35000,
+              "business": 53500,
+              "first": 94500
+            }
+          },
+          {
+            "from": "south-korea-russia-1",
+            "to": "north-america",
+            "symmetric": true,
+            "distance": null,
+            "prices": {
+              "economy": 27500,
+              "premium": 38000,
+              "business": 57000,
+              "first": 92500
+            }
+          },
+          {
+            "from": "south-korea-russia-1",
+            "to": "europe-russia-2",
+            "symmetric": true,
+            "distance": null,
+            "prices": {
+              "economy": 30000,
+              "premium": 40500,
+              "business": 61500,
+              "first": 102500
+            }
+          },
+          {
+            "from": "south-korea-russia-1",
+            "to": "oceania",
+            "symmetric": true,
+            "distance": null,
+            "prices": {
+              "economy": 25000,
+              "premium": 36000,
+              "business": 50500,
+              "first": "none"
+            }
+          },
+          {
+            "from": "asia-1",
+            "to": "asia-2",
+            "symmetric": true,
+            "distance": null,
+            "prices": {
+              "economy": 22500,
+              "premium": 30000,
+              "business": 49500,
+              "first": 75000
+            }
+          },
+          {
+            "from": "asia-1",
+            "to": "hawaii",
+            "symmetric": true,
+            "distance": null,
+            "prices": {
+              "economy": 25000,
+              "premium": 35000,
+              "business": 53500,
+              "first": 94500
+            }
+          },
+          {
+            "from": "asia-1",
+            "to": "north-america",
+            "symmetric": true,
+            "distance": null,
+            "prices": {
+              "economy": 27500,
+              "premium": 38000,
+              "business": 57000,
+              "first": 92500
+            }
+          },
+          {
+            "from": "asia-1",
+            "to": "europe-russia-2",
+            "symmetric": true,
+            "distance": null,
+            "prices": {
+              "economy": 30000,
+              "premium": 40500,
+              "business": 61500,
+              "first": 102500
+            }
+          },
+          {
+            "from": "asia-1",
+            "to": "oceania",
+            "symmetric": true,
+            "distance": null,
+            "prices": {
+              "economy": 25000,
+              "premium": 36000,
+              "business": 50500,
+              "first": "none"
+            }
+          },
+          {
+            "from": "asia-2",
+            "to": "hawaii",
+            "symmetric": true,
+            "distance": null,
+            "prices": {
+              "economy": 30000,
+              "premium": 42500,
+              "business": 68000,
+              "first": 114000
+            }
+          },
+          {
+            "from": "asia-2",
+            "to": "north-america",
+            "symmetric": true,
+            "distance": null,
+            "prices": {
+              "economy": 32500,
+              "premium": 47000,
+              "business": 71500,
+              "first": 111000
+            }
+          },
+          {
+            "from": "asia-2",
+            "to": "europe-russia-2",
+            "symmetric": true,
+            "distance": null,
+            "prices": {
+              "economy": 35000,
+              "premium": 49000,
+              "business": 76000,
+              "first": 121000
+            }
+          },
+          {
+            "from": "asia-2",
+            "to": "oceania",
+            "symmetric": true,
+            "distance": null,
+            "prices": {
+              "economy": 30000,
+              "premium": 44000,
+              "business": 66500,
+              "first": 97500
+            }
+          },
+          {
+            "from": "hawaii",
+            "to": "oceania",
+            "symmetric": true,
+            "distance": null,
+            "prices": {
+              "economy": 30000,
+              "premium": 47000,
+              "business": 70000,
+              "first": 109500
+            }
+          },
+          {
+            "from": "north-america",
+            "to": "oceania",
+            "symmetric": true,
+            "distance": null,
+            "prices": {
+              "economy": 35000,
+              "premium": 49000,
+              "business": 76500,
+              "first": 115000
+            }
+          },
+          {
+            "from": "europe-russia-2",
+            "to": "oceania",
+            "symmetric": true,
+            "distance": null,
+            "prices": {
+              "economy": 37500,
+              "premium": 52500,
+              "business": 82000,
+              "first": 125000
+            }
+          }
+        ]
+      },
+      {
+        "carriers": "own",
+        "trip": "one-way",
+        "season": "high",
+        "rows": [
+          {
+            "from": "japan",
+            "to": "south-korea-russia-1",
+            "symmetric": true,
+            "distance": null,
+            "prices": {
+              "economy": 12000,
+              "premium": "none",
+              "business": 25000,
+              "first": "none"
+            }
+          },
+          {
+            "from": "japan",
+            "to": "asia-1",
+            "symmetric": true,
+            "distance": null,
+            "prices": {
+              "economy": 15000,
+              "premium": 23500,
+              "business": 32500,
+              "first": "none"
+            }
+          },
+          {
+            "from": "japan",
+            "to": "asia-2",
+            "symmetric": true,
+            "distance": null,
+            "prices": {
+              "economy": 25000,
+              "premium": 35500,
+              "business": 47500,
+              "first": 85500
+            }
+          },
+          {
+            "from": "japan",
+            "to": "hawaii",
+            "symmetric": true,
+            "distance": null,
+            "prices": {
+              "economy": 32500,
+              "premium": 44000,
+              "business": 67500,
+              "first": 120000
+            }
+          },
+          {
+            "from": "japan",
+            "to": "north-america",
+            "symmetric": true,
+            "distance": null,
+            "prices": {
+              "economy": 36000,
+              "premium": 50500,
+              "business": 82500,
+              "first": 150000
+            }
+          },
+          {
+            "from": "japan",
+            "to": "europe-russia-2",
+            "symmetric": true,
+            "distance": null,
+            "prices": {
+              "economy": 39000,
+              "premium": 53500,
+              "business": 90000,
+              "first": 165000
+            }
+          },
+          {
+            "from": "japan",
+            "to": "oceania",
+            "symmetric": true,
+            "distance": null,
+            "prices": {
+              "economy": 32500,
+              "premium": 44000,
+              "business": 67500,
+              "first": "none"
+            }
+          },
+          {
+            "from": "south-korea-russia-1",
+            "to": "asia-1",
+            "symmetric": true,
+            "distance": null,
+            "prices": {
+              "economy": 22000,
+              "premium": 28000,
+              "business": 40500,
+              "first": "none"
+            }
+          },
+          {
+            "from": "south-korea-russia-1",
+            "to": "asia-2",
+            "symmetric": true,
+            "distance": null,
+            "prices": {
+              "economy": 32000,
+              "premium": 40000,
+              "business": 55500,
+              "first": 100500
+            }
+          },
+          {
+            "from": "south-korea-russia-1",
+            "to": "hawaii",
+            "symmetric": true,
+            "distance": null,
+            "prices": {
+              "economy": 40500,
+              "premium": 51000,
+              "business": 80500,
+              "first": 138000
+            }
+          },
+          {
+            "from": "south-korea-russia-1",
+            "to": "north-america",
+            "symmetric": true,
+            "distance": null,
+            "prices": {
+              "economy": 39500,
+              "premium": 52500,
+              "business": 86500,
+              "first": 157500
+            }
+          },
+          {
+            "from": "south-korea-russia-1",
+            "to": "europe-russia-2",
+            "symmetric": true,
+            "distance": null,
+            "prices": {
+              "economy": 42500,
+              "premium": 55500,
+              "business": 94000,
+              "first": 172500
+            }
+          },
+          {
+            "from": "south-korea-russia-1",
+            "to": "oceania",
+            "symmetric": true,
+            "distance": null,
+            "prices": {
+              "economy": 36000,
+              "premium": 49000,
+              "business": 74000,
+              "first": "none"
+            }
+          },
+          {
+            "from": "asia-1",
+            "to": "asia-2",
+            "symmetric": true,
+            "distance": null,
+            "prices": {
+              "economy": 32000,
+              "premium": 40000,
+              "business": 55500,
+              "first": 100500
+            }
+          },
+          {
+            "from": "asia-1",
+            "to": "hawaii",
+            "symmetric": true,
+            "distance": null,
+            "prices": {
+              "economy": 40500,
+              "premium": 51000,
+              "business": 80500,
+              "first": 138000
+            }
+          },
+          {
+            "from": "asia-1",
+            "to": "north-america",
+            "symmetric": true,
+            "distance": null,
+            "prices": {
+              "economy": 39500,
+              "premium": 52500,
+              "business": 86500,
+              "first": 157500
+            }
+          },
+          {
+            "from": "asia-1",
+            "to": "europe-russia-2",
+            "symmetric": true,
+            "distance": null,
+            "prices": {
+              "economy": 42500,
+              "premium": 55500,
+              "business": 94000,
+              "first": 172500
+            }
+          },
+          {
+            "from": "asia-1",
+            "to": "oceania",
+            "symmetric": true,
+            "distance": null,
+            "prices": {
+              "economy": 36000,
+              "premium": 49000,
+              "business": 74000,
+              "first": "none"
+            }
+          },
+          {
+            "from": "asia-2",
+            "to": "hawaii",
+            "symmetric": true,
+            "distance": null,
+            "prices": {
+              "economy": 47000,
+              "premium": 63500,
+              "business": 95500,
+              "first": 169500
+            }
+          },
+          {
+            "from": "asia-2",
+            "to": "north-america",
+            "symmetric": true,
+            "distance": null,
+            "prices": {
+              "economy": 46000,
+              "premium": 65000,
+              "business": 102000,
+              "first": 184000
+            }
+          },
+          {
+            "from": "asia-2",
+            "to": "europe-russia-2",
+            "symmetric": true,
+            "distance": null,
+            "prices": {
+              "economy": 49000,
+              "premium": 67500,
+              "business": 109000,
+              "first": 199000
+            }
+          },
+          {
+            "from": "asia-2",
+            "to": "oceania",
+            "symmetric": true,
+            "distance": null,
+            "prices": {
+              "economy": 42500,
+              "premium": 61500,
+              "business": 90500,
+              "first": 126000
+            }
+          },
+          {
+            "from": "hawaii",
+            "to": "oceania",
+            "symmetric": true,
+            "distance": null,
+            "prices": {
+              "economy": 44000,
+              "premium": 67500,
+              "business": 107500,
+              "first": 137500
+            }
+          },
+          {
+            "from": "north-america",
+            "to": "oceania",
+            "symmetric": true,
+            "distance": null,
+            "prices": {
+              "economy": 49000,
+              "premium": 68000,
+              "business": 108000,
+              "first": 180000
+            }
+          },
+          {
+            "from": "europe-russia-2",
+            "to": "oceania",
+            "symmetric": true,
+            "distance": null,
+            "prices": {
+              "economy": 52000,
+              "premium": 72000,
+              "business": 125000,
+              "first": 195000
+            }
+          }
+        ]
+      }
+    ],
+    "distance_basis": "trip",
+    "seasons": {
+      "high": [
+        {
+          "start": "2026-01-01",
+          "end": "2026-01-03"
+        },
+        {
+          "start": "2026-01-01",
+          "end": "2026-01-04"
+        },
+        {
+          "start": "2026-04-28",
+          "end": "2026-05-09"
+        },
+        {
+          "start": "2026-04-29",
+          "end": "2026-05-09"
+        },
+        {
+          "start": "2026-04-29",
+          "end": "2026-05-10"
+        },
+        {
+          "start": "2026-07-16",
+          "end": "2026-08-23"
+        },
+        {
+          "start": "2026-07-18",
+          "end": "2026-08-23"
+        },
+        {
+          "start": "2026-12-19",
+          "end": "2026-12-31"
+        },
+        {
+          "start": "2026-12-21",
+          "end": "2026-12-31"
+        },
+        {
+          "start": "2027-01-01",
+          "end": "2027-01-03"
+        },
+        {
+          "start": "2027-01-01",
+          "end": "2027-01-04"
+        },
+        {
+          "start": "2027-02-04",
+          "end": "2027-02-06"
+        },
+        {
+          "start": "2027-04-29",
+          "end": "2027-05-09"
+        },
+        {
+          "start": "2027-07-16",
+          "end": "2027-08-22"
+        },
+        {
+          "start": "2027-07-16",
+          "end": "2027-08-23"
+        },
+        {
+          "start": "2027-10-01",
+          "end": "2027-10-07"
+        },
+        {
+          "start": "2027-12-20",
+          "end": "2027-12-31"
+        },
+        {
+          "start": "2028-01-01",
+          "end": "2028-01-03"
+        },
+        {
+          "start": "2028-01-01",
+          "end": "2028-01-04"
+        },
+        {
+          "start": "2028-01-25",
+          "end": "2028-01-31"
+        }
+      ],
+      "low": [
+        {
+          "start": "2026-01-05",
+          "end": "2026-02-13"
+        },
+        {
+          "start": "2026-01-06",
+          "end": "2026-02-28"
+        },
+        {
+          "start": "2026-01-07",
+          "end": "2026-02-28"
+        },
+        {
+          "start": "2026-04-01",
+          "end": "2026-04-27"
+        },
+        {
+          "start": "2026-04-01",
+          "end": "2026-04-28"
+        },
+        {
+          "start": "2026-05-10",
+          "end": "2026-05-31"
+        },
+        {
+          "start": "2026-05-11",
+          "end": "2026-06-30"
+        },
+        {
+          "start": "2026-07-01",
+          "end": "2026-07-15"
+        },
+        {
+          "start": "2027-01-05",
+          "end": "2027-02-03"
+        },
+        {
+          "start": "2027-01-06",
+          "end": "2027-02-28"
+        },
+        {
+          "start": "2027-04-01",
+          "end": "2027-04-28"
+        },
+        {
+          "start": "2027-04-12",
+          "end": "2027-04-28"
+        },
+        {
+          "start": "2027-05-10",
+          "end": "2027-05-31"
+        },
+        {
+          "start": "2027-05-10",
+          "end": "2027-06-30"
+        },
+        {
+          "start": "2027-12-01",
+          "end": "2027-12-19"
+        },
+        {
+          "start": "2028-01-05",
+          "end": "2028-01-24"
+        },
+        {
+          "start": "2028-01-06",
+          "end": "2028-02-29"
+        }
+      ],
+      "regular": [
+        {
+          "start": "2026-01-04",
+          "end": "2026-01-05"
+        },
+        {
+          "start": "2026-01-04",
+          "end": "2026-01-06"
+        },
+        {
+          "start": "2026-02-14",
+          "end": "2026-03-31"
+        },
+        {
+          "start": "2026-03-01",
+          "end": "2026-03-31"
+        },
+        {
+          "start": "2026-05-10",
+          "end": "2026-07-15"
+        },
+        {
+          "start": "2026-06-01",
+          "end": "2026-06-30"
+        },
+        {
+          "start": "2026-07-01",
+          "end": "2026-07-17"
+        },
+        {
+          "start": "2026-08-24",
+          "end": "2026-12-18"
+        },
+        {
+          "start": "2026-08-24",
+          "end": "2026-12-20"
+        },
+        {
+          "start": "2027-01-04",
+          "end": "2027-01-05"
+        },
+        {
+          "start": "2027-02-07",
+          "end": "2027-03-31"
+        },
+        {
+          "start": "2027-03-01",
+          "end": "2027-03-31"
+        },
+        {
+          "start": "2027-03-01",
+          "end": "2027-04-28"
+        },
+        {
+          "start": "2027-04-01",
+          "end": "2027-04-11"
+        },
+        {
+          "start": "2027-05-10",
+          "end": "2027-07-15"
+        },
+        {
+          "start": "2027-06-01",
+          "end": "2027-07-15"
+        },
+        {
+          "start": "2027-07-01",
+          "end": "2027-07-15"
+        },
+        {
+          "start": "2027-08-23",
+          "end": "2027-12-19"
+        },
+        {
+          "start": "2027-08-24",
+          "end": "2027-09-30"
+        },
+        {
+          "start": "2027-10-08",
+          "end": "2027-11-30"
+        },
+        {
+          "start": "2028-01-04",
+          "end": "2028-01-05"
+        },
+        {
+          "start": "2028-02-01",
+          "end": "2028-03-31"
+        },
+        {
+          "start": "2028-03-01",
+          "end": "2028-03-31"
+        }
+      ]
+    },
+    "surcharges": {
+      "default": null,
+      "by_carrier": {}
+    },
+    "dynamic": null,
+    "notes": {
+      "stopovers": null,
+      "open_jaw": "Combining multiple flight awards into an itinerary via Japan with departure and destination in the same zone is permitted.",
+      "mixed_cabin": null
+    }
+  }
+}

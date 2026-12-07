@@ -1,0 +1,427 @@
+{
+  "program": "global/programs/aeroplan",
+  "programName": "Aeroplan",
+  "kind": "award-chart",
+  "pages": [
+    {
+      "url": "https://aaronmileseng.com/en/aeroplan-guide-en/",
+      "kind": "blog",
+      "render": false,
+      "text_file": "aeroplan.page-0.txt"
+    },
+    {
+      "url": "https://princeoftravel.com/news/aeroplan-flight-reward-chart-june-2026/",
+      "kind": "blog",
+      "render": false,
+      "text_file": "aeroplan.page-1.txt"
+    }
+  ],
+  "read_on": "2026-12-08",
+  "expected": {
+    "program": "global/programs/aeroplan",
+    "pricing": "chart",
+    "one_way": "allowed",
+    "zones": {
+      "atlantic": {
+        "countries": [
+          "IN",
+          "QA"
+        ],
+        "regions": [],
+        "regions_exclude": [],
+        "airports_include": [],
+        "airports_exclude": []
+      },
+      "north-america": {
+        "countries": [
+          "CA",
+          "MX",
+          "US"
+        ],
+        "regions": [],
+        "regions_exclude": [
+          "US-HI"
+        ],
+        "airports_include": [],
+        "airports_exclude": []
+      },
+      "pacific": {
+        "countries": [
+          "AU",
+          "CN",
+          "HK",
+          "JP",
+          "KR",
+          "NZ",
+          "SG",
+          "TH",
+          "TW"
+        ],
+        "regions": [
+          "US-HI"
+        ],
+        "regions_exclude": [],
+        "airports_include": [],
+        "airports_exclude": []
+      },
+      "south-america": {
+        "countries": [],
+        "regions": [],
+        "regions_exclude": [],
+        "airports_include": [],
+        "airports_exclude": []
+      }
+    },
+    "tables": [
+      {
+        "carriers": "partners",
+        "trip": "one-way",
+        "season": null,
+        "rows": [
+          {
+            "from": "north-america",
+            "to": "pacific",
+            "symmetric": true,
+            "distance": {
+              "min": 0,
+              "max": 5001
+            },
+            "prices": {
+              "economy": 32500,
+              "premium": null,
+              "business": 55000,
+              "first": 90000
+            }
+          },
+          {
+            "from": "north-america",
+            "to": "pacific",
+            "symmetric": true,
+            "distance": {
+              "min": 5001,
+              "max": 7501
+            },
+            "prices": {
+              "economy": 50000,
+              "premium": null,
+              "business": 85000,
+              "first": 120000
+            }
+          },
+          {
+            "from": "north-america",
+            "to": "pacific",
+            "symmetric": true,
+            "distance": {
+              "min": 7501,
+              "max": 11001
+            },
+            "prices": {
+              "economy": 65000,
+              "premium": null,
+              "business": 102500,
+              "first": 140000
+            }
+          },
+          {
+            "from": "north-america",
+            "to": "pacific",
+            "symmetric": true,
+            "distance": {
+              "min": 11001,
+              "max": null
+            },
+            "prices": {
+              "economy": 70000,
+              "premium": null,
+              "business": 115000,
+              "first": 150000
+            }
+          },
+          {
+            "from": "pacific",
+            "to": "pacific",
+            "symmetric": true,
+            "distance": {
+              "min": 0,
+              "max": 1001
+            },
+            "prices": {
+              "economy": 8000,
+              "premium": null,
+              "business": 20000,
+              "first": 25000
+            }
+          },
+          {
+            "from": "pacific",
+            "to": "pacific",
+            "symmetric": true,
+            "distance": {
+              "min": 1001,
+              "max": 2001
+            },
+            "prices": {
+              "economy": 15000,
+              "premium": null,
+              "business": 30000,
+              "first": 50000
+            }
+          },
+          {
+            "from": "pacific",
+            "to": "pacific",
+            "symmetric": true,
+            "distance": {
+              "min": 2001,
+              "max": 5001
+            },
+            "prices": {
+              "economy": 30000,
+              "premium": null,
+              "business": 52500,
+              "first": 60000
+            }
+          },
+          {
+            "from": "pacific",
+            "to": "pacific",
+            "symmetric": true,
+            "distance": {
+              "min": 5001,
+              "max": 7001
+            },
+            "prices": {
+              "economy": 35000,
+              "premium": null,
+              "business": 72500,
+              "first": 80000
+            }
+          },
+          {
+            "from": "pacific",
+            "to": "pacific",
+            "symmetric": true,
+            "distance": {
+              "min": 7001,
+              "max": null
+            },
+            "prices": {
+              "economy": 50000,
+              "premium": null,
+              "business": 85000,
+              "first": 130000
+            }
+          },
+          {
+            "from": "north-america",
+            "to": "atlantic",
+            "symmetric": true,
+            "distance": {
+              "min": 0,
+              "max": 4001
+            },
+            "prices": {
+              "economy": 32500,
+              "premium": null,
+              "business": 60000,
+              "first": 90000
+            }
+          },
+          {
+            "from": "north-america",
+            "to": "atlantic",
+            "symmetric": true,
+            "distance": {
+              "min": 4001,
+              "max": 6001
+            },
+            "prices": {
+              "economy": 42500,
+              "premium": null,
+              "business": 75000,
+              "first": 120000
+            }
+          },
+          {
+            "from": "north-america",
+            "to": "atlantic",
+            "symmetric": true,
+            "distance": {
+              "min": 6001,
+              "max": 8001
+            },
+            "prices": {
+              "economy": 60000,
+              "premium": null,
+              "business": 90000,
+              "first": 150000
+            }
+          },
+          {
+            "from": "north-america",
+            "to": "atlantic",
+            "symmetric": true,
+            "distance": {
+              "min": 8001,
+              "max": null
+            },
+            "prices": {
+              "economy": 75000,
+              "premium": null,
+              "business": 110000,
+              "first": 165000
+            }
+          },
+          {
+            "from": "atlantic",
+            "to": "atlantic",
+            "symmetric": true,
+            "distance": {
+              "min": 0,
+              "max": 1001
+            },
+            "prices": {
+              "economy": 7500,
+              "premium": null,
+              "business": 12500,
+              "first": 25000
+            }
+          },
+          {
+            "from": "atlantic",
+            "to": "atlantic",
+            "symmetric": true,
+            "distance": {
+              "min": 1001,
+              "max": 2001
+            },
+            "prices": {
+              "economy": 15000,
+              "premium": null,
+              "business": 22500,
+              "first": 40000
+            }
+          },
+          {
+            "from": "atlantic",
+            "to": "atlantic",
+            "symmetric": true,
+            "distance": {
+              "min": 2001,
+              "max": 4001
+            },
+            "prices": {
+              "economy": 30000,
+              "premium": null,
+              "business": 40000,
+              "first": 75000
+            }
+          },
+          {
+            "from": "atlantic",
+            "to": "atlantic",
+            "symmetric": true,
+            "distance": {
+              "min": 4001,
+              "max": 6001
+            },
+            "prices": {
+              "economy": 42500,
+              "premium": null,
+              "business": 70000,
+              "first": 100000
+            }
+          },
+          {
+            "from": "atlantic",
+            "to": "atlantic",
+            "symmetric": true,
+            "distance": {
+              "min": 6001,
+              "max": null
+            },
+            "prices": {
+              "economy": 50000,
+              "premium": null,
+              "business": 95000,
+              "first": 130000
+            }
+          },
+          {
+            "from": "pacific",
+            "to": "atlantic",
+            "symmetric": true,
+            "distance": {
+              "min": 0,
+              "max": 2501
+            },
+            "prices": {
+              "economy": 25000,
+              "premium": null,
+              "business": 47500,
+              "first": 55000
+            }
+          },
+          {
+            "from": "pacific",
+            "to": "atlantic",
+            "symmetric": true,
+            "distance": {
+              "min": 2501,
+              "max": 5001
+            },
+            "prices": {
+              "economy": 40000,
+              "premium": null,
+              "business": 75000,
+              "first": 95000
+            }
+          },
+          {
+            "from": "pacific",
+            "to": "atlantic",
+            "symmetric": true,
+            "distance": {
+              "min": 5001,
+              "max": 7001
+            },
+            "prices": {
+              "economy": 60000,
+              "premium": null,
+              "business": 92500,
+              "first": 120000
+            }
+          },
+          {
+            "from": "pacific",
+            "to": "atlantic",
+            "symmetric": true,
+            "distance": {
+              "min": 7001,
+              "max": null
+            },
+            "prices": {
+              "economy": 75000,
+              "premium": null,
+              "business": 130000,
+              "first": 150000
+            }
+          }
+        ]
+      }
+    ],
+    "distance_basis": "trip",
+    "seasons": null,
+    "surcharges": {
+      "default": null,
+      "by_carrier": {}
+    },
+    "dynamic": null,
+    "notes": {
+      "stopovers": "One stopover can be added to a one-way award for 5,000 points.",
+      "open_jaw": null,
+      "mixed_cabin": null
+    }
+  }
+}

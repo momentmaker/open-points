@@ -1,1 +1,37 @@
-{}
+{
+  "global/programs/aeroplan": {
+    "name": "Aeroplan",
+    "pages": [
+      {
+        "url": "https://aaronmileseng.com/en/aeroplan-guide-en/",
+        "kind": "blog",
+        "render": false
+      },
+      {
+        "url": "https://princeoftravel.com/news/aeroplan-flight-reward-chart-june-2026/",
+        "kind": "blog",
+        "render": false
+      }
+    ]
+  },
+  "global/programs/ana-mileage-club": {
+    "name": "ANA Mileage Club",
+    "pages": [
+      {
+        "url": "https://www.ana.co.jp/en/jp/guide/amc/award/international/terms/",
+        "kind": "official-page",
+        "render": false
+      }
+    ]
+  },
+  "global/programs/world-of-hyatt": {
+    "name": "World of Hyatt",
+    "pages": [
+      {
+        "url": "https://thepointsguy.com/loyalty-programs/ultimate-guide-world-of-hyatt",
+        "kind": "blog",
+        "render": false
+      }
+    ]
+  }
+}
