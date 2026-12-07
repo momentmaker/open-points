@@ -369,6 +369,64 @@
           "url": "https://www.pointscrowd.com/blog/changes-to-the-united-mileageplus-program-starting-april-2-2026/"
         }
       ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "auto_top_category": false,
+            "cap": null,
+            "cap_group": null,
+            "category": "flights",
+            "channel": "direct",
+            "label": "10x total miles on eligible United flights",
+            "min_transaction": null,
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 10,
+            "rotating": false,
+            "rounding": null
+          },
+          "op": "set",
+          "path": "/earn/flights",
+          "to": {
+            "auto_top_category": false,
+            "cap": null,
+            "cap_group": null,
+            "category": "flights",
+            "channel": "direct",
+            "label": "4 miles total for each $1 spent on airline tickets purchased from United",
+            "min_transaction": null,
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 4,
+            "rotating": false,
+            "rounding": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2026-12-07",
+        "not_before": "2026-04-02"
+      },
+      "key": "2026-12-earn-flights",
+      "note": "Seen by the watcher's first check on 2026-12-07; our data's last recorded date before that was 2026-04-02.",
+      "sources": [
+        {
+          "accessed": "2026-12-07",
+          "archive_url": null,
+          "kind": "official-page",
+          "quote": "You'll earn 4 miles total for each $1 spent (3 additional miles on top of the 1 mile per $1 earned on each purchase) on airline tickets purchased from United",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/travel-credit-cards/united/united-quest"
+        }
+      ]
     }
   ],
   "initial": {
