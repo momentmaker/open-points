@@ -1,7 +1,9 @@
 import { z } from "zod";
 import { CABINS, type AwardChartState, type CarrierSet, type HotelChartState, type Prices, type Row, type Table } from "../../src/awards.js";
+import { isValidFullDate } from "../../src/dates.js";
 import { inZone, type Airport } from "../../src/geo.js";
 import type { StructuredAsk } from "./ask.js";
+import type { UnfoundPrice } from "./check.js";
 
 export interface ChartPage {
   url: string;
@@ -150,13 +152,13 @@ function mergeTables(tables: Table[], dropped: string[]): Table[] {
 
 const rowKey = (row: Row): string => JSON.stringify([row.from, row.to, row.distance]);
 
-function fillNoneFromSiblings(tables: Table[], dropped: string[]): void {
+function fillNoneFromSiblings(tables: Table[], checkedNulls: Map<Row, Set<string>>, dropped: string[]): void {
   for (const table of tables) {
     const siblings = tables.filter((o) => o !== table && JSON.stringify([o.carriers, o.season]) === JSON.stringify([table.carriers, table.season]));
     for (const row of table.rows) {
       const key = rowKey(canonicalRow(row));
       for (const cabin of CABINS) {
-        if (row.prices[cabin] !== null) continue;
+        if (row.prices[cabin] !== null || checkedNulls.get(row)?.has(cabin)) continue;
         const marked = siblings.some((o) => o.rows.some((other) => rowKey(canonicalRow(other)) === key && other.prices[cabin] === "none"));
         if (!marked) continue;
         row.prices[cabin] = "none";
@@ -180,14 +182,16 @@ const tableSortKey = (t: Table): string => JSON.stringify([t.carriers, t.trip, t
 const nextDay = (date: string): string => new Date(Date.parse(`${date}T00:00:00Z`) + 86_400_000).toISOString().slice(0, 10);
 
 function coalesceRanges(ranges: { start: string; end: string }[]): { start: string; end: string }[] {
-  const sorted = [...ranges].sort((a, b) => compareNullsFirst(a.start, b.start) || compareNullsFirst(a.end, b.end));
+  const isValid = (r: { start: string; end: string }): boolean => isValidFullDate(r.start) && isValidFullDate(r.end) && r.start <= r.end;
+  const invalid = ranges.filter((r) => !isValid(r));
+  const sorted = ranges.filter(isValid).sort((a, b) => compareNullsFirst(a.start, b.start) || compareNullsFirst(a.end, b.end));
   const out: { start: string; end: string }[] = [];
   for (const range of sorted) {
     const last = out[out.length - 1];
     if (last && range.start <= nextDay(last.end)) last.end = range.end > last.end ? range.end : last.end;
     else out.push({ ...range });
   }
-  return out;
+  return [...out, ...invalid.map((r) => ({ ...r }))];
 }
 
 export function canonicalAwardState(state: AwardChartState): AwardChartState {
@@ -218,7 +222,7 @@ function tidyAirportsInclude(slug: string, zone: ZoneLists, airports: Map<string
   });
 }
 
-export function toAwardState(x: AwardExtraction, program: string, knownCarriers: Set<string>, airports?: Map<string, Airport>): { state: AwardChartState; dropped: string[] } {
+export function toAwardState(x: AwardExtraction, program: string, knownCarriers: Set<string>, airports?: Map<string, Airport>, unfound: UnfoundPrice[] = []): { state: AwardChartState; dropped: string[] } {
   const dropped: string[] = [];
   const isChart = x.pricing === "chart";
   const zoneMap = new Map<string, NonNullable<AwardChartState["zones"]>[string]>();
@@ -230,7 +234,7 @@ export function toAwardState(x: AwardExtraction, program: string, knownCarriers:
       dropped.push(`zone "${z.slug}" dropped: its slug "${key}" repeats an earlier zone`);
     } else {
       const zone = { countries: upperSorted(z.countries), regions: upperSorted(z.regions), regions_exclude: upperSorted(z.regions_exclude), airports_include: upperSorted(z.airports_include), airports_exclude: upperSorted(z.airports_exclude) };
-      if (airports) zone.airports_include = tidyAirportsInclude(key, zone, airports, dropped);
+      if (airports && airports.size > 0) zone.airports_include = tidyAirportsInclude(key, zone, airports, dropped);
       zoneMap.set(key, zone);
     }
   }
@@ -242,12 +246,17 @@ export function toAwardState(x: AwardExtraction, program: string, knownCarriers:
       dropped.push(`season "${s.slug}" dropped: its name has no letters or digits`);
       continue;
     }
+    if (!isValidFullDate(s.start) || !isValidFullDate(s.end) || s.start > s.end) {
+      dropped.push(`season "${key}" range ${s.start} to ${s.end} dropped: not a valid date range`);
+      continue;
+    }
     seasonMap.set(key, [...(seasonMap.get(key) ?? []), { start: s.start, end: s.end }]);
   }
   const seasons = seasonMap.size > 0 ? Object.fromEntries([...seasonMap].sort(([a], [b]) => a.localeCompare(b))) : null;
 
   const tables: Table[] = [];
-  for (const t of isChart ? x.tables : []) {
+  const checkedNulls = new Map<Row, Set<string>>();
+  for (const [tableIndex, t] of (isChart ? x.tables : []).entries()) {
     if (t.rows.length === 0) {
       dropped.push(`a ${t.carriers} ${t.trip} table with no rows dropped`);
       continue;
@@ -273,18 +282,24 @@ export function toAwardState(x: AwardExtraction, program: string, knownCarriers:
       carriers,
       trip: t.trip,
       season,
-      rows: t.rows.map((r) => ({
-        from: r.from === null ? null : slugify(r.from),
-        to: r.to === null ? null : slugify(r.to),
-        symmetric: r.symmetric,
-        distance: r.distance_min === null && r.distance_max === null ? null : { min: r.distance_min ?? 0, max: r.distance_max },
-        prices: r.prices as Prices,
-      })),
+      rows: t.rows.map((r) => {
+        const row: Row = {
+          from: r.from === null ? null : slugify(r.from),
+          to: r.to === null ? null : slugify(r.to),
+          symmetric: r.symmetric,
+          distance: r.distance_min === null && r.distance_max === null ? null : { min: r.distance_min ?? 0, max: r.distance_max },
+          prices: r.prices as Prices,
+        };
+        const where = `tables[${tableIndex}] ${r.from ?? "any"} → ${r.to ?? "any"}`;
+        const nulled = unfound.filter((u) => u.where === where).map((u) => u.cabin);
+        if (nulled.length > 0) checkedNulls.set(row, new Set(nulled));
+        return row;
+      }),
     });
   }
 
   const merged = mergeTables(tables, dropped);
-  fillNoneFromSiblings(merged, dropped);
+  fillNoneFromSiblings(merged, checkedNulls, dropped);
   if (isChart && x.distance_basis === null) dropped.push("distance basis not stated; assumed trip (check: Avios-style charts price each flight)");
 
   const byCarrier: AwardChartState["surcharges"]["by_carrier"] = {};

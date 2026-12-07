@@ -4,6 +4,7 @@ import { createSchemaValidator } from "../../src/schema.js";
 import { AWARD_SYSTEM_PROMPT, canonicalAwardState, canonicalHotelState, chartMessage, slugify, toAwardState, toHotelState, type HotelExtraction } from "./extract.js";
 import type { Airport } from "../../src/geo.js";
 import { airport } from "../../src/test-fixtures.js";
+import { checkAwardPrices } from "./check.js";
 import { extraction, prices } from "./fixtures.js";
 
 const KNOWN = new Set(["global/carriers/lh", "global/carriers/nh"]);
@@ -234,10 +235,10 @@ test("without an airports table, airports_include is left as extracted", () => {
 
 const cabinTables = (oneWayFirst: number | null, roundTripFirst: number | "none") => {
   const x = extraction();
-  const row = (trip: "one-way" | "round-trip", first: number | "none" | null) => ({ ...x.tables[0].rows[0], prices: { economy: 1, premium: null, business: 2, first } });
+  const row = (first: number | "none" | null) => ({ ...x.tables[0].rows[0], prices: { economy: 1, premium: null, business: 2, first } });
   x.tables = [
-    { ...x.tables[0], trip: "one-way", rows: [row("one-way", oneWayFirst)] },
-    { ...x.tables[0], trip: "round-trip", rows: [row("round-trip", roundTripFirst)] },
+    { ...x.tables[0], trip: "one-way", rows: [row(oneWayFirst)] },
+    { ...x.tables[0], trip: "round-trip", rows: [row(roundTripFirst)] },
   ];
   return x;
 };
@@ -250,7 +251,7 @@ test('a cabin missing from the one-way table becomes "none" when the round-trip 
 });
 
 test("a missing cabin stays null when the sibling table gives it a price", () => {
-  const { state } = toAwardState(cabinTables(null, 90000 as never), "global/programs/aeroplan", KNOWN);
+  const { state } = toAwardState(cabinTables(null, 90000), "global/programs/aeroplan", KNOWN);
   assert.equal(state.tables?.find((t) => t.trip === "one-way")?.rows[0].prices.first, null);
 });
 
@@ -264,4 +265,38 @@ test("canonicalAwardState coalesces overlapping and adjacent ranges in a season"
   const apart = canonicalAwardState(ranges([["2026-01-01", "2026-01-03"], ["2026-01-05", "2026-01-06"]]));
   assert.equal(apart.seasons?.peak.length, 2);
   assert.deepEqual(canonicalAwardState(merged), merged);
+});
+
+test("an empty airports map leaves airports_include alone", () => {
+  const { state } = toAwardState(withZone({ airports_include: ["PNH", "KTI"] }), "global/programs/aeroplan", KNOWN, new Map());
+  assert.deepEqual(state.zones?.["north-america"].airports_include, ["KTI", "PNH"]);
+});
+
+test("a cabin the price check nulled is not turned into none by a sibling table", () => {
+  const x = cabinTables(null, "none");
+  const { extraction: checked } = checkAwardPrices(cabinTables(1234, "none"), ["Economy 1 Business 2"]);
+  assert.equal(checked.tables[0].rows[0].prices.first, null);
+  const { state } = toAwardState(checked, "global/programs/aeroplan", KNOWN, undefined, [{ where: "tables[0] North America → Asia 1", cabin: "first", price: 1234, page: 0 }]);
+  assert.equal(state.tables?.find((t) => t.trip === "one-way")?.rows[0].prices.first, null);
+  assert.equal(toAwardState(x, "global/programs/aeroplan", KNOWN).state.tables?.find((t) => t.trip === "one-way")?.rows[0].prices.first, "none");
+});
+
+test("season ranges with malformed or reversed dates are dropped and reported", () => {
+  const x = extraction({ seasons: [
+    { slug: "peak", start: "2027-13-01", end: "2027-13-05" },
+    { slug: "peak", start: "spring", end: "2027-04-01" },
+    { slug: "peak", start: "2027-02-30", end: "2027-03-05" },
+    { slug: "peak", start: "2027-05-02", end: "2027-05-01" },
+    { slug: "peak", start: "2027-03-14", end: "2027-04-06" },
+  ] });
+  const { state, dropped } = toAwardState(x, "global/programs/aeroplan", KNOWN);
+  assert.deepEqual(state.seasons, { peak: [{ start: "2027-03-14", end: "2027-04-06" }] });
+  assert.equal(dropped.filter((d) => d.includes("peak")).length, 4);
+});
+
+test("canonicalAwardState does not throw on an invalid season range", () => {
+  const base = toAwardState(extraction(), "global/programs/aeroplan", KNOWN).state;
+  const bad = { ...base, seasons: { peak: [{ start: "2026-13-01", end: "2026-13-05" }, { start: "2027-03-01", end: "2027-03-05" }, { start: "2027-03-06", end: "2027-03-09" }] } };
+  const out = canonicalAwardState(bad);
+  assert.deepEqual(out.seasons?.peak.filter((r) => r.start === "2027-03-01"), [{ start: "2027-03-01", end: "2027-03-09" }]);
 });
