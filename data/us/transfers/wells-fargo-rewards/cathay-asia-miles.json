@@ -26,7 +26,10 @@
         "to": 1
       },
       "ratio_by_card": null,
-      "requires_any_card": null,
+      "requires_any_card": [
+        "us/cards/wells-fargo/autograph",
+        "us/cards/wells-fargo/autograph-journey"
+      ],
       "status": "active",
       "to": "global/programs/cathay-asia-miles",
       "transfer_time": null
