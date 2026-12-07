@@ -1,5 +1,5 @@
 import { stateOf, type Dataset, type Entity } from "./dataset.js";
-import { toWindow } from "./dates.js";
+import { isValidFullDate, toWindow } from "./dates.js";
 import { airportIndex, distanceMiles, zonesOf, type Airport, type Zone } from "./geo.js";
 import { isVerifiedAsOf, type Source, type Timeline } from "./replay.js";
 import { canBook } from "./routes.js";
@@ -96,6 +96,10 @@ function requireKind(dataset: Dataset, id: string, kind: string, label: string):
   if (dataset.entities.get(id)?.kind !== kind) throw new Error(`Unknown ${label} "${id}"`);
 }
 
+function requireTravelDate(date: string | undefined): void {
+  if (date !== undefined && !isValidFullDate(date)) throw new Error(`Invalid travel date "${date}"; use YYYY-MM-DD`);
+}
+
 function airportsFor(dataset: Dataset, codes: string[]): Airport[] {
   const index = airportIndex(dataset);
   return codes.map((code) => {
@@ -166,6 +170,7 @@ export function awardPrice(dataset: Dataset, request: AwardRequest, opts: { asOf
   const { program, cabin, carrier } = request;
   requireKind(dataset, program, "program", "program");
   requireKind(dataset, carrier, "carrier", "carrier");
+  requireTravelDate(request.date);
   const stops = airportsFor(dataset, [request.from, ...(request.via ?? []), request.to]);
 
   const entity = dataset.entities.get(`global/award-charts/${slugOf(program)}`);
@@ -233,6 +238,7 @@ export function awardPrice(dataset: Dataset, request: AwardRequest, opts: { asOf
 export function awardOptions(dataset: Dataset, request: Omit<AwardRequest, "program">, opts: { asOf?: string } = {}): AwardQuote[] {
   const asOf = opts.asOf ?? today();
   requireKind(dataset, request.carrier, "carrier", "carrier");
+  requireTravelDate(request.date);
   airportsFor(dataset, [request.from, ...(request.via ?? []), request.to]);
   const programs = [...dataset.entities.values()]
     .filter((e) => e.kind === "program" && (stateOf(e, { asOf }) as { type?: string } | null)?.type === "airline")

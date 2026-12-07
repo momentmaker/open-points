@@ -176,3 +176,10 @@ test("awardOptions throws for an unknown carrier or airport", () => {
   assert.throws(() => awardOptions(datasetWith(), { ...request, carrier: "global/carriers/typo" }), /Unknown carrier/);
   assert.throws(() => awardOptions(datasetWith(), { ...request, from: "ZZZ" }), /Unknown airport "ZZZ"/);
 });
+
+test("awardPrice and awardOptions throw for a travel date that is not YYYY-MM-DD", () => {
+  const { program: _drop, ...request } = base;
+  const message = /Invalid travel date "2027-03-15T09:00:00Z"; use YYYY-MM-DD/;
+  assert.throws(() => awardPrice(datasetWith(), { ...base, date: "2027-03-15T09:00:00Z" }, { asOf: "2026-12-07" }), message);
+  assert.throws(() => awardOptions(datasetWith(), { ...request, date: "2027-03-15T09:00:00Z" }, { asOf: "2026-12-07" }), message);
+});
