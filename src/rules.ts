@@ -45,9 +45,7 @@ export function addWindow(date: string, window: Window): string {
   return new Date(Date.UTC(year, month, Math.min(d, last))).toISOString().slice(0, 10);
 }
 
-function subtractWindow(date: string, window: Window): string {
-  return "days" in window ? addWindow(date, { days: -window.days }) : addWindow(date, { months: -window.months });
-}
+const inWindow = (date: string, window: Window, asOf: string): boolean => addWindow(date, window) > asOf;
 
 function cardInfo(dataset: Dataset, id: string, asOf: string) {
   const entity = dataset.entities.get(id);
@@ -78,15 +76,14 @@ const isOpenOn = (a: Account, date: string): boolean => a.entry.opened <= date &
 
 function newAccountLimit(rule: RuleState, accounts: Account[], asOf: string): Outcome {
   const p = rule.params;
-  const since = subtractWindow(asOf, p.window);
-  let unknown = false;
+  let unknownCount = 0;
   const counted = accounts.filter((a) => {
-    if (a.entry.opened <= since || a.entry.opened > asOf) return false;
+    if (a.entry.opened > asOf || !inWindow(a.entry.opened, p.window, asOf)) return false;
     if (p.counts.issuers === "same" && a.issuer !== rule.issuer) return false;
     if (!p.counts.segments.includes(a.segment)) return false;
     if (!p.counts.authorized_user && a.entry.authorized_user) return false;
     if (p.counts.reports_to_personal_credit === true) {
-      if (a.reportsToPersonal === null) { unknown = true; return false; }
+      if (a.reportsToPersonal === null) { unknownCount++; return false; }
       if (!a.reportsToPersonal) return false;
     }
     return true;
@@ -95,22 +92,22 @@ function newAccountLimit(rule: RuleState, accounts: Account[], asOf: string): Ou
     const dates = counted.map((a) => a.entry.opened).sort();
     return { status: "blocked", until: addWindow(dates[counted.length - p.max_existing - 1], p.window) };
   }
-  return unknown && counted.length + 1 > p.max_existing ? { status: "uncertain", until: null } : null;
+  return counted.length + unknownCount > p.max_existing ? { status: "uncertain", until: null } : null;
 }
 
 function holdingLimit(rule: RuleState, accounts: Account[], asOf: string): Outcome {
   const p = rule.params;
-  let unknown = false;
+  let unknownCount = 0;
   const held = accounts.filter((a) => {
     if (a.issuer !== rule.issuer || !isOpenOn(a, asOf) || !p.counts.segments.includes(a.segment)) return false;
     if (p.counts.card_types) {
-      if (a.cardType === null) { unknown = true; return false; }
+      if (a.cardType === null) { unknownCount++; return false; }
       if (!p.counts.card_types.includes(a.cardType)) return false;
     }
     return true;
   });
   if (held.length > p.max_existing) return { status: "blocked", until: null };
-  return unknown && held.length + 1 > p.max_existing ? { status: "uncertain", until: null } : null;
+  return held.length + unknownCount > p.max_existing ? { status: "uncertain", until: null } : null;
 }
 
 function exclusiveHolding(rule: RuleState, accounts: Account[], asOf: string): Outcome {

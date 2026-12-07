@@ -106,3 +106,34 @@ test("unknown card ids fail with the id", () => {
   assert.throws(() => eligibility(world({}), "us/cards/test-bank/nope", [], { asOf: ASOF }), /us\/cards\/test-bank\/nope/);
   assert.throws(() => eligibility(world({}), CARD, [opened("us/cards/x/nope", "2025-01-01")], { asOf: ASOF }), /us\/cards\/x\/nope/);
 });
+
+test("a month-end window lifts on the day `until` reports", () => {
+  const history = ["2024-02-29", "2025-01-01", "2025-06-01", "2026-01-01", "2026-02-01"].map((d) => opened(OTHER, d));
+  const w = world({ "five-24": ruleState() });
+  const dayBefore = eligibility(w, CARD, history, { asOf: "2026-02-27" });
+  assert.deepEqual([dayBefore.approval.status, dayBefore.approval.reasons[0].until], ["blocked", "2026-02-28"]);
+  assert.equal(eligibility(w, CARD, history, { asOf: "2026-02-28" }).approval.status, "likely");
+});
+
+test("several accounts with unknown reporting make a new-account limit uncertain", () => {
+  const unknown = { issuer: "Discover", segment: "business" as const, reports_to_personal_credit: null };
+  const history = [...["2025-06-01", "2026-01-01", "2026-03-01"].map((d) => opened(OTHER, d)), opened(unknown, "2026-04-01"), opened(unknown, "2026-05-01")];
+  assert.equal(eligibility(world({ "five-24": ruleState() }), CARD, history, { asOf: ASOF }).approval.status, "uncertain");
+});
+
+test("holding limit with card types: known types are filtered, unknown types make it uncertain", () => {
+  const rule = ruleState({ type: "holding-limit", params: { max_existing: 1, counts: { segments: ["personal"], card_types: ["charge"] } } });
+  const w = smallWorld();
+  w["us/cards/test-bank/charge-a"] = timeline("card", "us/cards/test-bank/charge-a", cardState({ name: { en: "A" }, card_type: "charge" }));
+  w["us/cards/test-bank/charge-b"] = timeline("card", "us/cards/test-bank/charge-b", cardState({ name: { en: "B" }, card_type: "charge" }));
+  w["us/cards/test-bank/unknown-a"] = timeline("card", "us/cards/test-bank/unknown-a", cardState({ name: { en: "UA" }, card_type: null }));
+  w["us/cards/test-bank/unknown-b"] = timeline("card", "us/cards/test-bank/unknown-b", cardState({ name: { en: "UB" }, card_type: null }));
+  w["us/cards/test-bank/unknown-c"] = timeline("card", "us/cards/test-bank/unknown-c", cardState({ name: { en: "UC" }, card_type: null }));
+  w["us/rules/test-bank/r"] = timeline("rule", "us/rules/test-bank/r", rule);
+  const dataset = loadDataset(writeData(w)).dataset;
+  const id = (s: string) => `us/cards/test-bank/${s}`;
+  const run = (...slugs: string[]) => eligibility(dataset, CARD, slugs.map((s) => opened(id(s), "2020-01-01")), { asOf: ASOF }).approval.status;
+  assert.equal(run("charge-a", CARD.split("/").pop()!), "likely");
+  assert.equal(run("charge-a", "charge-b"), "blocked");
+  assert.equal(run("unknown-a", "unknown-b", "unknown-c"), "uncertain");
+});
