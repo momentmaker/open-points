@@ -1,0 +1,137 @@
+{
+  "$schema": "https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0/schema/v0/card.schema.json",
+  "id": "us/cards/bilt/blue",
+  "events": [],
+  "initial": {
+    "effective": "2026-07-20",
+    "sources": [
+      {
+        "accessed": "2026-12-07",
+        "archive_url": "https://web.archive.org/web/20260720040427/https://www.bilt.com/card/blue",
+        "kind": "official-page",
+        "quote": "The Bilt Blue Card is a $0 annual fee† World Elite Mastercard.",
+        "type": "primary",
+        "url": "https://www.bilt.com/card/blue"
+      },
+      {
+        "accessed": "2026-12-07",
+        "archive_url": "https://web.archive.org/web/20260720040427/https://www.bilt.com/card/blue",
+        "kind": "official-page",
+        "quote": "The Bilt Blue Card has a $0 annual fee with no spending requirement to waive it",
+        "type": "primary",
+        "url": "https://www.bilt.com/card/blue"
+      },
+      {
+        "accessed": "2026-12-07",
+        "archive_url": "https://web.archive.org/web/20260720040427/https://www.bilt.com/card/blue",
+        "kind": "official-page",
+        "quote": "no foreign transaction fees†",
+        "type": "primary",
+        "url": "https://www.bilt.com/card/blue"
+      },
+      {
+        "accessed": "2026-12-07",
+        "archive_url": "https://web.archive.org/web/20260720040427/https://www.bilt.com/card/blue",
+        "kind": "official-page",
+        "quote": "2X on flights through Bilt Travel",
+        "type": "primary",
+        "url": "https://www.bilt.com/card/blue"
+      },
+      {
+        "accessed": "2026-12-07",
+        "archive_url": "https://web.archive.org/web/20260720040427/https://www.bilt.com/card/blue",
+        "kind": "official-page",
+        "quote": "3X on hotels through Bilt Travel",
+        "type": "primary",
+        "url": "https://www.bilt.com/card/blue"
+      },
+      {
+        "accessed": "2026-12-07",
+        "archive_url": "https://web.archive.org/web/20260720040427/https://www.bilt.com/card/blue",
+        "kind": "official-page",
+        "quote": "1X on everything else",
+        "type": "primary",
+        "url": "https://www.bilt.com/card/blue"
+      }
+    ],
+    "state": {
+      "annual_fee": {
+        "amount": 0,
+        "currency": "USD",
+        "first_year_waived": false,
+        "tax_included": null,
+        "waiver_condition": null
+      },
+      "benefits": null,
+      "business": "none",
+      "credits": null,
+      "earn": {
+        "flights-portal": {
+          "auto_top_category": false,
+          "cap": null,
+          "cap_group": null,
+          "category": "flights",
+          "channel": "portal",
+          "label": "2X on flights through Bilt Travel",
+          "min_transaction": null,
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 2,
+          "rotating": false,
+          "rounding": null
+        },
+        "hotels-portal": {
+          "auto_top_category": false,
+          "cap": null,
+          "cap_group": null,
+          "category": "hotels",
+          "channel": "portal",
+          "label": "3X on hotels through Bilt Travel",
+          "min_transaction": null,
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 3,
+          "rotating": false,
+          "rounding": null
+        },
+        "other": {
+          "auto_top_category": false,
+          "cap": null,
+          "cap_group": null,
+          "category": "other",
+          "channel": "any",
+          "label": "1X on everything else",
+          "min_transaction": null,
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 1,
+          "rotating": false,
+          "rounding": null
+        }
+      },
+      "family": "bilt",
+      "fx_fee_bps": 0,
+      "issuer": "us/issuers/column",
+      "links": {
+        "official": "https://www.bilt.com/card/blue",
+        "terms": null
+      },
+      "name": {
+        "en": "Bilt Blue Card"
+      },
+      "network": "mastercard",
+      "offers": null,
+      "predecessor": null,
+      "program": "us/programs/bilt-rewards",
+      "requires_local_credit_history": null,
+      "segment": "personal",
+      "status": "active"
+    }
+  }
+}
