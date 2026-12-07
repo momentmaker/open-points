@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0/schema/v0/rule.state.schema.json",
+  "type": "object",
+  "required": ["issuer", "effect", "applies_to", "type", "params", "summary", "status"],
+  "properties": {
+    "issuer": { "$ref": "common.schema.json#/$defs/id" },
+    "effect": { "enum": ["no-approval", "no-bonus"] },
+    "applies_to": { "$ref": "#/$defs/cardSet" },
+    "type": { "enum": ["new-account-limit", "holding-limit", "bonus-lookback", "exclusive-holding", "discretionary"] },
+    "params": { "type": "object" },
+    "summary": { "$ref": "common.schema.json#/$defs/localizedName" },
+    "status": { "enum": ["active", "ended"] }
+  },
+  "additionalProperties": false,
+  "allOf": [
+    { "if": { "properties": { "type": { "const": "new-account-limit" } } }, "then": { "properties": { "params": { "$ref": "#/$defs/newAccountLimit" } } } },
+    { "if": { "properties": { "type": { "const": "holding-limit" } } }, "then": { "properties": { "params": { "$ref": "#/$defs/holdingLimit" } } } },
+    { "if": { "properties": { "type": { "const": "bonus-lookback" } } }, "then": { "properties": { "params": { "$ref": "#/$defs/bonusLookback" } } } },
+    { "if": { "properties": { "type": { "const": "exclusive-holding" } } }, "then": { "properties": { "params": { "$ref": "#/$defs/exclusiveHolding" } } } },
+    { "if": { "properties": { "type": { "const": "discretionary" } } }, "then": { "properties": { "params": { "type": "object", "maxProperties": 0 } } } }
+  ],
+  "$defs": {
+    "cardList": { "type": "array", "minItems": 1, "items": { "$ref": "common.schema.json#/$defs/id" } },
+    "cardSet": {
+      "oneOf": [
+        { "type": "object", "required": ["issuer"], "properties": { "issuer": { "const": true } }, "additionalProperties": false },
+        { "type": "object", "required": ["family"], "properties": { "family": { "$ref": "common.schema.json#/$defs/slug" } }, "additionalProperties": false },
+        { "type": "object", "required": ["cards"], "properties": { "cards": { "$ref": "#/$defs/cardList" } }, "additionalProperties": false }
+      ]
+    },
+    "window": {
+      "oneOf": [
+        { "type": "object", "required": ["months"], "properties": { "months": { "type": "integer", "minimum": 1 } }, "additionalProperties": false },
+        { "type": "object", "required": ["days"], "properties": { "days": { "type": "integer", "minimum": 1 } }, "additionalProperties": false }
+      ]
+    },
+    "segments": { "type": "array", "minItems": 1, "items": { "enum": ["personal", "business", "corporate"] } },
+    "cardTypes": { "anyOf": [{ "type": "array", "minItems": 1, "items": { "enum": ["credit", "charge"] } }, { "type": "null" }] },
+    "newAccountLimit": {
+      "type": "object",
+      "required": ["max_existing", "window", "counts"],
+      "properties": {
+        "max_existing": { "type": "integer", "minimum": 0 },
+        "window": { "$ref": "#/$defs/window" },
+        "counts": {
+          "type": "object",
+          "required": ["issuers", "segments", "reports_to_personal_credit", "authorized_user", "card_types"],
+          "properties": {
+            "issuers": { "enum": ["all", "same"] },
+            "segments": { "$ref": "#/$defs/segments" },
+            "reports_to_personal_credit": { "enum": [true, null] },
+            "authorized_user": { "type": "boolean" },
+            "card_types": { "$ref": "#/$defs/cardTypes" }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "holdingLimit": {
+      "type": "object",
+      "required": ["max_existing", "counts"],
+      "properties": {
+        "max_existing": { "type": "integer", "minimum": 0 },
+        "counts": {
+          "type": "object",
+          "required": ["segments", "card_types"],
+          "properties": {
+            "segments": { "$ref": "#/$defs/segments" },
+            "card_types": { "$ref": "#/$defs/cardTypes" }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "bonusLookback": {
+      "type": "object",
+      "required": ["lookback", "trigger", "on"],
+      "properties": {
+        "lookback": { "anyOf": [{ "$ref": "#/$defs/window" }, { "const": "lifetime" }] },
+        "trigger": { "enum": ["bonus-received", "opened", "held"] },
+        "on": { "anyOf": [{ "const": "this-card" }, { "$ref": "#/$defs/cardSet" }] }
+      },
+      "additionalProperties": false
+    },
+    "exclusiveHolding": {
+      "type": "object",
+      "required": ["while_holding"],
+      "properties": { "while_holding": { "$ref": "#/$defs/cardSet" } },
+      "additionalProperties": false
+    }
+  }
+}

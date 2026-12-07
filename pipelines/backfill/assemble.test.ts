@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { createSchemaValidator } from "../../src/schema.js";
-import { assembleTimeline, checkTimeline, eventKey, orderWindows, shortQuote, type BackfillTarget, type DatedChange } from "./assemble.js";
+import { assembleTimeline, baseState, checkTimeline, eventKey, orderWindows, shortQuote, type BackfillTarget, type DatedChange } from "./assemble.js";
 import { fee, obs, rate, snap } from "./fixtures.js";
 
 const ID = "us/cards/chase/sapphire-reserve";
@@ -128,4 +128,12 @@ test("windows of successive changes to one field keep their order and never nest
 test("no change starts before the initial state", () => {
   const early = { ...FEE_CHANGE, window: { not_before: "2020-05-01", not_after: "2021-01-12" } };
   assert.deepEqual(orderWindows([early], "2020-07-02")[0].window, { not_before: "2020-07-02", not_after: "2021-01-12" });
+});
+
+test("a target without card_type starts with card_type unknown", () => {
+  assert.equal(baseState({ card: "X", urls: ["https://x"], static: { name: { en: "X" } } }).card_type, null);
+});
+
+test("a target's card_type is kept", () => {
+  assert.equal(baseState({ card: "X", urls: ["https://x"], static: { name: { en: "X" }, card_type: "charge" } }).card_type, "charge");
 });

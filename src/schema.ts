@@ -14,6 +14,7 @@ const FILE_SCHEMA: Record<Kind, string> = {
   transfer: "transfer.schema.json",
   carrier: "carrier.schema.json",
   alliance: "alliance.schema.json",
+  rule: "rule.schema.json",
   "transfer-bonus": "transfer-bonus.schema.json",
   categories: "categories.schema.json",
 };
@@ -25,6 +26,7 @@ const STATE_SCHEMA: Partial<Record<Kind, string>> = {
   transfer: "transfer.state.schema.json",
   carrier: "carrier.state.schema.json",
   alliance: "alliance.state.schema.json",
+  rule: "rule.state.schema.json",
 };
 
 export interface SchemaIssue {

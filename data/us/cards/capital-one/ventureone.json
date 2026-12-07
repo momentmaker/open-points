@@ -400,6 +400,7 @@
       },
       "benefits": null,
       "business": "none",
+      "card_type": null,
       "credits": null,
       "earn": {
         "other": {

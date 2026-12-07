@@ -58,6 +58,7 @@
       "annual_fee": null,
       "benefits": null,
       "business": "none",
+      "card_type": null,
       "credits": null,
       "earn": {
         "car-rentals-portal": {
