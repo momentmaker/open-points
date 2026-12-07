@@ -80,6 +80,8 @@ A rule's history is ordinary events. When Citi moves from a 24-month to a 48-mon
    Example: Chase allows one Sapphire at a time.
 5. **`discretionary`**: the issuer decides case by case in ways no rule predicts (Amex's application pop-ups). No parameters. The evaluator reports `uncertain` with the summary.
 
+Authorized-user accounts count only for `new-account-limit`, and only when its `counts.authorized_user` is true; `holding-limit`, `exclusive-holding` and `bonus-lookback` ignore them.
+
 `card_types` in `holding-limit` needs a card attribute the dataset doesn't have yet (credit versus charge). It is added to the card state as part of this work, `null` where unknown.
 
 ## 4. The evaluator
@@ -96,7 +98,7 @@ A list of accounts the person has opened:
   "authorized_user": false }
 ```
 
-Cards outside the dataset (a Discover card, a store card) still count toward rules like 5/24, so an entry can describe a card by issuer and segment instead of an id. Its `issuer` matches a dataset issuer by id or by that issuer's English name, ignoring case, and is then treated as that issuer's id; a name that matches no dataset issuer stays an issuer of its own, so the card counts for rules over all issuers but never for a same-issuer rule. A personal card always counts as reporting to personal credit, whatever `reports_to_personal_credit` says. Every date must be a real `YYYY-MM-DD` date; the evaluator throws, naming the entry, rather than guess. `bonus_received: "none"` means a bonus was never received and `null` means unknown; a rule that needs it reports `uncertain` rather than guessing.
+Cards outside the dataset (a Discover card, a store card) still count toward rules like 5/24, so an entry can describe a card by issuer and segment instead of an id. Its `issuer` matches a dataset issuer by id or by that issuer's English name, ignoring case, and is then treated as that issuer's id; a name that matches no dataset issuer stays an issuer of its own, so the card counts for rules over all issuers but never for a same-issuer rule. A personal card always counts as reporting to personal credit, whatever `reports_to_personal_credit` says. Every date must be a real `YYYY-MM-DD` date; the evaluator throws, naming the entry, rather than guess. `bonus_received: "none"` means a bonus was never received and `null` means unknown; a rule that needs it reports `uncertain` rather than guessing. Because bonuses post months after opening, an unknown bonus makes a `bonus-received` lookback uncertain whenever the account was open at some time inside the lookback, not only when it was opened inside it.
 
 ### 4.2 Output
 

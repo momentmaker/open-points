@@ -243,3 +243,31 @@ test("an outside personal card always reports to personal credit", () => {
   assert.equal(eligibility(world({ "five-24": ruleState() }), CARD, [...four, personal(null)], { asOf: ASOF }).approval.status, "blocked");
   assert.equal(eligibility(world({ "five-24": ruleState() }), CARD, [...four, personal(false)], { asOf: ASOF }).approval.status, "blocked");
 });
+
+test("authorized-user accounts don't count toward a holding limit", () => {
+  const rule = ruleState({ type: "holding-limit", params: { max_existing: 1, counts: { segments: ["personal"], card_types: null } } });
+  const history = [opened(SIBLING, "2020-01-01"), opened(SIBLING, "2021-01-01", { authorized_user: true })];
+  assert.equal(eligibility(world({ r: rule }), CARD, history, { asOf: ASOF }).approval.status, "likely");
+});
+
+test("an authorized-user account doesn't trigger an exclusive holding", () => {
+  const rule = ruleState({ type: "exclusive-holding", applies_to: { family: "gems" }, params: { while_holding: { family: "gems" } } });
+  assert.equal(eligibility(world({ r: rule }), SIBLING, [opened(SIBLING, "2021-01-01", { authorized_user: true })], { asOf: ASOF }).approval.status, "likely");
+});
+
+test("an authorized-user account doesn't trigger a bonus lookback", () => {
+  assert.equal(eligibility(world({ r: lifetime }), CARD, [opened(CARD, "2021-01-01", { authorized_user: true })], { asOf: ASOF }).bonus.status, "likely");
+  assert.equal(eligibility(world({ r: family48 }), SIBLING, [opened(SIBLING, "2024-01-01", { authorized_user: true, bonus_received: "2024-03-01" })], { asOf: ASOF }).bonus.status, "likely");
+});
+
+test("an unknown bonus is uncertain while the account was open inside the lookback, even if opened before it", () => {
+  const unknown = (extra: Partial<HistoryEntry>) => eligibility(world({ r: family48 }), SIBLING, [opened(SIBLING, "2022-05-01", { bonus_received: null, ...extra })], { asOf: ASOF }).bonus.status;
+  assert.equal(unknown({}), "uncertain");
+  assert.equal(unknown({ closed: "2023-01-01" }), "uncertain");
+  assert.equal(unknown({ closed: "2022-06-01" }), "likely");
+});
+
+test("under a lifetime bonus-received rule, any account with an unknown bonus is uncertain", () => {
+  const ever = ruleState({ effect: "no-bonus", type: "bonus-lookback", applies_to: { cards: [CARD] }, params: { lookback: "lifetime", trigger: "bonus-received", on: "this-card" } });
+  assert.equal(eligibility(world({ r: ever }), CARD, [opened(CARD, "2010-01-01", { closed: "2011-01-01", bonus_received: null })], { asOf: ASOF }).bonus.status, "uncertain");
+});

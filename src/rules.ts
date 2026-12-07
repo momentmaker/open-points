@@ -93,6 +93,7 @@ function inSet(set: CardSet, ruleIssuer: string, card: { id: string | null; issu
 }
 
 const isOpenOn = (a: Account, date: string): boolean => a.entry.opened <= date && (a.entry.closed === null || a.entry.closed > date);
+const isOwn = (a: Account): boolean => !a.entry.authorized_user;
 
 function newAccountLimit(rule: RuleState, accounts: Account[], asOf: string): Outcome {
   const p = rule.params;
@@ -119,7 +120,7 @@ function holdingLimit(rule: RuleState, accounts: Account[], asOf: string): Outco
   const p = rule.params;
   let unknownCount = 0;
   const held = accounts.filter((a) => {
-    if (a.issuer !== rule.issuer || !isOpenOn(a, asOf) || !p.counts.segments.includes(a.segment)) return false;
+    if (!isOwn(a) || a.issuer !== rule.issuer || !isOpenOn(a, asOf) || !p.counts.segments.includes(a.segment)) return false;
     if (p.counts.card_types) {
       if (a.cardType === null) { unknownCount++; return false; }
       if (!p.counts.card_types.includes(a.cardType)) return false;
@@ -131,7 +132,7 @@ function holdingLimit(rule: RuleState, accounts: Account[], asOf: string): Outco
 }
 
 function exclusiveHolding(rule: RuleState, accounts: Account[], asOf: string): Outcome {
-  return accounts.some((a) => isOpenOn(a, asOf) && inSet(rule.params.while_holding, rule.issuer, a)) ? { status: "blocked", until: null } : null;
+  return accounts.some((a) => isOwn(a) && isOpenOn(a, asOf) && inSet(rule.params.while_holding, rule.issuer, a)) ? { status: "blocked", until: null } : null;
 }
 
 function latest(dates: string[]): string | null {
@@ -140,7 +141,7 @@ function latest(dates: string[]): string | null {
 
 function bonusLookback(rule: RuleState, accounts: Account[], asOf: string, candidate: Account): Outcome {
   const p = rule.params;
-  const matching = accounts.filter((a) => (p.on === "this-card" ? a.id === candidate.id : inSet(p.on, rule.issuer, a)));
+  const matching = accounts.filter((a) => isOwn(a) && (p.on === "this-card" ? a.id === candidate.id : inSet(p.on, rule.issuer, a)));
   const recent = (date: string) => date <= asOf && (p.lookback === "lifetime" || inWindow(date, p.lookback, asOf));
   const until = (date: string) => (p.lookback === "lifetime" ? null : addWindow(date, p.lookback));
 
@@ -148,7 +149,8 @@ function bonusLookback(rule: RuleState, accounts: Account[], asOf: string, candi
     const dated = matching.map((a) => a.entry.bonus_received).filter((d): d is string => typeof d === "string" && d !== "none" && recent(d));
     const hit = latest(dated);
     if (hit) return { status: "blocked", until: until(hit) };
-    return matching.some((a) => a.entry.bonus_received === null && recent(a.entry.opened)) ? { status: "uncertain", until: null } : null;
+    const heldInLookback = (a: Account) => a.entry.opened <= asOf && (p.lookback === "lifetime" || a.entry.closed === null || inWindow(a.entry.closed, p.lookback, asOf));
+    return matching.some((a) => a.entry.bonus_received === null && heldInLookback(a)) ? { status: "uncertain", until: null } : null;
   }
   if (p.trigger === "opened") {
     const hit = latest(matching.map((a) => a.entry.opened).filter(recent));
