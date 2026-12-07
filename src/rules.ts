@@ -1,0 +1,146 @@
+import { stateOf, type Dataset } from "./dataset.js";
+import { isVerifiedAsOf, type Timeline } from "./replay.js";
+
+export interface HistoryEntry {
+  card: string | { issuer: string; segment: "personal" | "business" | "corporate"; reports_to_personal_credit: boolean | null };
+  opened: string;
+  closed: string | null;
+  bonus_received: string | "none" | null;
+  authorized_user: boolean;
+}
+export type Status = "likely" | "blocked" | "uncertain";
+export interface Reason { rule: string; status: "blocked" | "uncertain"; until: string | null; verified: boolean; summary: string }
+export interface Verdict { status: Status; reasons: Reason[] }
+export interface Eligibility { approval: Verdict; bonus: Verdict }
+
+type Window = { months: number } | { days: number };
+type CardSet = { issuer: true } | { family: string } | { cards: string[] };
+interface RuleState {
+  issuer: string;
+  effect: "no-approval" | "no-bonus";
+  applies_to: CardSet;
+  type: "new-account-limit" | "holding-limit" | "bonus-lookback" | "exclusive-holding" | "discretionary";
+  params: Record<string, any>;
+  summary: { en: string };
+  status: "active" | "ended";
+}
+interface Account {
+  id: string | null;
+  issuer: string;
+  family: string | null;
+  segment: string;
+  reportsToPersonal: boolean | null;
+  cardType: string | null;
+  entry: HistoryEntry;
+}
+type Outcome = { status: "blocked" | "uncertain"; until: string | null } | null;
+
+export function addWindow(date: string, window: Window): string {
+  const [y, m, d] = date.split("-").map(Number);
+  if ("days" in window) return new Date(Date.UTC(y, m - 1, d + window.days)).toISOString().slice(0, 10);
+  const total = m - 1 + window.months;
+  const year = y + Math.floor(total / 12);
+  const month = ((total % 12) + 12) % 12;
+  const last = new Date(Date.UTC(year, month + 1, 0)).getUTCDate();
+  return new Date(Date.UTC(year, month, Math.min(d, last))).toISOString().slice(0, 10);
+}
+
+function subtractWindow(date: string, window: Window): string {
+  return "days" in window ? addWindow(date, { days: -window.days }) : addWindow(date, { months: -window.months });
+}
+
+function cardInfo(dataset: Dataset, id: string, asOf: string) {
+  const entity = dataset.entities.get(id);
+  if (!entity || entity.kind !== "card") throw new Error(`Unknown card "${id}"`);
+  const state = (stateOf(entity, { asOf }) ?? stateOf(entity)) as Record<string, any>;
+  const business = state.business;
+  return {
+    issuer: state.issuer as string,
+    family: typeof state.family === "string" && state.family !== "none" ? state.family : null,
+    segment: state.segment as string,
+    reportsToPersonal: state.segment === "personal" ? true : business && typeof business === "object" ? (business.reports_to_personal_credit ?? null) : null,
+    cardType: (state.card_type ?? null) as string | null,
+  };
+}
+
+function account(dataset: Dataset, entry: HistoryEntry, asOf: string): Account {
+  if (typeof entry.card === "string") return { id: entry.card, ...cardInfo(dataset, entry.card, asOf), entry };
+  return { id: null, issuer: entry.card.issuer, family: null, segment: entry.card.segment, reportsToPersonal: entry.card.reports_to_personal_credit, cardType: null, entry };
+}
+
+function inSet(set: CardSet, ruleIssuer: string, card: { id: string | null; issuer: string; family: string | null }): boolean {
+  if ("issuer" in set) return card.issuer === ruleIssuer;
+  if ("family" in set) return card.issuer === ruleIssuer && card.family === set.family;
+  return card.id !== null && set.cards.includes(card.id);
+}
+
+const isOpenOn = (a: Account, date: string): boolean => a.entry.opened <= date && (a.entry.closed === null || a.entry.closed > date);
+
+function newAccountLimit(rule: RuleState, accounts: Account[], asOf: string): Outcome {
+  const p = rule.params;
+  const since = subtractWindow(asOf, p.window);
+  let unknown = false;
+  const counted = accounts.filter((a) => {
+    if (a.entry.opened <= since || a.entry.opened > asOf) return false;
+    if (p.counts.issuers === "same" && a.issuer !== rule.issuer) return false;
+    if (!p.counts.segments.includes(a.segment)) return false;
+    if (!p.counts.authorized_user && a.entry.authorized_user) return false;
+    if (p.counts.reports_to_personal_credit === true) {
+      if (a.reportsToPersonal === null) { unknown = true; return false; }
+      if (!a.reportsToPersonal) return false;
+    }
+    return true;
+  });
+  if (counted.length > p.max_existing) {
+    const dates = counted.map((a) => a.entry.opened).sort();
+    return { status: "blocked", until: addWindow(dates[counted.length - p.max_existing - 1], p.window) };
+  }
+  return unknown && counted.length + 1 > p.max_existing ? { status: "uncertain", until: null } : null;
+}
+
+function holdingLimit(rule: RuleState, accounts: Account[], asOf: string): Outcome {
+  const p = rule.params;
+  let unknown = false;
+  const held = accounts.filter((a) => {
+    if (a.issuer !== rule.issuer || !isOpenOn(a, asOf) || !p.counts.segments.includes(a.segment)) return false;
+    if (p.counts.card_types) {
+      if (a.cardType === null) { unknown = true; return false; }
+      if (!p.counts.card_types.includes(a.cardType)) return false;
+    }
+    return true;
+  });
+  if (held.length > p.max_existing) return { status: "blocked", until: null };
+  return unknown && held.length + 1 > p.max_existing ? { status: "uncertain", until: null } : null;
+}
+
+function exclusiveHolding(rule: RuleState, accounts: Account[], asOf: string): Outcome {
+  return accounts.some((a) => isOpenOn(a, asOf) && inSet(rule.params.while_holding, rule.issuer, a)) ? { status: "blocked", until: null } : null;
+}
+
+const EVALUATE: Partial<Record<RuleState["type"], (rule: RuleState, accounts: Account[], asOf: string, candidate: Account) => Outcome>> = {
+  "new-account-limit": newAccountLimit,
+  "holding-limit": holdingLimit,
+  "exclusive-holding": exclusiveHolding,
+};
+
+function verdict(reasons: Reason[]): Verdict {
+  const status: Status = reasons.some((r) => r.status === "blocked") ? "blocked" : reasons.length > 0 ? "uncertain" : "likely";
+  return { status, reasons };
+}
+
+export function eligibility(dataset: Dataset, cardId: string, history: HistoryEntry[], opts: { asOf?: string } = {}): Eligibility {
+  const asOf = opts.asOf ?? new Date().toISOString().slice(0, 10);
+  const candidateInfo = cardInfo(dataset, cardId, asOf);
+  const candidate: Account = { id: cardId, ...candidateInfo, entry: { card: cardId, opened: asOf, closed: null, bonus_received: "none", authorized_user: false } };
+  const accounts = history.map((entry) => account(dataset, entry, asOf));
+  const reasons: Record<RuleState["effect"], Reason[]> = { "no-approval": [], "no-bonus": [] };
+
+  for (const entity of [...dataset.entities.values()].filter((e) => e.kind === "rule").sort((a, b) => a.id.localeCompare(b.id))) {
+    const rule = stateOf(entity, { asOf }) as RuleState | null;
+    if (!rule || rule.status !== "active" || !inSet(rule.applies_to, rule.issuer, candidate)) continue;
+    const outcome: Outcome = rule.type === "discretionary" ? { status: "uncertain", until: null } : (EVALUATE[rule.type]?.(rule, accounts, asOf, candidate) ?? null);
+    if (!outcome) continue;
+    reasons[rule.effect].push({ rule: entity.id, ...outcome, verified: isVerifiedAsOf(entity.json as Timeline, asOf, "new"), summary: rule.summary.en });
+  }
+  return { approval: verdict(reasons["no-approval"]), bonus: verdict(reasons["no-bonus"]) };
+}
