@@ -1,9 +1,9 @@
-import { readdirSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join, relative } from "node:path";
 import { replay, type Timeline } from "../../src/replay.js";
 
 export interface WatchTarget {
-  kind: "card" | "program";
+  kind: "card" | "program" | "chart";
   id: string;
   file: string;
   name: string;
@@ -52,5 +52,16 @@ export function watchTargets(root: string, hosts: HostsConfig): WatchTarget[] {
     }
   }
   const earnedInto = new Set(cards.map((c) => c.program));
-  return [...cards, ...programs.filter((p) => earnedInto.has(p.id))];
+  const charts: WatchTarget[] = [];
+  const targetsFile = join(root, "pipelines/charts/targets.json");
+  const chartTargets = existsSync(targetsFile) ? (JSON.parse(readFileSync(targetsFile, "utf-8")) as Record<string, { name: string; pages: { url: string; kind: string; render: boolean }[] }>) : {};
+  for (const [program, entry] of Object.entries(chartTargets).sort(([a], [b]) => a.localeCompare(b))) {
+    const slug = program.slice(program.lastIndexOf("/") + 1);
+    const file = ["award-charts", "hotel-charts"].map((folder) => `data/global/${folder}/${slug}.json`).find((f) => existsSync(join(root, f)));
+    if (!file) continue;
+    for (const page of entry.pages.filter((p) => p.kind === "official-page")) {
+      charts.push({ kind: "chart", id: file.slice("data/".length, -".json".length), file, name: `${entry.name} award chart`, url: page.url, render: page.render || hosts.render.includes(new URL(page.url).host), program: null });
+    }
+  }
+  return [...cards, ...programs.filter((p) => earnedInto.has(p.id)), ...charts];
 }

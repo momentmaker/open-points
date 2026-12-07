@@ -42,6 +42,7 @@ export const failureTitle = (url: string): string => `Watch failure: ${url}`;
 export const staleTitle = (id: string): string => `Stale: ${id}`;
 export const capTitle = (month: string): string => `Model budget reached for ${month}`;
 export const programTitle = (id: string): string => `Program page changed: ${id}`;
+export const chartTitle = (id: string): string => `Award chart page changed: ${id}`;
 
 class PageProblem extends Error {}
 
@@ -220,9 +221,9 @@ export async function checkPage(target: WatchTarget, deps: PageDeps): Promise<Pa
     if (verdict.verdict === "cosmetic") {
       delete page.pendingRemovals;
       outcome = "cosmetic";
-    } else if (target.kind === "program") {
+    } else if (target.kind !== "card") {
       delete page.pendingRemovals;
-      await upsertIssue(deps.forge, programTitle(target.id), [`${deps.today}: ${verdict.reason}`, "", "```diff", diffExcerpt(diff), "```"].join("\n"));
+      await upsertIssue(deps.forge, target.kind === "chart" ? chartTitle(target.id) : programTitle(target.id), [`${deps.today}: ${verdict.reason}`, "", "```diff", diffExcerpt(diff), "```"].join("\n"));
       outcome = "program-change";
     } else {
       ({ outcome, removalsPending } = await compareWithData(target, read.text, deps, { reason: verdict.reason, diff, archiveUrl, lastChecked }));

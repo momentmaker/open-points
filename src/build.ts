@@ -10,6 +10,14 @@ function englishName(state: State): string | null {
   return name?.en ?? null;
 }
 
+function indexName(dataset: Dataset, kind: string, state: State): string | null {
+  if (kind === "airports") return "Airports";
+  if (kind !== "award-chart" && kind !== "hotel-chart") return englishName(state);
+  const program = dataset.entities.get(state.program as string);
+  const name = program ? englishName((stateOf(program) ?? {}) as State) : null;
+  return name ? `${name} award chart` : null;
+}
+
 export function buildOutputs(dataset: Dataset, today: string): Map<string, string> {
   const files = new Map<string, string>();
   const index: unknown[] = [];
@@ -35,7 +43,7 @@ export function buildOutputs(dataset: Dataset, today: string): Map<string, strin
       id,
       kind: entity.kind,
       country: id.split("/")[0],
-      name: englishName(state),
+      name: indexName(dataset, entity.kind, state),
       status: typeof state.status === "string" ? state.status : null,
       ...verifiedField,
     });
