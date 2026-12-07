@@ -209,6 +209,161 @@
           "url": "https://www.doctorofcredit.com/american-express-hilton-business-changes-increased-annual-fee-195-removal-of-free-night-certificate/"
         }
       ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": null,
+          "op": "set",
+          "path": "/offers",
+          "to": {
+            "public": {
+              "eligibility_text": null,
+              "tiers": [
+                {
+                  "months": 6,
+                  "rewards": [
+                    {
+                      "points": 150000,
+                      "program": "global/programs/hilton-honors",
+                      "type": "points"
+                    }
+                  ],
+                  "spend": {
+                    "amount": 800000,
+                    "currency": "USD"
+                  }
+                }
+              ],
+              "via": null
+            }
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2026-12-07",
+        "not_before": "2025-01-24"
+      },
+      "key": "2026-12-offers",
+      "note": "Seen by the watcher's first check on 2026-12-07; our data's last recorded date before that was 2025-01-24.",
+      "sources": [
+        {
+          "accessed": "2026-12-07",
+          "archive_url": "https://web.archive.org/web/20261207170937/https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/hilton-honors/",
+          "kind": "official-page",
+          "quote": "Earn 150,000 Hilton Honors Bonus Points and a Free Night Reward",
+          "type": "primary",
+          "url": "https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/hilton-honors/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "op": "add",
+          "path": "/earn/hotels",
+          "to": {
+            "auto_top_category": false,
+            "cap": null,
+            "cap_group": null,
+            "category": "hotels",
+            "channel": "direct",
+            "label": "12X Hilton Honors Bonus Points on eligible purchases made directly with hotels and resorts within the Hilton portfolio",
+            "min_transaction": null,
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 12,
+            "rotating": false,
+            "rounding": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2026-12-07",
+        "not_before": "2025-01-24"
+      },
+      "key": "2026-12-earn-hotels",
+      "note": "Seen by the watcher's first check on 2026-12-07; our data's last recorded date before that was 2025-01-24.",
+      "sources": [
+        {
+          "accessed": "2026-12-07",
+          "archive_url": "https://web.archive.org/web/20261207170937/https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/hilton-honors/",
+          "kind": "official-page",
+          "quote": "Earn 12X Hilton Honors Bonus Points on eligible purchases made directly with hotels and resorts within the Hilton portfolio.",
+          "type": "primary",
+          "url": "https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/hilton-honors/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "auto_top_category": false,
+            "cap": null,
+            "cap_group": null,
+            "category": "other",
+            "channel": "any",
+            "label": "3X Points per dollar on other purchases",
+            "min_transaction": null,
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 3,
+            "rotating": false,
+            "rounding": null
+          },
+          "op": "set",
+          "path": "/earn/other",
+          "to": {
+            "auto_top_category": false,
+            "cap": {
+              "amount": {
+                "amount": 10000000,
+                "currency": "USD"
+              },
+              "period": "year"
+            },
+            "cap_group": null,
+            "category": "other",
+            "channel": "any",
+            "label": "5X Hilton Honors Bonus Points on the first $100,000 of eligible purchases each calendar year",
+            "min_transaction": null,
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 5,
+            "rotating": false,
+            "rounding": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2026-12-07",
+        "not_before": "2025-01-24"
+      },
+      "key": "2026-12-earn-other",
+      "note": "Seen by the watcher's first check on 2026-12-07; our data's last recorded date before that was 2025-01-24.",
+      "sources": [
+        {
+          "accessed": "2026-12-07",
+          "archive_url": "https://web.archive.org/web/20261207170937/https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/hilton-honors/",
+          "kind": "official-page",
+          "quote": "Earn 5X Hilton Honors Bonus Points on the first $100,000 of eligible purchases each calendar year",
+          "type": "primary",
+          "url": "https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/hilton-honors/"
+        }
+      ]
     }
   ],
   "initial": {
