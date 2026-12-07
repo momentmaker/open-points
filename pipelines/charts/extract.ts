@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { CABINS, type AwardChartState, type CarrierSet, type HotelChartState, type Prices } from "../../src/awards.js";
+import { CABINS, type AwardChartState, type CarrierSet, type HotelChartState, type Prices, type Table } from "../../src/awards.js";
 import type { StructuredAsk } from "./ask.js";
 
 export interface ChartPage {
@@ -123,6 +123,26 @@ export function chartMessage(programName: string, pages: ReadPage[]): string {
   return [`Program: ${programName}`, "", ...pages.flatMap((p, i) => [`<page number="${i}" kind="${p.kind}" url="${p.url}">`, p.text, "</page>", ""])].join("\n");
 }
 
+const tableKey = (t: Table): string => JSON.stringify([t.carriers, t.trip, t.season]);
+const carriersLabel = (carriers: CarrierSet): string => (typeof carriers === "object" ? carriers.carriers.join(", ") : carriers);
+
+function mergeTables(tables: Table[], dropped: string[]): Table[] {
+  const byKey = new Map<string, { table: Table; count: number }>();
+  for (const t of tables) {
+    const seen = byKey.get(tableKey(t));
+    if (seen) {
+      seen.table.rows.push(...t.rows);
+      seen.count++;
+    } else {
+      byKey.set(tableKey(t), { table: { ...t, rows: [...t.rows] }, count: 1 });
+    }
+  }
+  for (const { table, count } of byKey.values()) {
+    if (count > 1) dropped.push(`merged ${count} tables for ${carriersLabel(table.carriers)} ${table.trip} ${table.season ?? "regular"}`);
+  }
+  return [...byKey.values()].map((m) => m.table);
+}
+
 export function toAwardState(x: AwardExtraction, program: string, knownCarriers: Set<string>): { state: AwardChartState; dropped: string[] } {
   const dropped: string[] = [];
   const isChart = x.pricing === "chart";
@@ -149,7 +169,7 @@ export function toAwardState(x: AwardExtraction, program: string, knownCarriers:
   }
   const seasons = seasonMap.size > 0 ? Object.fromEntries([...seasonMap].sort(([a], [b]) => a.localeCompare(b))) : null;
 
-  const tables: AwardChartState["tables"] = [];
+  const tables: Table[] = [];
   for (const t of isChart ? x.tables : []) {
     if (t.rows.length === 0) {
       dropped.push(`a ${t.carriers} ${t.trip} table with no rows dropped`);
@@ -186,6 +206,8 @@ export function toAwardState(x: AwardExtraction, program: string, knownCarriers:
     });
   }
 
+  const merged = mergeTables(tables, dropped);
+
   const byCarrier: AwardChartState["surcharges"]["by_carrier"] = {};
   for (const s of x.surcharges_by_carrier) {
     const id = carrierId(s.carrier_code);
@@ -198,7 +220,7 @@ export function toAwardState(x: AwardExtraction, program: string, knownCarriers:
     pricing: x.pricing,
     one_way: x.one_way,
     zones,
-    tables: isChart ? tables : null,
+    tables: isChart ? merged : null,
     distance_basis: isChart ? (x.distance_basis ?? "trip") : null,
     seasons: isChart ? seasons : null,
     surcharges: { default: x.surcharges_default, by_carrier: byCarrier },

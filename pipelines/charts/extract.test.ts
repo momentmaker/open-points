@@ -127,3 +127,12 @@ test("hotel pieces that cannot validate are dropped and reported", () => {
   assert.equal(dropped.length, 5);
   assert.deepEqual(createSchemaValidator().validateState("hotel-chart", state), []);
 });
+
+test("tables with the same carriers, trip and season merge into one, in order, and are reported", () => {
+  const x = extraction();
+  x.tables.push({ ...x.tables[0], rows: [{ ...x.tables[0].rows[0], from: "Asia 1", to: "Asia 1" }] });
+  const { state, dropped } = toAwardState(x, "global/programs/aeroplan", KNOWN);
+  assert.equal(state.tables?.length, 1);
+  assert.deepEqual(state.tables?.[0].rows.map((r) => [r.from, r.to]), [["north-america", "asia-1"], ["asia-1", "asia-1"]]);
+  assert.ok(dropped.includes("merged 2 tables for partners one-way regular"));
+});

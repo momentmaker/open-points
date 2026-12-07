@@ -13,6 +13,8 @@ interface ChartRow {
   distance: Band | null;
 }
 interface ChartTable {
+  carriers: unknown;
+  trip: string;
   season: string | null;
   rows: ChartRow[];
 }
@@ -38,7 +40,12 @@ function checkTables(state: ChartState, report: (message: string) => void): void
   for (const [key, ranges] of Object.entries(state.seasons ?? {})) {
     for (const range of ranges) if (range.start > range.end) report(`season "${key}" range ${range.start} → ${range.end} ends before it starts`);
   }
+  const firstWithKey = new Map<string, number>();
   (state.tables ?? []).forEach((table, t) => {
+    const key = JSON.stringify([table.carriers, table.trip, table.season]);
+    const first = firstWithKey.get(key);
+    if (first === undefined) firstWithKey.set(key, t);
+    else report(`tables[${first}] and tables[${t}] have the same carriers, trip and season; merge them`);
     if (table.season !== null && !seasonKeys.has(table.season)) report(`tables[${t}] uses season "${table.season}", which is not in seasons`);
     table.rows.forEach((row, r) => {
       for (const end of [row.from, row.to]) {

@@ -205,3 +205,9 @@ test("a season that ends before it starts fails", () => {
   tables[0].season = "peak";
   assert.match(messagesFor(withChart(awardChartState({ tables, seasons: { peak: [{ start: "2027-04-06", end: "2027-03-14" }] } }))), /ends before it starts/);
 });
+
+test("two tables with the same carriers, trip and season fail", () => {
+  const tables = chartRows();
+  tables.push({ ...tables[0], rows: [tables[0].rows[3]] });
+  assert.match(messagesFor(withChart(awardChartState({ tables }))), /tables\[0\] and tables\[2\] have the same carriers, trip and season; merge them/);
+});
