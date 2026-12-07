@@ -63,13 +63,13 @@ function disagreementNotice(diffs: string[]): string[] {
   if (diffs.length === 0) return [];
   const listed = diffs.slice(0, MAX_LISTED);
   const more = diffs.length > MAX_LISTED ? [`and ${diffs.length - MAX_LISTED} more`] : [];
-  return [`The two extractions disagree on ${diffs.length} cells; the chart uses the first run\n${[...listed, ...more].map((d) => `  - ${d}`).join("\n")}`];
+  return [`The two extractions disagree on ${diffs.length} ${diffs.length === 1 ? "cell" : "cells"}; the chart uses the first run\n${[...listed, ...more].map((d) => `  - ${d}`).join("\n")}`];
 }
 
 export const compareAwardRuns = (first: AwardChartState, second: AwardChartState): string[] => disagreementNotice(differences(awardCells(first), awardCells(second)));
 export const compareHotelRuns = (first: HotelChartState, second: HotelChartState): string[] => disagreementNotice(differences(hotelCells(first), hotelCells(second)));
 
-export function unionZones(first: AwardExtraction, second: AwardExtraction): { extraction: AwardExtraction; notices: string[] } {
+export function unionZones(first: AwardExtraction, second: AwardExtraction, replaced: Set<string> = new Set()): { extraction: AwardExtraction; notices: string[] } {
   const extraction = structuredClone(first);
   const notices: string[] = [];
   const secondBySlug = new Map(second.zones.map((z) => [slugify(z.slug), z]));
@@ -83,10 +83,11 @@ export function unionZones(first: AwardExtraction, second: AwardExtraction): { e
     for (const list of MEMBER_LISTS) {
       const before = new Set(zone[list].map((code) => code.trim().toUpperCase()));
       const merged = new Set([...before, ...other[list].map((code) => code.trim().toUpperCase())]);
-      added.push(...[...merged].filter((code) => !before.has(code)));
+      const fresh = [...merged].filter((code) => !before.has(code));
+      if (fresh.length > 0) added.push(`${list} ${fresh.join(", ")}`);
       zone[list] = [...merged].sort();
     }
-    if (added.length > 0) notices.push(`Zone ${key}: run 2 added ${added.join(", ")}`);
+    if (added.length > 0 && !replaced.has(key)) notices.push(`Zone ${key}: run 2 added ${added.join("; ")}`);
   }
   notices.push(...[...secondBySlug.keys()].filter((key) => !seen.has(key)).map((key) => `run 2 also found zone ${key}; not added`));
   return { extraction, notices };

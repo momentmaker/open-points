@@ -18,7 +18,7 @@ export interface CuratedZone {
 
 export type Targets = Record<string, { name: string; pages: ChartPage[]; zones?: Record<string, CuratedZone> }>;
 
-const curatedZoneSchema = z.object({
+const curatedZoneSchema = z.strictObject({
   countries: z.array(z.string()).default([]),
   regions: z.array(z.string()).default([]),
   regions_exclude: z.array(z.string()).default([]),
@@ -28,9 +28,12 @@ const curatedZoneSchema = z.object({
   note: z.string().nullable().default(null),
 });
 
+const ZONE_SLUG = /^[a-z0-9][a-z0-9-]*$/;
+
 function checkCuratedZones(program: string, entry: Targets[string]): void {
   if (entry.zones === undefined) return;
   for (const [slug, zone] of Object.entries(entry.zones)) {
+    if (!ZONE_SLUG.test(slug)) throw new Error(`targets.json: ${program} curated zone key "${slug}" is not a slug (lower-case letters, digits and hyphens)`);
     const parsed = curatedZoneSchema.safeParse(zone);
     if (!parsed.success) throw new Error(`targets.json: ${program} curated zone "${slug}" is malformed: ${parsed.error.issues.map((i) => `${i.path.join(".") || "zone"} ${i.message}`).join("; ")}`);
     entry.zones[slug] = parsed.data;

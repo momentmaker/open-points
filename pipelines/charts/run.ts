@@ -26,7 +26,7 @@ function notices(input: { existing: Timeline | null; skipped: SkippedPage[]; tod
   return [...lines, ...input.skipped.map((page) => `${page.url} could not be read: ${page.reason}`)];
 }
 
-function applyCuratedZones(zones: NonNullable<AwardChartState["zones"]> | null, curated: Record<string, CuratedZone>): { zones: NonNullable<AwardChartState["zones"]> | null; notices: string[] } {
+function applyCuratedZones(zones: NonNullable<AwardChartState["zones"]> | null, curated: Record<string, CuratedZone>, airports?: Map<string, Airport>): { zones: NonNullable<AwardChartState["zones"]> | null; notices: string[] } {
   const result = zones === null ? null : { ...zones };
   const notices: string[] = [];
   for (const [slug, zone] of Object.entries(curated)) {
@@ -36,6 +36,10 @@ function applyCuratedZones(zones: NonNullable<AwardChartState["zones"]> | null, 
     }
     const lists = Object.fromEntries(MEMBER_LISTS.map((list) => [list, [...new Set(zone[list].map((code) => code.trim().toUpperCase()))].sort()])) as Record<(typeof MEMBER_LISTS)[number], string[]>;
     result[slug] = lists;
+    if (airports && airports.size > 0) {
+      const unknown = [...new Set([...lists.airports_include, ...lists.airports_exclude])].filter((code) => !airports.has(code));
+      if (unknown.length > 0) notices.push(`Curated zone ${slug} names unknown airport(s) ${unknown.join(", ")}`);
+    }
     notices.push(`Zone ${slug} uses curated members from ${zone.source}${zone.note ? `: ${zone.note}` : ""}`);
   }
   return { zones: result, notices };
@@ -65,17 +69,23 @@ export async function buildChart(input: {
     const convert = (extraction: AwardExtraction, unfound: UnfoundPrice[]) => toAwardState(extraction, input.program, input.knownCarriers, input.airports, unfound);
     let zoned = firstZoned;
     let runNotices: string[] = [];
+    let dynamicFromRun2: string[] = [];
     if (runs >= 2) {
       const raw2 = await extractAward(input.ask, input.programName, input.today, input.pages);
       const priced2 = checkAwardPrices(raw2, texts);
       const zoned2 = checkZones(priced2.extraction, texts);
-      const union = unionZones(firstZoned.extraction, zoned2.extraction);
+      const union = unionZones(firstZoned.extraction, zoned2.extraction, new Set(Object.keys(input.curatedZones ?? {})));
       zoned = { ...firstZoned, extraction: union.extraction };
-      runNotices = [...union.notices, ...compareAwardRuns(convert(firstZoned.extraction, priced.unfound).state, convert(zoned2.extraction, priced2.unfound).state)];
+      const state2 = convert(zoned2.extraction, priced2.unfound).state;
+      runNotices = [...union.notices, ...compareAwardRuns(convert(firstZoned.extraction, priced.unfound).state, state2)];
+      dynamicFromRun2 = state2.dynamic_carriers;
     }
     const converted = convert(zoned.extraction, priced.unfound);
+    const onlyRun2 = dynamicFromRun2.filter((id) => !converted.state.dynamic_carriers.includes(id));
+    converted.state = { ...converted.state, dynamic_carriers: [...new Set([...converted.state.dynamic_carriers, ...dynamicFromRun2])].sort() };
+    runNotices = [...runNotices, ...onlyRun2.map((id) => `Run 2 also marks ${id} as priced dynamically; treated as dynamic`)];
     const { dropped } = converted;
-    const curated = applyCuratedZones(converted.state.zones, input.curatedZones ?? {});
+    const curated = applyCuratedZones(converted.state.zones, input.curatedZones ?? {}, input.airports);
     const state = { ...converted.state, zones: curated.zones };
     runNotices = [...runNotices, ...curated.notices];
     if (state.pricing === "chart" && (state.tables ?? []).length === 0) throw new Error(`${input.programName}: no usable prices found on the pages`);
