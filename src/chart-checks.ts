@@ -134,7 +134,8 @@ export function checkCharts(dataset: Dataset): Issue[] {
       const type = program?.kind === "program" ? (stateOf(program) as { type?: string } | null)?.type : undefined;
       if (type !== undefined && type !== expectedType) report(`program ${state.program} is a ${type} program; a ${entity.kind} needs a ${expectedType} program`);
       if (entity.kind === "hotel-chart") continue;
-      checkTables(state, (stateOf(program as never) as { operator?: string } | null)?.operator, report);
+      const operator = program?.kind === "program" ? (stateOf(program) as { operator?: string } | null)?.operator : undefined;
+      checkTables(state, operator, report);
       if (state.zones) checkZoneOverlap(state.zones, airports, report);
     }
   }

@@ -283,3 +283,26 @@ test("two tables with the same carriers, trip and season fail", () => {
   tables.push({ ...tables[0], rows: [tables[0].rows[3]] });
   assert.match(messagesFor(withChart(awardChartState({ tables }))), /tables\[0\] and tables\[2\] have the same carriers, trip and season; merge them/);
 });
+
+test("a zoned chart whose program is not in the dataset is reported, not thrown", () => {
+  const tables = chartRows();
+  tables.push({ ...distanceOnlyTable(), carriers: "partners" });
+  const world = withChart(awardChartState({ program: "global/programs/xa-miles", tables }));
+  delete world["global/programs/xa-miles"];
+  let messages = "";
+  assert.doesNotThrow(() => { messages = messagesFor(world); });
+  assert.match(messages, /no such program/);
+});
+
+test("a listed distance-only table clashes with an own zone table only when it lists the operator", () => {
+  const clash = /price the same carriers by zone and by distance/;
+  const withListed = (carriers: string[]) => {
+    const tables = chartRows();
+    tables.splice(1, 1);
+    tables[0].carriers = "own";
+    tables.push({ ...distanceOnlyTable(), carriers: { carriers } });
+    return messagesFor(withChart(awardChartState({ tables })));
+  };
+  assert.match(withListed(["global/carriers/xa"]), clash);
+  assert.doesNotMatch(withListed(["global/carriers/xb"]), clash);
+});
