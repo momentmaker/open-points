@@ -136,3 +136,9 @@ test("tables with the same carriers, trip and season merge into one, in order, a
   assert.deepEqual(state.tables?.[0].rows.map((r) => [r.from, r.to]), [["north-america", "asia-1"], ["asia-1", "asia-1"]]);
   assert.ok(dropped.includes("merged 2 tables for partners one-way regular"));
 });
+
+test("a chart with no stated distance basis assumes trip and says so", () => {
+  const { state, dropped } = toAwardState(extraction({ distance_basis: null }), "global/programs/aeroplan", KNOWN);
+  assert.equal(state.distance_basis, "trip");
+  assert.ok(dropped.includes("distance basis not stated; assumed trip (check: Avios-style charts price each flight)"));
+});

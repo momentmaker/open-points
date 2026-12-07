@@ -207,6 +207,7 @@ export function toAwardState(x: AwardExtraction, program: string, knownCarriers:
   }
 
   const merged = mergeTables(tables, dropped);
+  if (isChart && x.distance_basis === null) dropped.push("distance basis not stated; assumed trip (check: Avios-style charts price each flight)");
 
   const byCarrier: AwardChartState["surcharges"]["by_carrier"] = {};
   for (const s of x.surcharges_by_carrier) {
