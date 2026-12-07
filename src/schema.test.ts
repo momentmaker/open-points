@@ -195,3 +195,11 @@ test("\"none\" and null are accepted for min_transaction and cap_group", () => {
 test("a cap_group must be a slug", () => {
   assertRejected("card", cardWithEarn((rate) => { rate.min_transaction = null; rate.cap_group = "Bonus 2X"; }));
 });
+
+test("a card state needs card_type, which is credit, charge or null", () => {
+  const schemas = createSchemaValidator();
+  const { card_type: _omit, ...withoutType } = cardState();
+  assert.notDeepEqual(schemas.validateState("card", withoutType), []);
+  for (const value of ["credit", "charge", null]) assert.deepEqual(schemas.validateState("card", { ...cardState(), card_type: value }), []);
+  assert.notDeepEqual(schemas.validateState("card", { ...cardState(), card_type: "debit" }), []);
+});

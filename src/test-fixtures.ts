@@ -67,6 +67,7 @@ export function cardState(overrides: Record<string, unknown> = {}) {
     benefits: null,
     business: "none",
     requires_local_credit_history: null,
+    card_type: "credit",
     offers: null,
     links: { official: "https://example.com/card", terms: null },
     ...overrides,
