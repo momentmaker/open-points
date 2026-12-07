@@ -26,6 +26,15 @@ function notices(input: { existing: Timeline | null; skipped: SkippedPage[]; tod
   return [...lines, ...input.skipped.map((page) => `${page.url} could not be read: ${page.reason}`)];
 }
 
+function emptyZoneNotices(state: AwardChartState): string[] {
+  return Object.entries(state.zones ?? {})
+    .filter(([, zone]) => zone.countries.length + zone.regions.length + zone.airports_include.length === 0)
+    .map(([slug]) => {
+      const rows = (state.tables ?? []).flatMap((t) => t.rows).filter((r) => r.from === slug || r.to === slug).length;
+      return `Zone ${slug} has no members; ${rows} rows naming it can never match`;
+    });
+}
+
 function applyCuratedZones(zones: NonNullable<AwardChartState["zones"]> | null, curated: Record<string, CuratedZone>, airports?: Map<string, Airport>): { zones: NonNullable<AwardChartState["zones"]> | null; notices: string[] } {
   const result = zones === null ? null : { ...zones };
   const notices: string[] = [];
@@ -87,7 +96,7 @@ export async function buildChart(input: {
     const { dropped } = converted;
     const curated = applyCuratedZones(converted.state.zones, input.curatedZones ?? {}, input.airports);
     const state = { ...converted.state, zones: curated.zones };
-    runNotices = [...runNotices, ...curated.notices];
+    runNotices = [...runNotices, ...curated.notices, ...emptyZoneNotices(state as AwardChartState)];
     if (state.pricing === "chart" && (state.tables ?? []).length === 0) throw new Error(`${input.programName}: no usable prices found on the pages`);
     const used = [...zoned.extraction.tables.flatMap((t) => t.rows.map((r) => r.page)), ...zoned.extraction.quotes.map((q) => q.page)];
     const sources = chartSources(used, zoned.extraction.quotes, input.pages, input.today);

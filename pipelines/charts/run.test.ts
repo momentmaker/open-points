@@ -309,3 +309,13 @@ test("a carved zone is listed first under Check these", async () => {
   const { markdown } = await awardRun(x, { pages: withUs });
   assert.match(markdown, /### Check these\n\n(- .*\n)*- Zone mainland now excludes US-HI because zone hawaii lists it; confirm the chart prices US-HI from hawaii\n/);
 });
+
+test("a zone with no members is flagged with the rows that can never match", async () => {
+  const { markdown } = await awardRun(extraction({ zones: [zone("North America", ["US", "CA"]), zone("Asia 1", [])] }));
+  assert.match(markdown, /- Zone asia-1 has no members; 1 rows naming it can never match\n/);
+});
+
+test("a zone filled by curation is not flagged as empty", async () => {
+  const { markdown } = await withCurated({ "asia-1": curated({ countries: ["JP"] }) }, extraction({ zones: [zone("North America", ["US", "CA"]), zone("Asia 1", [])] }));
+  assert.doesNotMatch(markdown, /has no members/);
+});
