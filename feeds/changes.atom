@@ -1039,6 +1039,18 @@
     <updated>2025-07-11T00:00:00Z</updated>
   </entry>
   <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/citi/double-cash#2025-07-earn-car-rentals-portal</id>
+    <title>Citi Double Cash® Card: earn rate on car-rentals booked through the issuer's travel site: new, 5x (new applicants)</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/citi/double-cash.json"/>
+    <updated>2025-07-09T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/citi/double-cash#2025-07-earn-hotels-portal</id>
+    <title>Citi Double Cash® Card: earn rate on hotels booked through the issuer's travel site: new, 5x (new applicants)</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/citi/double-cash.json"/>
+    <updated>2025-07-09T00:00:00Z</updated>
+  </entry>
+  <entry>
     <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/sapphire-preferred#2025-07-offers-public</id>
     <title>Chase Sapphire Preferred: public welcome offer: 60,000 points after $4,000 in 3 months → 75,000 points after $5,000 in 3 months (new applicants)</title>
     <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/sapphire-preferred.json"/>
@@ -1193,17 +1205,5 @@
     <title>American Express Gold Card: public welcome offer: 90,000 points after $6,000 in 6 months → 100,000 points after $6,000 in 6 months (new applicants)</title>
     <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/gold.json"/>
     <updated>2025-03-18T00:00:00Z</updated>
-  </entry>
-  <entry>
-    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/world-of-hyatt#2025-03-offers-public</id>
-    <title>World of Hyatt Credit Card: public welcome offer: 35,000 points after $3,000 in 3 months → 30,000 points after $3,000 in 3 months (new applicants) [unverified]</title>
-    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/world-of-hyatt.json"/>
-    <updated>2025-03-07T00:00:00Z</updated>
-  </entry>
-  <entry>
-    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/amex/hilton-surpass#2025-01-offers-public</id>
-    <title>Hilton Honors American Express Surpass® Card: public welcome offer: 170,000 points after $3,000 in 6 months → 130,000 points after $3,000 in 6 months (new applicants)</title>
-    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/hilton-surpass.json"/>
-    <updated>2025-01-30T00:00:00Z</updated>
   </entry>
 </feed>
