@@ -1,0 +1,46 @@
+{
+  "$schema": "https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0/schema/v0/award-chart.schema.json",
+  "id": "global/award-charts/royal-brunei-royal-skies",
+  "events": [],
+  "initial": {
+    "effective": "2026-12-07",
+    "sources": [
+      {
+        "accessed": "2026-12-07",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "Reward flights starts from 8,000 Royal Skies miles plus taxes and other charges.",
+        "type": "primary",
+        "url": "https://www.flyroyalbrunei.com/brunei/en/royal-skies/using-miles/flight-reward/"
+      },
+      {
+        "accessed": "2026-12-07",
+        "archive_url": null,
+        "kind": "blog",
+        "quote": null,
+        "type": "secondary",
+        "url": "https://www.crazy4points.com/programs/royal-brunei"
+      }
+    ],
+    "state": {
+      "distance_basis": null,
+      "dynamic": null,
+      "dynamic_carriers": [],
+      "notes": {
+        "mixed_cabin": null,
+        "open_jaw": null,
+        "stopovers": "One or two stopovers are allowed on multi-sector awards, and a stopover means at least 24 hours in the city (per blog)."
+      },
+      "one_way": "allowed",
+      "pricing": "unknown",
+      "program": "global/programs/royal-brunei-royal-skies",
+      "seasons": null,
+      "surcharges": {
+        "by_carrier": {},
+        "default": null
+      },
+      "tables": null,
+      "zones": null
+    }
+  }
+}
