@@ -13,7 +13,7 @@ const CTX: ExtractionContext = {
   categories: ["dining", "travel", "other"],
 };
 
-const PAGE = "Chase Sapphire Reserve. Visa Infinite. $550 Annual Fee. no foreign transaction fees. 3X points on dining. Earn 50,000 bonus points";
+const PAGE = "Chase Sapphire Reserve. Visa Infinite. $550 Annual Fee. no foreign transaction fees. 3X points on dining. Earn 50,000 bonus points after you spend $4,000";
 
 function cliResult(overrides: Record<string, unknown> = {}): string {
   return JSON.stringify({
