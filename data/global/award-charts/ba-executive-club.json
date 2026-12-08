@@ -1,0 +1,795 @@
+{
+  "$schema": "https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0/schema/v0/award-chart.schema.json",
+  "id": "global/award-charts/ba-executive-club",
+  "events": [],
+  "initial": {
+    "effective": "2025-12-15",
+    "sources": [
+      {
+        "accessed": "2026-12-08",
+        "archive_url": null,
+        "kind": "blog",
+        "quote": null,
+        "type": "secondary",
+        "url": "https://www.turningleftforless.com/british-airways-short-haul-award-chart/"
+      },
+      {
+        "accessed": "2026-12-08",
+        "archive_url": null,
+        "kind": "blog",
+        "quote": null,
+        "type": "secondary",
+        "url": "https://awardtravelfinder.com/award-charts/british-airways"
+      },
+      {
+        "accessed": "2026-12-08",
+        "archive_url": null,
+        "kind": "blog",
+        "quote": null,
+        "type": "secondary",
+        "url": "https://milelion.com/2025/12/16/details-british-airways-avios-award-devaluation/"
+      },
+      {
+        "accessed": "2026-12-08",
+        "archive_url": null,
+        "kind": "blog",
+        "quote": null,
+        "type": "secondary",
+        "url": "https://thepointsguy.com/news/british-airways-2025-avios-devaluation/"
+      }
+    ],
+    "state": {
+      "distance_basis": "segment",
+      "dynamic": null,
+      "dynamic_carriers": [],
+      "notes": {
+        "mixed_cabin": null,
+        "open_jaw": null,
+        "stopovers": null
+      },
+      "one_way": "allowed",
+      "pricing": "chart",
+      "program": "global/programs/ba-executive-club",
+      "seasons": null,
+      "surcharges": {
+        "by_carrier": {
+          "global/carriers/ay": {
+            "level": "low",
+            "typical_usd": null
+          },
+          "global/carriers/ba": {
+            "level": "high",
+            "typical_usd": 410
+          },
+          "global/carriers/qr": {
+            "level": "high",
+            "typical_usd": null
+          }
+        },
+        "default": null
+      },
+      "tables": [
+        {
+          "carriers": "partners",
+          "rows": [
+            {
+              "distance": {
+                "max": 651,
+                "min": 1
+              },
+              "from": null,
+              "prices": {
+                "business": 14000,
+                "economy": 6500,
+                "first": null,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": null
+            },
+            {
+              "distance": {
+                "max": 1151,
+                "min": 651
+              },
+              "from": null,
+              "prices": {
+                "business": 18500,
+                "economy": 10000,
+                "first": null,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": null
+            },
+            {
+              "distance": {
+                "max": 2001,
+                "min": 1151
+              },
+              "from": null,
+              "prices": {
+                "business": 24500,
+                "economy": 12500,
+                "first": null,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": null
+            },
+            {
+              "distance": {
+                "max": 3001,
+                "min": 2001
+              },
+              "from": null,
+              "prices": {
+                "business": 43000,
+                "economy": 14500,
+                "first": null,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": null
+            }
+          ],
+          "season": null,
+          "trip": "one-way"
+        },
+        {
+          "carriers": {
+            "carriers": [
+              "global/carriers/cx"
+            ]
+          },
+          "rows": [
+            {
+              "distance": {
+                "max": 651,
+                "min": 1
+              },
+              "from": null,
+              "prices": {
+                "business": 23000,
+                "economy": 11000,
+                "first": null,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": null
+            },
+            {
+              "distance": {
+                "max": 1151,
+                "min": 651
+              },
+              "from": null,
+              "prices": {
+                "business": 33000,
+                "economy": 13500,
+                "first": null,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": null
+            },
+            {
+              "distance": {
+                "max": 2001,
+                "min": 1151
+              },
+              "from": null,
+              "prices": {
+                "business": 36000,
+                "economy": 16000,
+                "first": null,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": null
+            },
+            {
+              "distance": {
+                "max": 3001,
+                "min": 2001
+              },
+              "from": null,
+              "prices": {
+                "business": 51500,
+                "economy": 17500,
+                "first": null,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": null
+            }
+          ],
+          "season": null,
+          "trip": "one-way"
+        },
+        {
+          "carriers": {
+            "carriers": [
+              "global/carriers/jl"
+            ]
+          },
+          "rows": [
+            {
+              "distance": {
+                "max": 651,
+                "min": 1
+              },
+              "from": null,
+              "prices": {
+                "business": 19500,
+                "economy": 12000,
+                "first": null,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": null
+            },
+            {
+              "distance": {
+                "max": 1151,
+                "min": 651
+              },
+              "from": null,
+              "prices": {
+                "business": 29500,
+                "economy": 12500,
+                "first": null,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": null
+            },
+            {
+              "distance": {
+                "max": 2001,
+                "min": 1151
+              },
+              "from": null,
+              "prices": {
+                "business": 34500,
+                "economy": 16000,
+                "first": null,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": null
+            },
+            {
+              "distance": {
+                "max": 3001,
+                "min": 2001
+              },
+              "from": null,
+              "prices": {
+                "business": 51500,
+                "economy": 17500,
+                "first": null,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": null
+            }
+          ],
+          "season": null,
+          "trip": "one-way"
+        }
+      ],
+      "zones": {
+        "aberdeen": {
+          "airports_exclude": [],
+          "airports_include": [
+            "ABZ"
+          ],
+          "countries": [],
+          "regions": [],
+          "regions_exclude": []
+        },
+        "abu-dhabi": {
+          "airports_exclude": [],
+          "airports_include": [
+            "AUH"
+          ],
+          "countries": [],
+          "regions": [],
+          "regions_exclude": []
+        },
+        "abuja": {
+          "airports_exclude": [],
+          "airports_include": [
+            "ABV"
+          ],
+          "countries": [],
+          "regions": [],
+          "regions_exclude": []
+        },
+        "accra": {
+          "airports_exclude": [],
+          "airports_include": [
+            "ACC"
+          ],
+          "countries": [],
+          "regions": [],
+          "regions_exclude": []
+        },
+        "amsterdam": {
+          "airports_exclude": [],
+          "airports_include": [
+            "AMS"
+          ],
+          "countries": [],
+          "regions": [],
+          "regions_exclude": []
+        },
+        "antigua": {
+          "airports_exclude": [],
+          "airports_include": [
+            "ANU"
+          ],
+          "countries": [],
+          "regions": [],
+          "regions_exclude": []
+        },
+        "athens": {
+          "airports_exclude": [],
+          "airports_include": [
+            "ATH"
+          ],
+          "countries": [],
+          "regions": [],
+          "regions_exclude": []
+        },
+        "atlanta": {
+          "airports_exclude": [],
+          "airports_include": [
+            "ATL"
+          ],
+          "countries": [],
+          "regions": [],
+          "regions_exclude": []
+        },
+        "bahrain": {
+          "airports_exclude": [],
+          "airports_include": [],
+          "countries": [
+            "BH"
+          ],
+          "regions": [],
+          "regions_exclude": []
+        },
+        "bangkok": {
+          "airports_exclude": [],
+          "airports_include": [
+            "BKK"
+          ],
+          "countries": [],
+          "regions": [],
+          "regions_exclude": []
+        },
+        "barbados": {
+          "airports_exclude": [],
+          "airports_include": [],
+          "countries": [
+            "BB"
+          ],
+          "regions": [],
+          "regions_exclude": []
+        },
+        "barcelona": {
+          "airports_exclude": [],
+          "airports_include": [
+            "BCN"
+          ],
+          "countries": [],
+          "regions": [],
+          "regions_exclude": []
+        },
+        "berlin": {
+          "airports_exclude": [],
+          "airports_include": [
+            "BER"
+          ],
+          "countries": [],
+          "regions": [],
+          "regions_exclude": []
+        },
+        "boston": {
+          "airports_exclude": [],
+          "airports_include": [
+            "BOS"
+          ],
+          "countries": [],
+          "regions": [],
+          "regions_exclude": []
+        },
+        "buenos-aires": {
+          "airports_exclude": [],
+          "airports_include": [
+            "EZE"
+          ],
+          "countries": [],
+          "regions": [],
+          "regions_exclude": []
+        },
+        "cairo": {
+          "airports_exclude": [],
+          "airports_include": [
+            "CAI"
+          ],
+          "countries": [],
+          "regions": [],
+          "regions_exclude": []
+        },
+        "cancun": {
+          "airports_exclude": [],
+          "airports_include": [
+            "CUN"
+          ],
+          "countries": [],
+          "regions": [],
+          "regions_exclude": []
+        },
+        "cape-town": {
+          "airports_exclude": [],
+          "airports_include": [
+            "CPT"
+          ],
+          "countries": [],
+          "regions": [],
+          "regions_exclude": []
+        },
+        "chicago": {
+          "airports_exclude": [],
+          "airports_include": [
+            "ORD"
+          ],
+          "countries": [],
+          "regions": [],
+          "regions_exclude": []
+        },
+        "copenhagen": {
+          "airports_exclude": [],
+          "airports_include": [
+            "CPH"
+          ],
+          "countries": [],
+          "regions": [],
+          "regions_exclude": []
+        },
+        "delhi": {
+          "airports_exclude": [],
+          "airports_include": [
+            "DEL"
+          ],
+          "countries": [],
+          "regions": [],
+          "regions_exclude": []
+        },
+        "doha": {
+          "airports_exclude": [],
+          "airports_include": [
+            "DOH"
+          ],
+          "countries": [],
+          "regions": [],
+          "regions_exclude": []
+        },
+        "dubai": {
+          "airports_exclude": [],
+          "airports_include": [
+            "DXB"
+          ],
+          "countries": [],
+          "regions": [],
+          "regions_exclude": []
+        },
+        "dublin": {
+          "airports_exclude": [],
+          "airports_include": [
+            "DUB"
+          ],
+          "countries": [],
+          "regions": [],
+          "regions_exclude": []
+        },
+        "hong-kong": {
+          "airports_exclude": [],
+          "airports_include": [],
+          "countries": [
+            "HK"
+          ],
+          "regions": [],
+          "regions_exclude": []
+        },
+        "istanbul": {
+          "airports_exclude": [],
+          "airports_include": [
+            "IST"
+          ],
+          "countries": [],
+          "regions": [],
+          "regions_exclude": []
+        },
+        "johannesburg": {
+          "airports_exclude": [],
+          "airports_include": [
+            "JNB"
+          ],
+          "countries": [],
+          "regions": [],
+          "regions_exclude": []
+        },
+        "kuala-lumpur": {
+          "airports_exclude": [],
+          "airports_include": [
+            "KUL"
+          ],
+          "countries": [],
+          "regions": [],
+          "regions_exclude": []
+        },
+        "lagos": {
+          "airports_exclude": [],
+          "airports_include": [
+            "LOS"
+          ],
+          "countries": [],
+          "regions": [],
+          "regions_exclude": []
+        },
+        "lisbon": {
+          "airports_exclude": [],
+          "airports_include": [
+            "LIS"
+          ],
+          "countries": [],
+          "regions": [],
+          "regions_exclude": []
+        },
+        "london": {
+          "airports_exclude": [],
+          "airports_include": [
+            "LCY",
+            "LGW",
+            "LHR",
+            "LTN",
+            "SEN",
+            "STN"
+          ],
+          "countries": [],
+          "regions": [],
+          "regions_exclude": []
+        },
+        "los-angeles": {
+          "airports_exclude": [],
+          "airports_include": [
+            "LAX"
+          ],
+          "countries": [],
+          "regions": [],
+          "regions_exclude": []
+        },
+        "madrid": {
+          "airports_exclude": [],
+          "airports_include": [
+            "MAD"
+          ],
+          "countries": [],
+          "regions": [],
+          "regions_exclude": []
+        },
+        "maldives": {
+          "airports_exclude": [],
+          "airports_include": [],
+          "countries": [
+            "MV"
+          ],
+          "regions": [],
+          "regions_exclude": []
+        },
+        "marrakech": {
+          "airports_exclude": [],
+          "airports_include": [
+            "RAK"
+          ],
+          "countries": [],
+          "regions": [],
+          "regions_exclude": []
+        },
+        "mauritius": {
+          "airports_exclude": [],
+          "airports_include": [],
+          "countries": [
+            "MU"
+          ],
+          "regions": [],
+          "regions_exclude": []
+        },
+        "mexico-city": {
+          "airports_exclude": [],
+          "airports_include": [
+            "MEX"
+          ],
+          "countries": [],
+          "regions": [],
+          "regions_exclude": []
+        },
+        "miami": {
+          "airports_exclude": [],
+          "airports_include": [
+            "MIA"
+          ],
+          "countries": [],
+          "regions": [],
+          "regions_exclude": []
+        },
+        "milan": {
+          "airports_exclude": [],
+          "airports_include": [
+            "MXP"
+          ],
+          "countries": [],
+          "regions": [],
+          "regions_exclude": []
+        },
+        "mumbai": {
+          "airports_exclude": [],
+          "airports_include": [
+            "BOM"
+          ],
+          "countries": [],
+          "regions": [],
+          "regions_exclude": []
+        },
+        "nairobi": {
+          "airports_exclude": [],
+          "airports_include": [
+            "NBO"
+          ],
+          "countries": [],
+          "regions": [],
+          "regions_exclude": []
+        },
+        "new-york": {
+          "airports_exclude": [],
+          "airports_include": [
+            "JFK"
+          ],
+          "countries": [],
+          "regions": [],
+          "regions_exclude": []
+        },
+        "oslo": {
+          "airports_exclude": [],
+          "airports_include": [
+            "OSL"
+          ],
+          "countries": [],
+          "regions": [],
+          "regions_exclude": []
+        },
+        "paris": {
+          "airports_exclude": [],
+          "airports_include": [
+            "CDG"
+          ],
+          "countries": [],
+          "regions": [],
+          "regions_exclude": []
+        },
+        "prague": {
+          "airports_exclude": [],
+          "airports_include": [
+            "PRG"
+          ],
+          "countries": [],
+          "regions": [],
+          "regions_exclude": []
+        },
+        "rome": {
+          "airports_exclude": [],
+          "airports_include": [
+            "FCO"
+          ],
+          "countries": [],
+          "regions": [],
+          "regions_exclude": []
+        },
+        "san-francisco": {
+          "airports_exclude": [],
+          "airports_include": [
+            "SFO"
+          ],
+          "countries": [],
+          "regions": [],
+          "regions_exclude": []
+        },
+        "sao-paulo": {
+          "airports_exclude": [],
+          "airports_include": [
+            "GRU"
+          ],
+          "countries": [],
+          "regions": [],
+          "regions_exclude": []
+        },
+        "shanghai": {
+          "airports_exclude": [],
+          "airports_include": [
+            "PVG"
+          ],
+          "countries": [],
+          "regions": [],
+          "regions_exclude": []
+        },
+        "singapore": {
+          "airports_exclude": [],
+          "airports_include": [],
+          "countries": [
+            "SG"
+          ],
+          "regions": [],
+          "regions_exclude": []
+        },
+        "sydney": {
+          "airports_exclude": [],
+          "airports_include": [
+            "SYD"
+          ],
+          "countries": [],
+          "regions": [],
+          "regions_exclude": []
+        },
+        "tel-aviv": {
+          "airports_exclude": [],
+          "airports_include": [
+            "TLV"
+          ],
+          "countries": [],
+          "regions": [],
+          "regions_exclude": []
+        },
+        "tokyo": {
+          "airports_exclude": [],
+          "airports_include": [
+            "HND"
+          ],
+          "countries": [],
+          "regions": [],
+          "regions_exclude": []
+        },
+        "toronto": {
+          "airports_exclude": [],
+          "airports_include": [
+            "YYZ"
+          ],
+          "countries": [],
+          "regions": [],
+          "regions_exclude": []
+        },
+        "vienna": {
+          "airports_exclude": [],
+          "airports_include": [
+            "VIE"
+          ],
+          "countries": [],
+          "regions": [],
+          "regions_exclude": []
+        },
+        "washington": {
+          "airports_exclude": [],
+          "airports_include": [
+            "IAD"
+          ],
+          "countries": [],
+          "regions": [],
+          "regions_exclude": []
+        }
+      }
+    }
+  }
+}
