@@ -35,3 +35,18 @@ test("when two airports share a code, the large one wins", () => {
 test("a CSV without the expected columns fails with the column's name", () => {
   assert.throws(() => toAirports(parseCsv("id,name\n1,x\n")), /iata_code/);
 });
+
+test("Chinese provinces use their current ISO 3166-2 letter codes", () => {
+  const csv = [
+    HEADER,
+    '1,ZBAA,large_airport,"Beijing Capital International Airport",40.08,116.58,116,AS,CN,CN-11,Beijing,yes,ZBAA,PEK,,,,',
+    '2,ZWWW,large_airport,"Urumqi Diwopu International Airport",43.9,87.47,2125,AS,CN,CN-65,Urumqi,yes,ZWWW,URC,,,,',
+    '3,ZSPD,large_airport,"Shanghai Pudong International Airport",31.14,121.8,13,AS,CN,CN-SH,Shanghai,yes,ZSPD,PVG,,,,',
+  ].join("\n");
+  assert.deepEqual(toAirports(parseCsv(csv)).map((a) => a.region), ["CN-BJ", "CN-SH", "CN-XJ"]);
+});
+
+test("a Chinese region code with no known letter form is kept as printed", () => {
+  const csv = [HEADER, "1,XXXX,large_airport,Somewhere,1,1,0,AS,CN,CN-99,X,yes,,ZZZ,,,,"].join("\n");
+  assert.deepEqual(toAirports(parseCsv(csv)).map((a) => a.region), ["CN-99"]);
+});

@@ -64,7 +64,7 @@
       "lat": 47.7499,
       "lon": 88.0858,
       "name": "Altay Xuedu Airport",
-      "region": "CN-65"
+      "region": "CN-XJ"
     },
     {
       "country": "BR",
@@ -280,7 +280,7 @@
       "lat": 25.0834,
       "lon": 104.9608,
       "name": "Xingyi Wanfenglin Airport",
-      "region": "CN-52"
+      "region": "CN-GZ"
     },
     {
       "country": "US",
@@ -376,7 +376,7 @@
       "lat": 23.7206,
       "lon": 106.96,
       "name": "Baise (Bose) Bama Airport",
-      "region": "CN-45"
+      "region": "CN-GX"
     },
     {
       "country": "AR",
@@ -680,7 +680,7 @@
       "lat": 41.2625,
       "lon": 80.2917,
       "name": "Aksu Hongqipo Airport",
-      "region": "CN-65"
+      "region": "CN-XJ"
     },
     {
       "country": "KZ",
@@ -904,7 +904,7 @@
       "lat": 41.1053,
       "lon": 122.854,
       "name": "Anshan Teng'ao Airport / Anshan Air Base",
-      "region": "CN-21"
+      "region": "CN-LN"
     },
     {
       "country": "IT",
@@ -1000,7 +1000,7 @@
       "lat": 30.5822,
       "lon": 117.05,
       "name": "Anqing Tianzhushan Airport / Anqing North Air Base",
-      "region": "CN-34"
+      "region": "CN-AH"
     },
     {
       "country": "SA",
@@ -1344,7 +1344,7 @@
       "lat": 26.2606,
       "lon": 105.8733,
       "name": "Anshun Huangguoshu Airport",
-      "region": "CN-52"
+      "region": "CN-GZ"
     },
     {
       "country": "MN",
@@ -1440,7 +1440,7 @@
       "lat": 38.7483,
       "lon": 105.5842,
       "name": "Alxa Left Banner Bayanhot Airport",
-      "region": "CN-15"
+      "region": "CN-NM"
     },
     {
       "country": "JP",
@@ -1600,7 +1600,7 @@
       "lat": 19.141,
       "lon": 110.4528,
       "name": "Qionghai Bo'ao Airport",
-      "region": "CN-46"
+      "region": "CN-HI"
     },
     {
       "country": "CN",
@@ -1608,7 +1608,7 @@
       "lat": 40.56,
       "lon": 109.997,
       "name": "Baotou Donghe International Airport",
-      "region": "CN-15"
+      "region": "CN-NM"
     },
     {
       "country": "RU",
@@ -1984,7 +1984,7 @@
       "lat": 27.2671,
       "lon": 105.4721,
       "name": "Bijie Feixiong Airport",
-      "region": "CN-52"
+      "region": "CN-GZ"
     },
     {
       "country": "US",
@@ -2024,7 +2024,7 @@
       "lat": 33.1663,
       "lon": 117.0583,
       "name": "Bengbu Tenghu Airport",
-      "region": "CN-34"
+      "region": "CN-AH"
     },
     {
       "country": "CO",
@@ -2224,7 +2224,7 @@
       "lat": 21.5387,
       "lon": 109.2937,
       "name": "Beihai Fucheng Airport",
-      "region": "CN-45"
+      "region": "CN-GX"
     },
     {
       "country": "FR",
@@ -2744,7 +2744,7 @@
       "lat": 39.6664,
       "lon": 119.0614,
       "name": "Qinhuangdao Beidaihe Airport",
-      "region": "CN-13"
+      "region": "CN-HE"
     },
     {
       "country": "CN",
@@ -2752,7 +2752,7 @@
       "lat": 44.8955,
       "lon": 82.3001,
       "name": "Bole Alashankou Airport",
-      "region": "CN-65"
+      "region": "CN-XJ"
     },
     {
       "country": "ID",
@@ -2784,7 +2784,7 @@
       "lat": 30.5536,
       "lon": 97.1083,
       "name": "Qamdo Bangda Airport",
-      "region": "CN-54"
+      "region": "CN-XZ"
     },
     {
       "country": "MG",
@@ -2992,7 +2992,7 @@
       "lat": 25.0533,
       "lon": 99.1683,
       "name": "Baoshan Yunrui Airport",
-      "region": "CN-53"
+      "region": "CN-YN"
     },
     {
       "country": "GQ",
@@ -3432,7 +3432,7 @@
       "lat": 31.7384,
       "lon": 106.6449,
       "name": "Bazhong Enyang Airport",
-      "region": "CN-51"
+      "region": "CN-SC"
     },
     {
       "country": "AO",
@@ -3512,7 +3512,7 @@
       "lat": 23.3924,
       "lon": 113.299,
       "name": "Guangzhou Baiyun International Airport",
-      "region": "CN-44"
+      "region": "CN-GD"
     },
     {
       "country": "HT",
@@ -3704,7 +3704,7 @@
       "lat": 41.1225,
       "lon": 118.0739,
       "name": "Chengde Puning Airport",
-      "region": "CN-13"
+      "region": "CN-HE"
     },
     {
       "country": "FR",
@@ -3880,7 +3880,7 @@
       "lat": 28.9189,
       "lon": 111.64,
       "name": "Changde Taohuayuan Airport",
-      "region": "CN-43"
+      "region": "CN-HN"
     },
     {
       "country": "BR",
@@ -3928,7 +3928,7 @@
       "lat": 34.5265,
       "lon": 113.8492,
       "name": "Zhengzhou Xinzheng International Airport",
-      "region": "CN-41"
+      "region": "CN-HA"
     },
     {
       "country": "BD",
@@ -3944,7 +3944,7 @@
       "lat": 43.9962,
       "lon": 125.685,
       "name": "Changchun Longjia International Airport",
-      "region": "CN-22"
+      "region": "CN-JL"
     },
     {
       "country": "BR",
@@ -3984,7 +3984,7 @@
       "lat": 41.5381,
       "lon": 120.435,
       "name": "Chaoyang Airport",
-      "region": "CN-21"
+      "region": "CN-LN"
     },
     {
       "country": "PE",
@@ -4064,7 +4064,7 @@
       "lat": 42.1597,
       "lon": 118.841,
       "name": "Chifeng Yulong Airport",
-      "region": "CN-15"
+      "region": "CN-NM"
     },
     {
       "country": "BO",
@@ -4192,7 +4192,7 @@
       "lat": 29.7123,
       "lon": 106.6519,
       "name": "Chongqing Jiangbei International Airport",
-      "region": "CN-50"
+      "region": "CN-CQ"
     },
     {
       "country": "RU",
@@ -4608,7 +4608,7 @@
       "lat": 29.4657,
       "lon": 107.6937,
       "name": "Chongqing Xiannüshan Airport",
-      "region": "CN-50"
+      "region": "CN-CQ"
     },
     {
       "country": "RO",
@@ -4720,7 +4720,7 @@
       "lat": 28.1892,
       "lon": 113.22,
       "name": "Changsha Huanghua International Airport",
-      "region": "CN-43"
+      "region": "CN-HN"
     },
     {
       "country": "RU",
@@ -4800,7 +4800,7 @@
       "lat": 30.5583,
       "lon": 103.946,
       "name": "Chengdu Shuangliu International Airport",
-      "region": "CN-51"
+      "region": "CN-SC"
     },
     {
       "country": "CO",
@@ -4952,7 +4952,7 @@
       "lat": 23.2763,
       "lon": 99.3732,
       "name": "Cangyuan Washan Airport",
-      "region": "CN-53"
+      "region": "CN-YN"
     },
     {
       "country": "GB",
@@ -5128,7 +5128,7 @@
       "lat": 31.9205,
       "lon": 119.7755,
       "name": "Changzhou Benniu International Airport",
-      "region": "CN-32"
+      "region": "CN-JS"
     },
     {
       "country": "US",
@@ -5184,7 +5184,7 @@
       "lat": 40.0614,
       "lon": 113.4805,
       "name": "Datong Yungang International Airport",
-      "region": "CN-14"
+      "region": "CN-SX"
     },
     {
       "country": "PG",
@@ -5224,7 +5224,7 @@
       "lat": 45.5053,
       "lon": 123.0197,
       "name": "Baicheng Chang'an Airport",
-      "region": "CN-22"
+      "region": "CN-JL"
     },
     {
       "country": "AU",
@@ -5288,7 +5288,7 @@
       "lat": 29.3163,
       "lon": 100.0603,
       "name": "Daocheng Yading Airport",
-      "region": "CN-51"
+      "region": "CN-SC"
     },
     {
       "country": "US",
@@ -5304,7 +5304,7 @@
       "lat": 40.0255,
       "lon": 124.2867,
       "name": "Dandong Langtou International Airport",
-      "region": "CN-21"
+      "region": "CN-LN"
     },
     {
       "country": "CN",
@@ -5312,7 +5312,7 @@
       "lat": 28.6046,
       "lon": 86.798,
       "name": "Shigatse Tingri Airport",
-      "region": "CN-54"
+      "region": "CN-XZ"
     },
     {
       "country": "PK",
@@ -5448,7 +5448,7 @@
       "lat": 27.7936,
       "lon": 99.6772,
       "name": "Diqing Shangri-La Airport",
-      "region": "CN-53"
+      "region": "CN-YN"
     },
     {
       "country": "US",
@@ -5544,7 +5544,7 @@
       "lat": 38.9657,
       "lon": 121.5385,
       "name": "Dalian Zhoushuizi International Airport",
-      "region": "CN-21"
+      "region": "CN-LN"
     },
     {
       "country": "FR",
@@ -5592,7 +5592,7 @@
       "lat": 25.6494,
       "lon": 100.319,
       "name": "Dali Fengyi Airport",
-      "region": "CN-53"
+      "region": "CN-YN"
     },
     {
       "country": "MN",
@@ -5656,7 +5656,7 @@
       "lat": 40.162,
       "lon": 94.8128,
       "name": "Dunhuang Mogao International Airport",
-      "region": "CN-62"
+      "region": "CN-GS"
     },
     {
       "country": "TR",
@@ -5720,7 +5720,7 @@
       "lat": 37.5014,
       "lon": 118.7899,
       "name": "Dongying Shengli Airport",
-      "region": "CN-37"
+      "region": "CN-SD"
     },
     {
       "country": "PH",
@@ -5816,7 +5816,7 @@
       "lat": 39.4935,
       "lon": 109.8599,
       "name": "Ordos Ejin Horo International Airport",
-      "region": "CN-15"
+      "region": "CN-NM"
     },
     {
       "country": "KP",
@@ -5856,7 +5856,7 @@
       "lat": 48.441,
       "lon": 126.1284,
       "name": "Wudalianchi Dedu Airport",
-      "region": "CN-23"
+      "region": "CN-HL"
     },
     {
       "country": "US",
@@ -5984,7 +5984,7 @@
       "lat": 29.1047,
       "lon": 110.4428,
       "name": "Zhangjiajie Hehua International Airport",
-      "region": "CN-43"
+      "region": "CN-HN"
     },
     {
       "country": "RU",
@@ -6016,7 +6016,7 @@
       "lat": 31.0488,
       "lon": 107.4356,
       "name": "Dazhou Jinya Airport",
-      "region": "CN-51"
+      "region": "CN-SC"
     },
     {
       "country": "KZ",
@@ -6192,7 +6192,7 @@
       "lat": 30.3412,
       "lon": 115.0393,
       "name": "Ezhou Huahu International Airport",
-      "region": "CN-42"
+      "region": "CN-HB"
     },
     {
       "country": "RU",
@@ -6368,7 +6368,7 @@
       "lat": 30.3203,
       "lon": 109.485,
       "name": "Enshi Xujiaping Airport",
-      "region": "CN-42"
+      "region": "CN-HB"
     },
     {
       "country": "PY",
@@ -6392,7 +6392,7 @@
       "lat": 36.4794,
       "lon": 109.4641,
       "name": "Yan'an Nanniwan Airport",
-      "region": "CN-61"
+      "region": "CN-SN"
     },
     {
       "country": "CO",
@@ -6472,7 +6472,7 @@
       "lat": 43.4241,
       "lon": 112.0911,
       "name": "Erenhot Saiwusu International Airport",
-      "region": "CN-15"
+      "region": "CN-NM"
     },
     {
       "country": "NA",
@@ -7032,7 +7032,7 @@
       "lat": 25.9293,
       "lon": 119.6725,
       "name": "Fuzhou Changle International Airport",
-      "region": "CN-35"
+      "region": "CN-FJ"
     },
     {
       "country": "US",
@@ -7200,7 +7200,7 @@
       "lat": 32.8822,
       "lon": 115.7344,
       "name": "Fuyang Xiguan Airport",
-      "region": "CN-34"
+      "region": "CN-AH"
     },
     {
       "country": "JP",
@@ -7232,7 +7232,7 @@
       "lat": 23.0825,
       "lon": 113.0708,
       "name": "Foshan Shadi Airport",
-      "region": "CN-44"
+      "region": "CN-GD"
     },
     {
       "country": "US",
@@ -7248,7 +7248,7 @@
       "lat": 48.1972,
       "lon": 134.363,
       "name": "Fuyuan Dongji Airport",
-      "region": "CN-23"
+      "region": "CN-HL"
     },
     {
       "country": "CN",
@@ -7256,7 +7256,7 @@
       "lat": 46.8042,
       "lon": 89.512,
       "name": "Fuyun Koktokay Airport",
-      "region": "CN-65"
+      "region": "CN-XJ"
     },
     {
       "country": "US",
@@ -7768,7 +7768,7 @@
       "lat": 34.4181,
       "lon": 100.3011,
       "name": "Golog Maqên Airport",
-      "region": "CN-63"
+      "region": "CN-QH"
     },
     {
       "country": "PF",
@@ -7880,7 +7880,7 @@
       "lat": 36.4006,
       "lon": 94.7861,
       "name": "Golmud Airport",
-      "region": "CN-63"
+      "region": "CN-QH"
     },
     {
       "country": "SE",
@@ -8224,7 +8224,7 @@
       "lat": 34.819,
       "lon": 102.6223,
       "name": "Gannan Xiahe Airport",
-      "region": "CN-62"
+      "region": "CN-GS"
     },
     {
       "country": "BO",
@@ -8272,7 +8272,7 @@
       "lat": 32.3903,
       "lon": 105.6946,
       "name": "Guangyuan Panlong Airport",
-      "region": "CN-51"
+      "region": "CN-SC"
     },
     {
       "country": "CN",
@@ -8280,7 +8280,7 @@
       "lat": 36.0789,
       "lon": 106.2169,
       "name": "Guyuan Liupanshan Airport",
-      "region": "CN-64"
+      "region": "CN-NX"
     },
     {
       "country": "US",
@@ -8344,7 +8344,7 @@
       "lat": 19.9349,
       "lon": 110.459,
       "name": "Haikou Meilan International Airport",
-      "region": "CN-46"
+      "region": "CN-HI"
     },
     {
       "country": "DE",
@@ -8424,7 +8424,7 @@
       "lat": 24.8043,
       "lon": 107.7108,
       "name": "Hechi Jinchengjiang Airport",
-      "region": "CN-45"
+      "region": "CN-GX"
     },
     {
       "country": "US",
@@ -8440,7 +8440,7 @@
       "lat": 25.7534,
       "lon": 112.8454,
       "name": "Chenzhou Beihu Airport",
-      "region": "CN-43"
+      "region": "CN-HN"
     },
     {
       "country": "DE",
@@ -8456,7 +8456,7 @@
       "lat": 36.5248,
       "lon": 114.4241,
       "name": "Handan Airport",
-      "region": "CN-13"
+      "region": "CN-HE"
     },
     {
       "country": "IR",
@@ -8512,7 +8512,7 @@
       "lat": 50.1716,
       "lon": 127.3089,
       "name": "Heihe Aihui Airport",
-      "region": "CN-23"
+      "region": "CN-HL"
     },
     {
       "country": "FI",
@@ -8536,7 +8536,7 @@
       "lat": 40.4797,
       "lon": 111.5731,
       "name": "Hohhot Shengle International Airport",
-      "region": "CN-15"
+      "region": "CN-NM"
     },
     {
       "country": "IL",
@@ -8552,7 +8552,7 @@
       "lat": 31.9878,
       "lon": 116.9769,
       "name": "Hefei Xinqiao International Airport",
-      "region": "CN-34"
+      "region": "CN-AH"
     },
     {
       "country": "IS",
@@ -8584,7 +8584,7 @@
       "lat": 30.2361,
       "lon": 120.4289,
       "name": "Hangzhou Xiaoshan International Airport",
-      "region": "CN-33"
+      "region": "CN-ZJ"
     },
     {
       "country": "IN",
@@ -8664,7 +8664,7 @@
       "lat": 33.7927,
       "lon": 119.1267,
       "name": "Huai'an Lianshui Airport",
-      "region": "CN-32"
+      "region": "CN-JS"
     },
     {
       "country": "US",
@@ -8720,7 +8720,7 @@
       "lat": 27.4431,
       "lon": 109.7047,
       "name": "Huaihua Zhijiang Airport",
-      "region": "CN-43"
+      "region": "CN-HN"
     },
     {
       "country": "IN",
@@ -8784,7 +8784,7 @@
       "lat": 49.2086,
       "lon": 119.8223,
       "name": "Hulunbuir Hailar Airport",
-      "region": "CN-15"
+      "region": "CN-NM"
     },
     {
       "country": "SH",
@@ -8848,7 +8848,7 @@
       "lat": 42.8414,
       "lon": 93.6692,
       "name": "Hami Airport",
-      "region": "CN-65"
+      "region": "CN-XJ"
     },
     {
       "country": "MX",
@@ -8904,7 +8904,7 @@
       "lat": 26.7221,
       "lon": 112.618,
       "name": "Hengyang Nanyue Airport",
-      "region": "CN-43"
+      "region": "CN-HN"
     },
     {
       "country": "US",
@@ -8992,7 +8992,7 @@
       "lat": 31.626,
       "lon": 110.34,
       "name": "Shennongjia Hongping Airport",
-      "region": "CN-42"
+      "region": "CN-HB"
     },
     {
       "country": "VN",
@@ -9016,7 +9016,7 @@
       "lat": 37.6613,
       "lon": 75.2889,
       "name": "Tashikuergan Hongqilafu Airport",
-      "region": "CN-65"
+      "region": "CN-XJ"
     },
     {
       "country": "CN",
@@ -9024,7 +9024,7 @@
       "lat": 45.6234,
       "lon": 126.25,
       "name": "Harbin Taiping International Airport",
-      "region": "CN-23"
+      "region": "CN-HL"
     },
     {
       "country": "ZW",
@@ -9080,7 +9080,7 @@
       "lat": 24.9786,
       "lon": 113.421,
       "name": "Shaoguan Danxia Airport",
-      "region": "CN-44"
+      "region": "CN-GD"
     },
     {
       "country": "JP",
@@ -9104,7 +9104,7 @@
       "lat": 29.9339,
       "lon": 122.3623,
       "name": "Zhoushan Putuoshan International Airport",
-      "region": "CN-33"
+      "region": "CN-ZJ"
     },
     {
       "country": "IN",
@@ -9160,7 +9160,7 @@
       "lat": 37.0385,
       "lon": 79.8649,
       "name": "Hotan Airport",
-      "region": "CN-65"
+      "region": "CN-XJ"
     },
     {
       "country": "US",
@@ -9176,7 +9176,7 @@
       "lat": 38.2016,
       "lon": 90.8378,
       "name": "Huatugou Airport",
-      "region": "CN-63"
+      "region": "CN-QH"
     },
     {
       "country": "TR",
@@ -9216,7 +9216,7 @@
       "lat": 45.4872,
       "lon": 119.4072,
       "name": "Holingol Huolinhe Airport",
-      "region": "CN-15"
+      "region": "CN-NM"
     },
     {
       "country": "PE",
@@ -9248,7 +9248,7 @@
       "lat": 23.05,
       "lon": 114.6,
       "name": "Huizhou Pingtan Airport",
-      "region": "CN-44"
+      "region": "CN-GD"
     },
     {
       "country": "AU",
@@ -9304,7 +9304,7 @@
       "lat": 37.1253,
       "lon": 97.2687,
       "name": "Haixi Delingha Airport",
-      "region": "CN-63"
+      "region": "CN-QH"
     },
     {
       "country": "US",
@@ -9328,7 +9328,7 @@
       "lat": 28.5622,
       "lon": 121.429,
       "name": "Taizhou Luqiao Airport",
-      "region": "CN-33"
+      "region": "CN-ZJ"
     },
     {
       "country": "US",
@@ -9344,7 +9344,7 @@
       "lat": 35.213,
       "lon": 115.7367,
       "name": "Heze Mudan Airport",
-      "region": "CN-37"
+      "region": "CN-SD"
     },
     {
       "country": "CN",
@@ -9352,7 +9352,7 @@
       "lat": 33.1335,
       "lon": 107.2038,
       "name": "Hanzhong Chenggu Airport",
-      "region": "CN-61"
+      "region": "CN-SN"
     },
     {
       "country": "CN",
@@ -9360,7 +9360,7 @@
       "lat": 26.3222,
       "lon": 109.1499,
       "name": "Liping Airport",
-      "region": "CN-52"
+      "region": "CN-GZ"
     },
     {
       "country": "RU",
@@ -9720,7 +9720,7 @@
       "lat": 38.3228,
       "lon": 106.3932,
       "name": "Yinchuan Hedong International Airport",
-      "region": "CN-64"
+      "region": "CN-NX"
     },
     {
       "country": "US",
@@ -9864,7 +9864,7 @@
       "lat": 38.2345,
       "lon": 85.4655,
       "name": "Qiemo Yudu Airport",
-      "region": "CN-65"
+      "region": "CN-XJ"
     },
     {
       "country": "CN",
@@ -9872,7 +9872,7 @@
       "lat": 35.8026,
       "lon": 107.5989,
       "name": "Qingyang Xifeng Airport",
-      "region": "CN-62"
+      "region": "CN-GS"
     },
     {
       "country": "CL",
@@ -10336,7 +10336,7 @@
       "lat": 29.3386,
       "lon": 117.176,
       "name": "Jingdezhen Luojia Airport",
-      "region": "CN-36"
+      "region": "CN-JX"
     },
     {
       "country": "SA",
@@ -10392,7 +10392,7 @@
       "lat": 50.3714,
       "lon": 124.1175,
       "name": "Daxing'anling Elunchun Airport",
-      "region": "CN-23"
+      "region": "CN-HL"
     },
     {
       "country": "CN",
@@ -10400,7 +10400,7 @@
       "lat": 39.8591,
       "lon": 98.3393,
       "name": "Jiayuguan International Airport",
-      "region": "CN-62"
+      "region": "CN-GS"
     },
     {
       "country": "CN",
@@ -10408,7 +10408,7 @@
       "lat": 26.8569,
       "lon": 114.737,
       "name": "Jinggangshan Airport",
-      "region": "CN-36"
+      "region": "CN-JX"
     },
     {
       "country": "MY",
@@ -10424,7 +10424,7 @@
       "lat": 21.9746,
       "lon": 100.7622,
       "name": "Xishuangbanna Gasa International Airport",
-      "region": "CN-53"
+      "region": "CN-YN"
     },
     {
       "country": "US",
@@ -10456,7 +10456,7 @@
       "lat": 38.5422,
       "lon": 102.3483,
       "name": "Jinchang Jinchuan Airport",
-      "region": "CN-62"
+      "region": "CN-GS"
     },
     {
       "country": "ET",
@@ -10480,7 +10480,7 @@
       "lat": 29.5133,
       "lon": 108.8311,
       "name": "Qianjiang Wulingshan Airport",
-      "region": "CN-50"
+      "region": "CN-CQ"
     },
     {
       "country": "BR",
@@ -10496,7 +10496,7 @@
       "lat": 24.7959,
       "lon": 118.5886,
       "name": "Quanzhou Jinjiang International Airport",
-      "region": "CN-35"
+      "region": "CN-FJ"
     },
     {
       "country": "GL",
@@ -10552,7 +10552,7 @@
       "lat": 22.4177,
       "lon": 99.784,
       "name": "Lancang Jingmai Airport",
-      "region": "CN-53"
+      "region": "CN-YN"
     },
     {
       "country": "GR",
@@ -10576,7 +10576,7 @@
       "lat": 46.8428,
       "lon": 130.4643,
       "name": "Jiamusi Songjiang International Airport",
-      "region": "CN-23"
+      "region": "CN-HL"
     },
     {
       "country": "ZA",
@@ -10592,7 +10592,7 @@
       "lat": 35.6474,
       "lon": 116.7433,
       "name": "Jining Da'an Airport",
-      "region": "CN-37"
+      "region": "CN-SD"
     },
     {
       "country": "CN",
@@ -10600,7 +10600,7 @@
       "lat": 30.6981,
       "lon": 120.6631,
       "name": "Jiaxing Nanhu Airport",
-      "region": "CN-33"
+      "region": "CN-ZJ"
     },
     {
       "country": "US",
@@ -10616,7 +10616,7 @@
       "lat": 40.936,
       "lon": 121.2771,
       "name": "Jinzhou Bay Airport",
-      "region": "CN-21"
+      "region": "CN-LN"
     },
     {
       "country": "FI",
@@ -10712,7 +10712,7 @@
       "lat": 47.1082,
       "lon": 132.6579,
       "name": "Jiansanjiang Shidi Airport",
-      "region": "CN-23"
+      "region": "CN-HL"
     },
     {
       "country": "BD",
@@ -10776,7 +10776,7 @@
       "lat": 28.9661,
       "lon": 118.8988,
       "name": "Quzhou Airport",
-      "region": "CN-33"
+      "region": "CN-ZJ"
     },
     {
       "country": "CN",
@@ -10784,7 +10784,7 @@
       "lat": 45.293,
       "lon": 131.193,
       "name": "Jixi Xingkaihu Airport",
-      "region": "CN-23"
+      "region": "CN-HL"
     },
     {
       "country": "FI",
@@ -10800,7 +10800,7 @@
       "lat": 32.8533,
       "lon": 103.6822,
       "name": "Jiuzhai Huanglong Airport",
-      "region": "CN-51"
+      "region": "CN-SC"
     },
     {
       "country": "ZW",
@@ -11104,7 +11104,7 @@
       "lat": 30.1425,
       "lon": 101.7387,
       "name": "Kangding Airport",
-      "region": "CN-51"
+      "region": "CN-SC"
     },
     {
       "country": "IR",
@@ -11120,7 +11120,7 @@
       "lat": 39.5423,
       "lon": 76.0202,
       "name": "Kashgar Laining International Airport",
-      "region": "CN-65"
+      "region": "CN-XJ"
     },
     {
       "country": "TW",
@@ -11152,7 +11152,7 @@
       "lat": 28.8648,
       "lon": 115.9027,
       "name": "Nanchang Changbei International Airport",
-      "region": "CN-36"
+      "region": "CN-JX"
     },
     {
       "country": "OM",
@@ -11272,7 +11272,7 @@
       "lat": 26.972,
       "lon": 107.988,
       "name": "Kaili Huangping Airport",
-      "region": "CN-52"
+      "region": "CN-GZ"
     },
     {
       "country": "CN",
@@ -11280,7 +11280,7 @@
       "lat": 48.2223,
       "lon": 86.9959,
       "name": "Burqin Kanas Airport",
-      "region": "CN-65"
+      "region": "CN-XJ"
     },
     {
       "country": "ID",
@@ -11440,7 +11440,7 @@
       "lat": 25.1103,
       "lon": 102.9367,
       "name": "Kunming Changshui International Airport",
-      "region": "CN-53"
+      "region": "CN-YN"
     },
     {
       "country": "JP",
@@ -11664,7 +11664,7 @@
       "lat": 41.615,
       "lon": 86.1408,
       "name": "Korla Licheng Airport",
-      "region": "CN-65"
+      "region": "CN-XJ"
     },
     {
       "country": "SE",
@@ -12008,7 +12008,7 @@
       "lat": 26.5418,
       "lon": 106.804,
       "name": "Guiyang Longdongbao International Airport",
-      "region": "CN-52"
+      "region": "CN-GZ"
     },
     {
       "country": "KW",
@@ -12032,7 +12032,7 @@
       "lat": 25.2198,
       "lon": 110.0396,
       "name": "Guilin Liangjiang International Airport",
-      "region": "CN-45"
+      "region": "CN-GX"
     },
     {
       "country": "AU",
@@ -12376,7 +12376,7 @@
       "lat": 25.6759,
       "lon": 116.7459,
       "name": "Liancheng Guanzhishan Airport",
-      "region": "CN-35"
+      "region": "CN-FJ"
     },
     {
       "country": "GB",
@@ -12408,7 +12408,7 @@
       "lat": 47.7521,
       "lon": 129.0191,
       "name": "Yichun Lindu Airport",
-      "region": "CN-23"
+      "region": "CN-HL"
     },
     {
       "country": "MY",
@@ -12528,7 +12528,7 @@
       "lat": 36.1326,
       "lon": 111.6412,
       "name": "Linfen Yaodu Airport",
-      "region": "CN-14"
+      "region": "CN-SX"
     },
     {
       "country": "US",
@@ -12640,7 +12640,7 @@
       "lat": 36.5152,
       "lon": 103.62,
       "name": "Lanzhou Zhongchuan International Airport",
-      "region": "CN-62"
+      "region": "CN-GS"
     },
     {
       "country": "NC",
@@ -12736,7 +12736,7 @@
       "lat": 26.6775,
       "lon": 100.2449,
       "name": "Lijiang Sanyi International Airport",
-      "region": "CN-53"
+      "region": "CN-YN"
     },
     {
       "country": "SI",
@@ -12784,7 +12784,7 @@
       "lat": 26.3387,
       "lon": 111.61,
       "name": "Yongzhou Lingling Airport",
-      "region": "CN-43"
+      "region": "CN-HN"
     },
     {
       "country": "CN",
@@ -12792,7 +12792,7 @@
       "lat": 37.6833,
       "lon": 111.1428,
       "name": "Lüliang Dawu Airport",
-      "region": "CN-61"
+      "region": "CN-SN"
     },
     {
       "country": "MW",
@@ -12832,7 +12832,7 @@
       "lat": 23.7381,
       "lon": 100.025,
       "name": "Lincang Boshang Airport",
-      "region": "CN-53"
+      "region": "CN-YN"
     },
     {
       "country": "US",
@@ -12848,7 +12848,7 @@
       "lat": 33.7899,
       "lon": 105.79,
       "name": "Longnan Chengzhou Airport",
-      "region": "CN-62"
+      "region": "CN-GS"
     },
     {
       "country": "AU",
@@ -12936,7 +12936,7 @@
       "lat": 26.6094,
       "lon": 104.979,
       "name": "Liupanshui Yuezhao Airport",
-      "region": "CN-52"
+      "region": "CN-GZ"
     },
     {
       "country": "SE",
@@ -13048,7 +13048,7 @@
       "lat": 29.4386,
       "lon": 103.7492,
       "name": "Leshan Airport",
-      "region": "CN-51"
+      "region": "CN-SC"
     },
     {
       "country": "MM",
@@ -13200,7 +13200,7 @@
       "lat": 24.4011,
       "lon": 98.5317,
       "name": "Dehong Mangshi International Airport",
-      "region": "CN-53"
+      "region": "CN-YN"
     },
     {
       "country": "ZM",
@@ -13288,7 +13288,7 @@
       "lat": 29.298,
       "lon": 90.912,
       "name": "Lhasa Gonggar International Airport",
-      "region": "CN-54"
+      "region": "CN-XZ"
     },
     {
       "country": "EG",
@@ -13304,7 +13304,7 @@
       "lat": 34.7411,
       "lon": 112.388,
       "name": "Luoyang Beijiao Airport",
-      "region": "CN-41"
+      "region": "CN-HA"
     },
     {
       "country": "SE",
@@ -13320,7 +13320,7 @@
       "lat": 34.4141,
       "lon": 119.179,
       "name": "Lianyungang Huaguoshan International Airport",
-      "region": "CN-32"
+      "region": "CN-JS"
     },
     {
       "country": "US",
@@ -13336,7 +13336,7 @@
       "lat": 35.0529,
       "lon": 118.4118,
       "name": "Linyi Qiyang Airport",
-      "region": "CN-37"
+      "region": "CN-SD"
     },
     {
       "country": "PK",
@@ -13368,7 +13368,7 @@
       "lat": 31.5019,
       "lon": 106.0344,
       "name": "Langzhong Gucheng Airport",
-      "region": "CN-51"
+      "region": "CN-SC"
     },
     {
       "country": "CN",
@@ -13376,7 +13376,7 @@
       "lat": 24.2075,
       "lon": 109.391,
       "name": "Liuzhou Bailian Airport / Bailian Air Base",
-      "region": "CN-45"
+      "region": "CN-GX"
     },
     {
       "country": "TW",
@@ -13392,7 +13392,7 @@
       "lat": 29.0304,
       "lon": 105.4684,
       "name": "Luzhou Yunlong Airport",
-      "region": "CN-51"
+      "region": "CN-SC"
     },
     {
       "country": "CN",
@@ -13400,7 +13400,7 @@
       "lat": 29.3033,
       "lon": 94.3353,
       "name": "Nyingchi Mainling Airport",
-      "region": "CN-54"
+      "region": "CN-XZ"
     },
     {
       "country": "IN",
@@ -13720,7 +13720,7 @@
       "lat": 44.5252,
       "lon": 129.5686,
       "name": "Mudanjiang Hailang International Airport",
-      "region": "CN-23"
+      "region": "CN-HL"
     },
     {
       "country": "NG",
@@ -14064,7 +14064,7 @@
       "lat": 31.4281,
       "lon": 104.741,
       "name": "Mianyang Nanjiao Airport",
-      "region": "CN-51"
+      "region": "CN-SC"
     },
     {
       "country": "BR",
@@ -15352,7 +15352,7 @@
       "lat": 42.0669,
       "lon": 127.6022,
       "name": "Changbaishan Airport",
-      "region": "CN-22"
+      "region": "CN-JL"
     },
     {
       "country": "TC",
@@ -15416,7 +15416,7 @@
       "lat": 47.23,
       "lon": 123.9142,
       "name": "Qiqihar Sanjiazi Airport",
-      "region": "CN-23"
+      "region": "CN-HL"
     },
     {
       "country": "TD",
@@ -15472,7 +15472,7 @@
       "lat": 29.8267,
       "lon": 121.462,
       "name": "Ningbo Lishe International Airport",
-      "region": "CN-33"
+      "region": "CN-ZJ"
     },
     {
       "country": "CM",
@@ -15496,7 +15496,7 @@
       "lat": 32.0979,
       "lon": 80.054,
       "name": "Ngari Gunsa Airport",
-      "region": "CN-54"
+      "region": "CN-XZ"
     },
     {
       "country": "JP",
@@ -15552,7 +15552,7 @@
       "lat": 31.735,
       "lon": 118.8659,
       "name": "Nanjing Lukou International Airport",
-      "region": "CN-32"
+      "region": "CN-JS"
     },
     {
       "country": "JP",
@@ -15592,7 +15592,7 @@
       "lat": 27.5403,
       "lon": 100.7593,
       "name": "Ninglang Luguhu Airport",
-      "region": "CN-53"
+      "region": "CN-YN"
     },
     {
       "country": "RU",
@@ -15616,7 +15616,7 @@
       "lat": 43.4318,
       "lon": 83.3786,
       "name": "Xinyuan Nalati Airport",
-      "region": "CN-65"
+      "region": "CN-XJ"
     },
     {
       "country": "MX",
@@ -15656,7 +15656,7 @@
       "lat": 22.5981,
       "lon": 108.1819,
       "name": "Nanning Wuxu International Airport",
-      "region": "CN-45"
+      "region": "CN-GX"
     },
     {
       "country": "RU",
@@ -15888,7 +15888,7 @@
       "lat": 32.0736,
       "lon": 120.9801,
       "name": "Nantong Xingdong International Airport",
-      "region": "CN-32"
+      "region": "CN-JS"
     },
     {
       "country": "AU",
@@ -16048,7 +16048,7 @@
       "lat": 49.5667,
       "lon": 117.33,
       "name": "Manzhouli Xijiao Airport",
-      "region": "CN-15"
+      "region": "CN-NM"
     },
     {
       "country": "CN",
@@ -16056,7 +16056,7 @@
       "lat": 47.8659,
       "lon": 122.7687,
       "name": "Zhalantun Genghis Khan Airport",
-      "region": "CN-15"
+      "region": "CN-NM"
     },
     {
       "country": "US",
@@ -16232,7 +16232,7 @@
       "lat": 52.9169,
       "lon": 122.4228,
       "name": "Mohe Gulian Airport",
-      "region": "CN-23"
+      "region": "CN-HL"
     },
     {
       "country": "RU",
@@ -17064,7 +17064,7 @@
       "lat": 40.0773,
       "lon": 116.5967,
       "name": "Beijing Capital International Airport",
-      "region": "CN-11"
+      "region": "CN-BJ"
     },
     {
       "country": "PE",
@@ -17456,7 +17456,7 @@
       "lat": 39.5013,
       "lon": 116.414,
       "name": "Beijing Daxing International Airport",
-      "region": "CN-11"
+      "region": "CN-BJ"
     },
     {
       "country": "ID",
@@ -18160,7 +18160,7 @@
       "lat": 31.1434,
       "lon": 121.805,
       "name": "Shanghai Pudong International Airport",
-      "region": "CN-31"
+      "region": "CN-SH"
     },
     {
       "country": "BR",
@@ -18288,7 +18288,7 @@
       "lat": 26.54,
       "lon": 101.7985,
       "name": "Panzhihua Bao'anying Airport",
-      "region": "CN-51"
+      "region": "CN-SC"
     },
     {
       "country": "VE",
@@ -18360,7 +18360,7 @@
       "lat": 38.2454,
       "lon": 77.0561,
       "name": "Shache Airport",
-      "region": "CN-65"
+      "region": "CN-XJ"
     },
     {
       "country": "NG",
@@ -18744,7 +18744,7 @@
       "lat": 35.405,
       "lon": 119.3244,
       "name": "Rizhao Shanzihe Airport",
-      "region": "CN-37"
+      "region": "CN-SD"
     },
     {
       "country": "IN",
@@ -18832,7 +18832,7 @@
       "lat": 29.3509,
       "lon": 89.2992,
       "name": "Xigaze Peace Airport / Shigatse Air Base",
-      "region": "CN-54"
+      "region": "CN-XZ"
     },
     {
       "country": "DE",
@@ -18848,7 +18848,7 @@
       "lat": 40.9264,
       "lon": 107.7409,
       "name": "Bayannur Tianjitai Airport",
-      "region": "CN-15"
+      "region": "CN-NM"
     },
     {
       "country": "AU",
@@ -19056,7 +19056,7 @@
       "lat": 38.9747,
       "lon": 88.0083,
       "name": "Ruoqiang Loulan Airport",
-      "region": "CN-65"
+      "region": "CN-XJ"
     },
     {
       "country": "MU",
@@ -19768,7 +19768,7 @@
       "lat": 31.1981,
       "lon": 121.3343,
       "name": "Shanghai Hongqiao International Airport",
-      "region": "CN-31"
+      "region": "CN-SH"
     },
     {
       "country": "JP",
@@ -19792,7 +19792,7 @@
       "lat": 41.6398,
       "lon": 123.4837,
       "name": "Shenyang Taoxian International Airport",
-      "region": "CN-21"
+      "region": "CN-LN"
     },
     {
       "country": "JP",
@@ -19848,7 +19848,7 @@
       "lat": 30.2928,
       "lon": 112.4485,
       "name": "Jingzhou Shashi Airport",
-      "region": "CN-42"
+      "region": "CN-HB"
     },
     {
       "country": "US",
@@ -20000,7 +20000,7 @@
       "lat": 38.2807,
       "lon": 114.697,
       "name": "Shijiazhuang Zhengding International Airport",
-      "region": "CN-13"
+      "region": "CN-HE"
     },
     {
       "country": "PT",
@@ -20496,7 +20496,7 @@
       "lat": 28.3797,
       "lon": 117.9643,
       "name": "Shangrao Sanqingshan Airport",
-      "region": "CN-36"
+      "region": "CN-JX"
     },
     {
       "country": "ID",
@@ -20512,7 +20512,7 @@
       "lat": 26.4263,
       "lon": 117.8336,
       "name": "Sanming Shaxian Airport",
-      "region": "CN-35"
+      "region": "CN-FJ"
     },
     {
       "country": "US",
@@ -20896,7 +20896,7 @@
       "lat": 23.552,
       "lon": 116.5033,
       "name": "Jieyang Chaoshan International Airport",
-      "region": "CN-44"
+      "region": "CN-GD"
     },
     {
       "country": "US",
@@ -20984,7 +20984,7 @@
       "lat": 18.3029,
       "lon": 109.412,
       "name": "Sanya Phoenix International Airport",
-      "region": "CN-46"
+      "region": "CN-HI"
     },
     {
       "country": "GB",
@@ -21040,7 +21040,7 @@
       "lat": 39.2732,
       "lon": 112.6916,
       "name": "Shuozhou Zirun Airport",
-      "region": "CN-14"
+      "region": "CN-SX"
     },
     {
       "country": "ZA",
@@ -21056,7 +21056,7 @@
       "lat": 22.6395,
       "lon": 113.8033,
       "name": "Shenzhen Bao'an International Airport",
-      "region": "CN-44"
+      "region": "CN-GD"
     },
     {
       "country": "PL",
@@ -21144,7 +21144,7 @@
       "lat": 36.362,
       "lon": 120.0882,
       "name": "Qingdao Jiaodong International Airport",
-      "region": "CN-37"
+      "region": "CN-SD"
     },
     {
       "country": "MX",
@@ -21312,7 +21312,7 @@
       "lat": 24.9381,
       "lon": 98.4858,
       "name": "Tengchong Tuofeng Airport",
-      "region": "CN-53"
+      "region": "CN-YN"
     },
     {
       "country": "BO",
@@ -21360,7 +21360,7 @@
       "lat": 27.8833,
       "lon": 109.3089,
       "name": "Tongren Fenghuang Airport",
-      "region": "CN-52"
+      "region": "CN-GZ"
     },
     {
       "country": "TR",
@@ -21432,7 +21432,7 @@
       "lat": 30.3125,
       "lon": 104.4413,
       "name": "Chengdu Tianfu International Airport",
-      "region": "CN-51"
+      "region": "CN-SC"
     },
     {
       "country": "ME",
@@ -21472,7 +21472,7 @@
       "lat": 43.5567,
       "lon": 122.2,
       "name": "Tongliao Airport",
-      "region": "CN-15"
+      "region": "CN-NM"
     },
     {
       "country": "DZ",
@@ -21544,7 +21544,7 @@
       "lat": 34.5601,
       "lon": 105.8603,
       "name": "Tianshui Maijishan Airport",
-      "region": "CN-62"
+      "region": "CN-GS"
     },
     {
       "country": "IR",
@@ -21824,7 +21824,7 @@
       "lat": 43.0308,
       "lon": 89.0987,
       "name": "Turpan Jiaohe Airport",
-      "region": "CN-65"
+      "region": "CN-XJ"
     },
     {
       "country": "FR",
@@ -21936,7 +21936,7 @@
       "lat": 36.8572,
       "lon": 117.216,
       "name": "Jinan Yaoqiang International Airport",
-      "region": "CN-37"
+      "region": "CN-SD"
     },
     {
       "country": "CU",
@@ -21968,7 +21968,7 @@
       "lat": 42.0484,
       "lon": 125.734,
       "name": "Tonghua Sanyuanpu Airport",
-      "region": "CN-22"
+      "region": "CN-JL"
     },
     {
       "country": "ID",
@@ -22280,7 +22280,7 @@
       "lat": 39.1244,
       "lon": 117.346,
       "name": "Tianjin Binhai International Airport",
-      "region": "CN-12"
+      "region": "CN-TJ"
     },
     {
       "country": "RO",
@@ -22544,7 +22544,7 @@
       "lat": 29.7333,
       "lon": 118.256,
       "name": "Huangshan Tunxi International Airport",
-      "region": "CN-34"
+      "region": "CN-AH"
     },
     {
       "country": "SE",
@@ -22568,7 +22568,7 @@
       "lat": 37.7469,
       "lon": 112.628,
       "name": "Taiyuan Wusu International Airport",
-      "region": "CN-14"
+      "region": "CN-SX"
     },
     {
       "country": "US",
@@ -22680,7 +22680,7 @@
       "lat": 41.1303,
       "lon": 113.1073,
       "name": "Ulanqab Jining Airport",
-      "region": "CN-15"
+      "region": "CN-NM"
     },
     {
       "country": "RU",
@@ -22952,7 +22952,7 @@
       "lat": 43.9136,
       "lon": 87.4794,
       "name": "Ürümqi Tianshan International Airport",
-      "region": "CN-65"
+      "region": "CN-XJ"
     },
     {
       "country": "EE",
@@ -23152,7 +23152,7 @@
       "lat": 38.3597,
       "lon": 109.5909,
       "name": "Yulin Yuyang Airport",
-      "region": "CN-61"
+      "region": "CN-SN"
     },
     {
       "country": "BO",
@@ -23840,7 +23840,7 @@
       "lat": 32.5929,
       "lon": 110.9063,
       "name": "Shiyan Wudangshan Airport",
-      "region": "CN-42"
+      "region": "CN-HB"
     },
     {
       "country": "CN",
@@ -23848,7 +23848,7 @@
       "lat": 36.6467,
       "lon": 119.119,
       "name": "Weifang Nanyuan Airport",
-      "region": "CN-37"
+      "region": "CN-SD"
     },
     {
       "country": "CN",
@@ -23856,7 +23856,7 @@
       "lat": 37.1871,
       "lon": 122.229,
       "name": "Weihai Dashuibo Airport",
-      "region": "CN-37"
+      "region": "CN-SD"
     },
     {
       "country": "AU",
@@ -23888,7 +23888,7 @@
       "lat": 26.8061,
       "lon": 110.641,
       "name": "Shaoyang Wugang Airport",
-      "region": "CN-43"
+      "region": "CN-HN"
     },
     {
       "country": "CN",
@@ -23896,7 +23896,7 @@
       "lat": 31.1045,
       "lon": 118.6669,
       "name": "Wuhu Xuanzhou Airport",
-      "region": "CN-34"
+      "region": "CN-AH"
     },
     {
       "country": "NZ",
@@ -24008,7 +24008,7 @@
       "lat": 27.9618,
       "lon": 106.4354,
       "name": "Zunyi Maotai Airport",
-      "region": "CN-52"
+      "region": "CN-GZ"
     },
     {
       "country": "ID",
@@ -24056,7 +24056,7 @@
       "lat": 27.9106,
       "lon": 120.8535,
       "name": "Wenzhou Longwan International Airport",
-      "region": "CN-33"
+      "region": "CN-ZJ"
     },
     {
       "country": "KP",
@@ -24128,7 +24128,7 @@
       "lat": 39.7934,
       "lon": 106.7993,
       "name": "Wuhai Airport",
-      "region": "CN-15"
+      "region": "CN-NM"
     },
     {
       "country": "CN",
@@ -24136,7 +24136,7 @@
       "lat": 30.7748,
       "lon": 114.2137,
       "name": "Wuhan Tianhe International Airport",
-      "region": "CN-42"
+      "region": "CN-HB"
     },
     {
       "country": "AU",
@@ -24152,7 +24152,7 @@
       "lat": 27.7019,
       "lon": 118.001,
       "name": "Nanping Wuyishan Airport",
-      "region": "CN-35"
+      "region": "CN-FJ"
     },
     {
       "country": "SS",
@@ -24168,7 +24168,7 @@
       "lat": 31.497,
       "lon": 120.4304,
       "name": "Sunan Shuofang International Airport",
-      "region": "CN-32"
+      "region": "CN-JS"
     },
     {
       "country": "CN",
@@ -24176,7 +24176,7 @@
       "lat": 23.4032,
       "lon": 111.0933,
       "name": "Wuzhou Xijiang Airport",
-      "region": "CN-45"
+      "region": "CN-GX"
     },
     {
       "country": "NA",
@@ -24216,7 +24216,7 @@
       "lat": 32.5408,
       "lon": 114.0791,
       "name": "Xinyang Minggang Airport",
-      "region": "CN-41"
+      "region": "CN-HA"
     },
     {
       "country": "BR",
@@ -24256,7 +24256,7 @@
       "lat": 32.1522,
       "lon": 112.2917,
       "name": "Xiangyang Liuji Airport",
-      "region": "CN-42"
+      "region": "CN-HB"
     },
     {
       "country": "CN",
@@ -24264,7 +24264,7 @@
       "lat": 27.9891,
       "lon": 102.184,
       "name": "Xichang Qingshan Airport",
-      "region": "CN-51"
+      "region": "CN-SC"
     },
     {
       "country": "CN",
@@ -24272,7 +24272,7 @@
       "lat": 43.9156,
       "lon": 115.964,
       "name": "Xilinhot Airport",
-      "region": "CN-15"
+      "region": "CN-NM"
     },
     {
       "country": "CN",
@@ -24280,7 +24280,7 @@
       "lat": 34.4422,
       "lon": 108.7624,
       "name": "Xi'an Xianyang International Airport",
-      "region": "CN-61"
+      "region": "CN-SN"
     },
     {
       "country": "CA",
@@ -24304,7 +24304,7 @@
       "lat": 24.5439,
       "lon": 118.1275,
       "name": "Xiamen Gaoqi International Airport",
-      "region": "CN-35"
+      "region": "CN-FJ"
     },
     {
       "country": "EC",
@@ -24328,7 +24328,7 @@
       "lat": 36.5278,
       "lon": 102.0402,
       "name": "Xining Caojiabao International Airport",
-      "region": "CN-63"
+      "region": "CN-QH"
     },
     {
       "country": "HN",
@@ -24392,7 +24392,7 @@
       "lat": 34.0591,
       "lon": 117.5553,
       "name": "Xuzhou Guanyin International Airport",
-      "region": "CN-32"
+      "region": "CN-JS"
     },
     {
       "country": "US",
@@ -24496,7 +24496,7 @@
       "lat": 28.8584,
       "lon": 104.5262,
       "name": "Yibin Wuliangye Airport",
-      "region": "CN-51"
+      "region": "CN-SC"
     },
     {
       "country": "CA",
@@ -24560,7 +24560,7 @@
       "lat": 35.1178,
       "lon": 111.034,
       "name": "Yuncheng Yanhu International Airport",
-      "region": "CN-61"
+      "region": "CN-SN"
     },
     {
       "country": "CA",
@@ -24728,7 +24728,7 @@
       "lat": 27.8025,
       "lon": 114.3062,
       "name": "Yichun Mingyueshan Airport",
-      "region": "CN-36"
+      "region": "CN-JX"
     },
     {
       "country": "CN",
@@ -24736,7 +24736,7 @@
       "lat": 47.3106,
       "lon": 119.9117,
       "name": "Arxan Yi'ershi Airport",
-      "region": "CN-15"
+      "region": "CN-NM"
     },
     {
       "country": "CA",
@@ -24752,7 +24752,7 @@
       "lat": 30.5541,
       "lon": 111.4826,
       "name": "Yichang Sanxia Airport",
-      "region": "CN-42"
+      "region": "CN-HB"
     },
     {
       "country": "CN",
@@ -24760,7 +24760,7 @@
       "lat": 43.9558,
       "lon": 81.3303,
       "name": "Ili Yining International Airport",
-      "region": "CN-65"
+      "region": "CN-XJ"
     },
     {
       "country": "CA",
@@ -24776,7 +24776,7 @@
       "lat": 29.3421,
       "lon": 120.0312,
       "name": "Yiwu Airport",
-      "region": "CN-33"
+      "region": "CN-ZJ"
     },
     {
       "country": "CA",
@@ -24800,7 +24800,7 @@
       "lat": 40.5425,
       "lon": 122.3586,
       "name": "Yingkou Lanqi Airport",
-      "region": "CN-21"
+      "region": "CN-LN"
     },
     {
       "country": "CA",
@@ -24864,7 +24864,7 @@
       "lat": 22.433,
       "lon": 110.12,
       "name": "Yulin Fumian Airport",
-      "region": "CN-45"
+      "region": "CN-GX"
     },
     {
       "country": "CA",
@@ -24936,7 +24936,7 @@
       "lat": 42.8828,
       "lon": 129.451,
       "name": "Yanji Chaoyangchuan Airport",
-      "region": "CN-22"
+      "region": "CN-JL"
     },
     {
       "country": "CA",
@@ -24952,7 +24952,7 @@
       "lat": 37.6597,
       "lon": 120.9781,
       "name": "Yantai Penglai International Airport",
-      "region": "CN-37"
+      "region": "CN-SD"
     },
     {
       "country": "KR",
@@ -24968,7 +24968,7 @@
       "lat": 33.4283,
       "lon": 120.2055,
       "name": "Yancheng Nanyang International Airport",
-      "region": "CN-32"
+      "region": "CN-JS"
     },
     {
       "country": "CA",
@@ -25280,7 +25280,7 @@
       "lat": 44.9311,
       "lon": 124.5521,
       "name": "Songyuan Chaganhu Airport",
-      "region": "CN-22"
+      "region": "CN-JL"
     },
     {
       "country": "CA",
@@ -25304,7 +25304,7 @@
       "lat": 32.5634,
       "lon": 119.7198,
       "name": "Yangzhou Taizhou Airport",
-      "region": "CN-32"
+      "region": "CN-JS"
     },
     {
       "country": "CA",
@@ -25336,7 +25336,7 @@
       "lat": 32.8364,
       "lon": 97.0364,
       "name": "Yushu Batang Airport",
-      "region": "CN-63"
+      "region": "CN-QH"
     },
     {
       "country": "CA",
@@ -25520,7 +25520,7 @@
       "lat": 29.3117,
       "lon": 113.2816,
       "name": "Yueyang Sanhe Airport",
-      "region": "CN-43"
+      "region": "CN-HN"
     },
     {
       "country": "CA",
@@ -25680,7 +25680,7 @@
       "lat": 38.8019,
       "lon": 100.675,
       "name": "Zhangye Ganzhou Airport",
-      "region": "CN-62"
+      "region": "CN-GS"
     },
     {
       "country": "HR",
@@ -25728,7 +25728,7 @@
       "lat": 27.2058,
       "lon": 103.6915,
       "name": "Zhaotong Zhaoyang Airport",
-      "region": "CN-53"
+      "region": "CN-YN"
     },
     {
       "country": "ES",
@@ -25784,7 +25784,7 @@
       "lat": 21.4817,
       "lon": 110.5903,
       "name": "Zhanjiang Wuchuan International Airport",
-      "region": "CN-44"
+      "region": "CN-GD"
     },
     {
       "country": "CN",
@@ -25792,7 +25792,7 @@
       "lat": 37.5731,
       "lon": 105.1545,
       "name": "Zhongwei Shapotou Airport",
-      "region": "CN-64"
+      "region": "CN-NX"
     },
     {
       "country": "RU",
@@ -25896,7 +25896,7 @@
       "lat": 40.7387,
       "lon": 114.9334,
       "name": "Zhangjiakou Ningyuan Airport",
-      "region": "CN-13"
+      "region": "CN-HE"
     },
     {
       "country": "CH",
@@ -25944,7 +25944,7 @@
       "lat": 22.0064,
       "lon": 113.376,
       "name": "Zhuhai Jinwan Airport",
-      "region": "CN-44"
+      "region": "CN-GD"
     },
     {
       "country": "CN",
@@ -25952,7 +25952,7 @@
       "lat": 27.8107,
       "lon": 107.2472,
       "name": "Zunyi Xinzhou Airport",
-      "region": "CN-52"
+      "region": "CN-GZ"
     },
     {
       "country": "BD",
