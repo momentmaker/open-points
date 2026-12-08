@@ -1,7 +1,5434 @@
 {
   "$schema": "https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0/schema/v0/award-chart.schema.json",
   "id": "global/award-charts/copa-connectmiles",
-  "events": [],
+  "events": [
+    {
+      "announced": null,
+      "audience": "all",
+      "changes": [
+        {
+          "from": {
+            "mixed_cabin": null,
+            "open_jaw": "Round-trip awards allow two open jaws; one-way awards don't.",
+            "stopovers": "Round-trip awards allow one stopover; one-way awards don't."
+          },
+          "op": "set",
+          "path": "/notes",
+          "to": {
+            "mixed_cabin": null,
+            "open_jaw": "Round-trip awards allow two open jaws; one-way awards do not.",
+            "stopovers": "Round-trip awards allow one stopover; one-way awards do not."
+          }
+        },
+        {
+          "from": [
+            {
+              "carriers": "own",
+              "rows": [
+                {
+                  "distance": null,
+                  "from": "caribbean",
+                  "prices": {
+                    "business": 25000,
+                    "economy": 10000,
+                    "first": null,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "caribbean"
+                },
+                {
+                  "distance": null,
+                  "from": "caribbean",
+                  "prices": {
+                    "business": 50000,
+                    "economy": 20000,
+                    "first": null,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "caribbean-2"
+                },
+                {
+                  "distance": null,
+                  "from": "caribbean",
+                  "prices": {
+                    "business": 20000,
+                    "economy": 10000,
+                    "first": null,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "central-america"
+                },
+                {
+                  "distance": null,
+                  "from": "caribbean",
+                  "prices": {
+                    "business": 25000,
+                    "economy": 12500,
+                    "first": null,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "mexico"
+                },
+                {
+                  "distance": null,
+                  "from": "caribbean",
+                  "prices": {
+                    "business": 30000,
+                    "economy": 15000,
+                    "first": null,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "north-america-1"
+                },
+                {
+                  "distance": null,
+                  "from": "caribbean",
+                  "prices": {
+                    "business": 40000,
+                    "economy": 20000,
+                    "first": null,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "north-america-2"
+                },
+                {
+                  "distance": null,
+                  "from": "caribbean",
+                  "prices": {
+                    "business": 50000,
+                    "economy": 20000,
+                    "first": null,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "north-america-dreams"
+                },
+                {
+                  "distance": null,
+                  "from": "caribbean",
+                  "prices": {
+                    "business": 25000,
+                    "economy": 10000,
+                    "first": null,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "northern-south-america"
+                },
+                {
+                  "distance": null,
+                  "from": "caribbean",
+                  "prices": {
+                    "business": 20000,
+                    "economy": 7500,
+                    "first": null,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "panama"
+                },
+                {
+                  "distance": null,
+                  "from": "caribbean",
+                  "prices": {
+                    "business": 50000,
+                    "economy": 20000,
+                    "first": null,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "south-america-dreams"
+                },
+                {
+                  "distance": null,
+                  "from": "caribbean",
+                  "prices": {
+                    "business": 40000,
+                    "economy": 20000,
+                    "first": null,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "southern-south-america"
+                },
+                {
+                  "distance": null,
+                  "from": "caribbean-2",
+                  "prices": {
+                    "business": 40000,
+                    "economy": 20000,
+                    "first": null,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "central-america"
+                },
+                {
+                  "distance": null,
+                  "from": "caribbean-2",
+                  "prices": {
+                    "business": 50000,
+                    "economy": 25000,
+                    "first": null,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "mexico"
+                },
+                {
+                  "distance": null,
+                  "from": "caribbean-2",
+                  "prices": {
+                    "business": 60000,
+                    "economy": 30000,
+                    "first": null,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "north-america-1"
+                },
+                {
+                  "distance": null,
+                  "from": "caribbean-2",
+                  "prices": {
+                    "business": 80000,
+                    "economy": 40000,
+                    "first": null,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "north-america-2"
+                },
+                {
+                  "distance": null,
+                  "from": "caribbean-2",
+                  "prices": {
+                    "business": 100000,
+                    "economy": 40000,
+                    "first": null,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "north-america-dreams"
+                },
+                {
+                  "distance": null,
+                  "from": "caribbean-2",
+                  "prices": {
+                    "business": 50000,
+                    "economy": 20000,
+                    "first": null,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "northern-south-america"
+                },
+                {
+                  "distance": null,
+                  "from": "caribbean-2",
+                  "prices": {
+                    "business": 40000,
+                    "economy": 15000,
+                    "first": null,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "panama"
+                },
+                {
+                  "distance": null,
+                  "from": "caribbean-2",
+                  "prices": {
+                    "business": 100000,
+                    "economy": 40000,
+                    "first": null,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "south-america-dreams"
+                },
+                {
+                  "distance": null,
+                  "from": "caribbean-2",
+                  "prices": {
+                    "business": 80000,
+                    "economy": 40000,
+                    "first": null,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "southern-south-america"
+                },
+                {
+                  "distance": null,
+                  "from": "central-america",
+                  "prices": {
+                    "business": 20000,
+                    "economy": 7500,
+                    "first": null,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "central-america"
+                },
+                {
+                  "distance": null,
+                  "from": "central-america",
+                  "prices": {
+                    "business": 20000,
+                    "economy": 10000,
+                    "first": null,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "mexico"
+                },
+                {
+                  "distance": null,
+                  "from": "central-america",
+                  "prices": {
+                    "business": 30000,
+                    "economy": 15000,
+                    "first": null,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "north-america-1"
+                },
+                {
+                  "distance": null,
+                  "from": "central-america",
+                  "prices": {
+                    "business": 40000,
+                    "economy": 20000,
+                    "first": null,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "north-america-2"
+                },
+                {
+                  "distance": null,
+                  "from": "central-america",
+                  "prices": {
+                    "business": 50000,
+                    "economy": 20000,
+                    "first": null,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "north-america-dreams"
+                },
+                {
+                  "distance": null,
+                  "from": "central-america",
+                  "prices": {
+                    "business": 20000,
+                    "economy": 10000,
+                    "first": null,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "northern-south-america"
+                },
+                {
+                  "distance": null,
+                  "from": "central-america",
+                  "prices": {
+                    "business": 20000,
+                    "economy": 7500,
+                    "first": null,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "panama"
+                },
+                {
+                  "distance": null,
+                  "from": "central-america",
+                  "prices": {
+                    "business": 50000,
+                    "economy": 20000,
+                    "first": null,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "south-america-dreams"
+                },
+                {
+                  "distance": null,
+                  "from": "central-america",
+                  "prices": {
+                    "business": 40000,
+                    "economy": 20000,
+                    "first": null,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "southern-south-america"
+                },
+                {
+                  "distance": null,
+                  "from": "mexico",
+                  "prices": {
+                    "business": 30000,
+                    "economy": 17500,
+                    "first": null,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "north-america-1"
+                },
+                {
+                  "distance": null,
+                  "from": "mexico",
+                  "prices": {
+                    "business": 30000,
+                    "economy": 17500,
+                    "first": null,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "north-america-2"
+                },
+                {
+                  "distance": null,
+                  "from": "mexico",
+                  "prices": {
+                    "business": 35000,
+                    "economy": 17500,
+                    "first": null,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "north-america-dreams"
+                },
+                {
+                  "distance": null,
+                  "from": "mexico",
+                  "prices": {
+                    "business": 25000,
+                    "economy": 12500,
+                    "first": null,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "northern-south-america"
+                },
+                {
+                  "distance": null,
+                  "from": "mexico",
+                  "prices": {
+                    "business": 20000,
+                    "economy": 10000,
+                    "first": null,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "panama"
+                },
+                {
+                  "distance": null,
+                  "from": "mexico",
+                  "prices": {
+                    "business": 50000,
+                    "economy": 20000,
+                    "first": null,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "south-america-dreams"
+                },
+                {
+                  "distance": null,
+                  "from": "mexico",
+                  "prices": {
+                    "business": 40000,
+                    "economy": 20000,
+                    "first": null,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "southern-south-america"
+                },
+                {
+                  "distance": null,
+                  "from": "north-america-1",
+                  "prices": {
+                    "business": 35000,
+                    "economy": 15000,
+                    "first": null,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "northern-south-america"
+                },
+                {
+                  "distance": null,
+                  "from": "north-america-1",
+                  "prices": {
+                    "business": 30000,
+                    "economy": 15000,
+                    "first": null,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "panama"
+                },
+                {
+                  "distance": null,
+                  "from": "north-america-1",
+                  "prices": {
+                    "business": 70000,
+                    "economy": 25000,
+                    "first": null,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "south-america-dreams"
+                },
+                {
+                  "distance": null,
+                  "from": "north-america-1",
+                  "prices": {
+                    "business": 55000,
+                    "economy": 25000,
+                    "first": null,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "southern-south-america"
+                },
+                {
+                  "distance": null,
+                  "from": "north-america-2",
+                  "prices": {
+                    "business": 40000,
+                    "economy": 20000,
+                    "first": null,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "northern-south-america"
+                },
+                {
+                  "distance": null,
+                  "from": "north-america-2",
+                  "prices": {
+                    "business": 40000,
+                    "economy": 20000,
+                    "first": null,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "panama"
+                },
+                {
+                  "distance": null,
+                  "from": "north-america-2",
+                  "prices": {
+                    "business": 80000,
+                    "economy": 35000,
+                    "first": null,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "south-america-dreams"
+                },
+                {
+                  "distance": null,
+                  "from": "north-america-2",
+                  "prices": {
+                    "business": 65000,
+                    "economy": 35000,
+                    "first": null,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "southern-south-america"
+                },
+                {
+                  "distance": null,
+                  "from": "north-america-dreams",
+                  "prices": {
+                    "business": 50000,
+                    "economy": 20000,
+                    "first": null,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "northern-south-america"
+                },
+                {
+                  "distance": null,
+                  "from": "north-america-dreams",
+                  "prices": {
+                    "business": 50000,
+                    "economy": 20000,
+                    "first": null,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "panama"
+                },
+                {
+                  "distance": null,
+                  "from": "north-america-dreams",
+                  "prices": {
+                    "business": 100000,
+                    "economy": 35000,
+                    "first": null,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "south-america-dreams"
+                },
+                {
+                  "distance": null,
+                  "from": "north-america-dreams",
+                  "prices": {
+                    "business": 80000,
+                    "economy": 35000,
+                    "first": null,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "southern-south-america"
+                },
+                {
+                  "distance": null,
+                  "from": "northern-south-america",
+                  "prices": {
+                    "business": 20000,
+                    "economy": 10000,
+                    "first": null,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "northern-south-america"
+                },
+                {
+                  "distance": null,
+                  "from": "northern-south-america",
+                  "prices": {
+                    "business": 20000,
+                    "economy": 10000,
+                    "first": null,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "panama"
+                },
+                {
+                  "distance": null,
+                  "from": "northern-south-america",
+                  "prices": {
+                    "business": 50000,
+                    "economy": 20000,
+                    "first": null,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "south-america-dreams"
+                },
+                {
+                  "distance": null,
+                  "from": "northern-south-america",
+                  "prices": {
+                    "business": 40000,
+                    "economy": 20000,
+                    "first": null,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "southern-south-america"
+                },
+                {
+                  "distance": null,
+                  "from": "panama",
+                  "prices": {
+                    "business": 10000,
+                    "economy": 5000,
+                    "first": null,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "panama"
+                },
+                {
+                  "distance": null,
+                  "from": "panama",
+                  "prices": {
+                    "business": 50000,
+                    "economy": 20000,
+                    "first": null,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "south-america-dreams"
+                },
+                {
+                  "distance": null,
+                  "from": "panama",
+                  "prices": {
+                    "business": 40000,
+                    "economy": 20000,
+                    "first": null,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "southern-south-america"
+                }
+              ],
+              "season": null,
+              "trip": "one-way"
+            },
+            {
+              "carriers": "partners",
+              "rows": [
+                {
+                  "distance": null,
+                  "from": "central-america",
+                  "prices": {
+                    "business": null,
+                    "economy": 20000,
+                    "first": null,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "panama"
+                },
+                {
+                  "distance": null,
+                  "from": "colombia",
+                  "prices": {
+                    "business": 20000,
+                    "economy": 10000,
+                    "first": 30000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "colombia"
+                },
+                {
+                  "distance": null,
+                  "from": "colombia",
+                  "prices": {
+                    "business": 20000,
+                    "economy": 10000,
+                    "first": 30000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "northern-south-america"
+                },
+                {
+                  "distance": null,
+                  "from": "colombia",
+                  "prices": {
+                    "business": 40000,
+                    "economy": 20000,
+                    "first": 45000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "southern-south-america"
+                },
+                {
+                  "distance": null,
+                  "from": "europe",
+                  "prices": {
+                    "business": 70000,
+                    "economy": 30000,
+                    "first": 110000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "us-alaska-canada"
+                },
+                {
+                  "distance": null,
+                  "from": "northern-south-america",
+                  "prices": {
+                    "business": 20000,
+                    "economy": 10000,
+                    "first": 30000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "northern-south-america"
+                },
+                {
+                  "distance": null,
+                  "from": "northern-south-america",
+                  "prices": {
+                    "business": 40000,
+                    "economy": 20000,
+                    "first": 45000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "southern-south-america"
+                },
+                {
+                  "distance": null,
+                  "from": "southern-south-america",
+                  "prices": {
+                    "business": 20000,
+                    "economy": 12500,
+                    "first": 30000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "southern-south-america"
+                }
+              ],
+              "season": null,
+              "trip": "one-way",
+              "zones": {
+                "caribbean": {
+                  "airports_exclude": [],
+                  "airports_include": [
+                    "CUN",
+                    "TQO"
+                  ],
+                  "countries": [
+                    "AW",
+                    "BB",
+                    "BM",
+                    "BQ",
+                    "BS",
+                    "CW",
+                    "DO",
+                    "GD",
+                    "GP",
+                    "HT",
+                    "JM",
+                    "KN",
+                    "KY",
+                    "LC",
+                    "MQ",
+                    "PR",
+                    "TC",
+                    "TT"
+                  ],
+                  "regions": [],
+                  "regions_exclude": []
+                },
+                "central-america": {
+                  "airports_exclude": [],
+                  "airports_include": [],
+                  "countries": [
+                    "BZ",
+                    "CR",
+                    "GT",
+                    "HN",
+                    "NI",
+                    "SV"
+                  ],
+                  "regions": [],
+                  "regions_exclude": []
+                },
+                "colombia": {
+                  "airports_exclude": [],
+                  "airports_include": [],
+                  "countries": [
+                    "CO"
+                  ],
+                  "regions": [],
+                  "regions_exclude": []
+                },
+                "europe": {
+                  "airports_exclude": [],
+                  "airports_include": [],
+                  "countries": [
+                    "AL",
+                    "AM",
+                    "AT",
+                    "BA",
+                    "BE",
+                    "BG",
+                    "BY",
+                    "CH",
+                    "CY",
+                    "CZ",
+                    "DE",
+                    "DK",
+                    "EE",
+                    "ES",
+                    "FI",
+                    "FR",
+                    "GB",
+                    "GE",
+                    "GL",
+                    "GR",
+                    "HR",
+                    "HU",
+                    "IE",
+                    "IS",
+                    "IT",
+                    "LT",
+                    "LU",
+                    "LV",
+                    "MD",
+                    "ME",
+                    "MT",
+                    "NL",
+                    "NO",
+                    "PL",
+                    "PT",
+                    "RO",
+                    "RS",
+                    "RU",
+                    "SE",
+                    "SI",
+                    "SK",
+                    "TR",
+                    "UA"
+                  ],
+                  "regions": [],
+                  "regions_exclude": [
+                    "ES-CN"
+                  ]
+                },
+                "hawaii": {
+                  "airports_exclude": [],
+                  "airports_include": [],
+                  "countries": [],
+                  "regions": [
+                    "US-HI"
+                  ],
+                  "regions_exclude": []
+                },
+                "mexico": {
+                  "airports_exclude": [
+                    "CUN",
+                    "TQO"
+                  ],
+                  "airports_include": [],
+                  "countries": [
+                    "CU",
+                    "MX"
+                  ],
+                  "regions": [],
+                  "regions_exclude": []
+                },
+                "northern-south-america": {
+                  "airports_exclude": [],
+                  "airports_include": [],
+                  "countries": [
+                    "EC",
+                    "GF",
+                    "GY",
+                    "PE",
+                    "SR",
+                    "VE"
+                  ],
+                  "regions": [],
+                  "regions_exclude": []
+                },
+                "panama": {
+                  "airports_exclude": [],
+                  "airports_include": [],
+                  "countries": [
+                    "PA"
+                  ],
+                  "regions": [],
+                  "regions_exclude": []
+                },
+                "southern-south-america": {
+                  "airports_exclude": [],
+                  "airports_include": [],
+                  "countries": [
+                    "AR",
+                    "BO",
+                    "BR",
+                    "CL",
+                    "PY",
+                    "UY"
+                  ],
+                  "regions": [],
+                  "regions_exclude": []
+                },
+                "us-alaska-canada": {
+                  "airports_exclude": [],
+                  "airports_include": [],
+                  "countries": [
+                    "CA",
+                    "US"
+                  ],
+                  "regions": [],
+                  "regions_exclude": [
+                    "US-HI"
+                  ]
+                }
+              }
+            }
+          ],
+          "op": "set",
+          "path": "/tables",
+          "to": [
+            {
+              "carriers": "own",
+              "rows": [
+                {
+                  "distance": null,
+                  "from": "caribbean",
+                  "prices": {
+                    "business": 25000,
+                    "economy": 10000,
+                    "first": null,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "caribbean"
+                },
+                {
+                  "distance": null,
+                  "from": "caribbean",
+                  "prices": {
+                    "business": 50000,
+                    "economy": 20000,
+                    "first": null,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "caribbean-2"
+                },
+                {
+                  "distance": null,
+                  "from": "caribbean",
+                  "prices": {
+                    "business": 20000,
+                    "economy": 10000,
+                    "first": null,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "central-america"
+                },
+                {
+                  "distance": null,
+                  "from": "caribbean",
+                  "prices": {
+                    "business": 25000,
+                    "economy": 12500,
+                    "first": null,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "mexico"
+                },
+                {
+                  "distance": null,
+                  "from": "caribbean",
+                  "prices": {
+                    "business": 30000,
+                    "economy": 15000,
+                    "first": null,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "north-america-1"
+                },
+                {
+                  "distance": null,
+                  "from": "caribbean",
+                  "prices": {
+                    "business": 40000,
+                    "economy": 20000,
+                    "first": null,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "north-america-2"
+                },
+                {
+                  "distance": null,
+                  "from": "caribbean",
+                  "prices": {
+                    "business": 50000,
+                    "economy": 20000,
+                    "first": null,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "north-america-dreams"
+                },
+                {
+                  "distance": null,
+                  "from": "caribbean",
+                  "prices": {
+                    "business": 25000,
+                    "economy": 10000,
+                    "first": null,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "northern-south-america"
+                },
+                {
+                  "distance": null,
+                  "from": "caribbean",
+                  "prices": {
+                    "business": 20000,
+                    "economy": 7500,
+                    "first": null,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "panama"
+                },
+                {
+                  "distance": null,
+                  "from": "caribbean",
+                  "prices": {
+                    "business": 50000,
+                    "economy": 20000,
+                    "first": null,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "south-america-dreams"
+                },
+                {
+                  "distance": null,
+                  "from": "caribbean",
+                  "prices": {
+                    "business": 40000,
+                    "economy": 20000,
+                    "first": null,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "southern-south-america"
+                },
+                {
+                  "distance": null,
+                  "from": "caribbean-2",
+                  "prices": {
+                    "business": 40000,
+                    "economy": 20000,
+                    "first": null,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "central-america"
+                },
+                {
+                  "distance": null,
+                  "from": "caribbean-2",
+                  "prices": {
+                    "business": 50000,
+                    "economy": 25000,
+                    "first": null,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "mexico"
+                },
+                {
+                  "distance": null,
+                  "from": "caribbean-2",
+                  "prices": {
+                    "business": 60000,
+                    "economy": 30000,
+                    "first": null,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "north-america-1"
+                },
+                {
+                  "distance": null,
+                  "from": "caribbean-2",
+                  "prices": {
+                    "business": 80000,
+                    "economy": 40000,
+                    "first": null,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "north-america-2"
+                },
+                {
+                  "distance": null,
+                  "from": "caribbean-2",
+                  "prices": {
+                    "business": 100000,
+                    "economy": 40000,
+                    "first": null,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "north-america-dreams"
+                },
+                {
+                  "distance": null,
+                  "from": "caribbean-2",
+                  "prices": {
+                    "business": 50000,
+                    "economy": 20000,
+                    "first": null,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "northern-south-america"
+                },
+                {
+                  "distance": null,
+                  "from": "caribbean-2",
+                  "prices": {
+                    "business": 40000,
+                    "economy": 15000,
+                    "first": null,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "panama"
+                },
+                {
+                  "distance": null,
+                  "from": "caribbean-2",
+                  "prices": {
+                    "business": 100000,
+                    "economy": 40000,
+                    "first": null,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "south-america-dreams"
+                },
+                {
+                  "distance": null,
+                  "from": "caribbean-2",
+                  "prices": {
+                    "business": 80000,
+                    "economy": 40000,
+                    "first": null,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "southern-south-america"
+                },
+                {
+                  "distance": null,
+                  "from": "central-america",
+                  "prices": {
+                    "business": 20000,
+                    "economy": 7500,
+                    "first": null,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "central-america"
+                },
+                {
+                  "distance": null,
+                  "from": "central-america",
+                  "prices": {
+                    "business": 20000,
+                    "economy": 10000,
+                    "first": null,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "mexico"
+                },
+                {
+                  "distance": null,
+                  "from": "central-america",
+                  "prices": {
+                    "business": 30000,
+                    "economy": 15000,
+                    "first": null,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "north-america-1"
+                },
+                {
+                  "distance": null,
+                  "from": "central-america",
+                  "prices": {
+                    "business": 40000,
+                    "economy": 20000,
+                    "first": null,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "north-america-2"
+                },
+                {
+                  "distance": null,
+                  "from": "central-america",
+                  "prices": {
+                    "business": 50000,
+                    "economy": 20000,
+                    "first": null,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "north-america-dreams"
+                },
+                {
+                  "distance": null,
+                  "from": "central-america",
+                  "prices": {
+                    "business": 20000,
+                    "economy": 10000,
+                    "first": null,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "northern-south-america"
+                },
+                {
+                  "distance": null,
+                  "from": "central-america",
+                  "prices": {
+                    "business": 20000,
+                    "economy": 7500,
+                    "first": null,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "panama"
+                },
+                {
+                  "distance": null,
+                  "from": "central-america",
+                  "prices": {
+                    "business": 50000,
+                    "economy": 20000,
+                    "first": null,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "south-america-dreams"
+                },
+                {
+                  "distance": null,
+                  "from": "central-america",
+                  "prices": {
+                    "business": 40000,
+                    "economy": 20000,
+                    "first": null,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "southern-south-america"
+                },
+                {
+                  "distance": null,
+                  "from": "mexico",
+                  "prices": {
+                    "business": 30000,
+                    "economy": 17500,
+                    "first": null,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "north-america-1"
+                },
+                {
+                  "distance": null,
+                  "from": "mexico",
+                  "prices": {
+                    "business": 30000,
+                    "economy": 17500,
+                    "first": null,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "north-america-2"
+                },
+                {
+                  "distance": null,
+                  "from": "mexico",
+                  "prices": {
+                    "business": 35000,
+                    "economy": 17500,
+                    "first": null,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "north-america-dreams"
+                },
+                {
+                  "distance": null,
+                  "from": "mexico",
+                  "prices": {
+                    "business": 25000,
+                    "economy": 12500,
+                    "first": null,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "northern-south-america"
+                },
+                {
+                  "distance": null,
+                  "from": "mexico",
+                  "prices": {
+                    "business": 20000,
+                    "economy": 10000,
+                    "first": null,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "panama"
+                },
+                {
+                  "distance": null,
+                  "from": "mexico",
+                  "prices": {
+                    "business": 50000,
+                    "economy": 20000,
+                    "first": null,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "south-america-dreams"
+                },
+                {
+                  "distance": null,
+                  "from": "mexico",
+                  "prices": {
+                    "business": 40000,
+                    "economy": 20000,
+                    "first": null,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "southern-south-america"
+                },
+                {
+                  "distance": null,
+                  "from": "north-america-1",
+                  "prices": {
+                    "business": 35000,
+                    "economy": 15000,
+                    "first": null,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "northern-south-america"
+                },
+                {
+                  "distance": null,
+                  "from": "north-america-1",
+                  "prices": {
+                    "business": 30000,
+                    "economy": 15000,
+                    "first": null,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "panama"
+                },
+                {
+                  "distance": null,
+                  "from": "north-america-1",
+                  "prices": {
+                    "business": 70000,
+                    "economy": 25000,
+                    "first": null,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "south-america-dreams"
+                },
+                {
+                  "distance": null,
+                  "from": "north-america-1",
+                  "prices": {
+                    "business": 55000,
+                    "economy": 25000,
+                    "first": null,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "southern-south-america"
+                },
+                {
+                  "distance": null,
+                  "from": "north-america-2",
+                  "prices": {
+                    "business": 40000,
+                    "economy": 20000,
+                    "first": null,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "northern-south-america"
+                },
+                {
+                  "distance": null,
+                  "from": "north-america-2",
+                  "prices": {
+                    "business": 40000,
+                    "economy": 20000,
+                    "first": null,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "panama"
+                },
+                {
+                  "distance": null,
+                  "from": "north-america-2",
+                  "prices": {
+                    "business": 80000,
+                    "economy": 35000,
+                    "first": null,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "south-america-dreams"
+                },
+                {
+                  "distance": null,
+                  "from": "north-america-2",
+                  "prices": {
+                    "business": 65000,
+                    "economy": 35000,
+                    "first": null,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "southern-south-america"
+                },
+                {
+                  "distance": null,
+                  "from": "north-america-dreams",
+                  "prices": {
+                    "business": 50000,
+                    "economy": 20000,
+                    "first": null,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "northern-south-america"
+                },
+                {
+                  "distance": null,
+                  "from": "north-america-dreams",
+                  "prices": {
+                    "business": 50000,
+                    "economy": 20000,
+                    "first": null,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "panama"
+                },
+                {
+                  "distance": null,
+                  "from": "north-america-dreams",
+                  "prices": {
+                    "business": 100000,
+                    "economy": 35000,
+                    "first": null,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "south-america-dreams"
+                },
+                {
+                  "distance": null,
+                  "from": "north-america-dreams",
+                  "prices": {
+                    "business": 80000,
+                    "economy": 35000,
+                    "first": null,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "southern-south-america"
+                },
+                {
+                  "distance": null,
+                  "from": "northern-south-america",
+                  "prices": {
+                    "business": 20000,
+                    "economy": 10000,
+                    "first": null,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "northern-south-america"
+                },
+                {
+                  "distance": null,
+                  "from": "northern-south-america",
+                  "prices": {
+                    "business": 20000,
+                    "economy": 10000,
+                    "first": null,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "panama"
+                },
+                {
+                  "distance": null,
+                  "from": "northern-south-america",
+                  "prices": {
+                    "business": 50000,
+                    "economy": 20000,
+                    "first": null,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "south-america-dreams"
+                },
+                {
+                  "distance": null,
+                  "from": "northern-south-america",
+                  "prices": {
+                    "business": 40000,
+                    "economy": 20000,
+                    "first": null,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "southern-south-america"
+                },
+                {
+                  "distance": null,
+                  "from": "panama",
+                  "prices": {
+                    "business": 10000,
+                    "economy": 5000,
+                    "first": null,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "panama"
+                },
+                {
+                  "distance": null,
+                  "from": "panama",
+                  "prices": {
+                    "business": 50000,
+                    "economy": 20000,
+                    "first": null,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "south-america-dreams"
+                },
+                {
+                  "distance": null,
+                  "from": "panama",
+                  "prices": {
+                    "business": 40000,
+                    "economy": 20000,
+                    "first": null,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "southern-south-america"
+                }
+              ],
+              "season": null,
+              "tier": {
+                "name": "Saver",
+                "rank": 1
+              },
+              "trip": "one-way"
+            },
+            {
+              "carriers": "own",
+              "rows": [
+                {
+                  "distance": null,
+                  "from": "caribbean",
+                  "prices": {
+                    "business": 45000,
+                    "economy": 20000,
+                    "first": null,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "caribbean"
+                },
+                {
+                  "distance": null,
+                  "from": "caribbean",
+                  "prices": {
+                    "business": 90000,
+                    "economy": 50000,
+                    "first": null,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "caribbean-2"
+                },
+                {
+                  "distance": null,
+                  "from": "caribbean",
+                  "prices": {
+                    "business": 40000,
+                    "economy": 20000,
+                    "first": null,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "central-america"
+                },
+                {
+                  "distance": null,
+                  "from": "caribbean",
+                  "prices": {
+                    "business": 50000,
+                    "economy": 25000,
+                    "first": null,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "mexico"
+                },
+                {
+                  "distance": null,
+                  "from": "caribbean",
+                  "prices": {
+                    "business": 70000,
+                    "economy": 30000,
+                    "first": null,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "north-america-1"
+                },
+                {
+                  "distance": null,
+                  "from": "caribbean",
+                  "prices": {
+                    "business": 80000,
+                    "economy": 40000,
+                    "first": null,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "north-america-2"
+                },
+                {
+                  "distance": null,
+                  "from": "caribbean",
+                  "prices": {
+                    "business": 100000,
+                    "economy": 40000,
+                    "first": null,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "north-america-dreams"
+                },
+                {
+                  "distance": null,
+                  "from": "caribbean",
+                  "prices": {
+                    "business": 45000,
+                    "economy": 25000,
+                    "first": null,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "northern-south-america"
+                },
+                {
+                  "distance": null,
+                  "from": "caribbean",
+                  "prices": {
+                    "business": 40000,
+                    "economy": 15000,
+                    "first": null,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "panama"
+                },
+                {
+                  "distance": null,
+                  "from": "caribbean",
+                  "prices": {
+                    "business": 100000,
+                    "economy": 40000,
+                    "first": null,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "south-america-dreams"
+                },
+                {
+                  "distance": null,
+                  "from": "caribbean",
+                  "prices": {
+                    "business": 80000,
+                    "economy": 40000,
+                    "first": null,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "southern-south-america"
+                },
+                {
+                  "distance": null,
+                  "from": "caribbean-2",
+                  "prices": {
+                    "business": 80000,
+                    "economy": 40000,
+                    "first": null,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "central-america"
+                },
+                {
+                  "distance": null,
+                  "from": "caribbean-2",
+                  "prices": {
+                    "business": 100000,
+                    "economy": 50000,
+                    "first": null,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "mexico"
+                },
+                {
+                  "distance": null,
+                  "from": "caribbean-2",
+                  "prices": {
+                    "business": 140000,
+                    "economy": 60000,
+                    "first": null,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "north-america-1"
+                },
+                {
+                  "distance": null,
+                  "from": "caribbean-2",
+                  "prices": {
+                    "business": 160000,
+                    "economy": 80000,
+                    "first": null,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "north-america-2"
+                },
+                {
+                  "distance": null,
+                  "from": "caribbean-2",
+                  "prices": {
+                    "business": 200000,
+                    "economy": 80000,
+                    "first": null,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "north-america-dreams"
+                },
+                {
+                  "distance": null,
+                  "from": "caribbean-2",
+                  "prices": {
+                    "business": 90000,
+                    "economy": 50000,
+                    "first": null,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "northern-south-america"
+                },
+                {
+                  "distance": null,
+                  "from": "caribbean-2",
+                  "prices": {
+                    "business": 80000,
+                    "economy": 30000,
+                    "first": null,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "panama"
+                },
+                {
+                  "distance": null,
+                  "from": "caribbean-2",
+                  "prices": {
+                    "business": 200000,
+                    "economy": 80000,
+                    "first": null,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "south-america-dreams"
+                },
+                {
+                  "distance": null,
+                  "from": "caribbean-2",
+                  "prices": {
+                    "business": 160000,
+                    "economy": 80000,
+                    "first": null,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "southern-south-america"
+                },
+                {
+                  "distance": null,
+                  "from": "central-america",
+                  "prices": {
+                    "business": 40000,
+                    "economy": 15000,
+                    "first": null,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "central-america"
+                },
+                {
+                  "distance": null,
+                  "from": "central-america",
+                  "prices": {
+                    "business": 40000,
+                    "economy": 20000,
+                    "first": null,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "mexico"
+                },
+                {
+                  "distance": null,
+                  "from": "central-america",
+                  "prices": {
+                    "business": 70000,
+                    "economy": 30000,
+                    "first": null,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "north-america-1"
+                },
+                {
+                  "distance": null,
+                  "from": "central-america",
+                  "prices": {
+                    "business": 80000,
+                    "economy": 40000,
+                    "first": null,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "north-america-2"
+                },
+                {
+                  "distance": null,
+                  "from": "central-america",
+                  "prices": {
+                    "business": 100000,
+                    "economy": 40000,
+                    "first": null,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "north-america-dreams"
+                },
+                {
+                  "distance": null,
+                  "from": "central-america",
+                  "prices": {
+                    "business": 40000,
+                    "economy": 20000,
+                    "first": null,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "northern-south-america"
+                },
+                {
+                  "distance": null,
+                  "from": "central-america",
+                  "prices": {
+                    "business": 40000,
+                    "economy": 15000,
+                    "first": null,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "panama"
+                },
+                {
+                  "distance": null,
+                  "from": "central-america",
+                  "prices": {
+                    "business": 100000,
+                    "economy": 40000,
+                    "first": null,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "south-america-dreams"
+                },
+                {
+                  "distance": null,
+                  "from": "central-america",
+                  "prices": {
+                    "business": 80000,
+                    "economy": 40000,
+                    "first": null,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "southern-south-america"
+                },
+                {
+                  "distance": null,
+                  "from": "mexico",
+                  "prices": {
+                    "business": 70000,
+                    "economy": 30000,
+                    "first": null,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "north-america-1"
+                },
+                {
+                  "distance": null,
+                  "from": "mexico",
+                  "prices": {
+                    "business": 70000,
+                    "economy": 30000,
+                    "first": null,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "north-america-2"
+                },
+                {
+                  "distance": null,
+                  "from": "mexico",
+                  "prices": {
+                    "business": 75000,
+                    "economy": 30000,
+                    "first": null,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "north-america-dreams"
+                },
+                {
+                  "distance": null,
+                  "from": "mexico",
+                  "prices": {
+                    "business": 50000,
+                    "economy": 25000,
+                    "first": null,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "northern-south-america"
+                },
+                {
+                  "distance": null,
+                  "from": "mexico",
+                  "prices": {
+                    "business": 40000,
+                    "economy": 20000,
+                    "first": null,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "panama"
+                },
+                {
+                  "distance": null,
+                  "from": "mexico",
+                  "prices": {
+                    "business": 100000,
+                    "economy": 40000,
+                    "first": null,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "south-america-dreams"
+                },
+                {
+                  "distance": null,
+                  "from": "mexico",
+                  "prices": {
+                    "business": 80000,
+                    "economy": 40000,
+                    "first": null,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "southern-south-america"
+                },
+                {
+                  "distance": null,
+                  "from": "north-america-1",
+                  "prices": {
+                    "business": 80000,
+                    "economy": 30000,
+                    "first": null,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "northern-south-america"
+                },
+                {
+                  "distance": null,
+                  "from": "north-america-1",
+                  "prices": {
+                    "business": 70000,
+                    "economy": 30000,
+                    "first": null,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "panama"
+                },
+                {
+                  "distance": null,
+                  "from": "north-america-1",
+                  "prices": {
+                    "business": 150000,
+                    "economy": 50000,
+                    "first": null,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "south-america-dreams"
+                },
+                {
+                  "distance": null,
+                  "from": "north-america-1",
+                  "prices": {
+                    "business": 120000,
+                    "economy": 50000,
+                    "first": null,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "southern-south-america"
+                },
+                {
+                  "distance": null,
+                  "from": "north-america-2",
+                  "prices": {
+                    "business": 85000,
+                    "economy": 40000,
+                    "first": null,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "northern-south-america"
+                },
+                {
+                  "distance": null,
+                  "from": "north-america-2",
+                  "prices": {
+                    "business": 80000,
+                    "economy": 40000,
+                    "first": null,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "panama"
+                },
+                {
+                  "distance": null,
+                  "from": "north-america-2",
+                  "prices": {
+                    "business": 165000,
+                    "economy": 70000,
+                    "first": null,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "south-america-dreams"
+                },
+                {
+                  "distance": null,
+                  "from": "north-america-2",
+                  "prices": {
+                    "business": 135000,
+                    "economy": 70000,
+                    "first": null,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "southern-south-america"
+                },
+                {
+                  "distance": null,
+                  "from": "north-america-dreams",
+                  "prices": {
+                    "business": 100000,
+                    "economy": 40000,
+                    "first": null,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "northern-south-america"
+                },
+                {
+                  "distance": null,
+                  "from": "north-america-dreams",
+                  "prices": {
+                    "business": 100000,
+                    "economy": 40000,
+                    "first": null,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "panama"
+                },
+                {
+                  "distance": null,
+                  "from": "north-america-dreams",
+                  "prices": {
+                    "business": 200000,
+                    "economy": 70000,
+                    "first": null,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "south-america-dreams"
+                },
+                {
+                  "distance": null,
+                  "from": "north-america-dreams",
+                  "prices": {
+                    "business": 160000,
+                    "economy": 70000,
+                    "first": null,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "southern-south-america"
+                },
+                {
+                  "distance": null,
+                  "from": "northern-south-america",
+                  "prices": {
+                    "business": 40000,
+                    "economy": 15000,
+                    "first": null,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "northern-south-america"
+                },
+                {
+                  "distance": null,
+                  "from": "northern-south-america",
+                  "prices": {
+                    "business": 40000,
+                    "economy": 20000,
+                    "first": null,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "panama"
+                },
+                {
+                  "distance": null,
+                  "from": "northern-south-america",
+                  "prices": {
+                    "business": 100000,
+                    "economy": 40000,
+                    "first": null,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "south-america-dreams"
+                },
+                {
+                  "distance": null,
+                  "from": "northern-south-america",
+                  "prices": {
+                    "business": 80000,
+                    "economy": 40000,
+                    "first": null,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "southern-south-america"
+                },
+                {
+                  "distance": null,
+                  "from": "panama",
+                  "prices": {
+                    "business": 15000,
+                    "economy": 10000,
+                    "first": null,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "panama"
+                },
+                {
+                  "distance": null,
+                  "from": "panama",
+                  "prices": {
+                    "business": 100000,
+                    "economy": 40000,
+                    "first": null,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "south-america-dreams"
+                },
+                {
+                  "distance": null,
+                  "from": "panama",
+                  "prices": {
+                    "business": 80000,
+                    "economy": 40000,
+                    "first": null,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "southern-south-america"
+                }
+              ],
+              "season": null,
+              "tier": {
+                "name": "Standard",
+                "rank": 2
+              },
+              "trip": "one-way"
+            },
+            {
+              "carriers": "partners",
+              "rows": [
+                {
+                  "distance": null,
+                  "from": "australia-new-zealand",
+                  "prices": {
+                    "business": 30000,
+                    "economy": 17500,
+                    "first": 40000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "australia-new-zealand"
+                },
+                {
+                  "distance": null,
+                  "from": "australia-new-zealand",
+                  "prices": {
+                    "business": 85000,
+                    "economy": 45000,
+                    "first": 130000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "caribbean"
+                },
+                {
+                  "distance": null,
+                  "from": "australia-new-zealand",
+                  "prices": {
+                    "business": 85000,
+                    "economy": 45000,
+                    "first": 130000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "central-america"
+                },
+                {
+                  "distance": null,
+                  "from": "australia-new-zealand",
+                  "prices": {
+                    "business": 60000,
+                    "economy": 35000,
+                    "first": 110000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "central-asia"
+                },
+                {
+                  "distance": null,
+                  "from": "australia-new-zealand",
+                  "prices": {
+                    "business": 85000,
+                    "economy": 50000,
+                    "first": 115000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "central-southern-africa"
+                },
+                {
+                  "distance": null,
+                  "from": "australia-new-zealand",
+                  "prices": {
+                    "business": 85000,
+                    "economy": 45000,
+                    "first": 130000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "colombia"
+                },
+                {
+                  "distance": null,
+                  "from": "australia-new-zealand",
+                  "prices": {
+                    "business": 85000,
+                    "economy": 55000,
+                    "first": 115000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "europe"
+                },
+                {
+                  "distance": null,
+                  "from": "australia-new-zealand",
+                  "prices": {
+                    "business": 60000,
+                    "economy": 35000,
+                    "first": 80000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "hawaii"
+                },
+                {
+                  "distance": null,
+                  "from": "australia-new-zealand",
+                  "prices": {
+                    "business": 40000,
+                    "economy": 22500,
+                    "first": 60000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "japan"
+                },
+                {
+                  "distance": null,
+                  "from": "australia-new-zealand",
+                  "prices": {
+                    "business": 85000,
+                    "economy": 45000,
+                    "first": 130000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "mexico"
+                },
+                {
+                  "distance": null,
+                  "from": "australia-new-zealand",
+                  "prices": {
+                    "business": 60000,
+                    "economy": 35000,
+                    "first": 110000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "middle-east"
+                },
+                {
+                  "distance": null,
+                  "from": "australia-new-zealand",
+                  "prices": {
+                    "business": 85000,
+                    "economy": 50000,
+                    "first": 115000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "northern-africa"
+                },
+                {
+                  "distance": null,
+                  "from": "australia-new-zealand",
+                  "prices": {
+                    "business": 40000,
+                    "economy": 20000,
+                    "first": 50000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "northern-asia"
+                },
+                {
+                  "distance": null,
+                  "from": "australia-new-zealand",
+                  "prices": {
+                    "business": 85000,
+                    "economy": 45000,
+                    "first": 130000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "northern-south-america"
+                },
+                {
+                  "distance": null,
+                  "from": "australia-new-zealand",
+                  "prices": {
+                    "business": 40000,
+                    "economy": 22500,
+                    "first": 60000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "oceania"
+                },
+                {
+                  "distance": null,
+                  "from": "australia-new-zealand",
+                  "prices": {
+                    "business": 85000,
+                    "economy": 45000,
+                    "first": 130000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "panama"
+                },
+                {
+                  "distance": null,
+                  "from": "australia-new-zealand",
+                  "prices": {
+                    "business": 30000,
+                    "economy": 17500,
+                    "first": 40000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "southern-asia"
+                },
+                {
+                  "distance": null,
+                  "from": "australia-new-zealand",
+                  "prices": {
+                    "business": 82500,
+                    "economy": 50000,
+                    "first": 135000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "southern-south-america"
+                },
+                {
+                  "distance": null,
+                  "from": "australia-new-zealand",
+                  "prices": {
+                    "business": 80000,
+                    "economy": 40000,
+                    "first": 130000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "us-canada"
+                },
+                {
+                  "distance": null,
+                  "from": "caribbean",
+                  "prices": {
+                    "business": 20000,
+                    "economy": 10000,
+                    "first": 40000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "caribbean"
+                },
+                {
+                  "distance": null,
+                  "from": "caribbean",
+                  "prices": {
+                    "business": 20000,
+                    "economy": 10000,
+                    "first": 40000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "central-america"
+                },
+                {
+                  "distance": null,
+                  "from": "caribbean",
+                  "prices": {
+                    "business": 85000,
+                    "economy": 45000,
+                    "first": 140000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "central-asia"
+                },
+                {
+                  "distance": null,
+                  "from": "caribbean",
+                  "prices": {
+                    "business": 85000,
+                    "economy": 45000,
+                    "first": 135000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "central-southern-africa"
+                },
+                {
+                  "distance": null,
+                  "from": "caribbean",
+                  "prices": {
+                    "business": 20000,
+                    "economy": 10000,
+                    "first": 40000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "colombia"
+                },
+                {
+                  "distance": null,
+                  "from": "caribbean",
+                  "prices": {
+                    "business": 75000,
+                    "economy": 35000,
+                    "first": 120000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "europe"
+                },
+                {
+                  "distance": null,
+                  "from": "caribbean",
+                  "prices": {
+                    "business": 42500,
+                    "economy": 25000,
+                    "first": 52500,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "hawaii"
+                },
+                {
+                  "distance": null,
+                  "from": "caribbean",
+                  "prices": {
+                    "business": 85000,
+                    "economy": 37500,
+                    "first": 120000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "japan"
+                },
+                {
+                  "distance": null,
+                  "from": "caribbean",
+                  "prices": {
+                    "business": 25000,
+                    "economy": 12500,
+                    "first": 40000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "mexico"
+                },
+                {
+                  "distance": null,
+                  "from": "caribbean",
+                  "prices": {
+                    "business": 85000,
+                    "economy": 45000,
+                    "first": 140000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "middle-east"
+                },
+                {
+                  "distance": null,
+                  "from": "caribbean",
+                  "prices": {
+                    "business": 85000,
+                    "economy": 45000,
+                    "first": 135000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "northern-africa"
+                },
+                {
+                  "distance": null,
+                  "from": "caribbean",
+                  "prices": {
+                    "business": 82500,
+                    "economy": 37500,
+                    "first": 130000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "northern-asia"
+                },
+                {
+                  "distance": null,
+                  "from": "caribbean",
+                  "prices": {
+                    "business": 20000,
+                    "economy": 10000,
+                    "first": 40000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "northern-south-america"
+                },
+                {
+                  "distance": null,
+                  "from": "caribbean",
+                  "prices": {
+                    "business": 85000,
+                    "economy": 37500,
+                    "first": 120000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "oceania"
+                },
+                {
+                  "distance": null,
+                  "from": "caribbean",
+                  "prices": {
+                    "business": 20000,
+                    "economy": 10000,
+                    "first": 40000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "panama"
+                },
+                {
+                  "distance": null,
+                  "from": "caribbean",
+                  "prices": {
+                    "business": 85000,
+                    "economy": 45000,
+                    "first": 130000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "southern-asia"
+                },
+                {
+                  "distance": null,
+                  "from": "caribbean",
+                  "prices": {
+                    "business": 40000,
+                    "economy": 20000,
+                    "first": 60000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "southern-south-america"
+                },
+                {
+                  "distance": null,
+                  "from": "caribbean",
+                  "prices": {
+                    "business": 30000,
+                    "economy": 17500,
+                    "first": 40000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "us-canada"
+                },
+                {
+                  "distance": null,
+                  "from": "central-america",
+                  "prices": {
+                    "business": 20000,
+                    "economy": 10000,
+                    "first": 40000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "central-america"
+                },
+                {
+                  "distance": null,
+                  "from": "central-america",
+                  "prices": {
+                    "business": 85000,
+                    "economy": 45000,
+                    "first": 140000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "central-asia"
+                },
+                {
+                  "distance": null,
+                  "from": "central-america",
+                  "prices": {
+                    "business": 85000,
+                    "economy": 45000,
+                    "first": 135000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "central-southern-africa"
+                },
+                {
+                  "distance": null,
+                  "from": "central-america",
+                  "prices": {
+                    "business": 20000,
+                    "economy": 10000,
+                    "first": 40000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "colombia"
+                },
+                {
+                  "distance": null,
+                  "from": "central-america",
+                  "prices": {
+                    "business": 75000,
+                    "economy": 35000,
+                    "first": 120000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "europe"
+                },
+                {
+                  "distance": null,
+                  "from": "central-america",
+                  "prices": {
+                    "business": 42500,
+                    "economy": 25000,
+                    "first": 52500,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "hawaii"
+                },
+                {
+                  "distance": null,
+                  "from": "central-america",
+                  "prices": {
+                    "business": 85000,
+                    "economy": 37500,
+                    "first": 120000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "japan"
+                },
+                {
+                  "distance": null,
+                  "from": "central-america",
+                  "prices": {
+                    "business": 20000,
+                    "economy": 10000,
+                    "first": 40000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "mexico"
+                },
+                {
+                  "distance": null,
+                  "from": "central-america",
+                  "prices": {
+                    "business": 85000,
+                    "economy": 45000,
+                    "first": 140000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "middle-east"
+                },
+                {
+                  "distance": null,
+                  "from": "central-america",
+                  "prices": {
+                    "business": 85000,
+                    "economy": 45000,
+                    "first": 135000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "northern-africa"
+                },
+                {
+                  "distance": null,
+                  "from": "central-america",
+                  "prices": {
+                    "business": 82500,
+                    "economy": 37500,
+                    "first": 130000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "northern-asia"
+                },
+                {
+                  "distance": null,
+                  "from": "central-america",
+                  "prices": {
+                    "business": 20000,
+                    "economy": 10000,
+                    "first": 40000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "northern-south-america"
+                },
+                {
+                  "distance": null,
+                  "from": "central-america",
+                  "prices": {
+                    "business": 85000,
+                    "economy": 37500,
+                    "first": 120000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "oceania"
+                },
+                {
+                  "distance": null,
+                  "from": "central-america",
+                  "prices": {
+                    "business": 20000,
+                    "economy": 20000,
+                    "first": 40000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "panama"
+                },
+                {
+                  "distance": null,
+                  "from": "central-america",
+                  "prices": {
+                    "business": 85000,
+                    "economy": 45000,
+                    "first": 130000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "southern-asia"
+                },
+                {
+                  "distance": null,
+                  "from": "central-america",
+                  "prices": {
+                    "business": 40000,
+                    "economy": 20000,
+                    "first": 60000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "southern-south-america"
+                },
+                {
+                  "distance": null,
+                  "from": "central-america",
+                  "prices": {
+                    "business": 30000,
+                    "economy": 17500,
+                    "first": 40000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "us-canada"
+                },
+                {
+                  "distance": null,
+                  "from": "central-asia",
+                  "prices": {
+                    "business": 35000,
+                    "economy": 20000,
+                    "first": 45000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "central-asia"
+                },
+                {
+                  "distance": null,
+                  "from": "central-asia",
+                  "prices": {
+                    "business": 55000,
+                    "economy": 17500,
+                    "first": 80000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "central-southern-africa"
+                },
+                {
+                  "distance": null,
+                  "from": "central-asia",
+                  "prices": {
+                    "business": 85000,
+                    "economy": 55000,
+                    "first": 140000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "colombia"
+                },
+                {
+                  "distance": null,
+                  "from": "central-asia",
+                  "prices": {
+                    "business": 45000,
+                    "economy": 30000,
+                    "first": 60000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "europe"
+                },
+                {
+                  "distance": null,
+                  "from": "central-asia",
+                  "prices": {
+                    "business": 85000,
+                    "economy": 45000,
+                    "first": 140000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "hawaii"
+                },
+                {
+                  "distance": null,
+                  "from": "central-asia",
+                  "prices": {
+                    "business": 65000,
+                    "economy": 35000,
+                    "first": 110000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "japan"
+                },
+                {
+                  "distance": null,
+                  "from": "central-asia",
+                  "prices": {
+                    "business": 85000,
+                    "economy": 45000,
+                    "first": 140000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "mexico"
+                },
+                {
+                  "distance": null,
+                  "from": "central-asia",
+                  "prices": {
+                    "business": 35000,
+                    "economy": 20000,
+                    "first": 45000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "middle-east"
+                },
+                {
+                  "distance": null,
+                  "from": "central-asia",
+                  "prices": {
+                    "business": 55000,
+                    "economy": 17500,
+                    "first": 80000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "northern-africa"
+                },
+                {
+                  "distance": null,
+                  "from": "central-asia",
+                  "prices": {
+                    "business": 60000,
+                    "economy": 37500,
+                    "first": 110000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "northern-asia"
+                },
+                {
+                  "distance": null,
+                  "from": "central-asia",
+                  "prices": {
+                    "business": 85000,
+                    "economy": 55000,
+                    "first": 140000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "northern-south-america"
+                },
+                {
+                  "distance": null,
+                  "from": "central-asia",
+                  "prices": {
+                    "business": 65000,
+                    "economy": 35000,
+                    "first": 110000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "oceania"
+                },
+                {
+                  "distance": null,
+                  "from": "central-asia",
+                  "prices": {
+                    "business": 85000,
+                    "economy": 45000,
+                    "first": 140000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "panama"
+                },
+                {
+                  "distance": null,
+                  "from": "central-asia",
+                  "prices": {
+                    "business": 60000,
+                    "economy": 35000,
+                    "first": 110000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "southern-asia"
+                },
+                {
+                  "distance": null,
+                  "from": "central-asia",
+                  "prices": {
+                    "business": 97500,
+                    "economy": 60000,
+                    "first": 140000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "southern-south-america"
+                },
+                {
+                  "distance": null,
+                  "from": "central-asia",
+                  "prices": {
+                    "business": 80000,
+                    "economy": 40000,
+                    "first": 140000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "us-canada"
+                },
+                {
+                  "distance": null,
+                  "from": "central-southern-africa",
+                  "prices": {
+                    "business": 35000,
+                    "economy": 17500,
+                    "first": 50000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "central-southern-africa"
+                },
+                {
+                  "distance": null,
+                  "from": "central-southern-africa",
+                  "prices": {
+                    "business": 90000,
+                    "economy": 55000,
+                    "first": 130000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "colombia"
+                },
+                {
+                  "distance": null,
+                  "from": "central-southern-africa",
+                  "prices": {
+                    "business": 55000,
+                    "economy": 30000,
+                    "first": 100000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "europe"
+                },
+                {
+                  "distance": null,
+                  "from": "central-southern-africa",
+                  "prices": {
+                    "business": 85000,
+                    "economy": 50000,
+                    "first": 140000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "hawaii"
+                },
+                {
+                  "distance": null,
+                  "from": "central-southern-africa",
+                  "prices": {
+                    "business": 75000,
+                    "economy": 45000,
+                    "first": 115000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "japan"
+                },
+                {
+                  "distance": null,
+                  "from": "central-southern-africa",
+                  "prices": {
+                    "business": 85000,
+                    "economy": 45000,
+                    "first": 135000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "mexico"
+                },
+                {
+                  "distance": null,
+                  "from": "central-southern-africa",
+                  "prices": {
+                    "business": 55000,
+                    "economy": 30000,
+                    "first": 80000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "middle-east"
+                },
+                {
+                  "distance": null,
+                  "from": "central-southern-africa",
+                  "prices": {
+                    "business": 35000,
+                    "economy": 17500,
+                    "first": 50000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "northern-africa"
+                },
+                {
+                  "distance": null,
+                  "from": "central-southern-africa",
+                  "prices": {
+                    "business": 75000,
+                    "economy": 45000,
+                    "first": 115000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "northern-asia"
+                },
+                {
+                  "distance": null,
+                  "from": "central-southern-africa",
+                  "prices": {
+                    "business": 90000,
+                    "economy": 55000,
+                    "first": 130000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "northern-south-america"
+                },
+                {
+                  "distance": null,
+                  "from": "central-southern-africa",
+                  "prices": {
+                    "business": 75000,
+                    "economy": 45000,
+                    "first": 115000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "oceania"
+                },
+                {
+                  "distance": null,
+                  "from": "central-southern-africa",
+                  "prices": {
+                    "business": 85000,
+                    "economy": 45000,
+                    "first": 135000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "panama"
+                },
+                {
+                  "distance": null,
+                  "from": "central-southern-africa",
+                  "prices": {
+                    "business": 85000,
+                    "economy": 50000,
+                    "first": 115000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "southern-asia"
+                },
+                {
+                  "distance": null,
+                  "from": "central-southern-africa",
+                  "prices": {
+                    "business": 97500,
+                    "economy": 60000,
+                    "first": 135000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "southern-south-america"
+                },
+                {
+                  "distance": null,
+                  "from": "central-southern-africa",
+                  "prices": {
+                    "business": 80000,
+                    "economy": 40000,
+                    "first": 130000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "us-canada"
+                },
+                {
+                  "distance": null,
+                  "from": "colombia",
+                  "prices": {
+                    "business": 20000,
+                    "economy": 10000,
+                    "first": 30000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "colombia"
+                },
+                {
+                  "distance": null,
+                  "from": "colombia",
+                  "prices": {
+                    "business": 80000,
+                    "economy": 40000,
+                    "first": 120000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "europe"
+                },
+                {
+                  "distance": null,
+                  "from": "colombia",
+                  "prices": {
+                    "business": 45000,
+                    "economy": 25000,
+                    "first": 60000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "hawaii"
+                },
+                {
+                  "distance": null,
+                  "from": "colombia",
+                  "prices": {
+                    "business": 85000,
+                    "economy": 45000,
+                    "first": 120000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "japan"
+                },
+                {
+                  "distance": null,
+                  "from": "colombia",
+                  "prices": {
+                    "business": 20000,
+                    "economy": 10000,
+                    "first": 40000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "mexico"
+                },
+                {
+                  "distance": null,
+                  "from": "colombia",
+                  "prices": {
+                    "business": 85000,
+                    "economy": 50000,
+                    "first": 140000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "middle-east"
+                },
+                {
+                  "distance": null,
+                  "from": "colombia",
+                  "prices": {
+                    "business": 90000,
+                    "economy": 55000,
+                    "first": 130000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "northern-africa"
+                },
+                {
+                  "distance": null,
+                  "from": "colombia",
+                  "prices": {
+                    "business": 82500,
+                    "economy": 47500,
+                    "first": 130000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "northern-asia"
+                },
+                {
+                  "distance": null,
+                  "from": "colombia",
+                  "prices": {
+                    "business": 20000,
+                    "economy": 10000,
+                    "first": 30000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "northern-south-america"
+                },
+                {
+                  "distance": null,
+                  "from": "colombia",
+                  "prices": {
+                    "business": 85000,
+                    "economy": 45000,
+                    "first": 120000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "oceania"
+                },
+                {
+                  "distance": null,
+                  "from": "colombia",
+                  "prices": {
+                    "business": 20000,
+                    "economy": 10000,
+                    "first": 40000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "panama"
+                },
+                {
+                  "distance": null,
+                  "from": "colombia",
+                  "prices": {
+                    "business": 85000,
+                    "economy": 45000,
+                    "first": 130000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "southern-asia"
+                },
+                {
+                  "distance": null,
+                  "from": "colombia",
+                  "prices": {
+                    "business": 40000,
+                    "economy": 20000,
+                    "first": 45000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "southern-south-america"
+                },
+                {
+                  "distance": null,
+                  "from": "colombia",
+                  "prices": {
+                    "business": 35000,
+                    "economy": 20000,
+                    "first": 45000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "us-canada"
+                },
+                {
+                  "distance": null,
+                  "from": "europe",
+                  "prices": {
+                    "business": 30000,
+                    "economy": 15000,
+                    "first": 40000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "europe"
+                },
+                {
+                  "distance": null,
+                  "from": "europe",
+                  "prices": {
+                    "business": 75000,
+                    "economy": 35000,
+                    "first": 120000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "hawaii"
+                },
+                {
+                  "distance": null,
+                  "from": "europe",
+                  "prices": {
+                    "business": 75000,
+                    "economy": 45000,
+                    "first": 115000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "japan"
+                },
+                {
+                  "distance": null,
+                  "from": "europe",
+                  "prices": {
+                    "business": 75000,
+                    "economy": 35000,
+                    "first": 120000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "mexico"
+                },
+                {
+                  "distance": null,
+                  "from": "europe",
+                  "prices": {
+                    "business": 45000,
+                    "economy": 25000,
+                    "first": 60000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "middle-east"
+                },
+                {
+                  "distance": null,
+                  "from": "europe",
+                  "prices": {
+                    "business": 55000,
+                    "economy": 30000,
+                    "first": 100000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "northern-africa"
+                },
+                {
+                  "distance": null,
+                  "from": "europe",
+                  "prices": {
+                    "business": 75000,
+                    "economy": 45000,
+                    "first": 115000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "northern-asia"
+                },
+                {
+                  "distance": null,
+                  "from": "europe",
+                  "prices": {
+                    "business": 80000,
+                    "economy": 40000,
+                    "first": 120000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "northern-south-america"
+                },
+                {
+                  "distance": null,
+                  "from": "europe",
+                  "prices": {
+                    "business": 75000,
+                    "economy": 45000,
+                    "first": 115000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "oceania"
+                },
+                {
+                  "distance": null,
+                  "from": "europe",
+                  "prices": {
+                    "business": 75000,
+                    "economy": 35000,
+                    "first": 120000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "panama"
+                },
+                {
+                  "distance": null,
+                  "from": "europe",
+                  "prices": {
+                    "business": 85000,
+                    "economy": 55000,
+                    "first": 115000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "southern-asia"
+                },
+                {
+                  "distance": null,
+                  "from": "europe",
+                  "prices": {
+                    "business": 87500,
+                    "economy": 47500,
+                    "first": 125000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "southern-south-america"
+                },
+                {
+                  "distance": null,
+                  "from": "europe",
+                  "prices": {
+                    "business": 70000,
+                    "economy": 30000,
+                    "first": 110000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "us-canada"
+                },
+                {
+                  "distance": null,
+                  "from": "hawaii",
+                  "prices": {
+                    "business": null,
+                    "economy": 6000,
+                    "first": 10000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "hawaii"
+                },
+                {
+                  "distance": null,
+                  "from": "hawaii",
+                  "prices": {
+                    "business": 50000,
+                    "economy": 25000,
+                    "first": 80000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "japan"
+                },
+                {
+                  "distance": null,
+                  "from": "hawaii",
+                  "prices": {
+                    "business": 42500,
+                    "economy": 25000,
+                    "first": 52500,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "mexico"
+                },
+                {
+                  "distance": null,
+                  "from": "hawaii",
+                  "prices": {
+                    "business": 85000,
+                    "economy": 45000,
+                    "first": 140000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "middle-east"
+                },
+                {
+                  "distance": null,
+                  "from": "hawaii",
+                  "prices": {
+                    "business": 85000,
+                    "economy": 50000,
+                    "first": 140000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "northern-africa"
+                },
+                {
+                  "distance": null,
+                  "from": "hawaii",
+                  "prices": {
+                    "business": 52500,
+                    "economy": 27500,
+                    "first": 80000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "northern-asia"
+                },
+                {
+                  "distance": null,
+                  "from": "hawaii",
+                  "prices": {
+                    "business": 45000,
+                    "economy": 25000,
+                    "first": 60000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "northern-south-america"
+                },
+                {
+                  "distance": null,
+                  "from": "hawaii",
+                  "prices": {
+                    "business": 50000,
+                    "economy": 25000,
+                    "first": 80000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "oceania"
+                },
+                {
+                  "distance": null,
+                  "from": "hawaii",
+                  "prices": {
+                    "business": 42500,
+                    "economy": 25000,
+                    "first": 52500,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "panama"
+                },
+                {
+                  "distance": null,
+                  "from": "hawaii",
+                  "prices": {
+                    "business": 60000,
+                    "economy": 35000,
+                    "first": 80000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "southern-asia"
+                },
+                {
+                  "distance": null,
+                  "from": "hawaii",
+                  "prices": {
+                    "business": 60000,
+                    "economy": 30000,
+                    "first": 75000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "southern-south-america"
+                },
+                {
+                  "distance": null,
+                  "from": "hawaii",
+                  "prices": {
+                    "business": 40000,
+                    "economy": 22500,
+                    "first": 50000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "us-canada"
+                },
+                {
+                  "distance": null,
+                  "from": "japan",
+                  "prices": {
+                    "business": 20000,
+                    "economy": 10000,
+                    "first": 30000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "japan"
+                },
+                {
+                  "distance": null,
+                  "from": "japan",
+                  "prices": {
+                    "business": 85000,
+                    "economy": 37500,
+                    "first": 120000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "mexico"
+                },
+                {
+                  "distance": null,
+                  "from": "japan",
+                  "prices": {
+                    "business": 65000,
+                    "economy": 35000,
+                    "first": 110000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "middle-east"
+                },
+                {
+                  "distance": null,
+                  "from": "japan",
+                  "prices": {
+                    "business": 75000,
+                    "economy": 45000,
+                    "first": 115000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "northern-africa"
+                },
+                {
+                  "distance": null,
+                  "from": "japan",
+                  "prices": {
+                    "business": 30000,
+                    "economy": 15000,
+                    "first": 40000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "northern-asia"
+                },
+                {
+                  "distance": null,
+                  "from": "japan",
+                  "prices": {
+                    "business": 85000,
+                    "economy": 45000,
+                    "first": 120000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "northern-south-america"
+                },
+                {
+                  "distance": null,
+                  "from": "japan",
+                  "prices": {
+                    "business": 30000,
+                    "economy": 12500,
+                    "first": 40000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "oceania"
+                },
+                {
+                  "distance": null,
+                  "from": "japan",
+                  "prices": {
+                    "business": 85000,
+                    "economy": 37500,
+                    "first": 120000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "panama"
+                },
+                {
+                  "distance": null,
+                  "from": "japan",
+                  "prices": {
+                    "business": 40000,
+                    "economy": 22500,
+                    "first": 60000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "southern-asia"
+                },
+                {
+                  "distance": null,
+                  "from": "japan",
+                  "prices": {
+                    "business": 85000,
+                    "economy": 55000,
+                    "first": 125000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "southern-south-america"
+                },
+                {
+                  "distance": null,
+                  "from": "japan",
+                  "prices": {
+                    "business": 75000,
+                    "economy": 35000,
+                    "first": 110000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "us-canada"
+                },
+                {
+                  "distance": null,
+                  "from": "mexico",
+                  "prices": {
+                    "business": 20000,
+                    "economy": 10000,
+                    "first": 40000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "mexico"
+                },
+                {
+                  "distance": null,
+                  "from": "mexico",
+                  "prices": {
+                    "business": 85000,
+                    "economy": 45000,
+                    "first": 140000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "middle-east"
+                },
+                {
+                  "distance": null,
+                  "from": "mexico",
+                  "prices": {
+                    "business": 85000,
+                    "economy": 45000,
+                    "first": 135000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "northern-africa"
+                },
+                {
+                  "distance": null,
+                  "from": "mexico",
+                  "prices": {
+                    "business": 82500,
+                    "economy": 37500,
+                    "first": 130000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "northern-asia"
+                },
+                {
+                  "distance": null,
+                  "from": "mexico",
+                  "prices": {
+                    "business": 25000,
+                    "economy": 12500,
+                    "first": 40000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "northern-south-america"
+                },
+                {
+                  "distance": null,
+                  "from": "mexico",
+                  "prices": {
+                    "business": 85000,
+                    "economy": 37500,
+                    "first": 120000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "oceania"
+                },
+                {
+                  "distance": null,
+                  "from": "mexico",
+                  "prices": {
+                    "business": 20000,
+                    "economy": 10000,
+                    "first": 40000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "panama"
+                },
+                {
+                  "distance": null,
+                  "from": "mexico",
+                  "prices": {
+                    "business": 85000,
+                    "economy": 45000,
+                    "first": 130000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "southern-asia"
+                },
+                {
+                  "distance": null,
+                  "from": "mexico",
+                  "prices": {
+                    "business": 40000,
+                    "economy": 20000,
+                    "first": 60000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "southern-south-america"
+                },
+                {
+                  "distance": null,
+                  "from": "mexico",
+                  "prices": {
+                    "business": 30000,
+                    "economy": 17500,
+                    "first": 40000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "us-canada"
+                },
+                {
+                  "distance": null,
+                  "from": "middle-east",
+                  "prices": {
+                    "business": 35000,
+                    "economy": 20000,
+                    "first": 45000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "middle-east"
+                },
+                {
+                  "distance": null,
+                  "from": "middle-east",
+                  "prices": {
+                    "business": 55000,
+                    "economy": 30000,
+                    "first": 80000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "northern-africa"
+                },
+                {
+                  "distance": null,
+                  "from": "middle-east",
+                  "prices": {
+                    "business": 60000,
+                    "economy": 37500,
+                    "first": 110000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "northern-asia"
+                },
+                {
+                  "distance": null,
+                  "from": "middle-east",
+                  "prices": {
+                    "business": 85000,
+                    "economy": 50000,
+                    "first": 140000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "northern-south-america"
+                },
+                {
+                  "distance": null,
+                  "from": "middle-east",
+                  "prices": {
+                    "business": 65000,
+                    "economy": 35000,
+                    "first": 110000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "oceania"
+                },
+                {
+                  "distance": null,
+                  "from": "middle-east",
+                  "prices": {
+                    "business": 85000,
+                    "economy": 45000,
+                    "first": 140000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "panama"
+                },
+                {
+                  "distance": null,
+                  "from": "middle-east",
+                  "prices": {
+                    "business": 60000,
+                    "economy": 35000,
+                    "first": 110000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "southern-asia"
+                },
+                {
+                  "distance": null,
+                  "from": "middle-east",
+                  "prices": {
+                    "business": 90000,
+                    "economy": 60000,
+                    "first": 140000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "southern-south-america"
+                },
+                {
+                  "distance": null,
+                  "from": "middle-east",
+                  "prices": {
+                    "business": 80000,
+                    "economy": 42500,
+                    "first": 140000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "us-canada"
+                },
+                {
+                  "distance": null,
+                  "from": "northern-africa",
+                  "prices": {
+                    "business": 35000,
+                    "economy": 17500,
+                    "first": 50000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "northern-africa"
+                },
+                {
+                  "distance": null,
+                  "from": "northern-africa",
+                  "prices": {
+                    "business": 75000,
+                    "economy": 45000,
+                    "first": 115000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "northern-asia"
+                },
+                {
+                  "distance": null,
+                  "from": "northern-africa",
+                  "prices": {
+                    "business": 90000,
+                    "economy": 55000,
+                    "first": 130000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "northern-south-america"
+                },
+                {
+                  "distance": null,
+                  "from": "northern-africa",
+                  "prices": {
+                    "business": 75000,
+                    "economy": 45000,
+                    "first": 115000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "oceania"
+                },
+                {
+                  "distance": null,
+                  "from": "northern-africa",
+                  "prices": {
+                    "business": 85000,
+                    "economy": 45000,
+                    "first": 135000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "panama"
+                },
+                {
+                  "distance": null,
+                  "from": "northern-africa",
+                  "prices": {
+                    "business": 85000,
+                    "economy": 50000,
+                    "first": 115000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "southern-asia"
+                },
+                {
+                  "distance": null,
+                  "from": "northern-africa",
+                  "prices": {
+                    "business": 97500,
+                    "economy": 60000,
+                    "first": 135000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "southern-south-america"
+                },
+                {
+                  "distance": null,
+                  "from": "northern-africa",
+                  "prices": {
+                    "business": 80000,
+                    "economy": 40000,
+                    "first": 130000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "us-canada"
+                },
+                {
+                  "distance": null,
+                  "from": "northern-asia",
+                  "prices": {
+                    "business": 22500,
+                    "economy": 15000,
+                    "first": 30000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "northern-asia"
+                },
+                {
+                  "distance": null,
+                  "from": "northern-asia",
+                  "prices": {
+                    "business": 82500,
+                    "economy": 47500,
+                    "first": 130000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "northern-south-america"
+                },
+                {
+                  "distance": null,
+                  "from": "northern-asia",
+                  "prices": {
+                    "business": 30000,
+                    "economy": 15000,
+                    "first": 40000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "oceania"
+                },
+                {
+                  "distance": null,
+                  "from": "northern-asia",
+                  "prices": {
+                    "business": 82500,
+                    "economy": 37500,
+                    "first": 130000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "panama"
+                },
+                {
+                  "distance": null,
+                  "from": "northern-asia",
+                  "prices": {
+                    "business": 40000,
+                    "economy": 20000,
+                    "first": 50000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "southern-asia"
+                },
+                {
+                  "distance": null,
+                  "from": "northern-asia",
+                  "prices": {
+                    "business": 85000,
+                    "economy": 50000,
+                    "first": 135000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "southern-south-america"
+                },
+                {
+                  "distance": null,
+                  "from": "northern-asia",
+                  "prices": {
+                    "business": 80000,
+                    "economy": 35000,
+                    "first": 120000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "us-canada"
+                },
+                {
+                  "distance": null,
+                  "from": "northern-south-america",
+                  "prices": {
+                    "business": 20000,
+                    "economy": 10000,
+                    "first": 30000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "northern-south-america"
+                },
+                {
+                  "distance": null,
+                  "from": "northern-south-america",
+                  "prices": {
+                    "business": 85000,
+                    "economy": 45000,
+                    "first": 120000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "oceania"
+                },
+                {
+                  "distance": null,
+                  "from": "northern-south-america",
+                  "prices": {
+                    "business": 20000,
+                    "economy": 10000,
+                    "first": 40000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "panama"
+                },
+                {
+                  "distance": null,
+                  "from": "northern-south-america",
+                  "prices": {
+                    "business": 85000,
+                    "economy": 45000,
+                    "first": 130000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "southern-asia"
+                },
+                {
+                  "distance": null,
+                  "from": "northern-south-america",
+                  "prices": {
+                    "business": 40000,
+                    "economy": 20000,
+                    "first": 45000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "southern-south-america"
+                },
+                {
+                  "distance": null,
+                  "from": "northern-south-america",
+                  "prices": {
+                    "business": 40000,
+                    "economy": 20000,
+                    "first": 45000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "us-canada"
+                },
+                {
+                  "distance": null,
+                  "from": "oceania",
+                  "prices": {
+                    "business": 30000,
+                    "economy": 12500,
+                    "first": 40000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "oceania"
+                },
+                {
+                  "distance": null,
+                  "from": "oceania",
+                  "prices": {
+                    "business": 85000,
+                    "economy": 37500,
+                    "first": 120000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "panama"
+                },
+                {
+                  "distance": null,
+                  "from": "oceania",
+                  "prices": {
+                    "business": 40000,
+                    "economy": 22500,
+                    "first": 60000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "southern-asia"
+                },
+                {
+                  "distance": null,
+                  "from": "oceania",
+                  "prices": {
+                    "business": 85000,
+                    "economy": 55000,
+                    "first": 125000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "southern-south-america"
+                },
+                {
+                  "distance": null,
+                  "from": "oceania",
+                  "prices": {
+                    "business": 75000,
+                    "economy": 35000,
+                    "first": 110000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "us-canada"
+                },
+                {
+                  "distance": null,
+                  "from": "panama",
+                  "prices": {
+                    "business": 20000,
+                    "economy": 10000,
+                    "first": 40000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "panama"
+                },
+                {
+                  "distance": null,
+                  "from": "panama",
+                  "prices": {
+                    "business": 85000,
+                    "economy": 45000,
+                    "first": 130000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "southern-asia"
+                },
+                {
+                  "distance": null,
+                  "from": "panama",
+                  "prices": {
+                    "business": 40000,
+                    "economy": 20000,
+                    "first": 60000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "southern-south-america"
+                },
+                {
+                  "distance": null,
+                  "from": "panama",
+                  "prices": {
+                    "business": 30000,
+                    "economy": 17500,
+                    "first": 40000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "us-canada"
+                },
+                {
+                  "distance": null,
+                  "from": "southern-asia",
+                  "prices": {
+                    "business": 30000,
+                    "economy": 17500,
+                    "first": 40000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "southern-asia"
+                },
+                {
+                  "distance": null,
+                  "from": "southern-asia",
+                  "prices": {
+                    "business": 82500,
+                    "economy": 50000,
+                    "first": 135000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "southern-south-america"
+                },
+                {
+                  "distance": null,
+                  "from": "southern-asia",
+                  "prices": {
+                    "business": 80000,
+                    "economy": 40000,
+                    "first": 130000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "us-canada"
+                },
+                {
+                  "distance": null,
+                  "from": "southern-south-america",
+                  "prices": {
+                    "business": 20000,
+                    "economy": 12500,
+                    "first": 30000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "southern-south-america"
+                },
+                {
+                  "distance": null,
+                  "from": "southern-south-america",
+                  "prices": {
+                    "business": 60000,
+                    "economy": 30000,
+                    "first": 70000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "us-canada"
+                },
+                {
+                  "distance": null,
+                  "from": "us-canada",
+                  "prices": {
+                    "business": 25000,
+                    "economy": 12500,
+                    "first": 35000,
+                    "premium": null
+                  },
+                  "symmetric": true,
+                  "to": "us-canada"
+                }
+              ],
+              "season": null,
+              "trip": "one-way",
+              "zones": {
+                "australia-new-zealand": {
+                  "airports_exclude": [],
+                  "airports_include": [],
+                  "countries": [
+                    "AU",
+                    "NF",
+                    "NZ"
+                  ],
+                  "regions": [],
+                  "regions_exclude": []
+                },
+                "caribbean": {
+                  "airports_exclude": [],
+                  "airports_include": [
+                    "CUN",
+                    "TQO"
+                  ],
+                  "countries": [
+                    "AW",
+                    "BB",
+                    "BM",
+                    "BQ",
+                    "BS",
+                    "CW",
+                    "DO",
+                    "GD",
+                    "GP",
+                    "HT",
+                    "JM",
+                    "KN",
+                    "KY",
+                    "LC",
+                    "MQ",
+                    "PR",
+                    "TC",
+                    "TT"
+                  ],
+                  "regions": [],
+                  "regions_exclude": []
+                },
+                "central-america": {
+                  "airports_exclude": [],
+                  "airports_include": [],
+                  "countries": [
+                    "BZ",
+                    "CR",
+                    "GT",
+                    "HN",
+                    "NI",
+                    "SV"
+                  ],
+                  "regions": [],
+                  "regions_exclude": []
+                },
+                "central-asia": {
+                  "airports_exclude": [],
+                  "airports_include": [],
+                  "countries": [
+                    "AF",
+                    "IN",
+                    "KG",
+                    "KZ",
+                    "LK",
+                    "MV",
+                    "NP",
+                    "PK",
+                    "TJ",
+                    "TM",
+                    "UZ"
+                  ],
+                  "regions": [],
+                  "regions_exclude": []
+                },
+                "central-southern-africa": {
+                  "airports_exclude": [],
+                  "airports_include": [],
+                  "countries": [
+                    "AO",
+                    "BF",
+                    "BI",
+                    "BJ",
+                    "BW",
+                    "CD",
+                    "CF",
+                    "CG",
+                    "CI",
+                    "CM",
+                    "CV",
+                    "DJ",
+                    "ER",
+                    "ET",
+                    "GA",
+                    "GH",
+                    "GM",
+                    "GN",
+                    "GQ",
+                    "GW",
+                    "KE",
+                    "KM",
+                    "LS",
+                    "MG",
+                    "MW",
+                    "MZ",
+                    "NA",
+                    "NG",
+                    "RE",
+                    "RW",
+                    "SC",
+                    "SD",
+                    "SL",
+                    "SN",
+                    "SO",
+                    "ST",
+                    "SZ",
+                    "TD",
+                    "TG",
+                    "TZ",
+                    "UG",
+                    "ZA",
+                    "ZM",
+                    "ZW"
+                  ],
+                  "regions": [],
+                  "regions_exclude": []
+                },
+                "colombia": {
+                  "airports_exclude": [],
+                  "airports_include": [],
+                  "countries": [
+                    "CO"
+                  ],
+                  "regions": [],
+                  "regions_exclude": []
+                },
+                "europe": {
+                  "airports_exclude": [],
+                  "airports_include": [],
+                  "countries": [
+                    "AL",
+                    "AM",
+                    "AT",
+                    "BA",
+                    "BE",
+                    "BG",
+                    "BY",
+                    "CH",
+                    "CY",
+                    "CZ",
+                    "DE",
+                    "DK",
+                    "EE",
+                    "ES",
+                    "FI",
+                    "FR",
+                    "GB",
+                    "GE",
+                    "GL",
+                    "GR",
+                    "HR",
+                    "HU",
+                    "IE",
+                    "IS",
+                    "IT",
+                    "LT",
+                    "LU",
+                    "LV",
+                    "MD",
+                    "ME",
+                    "MT",
+                    "NL",
+                    "NO",
+                    "PL",
+                    "PT",
+                    "RO",
+                    "RS",
+                    "RU",
+                    "SE",
+                    "SI",
+                    "SK",
+                    "TR",
+                    "UA"
+                  ],
+                  "regions": [],
+                  "regions_exclude": [
+                    "ES-CN"
+                  ]
+                },
+                "hawaii": {
+                  "airports_exclude": [],
+                  "airports_include": [],
+                  "countries": [],
+                  "regions": [
+                    "US-HI"
+                  ],
+                  "regions_exclude": []
+                },
+                "japan": {
+                  "airports_exclude": [],
+                  "airports_include": [],
+                  "countries": [
+                    "JP"
+                  ],
+                  "regions": [],
+                  "regions_exclude": []
+                },
+                "mexico": {
+                  "airports_exclude": [
+                    "CUN",
+                    "TQO"
+                  ],
+                  "airports_include": [],
+                  "countries": [
+                    "CU",
+                    "MX"
+                  ],
+                  "regions": [],
+                  "regions_exclude": []
+                },
+                "middle-east": {
+                  "airports_exclude": [],
+                  "airports_include": [],
+                  "countries": [
+                    "AE",
+                    "AZ",
+                    "BH",
+                    "EG",
+                    "IL",
+                    "IQ",
+                    "IR",
+                    "JO",
+                    "KW",
+                    "LB",
+                    "OM",
+                    "QA",
+                    "SA",
+                    "SY",
+                    "YE"
+                  ],
+                  "regions": [],
+                  "regions_exclude": []
+                },
+                "northern-africa": {
+                  "airports_exclude": [],
+                  "airports_include": [],
+                  "countries": [
+                    "DZ",
+                    "LY",
+                    "MA",
+                    "TN"
+                  ],
+                  "regions": [
+                    "ES-CN"
+                  ],
+                  "regions_exclude": []
+                },
+                "northern-asia": {
+                  "airports_exclude": [],
+                  "airports_include": [],
+                  "countries": [
+                    "CN",
+                    "KR",
+                    "MN",
+                    "TW"
+                  ],
+                  "regions": [],
+                  "regions_exclude": []
+                },
+                "northern-south-america": {
+                  "airports_exclude": [],
+                  "airports_include": [],
+                  "countries": [
+                    "EC",
+                    "GF",
+                    "GY",
+                    "PE",
+                    "SR",
+                    "VE"
+                  ],
+                  "regions": [],
+                  "regions_exclude": []
+                },
+                "oceania": {
+                  "airports_exclude": [],
+                  "airports_include": [],
+                  "countries": [
+                    "AS",
+                    "CK",
+                    "FJ",
+                    "FM",
+                    "GU",
+                    "MH",
+                    "MP",
+                    "NC",
+                    "PF",
+                    "PG",
+                    "PW",
+                    "TO",
+                    "VU",
+                    "WS"
+                  ],
+                  "regions": [],
+                  "regions_exclude": []
+                },
+                "panama": {
+                  "airports_exclude": [],
+                  "airports_include": [],
+                  "countries": [
+                    "PA"
+                  ],
+                  "regions": [],
+                  "regions_exclude": []
+                },
+                "southern-asia": {
+                  "airports_exclude": [],
+                  "airports_include": [],
+                  "countries": [
+                    "BD",
+                    "BN",
+                    "BT",
+                    "HK",
+                    "ID",
+                    "KH",
+                    "LA",
+                    "MM",
+                    "MO",
+                    "MY",
+                    "PH",
+                    "SG",
+                    "TH",
+                    "VN"
+                  ],
+                  "regions": [],
+                  "regions_exclude": []
+                },
+                "southern-south-america": {
+                  "airports_exclude": [],
+                  "airports_include": [],
+                  "countries": [
+                    "AR",
+                    "BO",
+                    "BR",
+                    "CL",
+                    "PY",
+                    "UY"
+                  ],
+                  "regions": [],
+                  "regions_exclude": []
+                },
+                "us-canada": {
+                  "airports_exclude": [],
+                  "airports_include": [],
+                  "countries": [
+                    "CA",
+                    "US"
+                  ],
+                  "regions": [
+                    "US-AK"
+                  ],
+                  "regions_exclude": [
+                    "US-HI"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "from": {
+            "caribbean": {
+              "airports_exclude": [],
+              "airports_include": [
+                "CUN",
+                "TQO"
+              ],
+              "countries": [
+                "AW",
+                "BB",
+                "BM",
+                "BQ",
+                "BS",
+                "CW",
+                "DO",
+                "GD",
+                "GP",
+                "HT",
+                "JM",
+                "KN",
+                "KY",
+                "LC",
+                "MQ",
+                "PR",
+                "TC",
+                "TT"
+              ],
+              "regions": [],
+              "regions_exclude": []
+            },
+            "caribbean-2": {
+              "airports_exclude": [],
+              "airports_include": [],
+              "countries": [
+                "CU"
+              ],
+              "regions": [],
+              "regions_exclude": []
+            },
+            "central-america": {
+              "airports_exclude": [],
+              "airports_include": [],
+              "countries": [
+                "BZ",
+                "CR",
+                "GT",
+                "HN",
+                "NI",
+                "SV"
+              ],
+              "regions": [],
+              "regions_exclude": []
+            },
+            "hawaii": {
+              "airports_exclude": [],
+              "airports_include": [],
+              "countries": [],
+              "regions": [
+                "US-HI"
+              ],
+              "regions_exclude": []
+            },
+            "mexico": {
+              "airports_exclude": [
+                "CUN",
+                "TQO"
+              ],
+              "airports_include": [],
+              "countries": [
+                "MX"
+              ],
+              "regions": [],
+              "regions_exclude": []
+            },
+            "north-america-1": {
+              "airports_exclude": [],
+              "airports_include": [],
+              "countries": [],
+              "regions": [
+                "US-AL",
+                "US-FL",
+                "US-GA",
+                "US-LA",
+                "US-MS",
+                "US-NC",
+                "US-SC",
+                "US-TX"
+              ],
+              "regions_exclude": []
+            },
+            "north-america-2": {
+              "airports_exclude": [],
+              "airports_include": [],
+              "countries": [
+                "CA"
+              ],
+              "regions": [
+                "US-AK",
+                "US-AR",
+                "US-AZ",
+                "US-CO",
+                "US-CT",
+                "US-DC",
+                "US-DE",
+                "US-IA",
+                "US-ID",
+                "US-IL",
+                "US-IN",
+                "US-KS",
+                "US-KY",
+                "US-MA",
+                "US-MD",
+                "US-ME",
+                "US-MI",
+                "US-MN",
+                "US-MO",
+                "US-MT",
+                "US-ND",
+                "US-NE",
+                "US-NH",
+                "US-NJ",
+                "US-NM",
+                "US-NV",
+                "US-NY",
+                "US-OH",
+                "US-OK",
+                "US-OR",
+                "US-PA",
+                "US-RI",
+                "US-SD",
+                "US-TN",
+                "US-UT",
+                "US-VA",
+                "US-VT",
+                "US-WA",
+                "US-WI",
+                "US-WV",
+                "US-WY"
+              ],
+              "regions_exclude": []
+            },
+            "north-america-dreams": {
+              "airports_exclude": [],
+              "airports_include": [],
+              "countries": [],
+              "regions": [
+                "US-CA"
+              ],
+              "regions_exclude": []
+            },
+            "northern-south-america": {
+              "airports_exclude": [],
+              "airports_include": [],
+              "countries": [
+                "CO",
+                "EC",
+                "GF",
+                "GY",
+                "PE",
+                "SR",
+                "VE"
+              ],
+              "regions": [],
+              "regions_exclude": []
+            },
+            "panama": {
+              "airports_exclude": [],
+              "airports_include": [],
+              "countries": [
+                "PA"
+              ],
+              "regions": [],
+              "regions_exclude": []
+            },
+            "south-america-dreams": {
+              "airports_exclude": [],
+              "airports_include": [
+                "EZE",
+                "GIG",
+                "GRU",
+                "MVD"
+              ],
+              "countries": [],
+              "regions": [],
+              "regions_exclude": []
+            },
+            "southern-south-america": {
+              "airports_exclude": [
+                "EZE",
+                "GIG",
+                "GRU",
+                "MVD"
+              ],
+              "airports_include": [],
+              "countries": [
+                "AR",
+                "BO",
+                "BR",
+                "CL",
+                "PY",
+                "UY"
+              ],
+              "regions": [],
+              "regions_exclude": []
+            }
+          },
+          "op": "set",
+          "path": "/zones",
+          "to": {
+            "caribbean": {
+              "airports_exclude": [],
+              "airports_include": [
+                "CUN",
+                "TQO"
+              ],
+              "countries": [
+                "AW",
+                "BB",
+                "BM",
+                "BQ",
+                "BS",
+                "CW",
+                "DO",
+                "GD",
+                "GP",
+                "HT",
+                "JM",
+                "KN",
+                "KY",
+                "LC",
+                "MQ",
+                "PR",
+                "TC",
+                "TT"
+              ],
+              "regions": [],
+              "regions_exclude": []
+            },
+            "caribbean-2": {
+              "airports_exclude": [],
+              "airports_include": [],
+              "countries": [
+                "CU"
+              ],
+              "regions": [],
+              "regions_exclude": []
+            },
+            "central-america": {
+              "airports_exclude": [],
+              "airports_include": [],
+              "countries": [
+                "BZ",
+                "CR",
+                "GT",
+                "HN",
+                "NI",
+                "SV"
+              ],
+              "regions": [],
+              "regions_exclude": []
+            },
+            "hawaii": {
+              "airports_exclude": [],
+              "airports_include": [],
+              "countries": [],
+              "regions": [
+                "US-HI"
+              ],
+              "regions_exclude": []
+            },
+            "mexico": {
+              "airports_exclude": [
+                "CUN",
+                "TQO"
+              ],
+              "airports_include": [],
+              "countries": [
+                "MX"
+              ],
+              "regions": [],
+              "regions_exclude": []
+            },
+            "north-america-1": {
+              "airports_exclude": [],
+              "airports_include": [],
+              "countries": [],
+              "regions": [
+                "US-AL",
+                "US-FL",
+                "US-GA",
+                "US-LA",
+                "US-MS",
+                "US-NC",
+                "US-SC",
+                "US-TX"
+              ],
+              "regions_exclude": []
+            },
+            "north-america-2": {
+              "airports_exclude": [],
+              "airports_include": [],
+              "countries": [
+                "CA",
+                "US"
+              ],
+              "regions": [
+                "US-AK",
+                "US-AR",
+                "US-AZ",
+                "US-CO",
+                "US-CT",
+                "US-DC",
+                "US-DE",
+                "US-IA",
+                "US-ID",
+                "US-IL",
+                "US-IN",
+                "US-KS",
+                "US-KY",
+                "US-MA",
+                "US-MD",
+                "US-ME",
+                "US-MI",
+                "US-MN",
+                "US-MO",
+                "US-MT",
+                "US-ND",
+                "US-NE",
+                "US-NH",
+                "US-NJ",
+                "US-NM",
+                "US-NV",
+                "US-NY",
+                "US-OH",
+                "US-OK",
+                "US-OR",
+                "US-PA",
+                "US-RI",
+                "US-SD",
+                "US-TN",
+                "US-UT",
+                "US-VA",
+                "US-VT",
+                "US-WA",
+                "US-WI",
+                "US-WV",
+                "US-WY"
+              ],
+              "regions_exclude": [
+                "US-AL",
+                "US-CA",
+                "US-FL",
+                "US-GA",
+                "US-HI",
+                "US-LA",
+                "US-MS",
+                "US-NC",
+                "US-SC",
+                "US-TX"
+              ]
+            },
+            "north-america-dreams": {
+              "airports_exclude": [],
+              "airports_include": [],
+              "countries": [],
+              "regions": [
+                "US-CA"
+              ],
+              "regions_exclude": []
+            },
+            "northern-south-america": {
+              "airports_exclude": [],
+              "airports_include": [],
+              "countries": [
+                "CO",
+                "EC",
+                "GF",
+                "GY",
+                "PE",
+                "SR",
+                "VE"
+              ],
+              "regions": [],
+              "regions_exclude": []
+            },
+            "panama": {
+              "airports_exclude": [],
+              "airports_include": [],
+              "countries": [
+                "PA"
+              ],
+              "regions": [],
+              "regions_exclude": []
+            },
+            "south-america-dreams": {
+              "airports_exclude": [],
+              "airports_include": [
+                "EZE",
+                "GIG",
+                "GRU",
+                "MVD"
+              ],
+              "countries": [],
+              "regions": [],
+              "regions_exclude": []
+            },
+            "southern-south-america": {
+              "airports_exclude": [
+                "EZE",
+                "GIG",
+                "GRU",
+                "MVD"
+              ],
+              "airports_include": [],
+              "countries": [
+                "AR",
+                "BO",
+                "BR",
+                "CL",
+                "PY",
+                "UY"
+              ],
+              "regions": [],
+              "regions_exclude": []
+            }
+          }
+        }
+      ],
+      "effective": "2026-12-08",
+      "key": "chart-2026-12-08",
+      "note": null,
+      "sources": [
+        {
+          "accessed": "2026-12-08",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://www.crazy4points.com/programs/copa"
+        },
+        {
+          "accessed": "2026-12-08",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://10xtravel.com/copa-airlines-connectmiles-award-charts/"
+        },
+        {
+          "accessed": "2026-12-08",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://awardwallet.com/airlines/copa-connectmiles/"
+        }
+      ]
+    }
+  ],
   "initial": {
     "effective": "2025-10-20",
     "sources": [
