@@ -168,12 +168,12 @@
     "saved": null
   },
   "https://creditcards.chase.com/travel-credit-cards/southwest/plus": {
-    "changed": "2026-12-07",
-    "checked": "2026-12-07",
+    "changed": "2026-12-08",
+    "checked": "2026-12-08",
     "failing": false,
-    "hash": "a5114772f19ebe4d438296e5157bd0cd70154102665de0dfe0acde84981eee31",
-    "okStreak": 2,
-    "saved": "2026-12-07"
+    "hash": "d35ec5f8ec7367ec60190625fbc7ec489a4687431fb43698d0bd74b358ab7039",
+    "okStreak": 3,
+    "saved": "2026-12-08"
   },
   "https://creditcards.chase.com/travel-credit-cards/southwest/premier": {
     "changed": "2026-12-07",
