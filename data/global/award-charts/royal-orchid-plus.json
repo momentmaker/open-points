@@ -20,6 +20,22 @@
         "quote": null,
         "type": "secondary",
         "url": "https://upgradedpoints.com/travel/airlines/best-ways-to-redeem-thai-airways-royal-orchid-plus-miles/"
+      },
+      {
+        "accessed": "2026-12-08",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "THAI and Star Alliance Award Chart (One Way)",
+        "type": "primary",
+        "url": "https://www.thaiairways.com/content/dam/thaiairways/pdf/THAI%20and%20Star%20Alliance%20Awards%20Chart%20-One%20way.pdf"
+      },
+      {
+        "accessed": "2026-12-08",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "Lebanon, Oman, Pakistan, Qatar, Saudi Arabia, Syria, Tajikistan, Turkmenistan, UAE, Uzbekistan, Yemen",
+        "type": "primary",
+        "url": "https://www.thaiairways.com/content/dam/thaiairways/pdf/THAI-and%20Star-Alliance-Award-Chart-with-Zones.pdf"
       }
     ],
     "state": {
@@ -41,7 +57,7 @@
       },
       "tables": [
         {
-          "carriers": "all",
+          "carriers": "partners",
           "rows": [
             {
               "distance": null,
@@ -64,17 +80,17 @@
                 "first": 160000,
                 "premium": 75000
               },
-              "symmetric": true,
+              "symmetric": false,
               "to": "zone-10"
             },
             {
               "distance": null,
               "from": "zone-1",
               "prices": {
-                "business": 132000,
-                "economy": 67000,
-                "first": 180000,
-                "premium": 90000
+                "business": 180000,
+                "economy": 80000,
+                "first": 225000,
+                "premium": 100000
               },
               "symmetric": true,
               "to": "zone-11"
@@ -83,10 +99,10 @@
               "distance": null,
               "from": "zone-1",
               "prices": {
-                "business": 143000,
-                "economy": 73000,
-                "first": 190000,
-                "premium": 100000
+                "business": 185000,
+                "economy": 85000,
+                "first": 230000,
+                "premium": 105000
               },
               "symmetric": true,
               "to": "zone-12"
@@ -131,7 +147,7 @@
               "distance": null,
               "from": "zone-1",
               "prices": {
-                "business": 60000,
+                "business": 62500,
                 "economy": 32500,
                 "first": 85000,
                 "premium": 40000
@@ -143,21 +159,21 @@
               "distance": null,
               "from": "zone-1",
               "prices": {
-                "business": 60000,
+                "business": 95000,
                 "economy": 37500,
-                "first": 115000,
-                "premium": 45000
+                "first": 130000,
+                "premium": 55000
               },
-              "symmetric": false,
+              "symmetric": true,
               "to": "zone-6"
             },
             {
               "distance": null,
               "from": "zone-1",
               "prices": {
-                "business": 100000,
+                "business": 115000,
                 "economy": 50000,
-                "first": 125000,
+                "first": 160000,
                 "premium": 75000
               },
               "symmetric": true,
@@ -179,13 +195,25 @@
               "distance": null,
               "from": "zone-1",
               "prices": {
-                "business": 105000,
+                "business": 115000,
                 "economy": 50000,
-                "first": 155000,
+                "first": 160000,
                 "premium": 75000
               },
               "symmetric": true,
               "to": "zone-9"
+            },
+            {
+              "distance": null,
+              "from": "zone-10",
+              "prices": {
+                "business": 115000,
+                "economy": 47500,
+                "first": 160000,
+                "premium": 75000
+              },
+              "symmetric": false,
+              "to": "zone-1"
             },
             {
               "distance": null,
@@ -225,102 +253,6 @@
             },
             {
               "distance": null,
-              "from": "zone-10",
-              "prices": {
-                "business": 125000,
-                "economy": 55000,
-                "first": 175000,
-                "premium": 85000
-              },
-              "symmetric": true,
-              "to": "zone-2"
-            },
-            {
-              "distance": null,
-              "from": "zone-10",
-              "prices": {
-                "business": 85000,
-                "economy": 35000,
-                "first": 140000,
-                "premium": 60000
-              },
-              "symmetric": true,
-              "to": "zone-3"
-            },
-            {
-              "distance": null,
-              "from": "zone-10",
-              "prices": {
-                "business": 150000,
-                "economy": 65000,
-                "first": 190000,
-                "premium": 95000
-              },
-              "symmetric": true,
-              "to": "zone-4"
-            },
-            {
-              "distance": null,
-              "from": "zone-10",
-              "prices": {
-                "business": 70000,
-                "economy": 30000,
-                "first": 115000,
-                "premium": 50000
-              },
-              "symmetric": true,
-              "to": "zone-5"
-            },
-            {
-              "distance": null,
-              "from": "zone-10",
-              "prices": {
-                "business": 175000,
-                "economy": 80000,
-                "first": 225000,
-                "premium": 105000
-              },
-              "symmetric": true,
-              "to": "zone-6"
-            },
-            {
-              "distance": null,
-              "from": "zone-10",
-              "prices": {
-                "business": 185000,
-                "economy": 95000,
-                "first": 225000,
-                "premium": 125000
-              },
-              "symmetric": true,
-              "to": "zone-7"
-            },
-            {
-              "distance": null,
-              "from": "zone-10",
-              "prices": {
-                "business": 200000,
-                "economy": 105000,
-                "first": 240000,
-                "premium": 135000
-              },
-              "symmetric": true,
-              "to": "zone-8"
-            },
-            {
-              "distance": null,
-              "from": "zone-10",
-              "prices": {
-                "business": 82500,
-                "economy": 55000,
-                "first": 100000,
-                "premium": 75000
-              },
-              "symmetric": true,
-              "to": "zone-9"
-            },
-            {
-              "distance": null,
               "from": "zone-11",
               "prices": {
                 "business": 27500,
@@ -347,96 +279,24 @@
               "distance": null,
               "from": "zone-11",
               "prices": {
-                "business": 132000,
-                "economy": 67000,
-                "first": 180000,
-                "premium": 90000
-              },
-              "symmetric": true,
-              "to": "zone-2"
-            },
-            {
-              "distance": null,
-              "from": "zone-11",
-              "prices": {
-                "business": 132000,
-                "economy": 67000,
-                "first": 180000,
-                "premium": 90000
-              },
-              "symmetric": true,
-              "to": "zone-3"
-            },
-            {
-              "distance": null,
-              "from": "zone-11",
-              "prices": {
-                "business": 110000,
-                "economy": 50000,
-                "first": 155000,
-                "premium": 75000
-              },
-              "symmetric": true,
-              "to": "zone-4"
-            },
-            {
-              "distance": null,
-              "from": "zone-11",
-              "prices": {
-                "business": 150000,
-                "economy": 65000,
-                "first": 200000,
-                "premium": 85000
-              },
-              "symmetric": true,
-              "to": "zone-5"
-            },
-            {
-              "distance": null,
-              "from": "zone-11",
-              "prices": {
                 "business": 200000,
-                "economy": 90000,
-                "first": 250000,
-                "premium": 135000
-              },
-              "symmetric": true,
-              "to": "zone-6"
-            },
-            {
-              "distance": null,
-              "from": "zone-11",
-              "prices": {
-                "business": 205000,
                 "economy": 90000,
                 "first": 250000,
                 "premium": 110000
               },
-              "symmetric": true,
+              "symmetric": false,
               "to": "zone-7"
             },
             {
               "distance": null,
               "from": "zone-11",
               "prices": {
-                "business": 105000,
-                "economy": 65000,
-                "first": 145000,
-                "premium": 85000
-              },
-              "symmetric": true,
-              "to": "zone-8"
-            },
-            {
-              "distance": null,
-              "from": "zone-11",
-              "prices": {
                 "business": 82500,
-                "economy": 55000,
+                "economy": 42500,
                 "first": 100000,
-                "premium": 75000
+                "premium": 60000
               },
-              "symmetric": true,
+              "symmetric": false,
               "to": "zone-9"
             },
             {
@@ -455,97 +315,61 @@
               "distance": null,
               "from": "zone-12",
               "prices": {
-                "business": 143000,
-                "economy": 73000,
-                "first": 190000,
-                "premium": 100000
-              },
-              "symmetric": true,
-              "to": "zone-2"
-            },
-            {
-              "distance": null,
-              "from": "zone-12",
-              "prices": {
-                "business": 143000,
-                "economy": 73000,
-                "first": 190000,
-                "premium": 100000
-              },
-              "symmetric": true,
-              "to": "zone-3"
-            },
-            {
-              "distance": null,
-              "from": "zone-12",
-              "prices": {
-                "business": 110000,
-                "economy": 50000,
-                "first": 155000,
-                "premium": 75000
-              },
-              "symmetric": true,
-              "to": "zone-4"
-            },
-            {
-              "distance": null,
-              "from": "zone-12",
-              "prices": {
-                "business": 155000,
-                "economy": 70000,
-                "first": 205000,
-                "premium": 90000
-              },
-              "symmetric": true,
-              "to": "zone-5"
-            },
-            {
-              "distance": null,
-              "from": "zone-12",
-              "prices": {
                 "business": 200000,
-                "economy": 90000,
-                "first": 250000,
-                "premium": 135000
-              },
-              "symmetric": true,
-              "to": "zone-6"
-            },
-            {
-              "distance": null,
-              "from": "zone-12",
-              "prices": {
-                "business": 205000,
                 "economy": 90000,
                 "first": 250000,
                 "premium": 110000
               },
-              "symmetric": true,
+              "symmetric": false,
               "to": "zone-7"
             },
             {
               "distance": null,
               "from": "zone-12",
               "prices": {
-                "business": 105000,
-                "economy": 65000,
-                "first": 145000,
-                "premium": 85000
+                "business": 82500,
+                "economy": 42500,
+                "first": 100000,
+                "premium": 60000
               },
-              "symmetric": true,
-              "to": "zone-8"
+              "symmetric": false,
+              "to": "zone-9"
             },
             {
               "distance": null,
-              "from": "zone-12",
+              "from": "zone-2",
               "prices": {
-                "business": 90000,
-                "economy": 60000,
-                "first": 102000,
-                "premium": 80000
+                "business": 140000,
+                "economy": 55000,
+                "first": 175000,
+                "premium": 85000
               },
               "symmetric": true,
-              "to": "zone-9"
+              "to": "zone-10"
+            },
+            {
+              "distance": null,
+              "from": "zone-2",
+              "prices": {
+                "business": 180000,
+                "economy": 80000,
+                "first": 225000,
+                "premium": 100000
+              },
+              "symmetric": true,
+              "to": "zone-11"
+            },
+            {
+              "distance": null,
+              "from": "zone-2",
+              "prices": {
+                "business": 185000,
+                "economy": 85000,
+                "first": 230000,
+                "premium": 105000
+              },
+              "symmetric": true,
+              "to": "zone-12"
             },
             {
               "distance": null,
@@ -589,7 +413,7 @@
               "prices": {
                 "business": 67500,
                 "economy": 35000,
-                "first": 80000,
+                "first": 95000,
                 "premium": 45000
               },
               "symmetric": true,
@@ -599,9 +423,9 @@
               "distance": null,
               "from": "zone-2",
               "prices": {
-                "business": 87500,
+                "business": 95000,
                 "economy": 37500,
-                "first": 120000,
+                "first": 130000,
                 "premium": 55000
               },
               "symmetric": true,
@@ -611,9 +435,9 @@
               "distance": null,
               "from": "zone-2",
               "prices": {
-                "business": 105000,
+                "business": 115000,
                 "economy": 55000,
-                "first": 140000,
+                "first": 160000,
                 "premium": 75000
               },
               "symmetric": true,
@@ -635,13 +459,49 @@
               "distance": null,
               "from": "zone-2",
               "prices": {
-                "business": 115000,
+                "business": 125000,
                 "economy": 55000,
-                "first": 162500,
-                "premium": 80000
+                "first": 175000,
+                "premium": 85000
               },
               "symmetric": true,
               "to": "zone-9"
+            },
+            {
+              "distance": null,
+              "from": "zone-3",
+              "prices": {
+                "business": 85000,
+                "economy": 35000,
+                "first": 140000,
+                "premium": 60000
+              },
+              "symmetric": true,
+              "to": "zone-10"
+            },
+            {
+              "distance": null,
+              "from": "zone-3",
+              "prices": {
+                "business": 180000,
+                "economy": 80000,
+                "first": 225000,
+                "premium": 100000
+              },
+              "symmetric": true,
+              "to": "zone-11"
+            },
+            {
+              "distance": null,
+              "from": "zone-3",
+              "prices": {
+                "business": 185000,
+                "economy": 85000,
+                "first": 230000,
+                "premium": 105000
+              },
+              "symmetric": true,
+              "to": "zone-12"
             },
             {
               "distance": null,
@@ -683,10 +543,10 @@
               "distance": null,
               "from": "zone-3",
               "prices": {
-                "business": 90000,
-                "economy": 42500,
-                "first": 125000,
-                "premium": 55000
+                "business": 105000,
+                "economy": 50000,
+                "first": 145000,
+                "premium": 70000
               },
               "symmetric": true,
               "to": "zone-6"
@@ -695,10 +555,10 @@
               "distance": null,
               "from": "zone-3",
               "prices": {
-                "business": 107500,
-                "economy": 55000,
-                "first": 150000,
-                "premium": 80000
+                "business": 125000,
+                "economy": 65000,
+                "first": 170000,
+                "premium": 90000
               },
               "symmetric": true,
               "to": "zone-7"
@@ -712,7 +572,7 @@
                 "first": 170000,
                 "premium": 90000
               },
-              "symmetric": true,
+              "symmetric": false,
               "to": "zone-8"
             },
             {
@@ -731,6 +591,42 @@
               "distance": null,
               "from": "zone-4",
               "prices": {
+                "business": 150000,
+                "economy": 65000,
+                "first": 190000,
+                "premium": 95000
+              },
+              "symmetric": true,
+              "to": "zone-10"
+            },
+            {
+              "distance": null,
+              "from": "zone-4",
+              "prices": {
+                "business": 110000,
+                "economy": 50000,
+                "first": 155000,
+                "premium": 75000
+              },
+              "symmetric": true,
+              "to": "zone-11"
+            },
+            {
+              "distance": null,
+              "from": "zone-4",
+              "prices": {
+                "business": 110000,
+                "economy": 50000,
+                "first": 155000,
+                "premium": 75000
+              },
+              "symmetric": true,
+              "to": "zone-12"
+            },
+            {
+              "distance": null,
+              "from": "zone-4",
+              "prices": {
                 "business": 27500,
                 "economy": 17500,
                 "first": 35000,
@@ -744,7 +640,7 @@
               "from": "zone-4",
               "prices": {
                 "business": 75000,
-                "economy": 40000,
+                "economy": 45000,
                 "first": 105000,
                 "premium": 57500
               },
@@ -756,9 +652,9 @@
               "from": "zone-4",
               "prices": {
                 "business": 105000,
-                "economy": 45000,
+                "economy": 55000,
                 "first": 145000,
-                "premium": 60000
+                "premium": 70000
               },
               "symmetric": true,
               "to": "zone-6"
@@ -768,7 +664,7 @@
               "from": "zone-4",
               "prices": {
                 "business": 125000,
-                "economy": 55000,
+                "economy": 65000,
                 "first": 170000,
                 "premium": 90000
               },
@@ -792,12 +688,48 @@
               "from": "zone-4",
               "prices": {
                 "business": 125000,
-                "economy": 56000,
+                "economy": 70000,
                 "first": 175000,
                 "premium": 90000
               },
               "symmetric": true,
               "to": "zone-9"
+            },
+            {
+              "distance": null,
+              "from": "zone-5",
+              "prices": {
+                "business": 70000,
+                "economy": 30000,
+                "first": 115000,
+                "premium": 50000
+              },
+              "symmetric": true,
+              "to": "zone-10"
+            },
+            {
+              "distance": null,
+              "from": "zone-5",
+              "prices": {
+                "business": 150000,
+                "economy": 65000,
+                "first": 200000,
+                "premium": 85000
+              },
+              "symmetric": true,
+              "to": "zone-11"
+            },
+            {
+              "distance": null,
+              "from": "zone-5",
+              "prices": {
+                "business": 155000,
+                "economy": 70000,
+                "first": 205000,
+                "premium": 90000
+              },
+              "symmetric": true,
+              "to": "zone-12"
             },
             {
               "distance": null,
@@ -816,9 +748,9 @@
               "from": "zone-5",
               "prices": {
                 "business": 105000,
-                "economy": 45000,
+                "economy": 55000,
                 "first": 145000,
-                "premium": 60000
+                "premium": 70000
               },
               "symmetric": true,
               "to": "zone-6"
@@ -828,7 +760,7 @@
               "from": "zone-5",
               "prices": {
                 "business": 125000,
-                "economy": 55000,
+                "economy": 70000,
                 "first": 170000,
                 "premium": 90000
               },
@@ -863,13 +795,37 @@
               "distance": null,
               "from": "zone-6",
               "prices": {
-                "business": 75000,
-                "economy": 37500,
-                "first": 115000,
-                "premium": 90000
+                "business": 175000,
+                "economy": 80000,
+                "first": 225000,
+                "premium": 105000
               },
-              "symmetric": false,
-              "to": "zone-1"
+              "symmetric": true,
+              "to": "zone-10"
+            },
+            {
+              "distance": null,
+              "from": "zone-6",
+              "prices": {
+                "business": 200000,
+                "economy": 90000,
+                "first": 250000,
+                "premium": 135000
+              },
+              "symmetric": true,
+              "to": "zone-11"
+            },
+            {
+              "distance": null,
+              "from": "zone-6",
+              "prices": {
+                "business": 200000,
+                "economy": 90000,
+                "first": 250000,
+                "premium": 135000
+              },
+              "symmetric": true,
+              "to": "zone-12"
             },
             {
               "distance": null,
@@ -904,20 +860,56 @@
                 "first": 105000,
                 "premium": 47500
               },
-              "symmetric": true,
+              "symmetric": false,
               "to": "zone-8"
             },
             {
               "distance": null,
               "from": "zone-6",
               "prices": {
-                "business": 140000,
-                "economy": 65000,
-                "first": 195000,
-                "premium": 90000
+                "business": 175000,
+                "economy": 80000,
+                "first": 225000,
+                "premium": 105000
               },
               "symmetric": true,
               "to": "zone-9"
+            },
+            {
+              "distance": null,
+              "from": "zone-7",
+              "prices": {
+                "business": 185000,
+                "economy": 95000,
+                "first": 225000,
+                "premium": 125000
+              },
+              "symmetric": true,
+              "to": "zone-10"
+            },
+            {
+              "distance": null,
+              "from": "zone-7",
+              "prices": {
+                "business": 205000,
+                "economy": 90000,
+                "first": 250000,
+                "premium": 110000
+              },
+              "symmetric": false,
+              "to": "zone-11"
+            },
+            {
+              "distance": null,
+              "from": "zone-7",
+              "prices": {
+                "business": 205000,
+                "economy": 90000,
+                "first": 250000,
+                "premium": 110000
+              },
+              "symmetric": false,
+              "to": "zone-12"
             },
             {
               "distance": null,
@@ -947,13 +939,73 @@
               "distance": null,
               "from": "zone-7",
               "prices": {
-                "business": 150000,
-                "economy": 70000,
-                "first": 200000,
-                "premium": 100000
+                "business": 185000,
+                "economy": 95000,
+                "first": 225000,
+                "premium": 125000
               },
               "symmetric": true,
               "to": "zone-9"
+            },
+            {
+              "distance": null,
+              "from": "zone-8",
+              "prices": {
+                "business": 200000,
+                "economy": 105000,
+                "first": 240000,
+                "premium": 135000
+              },
+              "symmetric": true,
+              "to": "zone-10"
+            },
+            {
+              "distance": null,
+              "from": "zone-8",
+              "prices": {
+                "business": 105000,
+                "economy": 65000,
+                "first": 145000,
+                "premium": 85000
+              },
+              "symmetric": true,
+              "to": "zone-11"
+            },
+            {
+              "distance": null,
+              "from": "zone-8",
+              "prices": {
+                "business": 105000,
+                "economy": 65000,
+                "first": 145000,
+                "premium": 85000
+              },
+              "symmetric": true,
+              "to": "zone-12"
+            },
+            {
+              "distance": null,
+              "from": "zone-8",
+              "prices": {
+                "business": 125000,
+                "economy": 62500,
+                "first": 165000,
+                "premium": 80000
+              },
+              "symmetric": false,
+              "to": "zone-3"
+            },
+            {
+              "distance": null,
+              "from": "zone-8",
+              "prices": {
+                "business": 65000,
+                "economy": 35000,
+                "first": 105000,
+                "premium": 50000
+              },
+              "symmetric": false,
+              "to": "zone-6"
             },
             {
               "distance": null,
@@ -983,6 +1035,42 @@
               "distance": null,
               "from": "zone-9",
               "prices": {
+                "business": 82500,
+                "economy": 55000,
+                "first": 100000,
+                "premium": 75000
+              },
+              "symmetric": true,
+              "to": "zone-10"
+            },
+            {
+              "distance": null,
+              "from": "zone-9",
+              "prices": {
+                "business": 82500,
+                "economy": 55000,
+                "first": 100000,
+                "premium": 75000
+              },
+              "symmetric": false,
+              "to": "zone-11"
+            },
+            {
+              "distance": null,
+              "from": "zone-9",
+              "prices": {
+                "business": 90000,
+                "economy": 60000,
+                "first": 102000,
+                "premium": 80000
+              },
+              "symmetric": false,
+              "to": "zone-12"
+            },
+            {
+              "distance": null,
+              "from": "zone-9",
+              "prices": {
                 "business": 27500,
                 "economy": 17500,
                 "first": 35000,
@@ -1004,7 +1092,7 @@
               "prices": {
                 "business": 20000,
                 "economy": 12500,
-                "first": 35000,
+                "first": null,
                 "premium": 15000
               },
               "symmetric": true,
@@ -1016,7 +1104,7 @@
               "prices": {
                 "business": 20000,
                 "economy": 12500,
-                "first": 35000,
+                "first": null,
                 "premium": 15000
               },
               "symmetric": true,
@@ -1028,7 +1116,7 @@
               "prices": {
                 "business": 47500,
                 "economy": 22500,
-                "first": 67500,
+                "first": null,
                 "premium": 30000
               },
               "symmetric": true,
@@ -1040,7 +1128,7 @@
               "prices": {
                 "business": 10000,
                 "economy": 7500,
-                "first": 15000,
+                "first": null,
                 "premium": 8750
               },
               "symmetric": true,
@@ -1052,7 +1140,7 @@
               "prices": {
                 "business": 20000,
                 "economy": 12500,
-                "first": 35000,
+                "first": null,
                 "premium": 15000
               },
               "symmetric": true,
@@ -1064,7 +1152,7 @@
               "prices": {
                 "business": 30000,
                 "economy": 17500,
-                "first": 42500,
+                "first": null,
                 "premium": 22500
               },
               "symmetric": true,
@@ -1076,7 +1164,7 @@
               "prices": {
                 "business": 27500,
                 "economy": 17500,
-                "first": 35000,
+                "first": null,
                 "premium": 22500
               },
               "symmetric": true,
@@ -1088,7 +1176,7 @@
               "prices": {
                 "business": 27500,
                 "economy": 17500,
-                "first": 37500,
+                "first": null,
                 "premium": 22500
               },
               "symmetric": true,
@@ -1098,9 +1186,9 @@
               "distance": null,
               "from": "bangkok",
               "prices": {
-                "business": 42500,
+                "business": 47500,
                 "economy": 22500,
-                "first": 60000,
+                "first": 67500,
                 "premium": 30000
               },
               "symmetric": true,
@@ -1112,7 +1200,7 @@
               "prices": {
                 "business": 42500,
                 "economy": 22500,
-                "first": 60000,
+                "first": null,
                 "premium": 30000
               },
               "symmetric": true,
@@ -1124,7 +1212,7 @@
               "prices": {
                 "business": 65000,
                 "economy": 27500,
-                "first": 90000,
+                "first": null,
                 "premium": 35000
               },
               "symmetric": true,
@@ -1136,7 +1224,7 @@
               "prices": {
                 "business": 85000,
                 "economy": 42500,
-                "first": 115000,
+                "first": null,
                 "premium": 62500
               },
               "symmetric": true,
@@ -1160,7 +1248,7 @@
               "prices": {
                 "business": 25000,
                 "economy": 16250,
-                "first": 42500,
+                "first": null,
                 "premium": 19500
               },
               "symmetric": true,
@@ -1172,7 +1260,7 @@
               "prices": {
                 "business": 25000,
                 "economy": 16250,
-                "first": 42500,
+                "first": null,
                 "premium": 19500
               },
               "symmetric": true,
@@ -1184,7 +1272,7 @@
               "prices": {
                 "business": 52500,
                 "economy": 26250,
-                "first": 75000,
+                "first": null,
                 "premium": 34500
               },
               "symmetric": true,
@@ -1208,7 +1296,7 @@
               "prices": {
                 "business": 25000,
                 "economy": 16250,
-                "first": 42500,
+                "first": null,
                 "premium": 19500
               },
               "symmetric": true,
@@ -1220,7 +1308,7 @@
               "prices": {
                 "business": 35000,
                 "economy": 21250,
-                "first": 50000,
+                "first": null,
                 "premium": 27000
               },
               "symmetric": true,
@@ -1232,7 +1320,7 @@
               "prices": {
                 "business": 32500,
                 "economy": 21250,
-                "first": 42500,
+                "first": null,
                 "premium": 27000
               },
               "symmetric": true,
@@ -1244,7 +1332,7 @@
               "prices": {
                 "business": 32500,
                 "economy": 21250,
-                "first": 45000,
+                "first": null,
                 "premium": 27000
               },
               "symmetric": true,
@@ -1268,7 +1356,7 @@
               "prices": {
                 "business": 47500,
                 "economy": 26250,
-                "first": 67500,
+                "first": null,
                 "premium": 34500
               },
               "symmetric": true,
@@ -1280,7 +1368,7 @@
               "prices": {
                 "business": 70000,
                 "economy": 31250,
-                "first": 97500,
+                "first": null,
                 "premium": 39500
               },
               "symmetric": true,
@@ -1292,7 +1380,7 @@
               "prices": {
                 "business": 90000,
                 "economy": 46250,
-                "first": 122500,
+                "first": null,
                 "premium": 67000
               },
               "symmetric": true,
@@ -1581,6 +1669,7 @@
           "airports_exclude": [],
           "airports_include": [],
           "countries": [
+            "AO",
             "CD",
             "CF",
             "CG",
@@ -1626,6 +1715,7 @@
           "airports_exclude": [],
           "airports_include": [],
           "countries": [
+            "AG",
             "AI",
             "AW",
             "BB",
@@ -1639,12 +1729,16 @@
             "GD",
             "HT",
             "JM",
+            "KN",
             "KY",
             "LC",
             "MF",
             "MQ",
+            "TC",
             "TT",
-            "US"
+            "US",
+            "VG",
+            "VI"
           ],
           "regions": [],
           "regions_exclude": [
@@ -1660,6 +1754,7 @@
             "BR",
             "BZ",
             "CL",
+            "CO",
             "CR",
             "EC",
             "GT",
@@ -1765,6 +1860,7 @@
           "airports_exclude": [],
           "airports_include": [],
           "countries": [
+            "AE",
             "AM",
             "AZ",
             "BH",
@@ -1811,6 +1907,7 @@
             "NC",
             "NF",
             "NZ",
+            "PF",
             "TO",
             "VU",
             "WS"
@@ -1822,7 +1919,8 @@
           "airports_exclude": [],
           "airports_include": [],
           "countries": [
-            "GU"
+            "GU",
+            "MP"
           ],
           "regions": [
             "US-HI"
@@ -1836,6 +1934,7 @@
             "AD",
             "AL",
             "AT",
+            "BA",
             "BE",
             "BG",
             "BY",
@@ -1864,6 +1963,7 @@
             "LY",
             "MA",
             "MD",
+            "MK",
             "MT",
             "NL",
             "NO",
