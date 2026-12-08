@@ -69,7 +69,7 @@ interface Renderer {
 
 - `BackfillTarget` gains `render?: boolean`.
 - `SnapshotObserver` gets its page text from a `PageSource`:
-  - `RawPageSource`: today's behaviour, `fetcher` plus `htmlToText`.
+  - `RawPageSource`: today's behavior, `fetcher` plus `htmlToText`.
   - `RenderedPageSource`: `PacedRenderer` plus `htmlToText`.
 - Blank-page detection, extraction, change detection, bisect, assembly, evidence and PRs are unchanged.
 - Bisect probes on rendered targets cost one render each, at most 4 per change. That's about 40 extra minutes for a card with 10 changes, and the cache makes reruns free.

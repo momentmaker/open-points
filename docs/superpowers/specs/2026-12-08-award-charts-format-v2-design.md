@@ -14,7 +14,7 @@ The bulk run charted 36 of 57 programs. The rest fail, or were held back, becaus
 | B. Zones that differ by table | Finnair, Copa, Saudia, Asiana, EVA, China Eastern, Velocity, JAL (11 programs) | overlap → validation stops the chart |
 | C. Distance rule that differs by table | Turkish (own flights per segment, partners per direction) | one chart-wide `distance_basis` |
 | D. Seasons given without a year | AAdvantage, BA, Iberia ("Jan 10 – Mar 14") | the season is dropped, so off-peak dates quote the regular price |
-| E. Distances in kilometres | Air China, Air New Zealand | stored as miles unless the model converts |
+| E. Distances in kilometers | Air China, Air New Zealand | stored as miles unless the model converts |
 | F. A table that applies only inside one area | BA (flights within North America under 1,151 miles), Thai (own flights from Bangkok) | not expressible; the general table quotes them |
 
 ## 2. Changes
@@ -38,18 +38,21 @@ The bulk run charted 36 of 57 programs. The rest fail, or were held back, becaus
 - Extraction keeps month-day ranges as recurring instead of dropping them.
 
 ### E. Distance unit
-- Extraction reports the unit the chart's bands are printed in. The converter converts kilometres to statute miles (1 km = 0.621371 mi): a band edge `min` rounds down and `max` rounds up, so a distance on a printed edge never falls between bands. The PR lists the conversion.
+- Extraction reports the unit the chart's bands are printed in. The converter converts kilometers to statute miles (1 km = 0.621371 mi): a band edge `min` rounds down and `max` rounds up, so a distance on a printed edge never falls between bands. The PR lists the conversion.
 
 ### F. Conditional tables
 - A table may carry `within`: a zone slug, region or country list. It applies only when every airport of the itinerary is inside it, and it takes precedence over tables without `within` for the same carriers.
 - Covers BA's short North America flights (`within` North America, with its own distance bands) and Thai's own flights from Bangkok (`within` its zone).
+
+### G. American English
+- The award and hotel extraction prompts ask for notes in American English (the owner's standard for all open-points prose). Source quotes stay verbatim.
 
 ## 3. Not in this round
 - Dynamic pricing, live availability, stopover maths: unchanged from round 1.
 - Unit conversion between programs (Airpoints Dollars to miles): consumers compare units themselves.
 
 ## 4. Build and order
-One plan, tasks in this order: A (smallest, fixes a misleading ranking now) → D → E → C → B → F. Each task: schema, pricing, checks, extraction prompt and converter, spec §11 line, tests, and the affected goldens. After the plan lands, rerun the 11 failed and 3 format-held programs (Turkish, BA, Thai) through the usual review.
+One plan, tasks in this order: G and A (smallest, fixes a misleading ranking now) → D → E → C → B → F. Each task: schema, pricing, checks, extraction prompt and converter, spec §11 line, tests, and the affected goldens. After the plan lands, rerun the 11 failed and 3 format-held programs (Turkish, BA, Thai) through the usual review.
 
 ## 5. Testing
 - Schema and validation fixtures for each new field, valid and invalid.

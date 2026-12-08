@@ -4,7 +4,7 @@
 
 **Goal:** Close three gaps the accuracy gate found before the bulk run: carriers a program prices dynamically inside an otherwise fixed chart, zone members that one extraction run drops, and zones the pages name only as continents.
 
-**Architecture:** One new chart field (`dynamic_carriers`) honoured by `awardPrice`; `buildChart` extracts twice and unions page-supported zone members, flagging any table disagreement; `targets.json` may carry hand-curated zone memberships with a source, which replace the extracted members for that zone and are flagged in the PR.
+**Architecture:** One new chart field (`dynamic_carriers`) honored by `awardPrice`; `buildChart` extracts twice and unions page-supported zone members, flagging any table disagreement; `targets.json` may carry hand-curated zone memberships with a source, which replace the extracted members for that zone and are flagged in the PR.
 
 **Tech Stack:** as the parent plan (TypeScript ESM, tsx, node:test, ajv, zod 4).
 
