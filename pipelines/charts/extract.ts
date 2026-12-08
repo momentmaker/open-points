@@ -171,13 +171,17 @@ function convertKilometerBands(tables: Table[]): void {
       byPair.set(JSON.stringify([from, to]), [...(byPair.get(JSON.stringify([from, to])) ?? []), row]);
     }
     for (const rows of byPair.values()) {
-      const bands = rows.map((row) => ({ row, band: row.distance! })).sort((a, b) => a.band.min - b.band.min);
+      const bands = rows.map((row) => ({ row, printed: row.distance! })).sort((x, y) => x.printed.min - y.printed.min);
+      const overlapping = bands.some((b, i) => i > 0 && (bands[i - 1].printed.max === null || b.printed.min < bands[i - 1].printed.max!));
       let previousMax: number | null = null;
-      for (const { row, band } of bands) {
-        const min: number = previousMax ?? Math.floor(band.min * MILES_PER_KM);
-        const max = band.max === null ? null : Math.max(Math.ceil(band.max * MILES_PER_KM), min + 1);
+      let previousPrintedMax: number | null = null;
+      for (const { row, printed } of bands) {
+        const chained = !overlapping && previousMax !== null && previousPrintedMax !== null && printed.min - previousPrintedMax <= 1;
+        const min: number = chained ? previousMax! : Math.floor(printed.min * MILES_PER_KM);
+        const max = printed.max === null ? null : Math.max(Math.ceil(printed.max * MILES_PER_KM), min + 1);
         row.distance = { min, max };
         previousMax = max;
+        previousPrintedMax = printed.max;
       }
     }
   }

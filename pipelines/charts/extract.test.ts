@@ -503,3 +503,27 @@ test("recurring ranges that end on Dec 31 absorb overlapping later ranges", () =
   ], tables: [{ ...extraction().tables[0], season: "Peak" }] });
   assert.deepEqual(toAwardState(x, "global/programs/aeroplan", KNOWN).state.seasons, { peak: [{ start: "12-01", end: "12-31", recurring: true }] });
 });
+
+const kmBandsOf = (bands: [number | null, number | null][]) => toAwardState(kmBands(bands), "global/programs/aeroplan", KNOWN).state.tables?.[0].rows.map((r) => r.distance);
+
+test("a gap the page prints between kilometer bands stays unpriced", () => {
+  const bands = kmBandsOf([[0, 800], [1200, 1600]]) as { min: number; max: number }[];
+  assert.deepEqual(bands, [{ min: 0, max: 498 }, { min: 745, max: 995 }]);
+  assert.equal(bands.filter((b) => 600 >= b.min && 600 < b.max).length, 0);
+});
+
+test("bands printed one kilometer apart are still chained", () => {
+  assert.deepEqual(kmBandsOf([[0, 800], [801, 1600]]), [{ min: 0, max: 498 }, { min: 498, max: 995 }]);
+});
+
+test("overlapping kilometer bands convert independently and fail validation", () => {
+  const { state } = toAwardState(kmBands([[0, 1000], [800, 1600]]), "global/programs/aeroplan", KNOWN);
+  assert.deepEqual(state.tables?.[0].rows.map((r) => r.distance), [{ min: 0, max: 622 }, { min: 497, max: 995 }]);
+  const chart = timeline("award-chart", "global/award-charts/aeroplan", state as unknown as Record<string, unknown>);
+  const issues = validateWrites(writeData(chartWorld()), new Map([[chart.id, chart as never]]));
+  assert.match(issues.map((i) => i.message).join("\n"), /over the same distances/);
+});
+
+test("duplicate kilometer bands stay duplicates", () => {
+  assert.deepEqual(kmBandsOf([[0, 800], [0, 800]]), [{ min: 0, max: 498 }, { min: 0, max: 498 }]);
+});
