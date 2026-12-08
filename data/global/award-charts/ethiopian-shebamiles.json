@@ -90,49 +90,6 @@
           ],
           "season": null,
           "trip": "round-trip"
-        },
-        {
-          "carriers": "partners",
-          "rows": [
-            {
-              "distance": null,
-              "from": "east-africa",
-              "prices": {
-                "business": null,
-                "economy": 22000,
-                "first": null,
-                "premium": null
-              },
-              "symmetric": true,
-              "to": "east-africa"
-            },
-            {
-              "distance": null,
-              "from": "east-africa",
-              "prices": {
-                "business": null,
-                "economy": 40000,
-                "first": null,
-                "premium": null
-              },
-              "symmetric": true,
-              "to": "europe"
-            },
-            {
-              "distance": null,
-              "from": "east-africa",
-              "prices": {
-                "business": 135000,
-                "economy": 90000,
-                "first": 157000,
-                "premium": null
-              },
-              "symmetric": true,
-              "to": "north-america"
-            }
-          ],
-          "season": null,
-          "trip": "one-way"
         }
       ],
       "zones": {
