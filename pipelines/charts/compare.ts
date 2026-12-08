@@ -1,5 +1,5 @@
 import type { AwardChartState, HotelChartState, Row, Table } from "../../src/awards.js";
-import { areaLabel, canonicalAwardState, canonicalHotelState, extractedZoneSets, inZoneMap, slugify, type AwardExtraction, type ExtractedZoneSet } from "./extract.js";
+import { areaLabel, canonicalAwardState, canonicalHotelState, extractedZoneSets, inZoneMap, slugify, upperSorted, type AwardExtraction, type ExtractedZoneSet } from "./extract.js";
 
 const MAX_LISTED = 10;
 export const MEMBER_LISTS = ["countries", "regions", "regions_exclude", "airports_include", "airports_exclude"] as const;
@@ -92,23 +92,34 @@ function findZoneSet(x: AwardExtraction, key: string | null): ExtractedZoneSet |
   return found.length === 1 ? found[0] : undefined;
 }
 
+// A catch-all's listed codes mean nothing, so it pairs only with the other run's catch-all, never by members.
 function matchZones(firstZones: ExtractedZone[], secondZones: ExtractedZone[], where: string): { mapping: Map<string, string>; notices: string[] } {
-  const firstMembers = new Map(firstZones.map((z) => [slugify(z.slug), memberSet(z)]));
+  const firstBySlug = new Map(firstZones.map((z) => [slugify(z.slug), z]));
+  const firstMembers = new Map(firstZones.filter((z) => !z.rest).map((z) => [slugify(z.slug), memberSet(z)]));
+  const firstCatchAlls = firstZones.filter((z) => z.rest).map((z) => slugify(z.slug));
   const claimedFirst = new Set<string>();
   const mapping = new Map<string, string>();
   const notices: string[] = [];
   const secondMembers = new Map<string, Set<string>>();
+  const secondCatchAlls: string[] = [];
   for (const zone of secondZones) {
     const key = slugify(zone.slug);
     const members = memberSet(zone);
-    secondMembers.set(key, members);
-    const theirs = firstMembers.get(key);
+    if (zone.rest) secondCatchAlls.push(key);
+    else secondMembers.set(key, members);
+    const theirs = firstBySlug.get(key);
     if (theirs === undefined || claimedFirst.has(key)) continue;
     claimedFirst.add(key);
     mapping.set(key, key);
-    if ((members.size > 0 || theirs.size > 0) && jaccard(members, theirs) < MATCH_THRESHOLD) notices.push(`run 1 and run 2 both name zone ${key}${where} but list different members; check it`);
+    if (theirs.rest !== zone.rest) {
+      notices.push(`run 1 and run 2 both name zone ${key}${where}, but only run ${theirs.rest ? 1 : 2} makes it the catch-all; check it`);
+      continue;
+    }
+    const theirMembers = memberSet(theirs);
+    if (!zone.rest && (members.size > 0 || theirMembers.size > 0) && jaccard(members, theirMembers) < MATCH_THRESHOLD) notices.push(`run 1 and run 2 both name zone ${key}${where} but list different members; check it`);
   }
   const pairs: { from: string; to: string; score: number }[] = [];
+  if (firstCatchAlls.length === 1) pairs.push(...secondCatchAlls.filter((from) => !mapping.has(from)).map((from) => ({ from, to: firstCatchAlls[0], score: 1 })));
   for (const [from, members] of secondMembers) {
     if (mapping.has(from)) continue;
     const scored = [...firstMembers].map(([to, theirs]) => ({ from, to, score: jaccard(members, theirs) })).filter((p) => p.score >= MATCH_THRESHOLD);
@@ -159,6 +170,14 @@ export function curatedZoneHome(slug: string, chart: Set<string>, tableSets: Set
   return tableSets.some((zones) => zones.has(slug)) ? "table-only" : "none";
 }
 
+// A catch-all never gains members from run 2; only the countries it excepts are united.
+function unionExcept(zone: ExtractedZone, theirs: ExtractedZone, label: string): string[] {
+  const before = zone.except ?? [];
+  const fresh = upperSorted(theirs.except ?? []).filter((code) => !before.includes(code));
+  zone.except = upperSorted([...before, ...fresh]);
+  return fresh.length > 0 ? [`Zone ${label}: run 2 added except ${fresh.join(", ")}`] : [];
+}
+
 export function unionZones(first: AwardExtraction, second: AwardExtraction, replaced: Set<string> = new Set()): { extraction: AwardExtraction; notices: string[] } {
   const extraction = structuredClone(first);
   const notices: string[] = [];
@@ -176,6 +195,10 @@ export function unionZones(first: AwardExtraction, second: AwardExtraction, repl
       seen.add(key);
       const theirs = secondBySlug.get(key);
       if (!theirs) continue;
+      if (zone.rest || theirs.rest) {
+        if (zone.rest && theirs.rest) notices.push(...unionExcept(zone, theirs, `${key}${where}`));
+        continue;
+      }
       const added: string[] = [];
       for (const list of MEMBER_LISTS) {
         const before = new Set(zone[list].map((code) => code.trim().toUpperCase()));

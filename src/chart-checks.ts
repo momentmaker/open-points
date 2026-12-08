@@ -2,7 +2,7 @@ import { canonicalize } from "./canonical.js";
 import { statesOf } from "./checks.js";
 import { isValidMonthDay } from "./dates.js";
 import { stateOf, type Dataset, type Issue } from "./dataset.js";
-import { airportIndex, zoneSets, zonesOf, type Airport, type Zone } from "./geo.js";
+import { airportIndex, hasNoMembers, isIsoCountry, isRestZone, namedZones, zoneSets, zonesOf, type Airport, type Zone } from "./geo.js";
 
 interface Band {
   min: number;
@@ -51,8 +51,6 @@ function areaKey(within: unknown): unknown {
   if (within === null || typeof within !== "object") return within ?? null;
   return Object.fromEntries(Object.entries(within).map(([list, codes]) => [list, Array.isArray(codes) ? [...codes].sort() : codes]));
 }
-
-const hasNoMembers = (zone: Zone): boolean => zone.countries.length + zone.regions.length + zone.airports_include.length === 0;
 
 function carrierList(carriers: unknown): string[] | null {
   const list = (carriers as { carriers?: unknown } | null)?.carriers;
@@ -142,10 +140,22 @@ function checkTables(state: ChartState, operator: string | undefined, report: (m
   if (zoneSets(state.zones, tables).length > 0) checkTableClashes(tables, operator, report);
 }
 
+function checkCatchAll(zones: Record<string, Zone>, owner: string, report: (message: string) => void): void {
+  const rests = Object.keys(zones).filter((slug) => isRestZone(zones[slug])).sort();
+  if (rests.length > 1) report(`${owner}zones ${rests.map((slug) => `"${slug}"`).join(" and ")} are both catch-all zones; keep one`);
+  for (const slug of rests) {
+    const zone = zones[slug];
+    const notIso = isRestZone(zone) ? zone.except.filter((code) => !isIsoCountry(code)) : [];
+    if (notIso.length > 0) report(`${owner}catch-all zone "${slug}" excepts ${notIso.join(", ")}, which ${notIso.length === 1 ? "is not an ISO 3166-1 country code" : "are not ISO 3166-1 country codes"}`);
+  }
+}
+
+// The catch-all holds only airports no named zone does, so it never overlaps one.
 function checkZoneOverlap(zones: Record<string, Zone>, owner: string, airports: Airport[], report: (message: string) => void): void {
   const clashes = new Map<string, string[]>();
+  const named = namedZones(zones);
   for (const airport of airports) {
-    const found = zonesOf(airport, zones);
+    const found = zonesOf(airport, named);
     if (found.length < 2) continue;
     const key = found.map((z) => `"${z}"`).join(" and ");
     clashes.set(key, [...(clashes.get(key) ?? []), airport.iata]);
@@ -178,6 +188,7 @@ export function checkCharts(dataset: Dataset): Issue[] {
       checkTables(state, operator, report);
       for (const set of zoneSets(state.zones, state.tables ?? [])) {
         const owner = set.owner === "chart" ? "" : `${set.tables.map((t) => `tables[${t}]`).join(", ")} `;
+        checkCatchAll(set.zones, owner, report);
         checkZoneOverlap(set.zones, owner, airports, report);
       }
     }

@@ -79,3 +79,10 @@ test("the award report heading names a table's tier", () => {
   assert.match(md, /### Partners, one-way, Promotion Award Ticket \(tier 1\)\n/);
   assert.match(md, /### Partners, one-way, Award Ticket \(tier 2\)\n/);
 });
+
+test("the award report lists a catch-all zone as everywhere else, with its exceptions", () => {
+  const zones = { ...awardChartState().zones, elsewhere: { rest: true, except: ["CU", "KP"] }, others: { rest: true, except: [] } };
+  const md = awardMarkdown("XA Miles", pages, awardChartState({ zones }) as never, none);
+  assert.match(md, /- \*\*elsewhere\*\*: everywhere else, except CU, KP\n/);
+  assert.match(md, /- \*\*others\*\*: everywhere else\n/);
+});

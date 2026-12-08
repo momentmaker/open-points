@@ -1,6 +1,6 @@
 import { stateOf, type Dataset, type Entity } from "./dataset.js";
 import { isValidFullDate, toWindow } from "./dates.js";
-import { airportIndex, distanceMiles, inZone, zonesOf, type Airport, type Zone } from "./geo.js";
+import { airportIndex, distanceMiles, zonesOf, type Airport, type Zone } from "./geo.js";
 import { isVerifiedAsOf, type Source, type Timeline } from "./replay.js";
 import { canBook } from "./routes.js";
 
@@ -185,7 +185,7 @@ function areaTest(state: AwardChartState, table: Table): ((airport: Airport) => 
   if (within === undefined) return () => true;
   if (typeof within !== "string") return (a) => inArea(a, within);
   const zones = table.zones ?? state.zones;
-  return zones && Object.hasOwn(zones, within) ? (a) => inZone(a, zones[within]) : null;
+  return zones && Object.hasOwn(zones, within) ? (a) => zonesOf(a, zones).includes(within) : null;
 }
 
 const withinHolds = (state: AwardChartState, table: Table, stops: Airport[]): boolean | null => {

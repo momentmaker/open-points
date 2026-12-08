@@ -12,8 +12,8 @@ export function extraction(over: Partial<AwardExtraction> = {}): AwardExtraction
     one_way: "allowed",
     distance_basis: "trip",
     zones: [
-      { slug: "North America", name: "North America", countries: ["us", "CA"], regions: [], regions_exclude: [], airports_include: [], airports_exclude: [] },
-      { slug: "Asia 1", name: "Asia 1", countries: ["JP"], regions: [], regions_exclude: [], airports_include: [], airports_exclude: [] },
+      { slug: "North America", name: "North America", rest: false, countries: ["us", "CA"], regions: [], regions_exclude: [], airports_include: [], airports_exclude: [] },
+      { slug: "Asia 1", name: "Asia 1", rest: false, countries: ["JP"], regions: [], regions_exclude: [], airports_include: [], airports_exclude: [] },
     ],
     zone_maps: [],
     tables: [

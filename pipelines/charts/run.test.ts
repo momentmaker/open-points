@@ -100,7 +100,7 @@ const askSequence = (outputs: unknown[]): StructuredAsk & { calls: () => number 
   };
 };
 
-const zone = (slug: string, countries: string[]) => ({ slug, name: slug, countries, regions: [], regions_exclude: [], airports_include: [], airports_exclude: [] });
+const zone = (slug: string, countries: string[]) => ({ slug, name: slug, rest: false, countries, regions: [], regions_exclude: [], airports_include: [], airports_exclude: [] });
 const twoRuns = (first: unknown, second: unknown, over: { existing?: Timeline | null } = {}) => {
   const ask = askSequence([first, second]);
   return buildChart({ program: "global/programs/aeroplan", programName: "Aeroplan", kind: "award-chart", pages, ask, knownCarriers: new Set(["global/carriers/lh"]), existing: null, skipped: [], today: "2026-12-08", runs: 2, ...over });
@@ -687,4 +687,33 @@ test("a real country with no airport stays in an area; unnamed, it gets the chec
   const { timeline: written, markdown } = await awardRun(limitedToNorthAmerica(["US", "CA", "MC"]), { airports });
   assert.deepEqual(zonesOf(written)["north-america"].countries, ["CA", "MC", "US"]);
   assert.ok(markdown.includes("- Zone North America limits a table; no page names US, MC; trips there take that table's price\n"), markdown);
+});
+
+const catchAllZone = (slug: string) => ({ ...zone(slug, []), rest: true });
+const withCatchAll = (asia: string[], over: { limited?: boolean } = {}) => {
+  const x = extraction({ zones: [zone("North America", ["US", "CA", "MX"]), zone("Asia 1", asia), catchAllZone("Other Destinations")] });
+  const base = x.tables[0];
+  base.rows.push({ ...base.rows[0], to: "Other Destinations" });
+  if (over.limited) x.tables.push({ ...base, carriers: "all", within: { zone: "Other Destinations", countries: [], regions: [], airports: [] }, rows: [{ ...base.rows[0], from: "Other Destinations", to: "Other Destinations" }] });
+  return x;
+};
+
+test("a country no page names is excepted from the catch-all, so its trips are unknown rather than priced there", async () => {
+  const { timeline: written, markdown } = await awardRun(withCatchAll(["JP"]), { pages: [{ ...pages[0], text: `${pages[0].text} United States` }] });
+  assert.deepEqual(zonesOf(written)["other-destinations"], { rest: true, except: ["MX"] });
+  assert.match(markdown, /- \*\*other-destinations\*\*: everywhere else, except MX\n/);
+  assert.match(markdown, /- MX removed from zone North America: no page names it\n/);
+});
+
+test("a named zone with no members drops the catch-all and the rows naming it", async () => {
+  const { timeline: written, markdown } = await buildChart({ program: "global/programs/xa-miles", programName: "XA Miles", kind: "award-chart", pages, ask: askReturning(withCatchAll([])), knownCarriers: new Set(), existing: null, skipped: [], today: "2026-12-08" });
+  const state = written?.initial.state as any;
+  assert.equal(state.zones["other-destinations"], undefined);
+  assert.deepEqual(state.tables[0].rows.map((r: any) => [r.from, r.to]), [["asia-1", "north-america"]]);
+  assert.match(markdown, /- Zone asia-1 has no members, so the catch-all zone other-destinations was dropped; trips there are unknown\n/);
+  assert.deepEqual(validateWrites(writeData(chartWorld()), new Map([[written!.id, written!]])).map((i) => i.message), []);
+});
+
+test("a dropped catch-all that limits a table stops the run", async () => {
+  await assert.rejects(awardRun(withCatchAll([], { limited: true })), /Aeroplan: zone asia-1 has no members, so the catch-all zone other-destinations cannot be kept, and table all one-way regular within zone other-destinations is limited to it; fix the chart's zones/);
 });

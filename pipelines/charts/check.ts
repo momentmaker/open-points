@@ -202,7 +202,8 @@ function limitingZones(x: AwardExtraction, map: string | null): Set<string> {
 }
 
 // A country no page names is removed from a zone, except from a zone or area that limits a table:
-// removing it there would send trips inside the area to the general table, a wrong price.
+// removing it there would send trips inside the area to the general table, a wrong price. A removed
+// country is excepted from its set's catch-all, which would otherwise take its trips at a guessed price.
 export function checkZones(x: AwardExtraction, texts: string[]): { extraction: AwardExtraction; removed: { zone: string; country: string }[]; notices: string[] } {
   const all = normalizeNames(texts.join("\n").replace(/[()]/g, " "));
   const copy = structuredClone(x);
@@ -211,7 +212,9 @@ export function checkZones(x: AwardExtraction, texts: string[]): { extraction: A
   const unnamed = (codes: string[]): string[] => codes.filter((code) => !namesCountry(all, code)).map((code) => code.trim().toUpperCase());
   for (const set of extractedZoneSets(copy)) {
     const limiting = limitingZones(copy, set.map);
+    const catchAlls = set.zones.filter((zone) => zone.rest);
     for (const zone of set.zones) {
+      if (zone.rest) continue;
       const missing = unnamed(zone.countries);
       if (missing.length === 0) continue;
       const label = `${zone.slug}${inZoneMap(set.map)}`;
@@ -221,6 +224,7 @@ export function checkZones(x: AwardExtraction, texts: string[]): { extraction: A
       }
       zone.countries = zone.countries.filter((code) => !missing.includes(code.trim().toUpperCase()));
       removed.push(...missing.map((country) => ({ zone: label, country })));
+      for (const catchAll of catchAlls) catchAll.except = upperSorted([...(catchAll.except ?? []), ...missing]);
     }
   }
   for (const { within } of copy.tables) {

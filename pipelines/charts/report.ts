@@ -1,4 +1,5 @@
 import { CABINS, type AwardChartState, type HotelChartState, type Table } from "../../src/awards.js";
+import { isRestZone } from "../../src/geo.js";
 import type { UnfoundPrice } from "./check.js";
 import { areaLabel, type AwardExtraction, type ChartPage } from "./extract.js";
 
@@ -22,6 +23,7 @@ function tableTitle(table: Table): string {
 
 function zoneLines(zones: NonNullable<AwardChartState["zones"]>): string[] {
   return Object.entries(zones).map(([slug, z]) => {
+    if (isRestZone(z)) return `- **${slug}**: everywhere else${z.except.length > 0 ? `, except ${z.except.join(", ")}` : ""}`;
     const parts = [[...z.countries, ...z.regions, ...z.airports_include].join(", ")];
     const not = [...z.regions_exclude, ...z.airports_exclude];
     if (not.length > 0) parts.push(`not ${not.join(", ")}`);

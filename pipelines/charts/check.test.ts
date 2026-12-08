@@ -195,3 +195,23 @@ test("an area given as codes keeps countries no page names, with a line to check
   assert.deepEqual(checked.tables[1].within?.countries, ["us", "CA", "MX"]);
   assert.deepEqual(notices, ["Area CA, MX, US limits a table; no page names MX; trips there take that table's price"]);
 });
+
+const catchAll = (slug: string) => ({ ...extraction().zones[0], slug, name: slug, rest: true, countries: [] });
+
+test("a country removed from a named zone is excepted from the catch-all of the same zone set", () => {
+  const x = extraction({
+    zones: [{ ...extraction().zones[0], countries: ["US", "CA", "MX"] }, extraction().zones[1], catchAll("Other Destinations")],
+    zone_maps: [{ name: "Oneworld", zones: [{ ...extraction().zones[0], slug: "Europe", countries: ["GB", "FR"] }] }],
+  });
+  const { extraction: checked, removed } = checkZones(x, ["North America: United States, Canada. Asia 1: Japan. Europe: United Kingdom"]);
+  assert.deepEqual(removed, [{ zone: "North America", country: "MX" }, { zone: "Europe in zone map Oneworld", country: "FR" }]);
+  assert.deepEqual(checked.zones[2].except, ["MX"]);
+  assert.equal(checked.zone_maps[0].zones.some((z) => z.rest), false);
+});
+
+test("the catch-all's own listed countries are left to the converter, not checked", () => {
+  const x = extraction({ zones: [...extraction().zones, { ...catchAll("Other Destinations"), countries: ["FR"] }] });
+  const { extraction: checked, removed } = checkZones(x, ["North America: United States, Canada. Asia 1: Japan"]);
+  assert.deepEqual(removed, []);
+  assert.deepEqual(checked.zones[2].countries, ["FR"]);
+});

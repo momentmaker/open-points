@@ -321,6 +321,16 @@ test("a table may carry a price tier with a name and a rank of 1 or more", () =>
   }
 });
 
+test("a zone may be a catch-all with an except list of countries and no members", () => {
+  const schemas = createSchemaValidator();
+  const withRest = (zone: unknown) => schemas.validateState("award-chart", awardChartState({ zones: { ...awardChartState().zones, elsewhere: zone } }));
+  assert.deepEqual(withRest({ rest: true, except: [] }), []);
+  assert.deepEqual(withRest({ rest: true, except: ["CU", "KP"] }), []);
+  for (const zone of [{ rest: false, except: [] }, { rest: true }, { rest: true, except: ["cu"] }, { rest: true, except: [], countries: ["GB"] }, { rest: true, except: [], countries: [], regions: [], regions_exclude: [], airports_include: [], airports_exclude: [] }]) {
+    assert.notDeepEqual(withRest(zone), [], JSON.stringify(zone));
+  }
+});
+
 test("award charts reject tables outside chart pricing, bad prices and bad codes", () => {
   const schemas = createSchemaValidator();
   const invalid = (state: unknown) => assert.notDeepEqual(schemas.validateState("award-chart", state), [], JSON.stringify(state));

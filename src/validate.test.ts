@@ -484,3 +484,40 @@ test("a distance-only tier table clashes only with a zone table of the same tier
   otherRank.push({ ...distanceOnlyTable(), carriers: "partners", tier: { name: "Award Ticket", rank: 2 } });
   assert.doesNotMatch(messagesFor(withChart(awardChartState({ tables: otherRank }))), clash);
 });
+
+const catchAll = (except: string[] = []) => ({ rest: true, except });
+
+test("a chart with one catch-all zone validates; its airports do not count as overlapping", () => {
+  const state = awardChartState();
+  (state.zones as any).elsewhere = catchAll(["CU"]);
+  (state.tables as any)[0].rows.push(zoneRow("home", "elsewhere"));
+  assert.equal(messagesFor(withChart(state)), "");
+});
+
+test("a zone set with two catch-all zones fails", () => {
+  const state = awardChartState();
+  Object.assign(state.zones as any, { elsewhere: catchAll(), others: catchAll() });
+  assert.match(messagesFor(withChart(state)), /zones "elsewhere" and "others" are both catch-all zones; keep one/);
+  const tables = twoZoneMaps();
+  Object.assign(tables[1].zones as any, { elsewhere: catchAll(), others: catchAll() });
+  assert.match(messagesFor(withChart(awardChartState({ tables }))), /tables\[1\] zones "elsewhere" and "others" are both catch-all zones; keep one/);
+});
+
+test("a catch-all zone with members fails", () => {
+  const state = awardChartState();
+  (state.zones as any).elsewhere = { ...catchAll(), countries: ["GB"] };
+  assert.notEqual(messagesFor(withChart(state)), "");
+});
+
+test("a catch-all zone excepting a code that is not an ISO country fails", () => {
+  const state = awardChartState();
+  (state.zones as any).elsewhere = catchAll(["UK"]);
+  assert.match(messagesFor(withChart(state)), /catch-all zone "elsewhere" excepts UK, which is not an ISO 3166-1 country code/);
+});
+
+test("a table may be limited to the catch-all zone, which has members implicitly", () => {
+  const state = awardChartState();
+  (state.zones as any).elsewhere = catchAll();
+  (state.tables as any).push({ carriers: "partners", trip: "one-way", season: null, within: "elsewhere", rows: [zoneRow("elsewhere", "elsewhere")] });
+  assert.equal(messagesFor(withChart(state)), "");
+});

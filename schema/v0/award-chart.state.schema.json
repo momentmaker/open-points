@@ -95,16 +95,26 @@
     },
     "zoneSet": { "type": "object", "minProperties": 1, "propertyNames": { "$ref": "common.schema.json#/$defs/slug" }, "additionalProperties": { "$ref": "#/$defs/zone" } },
     "zone": {
-      "type": "object",
-      "required": ["countries", "regions", "regions_exclude", "airports_include", "airports_exclude"],
-      "properties": {
-        "countries": { "$ref": "#/$defs/countries" },
-        "regions": { "$ref": "#/$defs/regions" },
-        "regions_exclude": { "$ref": "#/$defs/regions" },
-        "airports_include": { "$ref": "#/$defs/airports" },
-        "airports_exclude": { "$ref": "#/$defs/airports" }
-      },
-      "additionalProperties": false
+      "oneOf": [
+        {
+          "type": "object",
+          "required": ["countries", "regions", "regions_exclude", "airports_include", "airports_exclude"],
+          "properties": {
+            "countries": { "$ref": "#/$defs/countries" },
+            "regions": { "$ref": "#/$defs/regions" },
+            "regions_exclude": { "$ref": "#/$defs/regions" },
+            "airports_include": { "$ref": "#/$defs/airports" },
+            "airports_exclude": { "$ref": "#/$defs/airports" }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": ["rest", "except"],
+          "properties": { "rest": { "const": true }, "except": { "$ref": "#/$defs/countries" } },
+          "additionalProperties": false
+        }
+      ]
     },
     "price": { "anyOf": [{ "type": "integer", "minimum": 1 }, { "type": "null" }, { "const": "none" }] },
     "prices": {

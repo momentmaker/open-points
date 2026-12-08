@@ -2,7 +2,7 @@ import { z } from "zod";
 import { CABINS, type Area, type AwardChartState, type CarrierSet, type PriceTier, type PriceUnit, type HotelChartState, type Prices, type Row, type Table } from "../../src/awards.js";
 import { canonicalize } from "../../src/canonical.js";
 import { isValidFullDate, isValidMonthDay } from "../../src/dates.js";
-import { inZone, type Airport } from "../../src/geo.js";
+import { inZone, isIsoCountry, isRestZone, type Airport, type ListedZone, type Zone } from "../../src/geo.js";
 import type { StructuredAsk } from "./ask.js";
 import type { UnfoundPrice } from "./check.js";
 
@@ -21,6 +21,7 @@ const level = z.enum(["none", "low", "high"]);
 const extractedZone = z.object({
   slug: z.string(),
   name: z.string(),
+  rest: z.boolean().describe("true when the chart defines this zone as every country no other zone names; it then lists no members"),
   countries: z.array(z.string()).describe("ISO 3166-1 alpha-2 codes of countries a page names in this zone"),
   regions: z.array(z.string()).describe("ISO 3166-2 codes of parts of countries put in this zone, such as US-HI"),
   regions_exclude: z.array(z.string()),
@@ -92,7 +93,13 @@ export const awardExtractionSchema = z.object({
     }),
   ),
 });
-export type AwardExtraction = z.infer<typeof awardExtractionSchema>;
+// except is not asked of the model: the country check fills it with the countries it removes from
+// named zones, so their airports resolve to no zone rather than to the catch-all.
+type ExtractedZone = z.infer<typeof extractedZone> & { except?: string[] };
+export type AwardExtraction = Omit<z.infer<typeof awardExtractionSchema>, "zones" | "zone_maps"> & {
+  zones: ExtractedZone[];
+  zone_maps: { name: string; zones: ExtractedZone[] }[];
+};
 
 export const hotelExtractionSchema = z.object({
   pricing: z.enum(["chart", "dynamic", "unknown"]),
@@ -116,7 +123,7 @@ export const AWARD_SYSTEM_PROMPT = `You read one airline loyalty program's award
 
 pricing: "chart" if the pages give fixed prices for award seats; "dynamic" if they say prices vary with demand (give any stated minimum per cabin as dynamic_floor and maximum as dynamic_cap); "unknown" if they say neither.
 unit_kind: the unit the prices are quoted in: points or miles are "points"; a cash currency is "currency" with its ISO 4217 code in unit_currency; a program's own currency (e.g. Airpoints Dollars) is "named" with its name in unit_name. Leave unit_currency and unit_name null otherwise.
-zones: one per zone the chart names. slug is the zone's own name; when the chart numbers its zones, slug is the number, as in zone-1 for "Japan (Zone 1)". countries are the ISO 3166-1 alpha-2 codes of the countries a page names in that zone; list only countries a page names. When a zone is defined by cities or airports rather than countries, list their IATA airport codes in airports_include (use every airport in the city's IATA metropolitan area, e.g. Tokyo (TYO) is HND and NRT, London (LON) is LHR, LGW, STN, LTN, LCY and SEN). When a zone is named for a country or part of one, such as South Korea or Hawaii, list that country or region code too. Use regions (ISO 3166-2: Hawaii is US-HI, Alaska US-AK, the Canary Islands ES-CN) and the exclude lists only when a page splits a country. If the chart prices by distance alone, return no zones and leave every row's from and to null. A table that prices by distance regardless of zones (common for partner awards) leaves from and to null on every row, even when the chart also has zones. When a chart splits one country into several zones (for example US West Coast and US East), list each zone's ISO 3166-2 regions or its airports, never the whole country in more than one zone.
+zones: one per zone the chart names. slug is the zone's own name; when the chart numbers its zones, slug is the number, as in zone-1 for "Japan (Zone 1)". countries are the ISO 3166-1 alpha-2 codes of the countries a page names in that zone; list only countries a page names. When a zone is defined by cities or airports rather than countries, list their IATA airport codes in airports_include (use every airport in the city's IATA metropolitan area, e.g. Tokyo (TYO) is HND and NRT, London (LON) is LHR, LGW, STN, LTN, LCY and SEN). When a zone is named for a country or part of one, such as South Korea or Hawaii, list that country or region code too. Use regions (ISO 3166-2: Hawaii is US-HI, Alaska US-AK, the Canary Islands ES-CN) and the exclude lists only when a page splits a country. If the chart prices by distance alone, return no zones and leave every row's from and to null. A table that prices by distance regardless of zones (common for partner awards) leaves from and to null on every row, even when the chart also has zones. When a chart splits one country into several zones (for example US West Coast and US East), list each zone's ISO 3166-2 regions or its airports, never the whole country in more than one zone. If a chart defines a zone as all other countries, any route not involving the listed countries, or other destinations, give that zone rest true and no members.
 zone_maps: when tables use different zone definitions (for example each partner airline has its own zone map), put the zones the chart itself defines in zones and give every other map as a zone_maps entry with a name and its zones. Each table's zone_map is the name of the zone map its rows use, or null when it uses zones. Zones of different maps may share countries and airports; within one map, follow the rules above.
 tables: one per combination of carriers, trip unit and season the chart distinguishes. carriers is "own" for the program's own airline, "partners" for partner airlines, "all" when one table covers both, and "listed" with carrier_codes when a table covers named airlines only. trip is the unit the prices are quoted in. season is null unless prices are seasonal; season names must match the seasons list. When the pages give separate season calendars for different routes, list every calendar's date ranges under the season names they share. If a page gives season dates without a year, give them as MM-DD with recurring true. If a chart prints parallel price columns for the same routes, such as Saver and Standard, Promotion and Award, or base and PLUS miles, write one table per column with tier_name as the page names it and tier_rank 1 for the cheapest.
 within: If a table applies only inside one area (e.g. flights within North America under a distance limit), set within to that area. A table for flights from one airport or country to anywhere is not a within table; leave within null. Give the area as one zone of the table's zone map in zone, or as codes in countries (ISO 3166-1 alpha-2), regions (ISO 3166-2) and airports (IATA), never both. A table applies only when every airport of the trip is inside its area. within is null for a table that applies everywhere.
@@ -298,11 +305,9 @@ export function canonicalHotelState(state: HotelChartState): HotelChartState {
   return { ...state, categories };
 }
 
-type ZoneLists = NonNullable<AwardChartState["zones"]>[string];
-
 export const inZoneMap = (map: string | null): string => (map === null ? "" : ` in zone map ${map}`);
 
-function tidyAirportsInclude(slug: string, map: string | null, zone: ZoneLists, airports: Map<string, Airport>, dropped: string[]): string[] {
+function tidyAirportsInclude(slug: string, map: string | null, zone: ListedZone, airports: Map<string, Airport>, dropped: string[]): string[] {
   const withoutIncludes = { ...zone, airports_include: [] };
   return zone.airports_include.filter((code) => {
     const airport = airports.get(code);
@@ -314,10 +319,10 @@ function tidyAirportsInclude(slug: string, map: string | null, zone: ZoneLists, 
   });
 }
 
-function carveOutOwnZones(zoneMap: Map<string, ZoneLists>, map: string | null, airports: Map<string, Airport> | undefined, carved: string[]): void {
+function carveOutOwnZones(zoneMap: Map<string, Zone>, map: string | null, airports: Map<string, Airport> | undefined, carved: string[]): void {
   for (const [keyA, a] of zoneMap) {
     for (const [keyB, b] of zoneMap) {
-      if (keyA === keyB) continue;
+      if (keyA === keyB || isRestZone(a) || isRestZone(b)) continue;
       for (const region of b.regions) {
         const country = region.split("-")[0];
         if (!a.countries.includes(country) || b.countries.includes(country) || a.regions.includes(region) || a.regions_exclude.includes(region)) continue;
@@ -341,21 +346,29 @@ export interface ExtractedZoneSet {
 
 export const extractedZoneSets = (x: AwardExtraction): ExtractedZoneSet[] => [{ map: null, zones: x.zones }, ...x.zone_maps.map((m) => ({ map: m.name, zones: m.zones }))];
 
-function buildZoneSet(extracted: AwardExtraction["zones"], map: string | null, airports: Map<string, Airport> | undefined, dropped: string[], carved: string[]): Map<string, ZoneLists> {
-  const zoneMap = new Map<string, ZoneLists>();
+function catchAllZone(z: ExtractedZone, key: string, map: string | null, dropped: string[]): Zone {
+  const members = [...upperSorted(z.countries), ...upperSorted(z.regions), ...upperSorted(z.regions_exclude), ...upperSorted(z.airports_include), ...upperSorted(z.airports_exclude)];
+  if (members.length > 0) dropped.push(`zone ${key}${inZoneMap(map)} is the catch-all zone, so the members it lists (${members.join(", ")}) were dropped`);
+  return { rest: true, except: upperSorted(z.except ?? []) };
+}
+
+function buildZoneSet(extracted: ExtractedZone[], map: string | null, airports: Map<string, Airport> | undefined, dropped: string[], carved: string[]): Map<string, Zone> {
+  const zoneMap = new Map<string, Zone>();
   for (const z of extracted) {
     const key = slugify(z.slug);
     if (key === "") {
       dropped.push(`zone "${z.slug}"${inZoneMap(map)} dropped: its name has no letters or digits`);
     } else if (zoneMap.has(key)) {
       dropped.push(`zone "${z.slug}"${inZoneMap(map)} dropped: its slug "${key}" repeats an earlier zone`);
+    } else if (z.rest) {
+      zoneMap.set(key, catchAllZone(z, key, map, dropped));
     } else {
       zoneMap.set(key, { countries: upperSorted(z.countries), regions: upperSorted(z.regions), regions_exclude: upperSorted(z.regions_exclude), airports_include: upperSorted(z.airports_include), airports_exclude: upperSorted(z.airports_exclude) });
     }
   }
   carveOutOwnZones(zoneMap, map, airports, carved);
   if (airports && airports.size > 0) {
-    for (const [key, zone] of zoneMap) zone.airports_include = tidyAirportsInclude(key, map, zone, airports, dropped);
+    for (const [key, zone] of zoneMap) if (!isRestZone(zone)) zone.airports_include = tidyAirportsInclude(key, map, zone, airports, dropped);
   }
   return zoneMap;
 }
@@ -412,18 +425,8 @@ function extractedAreaCodes(x: AwardExtraction, mapName: string | null, within: 
   if (typeof within !== "string") return within;
   const zones = mapName === null ? x.zones : (x.zone_maps.find((m) => slugify(m.name) === mapName)?.zones ?? []);
   const zone = zones.find((z) => slugify(z.slug) === within);
+  if (zone?.rest) return { countries: [], airports: [] };
   return { countries: upperSorted(zone?.countries ?? []), airports: upperSorted(zone?.airports_include ?? []) };
-}
-
-const regionNames = new Intl.DisplayNames(["en"], { type: "region" });
-
-// Codes Intl names that are not ISO 3166-1 countries: exceptionally or transitionally reserved, or user-assigned.
-const NOT_ISO_COUNTRIES = new Set(["AC", "CP", "CQ", "DG", "EA", "EU", "EZ", "IC", "QO", "TA", "UN", "XA", "XB", "ZZ"]);
-
-// Intl names deprecated aliases too (UK, SU, YU), so a code must also be its own canonical form.
-function isIsoCountry(code: string): boolean {
-  if (!/^[A-Z]{2}$/.test(code) || NOT_ISO_COUNTRIES.has(code) || regionNames.of(code) === code) return false;
-  return Intl.getCanonicalLocales(`und-${code}`)[0] === `und-${code}`;
 }
 
 function unknownAreaCodes(codes: { countries: string[]; airports: string[] }, airports: Map<string, Airport>): string[] {

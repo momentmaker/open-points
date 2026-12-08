@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { loadDataset } from "./dataset.js";
-import { airportIndex, distanceMiles, inZone, zoneSets, zonesOf, type Airport, type Zone } from "./geo.js";
+import { airportIndex, distanceMiles, inZone, isIsoCountry, zoneSets, zonesOf, type Airport, type Zone } from "./geo.js";
 import { chartWorld, smallWorld, TEST_AIRPORTS, writeData } from "./test-fixtures.js";
 
 const at = (code: string): Airport => {
@@ -51,4 +51,25 @@ test("zoneSets groups table maps with the same zones whatever their key order", 
   const reordered = { airports_exclude: [], airports_include: [], regions_exclude: [], regions: [], countries: ["GB"] } as Zone;
   const sets = zoneSets(null, [{ zones: { europe, home: zone({ countries: ["US"] }) } }, { zones: { home: zone({ countries: ["US"] }), europe: reordered } }]);
   assert.deepEqual(sets.map((s) => s.tables), [[0, 1]]);
+});
+
+const rest = (except: string[] = []): Zone => ({ rest: true, except });
+
+test("an airport in a named zone never resolves to the catch-all", () => {
+  const zones = { asia: zone({ countries: ["JP"] }), elsewhere: rest() };
+  assert.deepEqual(zonesOf(at("HND"), zones), ["asia"]);
+  assert.deepEqual(zonesOf(at("LHR"), zones), ["elsewhere"]);
+});
+
+test("an airport in an except country of the catch-all resolves to no zone", () => {
+  assert.deepEqual(zonesOf(at("LHR"), { asia: zone({ countries: ["JP"] }), elsewhere: rest(["GB"]) }), []);
+});
+
+test("inZone refuses a catch-all zone, which it cannot resolve without its zone set", () => {
+  assert.throws(() => inZone(at("LHR"), rest()), /catch-all/);
+});
+
+test("isIsoCountry accepts assigned ISO 3166-1 codes and rejects aliases and reserved codes", () => {
+  for (const code of ["GB", "JP", "MC"]) assert.equal(isIsoCountry(code), true, code);
+  for (const code of ["UK", "EU", "ZZ", "gb", "GBR"]) assert.equal(isIsoCountry(code), false, code);
 });
