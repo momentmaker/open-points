@@ -1485,6 +1485,7 @@
               "airports_exclude": [],
               "airports_include": [
                 "HAN",
+                "KTI",
                 "KUL",
                 "LPQ",
                 "MDL",
@@ -1789,7 +1790,6 @@
             "CN-GD",
             "CN-GX",
             "CN-GZ",
-            "CN-HB",
             "CN-HI",
             "CN-HN",
             "CN-JX",
@@ -1828,7 +1828,6 @@
             "CN-BJ",
             "CN-GS",
             "CN-HA",
-            "CN-HB",
             "CN-HE",
             "CN-HL",
             "CN-JL",
