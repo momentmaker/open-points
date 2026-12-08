@@ -145,36 +145,6 @@
               },
               "symmetric": true,
               "to": null
-            },
-            {
-              "distance": {
-                "max": 2001,
-                "min": 1151
-              },
-              "from": null,
-              "prices": {
-                "business": 24500,
-                "economy": 12500,
-                "first": null,
-                "premium": null
-              },
-              "symmetric": true,
-              "to": null
-            },
-            {
-              "distance": {
-                "max": 3001,
-                "min": 2001
-              },
-              "from": null,
-              "prices": {
-                "business": 43000,
-                "economy": 14500,
-                "first": null,
-                "premium": null
-              },
-              "symmetric": true,
-              "to": null
             }
           ],
           "season": null,
