@@ -43,7 +43,7 @@ The bulk run charted 36 of 57 programs. The rest fail, or were held back, becaus
 
 ### F. Conditional tables
 - A table may carry `within`: a zone slug, region or country list. It applies only when every airport of the itinerary is inside it, and it takes precedence over tables without `within` for the same carriers.
-- Covers BA's short North America flights (`within` North America, with its own distance bands) and Thai's own flights from Bangkok (`within` its zone).
+- Covers BA's short North America flights (`within` North America, with its own distance bands). A table for flights from one airport or country to anywhere (Thai's own flights from Bangkok) is not a `within` table, since every airport of a trip must be inside the area.
 
 ### G. American English
 - The award and hotel extraction prompts ask for notes in American English (the owner's standard for all open-points prose). Source quotes stay verbatim.

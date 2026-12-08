@@ -622,3 +622,16 @@ test("a run 2 map zone is never unioned into the chart zone of the same slug", a
   const { timeline: written } = await mapRuns(first, second);
   assert.deepEqual(zonesOf(written).europe.countries, ["GB"]);
 });
+
+test("a limited table dropped in conversion stops the run, naming the program", async () => {
+  const output = limitedRun({ zone: "Asia" });
+  await assert.rejects(mapRun(output), { message: 'XA Miles: the table limited to zone Asia was dropped (it is limited to zone "Asia", which its zones lack); trips inside it would be priced from the general table' });
+});
+
+test("a zone with no members counts the tables limited to it, and the written chart fails validation", async () => {
+  const output = limitedRun({ zone: "London" });
+  output.zone_maps[1].zones[1].airports_include = [];
+  const { timeline: written, markdown } = await mapRun(output);
+  assert.match(markdown, /- Zone london in the zone map of .* has no members; 2 rows naming it and 1 table limited to it can never match\n/);
+  assert.match(issuesOf(written), /tables\[2\] is limited to zone "london", which has no members/);
+});

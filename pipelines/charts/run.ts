@@ -39,7 +39,9 @@ function emptyZoneNotices(state: AwardChartState): string[] {
       .filter(([, zone]) => zone.countries.length + zone.regions.length + zone.airports_include.length === 0)
       .map(([slug]) => {
         const rows = set.tables.flatMap((t) => tables[t].rows).filter((r) => r.from === slug || r.to === slug).length;
-        return `Zone ${slug}${inTableMap(set, tables)} has no members; ${rows} ${rows === 1 ? "row" : "rows"} naming it can never match`;
+        const limited = set.tables.filter((t) => tables[t].within === slug).length;
+        const limitedTo = limited === 0 ? "" : ` and ${limited} ${limited === 1 ? "table" : "tables"} limited to it`;
+        return `Zone ${slug}${inTableMap(set, tables)} has no members; ${rows} ${rows === 1 ? "row" : "rows"} naming it${limitedTo} can never match`;
       }),
   );
 }
@@ -118,7 +120,13 @@ export async function buildChart(input: {
     requireUnit(raw);
     const priced = checkAwardPrices(raw, texts);
     const firstZoned = checkZones(priced.extraction, texts);
-    const convert = (extraction: AwardExtraction, unfound: UnfoundPrice[]) => toAwardState(extraction, input.program, input.knownCarriers, input.airports, unfound);
+    const convert = (extraction: AwardExtraction, unfound: UnfoundPrice[]) => {
+      try {
+        return toAwardState(extraction, input.program, input.knownCarriers, input.airports, unfound);
+      } catch (error) {
+        throw new Error(`${input.programName}: ${(error as Error).message}`);
+      }
+    };
     let zoned = firstZoned;
     let runNotices: string[] = [];
     let dynamicFromRun2: string[] = [];

@@ -117,7 +117,7 @@ unit_kind: the unit the prices are quoted in: points or miles are "points"; a ca
 zones: one per zone the chart names. slug is the zone's own name; when the chart numbers its zones, slug is the number, as in zone-1 for "Japan (Zone 1)". countries are the ISO 3166-1 alpha-2 codes of the countries a page names in that zone; list only countries a page names. When a zone is defined by cities or airports rather than countries, list their IATA airport codes in airports_include (use every airport in the city's IATA metropolitan area, e.g. Tokyo (TYO) is HND and NRT, London (LON) is LHR, LGW, STN, LTN, LCY and SEN). When a zone is named for a country or part of one, such as South Korea or Hawaii, list that country or region code too. Use regions (ISO 3166-2: Hawaii is US-HI, Alaska US-AK, the Canary Islands ES-CN) and the exclude lists only when a page splits a country. If the chart prices by distance alone, return no zones and leave every row's from and to null. A table that prices by distance regardless of zones (common for partner awards) leaves from and to null on every row, even when the chart also has zones. When a chart splits one country into several zones (for example US West Coast and US East), list each zone's ISO 3166-2 regions or its airports, never the whole country in more than one zone.
 zone_maps: when tables use different zone definitions (for example each partner airline has its own zone map), put the zones the chart itself defines in zones and give every other map as a zone_maps entry with a name and its zones. Each table's zone_map is the name of the zone map its rows use, or null when it uses zones. Zones of different maps may share countries and airports; within one map, follow the rules above.
 tables: one per combination of carriers, trip unit and season the chart distinguishes. carriers is "own" for the program's own airline, "partners" for partner airlines, "all" when one table covers both, and "listed" with carrier_codes when a table covers named airlines only. trip is the unit the prices are quoted in. season is null unless prices are seasonal; season names must match the seasons list. When the pages give separate season calendars for different routes, list every calendar's date ranges under the season names they share. If a page gives season dates without a year, give them as MM-DD with recurring true.
-within: If a table applies only inside one area (e.g. flights within North America under a distance limit, or a program's own flights from its home airport), set within to that area. Give the area as one zone of the table's zone map in zone, or as codes in countries (ISO 3166-1 alpha-2), regions (ISO 3166-2) and airports (IATA), never both. A table applies only when every airport of the trip is inside its area. within is null for a table that applies everywhere.
+within: If a table applies only inside one area (e.g. flights within North America under a distance limit), set within to that area. A table for flights from one airport or country to anywhere is not a within table; leave within null. Give the area as one zone of the table's zone map in zone, or as codes in countries (ISO 3166-1 alpha-2), regions (ISO 3166-2) and airports (IATA), never both. A table applies only when every airport of the trip is inside its area. within is null for a table that applies everywhere.
 rows: from and to are zone slugs. symmetric is true unless the chart prices the reverse direction differently. distance_min and distance_max are the row's band in miles (distance_max null for "and over"). distance_max is the first mileage NOT in the band: a band printed 0–4,000 followed by 4,001–6,000 is distance_min 0, distance_max 4001, then 4001 and 6001. Both null when the row has no band. prices per cabin (economy, premium for premium economy, business, first): the points, "none" if the chart says that cabin can't be booked, null if the chart doesn't give it. If the chart marks a cabin as not available (N/A, —) for a zone pair, that cabin's price is "none". page is the number of the page the row's prices are copied from; prefer official pages.
 distance_unit is the unit the chart prints its distance bands in. Copy distance_min and distance_max exactly as printed, in that unit; do not convert them.
 distance_basis: "segment" if each flight is priced separately and added up (as with Avios), "trip" if the whole journey is priced once; null unless pricing is "chart". If the chart prices each flight of a connecting itinerary separately (Avios-style distance charts, as used by British Airways, Iberia, Qatar and others), distance_basis is "segment". If one table prices per flight and another per trip (e.g. own flights per segment, partner awards per direction), set distance_basis on each table. A table's distance_basis is null when it follows the chart's.
@@ -390,6 +390,11 @@ function buildZoneMaps(x: AwardExtraction, chartZones: ZoneSetLists | null, airp
   return maps;
 }
 
+function extractedAreaLabel(within: NonNullable<AwardExtraction["tables"][number]["within"]>): string {
+  const zone = within.zone?.trim() ? [`zone ${within.zone.trim()}`] : [];
+  return [...zone, ...upperSorted(within.countries), ...upperSorted(within.regions), ...upperSorted(within.airports)].join(", ") || "an empty area";
+}
+
 function tableArea(extracted: AwardExtraction["tables"][number]["within"], zones: ZoneSetLists | null): { area?: Table["within"]; problem?: string } {
   if (extracted === null) return {};
   const area: Area = { countries: upperSorted(extracted.countries), regions: upperSorted(extracted.regions), airports: upperSorted(extracted.airports) };
@@ -443,25 +448,31 @@ export function toAwardState(x: AwardExtraction, program: string, knownCarriers:
   const chartBasis = x.distance_basis ?? "trip";
   const tables: Table[] = [];
   const checkedNulls = new Map<Row, Set<string>>();
+  const droppedAreas: string[] = [];
+  const drop = (t: AwardExtraction["tables"][number], line: string, reason: string): void => {
+    dropped.push(line);
+    if (t.within !== null) droppedAreas.push(`the table limited to ${extractedAreaLabel(t.within)} was dropped (${reason})`);
+  };
   for (const [tableIndex, t] of (isChart ? x.tables : []).entries()) {
     if (t.rows.length === 0) {
-      dropped.push(`a ${t.carriers} ${t.trip} table with no rows dropped`);
+      drop(t, `a ${t.carriers} ${t.trip} table with no rows dropped`, "it has no rows");
       continue;
     }
     const mapName = t.zone_map === null ? null : slugify(t.zone_map);
     if (mapName !== null && !zoneMaps.usable.has(mapName)) {
-      dropped.push(`a ${t.carriers} ${t.trip} table dropped: it names zone map "${t.zone_map}", which ${zoneMaps.dropped.has(mapName) ? "was dropped" : "no zone map defines"}`);
+      const reason = `it names zone map "${t.zone_map}", which ${zoneMaps.dropped.has(mapName) ? "was dropped" : "no zone map defines"}`;
+      drop(t, `a ${t.carriers} ${t.trip} table dropped: ${reason}`, reason);
       continue;
     }
     const tableZones = mapName === null ? null : zoneMaps.usable.get(mapName)!;
     const within = tableArea(t.within, tableZones ?? zones);
     if (within.problem !== undefined) {
-      dropped.push(`a ${t.carriers} ${t.trip} table dropped: ${within.problem}`);
+      drop(t, `a ${t.carriers} ${t.trip} table dropped: ${within.problem}`, within.problem);
       continue;
     }
     const season = t.season === null ? null : slugify(t.season);
     if (season !== null && !seasonMap.has(season)) {
-      dropped.push(`table for season "${season}" dropped: the pages give no dates for that season`);
+      drop(t, `table for season "${season}" dropped: the pages give no dates for that season`, `the pages give no dates for season "${season}"`);
       continue;
     }
     let carriers: CarrierSet = t.carriers === "listed" ? { carriers: [] } : t.carriers;
@@ -471,7 +482,7 @@ export function toAwardState(x: AwardExtraction, program: string, knownCarriers:
         return carrierId(code);
       }).filter((id) => knownCarriers.has(id));
       if (ids.length === 0) {
-        dropped.push("a table for listed carriers dropped: none of its carriers are in the dataset");
+        drop(t, "a table for listed carriers dropped: none of its carriers are in the dataset", "none of its carriers are in the dataset");
         continue;
       }
       carriers = { carriers: ids };
@@ -497,6 +508,9 @@ export function toAwardState(x: AwardExtraction, program: string, knownCarriers:
       }),
     });
   }
+
+  // A dropped limited table would leave the trips inside its area to the general table: a wrong price.
+  if (droppedAreas.length > 0) throw new Error(`${droppedAreas.join("; ")}; trips inside it would be priced from the general table`);
 
   const merged = mergeTables(tables, dropped);
   if (x.distance_unit === "km") convertKilometerBands(merged);

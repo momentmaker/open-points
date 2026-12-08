@@ -97,7 +97,7 @@ Requirements:
 Requirements:
 - `within` restricts a table to itineraries whose every airport (origin, via, destination) is inside the area. Matching `within` tables take precedence over tables without `within` for the same carriers; outside the area they are skipped.
 - The zone/distance clash check treats a `within` table as clashing only with tables of the same `within` area.
-- Prompt: "If a table applies only inside one area (e.g. flights within North America under a distance limit, or a program's own flights from its home airport), set within to that area."
+- Prompt: "If a table applies only inside one area (e.g. flights within North America under a distance limit), set within to that area. A table for flights from one airport or country to anywhere is not a within table; leave within null."
 - Tests: BA-style — a `within` North America distance table prices JFK→ORD, the general table prices JFK→LHR; a trip with one airport outside the area never uses the `within` table; precedence holds when both match.
 
 ### Task 7: Goldens, gate and reruns (operational; controller)

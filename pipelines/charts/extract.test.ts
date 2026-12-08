@@ -339,6 +339,8 @@ test("the award prompt states the distance, airport and N/A conventions", () => 
     "When a chart splits one country into several zones (for example US West Coast and US East), list each zone's ISO 3166-2 regions or its airports, never the whole country in more than one zone.",
     'If the chart marks a cabin as not available (N/A, —) for a zone pair, that cabin\'s price is "none".',
     'If the chart prices each flight of a connecting itinerary separately (Avios-style distance charts, as used by British Airways, Iberia, Qatar and others), distance_basis is "segment".',
+    "If a table applies only inside one area (e.g. flights within North America under a distance limit), set within to that area.",
+    "A table for flights from one airport or country to anywhere is not a within table; leave within null.",
   ]) assert.ok(AWARD_SYSTEM_PROMPT.includes(sentence), sentence);
 });
 
@@ -792,21 +794,47 @@ test("a table limited to a zone keeps its slug, resolved against the table's zon
   assert.equal(toAwardState(x, "global/programs/xa-miles", KNOWN).state.tables?.[1].within, "london");
 });
 
-test("a table limited to a zone its zone set lacks is dropped and reported", () => {
+const TO_GENERAL = "; trips inside it would be priced from the general table";
+const stopsWith = (x: ReturnType<typeof extraction>, message: string) =>
+  assert.throws(() => toAwardState(x, "global/programs/xa-miles", KNOWN), { message: `${message}${TO_GENERAL}` });
+
+test("a table limited to a zone its zone set lacks stops the run", () => {
   const x = partnerMaps();
   x.tables[1].within = { ...WITHIN_NONE, zone: "Asia 1" };
-  const { state, dropped } = toAwardState(x, "global/programs/xa-miles", KNOWN);
-  assert.deepEqual(state.tables?.map((t) => t.carriers), ["own"]);
-  assert.ok(dropped.includes('a partners one-way table dropped: it is limited to zone "Asia 1", which its zones lack'), dropped.join("\n"));
+  stopsWith(x, 'the table limited to zone Asia 1 was dropped (it is limited to zone "Asia 1", which its zones lack)');
 });
 
-test("a table whose area names nothing, or both a zone and codes, is dropped and reported", () => {
-  const empty = toAwardState(limited({}), "global/programs/xa-miles", KNOWN);
-  assert.equal(empty.state.tables?.length, 1);
-  assert.ok(empty.dropped.includes("a partners one-way table dropped: its within area names no zone and no codes"), empty.dropped.join("\n"));
-  const both = toAwardState(limited({ zone: "North America", countries: ["US"] }), "global/programs/xa-miles", KNOWN);
-  assert.equal(both.state.tables?.length, 1);
-  assert.ok(both.dropped.includes("a partners one-way table dropped: its within area names both a zone and codes"), both.dropped.join("\n"));
+test("a table whose area names nothing, or both a zone and codes, stops the run", () => {
+  stopsWith(limited({}), "the table limited to an empty area was dropped (its within area names no zone and no codes)");
+  stopsWith(limited({ zone: "North America", countries: ["us"] }), "the table limited to zone North America, US was dropped (its within area names both a zone and codes)");
+});
+
+test("a limited table with no rows stops the run", () => {
+  stopsWith(limited({ countries: ["US"] }, { rows: [] }), "the table limited to US was dropped (it has no rows)");
+});
+
+test("a limited table naming an unknown or dropped zone map stops the run", () => {
+  const x = partnerMaps();
+  x.tables[1].within = { ...WITHIN_NONE, countries: ["GB"] };
+  x.tables[1].zone_map = "SkyTeam";
+  stopsWith(x, 'the table limited to GB was dropped (it names zone map "SkyTeam", which no zone map defines)');
+  const dropped = partnerMaps();
+  dropped.tables[1].within = { ...WITHIN_NONE, countries: ["GB"] };
+  dropped.zone_maps[1].zones = [mapZone("!!!", { countries: ["GB"] })];
+  stopsWith(dropped, 'the table limited to GB was dropped (it names zone map "oneworld", which was dropped)');
+});
+
+test("a limited table for a season with no dates stops the run", () => {
+  stopsWith(limited({ countries: ["US"] }, { season: "Peak" }), 'the table limited to US was dropped (the pages give no dates for season "peak")');
+});
+
+test("a limited table whose listed carriers are all unknown stops the run", () => {
+  stopsWith(limited({ countries: ["US"] }, { carriers: "listed", carrier_codes: ["ZZ"] }), "the table limited to US was dropped (none of its carriers are in the dataset)");
+});
+
+test("a dropped table without an area still only adds a line", () => {
+  const { dropped } = toAwardState(limited(null, { rows: [] }), "global/programs/xa-miles", KNOWN);
+  assert.ok(dropped.includes("a partners one-way table with no rows dropped"), dropped.join("\n"));
 });
 
 test("a table without an area has no within", () => {
@@ -847,6 +875,6 @@ test("the two-run comparison flags a table limited to an area in one run only", 
   assert.match(compareAwardRuns(first, second).join("\n"), /within US/);
 });
 
-test("the award prompt asks for the area a table is limited to", () => {
-  assert.ok(AWARD_SYSTEM_PROMPT.includes("If a table applies only inside one area (e.g. flights within North America under a distance limit, or a program's own flights from its home airport), set within to that area."));
+test("the award prompt never offers a from-one-place table as a within example", () => {
+  assert.doesNotMatch(AWARD_SYSTEM_PROMPT, /home airport/);
 });
