@@ -405,11 +405,17 @@ function tableArea(extracted: AwardExtraction["tables"][number]["within"], zones
   return zones !== null && Object.hasOwn(zones, zone) ? { area: zone } : { problem: `it is limited to zone "${extracted.zone}", which its zones lack` };
 }
 
-function unknownAreaCodes(table: Table, airports: Map<string, Airport>): string[] {
-  if (table.within === undefined || typeof table.within === "string") return [];
+// The codes an area lists, before the airport tidy drops unknown airports from a zone.
+function extractedAreaCodes(x: AwardExtraction, mapName: string | null, within: string | Area): { countries: string[]; airports: string[] } {
+  if (typeof within !== "string") return within;
+  const zones = mapName === null ? x.zones : (x.zone_maps.find((m) => slugify(m.name) === mapName)?.zones ?? []);
+  const zone = zones.find((z) => slugify(z.slug) === within);
+  return { countries: upperSorted(zone?.countries ?? []), airports: upperSorted(zone?.airports_include ?? []) };
+}
+
+function unknownAreaCodes(codes: { countries: string[]; airports: string[] }, airports: Map<string, Airport>): string[] {
   const countries = new Set([...airports.values()].map((a) => a.country));
-  const unknown = [...table.within.countries.filter((code) => !countries.has(code)), ...table.within.airports.filter((code) => !airports.has(code))];
-  return unknown.map((code) => `${code} in the area of table ${tableLabel(table)} is unknown`);
+  return [...codes.countries.filter((code) => !countries.has(code)), ...codes.airports.filter((code) => !airports.has(code))];
 }
 
 const isBlank = (value: string | null): boolean => value === null || value.trim() === "";
@@ -458,6 +464,7 @@ export function toAwardState(x: AwardExtraction, program: string, knownCarriers:
   const tables: Table[] = [];
   const checkedNulls = new Map<Row, Set<string>>();
   const droppedAreas: string[] = [];
+  const unknownAreas: string[] = [];
   const drop = (t: AwardExtraction["tables"][number], line: string, reason: string): void => {
     dropped.push(line);
     if (t.within !== null) droppedAreas.push(`the table limited to ${extractedAreaLabel(t.within)} was dropped (${reason})`);
@@ -516,12 +523,15 @@ export function toAwardState(x: AwardExtraction, program: string, knownCarriers:
         return row;
       }),
     };
-    if (airports && airports.size > 0) dropped.push(...unknownAreaCodes(table, airports));
+    const unknown = airports && airports.size > 0 && table.within !== undefined ? unknownAreaCodes(extractedAreaCodes(x, mapName, table.within), airports) : [];
+    if (unknown.length > 0) unknownAreas.push(`the area of table ${tableLabel(table)} lists unknown code(s) ${unknown.join(", ")}`);
     tables.push(table);
   }
 
   // A dropped limited table would leave the trips inside its area to the general table: a wrong price.
   if (droppedAreas.length > 0) throw new Error(`${droppedAreas.join("; ")}; trips inside it would be priced from the general table`);
+  // An unknown code (UK for GB) leaves the real country's trips to the general table: a wrong price.
+  if (unknownAreas.length > 0) throw new Error(`${unknownAreas.join("; ")}; fix the chart's area before it can be priced`);
 
   const merged = mergeTables(tables, dropped);
   if (x.distance_unit === "km") convertKilometerBands(merged);

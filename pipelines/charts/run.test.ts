@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import type { Timeline } from "../../src/replay.js";
-import { awardChartState, chartWorld, timeline, writeData } from "../../src/test-fixtures.js";
+import { airport, awardChartState, chartWorld, timeline, writeData } from "../../src/test-fixtures.js";
 import { validateWrites } from "../partners/steps.js";
 import type { AskRequest, StructuredAsk } from "./ask.js";
 import { extraction } from "./fixtures.js";
@@ -653,4 +653,12 @@ test("a country run 2 adds to a zone that limits a table is kept and listed to c
   const { timeline: written, markdown } = await twoRuns(limitedToNorthAmerica(["CA"]), limitedToNorthAmerica(["US", "CA"]));
   assert.deepEqual(zonesOf(written)["north-america"].countries, ["CA", "US"]);
   assert.ok(markdown.includes(KEPT_US), markdown);
+});
+
+test("an unknown code in an area stops the run, naming the program", async () => {
+  const output = limitedToNorthAmerica(["US", "CA", "UK"]);
+  const airports = new Map([["JFK", airport("JFK", "US", "US-NY", 40.6398, -73.7789)]]);
+  await assert.rejects(buildChart({ program: "global/programs/aeroplan", programName: "Aeroplan", kind: "award-chart", pages, ask: askReturning(output), knownCarriers: new Set(), existing: null, skipped: [], today: "2026-12-08", airports }), {
+    message: "Aeroplan: the area of table partners one-way regular within zone north-america lists unknown code(s) CA, UK; fix the chart's area before it can be priced",
+  });
 });

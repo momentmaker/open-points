@@ -879,12 +879,28 @@ test("the award prompt never offers a from-one-place table as a within example",
   assert.doesNotMatch(AWARD_SYSTEM_PROMPT, /home airport/);
 });
 
-test("area codes the airports table lacks are reported", () => {
-  const airports = new Map(TEST_AIRPORTS.map((a) => [a.iata, a]));
-  const { state, dropped } = toAwardState(limited({ countries: ["US", "UK"], airports: ["ZZZ", "JFK"] }), "global/programs/xa-miles", KNOWN, airports);
-  assert.deepEqual(state.tables?.[1].within, { countries: ["UK", "US"], regions: [], airports: ["JFK", "ZZZ"] });
-  const label = "partners one-way regular within UK, US, JFK, ZZZ";
-  assert.deepEqual(dropped.filter((d) => d.includes("in the area of table")), [`UK in the area of table ${label} is unknown`, `ZZZ in the area of table ${label} is unknown`]);
+const TEST_AIRPORT_MAP = new Map([...TEST_AIRPORTS, airport("YYZ", "CA", "CA-ON", 43.6777, -79.6248)].map((a) => [a.iata, a]));
+const UNKNOWN_CODES = "; fix the chart's area before it can be priced";
+
+test("unknown codes in an area given as codes stop the run", () => {
+  assert.throws(() => toAwardState(limited({ countries: ["US", "UK"], airports: ["ZZZ", "JFK"] }), "global/programs/xa-miles", KNOWN, TEST_AIRPORT_MAP), {
+    message: `the area of table partners one-way regular within UK, US, JFK, ZZZ lists unknown code(s) UK, ZZZ${UNKNOWN_CODES}`,
+  });
+});
+
+test("unknown codes in a zone used as an area stop the run, before the airport tidy drops them", () => {
+  const x = limited({ zone: "North America" });
+  x.zones[0] = { ...x.zones[0], countries: ["US", "UK"], airports_include: ["ZZZ"] };
+  assert.throws(() => toAwardState(x, "global/programs/xa-miles", KNOWN, TEST_AIRPORT_MAP), {
+    message: `the area of table partners one-way regular within zone north-america lists unknown code(s) UK, ZZZ${UNKNOWN_CODES}`,
+  });
+});
+
+test("known codes in an area, and unknown codes in a zone no table is limited to, do not stop the run", () => {
+  assert.doesNotThrow(() => toAwardState(limited({ countries: ["US", "GB"], airports: ["JFK"] }), "global/programs/xa-miles", KNOWN, TEST_AIRPORT_MAP));
+  const x = limited({ zone: "North America" });
+  x.zones[1] = { ...x.zones[1], countries: ["JP", "UK"] };
+  assert.doesNotThrow(() => toAwardState(x, "global/programs/xa-miles", KNOWN, TEST_AIRPORT_MAP));
 });
 
 test("a points unit that also names a currency or unit is unclear", () => {
