@@ -512,7 +512,19 @@ test("a catch-all zone with members fails", () => {
 test("a catch-all zone excepting a code that is not an ISO country fails", () => {
   const state = awardChartState();
   (state.zones as any).elsewhere = catchAll(["UK"]);
-  assert.match(messagesFor(withChart(state)), /catch-all zone "elsewhere" excepts UK, which is not an ISO 3166-1 country code/);
+  assert.match(messagesFor(withChart(state)), /catch-all zone "elsewhere" excepts UK, which is not an ISO 3166-1 country code; if a named zone listed it, fix the code there, since the country meant falls to the catch-all/);
+});
+
+test("a named zone listing a code that is not an ISO country fails when its set has a catch-all", () => {
+  const state = awardChartState();
+  Object.assign(state.zones as any, { elsewhere: catchAll(), europe: { ...zoneOf(["ES", "UK"]), regions: ["XX-01"] } });
+  assert.match(messagesFor(withChart(state)), /zone "europe" lists UK, XX-01, which name no ISO 3166-1 country; the country meant would be priced from catch-all zone "elsewhere"/);
+});
+
+test("a named zone listing a code that is not an ISO country passes when its set has no catch-all", () => {
+  const state = awardChartState();
+  (state.zones as any).europe = zoneOf(["ES", "UK"]);
+  assert.equal(messagesFor(withChart(state)), "");
 });
 
 test("a table may be limited to the catch-all zone, which has members implicitly", () => {

@@ -147,7 +147,12 @@ function checkCatchAll(zones: Record<string, Zone>, owner: string, report: (mess
   for (const slug of rests) {
     const zone = zones[slug];
     const notIso = isRestZone(zone) ? zone.except.filter((code) => !isIsoCountry(code)) : [];
-    if (notIso.length > 0) report(`${owner}catch-all zone "${slug}" excepts ${notIso.join(", ")}, which ${notIso.length === 1 ? "is not an ISO 3166-1 country code" : "are not ISO 3166-1 country codes"}`);
+    if (notIso.length > 0) report(`${owner}catch-all zone "${slug}" excepts ${notIso.join(", ")}, which ${notIso.length === 1 ? "is not an ISO 3166-1 country code" : "are not ISO 3166-1 country codes"}; if a named zone listed it, fix the code there, since the country meant falls to the catch-all`);
+  }
+  if (rests.length === 0) return;
+  for (const [slug, zone] of Object.entries(namedZones(zones))) {
+    const notIso = [...zone.countries.filter((code) => !isIsoCountry(code)), ...zone.regions.filter((code) => !isIsoCountry(code.split("-")[0]))];
+    if (notIso.length > 0) report(`${owner}zone "${slug}" lists ${notIso.join(", ")}, which name no ISO 3166-1 country; the country meant would be priced from catch-all zone "${rests[0]}"`);
   }
 }
 

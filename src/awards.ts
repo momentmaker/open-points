@@ -1,6 +1,6 @@
 import { stateOf, type Dataset, type Entity } from "./dataset.js";
 import { isValidFullDate, toWindow } from "./dates.js";
-import { airportIndex, distanceMiles, zonesOf, type Airport, type Zone } from "./geo.js";
+import { airportIndex, distanceMiles, isRestZone, zonesOf, type Airport, type Zone } from "./geo.js";
 import { isVerifiedAsOf, type Source, type Timeline } from "./replay.js";
 import { canBook } from "./routes.js";
 
@@ -180,29 +180,31 @@ function priceTable(state: AwardChartState, table: Table, legs: (readonly [Airpo
 
 const inArea = (airport: Airport, area: Area): boolean => area.airports.includes(airport.iata) || area.regions.includes(airport.region) || area.countries.includes(airport.country);
 
-// A within table applies only when every airport of the itinerary is inside its area.
-// null means the table names a zone its zone set lacks, so whether it applies is unknown.
-function areaTest(state: AwardChartState, table: Table): ((airports: Airport[]) => boolean) | null {
+// A within table applies only when every airport of the itinerary is inside its area: true or false
+// when that is known, a reason when it is not.
+function areaHolds(state: AwardChartState, table: Table, airports: Airport[]): boolean | string {
   const within = table.within;
-  if (within === undefined) return () => true;
-  if (within === SAME_COUNTRY) return (airports) => airports.every((a) => a.country === airports[0].country);
-  if (typeof within !== "string") return (airports) => airports.every((a) => inArea(a, within));
+  if (within === undefined) return true;
+  if (within === SAME_COUNTRY) return airports.every((a) => a.country === airports[0].country);
+  if (typeof within !== "string") return airports.every((a) => inArea(a, within));
   const zones = table.zones ?? state.zones;
-  return zones && Object.hasOwn(zones, within) ? (airports) => airports.every((a) => zonesOf(a, zones).includes(within)) : null;
+  if (!zones || !Object.hasOwn(zones, within)) return `a table is limited to zone "${within}", which its zones lack`;
+  const zone = zones[within];
+  const placed = airports.map((a) => zonesOf(a, zones));
+  // An except country is one the pipeline could not place in a named zone, so its airports may belong inside the catch-all.
+  const excepted = (a: Airport, i: number): boolean => isRestZone(zone) && placed[i].length === 0 && zone.except.includes(a.country);
+  if (airports.some((a, i) => !placed[i].includes(within) && !excepted(a, i))) return false;
+  const unsure = airports.find(excepted);
+  return unsure === undefined ? true : `${unsure.iata} is in a country the catch-all zone "${within}" excepts, so whether its table applies is unknown`;
 }
 
-const withinHolds = (state: AwardChartState, table: Table, stops: Airport[]): boolean | null => {
-  const inside = areaTest(state, table);
-  return inside === null ? null : inside(stops);
-};
-
-// A per-flight limited table that holds for some legs but not the whole trip would price those legs
-// itself, so pricing the whole trip from the general table would be wrong.
-function partlyInside(state: AwardChartState, table: Table, stops: Airport[]): boolean {
-  const inside = areaTest(state, table);
-  if (inside === null || table.within === undefined || (table.distance_basis ?? state.distance_basis) !== "segment") return false;
-  const legInside = stops.slice(1).some((to, i) => inside([stops[i], to]));
-  return legInside && !inside(stops);
+// A per-flight limited table that holds, or may hold, for some legs but not the whole trip would price
+// those legs itself, so pricing the whole trip from the general table would be wrong.
+function partlyInside(state: AwardChartState, table: Table, stops: Airport[]): string | null {
+  if (table.within === undefined || (table.distance_basis ?? state.distance_basis) !== "segment" || areaHolds(state, table, stops) !== false) return null;
+  const legs = stops.slice(1).map((to, i) => areaHolds(state, table, [stops[i], to]));
+  if (legs.includes(true)) return `part of this trip is inside ${areaName(table.within)}, whose table this chart prices per flight; price it leg by leg`;
+  return legs.find((leg): leg is string => typeof leg === "string") ?? null;
 }
 
 const areaName = (within: string | Area): string => (within === SAME_COUNTRY ? "one country" : typeof within === "string" ? within : [...within.countries, ...within.regions, ...within.airports].join(", "));
@@ -213,11 +215,11 @@ const areaName = (within: string | Area): string => (within === SAME_COUNTRY ? "
 function matchingTables(state: AwardChartState, carrier: string, own: boolean, stops: Airport[]): Table[] | string {
   const isListed = (t: Table): boolean => typeof t.carriers === "object" && t.carriers.carriers.includes(carrier);
   const candidates = (state.tables ?? []).filter((t) => isListed(t) || t.carriers === "all" || t.carriers === (own ? "own" : "partners"));
-  const unresolved = candidates.find((t) => withinHolds(state, t, stops) === null);
-  if (unresolved) return `a table is limited to zone "${unresolved.within}", which its zones lack`;
-  const partly = candidates.find((t) => partlyInside(state, t, stops));
-  if (partly?.within !== undefined) return `part of this trip is inside ${areaName(partly.within)}, whose table this chart prices per flight; price it leg by leg`;
-  const applying = candidates.filter((t) => withinHolds(state, t, stops));
+  const unresolved = candidates.map((t) => areaHolds(state, t, stops)).find((holds) => typeof holds === "string");
+  if (unresolved !== undefined) return unresolved;
+  const partly = candidates.map((t) => partlyInside(state, t, stops)).find((reason) => reason !== null);
+  if (partly !== undefined) return partly;
+  const applying = candidates.filter((t) => areaHolds(state, t, stops) === true);
   const group = (listed: boolean, limited: boolean) => applying.filter((t) => isListed(t) === listed && (t.within !== undefined) === limited);
   const [listedLimited, listed, generalLimited, general] = [group(true, true), group(true, false), group(false, true), group(false, false)];
   if (listedLimited.length > 0) return listedLimited;

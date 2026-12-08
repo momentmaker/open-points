@@ -1025,10 +1025,42 @@ test("a named zone dropped from a set with a catch-all drops the catch-all and i
   assert.deepEqual(createSchemaValidator().validateState("award-chart", state), []);
 });
 
+test("a named-zone member that matches no airport drops the set's catch-all, so the country meant is unknown, not priced as everywhere else", () => {
+  const airports = new Map([...TEST_AIRPORTS].map((a) => [a.iata, a]));
+  const cases: [Partial<ReturnType<typeof extraction>["zones"][number]>, string][] = [
+    [{ countries: ["JP", "UK"] }, "zone asia-1 lists UK, which matches no airport"],
+    [{ countries: ["JP"], regions: ["UK-ENG"] }, "zone asia-1 lists UK-ENG, which matches no airport"],
+    [{ countries: ["JP"], airports_include: ["LHR", "QQQ"] }, "zone asia-1 lists QQQ, which matches no airport"],
+  ];
+  for (const [member, line] of cases) {
+    const x = catchAllChart({});
+    x.zones[1] = { ...x.zones[1], ...member };
+    const { state, dropped } = toAwardState(x, "global/programs/aeroplan", KNOWN, airports);
+    assert.equal(state.zones?.["other-destinations"], undefined, line);
+    assert.ok(dropped.includes(`${line}, so the catch-all zone other-destinations was dropped; trips there are unknown`), dropped.join("\n"));
+  }
+});
+
 test("a table limited to a catch-all dropped with a named zone stops the conversion", () => {
   const x = withRepeatedSlug();
   x.tables.push({ ...x.tables[0], carriers: "all", within: { zone: "Other Destinations", countries: [], regions: [], airports: [] }, rows: [{ ...x.tables[0].rows[0], from: "Other Destinations", to: "Other Destinations" }] });
   assert.throws(() => toAwardState(x, "global/programs/aeroplan", KNOWN), /the table limited to zone Other Destinations was dropped/);
+});
+
+test("a dropped tier table stops the run while another tier of the same trips remains", () => {
+  const noRows = tiered();
+  noRows.tables[1].rows = [];
+  assert.throws(() => toAwardState(noRows, "global/programs/xa-miles", KNOWN), { message: "the Award Ticket tier table for partners one-way regular was dropped (it has no rows) while another tier of the same trips remains; a quote would leave that tier's price out" });
+  const onlyCatchAll = withRepeatedSlug();
+  const [saver] = onlyCatchAll.tables;
+  onlyCatchAll.tables = [{ ...saver, tier_name: "Saver", tier_rank: 1 }, { ...saver, tier_name: "Standard", tier_rank: 2, rows: [saver.rows[1]] }];
+  assert.throws(() => toAwardState(onlyCatchAll, "global/programs/xa-miles", KNOWN), /^Error: the Standard tier table for partners one-way regular was dropped \(every row names a dropped catch-all zone\) while another tier/);
+});
+
+test("tier tables dropped together leave no tier behind, so the run goes on", () => {
+  const x = tiered();
+  x.tables.push({ ...x.tables[0], trip: "round-trip", rows: [] }, { ...x.tables[1], trip: "round-trip", rows: [] });
+  assert.equal(toAwardState(x, "global/programs/xa-miles", KNOWN).state.tables?.length, 2);
 });
 
 const sameCountry = (over: Record<string, unknown> = {}) => {

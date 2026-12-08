@@ -357,17 +357,32 @@ function catchAllZone(z: ExtractedZone, key: string, map: string | null, dropped
   return { rest: true, except: upperSorted(z.except ?? []) };
 }
 
-// Catch-all zones removed because a named zone of their set was dropped, by zone map (null for the chart's zones).
+// Catch-all zones removed because a named zone of their set was dropped or lost members, by zone map (null for the chart's zones).
 type LostCatchAlls = Map<string | null, Set<string>>;
 
-// A dropped named zone's airports would fall to the catch-all at a guessed price, so the catch-all goes too.
-function dropCatchAllsBesideDroppedZones(zoneMap: Map<string, Zone>, droppedNamed: string[], map: string | null, lost: LostCatchAlls, dropped: string[]): void {
-  if (droppedNamed.length === 0) return;
+// A code no airport resolves to (UK for GB) leaves the country meant in no named zone.
+function membersMatchingNoAirport(zone: ListedZone, airports: Map<string, Airport> | undefined): string[] {
+  const knownAirports = airports !== undefined && airports.size > 0;
+  return [
+    ...zone.countries.filter((code) => !isIsoCountry(code)),
+    ...zone.regions.filter((code) => !isIsoCountry(code.split("-")[0])),
+    ...(knownAirports ? zone.airports_include.filter((code) => !airports.has(code)) : []),
+  ];
+}
+
+// A named zone that lost airports would send them to the catch-all at a guessed price, so the catch-all goes too.
+function dropCatchAllsBesideLostMembers(zoneMap: Map<string, Zone>, droppedNamed: string[], map: string | null, airports: Map<string, Airport> | undefined, lost: LostCatchAlls, dropped: string[]): void {
+  const causes = droppedNamed.length > 0 ? [`zone ${droppedNamed.join(", ")}${inZoneMap(map)} was dropped`] : [];
+  for (const [key, zone] of zoneMap) {
+    const unmatched = isRestZone(zone) ? [] : membersMatchingNoAirport(zone, airports);
+    if (unmatched.length > 0) causes.push(`zone ${key}${inZoneMap(map)} lists ${unmatched.join(", ")}, which ${unmatched.length === 1 ? "matches" : "match"} no airport`);
+  }
+  if (causes.length === 0) return;
   for (const [key, zone] of zoneMap) {
     if (!isRestZone(zone)) continue;
     zoneMap.delete(key);
     lost.set(map, new Set([...(lost.get(map) ?? []), key]));
-    dropped.push(`zone ${droppedNamed.join(", ")}${inZoneMap(map)} was dropped, so the catch-all zone ${key} was dropped; trips there are unknown`);
+    dropped.push(`${causes.join("; ")}, so the catch-all zone ${key} was dropped; trips there are unknown`);
   }
 }
 
@@ -385,7 +400,7 @@ function buildZoneSet(extracted: ExtractedZone[], map: string | null, airports: 
       zoneMap.set(key, { countries: upperSorted(z.countries), regions: upperSorted(z.regions), regions_exclude: upperSorted(z.regions_exclude), airports_include: upperSorted(z.airports_include), airports_exclude: upperSorted(z.airports_exclude) });
     }
   }
-  dropCatchAllsBesideDroppedZones(zoneMap, droppedNamed, map, lost, dropped);
+  dropCatchAllsBesideLostMembers(zoneMap, droppedNamed, map, airports, lost, dropped);
   carveOutOwnZones(zoneMap, map, airports, carved);
   if (airports && airports.size > 0) {
     for (const [key, zone] of zoneMap) if (!isRestZone(zone)) zone.airports_include = tidyAirportsInclude(key, map, zone, airports, dropped);
@@ -508,9 +523,15 @@ export function toAwardState(x: AwardExtraction, program: string, knownCarriers:
   const checkedNulls = new Map<Row, Set<string>>();
   const droppedAreas: string[] = [];
   const unknownAreas: string[] = [];
+  const tripsGroup = (t: AwardExtraction["tables"][number]): string =>
+    JSON.stringify([t.carriers, t.carriers === "listed" ? upperSorted(t.carrier_codes) : [], t.trip, t.season === null ? null : slugify(t.season), t.distance_basis ?? chartBasis, t.within === null ? null : extractedAreaLabel(t.within)]);
+  const keptGroups = new Set<string>();
+  const droppedTiers: { group: string; line: string }[] = [];
   const drop = (t: AwardExtraction["tables"][number], line: string, reason: string): void => {
     dropped.push(line);
     if (t.within !== null) droppedAreas.push(`the table limited to ${extractedAreaLabel(t.within)} was dropped (${reason})`);
+    const { tier } = tableTier(t);
+    if (tier) droppedTiers.push({ group: tripsGroup(t), line: `the ${tier.name} tier table for ${t.carriers} ${t.trip} ${t.season === null ? "regular" : slugify(t.season)} was dropped (${reason})` });
   };
   for (const [tableIndex, t] of (isChart ? x.tables : []).entries()) {
     if (t.rows.length === 0) {
@@ -578,12 +599,16 @@ export function toAwardState(x: AwardExtraction, program: string, knownCarriers:
     const unknown = airports && airports.size > 0 && table.within !== undefined ? unknownAreaCodes(extractedAreaCodes(x, mapName, table.within), airports) : [];
     if (unknown.length > 0) unknownAreas.push(`the area of table ${tableLabel(table)} lists unknown code(s) ${unknown.join(", ")}`);
     tables.push(table);
+    keptGroups.add(tripsGroup(t));
   }
 
   // A dropped limited table would leave the trips inside its area to the general table: a wrong price.
   if (droppedAreas.length > 0) throw new Error(`${droppedAreas.join("; ")}; trips inside it would be priced from the general table`);
   // An unknown code (UK for GB) leaves the real country's trips to the general table: a wrong price.
   if (unknownAreas.length > 0) throw new Error(`${unknownAreas.join("; ")}; fix the chart's area before it can be priced`);
+  // A dropped tier beside a kept one would price the trip from the kept tiers alone: the partial range spec A forbids.
+  const lostTiers = droppedTiers.filter((d) => keptGroups.has(d.group)).map((d) => d.line);
+  if (lostTiers.length > 0) throw new Error(`${lostTiers.join("; ")} while another tier of the same trips remains; a quote would leave that tier's price out`);
 
   const merged = mergeTables(tables, dropped);
   if (x.distance_unit === "km") convertKilometerBands(merged);

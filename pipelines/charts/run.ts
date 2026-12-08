@@ -1,5 +1,6 @@
 import { SAME_COUNTRY, type AwardChartState, type Table } from "../../src/awards.js";
 import { hasNoMembers, isRestZone, zoneSets, type Airport, type ListedZone, type Zone, type ZoneSet } from "../../src/geo.js";
+import { canonicalize } from "../../src/canonical.js";
 import { isValidFullDate } from "../../src/dates.js";
 import { replay, type Timeline } from "../../src/replay.js";
 import type { StructuredAsk } from "./ask.js";
@@ -50,11 +51,13 @@ const withoutZones = (zones: Record<string, Zone>, slugs: string[]): Record<stri
 
 // An empty named zone means the catch-all would take airports that zone should hold, at a guessed
 // price, so the catch-all goes and trips there are unknown. A limited table can't be dropped safely
-// (its area's trips would fall to the general table), so losing one stops the run.
+// (its area's trips would fall to the general table), nor can one tier of several (the kept tiers
+// would price its trips alone), so losing one stops the run.
 function dropCatchAllBesideEmptyZone(state: AwardChartState, programName: string): { state: AwardChartState; notices: string[] } {
   const tables = structuredClone(state.tables ?? []);
   let zones = state.zones;
   const notices: string[] = [];
+  const emptiedBy = new Map<number, string>();
   for (const set of zoneSetsOf(state)) {
     const slugs = Object.keys(set.zones);
     const catchAlls = slugs.filter((slug) => isRestZone(set.zones[slug]));
@@ -70,12 +73,21 @@ function dropCatchAllBesideEmptyZone(state: AwardChartState, programName: string
     for (const t of set.tables) {
       if (set.owner === "tables") tables[t].zones = kept;
       tables[t].rows = tables[t].rows.filter((r) => !catchAlls.includes(r.from ?? "") && !catchAlls.includes(r.to ?? ""));
-      if (tables[t].rows.length === 0 && tables[t].within !== undefined) {
+      if (tables[t].rows.length > 0) continue;
+      if (tables[t].within !== undefined) {
         throw new Error(`${programName}: zone ${empty[0]} has no members, so the catch-all zone ${catchAlls.join(", ")} was dropped, and table ${tableLabel(tables[t])} priced only trips there; fix the chart's zones`);
       }
+      emptiedBy.set(t, `zone ${empty[0]} has no members, so the catch-all zone ${catchAlls.join(", ")} was dropped`);
     }
   }
   if (notices.length === 0) return { state, notices };
+  const tripsGroup = (t: Table): string => JSON.stringify(canonicalize([t.carriers, t.trip, t.season, t.distance_basis ?? state.distance_basis, t.within ?? null]));
+  const keptGroups = new Set(tables.filter((t) => t.rows.length > 0).map(tripsGroup));
+  const lostTier = [...emptiedBy].find(([t]) => tables[t].tier !== undefined && keptGroups.has(tripsGroup(tables[t])));
+  if (lostTier !== undefined) {
+    const [t, cause] = lostTier;
+    throw new Error(`${programName}: ${cause}, and table ${tableLabel(tables[t])} priced only trips there while another tier of the same trips remains; fix the chart's zones`);
+  }
   return { state: { ...state, zones, tables: state.tables === null ? null : tables.filter((t) => t.rows.length > 0) }, notices };
 }
 
@@ -173,7 +185,7 @@ export async function buildChart(input: {
       const priced2 = checkAwardPrices(raw2, texts);
       const zoned2 = checkZones(priced2.extraction, texts);
       const { aligned, notices: alignNotices } = alignZones(firstZoned.extraction, zoned2.extraction);
-      const union = unionZones(firstZoned.extraction, aligned, new Set(Object.keys(input.curatedZones ?? {})));
+      const union = unionZones(firstZoned.extraction, aligned, new Set(Object.keys(input.curatedZones ?? {})), input.airports);
       const rechecked = checkZones(union.extraction, texts);
       zoned = { ...rechecked, removed: [...firstZoned.removed, ...rechecked.removed] };
       const state2 = convert(aligned, priced2.unfound).state;

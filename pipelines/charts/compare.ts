@@ -1,4 +1,5 @@
 import type { AwardChartState, HotelChartState, Row, Table } from "../../src/awards.js";
+import type { Airport } from "../../src/geo.js";
 import { areaLabel, canonicalAwardState, canonicalHotelState, extractedZoneSets, inZoneMap, isSameCountry, slugify, upperSorted, type AwardExtraction, type ExtractedZoneSet } from "./extract.js";
 
 const MAX_LISTED = 10;
@@ -178,7 +179,21 @@ function unionExcept(zone: ExtractedZone, theirs: ExtractedZone, label: string):
   return fresh.length > 0 ? [`Zone ${label}: run 2 added except ${fresh.join(", ")}`] : [];
 }
 
-export function unionZones(first: AwardExtraction, second: AwardExtraction, replaced: Set<string> = new Set()): { extraction: AwardExtraction; notices: string[] } {
+const countriesOf = (zone: ExtractedZone, airports: Map<string, Airport> | undefined): string[] =>
+  upperSorted([...zone.countries, ...zone.regions.map((code) => code.trim().split("-")[0]), ...zone.airports_include.flatMap((code) => airports?.get(code.trim().toUpperCase())?.country ?? [])]);
+
+// A zone only run 2 found is not added, so its airports would fall to run 1's catch-all at a guessed
+// price; the countries no run 1 named zone lists are excepted instead, so trips there are unknown.
+function exceptZoneOnlyInRun2(zones: ExtractedZone[], key: string, theirs: ExtractedZone, where: string, airports: Map<string, Airport> | undefined): string {
+  const catchAlls = zones.filter((z) => z.rest);
+  const held = new Set(zones.filter((z) => !z.rest).flatMap((z) => z.countries.map((code) => code.trim().toUpperCase())));
+  const excepted = theirs.rest || catchAlls.length === 0 ? [] : countriesOf(theirs, airports).filter((code) => !held.has(code));
+  for (const catchAll of catchAlls) catchAll.except = upperSorted([...(catchAll.except ?? []), ...excepted]);
+  const because = excepted.length > 0 ? `, so the catch-all zone ${catchAlls.map((z) => slugify(z.slug)).join(", ")} excepts ${excepted.join(", ")} and trips there are unknown` : "";
+  return `run 2 also found zone ${key}${where}; not added${because}`;
+}
+
+export function unionZones(first: AwardExtraction, second: AwardExtraction, replaced: Set<string> = new Set(), airports?: Map<string, Airport>): { extraction: AwardExtraction; notices: string[] } {
   const extraction = structuredClone(first);
   const notices: string[] = [];
   const sets = extractedZoneSets(extraction);
@@ -209,7 +224,7 @@ export function unionZones(first: AwardExtraction, second: AwardExtraction, repl
       }
       if (added.length > 0 && !curatedHere(key, set)) notices.push(`Zone ${key}${where}: run 2 added ${added.join("; ")}`);
     }
-    notices.push(...[...secondBySlug.keys()].filter((key) => !seen.has(key)).map((key) => `run 2 also found zone ${key}${where}; not added`));
+    notices.push(...[...secondBySlug].filter(([key]) => !seen.has(key)).map(([key, theirs]) => exceptZoneOnlyInRun2(set.zones, key, theirs, where, airports)));
   }
   const firstMaps = new Set(extraction.zone_maps.map((m) => slugify(m.name)));
   notices.push(...[...new Set(second.zone_maps.map((m) => slugify(m.name)))].filter((name) => !firstMaps.has(name)).map((name) => `run 2 also found zone map ${name}; not added`));

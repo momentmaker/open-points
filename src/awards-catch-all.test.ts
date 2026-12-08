@@ -20,12 +20,12 @@ function cathayStyle(except: string[] = [], extraTables: unknown[] = []) {
   });
 }
 
-const quoteFor = (state: Record<string, unknown>, from: string, to: string): AwardQuote => {
+const quoteFor = (state: Record<string, unknown>, from: string, to: string, via?: string[]): AwardQuote => {
   const dataset = datasetWith((w) => {
     w["global/geo/airports"] = airportsFile(AIRPORTS);
     setChart(w, state);
   });
-  const request: AwardRequest = { program: XA, from, to, cabin: "economy", carrier: carrier("xb") };
+  const request: AwardRequest = { program: XA, from, to, ...(via ? { via } : {}), cabin: "economy", carrier: carrier("xb") };
   return awardPrice(dataset, request, { asOf });
 };
 
@@ -52,4 +52,32 @@ test("a table limited to the catch-all zone holds only for trips no named zone t
   const limited = { carriers: "partners", trip: "one-way", season: null, within: "type-1", rows: [row("type-1", "type-1", 7500)] };
   assert.equal(priced(quoteFor(cathayStyle([], [limited]), "HKG", "SIN")).points, 7500);
   assert.equal(priced(quoteFor(cathayStyle([], [limited]), "NRT", "HKG")).points, 20000);
+});
+
+// The general table prices by distance alone, so it would price any trip the limited table lets go.
+function limitedToCatchAll(except: string[], distanceBasis: "trip" | "segment" = "trip") {
+  return awardChartState({
+    distance_basis: distanceBasis,
+    zones: cathayStyle(except).zones,
+    tables: [
+      { carriers: "partners", trip: "one-way", season: null, rows: [{ from: null, to: null, symmetric: true, distance: { min: 0, max: null }, prices: prices(25000) }] },
+      { carriers: "partners", trip: "one-way", season: null, within: "type-1", rows: [row("type-1", "type-1", 7500)] },
+    ],
+  });
+}
+
+test("a trip to a country the limiting catch-all excepts is unknown, never priced from the general table", () => {
+  assert.equal(priced(quoteFor(limitedToCatchAll([]), "HKG", "SIN")).points, 7500);
+  assert.deepEqual(quoteFor(limitedToCatchAll(["SG"]), "HKG", "SIN"), { status: "unknown", program: XA, reason: "no-row", detail: 'SIN is in a country the catch-all zone "type-1" excepts, so whether its table applies is unknown in global/award-charts/xa-miles' });
+});
+
+test("a trip with an airport outside the limiting catch-all still takes the general table when another airport is excepted", () => {
+  assert.equal(priced(quoteFor(limitedToCatchAll(["SG"]), "NRT", "SIN")).points, 25000);
+});
+
+test("a per-flight trip with one leg maybe inside the limiting catch-all is unknown", () => {
+  const quote = quoteFor(limitedToCatchAll(["SG"], "segment"), "HKG", "NRT");
+  assert.equal(priced(quote).points, 25000);
+  const viaSingapore = quoteFor(limitedToCatchAll(["SG"], "segment"), "HKG", "NRT", ["SIN"]);
+  assert.match(viaSingapore.status === "unknown" ? viaSingapore.detail : JSON.stringify(viaSingapore), /^SIN is in a country the catch-all zone "type-1" excepts/);
 });
