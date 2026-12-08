@@ -43,6 +43,14 @@ function staleSeasonNotices(state: AwardChartState, today: string): string[] {
   });
 }
 
+function wrappingSeasonNotices(state: AwardChartState): string[] {
+  return Object.entries(state.seasons ?? {}).flatMap(([key, ranges]) =>
+    ranges.filter((r) => "recurring" in r && r.end < r.start).map((r) => `Season ${key} wraps the year (${r.start} to ${r.end}); confirm the page means that, not a swapped range`),
+  );
+}
+
+const usesKilometers = (x: AwardExtraction): boolean => x.distance_unit === "km" && x.tables.some((t) => t.rows.some((r) => r.distance_min !== null || r.distance_max !== null));
+
 function applyCuratedZones(zones: NonNullable<AwardChartState["zones"]> | null, curated: Record<string, CuratedZone>, airports?: Map<string, Airport>): { zones: NonNullable<AwardChartState["zones"]> | null; notices: string[] } {
   const result = zones === null ? null : { ...zones };
   const notices: string[] = [];
@@ -110,7 +118,7 @@ export async function buildChart(input: {
     const { dropped } = converted;
     const curated = applyCuratedZones(converted.state.zones, input.curatedZones ?? {}, input.airports);
     const state = { ...converted.state, zones: curated.zones };
-    runNotices = [...runNotices, ...curated.notices, ...emptyZoneNotices(state as AwardChartState), ...staleSeasonNotices(state as AwardChartState, input.today)];
+    runNotices = [...runNotices, ...curated.notices, ...emptyZoneNotices(state as AwardChartState), ...staleSeasonNotices(state as AwardChartState, input.today), ...wrappingSeasonNotices(state as AwardChartState), ...(usesKilometers(zoned.extraction) ? ["Distance bands converted from kilometers to miles"] : [])];
     if (state.pricing === "chart" && (state.tables ?? []).length === 0) throw new Error(`${input.programName}: no usable prices found on the pages`);
     const used = [...zoned.extraction.tables.flatMap((t) => t.rows.map((r) => r.page)), ...zoned.extraction.quotes.map((q) => q.page)];
     const sources = chartSources(used, zoned.extraction.quotes, input.pages, input.today);

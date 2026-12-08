@@ -8,6 +8,7 @@ export function extraction(over: Partial<AwardExtraction> = {}): AwardExtraction
     unit_kind: "points",
     unit_currency: null,
     unit_name: null,
+    distance_unit: "mi",
     one_way: "allowed",
     distance_basis: "trip",
     zones: [

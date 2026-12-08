@@ -436,3 +436,30 @@ test("a zone both runs name but fill with different members is flagged", async (
   const { markdown } = await zonesRun([["southeast-asia", ["TH"]]], [["southeast-asia", ["MY"]]]);
   assert.match(markdown, /- run 1 and run 2 both name zone southeast-asia but list different members; check it\n/);
 });
+
+test("kilometer bands add a conversion line to Check these", async () => {
+  const x = extraction({ distance_unit: "km" });
+  x.tables[0].rows = [{ ...x.tables[0].rows[0], distance_min: 0, distance_max: 800 }];
+  const { markdown } = await awardRun(x);
+  assert.match(markdown, /- Distance bands converted from kilometers to miles\n/);
+});
+
+test("mile bands add no conversion line", async () => {
+  const { markdown } = await awardRun(extraction());
+  assert.doesNotMatch(markdown, /converted from kilometers/);
+});
+
+const recurringRun = (start: string, end: string) => {
+  const base = extraction();
+  return awardRun(extraction({ seasons: [{ slug: "Peak", start, end, recurring: true }], tables: [{ ...base.tables[0], season: "Peak" }] }));
+};
+
+test("a recurring season that wraps the year is listed to confirm", async () => {
+  const { markdown } = await recurringRun("12-15", "01-05");
+  assert.match(markdown, /- Season peak wraps the year \(12-15 to 01-05\); confirm the page means that, not a swapped range\n/);
+});
+
+test("a recurring season inside one year is not flagged as wrapping", async () => {
+  const { markdown } = await recurringRun("01-10", "03-14");
+  assert.doesNotMatch(markdown, /wraps the year/);
+});

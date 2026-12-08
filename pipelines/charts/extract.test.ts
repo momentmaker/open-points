@@ -445,3 +445,61 @@ test("carves are returned as confirm-this notices, not routine dropped lines", (
   ]);
   assert.deepEqual(dropped.filter((d) => d.startsWith("carved")), []);
 });
+
+const kmBands = (bands: [number | null, number | null][], over: Partial<ReturnType<typeof extraction>> = {}) => {
+  const x = extraction({ distance_unit: "km", ...over });
+  x.tables[0].rows = bands.map(([distance_min, distance_max]) => ({ ...x.tables[0].rows[0], distance_min, distance_max }));
+  return x;
+};
+
+test("kilometer bands convert to contiguous mile bands, edges rounded outward", () => {
+  const { state } = toAwardState(kmBands([[0, 800], [800, 1600]]), "global/programs/aeroplan", KNOWN);
+  assert.deepEqual(state.tables?.[0].rows.map((r) => r.distance), [{ min: 0, max: 498 }, { min: 498, max: 995 }]);
+});
+
+test("a band printed as 0-800 then 801-1,600 km still leaves no mile between bands", () => {
+  const { state } = toAwardState(kmBands([[0, 801], [801, 1601], [1601, null]]), "global/programs/aeroplan", KNOWN);
+  const bands = state.tables?.[0].rows.map((r) => r.distance) ?? [];
+  assert.deepEqual(bands, [{ min: 0, max: 498 }, { min: 498, max: 995 }, { min: 995, max: null }]);
+});
+
+test("no integer mile from 0 to 2000 is unmatched or doubly matched across converted kilometer bands", () => {
+  const edges = [0, 300, 800, 1200, 1600, 2400, 3200];
+  const bands: [number | null, number | null][] = edges.map((e, i) => [e, edges[i + 1] ?? null]);
+  const { state } = toAwardState(kmBands(bands), "global/programs/aeroplan", KNOWN);
+  const converted = (state.tables?.[0].rows ?? []).map((r) => r.distance!);
+  for (let miles = 0; miles <= 2000; miles++) {
+    const matches = converted.filter((b) => miles >= b.min && (b.max === null || miles < b.max));
+    assert.equal(matches.length, 1, `${miles} miles matched ${matches.length} bands`);
+  }
+});
+
+test("a very narrow kilometer band keeps a positive width", () => {
+  const { state } = toAwardState(kmBands([[0, 800], [800, 801], [801, null]]), "global/programs/aeroplan", KNOWN);
+  for (const row of state.tables?.[0].rows ?? []) assert.ok(row.distance!.max === null || row.distance!.max > row.distance!.min);
+});
+
+test("bands of different zone pairs are converted separately", () => {
+  const x = kmBands([[0, 800]]);
+  x.tables[0].rows.push({ ...x.tables[0].rows[0], from: "Asia 1", to: "Asia 1", distance_min: 800, distance_max: 1600 });
+  const { state } = toAwardState(x, "global/programs/aeroplan", KNOWN);
+  assert.deepEqual(state.tables?.[0].rows.map((r) => r.distance), [{ min: 497, max: 995 }, { min: 0, max: 498 }]);
+});
+
+test("mile bands are unchanged", () => {
+  const x = kmBands([[0, 800], [800, 1600]], { distance_unit: "mi" });
+  const { state } = toAwardState(x, "global/programs/aeroplan", KNOWN);
+  assert.deepEqual(state.tables?.[0].rows.map((r) => r.distance), [{ min: 0, max: 800 }, { min: 800, max: 1600 }]);
+});
+
+test("the prompt names the unit the bands are printed in", () => {
+  assert.ok(AWARD_SYSTEM_PROMPT.includes("distance_unit is the unit the chart prints its distance bands in."));
+});
+
+test("recurring ranges that end on Dec 31 absorb overlapping later ranges", () => {
+  const x = extraction({ seasons: [
+    { slug: "Peak", start: "12-01", end: "12-31", recurring: true },
+    { slug: "Peak", start: "12-10", end: "12-20", recurring: true },
+  ], tables: [{ ...extraction().tables[0], season: "Peak" }] });
+  assert.deepEqual(toAwardState(x, "global/programs/aeroplan", KNOWN).state.seasons, { peak: [{ start: "12-01", end: "12-31", recurring: true }] });
+});

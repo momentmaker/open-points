@@ -23,6 +23,7 @@ export const awardExtractionSchema = z.object({
   unit_kind: z.enum(["points", "currency", "named"]).describe('The unit the prices are quoted in: points or miles are "points"; a cash currency is "currency"; a program\'s own currency is "named"'),
   unit_currency: z.string().nullable().describe("ISO 4217 code when unit_kind is currency"),
   unit_name: z.string().nullable().describe("The unit's name when unit_kind is named, such as Airpoints Dollars"),
+  distance_unit: z.enum(["mi", "km"]).describe("The unit the chart prints its distance bands in"),
   one_way: z.enum(["allowed", "half-round-trip", "not-allowed"]).nullable(),
   distance_basis: z.enum(["trip", "segment"]).nullable(),
   zones: z.array(
@@ -104,6 +105,7 @@ unit_kind: the unit the prices are quoted in: points or miles are "points"; a ca
 zones: one per zone the chart names. slug is the zone's own name; when the chart numbers its zones, slug is the number, as in zone-1 for "Japan (Zone 1)". countries are the ISO 3166-1 alpha-2 codes of the countries a page names in that zone; list only countries a page names. When a zone is defined by cities or airports rather than countries, list their IATA airport codes in airports_include (use every airport in the city's IATA metropolitan area, e.g. Tokyo (TYO) is HND and NRT, London (LON) is LHR, LGW, STN, LTN, LCY and SEN). When a zone is named for a country or part of one, such as South Korea or Hawaii, list that country or region code too. Use regions (ISO 3166-2: Hawaii is US-HI, Alaska US-AK, the Canary Islands ES-CN) and the exclude lists only when a page splits a country. If the chart prices by distance alone, return no zones and leave every row's from and to null. A table that prices by distance regardless of zones (common for partner awards) leaves from and to null on every row, even when the chart also has zones. When a chart splits one country into several zones (for example US West Coast and US East), list each zone's ISO 3166-2 regions or its airports, never the whole country in more than one zone.
 tables: one per combination of carriers, trip unit and season the chart distinguishes. carriers is "own" for the program's own airline, "partners" for partner airlines, "all" when one table covers both, and "listed" with carrier_codes when a table covers named airlines only. trip is the unit the prices are quoted in. season is null unless prices are seasonal; season names must match the seasons list. When the pages give separate season calendars for different routes, list every calendar's date ranges under the season names they share. If a page gives season dates without a year, give them as MM-DD with recurring true.
 rows: from and to are zone slugs. symmetric is true unless the chart prices the reverse direction differently. distance_min and distance_max are the row's band in miles (distance_max null for "and over"). distance_max is the first mileage NOT in the band: a band printed 0–4,000 followed by 4,001–6,000 is distance_min 0, distance_max 4001, then 4001 and 6001. Both null when the row has no band. prices per cabin (economy, premium for premium economy, business, first): the points, "none" if the chart says that cabin can't be booked, null if the chart doesn't give it. If the chart marks a cabin as not available (N/A, —) for a zone pair, that cabin's price is "none". page is the number of the page the row's prices are copied from; prefer official pages.
+distance_unit is the unit the chart prints its distance bands in. Copy distance_min and distance_max exactly as printed, in that unit; do not convert them.
 distance_basis: "segment" if each flight is priced separately and added up (as with Avios), "trip" if the whole journey is priced once; null unless pricing is "chart". If the chart prices each flight of a connecting itinerary separately (Avios-style distance charts, as used by British Airways, Iberia, Qatar and others), distance_basis is "segment".
 one_way: "allowed" if one-way awards are sold, "half-round-trip" if a one-way costs half a round-trip, "not-allowed" if only round-trips are sold; null if the pages don't say.
 surcharges_default is the usual level of carrier-imposed surcharges on these awards ("none", "low", "high"), null if not stated; surcharges_by_carrier lists airlines the pages single out, by two-character IATA code, with a typical amount in US dollars if stated.
@@ -158,6 +160,29 @@ function mergeTables(tables: Table[], dropped: string[]): Table[] {
   return [...byKey.values()].map((m) => m.table);
 }
 
+const MILES_PER_KM = 0.621371;
+
+function convertKilometerBands(tables: Table[]): void {
+  for (const table of tables) {
+    const byPair = new Map<string, Row[]>();
+    for (const row of table.rows) {
+      if (row.distance === null) continue;
+      const { from, to } = canonicalRow(row);
+      byPair.set(JSON.stringify([from, to]), [...(byPair.get(JSON.stringify([from, to])) ?? []), row]);
+    }
+    for (const rows of byPair.values()) {
+      const bands = rows.map((row) => ({ row, band: row.distance! })).sort((a, b) => a.band.min - b.band.min);
+      let previousMax: number | null = null;
+      for (const { row, band } of bands) {
+        const min: number = previousMax ?? Math.floor(band.min * MILES_PER_KM);
+        const max = band.max === null ? null : Math.max(Math.ceil(band.max * MILES_PER_KM), min + 1);
+        row.distance = { min, max };
+        previousMax = max;
+      }
+    }
+  }
+}
+
 const rowKey = (row: Row): string => JSON.stringify([row.from, row.to, row.distance]);
 
 function fillNoneFromSiblings(tables: Table[], checkedNulls: Map<Row, Set<string>>, dropped: string[]): void {
@@ -199,7 +224,7 @@ function mergeSorted(ranges: PlainRange[], next: (day: string) => string): Plain
   const out: PlainRange[] = [];
   for (const range of sorted) {
     const last = out[out.length - 1];
-    if (last && range.start <= next(last.end)) last.end = range.end > last.end ? range.end : last.end;
+    if (last && (range.start <= last.end || range.start <= next(last.end))) last.end = range.end > last.end ? range.end : last.end;
     else out.push({ ...range });
   }
   return out;
@@ -367,6 +392,7 @@ export function toAwardState(x: AwardExtraction, program: string, knownCarriers:
   }
 
   const merged = mergeTables(tables, dropped);
+  if (x.distance_unit === "km") convertKilometerBands(merged);
   fillNoneFromSiblings(merged, checkedNulls, dropped);
   if (isChart && x.distance_basis === null) dropped.push("distance basis not stated; assumed trip (check: Avios-style charts price each flight)");
 
