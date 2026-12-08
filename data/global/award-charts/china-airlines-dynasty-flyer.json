@@ -1,0 +1,139 @@
+{
+  "$schema": "https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0/schema/v0/award-chart.schema.json",
+  "id": "global/award-charts/china-airlines-dynasty-flyer",
+  "events": [],
+  "initial": {
+    "effective": "2026-12-08",
+    "sources": [
+      {
+        "accessed": "2026-12-08",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "In Economy Class, for example, a domestic U.S. round-trip is 35,000 miles, a round-trip from the U.S. to Central America is 40,000 miles, a round-trip to South America is 50,000 miles, and a",
+        "type": "primary",
+        "url": "https://www.china-airlines.com/nz/en/about-china-airlines/media/news/20260506.html"
+      },
+      {
+        "accessed": "2026-12-08",
+        "archive_url": null,
+        "kind": "blog",
+        "quote": null,
+        "type": "secondary",
+        "url": "https://helloaxel.com/en/airlines/china-airlines"
+      }
+    ],
+    "state": {
+      "distance_basis": "trip",
+      "dynamic": null,
+      "dynamic_carriers": [
+        "global/carriers/ci"
+      ],
+      "notes": {
+        "mixed_cabin": null,
+        "open_jaw": null,
+        "stopovers": null
+      },
+      "one_way": null,
+      "pricing": "chart",
+      "program": "global/programs/china-airlines-dynasty-flyer",
+      "seasons": null,
+      "surcharges": {
+        "by_carrier": {},
+        "default": null
+      },
+      "tables": [
+        {
+          "carriers": {
+            "carriers": [
+              "global/carriers/b6"
+            ]
+          },
+          "rows": [
+            {
+              "distance": null,
+              "from": "central-america",
+              "prices": {
+                "business": null,
+                "economy": 40000,
+                "first": null,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": "us"
+            },
+            {
+              "distance": null,
+              "from": "europe",
+              "prices": {
+                "business": null,
+                "economy": 70000,
+                "first": null,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": "us"
+            },
+            {
+              "distance": null,
+              "from": "south-america",
+              "prices": {
+                "business": null,
+                "economy": 50000,
+                "first": null,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": "us"
+            },
+            {
+              "distance": null,
+              "from": "us",
+              "prices": {
+                "business": null,
+                "economy": 35000,
+                "first": null,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": "us"
+            }
+          ],
+          "season": null,
+          "trip": "round-trip"
+        }
+      ],
+      "zones": {
+        "central-america": {
+          "airports_exclude": [],
+          "airports_include": [],
+          "countries": [],
+          "regions": [],
+          "regions_exclude": []
+        },
+        "europe": {
+          "airports_exclude": [],
+          "airports_include": [],
+          "countries": [],
+          "regions": [],
+          "regions_exclude": []
+        },
+        "south-america": {
+          "airports_exclude": [],
+          "airports_include": [],
+          "countries": [],
+          "regions": [],
+          "regions_exclude": []
+        },
+        "us": {
+          "airports_exclude": [],
+          "airports_include": [],
+          "countries": [
+            "US"
+          ],
+          "regions": [],
+          "regions_exclude": []
+        }
+      }
+    }
+  }
+}
