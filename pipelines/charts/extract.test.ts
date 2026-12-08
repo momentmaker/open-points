@@ -1057,3 +1057,13 @@ test("a table within one country that is dropped stops the run", () => {
 test("the prompt asks for same_country when a table applies within one country, whichever country", () => {
   assert.ok(AWARD_SYSTEM_PROMPT.includes("If a table applies to flights within one country, whichever country that is (for example partner domestic flights), set within to same_country."));
 });
+
+test("the prompt pins the round 3 extraction rules from the diagnosis", () => {
+  for (const sentence of [
+    "Zones within one map must not overlap. If two printed routes share an airport, make a smaller zone for that airport and repeat the row for each zone.",
+    "Skip round-the-world and multi-carrier itinerary charts; mention them in notes.",
+    "A seasonal table carries every cabin the chart prices in that season; copy cabins printed once for all seasons into each season's table.",
+    "If a price depends on the flight number, leave it null.",
+    "Keep charts with different zone maps (for example short-haul and long-haul) as separate tables.",
+  ]) assert.ok(AWARD_SYSTEM_PROMPT.includes(sentence), sentence);
+});
