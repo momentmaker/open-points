@@ -1,4 +1,5 @@
 import { CABINS, type AwardChartState, type HotelChartState, type Table } from "../../src/awards.js";
+import { isRestZone } from "../../src/geo.js";
 import type { UnfoundPrice } from "./check.js";
 import { areaLabel, type AwardExtraction, type ChartPage } from "./extract.js";
 
@@ -17,11 +18,12 @@ const unitLabel = (unit: AwardChartState["unit"]): string => (unit.kind === "poi
 
 function tableTitle(table: Table): string {
   const carriers = typeof table.carriers === "object" ? table.carriers.carriers.join(", ") : table.carriers === "own" ? "Own flights" : table.carriers === "partners" ? "Partners" : "All airlines";
-  return `${carriers}, ${table.trip}${table.season ? `, ${table.season}` : ""}${table.distance_basis ? `, per ${table.distance_basis}` : ""}${table.within === undefined ? "" : `, within ${areaLabel(table.within)}`}`;
+  return `${carriers}, ${table.trip}${table.season ? `, ${table.season}` : ""}${table.distance_basis ? `, per ${table.distance_basis}` : ""}${table.within === undefined ? "" : `, within ${areaLabel(table.within)}`}${table.tier ? `, ${table.tier.name} (tier ${table.tier.rank})` : ""}`;
 }
 
 function zoneLines(zones: NonNullable<AwardChartState["zones"]>): string[] {
   return Object.entries(zones).map(([slug, z]) => {
+    if (isRestZone(z)) return `- **${slug}**: everywhere else${z.except.length > 0 ? `, except ${z.except.join(", ")}` : ""}`;
     const parts = [[...z.countries, ...z.regions, ...z.airports_include].join(", ")];
     const not = [...z.regions_exclude, ...z.airports_exclude];
     if (not.length > 0) parts.push(`not ${not.join(", ")}`);

@@ -4,7 +4,7 @@ import type { Timeline } from "../../src/replay.js";
 import { airport, awardChartState, chartWorld, timeline, writeData } from "../../src/test-fixtures.js";
 import { validateWrites } from "../partners/steps.js";
 import type { AskRequest, StructuredAsk } from "./ask.js";
-import { extraction } from "./fixtures.js";
+import { extraction, prices } from "./fixtures.js";
 import { buildChart } from "./run.js";
 
 const askReturning = (output: unknown): StructuredAsk => ({
@@ -100,7 +100,7 @@ const askSequence = (outputs: unknown[]): StructuredAsk & { calls: () => number 
   };
 };
 
-const zone = (slug: string, countries: string[]) => ({ slug, name: slug, countries, regions: [], regions_exclude: [], airports_include: [], airports_exclude: [] });
+const zone = (slug: string, countries: string[]) => ({ slug, name: slug, rest: false, countries, regions: [], regions_exclude: [], airports_include: [], airports_exclude: [] });
 const twoRuns = (first: unknown, second: unknown, over: { existing?: Timeline | null } = {}) => {
   const ask = askSequence([first, second]);
   return buildChart({ program: "global/programs/aeroplan", programName: "Aeroplan", kind: "award-chart", pages, ask, knownCarriers: new Set(["global/carriers/lh"]), existing: null, skipped: [], today: "2026-12-08", runs: 2, ...over });
@@ -386,6 +386,25 @@ test("a run 1 zone already matched by slug is not taken by another run 2 zone", 
   assert.doesNotMatch(markdown, /matched run 1 zone|not added|disagree/);
 });
 
+test("run 2 zone alignment renames the zone in every tier table, so the runs agree", async () => {
+  const base = extraction();
+  const tierTables = (to: string) => [["Saver", 35000, 75000], ["Standard", 50000, 110000]].map(([name, economy, business], i) => ({
+    ...base.tables[0],
+    tier_name: name as string,
+    tier_rank: i + 1,
+    rows: [{ ...base.tables[0].rows[0], from: "North America", to, prices: prices(economy as number, business as number) }],
+  }));
+  const na = zone("North America", ["US", "CA"]);
+  const tierPage = [{ ...seaPage[0], text: `${seaPage[0].text} Standard: Economy 50,000. Business 110,000` }];
+  const { timeline: written, markdown } = await buildChart({
+    program: "global/programs/aeroplan", programName: "Aeroplan", kind: "award-chart", pages: tierPage,
+    ask: askSequence([extraction({ zones: [na, zone("southeast-asia", ["TH", "VN", "SG"])], tables: tierTables("southeast-asia") }), extraction({ zones: [na, zone("sudeste-asiatico", ["TH", "VN", "SG"])], tables: tierTables("sudeste-asiatico") })]),
+    knownCarriers: new Set(), existing: null, skipped: [], today: "2026-12-08", runs: 2,
+  });
+  assert.deepEqual((written?.initial.state as any).tables.map((t: any) => [t.tier.name, t.rows[0].to]), [["Saver", "southeast-asia"], ["Standard", "southeast-asia"]]);
+  assert.doesNotMatch(markdown, /disagree/);
+});
+
 test("a zone with no members counts several rows in the plural", async () => {
   const base = extraction();
   const row = (to: string) => ({ ...base.tables[0].rows[0], from: "North America", to });
@@ -668,4 +687,63 @@ test("a real country with no airport stays in an area; unnamed, it gets the chec
   const { timeline: written, markdown } = await awardRun(limitedToNorthAmerica(["US", "CA", "MC"]), { airports });
   assert.deepEqual(zonesOf(written)["north-america"].countries, ["CA", "MC", "US"]);
   assert.ok(markdown.includes("- Zone North America limits a table; no page names US, MC; trips there take that table's price\n"), markdown);
+});
+
+const catchAllZone = (slug: string) => ({ ...zone(slug, []), rest: true });
+const withCatchAll = (asia: string[], over: { limited?: boolean; areaLimited?: boolean } = {}) => {
+  const x = extraction({ zones: [zone("North America", ["US", "CA", "MX"]), zone("Asia 1", asia), catchAllZone("Other Destinations")] });
+  const base = x.tables[0];
+  base.rows.push({ ...base.rows[0], to: "Other Destinations" });
+  if (over.areaLimited) x.tables.push({ ...base, carriers: "all", within: { zone: null, countries: ["CA"], regions: [], airports: [] }, rows: [{ ...base.rows[0], from: "North America", to: "Other Destinations" }] });
+  if (over.limited) x.tables.push({ ...base, carriers: "all", within: { zone: "Other Destinations", countries: [], regions: [], airports: [] }, rows: [{ ...base.rows[0], from: "Other Destinations", to: "Other Destinations" }] });
+  return x;
+};
+
+test("a country no page names is excepted from the catch-all, so its trips are unknown rather than priced there", async () => {
+  const { timeline: written, markdown } = await awardRun(withCatchAll(["JP"]), { pages: [{ ...pages[0], text: `${pages[0].text} United States` }] });
+  assert.deepEqual(zonesOf(written)["other-destinations"], { rest: true, except: ["MX"] });
+  assert.match(markdown, /- \*\*other-destinations\*\*: everywhere else, except MX\n/);
+  assert.match(markdown, /- MX removed from zone North America: no page names it\n/);
+});
+
+test("a named zone with no members drops the catch-all and the rows naming it", async () => {
+  const { timeline: written, markdown } = await buildChart({ program: "global/programs/xa-miles", programName: "XA Miles", kind: "award-chart", pages, ask: askReturning(withCatchAll([])), knownCarriers: new Set(), existing: null, skipped: [], today: "2026-12-08" });
+  const state = written?.initial.state as any;
+  assert.equal(state.zones["other-destinations"], undefined);
+  assert.deepEqual(state.tables[0].rows.map((r: any) => [r.from, r.to]), [["asia-1", "north-america"]]);
+  assert.match(markdown, /- Zone asia-1 has no members, so the catch-all zone other-destinations was dropped; trips there are unknown\n/);
+  assert.deepEqual(validateWrites(writeData(chartWorld()), new Map([[written!.id, written!]])).map((i) => i.message), []);
+});
+
+test("a dropped catch-all that limits a table stops the run", async () => {
+  await assert.rejects(awardRun(withCatchAll([], { limited: true })), /Aeroplan: zone asia-1 has no members, so the catch-all zone other-destinations cannot be kept, and table all one-way regular within zone other-destinations is limited to it; fix the chart's zones/);
+});
+
+test("a table limited to an area that the guard leaves with no rows stops the run", async () => {
+  await assert.rejects(awardRun(withCatchAll([], { areaLimited: true })), /Aeroplan: zone asia-1 has no members, so the catch-all zone other-destinations was dropped, and table all one-way regular within CA priced only trips there; fix the chart's zones/);
+});
+
+test("a tier table the guard leaves with no rows stops the run while another tier of the same trips remains", async () => {
+  const x = withCatchAll([]);
+  const [base] = x.tables;
+  x.tables = [{ ...base, tier_name: "Saver", tier_rank: 1, rows: [base.rows[1]] }, { ...base, tier_name: "Standard", tier_rank: 2 }];
+  await assert.rejects(awardRun(x), { message: "Aeroplan: zone asia-1 has no members, so the catch-all zone other-destinations was dropped, and table partners one-way regular (Saver) priced only trips there while another tier of the same trips remains; fix the chart's zones" });
+});
+
+test("a table within one country adds a line to check territories with their own country code", async () => {
+  const output = extraction();
+  output.tables.push({ ...output.tables[0], within: { same_country: true }, rows: [{ ...output.tables[0].rows[0], from: null, to: null, distance_min: 0, prices: prices(7500, 15000) }] });
+  const { timeline: written, markdown } = await awardRun(output);
+  assert.deepEqual((written?.initial.state as any).tables.map((t: any) => t.within), [undefined, "same-country"]);
+  assert.match(markdown, /- Table partners one-way regular within one country applies within one country; trips to territories with their own country code \(for example US–Puerto Rico\) take the general table; confirm against the source\n/);
+});
+
+test("a zone only run 2 found is excepted from run 1's catch-all in the written chart", async () => {
+  const first = withCatchAll(["JP"]);
+  const second = withCatchAll(["JP"]);
+  second.zones.push(zone("India", ["IN"]));
+  const namingIndia = [{ ...pages[0], text: `${pages[0].text} United States, India` }];
+  const { timeline: written, markdown } = await buildChart({ program: "global/programs/aeroplan", programName: "Aeroplan", kind: "award-chart", pages: namingIndia, ask: askSequence([first, second]), knownCarriers: new Set(), existing: null, skipped: [], today: "2026-12-08", runs: 2 });
+  assert.deepEqual(zonesOf(written)["other-destinations"].except, ["IN", "MX"]);
+  assert.match(markdown, /- run 2 also found zone india; not added, so the catch-all zone other-destinations excepts IN and trips there are unknown\n/);
 });

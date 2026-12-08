@@ -307,6 +307,30 @@ test("a table may carry its own zones, shaped like the chart's", () => {
   }
 });
 
+test("a table may carry a price tier with a name and a rank of 1 or more", () => {
+  const schemas = createSchemaValidator();
+  const withTier = (tier: unknown) => {
+    const state = awardChartState();
+    (state.tables as any)[0].tier = tier;
+    return schemas.validateState("award-chart", state);
+  };
+  assert.deepEqual(withTier({ name: "Promotion Award Ticket", rank: 1 }), []);
+  assert.deepEqual(withTier({ name: "Reward+", rank: 2 }), []);
+  for (const tier of [null, { name: "Saver", rank: 0 }, { name: "Saver", rank: 1.5 }, { name: "", rank: 1 }, { name: "Saver" }, { rank: 1 }, { name: "Saver", rank: 1, cheapest: true }]) {
+    assert.notDeepEqual(withTier(tier), [], JSON.stringify(tier));
+  }
+});
+
+test("a zone may be a catch-all with an except list of countries and no members", () => {
+  const schemas = createSchemaValidator();
+  const withRest = (zone: unknown) => schemas.validateState("award-chart", awardChartState({ zones: { ...awardChartState().zones, elsewhere: zone } }));
+  assert.deepEqual(withRest({ rest: true, except: [] }), []);
+  assert.deepEqual(withRest({ rest: true, except: ["CU", "KP"] }), []);
+  for (const zone of [{ rest: false, except: [] }, { rest: true }, { rest: true, except: ["cu"] }, { rest: true, except: [], countries: ["GB"] }, { rest: true, except: [], countries: [], regions: [], regions_exclude: [], airports_include: [], airports_exclude: [] }]) {
+    assert.notDeepEqual(withRest(zone), [], JSON.stringify(zone));
+  }
+});
+
 test("award charts reject tables outside chart pricing, bad prices and bad codes", () => {
   const schemas = createSchemaValidator();
   const invalid = (state: unknown) => assert.notDeepEqual(schemas.validateState("award-chart", state), [], JSON.stringify(state));
@@ -341,6 +365,7 @@ test("a table may be limited to a zone slug or to lists of countries, regions an
     return schemas.validateState("award-chart", state);
   };
   assert.deepEqual(withWithin("home"), []);
+  assert.deepEqual(withWithin("same-country"), []);
   assert.deepEqual(withWithin({ countries: ["US", "CA"], regions: [], airports: [] }), []);
   assert.deepEqual(withWithin({ countries: [], regions: ["US-HI"], airports: ["BKK"] }), []);
   for (const within of [null, "", "Home", { countries: [], regions: [], airports: [] }, { countries: ["US"] }, { countries: ["usa"], regions: [], airports: [] }, { countries: ["US"], regions: [], airports: [], zones: [] }]) {

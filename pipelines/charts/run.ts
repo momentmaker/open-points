@@ -1,5 +1,6 @@
-import type { AwardChartState, Table } from "../../src/awards.js";
-import { zoneSets, type Airport, type Zone, type ZoneSet } from "../../src/geo.js";
+import { SAME_COUNTRY, type AwardChartState, type Table } from "../../src/awards.js";
+import { hasNoMembers, isRestZone, zoneSets, type Airport, type ListedZone, type Zone, type ZoneSet } from "../../src/geo.js";
+import { canonicalize } from "../../src/canonical.js";
 import { isValidFullDate } from "../../src/dates.js";
 import { replay, type Timeline } from "../../src/replay.js";
 import type { StructuredAsk } from "./ask.js";
@@ -36,7 +37,7 @@ function emptyZoneNotices(state: AwardChartState): string[] {
   const tables = state.tables ?? [];
   return zoneSetsOf(state).flatMap((set) =>
     Object.entries(set.zones)
-      .filter(([, zone]) => zone.countries.length + zone.regions.length + zone.airports_include.length === 0)
+      .filter(([, zone]) => hasNoMembers(zone))
       .map(([slug]) => {
         const rows = set.tables.flatMap((t) => tables[t].rows).filter((r) => r.from === slug || r.to === slug).length;
         const limited = set.tables.filter((t) => tables[t].within === slug).length;
@@ -46,8 +47,56 @@ function emptyZoneNotices(state: AwardChartState): string[] {
   );
 }
 
+const withoutZones = (zones: Record<string, Zone>, slugs: string[]): Record<string, Zone> => Object.fromEntries(Object.entries(zones).filter(([slug]) => !slugs.includes(slug)));
+
+// An empty named zone means the catch-all would take airports that zone should hold, at a guessed
+// price, so the catch-all goes and trips there are unknown. A limited table can't be dropped safely
+// (its area's trips would fall to the general table), nor can one tier of several (the kept tiers
+// would price its trips alone), so losing one stops the run.
+function dropCatchAllBesideEmptyZone(state: AwardChartState, programName: string): { state: AwardChartState; notices: string[] } {
+  const tables = structuredClone(state.tables ?? []);
+  let zones = state.zones;
+  const notices: string[] = [];
+  const emptiedBy = new Map<number, string>();
+  for (const set of zoneSetsOf(state)) {
+    const slugs = Object.keys(set.zones);
+    const catchAlls = slugs.filter((slug) => isRestZone(set.zones[slug]));
+    const empty = slugs.filter((slug) => hasNoMembers(set.zones[slug]));
+    if (catchAlls.length === 0 || empty.length === 0) continue;
+    const limited = set.tables.find((t) => typeof tables[t].within === "string" && catchAlls.includes(tables[t].within));
+    if (limited !== undefined) {
+      throw new Error(`${programName}: zone ${empty[0]} has no members, so the catch-all zone ${tables[limited].within} cannot be kept, and table ${tableLabel(tables[limited])} is limited to it; fix the chart's zones`);
+    }
+    notices.push(...empty.flatMap((slug) => catchAlls.map((rest) => `Zone ${slug}${inTableMap(set, state.tables ?? [])} has no members, so the catch-all zone ${rest} was dropped; trips there are unknown`)));
+    const kept = withoutZones(set.zones, catchAlls);
+    if (set.owner === "chart") zones = kept;
+    for (const t of set.tables) {
+      if (set.owner === "tables") tables[t].zones = kept;
+      tables[t].rows = tables[t].rows.filter((r) => !catchAlls.includes(r.from ?? "") && !catchAlls.includes(r.to ?? ""));
+      if (tables[t].rows.length > 0) continue;
+      if (tables[t].within !== undefined) {
+        throw new Error(`${programName}: zone ${empty[0]} has no members, so the catch-all zone ${catchAlls.join(", ")} was dropped, and table ${tableLabel(tables[t])} priced only trips there; fix the chart's zones`);
+      }
+      emptiedBy.set(t, `zone ${empty[0]} has no members, so the catch-all zone ${catchAlls.join(", ")} was dropped`);
+    }
+  }
+  if (notices.length === 0) return { state, notices };
+  const tripsGroup = (t: Table): string => JSON.stringify(canonicalize([t.carriers, t.trip, t.season, t.distance_basis ?? state.distance_basis, t.within ?? null]));
+  const keptGroups = new Set(tables.filter((t) => t.rows.length > 0).map(tripsGroup));
+  const lostTier = [...emptiedBy].find(([t]) => tables[t].tier !== undefined && keptGroups.has(tripsGroup(tables[t])));
+  if (lostTier !== undefined) {
+    const [t, cause] = lostTier;
+    throw new Error(`${programName}: ${cause}, and table ${tableLabel(tables[t])} priced only trips there while another tier of the same trips remains; fix the chart's zones`);
+  }
+  return { state: { ...state, zones, tables: state.tables === null ? null : tables.filter((t) => t.rows.length > 0) }, notices };
+}
+
 function basisOverrideNotices(state: AwardChartState): string[] {
   return (state.tables ?? []).flatMap((t) => (t.distance_basis !== undefined && t.distance_basis !== state.distance_basis ? [`Table ${tableLabel(t)} prices per ${t.distance_basis} while the chart prices per ${state.distance_basis}; confirm`] : []));
+}
+
+function sameCountryNotices(state: AwardChartState): string[] {
+  return (state.tables ?? []).flatMap((t) => (t.within === SAME_COUNTRY ? [`Table ${tableLabel(t)} applies within one country; trips to territories with their own country code (for example US–Puerto Rico) take the general table; confirm against the source`] : []));
 }
 
 function staleSeasonNotices(state: AwardChartState, today: string): string[] {
@@ -66,8 +115,8 @@ function wrappingSeasonNotices(state: AwardChartState): string[] {
 
 const usesKilometers = (x: AwardExtraction): boolean => x.distance_unit === "km" && x.tables.some((t) => t.rows.some((r) => r.distance_min !== null || r.distance_max !== null));
 
-function curatedLists(zone: CuratedZone): Zone {
-  return Object.fromEntries(MEMBER_LISTS.map((list) => [list, [...new Set(zone[list].map((code) => code.trim().toUpperCase()))].sort()])) as unknown as Zone;
+function curatedLists(zone: CuratedZone): ListedZone {
+  return Object.fromEntries(MEMBER_LISTS.map((list) => [list, [...new Set(zone[list].map((code) => code.trim().toUpperCase()))].sort()])) as unknown as ListedZone;
 }
 
 function applyCuratedZones(state: AwardChartState, curated: Record<string, CuratedZone>, airports?: Map<string, Airport>): { state: AwardChartState; notices: string[] } {
@@ -136,7 +185,7 @@ export async function buildChart(input: {
       const priced2 = checkAwardPrices(raw2, texts);
       const zoned2 = checkZones(priced2.extraction, texts);
       const { aligned, notices: alignNotices } = alignZones(firstZoned.extraction, zoned2.extraction);
-      const union = unionZones(firstZoned.extraction, aligned, new Set(Object.keys(input.curatedZones ?? {})));
+      const union = unionZones(firstZoned.extraction, aligned, new Set(Object.keys(input.curatedZones ?? {})), input.airports);
       const rechecked = checkZones(union.extraction, texts);
       zoned = { ...rechecked, removed: [...firstZoned.removed, ...rechecked.removed] };
       const state2 = convert(aligned, priced2.unfound).state;
@@ -149,8 +198,9 @@ export async function buildChart(input: {
     runNotices = [...converted.carved, ...zoned.notices, ...runNotices, ...onlyRun2.map((id) => `Run 2 also marks ${id} as priced dynamically; treated as dynamic`)];
     const { dropped } = converted;
     const curated = applyCuratedZones(converted.state, input.curatedZones ?? {}, input.airports);
-    const state = curated.state;
-    runNotices = [...runNotices, ...curated.notices, ...emptyZoneNotices(state), ...basisOverrideNotices(state), ...staleSeasonNotices(state, input.today), ...wrappingSeasonNotices(state), ...(usesKilometers(zoned.extraction) ? ["Distance bands converted from kilometers to miles"] : [])];
+    const guarded = dropCatchAllBesideEmptyZone(curated.state, input.programName);
+    const state = guarded.state;
+    runNotices = [...runNotices, ...curated.notices, ...guarded.notices, ...emptyZoneNotices(state), ...basisOverrideNotices(state), ...sameCountryNotices(state), ...staleSeasonNotices(state, input.today), ...wrappingSeasonNotices(state), ...(usesKilometers(zoned.extraction) ? ["Distance bands converted from kilometers to miles"] : [])];
     if (state.pricing === "chart" && (state.tables ?? []).length === 0) throw new Error(`${input.programName}: no usable prices found on the pages`);
     const used = [...zoned.extraction.tables.flatMap((t) => t.rows.map((r) => r.page)), ...zoned.extraction.quotes.map((q) => q.page)];
     const sources = chartSources(used, zoned.extraction.quotes, input.pages, input.today);

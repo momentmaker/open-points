@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { SCHEMA_BASE } from "./schema.js";
-import { airportsFile, awardChartState, chartWorld, event, hotelChartState, ruleState, smallWorld, source, TEST_AIRPORTS, timeline, tl, writeData } from "./test-fixtures.js";
+import { airportsFile, awardChartState, chartWorld, event, hotelChartState, ruleState, smallWorld, source, TEST_AIRPORTS, tieredChartState, timeline, tl, writeData } from "./test-fixtures.js";
 import { validate } from "./validate.js";
 
 const CARD = "us/cards/test-bank/test-card";
@@ -445,4 +445,132 @@ test("areas listing the same codes in another order are the same area", () => {
   twice.push({ ...structuredClone(twice[0]), within: { countries: ["US", "CA"], regions: [], airports: [] }, rows: [twice[0].rows[2]] });
   twice.push({ ...structuredClone(twice[0]), within: NORTH_AMERICA, rows: [twice[0].rows[3]] });
   assert.match(messagesFor(withChart(awardChartState({ tables: twice }))), /tables\[2\] and tables\[3\] have the same carriers, trip and season; merge them/);
+});
+
+const tieredTables = () => structuredClone(tieredChartState().tables) as any[];
+
+test("promotion and standard tier tables pricing the same routes validate", () => {
+  assert.equal(messagesFor(withChart(tieredChartState())), "");
+});
+
+test("a tiered and an untiered table for the same trips fail", () => {
+  const tables = tieredTables();
+  delete tables[1].tier;
+  const messages = messagesFor(withChart(awardChartState({ tables })));
+  assert.match(messages, /tables\[0\] and tables\[1\] match the same trips; give both a tier or neither/);
+  assert.doesNotMatch(messages, /merge them/);
+});
+
+test("two tier tables for the same trips with the same rank fail", () => {
+  const tables = tieredTables();
+  tables[0].tier.rank = 1;
+  const messages = messagesFor(withChart(awardChartState({ tables })));
+  assert.match(messages, /tables\[0\] and tables\[1\] match the same trips and both have tier rank 1/);
+  assert.doesNotMatch(messages, /merge them/);
+});
+
+test("tier tables for the same trips must share one zone map", () => {
+  const tables = twoZoneMaps().map((table, rank) => ({ ...table, carriers: "own", tier: { name: `Tier ${rank + 1}`, rank: rank + 1 } }));
+  assert.match(messagesFor(withChart(awardChartState({ tables }))), /tables\[0\] and tables\[1\] use different zone maps/);
+});
+
+test("a distance-only tier table clashes only with a zone table of the same tier rank", () => {
+  const clash = /price the same carriers by zone and by distance; keep one/;
+  const tables = tieredTables();
+  tables.push({ ...distanceOnlyTable(), carriers: "partners", tier: { name: "Award Ticket", rank: 2 } });
+  assert.match(messagesFor(withChart(awardChartState({ tables }))), clash);
+  const otherRank = tieredTables();
+  otherRank.splice(0, 1);
+  otherRank.push({ ...distanceOnlyTable(), carriers: "partners", tier: { name: "Award Ticket", rank: 2 } });
+  assert.doesNotMatch(messagesFor(withChart(awardChartState({ tables: otherRank }))), clash);
+});
+
+const catchAll = (except: string[] = []) => ({ rest: true, except });
+
+test("a chart with one catch-all zone validates; its airports do not count as overlapping", () => {
+  const state = awardChartState();
+  (state.zones as any).elsewhere = catchAll(["CU"]);
+  (state.tables as any)[0].rows.push(zoneRow("home", "elsewhere"));
+  assert.equal(messagesFor(withChart(state)), "");
+});
+
+test("a zone set with two catch-all zones fails", () => {
+  const state = awardChartState();
+  Object.assign(state.zones as any, { elsewhere: catchAll(), others: catchAll() });
+  assert.match(messagesFor(withChart(state)), /zones "elsewhere" and "others" are both catch-all zones; keep one/);
+  const tables = twoZoneMaps();
+  Object.assign(tables[1].zones as any, { elsewhere: catchAll(), others: catchAll() });
+  assert.match(messagesFor(withChart(awardChartState({ tables }))), /tables\[1\] zones "elsewhere" and "others" are both catch-all zones; keep one/);
+});
+
+test("a catch-all zone with members fails", () => {
+  const state = awardChartState();
+  (state.zones as any).elsewhere = { ...catchAll(), countries: ["GB"] };
+  assert.notEqual(messagesFor(withChart(state)), "");
+});
+
+test("a catch-all zone excepting a code that is not an ISO country fails", () => {
+  const state = awardChartState();
+  (state.zones as any).elsewhere = catchAll(["UK"]);
+  assert.match(messagesFor(withChart(state)), /catch-all zone "elsewhere" excepts UK, which is not an ISO 3166-1 country code; if a named zone listed it, fix the code there, since the country meant falls to the catch-all/);
+});
+
+test("a named zone listing a code that is not an ISO country fails when its set has a catch-all", () => {
+  const state = awardChartState();
+  Object.assign(state.zones as any, { elsewhere: catchAll(), europe: { ...zoneOf(["ES", "UK"]), regions: ["XX-01"] } });
+  assert.match(messagesFor(withChart(state)), /zone "europe" lists UK, XX-01, which name no ISO 3166-1 country; the country meant would be priced from catch-all zone "elsewhere"/);
+});
+
+test("a named zone listing a region no airport has fails when its set has a catch-all", () => {
+  const state = awardChartState();
+  Object.assign(state.zones as any, { elsewhere: catchAll(), europe: { ...zoneOf(["ES"]), regions: ["GB-LND"] } });
+  assert.match(messagesFor(withChart(state)), /zone "europe" lists GB-LND, which no airport in the airports table has; its airports would be priced from catch-all zone "elsewhere"/);
+  (state.zones as any).europe.regions = ["GB-ENG"];
+  assert.equal(messagesFor(withChart(state)), "");
+});
+
+test("a named zone listing a code that is not an ISO country passes when its set has no catch-all", () => {
+  const state = awardChartState();
+  (state.zones as any).europe = zoneOf(["ES", "UK"]);
+  assert.equal(messagesFor(withChart(state)), "");
+});
+
+test("a table may be limited to the catch-all zone, which has members implicitly", () => {
+  const state = awardChartState();
+  (state.zones as any).elsewhere = catchAll();
+  (state.tables as any).push({ carriers: "partners", trip: "one-way", season: null, within: "elsewhere", rows: [zoneRow("elsewhere", "elsewhere")] });
+  assert.equal(messagesFor(withChart(state)), "");
+});
+
+const sameCountryTable = (over: Record<string, unknown> = {}) => ({ ...distanceOnlyTable(), carriers: "partners", within: "same-country", ...over });
+
+test("a same-country table beside a zone table for the same carriers validates", () => {
+  const tables = chartRows();
+  tables.push(sameCountryTable());
+  assert.equal(messagesFor(withChart(awardChartState({ tables }))), "");
+  assert.equal(messagesFor(withChart(awardChartState({ zones: null, tables: [distanceOnlyTable(), sameCountryTable()] }))), "");
+});
+
+test("a same-country table may carry its own zones, a catch-all among them", () => {
+  const zones = { "group-1": zoneOf(["CN"]), "group-2": catchAll() };
+  const tables = chartRows();
+  tables.push(sameCountryTable({ zones, rows: [zoneRow("group-1", "group-1"), zoneRow("group-2", "group-2")] }));
+  assert.equal(messagesFor(withChart(awardChartState({ tables }))), "");
+});
+
+test("a same-country distance table clashes only with a same-country zone table", () => {
+  const clash = /tables\[0\] and tables\[2\] price the same carriers by zone and by distance; keep one/;
+  const tables = chartRows();
+  tables.push(sameCountryTable());
+  tables[0].within = "same-country";
+  assert.match(messagesFor(withChart(awardChartState({ tables }))), clash);
+});
+
+test("a zone named same-country fails, in the chart's zones or a table's", () => {
+  const state = awardChartState();
+  (state.zones as any)["same-country"] = zoneOf(["GB"]);
+  assert.match(messagesFor(withChart(state)), /zone "same-country" has the name same-country tables use; rename it/);
+  const tables = twoZoneMaps();
+  (tables[1].zones as any)["same-country"] = zoneOf(["GB"]);
+  assert.match(messagesFor(withChart(awardChartState({ tables }))), /tables\[1\] zone "same-country" has the name same-country tables use; rename it/);
 });

@@ -1,6 +1,6 @@
 import { stateOf, type Dataset, type Entity } from "./dataset.js";
 import { isValidFullDate, toWindow } from "./dates.js";
-import { airportIndex, distanceMiles, inZone, zonesOf, type Airport, type Zone } from "./geo.js";
+import { airportIndex, distanceMiles, isRestZone, zonesOf, type Airport, type Zone } from "./geo.js";
 import { isVerifiedAsOf, type Source, type Timeline } from "./replay.js";
 import { canBook } from "./routes.js";
 
@@ -20,12 +20,18 @@ export interface Row {
   distance: Band | null;
   prices: Prices;
 }
+export interface PriceTier {
+  name: string;
+  rank: number;
+}
 export type CarrierSet = "own" | "partners" | "all" | { carriers: string[] };
 export interface Area {
   countries: string[];
   regions: string[];
   airports: string[];
 }
+// A within value that limits a table to trips inside one country, whichever country that is.
+export const SAME_COUNTRY = "same-country";
 export interface Table {
   carriers: CarrierSet;
   trip: "one-way" | "round-trip";
@@ -33,6 +39,7 @@ export interface Table {
   distance_basis?: "trip" | "segment";
   zones?: Record<string, Zone>;
   within?: string | Area;
+  tier?: PriceTier;
   rows: Row[];
 }
 export interface Notes {
@@ -75,11 +82,15 @@ export interface AwardRequest {
   date?: string;
 }
 
+export type Points = number | { min: number; max: number };
+export type TierQuote = PriceTier & { points: Points };
+
 export type AwardQuote =
   | {
       status: "priced";
       program: string;
-      points: number | { min: number; max: number };
+      points: Points;
+      tiers: TierQuote[] | null;
       unit: PriceUnit;
       trip: "one-way" | "round-trip";
       halved: boolean;
@@ -169,31 +180,34 @@ function priceTable(state: AwardChartState, table: Table, legs: (readonly [Airpo
 
 const inArea = (airport: Airport, area: Area): boolean => area.airports.includes(airport.iata) || area.regions.includes(airport.region) || area.countries.includes(airport.country);
 
-// A within table applies only when every airport of the itinerary is inside its area.
-// null means the table names a zone its zone set lacks, so whether it applies is unknown.
-function areaTest(state: AwardChartState, table: Table): ((airport: Airport) => boolean) | null {
+// A within table applies only when every airport of the itinerary is inside its area: true or false
+// when that is known, a reason when it is not.
+function areaHolds(state: AwardChartState, table: Table, airports: Airport[]): boolean | string {
   const within = table.within;
-  if (within === undefined) return () => true;
-  if (typeof within !== "string") return (a) => inArea(a, within);
+  if (within === undefined) return true;
+  if (within === SAME_COUNTRY) return airports.every((a) => a.country === airports[0].country);
+  if (typeof within !== "string") return airports.every((a) => inArea(a, within));
   const zones = table.zones ?? state.zones;
-  return zones && Object.hasOwn(zones, within) ? (a) => inZone(a, zones[within]) : null;
+  if (!zones || !Object.hasOwn(zones, within)) return `a table is limited to zone "${within}", which its zones lack`;
+  const zone = zones[within];
+  const placed = airports.map((a) => zonesOf(a, zones));
+  // An except country is one the pipeline could not place in a named zone, so its airports may belong inside the catch-all.
+  const excepted = (a: Airport, i: number): boolean => isRestZone(zone) && placed[i].length === 0 && zone.except.includes(a.country);
+  if (airports.some((a, i) => !placed[i].includes(within) && !excepted(a, i))) return false;
+  const unsure = airports.find(excepted);
+  return unsure === undefined ? true : `${unsure.iata} is in a country the catch-all zone "${within}" excepts, so whether its table applies is unknown`;
 }
 
-const withinHolds = (state: AwardChartState, table: Table, stops: Airport[]): boolean | null => {
-  const inside = areaTest(state, table);
-  return inside === null ? null : stops.every(inside);
-};
-
-// A per-flight limited table that holds for some legs but not the whole trip would price those legs
-// itself, so pricing the whole trip from the general table would be wrong.
-function partlyInside(state: AwardChartState, table: Table, stops: Airport[]): boolean {
-  const inside = areaTest(state, table);
-  if (inside === null || table.within === undefined || (table.distance_basis ?? state.distance_basis) !== "segment") return false;
-  const legInside = stops.slice(1).some((to, i) => inside(stops[i]) && inside(to));
-  return legInside && !stops.every(inside);
+// A per-flight limited table that holds, or may hold, for some legs but not the whole trip would price
+// those legs itself, so pricing the whole trip from the general table would be wrong.
+function partlyInside(state: AwardChartState, table: Table, stops: Airport[]): string | null {
+  if (table.within === undefined || (table.distance_basis ?? state.distance_basis) !== "segment" || areaHolds(state, table, stops) !== false) return null;
+  const legs = stops.slice(1).map((to, i) => areaHolds(state, table, [stops[i], to]));
+  if (legs.includes(true)) return `part of this trip is inside ${areaName(table.within)}, whose table this chart prices per flight; price it leg by leg`;
+  return legs.find((leg): leg is string => typeof leg === "string") ?? null;
 }
 
-const areaName = (within: string | Area): string => (typeof within === "string" ? within : [...within.countries, ...within.regions, ...within.airports].join(", "));
+const areaName = (within: string | Area): string => (within === SAME_COUNTRY ? "one country" : typeof within === "string" ? within : [...within.countries, ...within.regions, ...within.airports].join(", "));
 
 // Precedence: a listed carrier table limited to the trip's area, then a listed table, then a general
 // table limited to the area, then a general table. A listed table and a general limited table both
@@ -201,24 +215,60 @@ const areaName = (within: string | Area): string => (typeof within === "string" 
 function matchingTables(state: AwardChartState, carrier: string, own: boolean, stops: Airport[]): Table[] | string {
   const isListed = (t: Table): boolean => typeof t.carriers === "object" && t.carriers.carriers.includes(carrier);
   const candidates = (state.tables ?? []).filter((t) => isListed(t) || t.carriers === "all" || t.carriers === (own ? "own" : "partners"));
-  const unresolved = candidates.find((t) => withinHolds(state, t, stops) === null);
-  if (unresolved) return `a table is limited to zone "${unresolved.within}", which its zones lack`;
-  const partly = candidates.find((t) => partlyInside(state, t, stops));
-  if (partly?.within !== undefined) return `part of this trip is inside ${areaName(partly.within)}, whose table this chart prices per flight; price it leg by leg`;
-  const applying = candidates.filter((t) => withinHolds(state, t, stops));
-  const tier = (listed: boolean, limited: boolean) => applying.filter((t) => isListed(t) === listed && (t.within !== undefined) === limited);
-  const [listedLimited, listed, generalLimited, general] = [tier(true, true), tier(true, false), tier(false, true), tier(false, false)];
+  const unresolved = candidates.map((t) => areaHolds(state, t, stops)).find((holds) => typeof holds === "string");
+  if (unresolved !== undefined) return unresolved;
+  const partly = candidates.map((t) => partlyInside(state, t, stops)).find((reason) => reason !== null);
+  if (partly !== undefined) return partly;
+  const applying = candidates.filter((t) => areaHolds(state, t, stops) === true);
+  const group = (listed: boolean, limited: boolean) => applying.filter((t) => isListed(t) === listed && (t.within !== undefined) === limited);
+  const [listedLimited, listed, generalLimited, general] = [group(true, true), group(true, false), group(false, true), group(false, false)];
   if (listedLimited.length > 0) return listedLimited;
   if (listed.length > 0 && generalLimited.length > 0) return `both a table naming ${carrier} and a table limited to an area apply; check the chart`;
   return [listed, generalLimited, general].find((t) => t.length > 0) ?? [];
 }
 
+function byTier(tables: Table[]): Table[][] {
+  const ranks = [...new Set(tables.map((t) => t.tier?.rank ?? 0))].sort((a, b) => a - b);
+  return ranks.map((rank) => tables.filter((t) => (t.tier?.rank ?? 0) === rank));
+}
+
+function tablesForDate(state: AwardChartState, tables: Table[], date: string): Table[] {
+  const seasonal = tables.filter((t) => t.season !== null && (state.seasons?.[t.season] ?? []).some((r) => inSeason(r, date)));
+  if (seasonal.length > 0) return seasonal;
+  return tables.filter((t) => t.season === null);
+}
+
+// Seasons are picked per tier: a season table in one tier must not hide another tier's regular table.
 function pickTables(state: AwardChartState, carrier: string, own: boolean, stops: Airport[], date: string | undefined): Table[] | string {
   const matching = matchingTables(state, carrier, own, stops);
-  if (typeof matching === "string" || date === undefined) return matching;
-  const seasonal = matching.filter((t) => t.season !== null && (state.seasons?.[t.season] ?? []).some((r) => inSeason(r, date)));
-  if (seasonal.length > 0) return seasonal;
-  return matching.filter((t) => t.season === null);
+  if (typeof matching === "string") return matching;
+  if (matching.some((t) => t.tier) && matching.some((t) => !t.tier)) return "tiered and untiered tables both apply; check the chart";
+  if (date === undefined) return matching;
+  const tiers = byTier(matching);
+  const picked = tiers.map((tables) => tablesForDate(state, tables, date));
+  const gap = picked.findIndex((tables) => tables.length === 0);
+  if (gap >= 0 && picked.some((tables) => tables.length > 0)) return `the ${tiers[gap][0].tier?.name} tier has no table for ${date}`;
+  return picked.flat();
+}
+
+const pointsOf = (values: number[]): Points => {
+  const min = Math.min(...values);
+  const max = Math.max(...values);
+  return min === max ? min : { min, max };
+};
+
+function tierQuotes(units: { table: Table; points: number }[]): TierQuote[] {
+  return byTier(units.map((u) => u.table)).map((tables) => ({
+    name: [...new Set(tables.map((t) => t.tier?.name))].join(" / "),
+    rank: tables[0].tier?.rank ?? 0,
+    points: pointsOf(units.filter((u) => tables.includes(u.table)).map((u) => u.points)),
+  }));
+}
+
+function unknownDetail(detail: string, table: Table, tables: Table[]): string {
+  const severalSeasons = tables.filter((t) => t.tier?.rank === table.tier?.rank).length > 1;
+  const where = [table.tier && `${table.tier.name} tier`, severalSeasons && `${table.season ?? "regular"} table`].filter(Boolean);
+  return `${detail}${where.length > 0 ? ` (${where.join(", ")})` : ""}${severalSeasons ? "; give a travel date" : ""}`;
 }
 
 function tripUnit(trip: Table["trip"], oneWay: AwardChartState["one_way"], points: number) {
@@ -269,26 +319,24 @@ export function awardPrice(dataset: Dataset, request: AwardRequest, opts: { asOf
     const perSegment = (table.distance_basis ?? state.distance_basis) === "segment";
     const result = priceTable(state, table, perSegment ? legs : [[stops[0], stops[stops.length - 1]]], perSegment ? null : distance, cabin);
     if (result.kind === "priced") priced.push({ table, result });
-    else if (result.kind === "unknown") {
-      const detail = tables.length > 1 ? `${result.detail} (${table.season ?? "regular"} table); give a travel date` : result.detail;
-      return { status: "unknown", program, reason: result.reason, detail };
-    }
+    else if (result.kind === "unknown") return { status: "unknown", program, reason: result.reason, detail: unknownDetail(result.detail, table, tables) };
   }
   if (priced.length === 0) return { status: "not-bookable", program, reason: "cabin" };
   const allUnits = priced.map((p) => ({ p, unit: tripUnit(p.table.trip, state.one_way, p.result.points) }));
   const oneWay = allUnits.filter((x) => x.unit.trip === "one-way");
   const chosen = oneWay.length > 0 ? oneWay : allUnits;
+  const roundTripOnly = allUnits.find((x) => x.p.table.tier && !chosen.some((c) => c.p.table.tier?.rank === x.p.table.tier?.rank));
+  if (roundTripOnly) return { status: "unknown", program, reason: "no-row", detail: `the ${roundTripOnly.p.table.tier?.name} tier is priced only per round trip; check the chart in ${entity.id}` };
   const units = chosen.map((x) => x.unit);
-  const values = units.map((u) => u.points);
-  const min = Math.min(...values);
-  const max = Math.max(...values);
+  const tiers = tables.some((t) => t.tier) ? tierQuotes(chosen.map((x) => ({ table: x.p.table, points: x.unit.points }))) : null;
   const single = chosen.length === 1;
   const first = chosen[0].p;
   const sameZones = chosen.every((x) => JSON.stringify(x.p.result.zones) === JSON.stringify(first.result.zones));
   return {
     status: "priced",
     program,
-    points: min === max ? min : { min, max },
+    points: pointsOf(units.map((u) => u.points)),
+    tiers,
     unit: state.unit,
     trip: units[0].trip,
     halved: units[0].halved,

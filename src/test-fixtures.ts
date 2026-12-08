@@ -275,6 +275,19 @@ export function awardChartState(overrides: Record<string, unknown> = {}) {
   };
 }
 
+// Turkish-style promotion and standard tables pricing the same routes, listed dearest first.
+export function tieredChartState(overrides: Record<string, unknown> = {}) {
+  const row = (to: string, economy: number, business: number) => ({ from: "home", to, symmetric: true, distance: null, prices: { economy, premium: null, business, first: "none" } });
+  const table = (name: string, rank: number, business: number) => ({
+    carriers: "partners",
+    trip: "one-way",
+    season: null,
+    tier: { name, rank },
+    rows: [row("asia", business / 2, business), row("hawaii", 7500 * rank, 15000 * rank)],
+  });
+  return awardChartState({ tables: [table("Award Ticket", 2, 8500), table("Promotion Award Ticket", 1, 4500)], ...overrides });
+}
+
 export function hotelChartState(overrides: Record<string, unknown> = {}) {
   return {
     program: "global/programs/hotel-points",

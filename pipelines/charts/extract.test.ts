@@ -1,8 +1,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { createSchemaValidator } from "../../src/schema.js";
-import { AWARD_SYSTEM_PROMPT, HOTEL_SYSTEM_PROMPT, canonicalAwardState, canonicalHotelState, chartMessage, resolveUnit, slugify, toAwardState, toHotelState, type HotelExtraction } from "./extract.js";
-import type { Airport } from "../../src/geo.js";
+import { AWARD_SYSTEM_PROMPT, HOTEL_SYSTEM_PROMPT, awardExtractionSchema, canonicalAwardState, canonicalHotelState, chartMessage, resolveUnit, slugify, toAwardState, toHotelState, type HotelExtraction } from "./extract.js";
+import { zonesOf, type Airport, type ListedZone, type Zone } from "../../src/geo.js";
 import { airport, airportsFile, chartWorld, TEST_AIRPORTS, timeline, writeData } from "../../src/test-fixtures.js";
 import { validateWrites } from "../partners/steps.js";
 import { checkAwardPrices } from "./check.js";
@@ -10,6 +10,7 @@ import { extraction, prices } from "./fixtures.js";
 import { compareAwardRuns } from "./compare.js";
 
 const KNOWN = new Set(["global/carriers/lh", "global/carriers/nh"]);
+const listed = (zones: Record<string, Zone> | null | undefined, slug: string): ListedZone => zones?.[slug] as ListedZone;
 
 test("slugify lowercases and hyphenates", () => {
   assert.equal(slugify("Asia 1"), "asia-1");
@@ -19,7 +20,7 @@ test("slugify lowercases and hyphenates", () => {
 test("an extraction becomes a valid chart state with normalized slugs and codes", () => {
   const { state, dropped } = toAwardState(extraction(), "global/programs/aeroplan", KNOWN);
   assert.deepEqual(Object.keys(state.zones ?? {}), ["asia-1", "north-america"]);
-  assert.deepEqual(state.zones?.["north-america"].countries, ["CA", "US"]);
+  assert.deepEqual(listed(state.zones, "north-america").countries, ["CA", "US"]);
   assert.deepEqual(state.tables?.[0].rows[0], { from: "asia-1", to: "north-america", symmetric: true, distance: null, prices: prices(35000, 75000) });
   assert.deepEqual(state.surcharges, { default: "low", by_carrier: { "global/carriers/lh": { level: "high", typical_usd: 450 } } });
   assert.deepEqual(dropped, ["surcharge for unknown carrier ZZ"]);
@@ -356,20 +357,20 @@ const withZone = (zone: Partial<ReturnType<typeof extraction>["zones"][number]>)
 
 test("airports already inside a zone's countries or regions are dropped from airports_include", () => {
   const korea = toAwardState(withZone({ countries: ["KR"], airports_include: ["ICN", "GMP", "VVO"] }), "global/programs/aeroplan", KNOWN, AIRPORTS);
-  assert.deepEqual(korea.state.zones?.["north-america"].airports_include, ["VVO"]);
+  assert.deepEqual(listed(korea.state.zones, "north-america").airports_include, ["VVO"]);
   const hawaii = toAwardState(withZone({ regions: ["US-HI"], airports_include: ["HNL"] }), "global/programs/aeroplan", KNOWN, AIRPORTS);
-  assert.deepEqual(hawaii.state.zones?.["north-america"].airports_include, []);
+  assert.deepEqual(listed(hawaii.state.zones, "north-america").airports_include, []);
 });
 
 test("an airport code missing from the airports table is dropped and reported", () => {
   const { state, dropped } = toAwardState(withZone({ airports_include: ["PNH", "KTI"] }), "global/programs/aeroplan", KNOWN, AIRPORTS);
-  assert.deepEqual(state.zones?.["north-america"].airports_include, ["KTI"]);
+  assert.deepEqual(listed(state.zones, "north-america").airports_include, ["KTI"]);
   assert.ok(dropped.some((d) => d.includes("PNH")));
 });
 
 test("without an airports table, airports_include is left as extracted", () => {
   const { state } = toAwardState(withZone({ airports_include: ["PNH"] }), "global/programs/aeroplan", KNOWN);
-  assert.deepEqual(state.zones?.["north-america"].airports_include, ["PNH"]);
+  assert.deepEqual(listed(state.zones, "north-america").airports_include, ["PNH"]);
 });
 
 const cabinTables = (oneWayFirst: number | null, roundTripFirst: number | "none") => {
@@ -408,7 +409,7 @@ test("canonicalAwardState coalesces overlapping and adjacent ranges in a season"
 
 test("an empty airports map leaves airports_include alone", () => {
   const { state } = toAwardState(withZone({ airports_include: ["PNH", "KTI"] }), "global/programs/aeroplan", KNOWN, new Map());
-  assert.deepEqual(state.zones?.["north-america"].airports_include, ["KTI", "PNH"]);
+  assert.deepEqual(listed(state.zones, "north-america").airports_include, ["KTI", "PNH"]);
 });
 
 test("a cabin the price check nulled is not turned into none by a sibling table", () => {
@@ -466,7 +467,7 @@ const aadvantage = () => {
 
 test("a region with its own zone is carved out of the country zone and reported", () => {
   const { state } = toAwardState(aadvantage(), "global/programs/xa-miles", KNOWN, AIRPORTS);
-  assert.deepEqual(state.zones?.["us-canada"].regions_exclude, ["US-AK", "US-HI"]);
+  assert.deepEqual(listed(state.zones, "us-canada").regions_exclude, ["US-AK", "US-HI"]);
 });
 
 test("a carved chart passes validation against the airports table", () => {
@@ -480,7 +481,7 @@ test("a carved chart passes validation against the airports table", () => {
 test("an airport another zone includes is carved out of the country zone by airport", () => {
   const x = extraction({ zones: [zoneOf({ slug: "mainland", countries: ["US"] }), zoneOf({ slug: "islands", airports_include: ["HNL"] })] });
   const { state, carved } = toAwardState(x, "global/programs/xa-miles", KNOWN, AIRPORTS);
-  assert.deepEqual(state.zones?.mainland.airports_exclude, ["HNL"]);
+  assert.deepEqual(listed(state.zones, "mainland").airports_exclude, ["HNL"]);
   assert.deepEqual(carved, ["Zone mainland now excludes HNL because zone islands lists it; confirm the chart prices HNL from islands"]);
 });
 
@@ -488,7 +489,7 @@ test("two zones that both list a country are not carved and still fail validatio
   const x = extraction({ zones: [zoneOf({ slug: "east", countries: ["JP"] }), zoneOf({ slug: "west", countries: ["JP"] })] });
   x.tables[0].rows = [{ ...x.tables[0].rows[0], from: "east", to: "west" }];
   const { state, carved } = toAwardState(x, "global/programs/xa-miles", KNOWN, AIRPORTS);
-  assert.deepEqual(state.zones?.east.regions_exclude, []);
+  assert.deepEqual(listed(state.zones, "east").regions_exclude, []);
   assert.deepEqual(carved, []);
   const chart = timeline("award-chart", "global/award-charts/xa-miles", state as unknown as Record<string, unknown>);
   const issues = validateWrites(writeData(chartWorld()), new Map([[chart.id, chart as never]]));
@@ -499,7 +500,7 @@ test("an airport is not carved out of a zone defined only by a region", () => {
   const x = extraction({ zones: [zoneOf({ slug: "hawaii", regions: ["US-HI"] }), zoneOf({ slug: "asia", countries: ["JP"], airports_include: ["HNL"] })] });
   x.tables[0].rows = [{ ...x.tables[0].rows[0], from: "hawaii", to: "asia" }];
   const { state, carved } = toAwardState({ ...x, surcharges_by_carrier: [] }, "global/programs/xa-miles", KNOWN, AIRPORTS);
-  assert.deepEqual(state.zones?.hawaii.airports_exclude, []);
+  assert.deepEqual(listed(state.zones, "hawaii").airports_exclude, []);
   assert.deepEqual(carved, []);
   const chart = timeline("award-chart", "global/award-charts/xa-miles", state as unknown as Record<string, unknown>);
   const issues = validateWrites(writeData(chartWorld()), new Map([[chart.id, chart as never]]));
@@ -597,7 +598,7 @@ test("duplicate kilometer bands stay duplicates", () => {
   assert.deepEqual(kmBandsOf([[0, 800], [0, 800]]), [{ min: 0, max: 498 }, { min: 0, max: 498 }]);
 });
 
-const mapZone = (slug: string, over: Partial<ReturnType<typeof extraction>["zones"][number]> = {}) => ({ slug, name: slug, countries: [], regions: [], regions_exclude: [], airports_include: [], airports_exclude: [], ...over });
+const mapZone = (slug: string, over: Partial<ReturnType<typeof extraction>["zones"][number]> = {}) => ({ slug, name: slug, rest: false, countries: [], regions: [], regions_exclude: [], airports_include: [], airports_exclude: [], ...over });
 
 const partnerMaps = () => {
   const x = extraction({
@@ -624,7 +625,7 @@ test("a named zone map moves onto every table that names it; the chart keeps its
   const { state, dropped } = toAwardState(partnerMaps(), "global/programs/xa-miles", KNOWN);
   assert.deepEqual(Object.keys(state.zones ?? {}), ["asia-1", "north-america"]);
   assert.deepEqual(state.tables?.map((t) => [t.carriers, Object.keys(t.zones ?? {})]), [["own", ["americas", "europe"]], ["partners", ["london", "north-america"]]]);
-  assert.deepEqual(state.tables?.[1].zones?.london.airports_include, ["LHR"]);
+  assert.deepEqual(listed(state.tables?.[1].zones, "london").airports_include, ["LHR"]);
   assert.deepEqual(dropped, []);
   assert.deepEqual(createSchemaValidator().validateState("award-chart", state), []);
 });
@@ -685,9 +686,9 @@ test("carve-outs run within each zone map and never across sets", () => {
   x.zones = [mapZone("Europe", { countries: ["GB"] }), ...extraction().zones];
   x.zone_maps[1].zones.push(mapZone("Europe", { countries: ["GB"] }));
   const { state, carved } = toAwardState(x, "global/programs/xa-miles", KNOWN, LHR_AIRPORTS);
-  assert.deepEqual(state.zones?.europe.airports_exclude, []);
-  assert.deepEqual(state.tables?.[0].zones?.europe.airports_exclude, []);
-  assert.deepEqual(state.tables?.[1].zones?.europe.airports_exclude, ["LHR"]);
+  assert.deepEqual(listed(state.zones, "europe").airports_exclude, []);
+  assert.deepEqual(listed(state.tables?.[0].zones, "europe").airports_exclude, []);
+  assert.deepEqual(listed(state.tables?.[1].zones, "europe").airports_exclude, ["LHR"]);
   assert.deepEqual(carved, ["Zone europe in zone map oneworld now excludes LHR because zone london lists it; confirm the chart prices LHR from london"]);
 });
 
@@ -697,8 +698,8 @@ test("the airport tidy runs within each zone map and names the map", () => {
   x.zone_maps[1].zones[0].airports_include = ["JFK"];
   const airports = new Map([...LHR_AIRPORTS, ["JFK", airport("JFK", "US", "US-NY", 40.6398, -73.7789)]]);
   const { state, dropped } = toAwardState(x, "global/programs/xa-miles", KNOWN, airports);
-  assert.deepEqual(state.tables?.[1].zones?.london.airports_include, ["LHR"]);
-  assert.deepEqual(state.tables?.[1].zones?.["north-america"].airports_include, []);
+  assert.deepEqual(listed(state.tables?.[1].zones, "london").airports_include, ["LHR"]);
+  assert.deepEqual(listed(state.tables?.[1].zones, "north-america").airports_include, []);
   assert.ok(dropped.includes("airport PNH dropped from zone london in zone map oneworld: it is not in the airports table"), dropped.join("\n"));
 });
 
@@ -921,4 +922,193 @@ test("a points unit that also names a currency or unit is unclear", () => {
   assert.equal(resolveUnit(extraction({ unit_kind: "points", unit_name: "Airpoints Dollars" })), null);
   assert.deepEqual(resolveUnit(extraction({ unit_kind: "points", unit_currency: " ", unit_name: "" })), { kind: "points" });
   assert.throws(() => toAwardState(extraction({ unit_kind: "points", unit_currency: "NZD" }), "global/programs/xa-miles", KNOWN), { message: "the price unit is unclear (points, currency NZD, name null)" });
+});
+
+function tiered() {
+  const x = extraction({ surcharges_by_carrier: [] });
+  const standard = { ...x.tables[0], tier_name: "Award Ticket", tier_rank: 2, rows: [{ ...x.tables[0].rows[0], prices: prices(17000, 85000) }] };
+  x.tables = [{ ...x.tables[0], tier_name: "Promotion Award Ticket", tier_rank: 1 }, standard];
+  return x;
+}
+
+test("the award prompt asks for one table per parallel price column", () => {
+  assert.ok(AWARD_SYSTEM_PROMPT.includes("If a chart prints parallel price columns for the same routes, such as Saver and Standard, Promotion and Award, or base and PLUS miles, write one table per column with tier_name as the page names it and tier_rank 1 for the cheapest."));
+});
+
+test("tables with a tier name and rank become tier tables that never merge", () => {
+  const { state, dropped } = toAwardState(tiered(), "global/programs/xa-miles", KNOWN);
+  assert.deepEqual(state.tables?.map((t) => [t.tier, t.rows[0].prices.business]), [
+    [{ name: "Promotion Award Ticket", rank: 1 }, 75000],
+    [{ name: "Award Ticket", rank: 2 }, 85000],
+  ]);
+  assert.ok(!dropped.some((d) => d.startsWith("merged")), dropped.join("\n"));
+  assert.deepEqual(createSchemaValidator().validateState("award-chart", state), []);
+  assert.equal(writtenIssues(state), "");
+});
+
+test("two tables of one tier merge, and the report line names the tier", () => {
+  const x = tiered();
+  x.tables.push({ ...x.tables[1], rows: [{ ...x.tables[1].rows[0], from: "Asia 1", to: "Asia 1" }] });
+  const { state, dropped } = toAwardState(x, "global/programs/xa-miles", KNOWN);
+  assert.equal(state.tables?.length, 2);
+  assert.ok(dropped.includes("merged 2 tables for partners one-way regular (Award Ticket)"), dropped.join("\n"));
+});
+
+test("a tier with a name but no rank, or a rank but no name, is dropped and reported", () => {
+  for (const [tier_name, tier_rank] of [["Saver", null], [null, 1], ["  ", 1]] as const) {
+    const x = extraction();
+    x.tables[0] = { ...x.tables[0], tier_name, tier_rank };
+    const { state, dropped } = toAwardState(x, "global/programs/xa-miles", KNOWN);
+    assert.equal(state.tables?.[0].tier, undefined);
+    assert.ok(dropped.includes("tier of table partners one-way regular dropped: it needs both a tier_name and a tier_rank"), dropped.join("\n"));
+  }
+});
+
+test("a cabin one tier marks none is not set to none in another tier", () => {
+  const x = tiered();
+  x.tables[0].rows[0].prices = { ...prices(35000, 75000), premium: "none" };
+  x.tables[1] = { ...x.tables[1], trip: "round-trip" };
+  const { state } = toAwardState(x, "global/programs/xa-miles", KNOWN);
+  assert.equal(state.tables?.find((t) => t.tier?.rank === 2)?.rows[0].prices.premium, null);
+});
+
+test("the two-run comparison keys tier tables by tier name", () => {
+  const first = toAwardState(tiered(), "global/programs/xa-miles", KNOWN).state;
+  const x = tiered();
+  x.tables[1].rows[0].prices = prices(17000, 90000);
+  const second = toAwardState(x, "global/programs/xa-miles", KNOWN).state;
+  assert.deepEqual(compareAwardRuns(first, first), []);
+  assert.match(compareAwardRuns(first, second).join("\n"), /tables\[partners, one-way, all seasons, Award Ticket\]\.asia-1>north-america any\.business: run 1 85000, run 2 90000/);
+});
+
+test("the award prompt asks for a catch-all zone when a chart defines one", () => {
+  assert.ok(AWARD_SYSTEM_PROMPT.includes("If a chart defines a zone as all other countries, any route not involving the listed countries, or other destinations, give that zone rest true and no members."));
+});
+
+const catchAllChart = (rest: Partial<ReturnType<typeof extraction>["zones"][number]> & { except?: string[] }) => {
+  const x = extraction({ zones: [...extraction().zones, mapZone("Other Destinations", { rest: true, ...rest })] });
+  x.tables[0].rows.push({ ...x.tables[0].rows[0], from: "North America", to: "Other Destinations" });
+  return x;
+};
+
+test("a zone marked rest becomes a catch-all zone that validates", () => {
+  const { state, dropped } = toAwardState(catchAllChart({}), "global/programs/aeroplan", KNOWN);
+  assert.deepEqual(state.zones?.["other-destinations"], { rest: true, except: [] });
+  assert.ok(state.tables?.[0].rows.some((r) => r.to === "other-destinations" || r.from === "other-destinations"));
+  assert.deepEqual(createSchemaValidator().validateState("award-chart", state), []);
+  assert.deepEqual(dropped, ["surcharge for unknown carrier ZZ"]);
+});
+
+test("a catch-all zone keeps the countries the country check excepted, as codes", () => {
+  const { state } = toAwardState(catchAllChart({ except: ["mx", "CU"] }), "global/programs/aeroplan", KNOWN);
+  assert.deepEqual(state.zones?.["other-destinations"], { rest: true, except: ["CU", "MX"] });
+});
+
+test("a zone marked rest that lists members becomes a catch-all, its members dropped and reported", () => {
+  const { state, dropped } = toAwardState(catchAllChart({ countries: ["SG", "HK"], airports_include: ["LHR"] }), "global/programs/aeroplan", KNOWN, AIRPORTS);
+  assert.deepEqual(state.zones?.["other-destinations"], { rest: true, except: [] });
+  assert.ok(dropped.includes("zone other-destinations is the catch-all zone, so the members it lists (HK, SG, LHR) were dropped"), dropped.join("\n"));
+});
+
+const withRepeatedSlug = () => {
+  const x = catchAllChart({});
+  x.zones.splice(2, 0, mapZone("Asia 1", { countries: ["KR"] }));
+  return x;
+};
+
+test("a named zone dropped from a set with a catch-all drops the catch-all and its rows, so that zone's trips are unknown", () => {
+  const { state, dropped } = toAwardState(withRepeatedSlug(), "global/programs/aeroplan", KNOWN);
+  assert.equal(state.zones?.["other-destinations"], undefined);
+  assert.deepEqual(state.tables?.[0].rows.map((r) => [r.from, r.to]), [["asia-1", "north-america"]]);
+  assert.ok(dropped.includes('zone "Asia 1" was dropped, so the catch-all zone other-destinations was dropped; trips there are unknown'), dropped.join("\n"));
+  assert.deepEqual(zonesOf(TEST_AIRPORTS.find((a) => a.iata === "ICN")!, state.zones ?? {}), []);
+  assert.deepEqual(createSchemaValidator().validateState("award-chart", state), []);
+});
+
+test("a named-zone member that matches no airport drops the set's catch-all, so the country meant is unknown, not priced as everywhere else", () => {
+  const airports = new Map([...TEST_AIRPORTS].map((a) => [a.iata, a]));
+  const cases: [Partial<ReturnType<typeof extraction>["zones"][number]>, string][] = [
+    [{ countries: ["JP", "UK"] }, "zone asia-1 lists UK, which matches no airport"],
+    [{ countries: ["JP"], regions: ["UK-ENG"] }, "zone asia-1 lists UK-ENG, which matches no airport"],
+    [{ countries: ["JP"], airports_include: ["LHR", "QQQ"] }, "zone asia-1 lists QQQ, which matches no airport"],
+  ];
+  for (const [member, line] of cases) {
+    const x = catchAllChart({});
+    x.zones[1] = { ...x.zones[1], ...member };
+    const { state, dropped } = toAwardState(x, "global/programs/aeroplan", KNOWN, airports);
+    assert.equal(state.zones?.["other-destinations"], undefined, line);
+    assert.ok(dropped.includes(`${line}, so the catch-all zone other-destinations was dropped; trips there are unknown`), dropped.join("\n"));
+  }
+});
+
+test("a region no airport has drops the set's catch-all, while a region an airport has keeps it", () => {
+  const airports = new Map([...TEST_AIRPORTS].map((a) => [a.iata, a]));
+  const lost = catchAllChart({});
+  lost.zones[1] = { ...lost.zones[1], countries: ["ES"], regions: ["GB-LND"] };
+  const { state, dropped } = toAwardState(lost, "global/programs/aeroplan", KNOWN, airports);
+  assert.equal(state.zones?.["other-destinations"], undefined);
+  assert.ok(dropped.includes("zone asia-1 lists GB-LND, which matches no airport, so the catch-all zone other-destinations was dropped; trips there are unknown"), dropped.join("\n"));
+  assert.deepEqual(zonesOf(TEST_AIRPORTS.find((a) => a.iata === "LHR")!, state.zones ?? {}), []);
+  const kept = catchAllChart({});
+  kept.zones[1] = { ...kept.zones[1], countries: ["ES"], regions: ["GB-ENG"] };
+  assert.deepEqual(toAwardState(kept, "global/programs/aeroplan", KNOWN, airports).state.zones?.["other-destinations"], { rest: true, except: [] });
+});
+
+test("a table limited to a catch-all dropped with a named zone stops the conversion", () => {
+  const x = withRepeatedSlug();
+  x.tables.push({ ...x.tables[0], carriers: "all", within: { zone: "Other Destinations", countries: [], regions: [], airports: [] }, rows: [{ ...x.tables[0].rows[0], from: "Other Destinations", to: "Other Destinations" }] });
+  assert.throws(() => toAwardState(x, "global/programs/aeroplan", KNOWN), /the table limited to zone Other Destinations was dropped/);
+});
+
+test("a dropped tier table stops the run while another tier of the same trips remains", () => {
+  const noRows = tiered();
+  noRows.tables[1].rows = [];
+  assert.throws(() => toAwardState(noRows, "global/programs/xa-miles", KNOWN), { message: "the Award Ticket tier table for partners one-way regular was dropped (it has no rows) while another tier of the same trips remains; a quote would leave that tier's price out" });
+  const onlyCatchAll = withRepeatedSlug();
+  const [saver] = onlyCatchAll.tables;
+  onlyCatchAll.tables = [{ ...saver, tier_name: "Saver", tier_rank: 1 }, { ...saver, tier_name: "Standard", tier_rank: 2, rows: [saver.rows[1]] }];
+  assert.throws(() => toAwardState(onlyCatchAll, "global/programs/xa-miles", KNOWN), /^Error: the Standard tier table for partners one-way regular was dropped \(every row names a dropped catch-all zone\) while another tier/);
+});
+
+test("tier tables dropped together leave no tier behind, so the run goes on", () => {
+  const x = tiered();
+  x.tables.push({ ...x.tables[0], trip: "round-trip", rows: [] }, { ...x.tables[1], trip: "round-trip", rows: [] });
+  assert.equal(toAwardState(x, "global/programs/xa-miles", KNOWN).state.tables?.length, 2);
+});
+
+const sameCountry = (over: Record<string, unknown> = {}) => {
+  const x = extraction({ surcharges_by_carrier: [] });
+  const general = x.tables[0];
+  x.tables = [general, { ...general, within: { same_country: true }, rows: [{ ...general.rows[0], from: null, to: null, distance_min: 0, prices: prices(7500, 15000) }], ...over }];
+  return x;
+};
+
+test("a table within one country is written as within same-country, and the chart validates", () => {
+  const { state } = toAwardState(sameCountry(), "global/programs/xa-miles", KNOWN);
+  assert.deepEqual(state.tables?.map((t) => t.within), [undefined, "same-country"]);
+  assert.equal(writtenIssues(state), "");
+});
+
+test("the model gives a table within one country as same_country true, never as a zone", () => {
+  const table = (within: unknown) => awardExtractionSchema.safeParse({ ...extraction(), tables: [{ ...extraction().tables[0], within }] });
+  assert.deepEqual((table({ same_country: true }).data?.tables[0].within), { same_country: true });
+  assert.equal(table({ same_country: false }).success, false);
+});
+
+test("a table within one country that is dropped stops the run", () => {
+  stopsWith(sameCountry({ rows: [] }), "the table limited to one country was dropped (it has no rows)");
+});
+
+test("the prompt asks for same_country when a table applies within one country, whichever country", () => {
+  assert.ok(AWARD_SYSTEM_PROMPT.includes("If a table applies to flights within one country, whichever country that is (for example partner domestic flights), set within to same_country."));
+});
+
+test("the prompt pins the round 3 extraction rules from the diagnosis", () => {
+  for (const sentence of [
+    "Zones within one map must not overlap. If two printed routes share an airport, make a smaller zone for that airport and repeat the row for each zone.",
+    "Skip round-the-world and multi-carrier itinerary charts; mention them in notes.",
+    "A seasonal table carries every cabin the chart prices in that season; copy cabins printed once for all seasons into each season's table.",
+    "If a price depends on the flight number, leave it null.",
+    "Keep charts with different zone maps (for example short-haul and long-haul) as separate tables.",
+  ]) assert.ok(AWARD_SYSTEM_PROMPT.includes(sentence), sentence);
 });
