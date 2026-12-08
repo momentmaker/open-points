@@ -909,6 +909,72 @@
           "url": "https://upgradedpoints.com/credit-cards/reviews/southwest-rapid-rewards-priority-card/welcome-offer-history/"
         }
       ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 60000,
+                    "program": "global/programs/southwest-rapid-rewards",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 200000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 90000,
+                    "program": "global/programs/southwest-rapid-rewards",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 300000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2026-12-07",
+        "not_before": "2026-03-01"
+      },
+      "key": "2026-12-offers-public",
+      "note": "Seen by the watcher's first check on 2026-12-07; our data's last recorded date before that was 2026-03-01.",
+      "sources": [
+        {
+          "accessed": "2026-12-07",
+          "archive_url": "https://web.archive.org/web/20261207182913/https://creditcards.chase.com/travel-credit-cards/southwest/priority",
+          "kind": "official-page",
+          "quote": "Earn 90,000 bonus points after you spend $3,000 on purchases in the first 3 months from account opening.",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/travel-credit-cards/southwest/priority"
+        }
+      ]
     }
   ],
   "initial": {

@@ -534,6 +534,48 @@
           "url": "https://creditcards.chase.com/travel-credit-cards/world-of-hyatt-credit-card"
         }
       ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "op": "add",
+          "path": "/earn/flights",
+          "to": {
+            "auto_top_category": false,
+            "cap": null,
+            "cap_group": null,
+            "category": "flights",
+            "channel": "direct",
+            "label": "2X on airline tickets purchased directly from airlines",
+            "min_transaction": null,
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 2,
+            "rotating": false,
+            "rounding": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2026-12-07",
+        "not_before": "2026-09-07"
+      },
+      "key": "2026-12-earn-flights",
+      "note": "Seen by the watcher's first check on 2026-12-07; our data's last recorded date before that was 2026-09-07.",
+      "sources": [
+        {
+          "accessed": "2026-12-07",
+          "archive_url": null,
+          "kind": "official-page",
+          "quote": "Earn unlimited 2X Bonus Points per $1 spent at restaurants, on airline tickets purchased directly from airlines",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/travel-credit-cards/world-of-hyatt-credit-card"
+        }
+      ]
     }
   ],
   "initial": {

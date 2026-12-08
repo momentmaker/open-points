@@ -2,10 +2,106 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <title>open-points changes</title>
   <id>https://github.com/momentmaker/open-points/feeds/changes</id>
-  <updated>2026-12-06T00:00:00Z</updated>
+  <updated>2026-12-07T00:00:00Z</updated>
   <link rel="alternate" href="https://github.com/momentmaker/open-points"/>
   <link rel="self" href="https://raw.githubusercontent.com/momentmaker/open-points/main/feeds/changes.atom"/>
   <author><name>open-points</name></author>
+  <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/amex/hilton-aspire#2026-12-offers-public</id>
+    <title>Hilton Honors American Express Aspire Card: public welcome offer: 175,000 points after $6,000 in 6 months → 200,000 points after $6,000 in 6 months (new applicants)</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/hilton-aspire.json"/>
+    <updated>2026-12-07T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/amex/hilton-honors-business#2026-12-earn-hotels</id>
+    <title>Hilton Honors American Express Business Card: earn rate on hotels: new, 12x (new applicants)</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/hilton-honors-business.json"/>
+    <updated>2026-12-07T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/amex/hilton-honors-business#2026-12-earn-other</id>
+    <title>Hilton Honors American Express Business Card: earn rate on other: 3x → 5x (new applicants)</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/hilton-honors-business.json"/>
+    <updated>2026-12-07T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/amex/hilton-honors-business#2026-12-offers</id>
+    <title>Hilton Honors American Express Business Card: /offers changed</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/hilton-honors-business.json"/>
+    <updated>2026-12-07T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/amex/marriott-bevy#2026-12-offers-public</id>
+    <title>Marriott Bonvoy Bevy® American Express® Card: public welcome offer: 135,000 points after $7,000 in 6 months → 85,000 points after $5,000 in 6 months (new applicants)</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/marriott-bevy.json"/>
+    <updated>2026-12-07T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/amex/marriott-brilliant#2026-12-offers-public</id>
+    <title>Marriott Bonvoy Brilliant® American Express® Card: public welcome offer: 150,000 points after $8,000 in 6 months → 100,000 points after $6,000 in 6 months (new applicants)</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/marriott-brilliant.json"/>
+    <updated>2026-12-07T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/amex/marriott-business#2026-12-offers</id>
+    <title>Marriott Bonvoy Business® American Express® Card: /offers changed</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/marriott-business.json"/>
+    <updated>2026-12-07T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/capital-one/spark-miles-select#2026-12-offers-public</id>
+    <title>Capital One Spark Miles Select for Business: public welcome offer: 20,000 points after $3,000 in 3 months → 50,000 points after $4,500 in 3 months (new applicants)</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/capital-one/spark-miles-select.json"/>
+    <updated>2026-12-07T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/ihg-business#2026-12-offers-public</id>
+    <title>IHG One Rewards Business Credit Card: public welcome offer: 190,000 points after $5,000 in 3 months → 150,000 points after $4,000 in 3 months (new applicants)</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/ihg-business.json"/>
+    <updated>2026-12-07T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/ihg-one-rewards#2026-12-offers-public</id>
+    <title>IHG One Rewards Credit Card: public welcome offer: 125,000 points after $2,000 in 3 months → 80,000 points after $2,000 in 3 months (new applicants)</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/ihg-one-rewards.json"/>
+    <updated>2026-12-07T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/ihg-premier#2026-12-offers-public</id>
+    <title>IHG One Rewards Premier Credit Card: public welcome offer: 180,000 points after $3,000 in 3 months → 140,000 points after $3,000 in 3 months (new applicants)</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/ihg-premier.json"/>
+    <updated>2026-12-07T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/southwest-plus#2026-12-offers-public</id>
+    <title>Southwest Rapid Rewards® Plus Credit Card: public welcome offer: 50,000 points after $1,000 in 3 months → 80,000 points after $1,000 in 3 months (new applicants)</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/southwest-plus.json"/>
+    <updated>2026-12-07T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/southwest-premier-business#2026-12-offers-public</id>
+    <title>Southwest Rapid Rewards® Premier Business Credit Card: public welcome offer: 80,000 points after $3,000 in 3 months → 60,000 points after $3,000 in 3 months (new applicants)</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/southwest-premier-business.json"/>
+    <updated>2026-12-07T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/southwest-premier#2026-12-offers-public</id>
+    <title>Southwest Rapid Rewards® Premier Credit Card: public welcome offer: 55,000 points after $1,500 in 3 months → 85,000 points after $2,000 in 3 months (new applicants)</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/southwest-premier.json"/>
+    <updated>2026-12-07T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/southwest-priority#2026-12-offers-public</id>
+    <title>Southwest Rapid Rewards® Priority Credit Card: public welcome offer: 60,000 points after $2,000 in 3 months → 90,000 points after $3,000 in 3 months (new applicants)</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/southwest-priority.json"/>
+    <updated>2026-12-07T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/world-of-hyatt#2026-12-earn-flights</id>
+    <title>World of Hyatt Credit Card: earn rate on flights: new, 2x (new applicants)</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/world-of-hyatt.json"/>
+    <updated>2026-12-07T00:00:00Z</updated>
+  </entry>
   <entry>
     <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/capital-one/spark-miles-select#2026-12-business-terms</id>
     <title>Capital One Spark Miles Select for Business: /business changed</title>
@@ -1109,101 +1205,5 @@
     <title>Southwest Rapid Rewards® Premier Credit Card: earn rate on dining: new, 2x (new applicants)</title>
     <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/southwest-premier.json"/>
     <updated>2025-07-24T00:00:00Z</updated>
-  </entry>
-  <entry>
-    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/southwest-premier#2025-07-earn-groceries</id>
-    <title>Southwest Rapid Rewards® Premier Credit Card: earn rate on groceries: new, 2x (new applicants)</title>
-    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/southwest-premier.json"/>
-    <updated>2025-07-24T00:00:00Z</updated>
-  </entry>
-  <entry>
-    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/southwest-priority#2025-08-annual-fee</id>
-    <title>Southwest Rapid Rewards® Priority Credit Card: annual fee: $149 → $229 (new applicants)</title>
-    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/southwest-priority.json"/>
-    <updated>2025-07-24T00:00:00Z</updated>
-  </entry>
-  <entry>
-    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/southwest-priority#2025-08-earn-dining</id>
-    <title>Southwest Rapid Rewards® Priority Credit Card: earn rate on dining: new, 2x (new applicants)</title>
-    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/southwest-priority.json"/>
-    <updated>2025-07-24T00:00:00Z</updated>
-  </entry>
-  <entry>
-    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/southwest-priority#2025-08-earn-flights</id>
-    <title>Southwest Rapid Rewards® Priority Credit Card: earn rate on flights: 3x → 4x (new applicants)</title>
-    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/southwest-priority.json"/>
-    <updated>2025-07-24T00:00:00Z</updated>
-  </entry>
-  <entry>
-    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/southwest-priority#2025-08-earn-gas</id>
-    <title>Southwest Rapid Rewards® Priority Credit Card: earn rate on gas: new, 2x (new applicants)</title>
-    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/southwest-priority.json"/>
-    <updated>2025-07-24T00:00:00Z</updated>
-  </entry>
-  <entry>
-    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/amex/hilton-honors#2025-07-offers-public</id>
-    <title>Hilton Honors American Express Card: public welcome offer: 100,000 points after $2,000 in 6 months → 70,000 points after $2,000 in 6 months (new applicants)</title>
-    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/hilton-honors.json"/>
-    <updated>2025-07-11T00:00:00Z</updated>
-  </entry>
-  <entry>
-    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/world-of-hyatt#2025-07-offers-public</id>
-    <title>World of Hyatt Credit Card: public welcome offer: 30,000 points after $3,000 in 3 months → 25,000 points after $12,000 in 6 months (new applicants) [unverified]</title>
-    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/world-of-hyatt.json"/>
-    <updated>2025-07-11T00:00:00Z</updated>
-  </entry>
-  <entry>
-    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/sapphire-preferred#2025-07-offers-public</id>
-    <title>Chase Sapphire Preferred: public welcome offer: 60,000 points after $4,000 in 3 months → 75,000 points after $5,000 in 3 months (new applicants)</title>
-    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/sapphire-preferred.json"/>
-    <updated>2025-07-03T00:00:00Z</updated>
-  </entry>
-  <entry>
-    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/sapphire-reserve#2025-06-earn-car-rentals-portal</id>
-    <title>Chase Sapphire Reserve: earn rate on car-rentals booked through the issuer's travel site: removed (was 10x) (new applicants)</title>
-    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/sapphire-reserve.json"/>
-    <updated>2025-06-25T00:00:00Z</updated>
-  </entry>
-  <entry>
-    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/sapphire-reserve#2025-06-earn-dining-portal</id>
-    <title>Chase Sapphire Reserve: earn rate on dining booked through the issuer's travel site: removed (was 10x) (new applicants)</title>
-    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/sapphire-reserve.json"/>
-    <updated>2025-06-25T00:00:00Z</updated>
-  </entry>
-  <entry>
-    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/sapphire-reserve#2025-06-earn-flights-portal</id>
-    <title>Chase Sapphire Reserve: earn rate on flights booked through the issuer's travel site: removed (was 5x) (new applicants)</title>
-    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/sapphire-reserve.json"/>
-    <updated>2025-06-25T00:00:00Z</updated>
-  </entry>
-  <entry>
-    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/sapphire-reserve#2025-06-earn-hotels-portal</id>
-    <title>Chase Sapphire Reserve: earn rate on hotels booked through the issuer's travel site: removed (was 10x) (new applicants)</title>
-    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/sapphire-reserve.json"/>
-    <updated>2025-06-25T00:00:00Z</updated>
-  </entry>
-  <entry>
-    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/sapphire-reserve#2025-06-earn-travel</id>
-    <title>Chase Sapphire Reserve: earn rate on travel: removed (was 3x) (new applicants)</title>
-    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/sapphire-reserve.json"/>
-    <updated>2025-06-25T00:00:00Z</updated>
-  </entry>
-  <entry>
-    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/sapphire-reserve#2025-06-annual-fee</id>
-    <title>Chase Sapphire Reserve: annual fee: $550 → $795 (new applicants)</title>
-    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/sapphire-reserve.json"/>
-    <updated>2025-06-23T00:00:00Z</updated>
-  </entry>
-  <entry>
-    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/sapphire-reserve#2025-06-earn-flights</id>
-    <title>Chase Sapphire Reserve: earn rate on flights: new, 4x (new applicants)</title>
-    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/sapphire-reserve.json"/>
-    <updated>2025-06-23T00:00:00Z</updated>
-  </entry>
-  <entry>
-    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/sapphire-reserve#2025-06-earn-hotels</id>
-    <title>Chase Sapphire Reserve: earn rate on hotels: new, 4x (new applicants)</title>
-    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/sapphire-reserve.json"/>
-    <updated>2025-06-23T00:00:00Z</updated>
   </entry>
 </feed>
