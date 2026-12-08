@@ -23,6 +23,6 @@ export function sampleExtraction(): ExtractedCard {
         quote: "3X points on dining",
       },
     ],
-    public_offer: { value: { points: 50000, spend_minor: 400000, currency: "USD", months: 3 }, quote: "Earn 50,000 bonus points" },
+    public_offer: { value: { points: 50000, spend_minor: 400000, currency: "USD", months: 3 }, quote: "Earn 50,000 bonus points after you spend $4,000" },
   };
 }

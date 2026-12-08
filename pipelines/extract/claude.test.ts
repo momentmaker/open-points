@@ -12,7 +12,7 @@ const CTX: ExtractionContext = {
   categories: ["dining", "travel", "other"],
 };
 
-const PAGE = "Chase Sapphire Reserve. Visa Infinite. $550 Annual Fee. no foreign transaction fees. 3X points on dining. Earn 50,000 bonus points";
+const PAGE = "Chase Sapphire Reserve. Visa Infinite. $550 Annual Fee. no foreign transaction fees. 3X points on dining. Earn 50,000 bonus points after you spend $4,000";
 
 function stubClient(response: Record<string, unknown>) {
   const requests: Record<string, unknown>[] = [];
@@ -136,4 +136,8 @@ test("isStored tells whether a page would be served without an API call", async 
 
 test("the prompt tells the model to flag bonuses stated as a ceiling", () => {
   assert.match(SYSTEM_PROMPT, /If the page states the bonus as a ceiling \('as high as', 'up to'\), set up_to true\./);
+});
+
+test("the prompt says the earn rate is the total when the page also gives a breakdown", () => {
+  assert.match(SYSTEM_PROMPT, /If the page gives a total rate and a breakdown of it \(e\.g\. '10x total miles: 4 miles from the card plus 6 from the program'\), the earn rate is the total\./);
 });
