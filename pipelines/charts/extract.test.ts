@@ -1041,6 +1041,19 @@ test("a named-zone member that matches no airport drops the set's catch-all, so 
   }
 });
 
+test("a region no airport has drops the set's catch-all, while a region an airport has keeps it", () => {
+  const airports = new Map([...TEST_AIRPORTS].map((a) => [a.iata, a]));
+  const lost = catchAllChart({});
+  lost.zones[1] = { ...lost.zones[1], countries: ["ES"], regions: ["GB-LND"] };
+  const { state, dropped } = toAwardState(lost, "global/programs/aeroplan", KNOWN, airports);
+  assert.equal(state.zones?.["other-destinations"], undefined);
+  assert.ok(dropped.includes("zone asia-1 lists GB-LND, which matches no airport, so the catch-all zone other-destinations was dropped; trips there are unknown"), dropped.join("\n"));
+  assert.deepEqual(zonesOf(TEST_AIRPORTS.find((a) => a.iata === "LHR")!, state.zones ?? {}), []);
+  const kept = catchAllChart({});
+  kept.zones[1] = { ...kept.zones[1], countries: ["ES"], regions: ["GB-ENG"] };
+  assert.deepEqual(toAwardState(kept, "global/programs/aeroplan", KNOWN, airports).state.zones?.["other-destinations"], { rest: true, except: [] });
+});
+
 test("a table limited to a catch-all dropped with a named zone stops the conversion", () => {
   const x = withRepeatedSlug();
   x.tables.push({ ...x.tables[0], carriers: "all", within: { zone: "Other Destinations", countries: [], regions: [], airports: [] }, rows: [{ ...x.tables[0].rows[0], from: "Other Destinations", to: "Other Destinations" }] });

@@ -521,6 +521,14 @@ test("a named zone listing a code that is not an ISO country fails when its set 
   assert.match(messagesFor(withChart(state)), /zone "europe" lists UK, XX-01, which name no ISO 3166-1 country; the country meant would be priced from catch-all zone "elsewhere"/);
 });
 
+test("a named zone listing a region no airport has fails when its set has a catch-all", () => {
+  const state = awardChartState();
+  Object.assign(state.zones as any, { elsewhere: catchAll(), europe: { ...zoneOf(["ES"]), regions: ["GB-LND"] } });
+  assert.match(messagesFor(withChart(state)), /zone "europe" lists GB-LND, which no airport in the airports table has; its airports would be priced from catch-all zone "elsewhere"/);
+  (state.zones as any).europe.regions = ["GB-ENG"];
+  assert.equal(messagesFor(withChart(state)), "");
+});
+
 test("a named zone listing a code that is not an ISO country passes when its set has no catch-all", () => {
   const state = awardChartState();
   (state.zones as any).europe = zoneOf(["ES", "UK"]);

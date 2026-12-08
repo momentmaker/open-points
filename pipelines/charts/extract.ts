@@ -360,12 +360,13 @@ function catchAllZone(z: ExtractedZone, key: string, map: string | null, dropped
 // Catch-all zones removed because a named zone of their set was dropped or lost members, by zone map (null for the chart's zones).
 type LostCatchAlls = Map<string | null, Set<string>>;
 
-// A code no airport resolves to (UK for GB) leaves the country meant in no named zone.
+// A code no airport resolves to (UK for GB, or the real region GB-LND the airports table files under GB-ENG) leaves the airports meant in no named zone.
 function membersMatchingNoAirport(zone: ListedZone, airports: Map<string, Airport> | undefined): string[] {
   const knownAirports = airports !== undefined && airports.size > 0;
+  const airportRegions = knownAirports ? new Set([...airports.values()].map((a) => a.region)) : undefined;
   return [
     ...zone.countries.filter((code) => !isIsoCountry(code)),
-    ...zone.regions.filter((code) => !isIsoCountry(code.split("-")[0])),
+    ...zone.regions.filter((code) => !isIsoCountry(code.split("-")[0]) || (airportRegions !== undefined && !airportRegions.has(code))),
     ...(knownAirports ? zone.airports_include.filter((code) => !airports.has(code)) : []),
   ];
 }

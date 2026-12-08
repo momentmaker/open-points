@@ -141,7 +141,7 @@ function checkTables(state: ChartState, operator: string | undefined, report: (m
   if (zoneSets(state.zones, tables).length > 0) checkTableClashes(tables, operator, report);
 }
 
-function checkCatchAll(zones: Record<string, Zone>, owner: string, report: (message: string) => void): void {
+function checkCatchAll(zones: Record<string, Zone>, owner: string, airports: Airport[], report: (message: string) => void): void {
   const rests = Object.keys(zones).filter((slug) => isRestZone(zones[slug])).sort();
   if (rests.length > 1) report(`${owner}zones ${rests.map((slug) => `"${slug}"`).join(" and ")} are both catch-all zones; keep one`);
   for (const slug of rests) {
@@ -150,9 +150,12 @@ function checkCatchAll(zones: Record<string, Zone>, owner: string, report: (mess
     if (notIso.length > 0) report(`${owner}catch-all zone "${slug}" excepts ${notIso.join(", ")}, which ${notIso.length === 1 ? "is not an ISO 3166-1 country code" : "are not ISO 3166-1 country codes"}; if a named zone listed it, fix the code there, since the country meant falls to the catch-all`);
   }
   if (rests.length === 0) return;
+  const airportRegions = new Set(airports.map((a) => a.region));
   for (const [slug, zone] of Object.entries(namedZones(zones))) {
     const notIso = [...zone.countries.filter((code) => !isIsoCountry(code)), ...zone.regions.filter((code) => !isIsoCountry(code.split("-")[0]))];
     if (notIso.length > 0) report(`${owner}zone "${slug}" lists ${notIso.join(", ")}, which name no ISO 3166-1 country; the country meant would be priced from catch-all zone "${rests[0]}"`);
+    const noAirport = airports.length > 0 ? zone.regions.filter((code) => isIsoCountry(code.split("-")[0]) && !airportRegions.has(code)) : [];
+    if (noAirport.length > 0) report(`${owner}zone "${slug}" lists ${noAirport.join(", ")}, which no airport in the airports table has; its airports would be priced from catch-all zone "${rests[0]}"`);
   }
 }
 
@@ -195,7 +198,7 @@ export function checkCharts(dataset: Dataset): Issue[] {
       for (const set of zoneSets(state.zones, state.tables ?? [])) {
         const owner = set.owner === "chart" ? "" : `${set.tables.map((t) => `tables[${t}]`).join(", ")} `;
         if (Object.hasOwn(set.zones, SAME_COUNTRY)) report(`${owner}zone "${SAME_COUNTRY}" has the name same-country tables use; rename it`);
-        checkCatchAll(set.zones, owner, report);
+        checkCatchAll(set.zones, owner, airports, report);
         checkZoneOverlap(set.zones, owner, airports, report);
       }
     }
