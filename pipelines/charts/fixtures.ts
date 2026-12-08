@@ -25,6 +25,8 @@ export function extraction(over: Partial<AwardExtraction> = {}): AwardExtraction
         distance_basis: null,
         zone_map: null,
         within: null,
+        tier_name: null,
+        tier_rank: null,
         rows: [{ from: "North America", to: "Asia 1", symmetric: true, distance_min: null, distance_max: null, prices: prices(35000, 75000), page: 0 }],
       },
     ],

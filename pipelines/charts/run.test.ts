@@ -4,7 +4,7 @@ import type { Timeline } from "../../src/replay.js";
 import { airport, awardChartState, chartWorld, timeline, writeData } from "../../src/test-fixtures.js";
 import { validateWrites } from "../partners/steps.js";
 import type { AskRequest, StructuredAsk } from "./ask.js";
-import { extraction } from "./fixtures.js";
+import { extraction, prices } from "./fixtures.js";
 import { buildChart } from "./run.js";
 
 const askReturning = (output: unknown): StructuredAsk => ({
@@ -384,6 +384,25 @@ test("a run 2 zone overlapping a run 1 zone by less than half stays unmatched", 
 test("a run 1 zone already matched by slug is not taken by another run 2 zone", async () => {
   const { markdown } = await seaRun(["TH", "VN", "SG"], "southeast-asia", ["TH", "VN", "SG"]);
   assert.doesNotMatch(markdown, /matched run 1 zone|not added|disagree/);
+});
+
+test("run 2 zone alignment renames the zone in every tier table, so the runs agree", async () => {
+  const base = extraction();
+  const tierTables = (to: string) => [["Saver", 35000, 75000], ["Standard", 50000, 110000]].map(([name, economy, business], i) => ({
+    ...base.tables[0],
+    tier_name: name as string,
+    tier_rank: i + 1,
+    rows: [{ ...base.tables[0].rows[0], from: "North America", to, prices: prices(economy as number, business as number) }],
+  }));
+  const na = zone("North America", ["US", "CA"]);
+  const tierPage = [{ ...seaPage[0], text: `${seaPage[0].text} Standard: Economy 50,000. Business 110,000` }];
+  const { timeline: written, markdown } = await buildChart({
+    program: "global/programs/aeroplan", programName: "Aeroplan", kind: "award-chart", pages: tierPage,
+    ask: askSequence([extraction({ zones: [na, zone("southeast-asia", ["TH", "VN", "SG"])], tables: tierTables("southeast-asia") }), extraction({ zones: [na, zone("sudeste-asiatico", ["TH", "VN", "SG"])], tables: tierTables("sudeste-asiatico") })]),
+    knownCarriers: new Set(), existing: null, skipped: [], today: "2026-12-08", runs: 2,
+  });
+  assert.deepEqual((written?.initial.state as any).tables.map((t: any) => [t.tier.name, t.rows[0].to]), [["Saver", "southeast-asia"], ["Standard", "southeast-asia"]]);
+  assert.doesNotMatch(markdown, /disagree/);
 });
 
 test("a zone with no members counts several rows in the plural", async () => {

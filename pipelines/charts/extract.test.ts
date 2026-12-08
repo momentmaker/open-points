@@ -922,3 +922,60 @@ test("a points unit that also names a currency or unit is unclear", () => {
   assert.deepEqual(resolveUnit(extraction({ unit_kind: "points", unit_currency: " ", unit_name: "" })), { kind: "points" });
   assert.throws(() => toAwardState(extraction({ unit_kind: "points", unit_currency: "NZD" }), "global/programs/xa-miles", KNOWN), { message: "the price unit is unclear (points, currency NZD, name null)" });
 });
+
+function tiered() {
+  const x = extraction({ surcharges_by_carrier: [] });
+  const standard = { ...x.tables[0], tier_name: "Award Ticket", tier_rank: 2, rows: [{ ...x.tables[0].rows[0], prices: prices(17000, 85000) }] };
+  x.tables = [{ ...x.tables[0], tier_name: "Promotion Award Ticket", tier_rank: 1 }, standard];
+  return x;
+}
+
+test("the award prompt asks for one table per parallel price column", () => {
+  assert.ok(AWARD_SYSTEM_PROMPT.includes("If a chart prints parallel price columns for the same routes, such as Saver and Standard, Promotion and Award, or base and PLUS miles, write one table per column with tier_name as the page names it and tier_rank 1 for the cheapest."));
+});
+
+test("tables with a tier name and rank become tier tables that never merge", () => {
+  const { state, dropped } = toAwardState(tiered(), "global/programs/xa-miles", KNOWN);
+  assert.deepEqual(state.tables?.map((t) => [t.tier, t.rows[0].prices.business]), [
+    [{ name: "Promotion Award Ticket", rank: 1 }, 75000],
+    [{ name: "Award Ticket", rank: 2 }, 85000],
+  ]);
+  assert.ok(!dropped.some((d) => d.startsWith("merged")), dropped.join("\n"));
+  assert.deepEqual(createSchemaValidator().validateState("award-chart", state), []);
+  assert.equal(writtenIssues(state), "");
+});
+
+test("two tables of one tier merge, and the report line names the tier", () => {
+  const x = tiered();
+  x.tables.push({ ...x.tables[1], rows: [{ ...x.tables[1].rows[0], from: "Asia 1", to: "Asia 1" }] });
+  const { state, dropped } = toAwardState(x, "global/programs/xa-miles", KNOWN);
+  assert.equal(state.tables?.length, 2);
+  assert.ok(dropped.includes("merged 2 tables for partners one-way regular (Award Ticket)"), dropped.join("\n"));
+});
+
+test("a tier with a name but no rank, or a rank but no name, is dropped and reported", () => {
+  for (const [tier_name, tier_rank] of [["Saver", null], [null, 1], ["  ", 1]] as const) {
+    const x = extraction();
+    x.tables[0] = { ...x.tables[0], tier_name, tier_rank };
+    const { state, dropped } = toAwardState(x, "global/programs/xa-miles", KNOWN);
+    assert.equal(state.tables?.[0].tier, undefined);
+    assert.ok(dropped.includes("tier of table partners one-way regular dropped: it needs both a tier_name and a tier_rank"), dropped.join("\n"));
+  }
+});
+
+test("a cabin one tier marks none is not set to none in another tier", () => {
+  const x = tiered();
+  x.tables[0].rows[0].prices = { ...prices(35000, 75000), premium: "none" };
+  x.tables[1] = { ...x.tables[1], trip: "round-trip" };
+  const { state } = toAwardState(x, "global/programs/xa-miles", KNOWN);
+  assert.equal(state.tables?.find((t) => t.tier?.rank === 2)?.rows[0].prices.premium, null);
+});
+
+test("the two-run comparison keys tier tables by tier name", () => {
+  const first = toAwardState(tiered(), "global/programs/xa-miles", KNOWN).state;
+  const x = tiered();
+  x.tables[1].rows[0].prices = prices(17000, 90000);
+  const second = toAwardState(x, "global/programs/xa-miles", KNOWN).state;
+  assert.deepEqual(compareAwardRuns(first, first), []);
+  assert.match(compareAwardRuns(first, second).join("\n"), /tables\[partners, one-way, all seasons, Award Ticket\]\.asia-1>north-america any\.business: run 1 85000, run 2 90000/);
+});

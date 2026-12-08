@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { SCHEMA_BASE } from "./schema.js";
-import { airportsFile, awardChartState, chartWorld, event, hotelChartState, ruleState, smallWorld, source, TEST_AIRPORTS, timeline, tl, writeData } from "./test-fixtures.js";
+import { airportsFile, awardChartState, chartWorld, event, hotelChartState, ruleState, smallWorld, source, TEST_AIRPORTS, tieredChartState, timeline, tl, writeData } from "./test-fixtures.js";
 import { validate } from "./validate.js";
 
 const CARD = "us/cards/test-bank/test-card";
@@ -445,4 +445,42 @@ test("areas listing the same codes in another order are the same area", () => {
   twice.push({ ...structuredClone(twice[0]), within: { countries: ["US", "CA"], regions: [], airports: [] }, rows: [twice[0].rows[2]] });
   twice.push({ ...structuredClone(twice[0]), within: NORTH_AMERICA, rows: [twice[0].rows[3]] });
   assert.match(messagesFor(withChart(awardChartState({ tables: twice }))), /tables\[2\] and tables\[3\] have the same carriers, trip and season; merge them/);
+});
+
+const tieredTables = () => structuredClone(tieredChartState().tables) as any[];
+
+test("promotion and standard tier tables pricing the same routes validate", () => {
+  assert.equal(messagesFor(withChart(tieredChartState())), "");
+});
+
+test("a tiered and an untiered table for the same trips fail", () => {
+  const tables = tieredTables();
+  delete tables[1].tier;
+  const messages = messagesFor(withChart(awardChartState({ tables })));
+  assert.match(messages, /tables\[0\] and tables\[1\] match the same trips; give both a tier or neither/);
+  assert.doesNotMatch(messages, /merge them/);
+});
+
+test("two tier tables for the same trips with the same rank fail", () => {
+  const tables = tieredTables();
+  tables[0].tier.rank = 1;
+  const messages = messagesFor(withChart(awardChartState({ tables })));
+  assert.match(messages, /tables\[0\] and tables\[1\] match the same trips and both have tier rank 1/);
+  assert.doesNotMatch(messages, /merge them/);
+});
+
+test("tier tables for the same trips must share one zone map", () => {
+  const tables = twoZoneMaps().map((table, rank) => ({ ...table, carriers: "own", tier: { name: `Tier ${rank + 1}`, rank: rank + 1 } }));
+  assert.match(messagesFor(withChart(awardChartState({ tables }))), /tables\[0\] and tables\[1\] use different zone maps/);
+});
+
+test("a distance-only tier table clashes only with a zone table of the same tier rank", () => {
+  const clash = /price the same carriers by zone and by distance; keep one/;
+  const tables = tieredTables();
+  tables.push({ ...distanceOnlyTable(), carriers: "partners", tier: { name: "Award Ticket", rank: 2 } });
+  assert.match(messagesFor(withChart(awardChartState({ tables }))), clash);
+  const otherRank = tieredTables();
+  otherRank.splice(0, 1);
+  otherRank.push({ ...distanceOnlyTable(), carriers: "partners", tier: { name: "Award Ticket", rank: 2 } });
+  assert.doesNotMatch(messagesFor(withChart(awardChartState({ tables: otherRank }))), clash);
 });

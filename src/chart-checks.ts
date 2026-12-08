@@ -21,6 +21,7 @@ interface ChartTable {
   distance_basis?: string;
   zones?: Record<string, Zone>;
   within?: unknown;
+  tier?: { name: string; rank: number };
   rows: ChartRow[];
 }
 interface ChartState {
@@ -73,11 +74,24 @@ function checkTableClashes(tables: ChartTable[], operator: string | undefined, r
   tables.forEach((distanceTable, d) => {
     if (!isDistanceOnlyTable(distanceTable)) return;
     tables.forEach((zoneTable, z) => {
-      if (isZoneTable(zoneTable) && canonicalJson(areaKey(distanceTable.within)) === canonicalJson(areaKey(zoneTable.within)) && carriersClash(distanceTable.carriers, zoneTable.carriers, operator)) {
+      if (isZoneTable(zoneTable) && distanceTable.tier?.rank === zoneTable.tier?.rank && canonicalJson(areaKey(distanceTable.within)) === canonicalJson(areaKey(zoneTable.within)) && carriersClash(distanceTable.carriers, zoneTable.carriers, operator)) {
         report(`tables[${Math.min(d, z)}] and tables[${Math.max(d, z)}] price the same carriers by zone and by distance; keep one`);
       }
     });
   });
+}
+
+// Tables that match the same trips are either price tiers of one route, sharing its zone map, or one table split in two.
+function checkSameTrips(tables: ChartTable[], earlier: number[], t: number, report: (message: string) => void): void {
+  const table = tables[t];
+  const first = earlier[0];
+  const sameZones = canonicalJson(tables[first].zones) === canonicalJson(table.zones);
+  if (!sameZones) report(`tables[${first}] and tables[${t}] use different zone maps; one carrier set can use one zone map per trip and season`);
+  const mixed = earlier.find((e) => (tables[e].tier === undefined) !== (table.tier === undefined));
+  const sameRank = earlier.find((e) => table.tier !== undefined && tables[e].tier?.rank === table.tier.rank);
+  if (mixed !== undefined) report(`tables[${mixed}] and tables[${t}] match the same trips; give both a tier or neither`);
+  else if (sameRank !== undefined) report(`tables[${sameRank}] and tables[${t}] match the same trips and both have tier rank ${table.tier?.rank}`);
+  else if (table.tier === undefined && sameZones) report(`tables[${first}] and tables[${t}] have the same carriers, trip and season; merge them`);
 }
 
 function checkTables(state: ChartState, operator: string | undefined, report: (message: string) => void): void {
@@ -89,14 +103,13 @@ function checkTables(state: ChartState, operator: string | undefined, report: (m
       } else if (range.start > range.end) report(`season "${key}" range ${range.start} → ${range.end} ends before it starts`);
     }
   }
-  const firstWithKey = new Map<string, number>();
+  const sameTrips = new Map<string, number[]>();
   const tables = state.tables ?? [];
   tables.forEach((table, t) => {
     const key = canonicalJson([table.carriers, table.trip, table.season, table.distance_basis ?? state.distance_basis ?? null, areaKey(table.within)]);
-    const first = firstWithKey.get(key);
-    if (first === undefined) firstWithKey.set(key, t);
-    else if (canonicalJson(tables[first].zones) !== canonicalJson(table.zones)) report(`tables[${first}] and tables[${t}] use different zone maps; one carrier set can use one zone map per trip and season`);
-    else report(`tables[${first}] and tables[${t}] have the same carriers, trip and season; merge them`);
+    const group = sameTrips.get(key) ?? [];
+    sameTrips.set(key, [...group, t]);
+    if (group.length > 0) checkSameTrips(tables, group, t, report);
     if (table.season !== null && !seasonKeys.has(table.season)) report(`tables[${t}] uses season "${table.season}", which is not in seasons`);
     const zones = table.zones ?? state.zones ?? null;
     const zoneKeys = new Set(Object.keys(zones ?? {}));

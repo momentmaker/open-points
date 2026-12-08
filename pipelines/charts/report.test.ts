@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { awardChartState, hotelChartState } from "../../src/test-fixtures.js";
+import { awardChartState, hotelChartState, tieredChartState } from "../../src/test-fixtures.js";
 import { awardMarkdown, hotelMarkdown } from "./report.js";
 
 const pages = [{ url: "https://air.example/chart", kind: "official-page" as const, render: false }];
@@ -72,4 +72,10 @@ test("a table limited to an area names it in its heading", () => {
   const md = awardMarkdown("XA Miles", pages, state, none);
   assert.match(md, /### Partners, one-way, within CA, US, MX-BCS\n/);
   assert.match(md, /### Own flights, one-way, within zone home\n/);
+});
+
+test("the award report heading names a table's tier", () => {
+  const md = awardMarkdown("XA Miles", pages, tieredChartState() as never, none);
+  assert.match(md, /### Partners, one-way, Promotion Award Ticket \(tier 1\)\n/);
+  assert.match(md, /### Partners, one-way, Award Ticket \(tier 2\)\n/);
 });

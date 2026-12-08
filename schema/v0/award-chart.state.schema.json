@@ -148,6 +148,12 @@
         "distance_basis": { "enum": ["trip", "segment"] },
         "zones": { "$ref": "#/$defs/zoneSet" },
         "within": { "anyOf": [{ "$ref": "common.schema.json#/$defs/slug" }, { "$ref": "#/$defs/area" }] },
+        "tier": {
+          "type": "object",
+          "required": ["name", "rank"],
+          "properties": { "name": { "type": "string", "minLength": 1 }, "rank": { "type": "integer", "minimum": 1 } },
+          "additionalProperties": false
+        },
         "rows": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/row" } }
       },
       "additionalProperties": false

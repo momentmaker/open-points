@@ -20,6 +20,10 @@ export interface Row {
   distance: Band | null;
   prices: Prices;
 }
+export interface PriceTier {
+  name: string;
+  rank: number;
+}
 export type CarrierSet = "own" | "partners" | "all" | { carriers: string[] };
 export interface Area {
   countries: string[];
@@ -33,6 +37,7 @@ export interface Table {
   distance_basis?: "trip" | "segment";
   zones?: Record<string, Zone>;
   within?: string | Area;
+  tier?: PriceTier;
   rows: Row[];
 }
 export interface Notes {
@@ -75,11 +80,15 @@ export interface AwardRequest {
   date?: string;
 }
 
+export type Points = number | { min: number; max: number };
+export type TierQuote = PriceTier & { points: Points };
+
 export type AwardQuote =
   | {
       status: "priced";
       program: string;
-      points: number | { min: number; max: number };
+      points: Points;
+      tiers: TierQuote[] | null;
       unit: PriceUnit;
       trip: "one-way" | "round-trip";
       halved: boolean;
@@ -206,19 +215,55 @@ function matchingTables(state: AwardChartState, carrier: string, own: boolean, s
   const partly = candidates.find((t) => partlyInside(state, t, stops));
   if (partly?.within !== undefined) return `part of this trip is inside ${areaName(partly.within)}, whose table this chart prices per flight; price it leg by leg`;
   const applying = candidates.filter((t) => withinHolds(state, t, stops));
-  const tier = (listed: boolean, limited: boolean) => applying.filter((t) => isListed(t) === listed && (t.within !== undefined) === limited);
-  const [listedLimited, listed, generalLimited, general] = [tier(true, true), tier(true, false), tier(false, true), tier(false, false)];
+  const group = (listed: boolean, limited: boolean) => applying.filter((t) => isListed(t) === listed && (t.within !== undefined) === limited);
+  const [listedLimited, listed, generalLimited, general] = [group(true, true), group(true, false), group(false, true), group(false, false)];
   if (listedLimited.length > 0) return listedLimited;
   if (listed.length > 0 && generalLimited.length > 0) return `both a table naming ${carrier} and a table limited to an area apply; check the chart`;
   return [listed, generalLimited, general].find((t) => t.length > 0) ?? [];
 }
 
+function byTier(tables: Table[]): Table[][] {
+  const ranks = [...new Set(tables.map((t) => t.tier?.rank ?? 0))].sort((a, b) => a - b);
+  return ranks.map((rank) => tables.filter((t) => (t.tier?.rank ?? 0) === rank));
+}
+
+function tablesForDate(state: AwardChartState, tables: Table[], date: string): Table[] {
+  const seasonal = tables.filter((t) => t.season !== null && (state.seasons?.[t.season] ?? []).some((r) => inSeason(r, date)));
+  if (seasonal.length > 0) return seasonal;
+  return tables.filter((t) => t.season === null);
+}
+
+// Seasons are picked per tier: a season table in one tier must not hide another tier's regular table.
 function pickTables(state: AwardChartState, carrier: string, own: boolean, stops: Airport[], date: string | undefined): Table[] | string {
   const matching = matchingTables(state, carrier, own, stops);
-  if (typeof matching === "string" || date === undefined) return matching;
-  const seasonal = matching.filter((t) => t.season !== null && (state.seasons?.[t.season] ?? []).some((r) => inSeason(r, date)));
-  if (seasonal.length > 0) return seasonal;
-  return matching.filter((t) => t.season === null);
+  if (typeof matching === "string") return matching;
+  if (matching.some((t) => t.tier) && matching.some((t) => !t.tier)) return "tiered and untiered tables both apply; check the chart";
+  if (date === undefined) return matching;
+  const tiers = byTier(matching);
+  const picked = tiers.map((tables) => tablesForDate(state, tables, date));
+  const gap = picked.findIndex((tables) => tables.length === 0);
+  if (gap >= 0 && picked.some((tables) => tables.length > 0)) return `the ${tiers[gap][0].tier?.name} tier has no table for ${date}`;
+  return picked.flat();
+}
+
+const pointsOf = (values: number[]): Points => {
+  const min = Math.min(...values);
+  const max = Math.max(...values);
+  return min === max ? min : { min, max };
+};
+
+function tierQuotes(units: { table: Table; points: number }[]): TierQuote[] {
+  return byTier(units.map((u) => u.table)).map((tables) => ({
+    name: [...new Set(tables.map((t) => t.tier?.name))].join(" / "),
+    rank: tables[0].tier?.rank ?? 0,
+    points: pointsOf(units.filter((u) => tables.includes(u.table)).map((u) => u.points)),
+  }));
+}
+
+function unknownDetail(detail: string, table: Table, tables: Table[]): string {
+  const severalSeasons = tables.filter((t) => t.tier?.rank === table.tier?.rank).length > 1;
+  const where = [table.tier && `${table.tier.name} tier`, severalSeasons && `${table.season ?? "regular"} table`].filter(Boolean);
+  return `${detail}${where.length > 0 ? ` (${where.join(", ")})` : ""}${severalSeasons ? "; give a travel date" : ""}`;
 }
 
 function tripUnit(trip: Table["trip"], oneWay: AwardChartState["one_way"], points: number) {
@@ -269,26 +314,22 @@ export function awardPrice(dataset: Dataset, request: AwardRequest, opts: { asOf
     const perSegment = (table.distance_basis ?? state.distance_basis) === "segment";
     const result = priceTable(state, table, perSegment ? legs : [[stops[0], stops[stops.length - 1]]], perSegment ? null : distance, cabin);
     if (result.kind === "priced") priced.push({ table, result });
-    else if (result.kind === "unknown") {
-      const detail = tables.length > 1 ? `${result.detail} (${table.season ?? "regular"} table); give a travel date` : result.detail;
-      return { status: "unknown", program, reason: result.reason, detail };
-    }
+    else if (result.kind === "unknown") return { status: "unknown", program, reason: result.reason, detail: unknownDetail(result.detail, table, tables) };
   }
   if (priced.length === 0) return { status: "not-bookable", program, reason: "cabin" };
   const allUnits = priced.map((p) => ({ p, unit: tripUnit(p.table.trip, state.one_way, p.result.points) }));
   const oneWay = allUnits.filter((x) => x.unit.trip === "one-way");
   const chosen = oneWay.length > 0 ? oneWay : allUnits;
   const units = chosen.map((x) => x.unit);
-  const values = units.map((u) => u.points);
-  const min = Math.min(...values);
-  const max = Math.max(...values);
+  const tiers = tables.some((t) => t.tier) ? tierQuotes(chosen.map((x) => ({ table: x.p.table, points: x.unit.points }))) : null;
   const single = chosen.length === 1;
   const first = chosen[0].p;
   const sameZones = chosen.every((x) => JSON.stringify(x.p.result.zones) === JSON.stringify(first.result.zones));
   return {
     status: "priced",
     program,
-    points: min === max ? min : { min, max },
+    points: pointsOf(units.map((u) => u.points)),
+    tiers,
     unit: state.unit,
     trip: units[0].trip,
     halved: units[0].halved,

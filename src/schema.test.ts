@@ -307,6 +307,20 @@ test("a table may carry its own zones, shaped like the chart's", () => {
   }
 });
 
+test("a table may carry a price tier with a name and a rank of 1 or more", () => {
+  const schemas = createSchemaValidator();
+  const withTier = (tier: unknown) => {
+    const state = awardChartState();
+    (state.tables as any)[0].tier = tier;
+    return schemas.validateState("award-chart", state);
+  };
+  assert.deepEqual(withTier({ name: "Promotion Award Ticket", rank: 1 }), []);
+  assert.deepEqual(withTier({ name: "Reward+", rank: 2 }), []);
+  for (const tier of [null, { name: "Saver", rank: 0 }, { name: "Saver", rank: 1.5 }, { name: "", rank: 1 }, { name: "Saver" }, { rank: 1 }, { name: "Saver", rank: 1, cheapest: true }]) {
+    assert.notDeepEqual(withTier(tier), [], JSON.stringify(tier));
+  }
+});
+
 test("award charts reject tables outside chart pricing, bad prices and bad codes", () => {
   const schemas = createSchemaValidator();
   const invalid = (state: unknown) => assert.notDeepEqual(schemas.validateState("award-chart", state), [], JSON.stringify(state));
