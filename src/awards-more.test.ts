@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { awardOptions, awardPrice, hotelPrice } from "./awards.js";
+import { awardOptions, awardPrice, hotelPrice, inSeason } from "./awards.js";
 import { at, AWARD, carrier, datasetWith, setChart, XA } from "./award-fixtures.js";
 import { distanceMiles } from "./geo.js";
 import { airlineProgramState, awardChartState, carrierState, event, hotelChartState, source, timeline } from "./test-fixtures.js";
@@ -23,6 +23,34 @@ test("a date in a season uses that season's table; a date outside uses the regul
   assert.equal(points(peak), 95000);
   assert.equal(peak.status === "priced" && peak.season, "peak");
   assert.equal(points(awardPrice(dataset, { ...base, date: "2027-05-01" }, { asOf: "2026-12-07" })), 75000);
+});
+
+function recurringSeasonal(range: { start: string; end: string; recurring: true }) {
+  const state = awardChartState({ seasons: { winter: [range] } });
+  const winter = structuredClone((state.tables as any)[0]);
+  winter.season = "winter";
+  winter.rows[0].prices.business = 95000;
+  (state.tables as any).push(winter);
+  return datasetWith((w) => setChart(w, state));
+}
+
+test("a recurring season matches the same month and day in any year", () => {
+  const dataset = recurringSeasonal({ start: "01-10", end: "03-14", recurring: true });
+  for (const date of ["2027-02-01", "2031-02-01", "2027-01-10", "2031-03-14"]) assert.equal(points(awardPrice(dataset, { ...base, date }, { asOf: "2026-12-07" })), 95000, date);
+  for (const date of ["2027-01-09", "2031-03-15"]) assert.equal(points(awardPrice(dataset, { ...base, date }, { asOf: "2026-12-07" })), 75000, date);
+});
+
+test("a recurring season that wraps the year end matches both sides of New Year, not summer", () => {
+  const dataset = recurringSeasonal({ start: "12-15", end: "01-05", recurring: true });
+  for (const date of ["2027-12-20", "2028-01-03", "2027-12-15", "2028-01-05"]) assert.equal(points(awardPrice(dataset, { ...base, date }, { asOf: "2026-12-07" })), 95000, date);
+  for (const date of ["2027-06-01", "2027-12-14", "2028-01-06"]) assert.equal(points(awardPrice(dataset, { ...base, date }, { asOf: "2026-12-07" })), 75000, date);
+});
+
+test("inSeason compares full ranges by date and recurring ranges by month and day", () => {
+  assert.equal(inSeason({ start: "2027-03-14", end: "2027-04-06" }, "2028-03-20"), false);
+  assert.equal(inSeason({ start: "2027-03-14", end: "2027-04-06" }, "2027-03-20"), true);
+  assert.equal(inSeason({ start: "12-15", end: "01-05", recurring: true }, "2031-01-03"), true);
+  assert.equal(inSeason({ start: "12-15", end: "01-05", recurring: true }, "2031-06-01"), false);
 });
 
 test("without a date, a seasonal chart quotes a range", () => {

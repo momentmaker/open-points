@@ -7,6 +7,7 @@ export interface Window {
 
 const FULL = /^(\d{4})-(\d{2})-(\d{2})$/;
 const MONTH = /^(\d{4})-(\d{2})$/;
+const MONTH_DAY = /^(\d{2})-(\d{2})$/;
 const YEAR = /^\d{4}$/;
 
 function daysInMonth(year: number, month: number): number {
@@ -20,6 +21,14 @@ export function isValidFullDate(s: string): boolean {
   const month = Number(match[2]);
   const day = Number(match[3]);
   return month >= 1 && month <= 12 && day >= 1 && day <= daysInMonth(year, month);
+}
+
+export function isValidMonthDay(s: string): boolean {
+  const match = MONTH_DAY.exec(s);
+  if (!match) return false;
+  const month = Number(match[1]);
+  const day = Number(match[2]);
+  return month >= 1 && month <= 12 && day >= 1 && day <= daysInMonth(2000, month);
 }
 
 export function toWindow(spec: DateSpec): Window {

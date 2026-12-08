@@ -334,12 +334,18 @@ test("a zone filled by curation is not flagged as empty", async () => {
 
 const seasonal = (end: string) => {
   const base = extraction();
-  return extraction({ seasons: [{ slug: "Peak", start: "2025-01-01", end }], tables: [{ ...base.tables[0], season: "Peak" }] });
+  return extraction({ seasons: [{ slug: "Peak", start: "2025-01-01", end, recurring: false }], tables: [{ ...base.tables[0], season: "Peak" }] });
 };
 
 test("a season whose ranges all ended before today is flagged as possibly out of date", async () => {
   const { markdown } = await awardRun(seasonal("2025-12-31"));
   assert.match(markdown, /- Season peak ends 2025-12-31, before today; the chart may be out of date\n/);
+});
+
+test("a season with a recurring range is never flagged as out of date", async () => {
+  const base = extraction();
+  const { markdown } = await awardRun(extraction({ seasons: [{ slug: "Peak", start: "2025-01-01", end: "2025-01-31", recurring: false }, { slug: "Peak", start: "01-10", end: "03-14", recurring: true }], tables: [{ ...base.tables[0], season: "Peak" }] }));
+  assert.doesNotMatch(markdown, /before today/);
 });
 
 test("a season still running today is not flagged", async () => {

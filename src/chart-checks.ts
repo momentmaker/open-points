@@ -1,4 +1,5 @@
 import { statesOf } from "./checks.js";
+import { isValidMonthDay } from "./dates.js";
 import { stateOf, type Dataset, type Issue } from "./dataset.js";
 import { airportIndex, zonesOf, type Airport, type Zone } from "./geo.js";
 
@@ -22,7 +23,7 @@ interface ChartState {
   program: string;
   zones?: Record<string, Zone> | null;
   tables?: ChartTable[] | null;
-  seasons?: Record<string, { start: string; end: string }[]> | null;
+  seasons?: Record<string, { start: string; end: string; recurring?: true }[]> | null;
 }
 
 const slugOf = (id: string): string => id.slice(id.lastIndexOf("/") + 1);
@@ -70,7 +71,11 @@ function checkTables(state: ChartState, operator: string | undefined, report: (m
   const zoneKeys = new Set(Object.keys(zones ?? {}));
   const seasonKeys = new Set(Object.keys(state.seasons ?? {}));
   for (const [key, ranges] of Object.entries(state.seasons ?? {})) {
-    for (const range of ranges) if (range.start > range.end) report(`season "${key}" range ${range.start} → ${range.end} ends before it starts`);
+    for (const range of ranges) {
+      if (range.recurring) {
+        if (!isValidMonthDay(range.start) || !isValidMonthDay(range.end)) report(`season "${key}" recurring range ${range.start} → ${range.end} has an impossible month and day`);
+      } else if (range.start > range.end) report(`season "${key}" range ${range.start} → ${range.end} ends before it starts`);
+    }
   }
   const firstWithKey = new Map<string, number>();
   (state.tables ?? []).forEach((table, t) => {

@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { CABINS, type AwardChartState, type CarrierSet, type PriceUnit, type HotelChartState, type Prices, type Row, type Table } from "../../src/awards.js";
-import { isValidFullDate } from "../../src/dates.js";
+import { isValidFullDate, isValidMonthDay } from "../../src/dates.js";
 import { inZone, type Airport } from "../../src/geo.js";
 import type { StructuredAsk } from "./ask.js";
 import type { UnfoundPrice } from "./check.js";
@@ -55,7 +55,7 @@ export const awardExtractionSchema = z.object({
       ),
     }),
   ),
-  seasons: z.array(z.object({ slug: z.string(), start: z.string(), end: z.string() })),
+  seasons: z.array(z.object({ slug: z.string(), start: z.string(), end: z.string(), recurring: z.boolean().describe("true when the dates carry no year and repeat every year") })),
   surcharges_default: level.nullable(),
   surcharges_by_carrier: z.array(z.object({ carrier_code: z.string(), level, typical_usd: z.number().int().nonnegative().nullable() })),
   dynamic_floor: prices.nullable(),
@@ -102,7 +102,7 @@ export const AWARD_SYSTEM_PROMPT = `You read one airline loyalty program's award
 pricing: "chart" if the pages give fixed prices for award seats; "dynamic" if they say prices vary with demand (give any stated minimum per cabin as dynamic_floor and maximum as dynamic_cap); "unknown" if they say neither.
 unit_kind: the unit the prices are quoted in: points or miles are "points"; a cash currency is "currency" with its ISO 4217 code in unit_currency; a program's own currency (e.g. Airpoints Dollars) is "named" with its name in unit_name. Leave unit_currency and unit_name null otherwise.
 zones: one per zone the chart names. slug is the zone's own name; when the chart numbers its zones, slug is the number, as in zone-1 for "Japan (Zone 1)". countries are the ISO 3166-1 alpha-2 codes of the countries a page names in that zone; list only countries a page names. When a zone is defined by cities or airports rather than countries, list their IATA airport codes in airports_include (use every airport in the city's IATA metropolitan area, e.g. Tokyo (TYO) is HND and NRT, London (LON) is LHR, LGW, STN, LTN, LCY and SEN). When a zone is named for a country or part of one, such as South Korea or Hawaii, list that country or region code too. Use regions (ISO 3166-2: Hawaii is US-HI, Alaska US-AK, the Canary Islands ES-CN) and the exclude lists only when a page splits a country. If the chart prices by distance alone, return no zones and leave every row's from and to null. A table that prices by distance regardless of zones (common for partner awards) leaves from and to null on every row, even when the chart also has zones. When a chart splits one country into several zones (for example US West Coast and US East), list each zone's ISO 3166-2 regions or its airports, never the whole country in more than one zone.
-tables: one per combination of carriers, trip unit and season the chart distinguishes. carriers is "own" for the program's own airline, "partners" for partner airlines, "all" when one table covers both, and "listed" with carrier_codes when a table covers named airlines only. trip is the unit the prices are quoted in. season is null unless prices are seasonal; season names must match the seasons list. When the pages give separate season calendars for different routes, list every calendar's date ranges under the season names they share.
+tables: one per combination of carriers, trip unit and season the chart distinguishes. carriers is "own" for the program's own airline, "partners" for partner airlines, "all" when one table covers both, and "listed" with carrier_codes when a table covers named airlines only. trip is the unit the prices are quoted in. season is null unless prices are seasonal; season names must match the seasons list. When the pages give separate season calendars for different routes, list every calendar's date ranges under the season names they share. If a page gives season dates without a year, give them as MM-DD with recurring true.
 rows: from and to are zone slugs. symmetric is true unless the chart prices the reverse direction differently. distance_min and distance_max are the row's band in miles (distance_max null for "and over"). distance_max is the first mileage NOT in the band: a band printed 0–4,000 followed by 4,001–6,000 is distance_min 0, distance_max 4001, then 4001 and 6001. Both null when the row has no band. prices per cabin (economy, premium for premium economy, business, first): the points, "none" if the chart says that cabin can't be booked, null if the chart doesn't give it. If the chart marks a cabin as not available (N/A, —) for a zone pair, that cabin's price is "none". page is the number of the page the row's prices are copied from; prefer official pages.
 distance_basis: "segment" if each flight is priced separately and added up (as with Avios), "trip" if the whole journey is priced once; null unless pricing is "chart". If the chart prices each flight of a connecting itinerary separately (Avios-style distance charts, as used by British Airways, Iberia, Qatar and others), distance_basis is "segment".
 one_way: "allowed" if one-way awards are sold, "half-round-trip" if a one-way costs half a round-trip, "not-allowed" if only round-trips are sold; null if the pages don't say.
@@ -189,17 +189,36 @@ const tableSortKey = (t: Table): string => JSON.stringify([t.carriers, t.trip, t
 
 const nextDay = (date: string): string => new Date(Date.parse(`${date}T00:00:00Z`) + 86_400_000).toISOString().slice(0, 10);
 
-function coalesceRanges(ranges: { start: string; end: string }[]): { start: string; end: string }[] {
-  const isValid = (r: { start: string; end: string }): boolean => isValidFullDate(r.start) && isValidFullDate(r.end) && r.start <= r.end;
-  const invalid = ranges.filter((r) => !isValid(r));
-  const sorted = ranges.filter(isValid).sort((a, b) => compareNullsFirst(a.start, b.start) || compareNullsFirst(a.end, b.end));
-  const out: { start: string; end: string }[] = [];
+const nextMonthDay = (monthDay: string): string => nextDay(`2000-${monthDay}`).slice(5);
+
+type SeasonRange = NonNullable<AwardChartState["seasons"]>[string][number];
+type PlainRange = { start: string; end: string };
+
+function mergeSorted(ranges: PlainRange[], next: (day: string) => string): PlainRange[] {
+  const sorted = [...ranges].sort((a, b) => compareNullsFirst(a.start, b.start) || compareNullsFirst(a.end, b.end));
+  const out: PlainRange[] = [];
   for (const range of sorted) {
     const last = out[out.length - 1];
-    if (last && range.start <= nextDay(last.end)) last.end = range.end > last.end ? range.end : last.end;
+    if (last && range.start <= next(last.end)) last.end = range.end > last.end ? range.end : last.end;
     else out.push({ ...range });
   }
-  return [...out, ...invalid.map((r) => ({ ...r }))];
+  return out;
+}
+
+function coalesceRecurring(ranges: PlainRange[]): PlainRange[] {
+  const wrapping = ranges.filter((r) => r.end < r.start);
+  const sameYear = ranges.filter((r) => r.end >= r.start);
+  const wrapped = [...new Map(wrapping.map((r) => [`${r.start}|${r.end}`, r])).values()].sort((x, y) => compareNullsFirst(x.start, y.start) || compareNullsFirst(x.end, y.end));
+  return [...mergeSorted(sameYear, nextMonthDay), ...wrapped];
+}
+
+function coalesceRanges(ranges: SeasonRange[]): SeasonRange[] {
+  const isRecurring = (r: SeasonRange): boolean => "recurring" in r;
+  const isValid = (r: SeasonRange): boolean => (isRecurring(r) ? isValidMonthDay(r.start) && isValidMonthDay(r.end) : isValidFullDate(r.start) && isValidFullDate(r.end) && r.start <= r.end);
+  const invalid = ranges.filter((r) => !isValid(r));
+  const full = mergeSorted(ranges.filter((r) => isValid(r) && !isRecurring(r)), nextDay);
+  const recurring = coalesceRecurring(ranges.filter((r) => isValid(r) && isRecurring(r))).map((r) => ({ ...r, recurring: true as const }));
+  return [...full, ...recurring, ...invalid.map((r) => ({ ...r }))];
 }
 
 export function canonicalAwardState(state: AwardChartState): AwardChartState {
@@ -287,18 +306,20 @@ export function toAwardState(x: AwardExtraction, program: string, knownCarriers:
     for (const [key, zone] of zoneMap) zone.airports_include = tidyAirportsInclude(key, zone, airports, dropped);
   }
   const zones = zoneMap.size > 0 ? Object.fromEntries([...zoneMap].sort(([a], [b]) => a.localeCompare(b))) : null;
-  const seasonMap = new Map<string, { start: string; end: string }[]>();
+  const seasonMap = new Map<string, SeasonRange[]>();
   for (const s of isChart ? x.seasons : []) {
     const key = slugify(s.slug);
     if (key === "") {
       dropped.push(`season "${s.slug}" dropped: its name has no letters or digits`);
       continue;
     }
-    if (!isValidFullDate(s.start) || !isValidFullDate(s.end) || s.start > s.end) {
+    const valid = s.recurring ? isValidMonthDay(s.start) && isValidMonthDay(s.end) : isValidFullDate(s.start) && isValidFullDate(s.end) && s.start <= s.end;
+    if (!valid) {
       dropped.push(`season "${key}" range ${s.start} to ${s.end} dropped: not a valid date range`);
       continue;
     }
-    seasonMap.set(key, [...(seasonMap.get(key) ?? []), { start: s.start, end: s.end }]);
+    const range: SeasonRange = s.recurring ? { start: s.start, end: s.end, recurring: true } : { start: s.start, end: s.end };
+    seasonMap.set(key, [...(seasonMap.get(key) ?? []), range]);
   }
   const seasons = seasonMap.size > 0 ? Object.fromEntries([...seasonMap].sort(([a], [b]) => a.localeCompare(b))) : null;
 

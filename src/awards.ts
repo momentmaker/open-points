@@ -34,6 +34,14 @@ export interface Notes {
 }
 export type PriceUnit = { kind: "points" } | { kind: "currency"; currency: string } | { kind: "named"; name: string };
 
+export type SeasonRange = { start: string; end: string } | { start: string; end: string; recurring: true };
+
+export function inSeason(range: SeasonRange, date: string): boolean {
+  if (!("recurring" in range)) return range.start <= date && date <= range.end;
+  const monthDay = date.slice(5);
+  return range.start <= range.end ? range.start <= monthDay && monthDay <= range.end : monthDay >= range.start || monthDay <= range.end;
+}
+
 export interface AwardChartState {
   program: string;
   pricing: "chart" | "dynamic" | "unknown";
@@ -42,7 +50,7 @@ export interface AwardChartState {
   zones: Record<string, Zone> | null;
   tables: Table[] | null;
   distance_basis: "trip" | "segment" | null;
-  seasons: Record<string, { start: string; end: string }[]> | null;
+  seasons: Record<string, SeasonRange[]> | null;
   surcharges: { default: Level; by_carrier: Record<string, { level: Level; typical_usd: number | null }> };
   dynamic: { floor: Prices | null; cap: Prices | null } | null;
   dynamic_carriers: string[];
@@ -160,8 +168,8 @@ function matchingTables(state: AwardChartState, carrier: string, own: boolean): 
 function pickTables(state: AwardChartState, carrier: string, own: boolean, date: string | undefined): Table[] {
   const matching = matchingTables(state, carrier, own);
   if (date === undefined) return matching;
-  const inSeason = matching.filter((t) => t.season !== null && (state.seasons?.[t.season] ?? []).some((r) => r.start <= date && date <= r.end));
-  if (inSeason.length > 0) return inSeason;
+  const seasonal = matching.filter((t) => t.season !== null && (state.seasons?.[t.season] ?? []).some((r) => inSeason(r, date)));
+  if (seasonal.length > 0) return seasonal;
   return matching.filter((t) => t.season === null);
 }
 

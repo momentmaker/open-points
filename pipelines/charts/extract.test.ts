@@ -44,13 +44,36 @@ test("listed-carrier tables map IATA codes to carrier ids and drop unknown ones"
 });
 
 test("seasons group by slug; a table naming an unknown season is dropped and reported", () => {
-  const x = extraction({ seasons: [{ slug: "Peak", start: "2027-03-14", end: "2027-04-06" }, { slug: "peak", start: "2027-12-15", end: "2028-01-05" }] });
+  const x = extraction({ seasons: [{ slug: "Peak", start: "2027-03-14", end: "2027-04-06", recurring: false }, { slug: "peak", start: "2027-12-15", end: "2028-01-05", recurring: false }] });
   x.tables.push({ ...x.tables[0], season: "Peak" }, { ...x.tables[0], season: "Shoulder" });
   const { state, dropped } = toAwardState(x, "global/programs/aeroplan", KNOWN);
   assert.deepEqual(state.seasons, { peak: [{ start: "2027-03-14", end: "2027-04-06" }, { start: "2027-12-15", end: "2028-01-05" }] });
   assert.deepEqual(state.tables?.map((t) => t.season), [null, "peak"]);
   assert.ok(dropped.some((d) => /shoulder/.test(d)));
   assert.deepEqual(createSchemaValidator().validateState("award-chart", state), []);
+});
+
+test("a season given without a year is kept as a recurring range; an impossible one is dropped and reported", () => {
+  const x = extraction({ seasons: [
+    { slug: "Off-peak", start: "01-10", end: "03-14", recurring: true },
+    { slug: "Off-peak", start: "02-30", end: "03-14", recurring: true },
+    { slug: "Off-peak", start: "01-10", end: "03-14", recurring: false },
+  ] });
+  x.tables.push({ ...x.tables[0], season: "Off-peak" });
+  const { state, dropped } = toAwardState(x, "global/programs/aeroplan", KNOWN);
+  assert.deepEqual(state.seasons, { "off-peak": [{ start: "01-10", end: "03-14", recurring: true }] });
+  assert.equal(dropped.filter((d) => /not a valid date range/.test(d)).length, 2);
+  assert.deepEqual(createSchemaValidator().validateState("award-chart", state), []);
+});
+
+test("canonical seasons merge ranges only within the same form", () => {
+  const { state } = toAwardState(extraction({ seasons: [
+    { slug: "Peak", start: "2027-03-01", end: "2027-03-10", recurring: false },
+    { slug: "Peak", start: "2027-03-11", end: "2027-03-20", recurring: false },
+    { slug: "Peak", start: "03-01", end: "03-10", recurring: true },
+    { slug: "Peak", start: "03-05", end: "03-20", recurring: true },
+  ], tables: [{ ...extraction().tables[0], season: "Peak" }] }), "global/programs/aeroplan", KNOWN);
+  assert.deepEqual(canonicalAwardState(state).seasons, { peak: [{ start: "2027-03-01", end: "2027-03-20" }, { start: "03-01", end: "03-20", recurring: true }] });
 });
 
 test("each extracted unit becomes a chart unit", () => {
@@ -151,7 +174,7 @@ test("zones whose slugs collide or are empty, and empty season slugs, are droppe
   const base = extraction().zones[1];
   const x = extraction({
     zones: [base, { ...base, slug: "asia-1" }, { ...base, slug: "!!!" }],
-    seasons: [{ slug: "???", start: "2027-03-14", end: "2027-04-06" }],
+    seasons: [{ slug: "???", start: "2027-03-14", end: "2027-04-06", recurring: false }],
   });
   const { state, dropped } = toAwardState(x, "global/programs/aeroplan", KNOWN);
   assert.deepEqual(Object.keys(state.zones ?? {}), ["asia-1"]);
@@ -199,7 +222,7 @@ test("a chart with no stated distance basis assumes trip and says so", () => {
 
 test("toAwardState output is canonical: oriented rows, sorted rows and tables, de-duplicated season ranges", () => {
   const row = (from: string, to: string, min: number | null, max: number | null, economy: number) => ({ from, to, symmetric: true, distance_min: min, distance_max: max, prices: prices(economy, null), page: 0 });
-  const x = extraction({ seasons: [{ slug: "peak", start: "2027-12-15", end: "2028-01-05" }, { slug: "peak", start: "2027-03-14", end: "2027-04-06" }, { slug: "peak", start: "2027-03-14", end: "2027-04-06" }] });
+  const x = extraction({ seasons: [{ slug: "peak", start: "2027-12-15", end: "2028-01-05", recurring: false }, { slug: "peak", start: "2027-03-14", end: "2027-04-06", recurring: false }, { slug: "peak", start: "2027-03-14", end: "2027-04-06", recurring: false }] });
   x.tables = [
     { ...x.tables[0], carriers: "partners", season: "peak", rows: [row("Asia 1", "North America", null, null, 1)] },
     { ...x.tables[0], carriers: "own", season: null, rows: [row("North America", "Asia 1", 4001, 6001, 3), row("North America", "Asia 1", 0, 4001, 2), row("Asia 1", "Asia 1", null, null, 4)] },
@@ -339,11 +362,11 @@ test("a checked null stays null when its table is merged with a duplicate table"
 
 test("season ranges with malformed or reversed dates are dropped and reported", () => {
   const x = extraction({ seasons: [
-    { slug: "peak", start: "2027-13-01", end: "2027-13-05" },
-    { slug: "peak", start: "spring", end: "2027-04-01" },
-    { slug: "peak", start: "2027-02-30", end: "2027-03-05" },
-    { slug: "peak", start: "2027-05-02", end: "2027-05-01" },
-    { slug: "peak", start: "2027-03-14", end: "2027-04-06" },
+    { slug: "peak", start: "2027-13-01", end: "2027-13-05", recurring: false },
+    { slug: "peak", start: "spring", end: "2027-04-01", recurring: false },
+    { slug: "peak", start: "2027-02-30", end: "2027-03-05", recurring: false },
+    { slug: "peak", start: "2027-05-02", end: "2027-05-01", recurring: false },
+    { slug: "peak", start: "2027-03-14", end: "2027-04-06", recurring: false },
   ] });
   const { state, dropped } = toAwardState(x, "global/programs/aeroplan", KNOWN);
   assert.deepEqual(state.seasons, { peak: [{ start: "2027-03-14", end: "2027-04-06" }] });

@@ -73,10 +73,20 @@
     },
     "level": { "enum": ["none", "low", "high", null] },
     "dateRange": {
-      "type": "object",
-      "required": ["start", "end"],
-      "properties": { "start": { "$ref": "common.schema.json#/$defs/fullDate" }, "end": { "$ref": "common.schema.json#/$defs/fullDate" } },
-      "additionalProperties": false
+      "oneOf": [
+        {
+          "type": "object",
+          "required": ["start", "end"],
+          "properties": { "start": { "$ref": "common.schema.json#/$defs/fullDate" }, "end": { "$ref": "common.schema.json#/$defs/fullDate" } },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": ["start", "end", "recurring"],
+          "properties": { "start": { "$ref": "common.schema.json#/$defs/monthDay" }, "end": { "$ref": "common.schema.json#/$defs/monthDay" }, "recurring": { "const": true } },
+          "additionalProperties": false
+        }
+      ]
     },
     "countries": { "type": "array", "items": { "type": "string", "pattern": "^[A-Z]{2}$" } },
     "regions": { "type": "array", "items": { "type": "string", "pattern": "^[A-Z]{2}-[A-Z0-9-]{1,6}$" } },

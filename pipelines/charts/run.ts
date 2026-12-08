@@ -37,6 +37,7 @@ function emptyZoneNotices(state: AwardChartState): string[] {
 
 function staleSeasonNotices(state: AwardChartState, today: string): string[] {
   return Object.entries(state.seasons ?? {}).flatMap(([key, ranges]) => {
+    if (ranges.some((r) => "recurring" in r)) return [];
     const last = ranges.map((r) => r.end).sort().at(-1);
     return last !== undefined && last < today ? [`Season ${key} ends ${last}, before today; the chart may be out of date`] : [];
   });

@@ -278,6 +278,21 @@ test("a season that ends before it starts fails", () => {
   assert.match(messagesFor(withChart(awardChartState({ tables, seasons: { peak: [{ start: "2027-04-06", end: "2027-03-14" }] } }))), /ends before it starts/);
 });
 
+test("a recurring season may wrap the year end; an impossible month and day fails", () => {
+  const tables = chartRows();
+  tables[0].season = "winter";
+  assert.equal(messagesFor(withChart(awardChartState({ tables, seasons: { winter: [{ start: "12-15", end: "01-05", recurring: true }] } }))), "");
+  assert.match(messagesFor(withChart(awardChartState({ tables, seasons: { winter: [{ start: "02-30", end: "03-14", recurring: true }] } }))), /02-30/);
+});
+
+test("a recurring range with full dates, or a full range with month and day, fails the schema", () => {
+  const tables = chartRows();
+  tables[0].season = "winter";
+  assert.notEqual(messagesFor(withChart(awardChartState({ tables, seasons: { winter: [{ start: "2027-01-10", end: "2027-03-14", recurring: true }] } }))), "");
+  assert.notEqual(messagesFor(withChart(awardChartState({ tables, seasons: { winter: [{ start: "01-10", end: "03-14" }] } }))), "");
+  assert.notEqual(messagesFor(withChart(awardChartState({ tables, seasons: { winter: [{ start: "13-10", end: "03-14", recurring: true }] } }))), "");
+});
+
 test("two tables with the same carriers, trip and season fail", () => {
   const tables = chartRows();
   tables.push({ ...tables[0], rows: [tables[0].rows[3]] });
