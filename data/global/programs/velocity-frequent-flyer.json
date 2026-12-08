@@ -12,13 +12,62 @@
         "quote": "Virgin Australia Velocity Frequent Flyer 3:1",
         "type": "primary",
         "url": "https://www.marriott.com/loyalty/redeem/travel/points-to-miles.mi"
+      },
+      {
+        "accessed": "2026-12-08",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "United Airlines & Virgin Atlantic",
+        "type": "primary",
+        "url": "https://www.velocityfrequentflyer.com/flying-status/use-points-for-flights"
+      },
+      {
+        "accessed": "2026-12-08",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "Singapore Airlines and Qatar Airways",
+        "type": "primary",
+        "url": "https://www.velocityfrequentflyer.com/flying-status/use-points-for-flights"
+      },
+      {
+        "accessed": "2026-12-08",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "Air Canada, All Nippon Airways, Capital Airlines, Hainan Airlines, Hong Kong Airlines, & South African Airways",
+        "type": "primary",
+        "url": "https://www.velocityfrequentflyer.com/flying-status/use-points-for-flights"
       }
     ],
     "state": {
       "bookable": {
         "default": "alliance",
         "exclude": null,
-        "include": null
+        "include": {
+          "ac": {
+            "note": null
+          },
+          "hu": {
+            "note": null
+          },
+          "nh": {
+            "note": null
+          },
+          "qr": {
+            "note": null
+          },
+          "sa": {
+            "note": null
+          },
+          "sq": {
+            "note": null
+          },
+          "ua": {
+            "note": null
+          },
+          "vs": {
+            "note": null
+          }
+        }
       },
       "links": {
         "official": null
