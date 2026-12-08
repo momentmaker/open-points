@@ -320,3 +320,36 @@ test("hotelPrice matches a season written as the chart page writes it", () => {
   const quote = hotelPrice(datasetWith(), { program: "global/programs/hotel-points", category: "1", season: "Off-Peak" }, { asOf: "2026-12-07" });
   assert.equal(points(quote), 3500);
 });
+
+function partnerZoneMaps() {
+  const zone = (countries: string[], airports: string[] = []) => ({ countries, regions: [], regions_exclude: [], airports_include: airports, airports_exclude: [] });
+  const row = (from: string, to: string, business: number) => ({ from, to, symmetric: true, distance: null, prices: { economy: null, premium: null, business, first: null } });
+  return awardChartState({
+    tables: [
+      { carriers: "own", trip: "one-way", season: null, zones: { home: zone(["US"]), europe: zone(["GB", "ES"]) }, rows: [row("home", "europe", 60000)] },
+      { carriers: "partners", trip: "one-way", season: null, zones: { americas: zone(["US"]), london: zone([], ["LHR"]) }, rows: [row("americas", "london", 50000)] },
+    ],
+  });
+}
+
+test("each table prices an airport from its own zone map", () => {
+  const dataset = datasetWith((w) => setChart(w, partnerZoneMaps()));
+  const own = awardPrice(dataset, { ...base, to: "LHR", carrier: carrier("xa") }, { asOf: "2026-12-07" });
+  const partner = awardPrice(dataset, { ...base, to: "LHR" }, { asOf: "2026-12-07" });
+  assert.equal(points(own), 60000);
+  assert.deepEqual(own.status === "priced" && own.zones, { from: "home", to: "europe" });
+  assert.equal(points(partner), 50000);
+  assert.deepEqual(partner.status === "priced" && partner.zones, { from: "americas", to: "london" });
+});
+
+test("a table with its own zones never falls back to the chart's zones", () => {
+  const quote = awardPrice(datasetWith((w) => setChart(w, partnerZoneMaps())), base, { asOf: "2026-12-07" });
+  assert.equal(quote.status === "unknown" && quote.reason, "no-zone");
+  assert.match(quote.status === "unknown" ? quote.detail : "", /HND is in no zone of this table/);
+});
+
+test("a table without its own zones still uses the chart's", () => {
+  const state = partnerZoneMaps();
+  (state.tables as any)[1] = structuredClone((awardChartState().tables as any)[0]);
+  assert.equal(points(awardPrice(datasetWith((w) => setChart(w, state)), base, { asOf: "2026-12-07" })), 75000);
+});

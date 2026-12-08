@@ -321,3 +321,49 @@ test("a listed distance-only table clashes with an own zone table only when it l
   assert.match(withListed(["global/carriers/xa"]), clash);
   assert.doesNotMatch(withListed(["global/carriers/xb"]), clash);
 });
+
+const zoneOf = (countries: string[], airports: string[] = []) => ({ countries, regions: [], regions_exclude: [], airports_include: airports, airports_exclude: [] });
+const zoneRow = (from: string, to: string) => ({ from, to, symmetric: true, distance: null, prices: { economy: 10000, premium: null, business: 20000, first: "none" } });
+const twoZoneMaps = () => [
+  { carriers: "own", trip: "one-way", season: null, zones: { home: zoneOf(["US"]), europe: zoneOf(["GB", "ES"]) }, rows: [zoneRow("home", "europe")] },
+  { carriers: "partners", trip: "one-way", season: null, zones: { americas: zoneOf(["US"]), london: zoneOf([], ["LHR"]) }, rows: [zoneRow("americas", "london")] },
+];
+
+test("two tables whose own zone maps both list LHR validate", () => {
+  assert.equal(messagesFor(withChart(awardChartState({ tables: twoZoneMaps() }))), "");
+  assert.equal(messagesFor(withChart(awardChartState({ zones: null, tables: twoZoneMaps() }))), "");
+});
+
+test("a table zone map listing LHR in two of its zones fails, naming the table", () => {
+  const tables = twoZoneMaps();
+  (tables[0].zones as any).london = zoneOf([], ["LHR"]);
+  assert.match(messagesFor(withChart(awardChartState({ tables }))), /tables\[0\] zones "europe" and "london" both contain LHR/);
+});
+
+test("tables sharing one zone map report its overlap once", () => {
+  const tables = twoZoneMaps();
+  (tables[0].zones as any).london = zoneOf([], ["LHR"]);
+  tables[1] = { ...structuredClone(tables[0]), carriers: "partners" };
+  const messages = messagesFor(withChart(awardChartState({ tables })));
+  assert.match(messages, /tables\[0\], tables\[1\] zones "europe" and "london" both contain LHR/);
+  assert.equal(messages.split("\n").filter((m) => m.includes("both contain")).length, 1);
+});
+
+test("a row in a table with its own zones must name one of them, not a chart zone", () => {
+  const tables = twoZoneMaps();
+  tables[1].rows.push(zoneRow("home", "asia"));
+  const messages = messagesFor(withChart(awardChartState({ tables })));
+  assert.match(messages, /tables\[1\]\.rows\[1\] names zone "home", which is not in the table's zones/);
+  assert.match(messages, /tables\[1\]\.rows\[1\] names zone "asia", which is not in the table's zones/);
+});
+
+test("a table with its own zones may not mix distance-only and zone rows", () => {
+  const tables = twoZoneMaps();
+  (tables[1].rows as any[]).push(distanceOnlyTable().rows[0]);
+  assert.match(messagesFor(withChart(awardChartState({ zones: null, tables }))), /tables\[1\] mixes zone rows and distance-only rows; split them/);
+});
+
+test("a distance-only table clashes with a zone table that uses its own zones, even on a chart without zones", () => {
+  const tables = [twoZoneMaps()[1], { ...distanceOnlyTable(), carriers: "partners" }];
+  assert.match(messagesFor(withChart(awardChartState({ zones: null, tables }))), /tables\[0\] and tables\[1\] price the same carriers by zone and by distance; keep one/);
+});

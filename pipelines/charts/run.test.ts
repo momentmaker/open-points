@@ -463,3 +463,124 @@ test("a recurring season inside one year is not flagged as wrapping", async () =
   const { markdown } = await recurringRun("01-10", "03-14");
   assert.doesNotMatch(markdown, /wraps the year/);
 });
+
+const mapPage = [{ ...pages[0], text: `${pages[0].text} United States, United Kingdom, France, Korea` }];
+const mapZone = (slug: string, countries: string[], airports: string[] = []) => ({ ...zone(slug, countries), airports_include: airports });
+type MapSpec = { name: string; zones: ReturnType<typeof mapZone>[] };
+const mapped = (maps: MapSpec[], tables: [carriers: "own" | "partners", map: string | null, from: string, to: string][], over: Record<string, unknown> = {}) => {
+  const base = extraction();
+  return extraction({
+    surcharges_by_carrier: [],
+    zone_maps: maps,
+    tables: tables.map(([carriers, map, from, to]) => ({ ...base.tables[0], carriers, zone_map: map, rows: [{ ...base.tables[0].rows[0], from, to }] })),
+    ...over,
+  });
+};
+const starMap = (europe: string[] = ["GB"]): MapSpec => ({ name: "Star Partners", zones: [mapZone("Americas", ["US"]), mapZone("Europe", europe)] });
+const oneworldMap = (london: string[] = ["LHR"]): MapSpec => ({ name: "Oneworld", zones: [mapZone("North America", ["US"]), mapZone("London", [], london)] });
+const twoMaps = (over: Record<string, unknown> = {}, maps: MapSpec[] = [starMap(), oneworldMap()]) =>
+  mapped(maps, [["own", "Star Partners", "Americas", "Europe"], ["partners", "Oneworld", "North America", "London"]], over);
+const mapRun = (output: unknown, over: Record<string, unknown> = {}) =>
+  buildChart({ program: "global/programs/xa-miles", programName: "XA Miles", kind: "award-chart", pages: mapPage, ask: askReturning(output), knownCarriers: new Set(), existing: null, skipped: [], today: "2026-12-08", ...over });
+const mapRuns = (first: unknown, second: unknown, over: Record<string, unknown> = {}) =>
+  buildChart({ program: "global/programs/xa-miles", programName: "XA Miles", kind: "award-chart", pages: mapPage, ask: askSequence([first, second]), knownCarriers: new Set(), existing: null, skipped: [], today: "2026-12-08", runs: 2, ...over });
+const tableZones = (written: Timeline | null, carriers: string) => (written?.initial.state as any).tables.find((t: any) => t.carriers === carriers)?.zones;
+const issuesOf = (written: Timeline | null) => validateWrites(writeData(chartWorld()), new Map([[written!.id, written!]])).map((i) => i.message).join("\n");
+
+test("a written chart whose two zone maps both list LHR validates; one map listing it twice does not", async () => {
+  const { timeline: valid } = await mapRun(twoMaps());
+  assert.deepEqual(tableZones(valid, "partners").london.airports_include, ["LHR"]);
+  assert.deepEqual(tableZones(valid, "own").europe.countries, ["GB"]);
+  assert.equal(issuesOf(valid), "");
+  const { timeline: invalid } = await mapRun(twoMaps({}, [starMap(), { ...oneworldMap(), zones: [...oneworldMap().zones, mapZone("UK", ["GB"])] }]));
+  assert.match(issuesOf(invalid), /tables\[1\] zones "london" and "uk" both contain LHR/);
+});
+
+test("a table naming an unknown zone map is dropped and listed to check", async () => {
+  const { timeline: written, markdown } = await mapRun(mapped([starMap()], [["own", "Star Partners", "Americas", "Europe"], ["partners", "SkyTeam", "North America", "London"]]));
+  assert.deepEqual((written?.initial.state as any).tables.map((t: any) => t.carriers), ["own"]);
+  assert.match(markdown, /- a partners one-way table dropped: it names zone map "SkyTeam", which no zone map defines\n/);
+});
+
+test("a zone with no members is flagged within its own zone set, counting only that set's rows", async () => {
+  const output = twoMaps({ zones: [zone("North America", ["US"]), zone("Europe", [])] }, [starMap([]), oneworldMap()]);
+  const { markdown } = await mapRun(output);
+  assert.match(markdown, /- Zone europe in the zone map of own one-way regular has no members; 1 row naming it can never match\n/);
+  assert.match(markdown, /- Zone europe has no members; 0 rows naming it can never match\n/);
+});
+
+test("a table-level distance basis the conversion keeps is listed to confirm", async () => {
+  const output = twoMaps({ distance_basis: "trip" });
+  output.tables[0].distance_basis = "segment";
+  const { markdown } = await mapRun(output);
+  assert.match(markdown, /- Table own one-way regular prices per segment while the chart prices per trip; confirm\n/);
+  assert.equal(markdown.match(/while the chart prices per/g)?.length, 1);
+});
+
+test("no basis line when every table follows the chart's basis", async () => {
+  const output = twoMaps({ distance_basis: "segment" });
+  output.tables[0].distance_basis = "segment";
+  const { markdown } = await mapRun(output);
+  assert.doesNotMatch(markdown, /while the chart prices per/);
+});
+
+test("a curated zone found only in one table's zone map is applied there and says so", async () => {
+  const { timeline: written, markdown } = await mapRun(twoMaps(), { curatedZones: { london: curated({ airports_include: ["LHR", "LGW"] }) } });
+  assert.deepEqual(tableZones(written, "partners").london.airports_include, ["LGW", "LHR"]);
+  assert.match(markdown, /- Zone london in the zone map of partners one-way regular uses curated members from https:\/\/air\.example\/zones\n/);
+});
+
+test("a curated zone the chart defines is applied to the chart only, not to a table map with the same slug", async () => {
+  const output = twoMaps({ zones: [zone("North America", ["US"]), zone("Europe", ["GB"])] });
+  const { timeline: written, markdown } = await mapRun(output, { curatedZones: { europe: curated({ countries: ["FR", "GB"] }) } });
+  assert.deepEqual(zonesOf(written).europe.countries, ["FR", "GB"]);
+  assert.deepEqual(tableZones(written, "own").europe.countries, ["GB"]);
+  assert.match(markdown, /- Zone europe uses curated members from https:\/\/air\.example\/zones\n/);
+});
+
+test("a curated zone found in two different table maps but not the chart is ignored and reported", async () => {
+  const both = [starMap(), { ...oneworldMap(), zones: [...oneworldMap().zones, mapZone("Europe", ["FR"])] }];
+  const { timeline: written, markdown } = await mapRun(twoMaps({}, both), { curatedZones: { europe: curated({ countries: ["DE"] }) } });
+  assert.deepEqual(tableZones(written, "own").europe.countries, ["GB"]);
+  assert.deepEqual(tableZones(written, "partners").europe.countries, ["FR"]);
+  assert.match(markdown, /- Curated zone europe is in 2 table zone maps \(own one-way regular; partners one-way regular\) and not in the chart's zones; ignored\n/);
+});
+
+test("the two-run union adds run 2 members within the same-named zone map only", async () => {
+  const first = twoMaps({ zones: [zone("North America", ["US"]), zone("Europe", ["GB"])] });
+  const second = twoMaps({ zones: [zone("North America", ["US"]), zone("Europe", ["GB"])] }, [starMap(["GB", "FR"]), oneworldMap()]);
+  const { timeline: written, markdown } = await mapRuns(first, second);
+  assert.deepEqual(tableZones(written, "own").europe.countries, ["FR", "GB"]);
+  assert.deepEqual(zonesOf(written).europe.countries, ["GB"]);
+  assert.match(markdown, /- Zone europe in zone map star-partners: run 2 added countries FR\n/);
+});
+
+test("the union notice is not emitted for a table map zone a curated zone replaces", async () => {
+  const { markdown } = await mapRuns(twoMaps(), twoMaps({}, [starMap(), oneworldMap(["LHR", "LGW"])]), { curatedZones: { london: curated({ airports_include: ["LHR"] }) } });
+  assert.doesNotMatch(markdown, /run 2 added/);
+});
+
+test("a run 2 zone map zone renamed with the same members is matched within its map and its rows renamed", async () => {
+  const renamed = { ...starMap(), zones: [mapZone("Americas", ["US"]), mapZone("EU", ["GB"])] };
+  const second = mapped([renamed, oneworldMap()], [["own", "Star Partners", "Americas", "EU"], ["partners", "Oneworld", "North America", "London"]]);
+  const { timeline: written, markdown } = await mapRuns(twoMaps(), second);
+  assert.deepEqual(Object.keys(tableZones(written, "own")), ["americas", "europe"]);
+  assert.match(markdown, /- run 2 zone eu matched run 1 zone europe in zone map star-partners\n/);
+  assert.doesNotMatch(markdown, /disagree|not added/);
+});
+
+test("run 2 zone maps and map zones that run 1 lacks are reported and not added", async () => {
+  const extra = { ...oneworldMap(), zones: [...oneworldMap().zones, mapZone("Korea", ["KR"])] };
+  const second = mapped([starMap(), extra, { name: "SkyTeam", zones: [mapZone("Asia", ["KR"])] }], [["own", "Star Partners", "Americas", "Europe"], ["partners", "Oneworld", "North America", "London"]]);
+  const { timeline: written, markdown } = await mapRuns(twoMaps(), second);
+  assert.equal(tableZones(written, "partners").korea, undefined);
+  assert.match(markdown, /- run 2 also found zone korea in zone map oneworld; not added\n/);
+  assert.match(markdown, /- run 2 also found zone map skyteam; not added\n/);
+});
+
+test("a run 2 map zone is never unioned into the chart zone of the same slug", async () => {
+  const first = twoMaps({ zones: [zone("North America", ["US"]), zone("Europe", ["GB"])] });
+  const second = twoMaps({ zones: [zone("North America", ["US"]), zone("Europe", ["GB"])] }, [starMap(["FR"]), oneworldMap()]);
+  const { timeline: written } = await mapRuns(first, second);
+  assert.deepEqual(zonesOf(written).europe.countries, ["GB"]);
+});

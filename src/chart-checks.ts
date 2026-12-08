@@ -1,7 +1,7 @@
 import { statesOf } from "./checks.js";
 import { isValidMonthDay } from "./dates.js";
 import { stateOf, type Dataset, type Issue } from "./dataset.js";
-import { airportIndex, zonesOf, type Airport, type Zone } from "./geo.js";
+import { airportIndex, zoneSets, zonesOf, type Airport, type Zone } from "./geo.js";
 
 interface Band {
   min: number;
@@ -17,6 +17,7 @@ interface ChartTable {
   carriers: unknown;
   trip: string;
   season: string | null;
+  zones?: Record<string, Zone>;
   rows: ChartRow[];
 }
 interface ChartState {
@@ -67,8 +68,6 @@ function checkTableClashes(tables: ChartTable[], operator: string | undefined, r
 }
 
 function checkTables(state: ChartState, operator: string | undefined, report: (message: string) => void): void {
-  const zones = state.zones ?? null;
-  const zoneKeys = new Set(Object.keys(zones ?? {}));
   const seasonKeys = new Set(Object.keys(state.seasons ?? {}));
   for (const [key, ranges] of Object.entries(state.seasons ?? {})) {
     for (const range of ranges) {
@@ -84,6 +83,9 @@ function checkTables(state: ChartState, operator: string | undefined, report: (m
     if (first === undefined) firstWithKey.set(key, t);
     else report(`tables[${first}] and tables[${t}] have the same carriers, trip and season; merge them`);
     if (table.season !== null && !seasonKeys.has(table.season)) report(`tables[${t}] uses season "${table.season}", which is not in seasons`);
+    const zones = table.zones ?? state.zones ?? null;
+    const zoneKeys = new Set(Object.keys(zones ?? {}));
+    const zoneSetName = table.zones ? "the table's zones" : "zones";
     const withBand = table.rows.filter(isDistanceOnly).length;
     const namingZones = table.rows.filter((r) => r.from !== null || r.to !== null).length;
     if (zones !== null && withBand > 0 && namingZones > 0) {
@@ -93,7 +95,7 @@ function checkTables(state: ChartState, operator: string | undefined, report: (m
       const allowedDistanceOnly = zones !== null && isDistanceOnly(row);
       for (const end of allowedDistanceOnly ? [] : [row.from, row.to]) {
         if (zones === null && end !== null) report(`tables[${t}].rows[${r}] names zone "${end}" but the chart has no zones`);
-        if (zones !== null && (end === null || !zoneKeys.has(end))) report(`tables[${t}].rows[${r}] names zone "${end}", which is not in zones`);
+        if (zones !== null && (end === null || !zoneKeys.has(end))) report(`tables[${t}].rows[${r}] names zone "${end}", which is not in ${zoneSetName}`);
       }
       if (zones === null && row.distance === null) report(`tables[${t}].rows[${r}] has neither zones nor a distance band`);
       if (row.distance && row.distance.max !== null && row.distance.max <= row.distance.min) report(`tables[${t}].rows[${r}] distance band ${row.distance.min}–${row.distance.max} is empty`);
@@ -104,10 +106,10 @@ function checkTables(state: ChartState, operator: string | undefined, report: (m
       }
     });
   });
-  if (zones !== null) checkTableClashes(state.tables ?? [], operator, report);
+  if (zoneSets(state.zones, state.tables ?? []).length > 0) checkTableClashes(state.tables ?? [], operator, report);
 }
 
-function checkZoneOverlap(zones: Record<string, Zone>, airports: Airport[], report: (message: string) => void): void {
+function checkZoneOverlap(zones: Record<string, Zone>, owner: string, airports: Airport[], report: (message: string) => void): void {
   const clashes = new Map<string, string[]>();
   for (const airport of airports) {
     const found = zonesOf(airport, zones);
@@ -117,7 +119,7 @@ function checkZoneOverlap(zones: Record<string, Zone>, airports: Airport[], repo
   }
   for (const [pair, codes] of clashes) {
     const more = codes.length > 5 ? ` and ${codes.length - 5} more` : "";
-    report(`zones ${pair} both contain ${codes.slice(0, 5).join(", ")}${more}`);
+    report(`${owner}zones ${pair} both contain ${codes.slice(0, 5).join(", ")}${more}`);
   }
 }
 
@@ -141,7 +143,10 @@ export function checkCharts(dataset: Dataset): Issue[] {
       if (entity.kind === "hotel-chart") continue;
       const operator = program?.kind === "program" ? (stateOf(program) as { operator?: string } | null)?.operator : undefined;
       checkTables(state, operator, report);
-      if (state.zones) checkZoneOverlap(state.zones, airports, report);
+      for (const set of zoneSets(state.zones, state.tables ?? [])) {
+        const owner = set.owner === "chart" ? "" : `${set.tables.map((t) => `tables[${t}]`).join(", ")} `;
+        checkZoneOverlap(set.zones, owner, airports, report);
+      }
     }
   }
   return issues;

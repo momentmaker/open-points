@@ -97,3 +97,10 @@ test("a parenthesised list on the page still names its countries", () => {
   const x = extraction({ zones: [{ ...extraction().zones[0], countries: ["JP", "KR"] }] });
   assert.deepEqual(checkZones(x, ["Asia 1 (Japan, Korea)"]).removed, []);
 });
+
+test("countries no page names are removed from table zone maps too, naming the map", () => {
+  const x = extraction({ zone_maps: [{ name: "Oneworld", zones: [{ ...extraction().zones[0], slug: "Europe", countries: ["GB", "FR"] }] }] });
+  const { extraction: checked, removed } = checkZones(x, ["North America: United States, Canada. Asia: Japan. Europe: United Kingdom"]);
+  assert.deepEqual(checked.zone_maps[0].zones[0].countries, ["GB"]);
+  assert.deepEqual(removed, [{ zone: "Europe in zone map Oneworld", country: "FR" }]);
+});

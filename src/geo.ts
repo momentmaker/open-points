@@ -39,6 +39,33 @@ export function zonesOf(airport: Airport, zones: Record<string, Zone>): string[]
     .sort();
 }
 
+export interface ZoneSet {
+  zones: Record<string, Zone>;
+  owner: "chart" | "tables";
+  tables: number[];
+}
+
+// Zones of different sets are independent: partners' maps may list the same airport, so no
+// zone operation ever compares zones across sets. Tables carrying identical maps share a set.
+export function zoneSets(chartZones: Record<string, Zone> | null | undefined, tables: readonly { zones?: Record<string, Zone> }[]): ZoneSet[] {
+  const sets: ZoneSet[] = [];
+  const chartTables = tables.flatMap((t, i) => (t.zones === undefined ? [i] : []));
+  if (chartZones) sets.push({ zones: chartZones, owner: "chart", tables: chartTables });
+  const byContent = new Map<string, ZoneSet>();
+  tables.forEach((t, i) => {
+    if (t.zones === undefined) return;
+    const key = JSON.stringify(t.zones);
+    const seen = byContent.get(key);
+    if (seen) seen.tables.push(i);
+    else {
+      const set: ZoneSet = { zones: t.zones, owner: "tables", tables: [i] };
+      byContent.set(key, set);
+      sets.push(set);
+    }
+  });
+  return sets;
+}
+
 export function distanceMiles(a: Airport, b: Airport): number {
   const rad = (degrees: number) => (degrees * Math.PI) / 180;
   const dLat = rad(b.lat - a.lat);

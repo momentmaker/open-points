@@ -1,11 +1,11 @@
-import type { AwardChartState } from "../../src/awards.js";
-import type { Airport } from "../../src/geo.js";
+import type { AwardChartState, Table } from "../../src/awards.js";
+import { zoneSets, type Airport, type Zone, type ZoneSet } from "../../src/geo.js";
 import { isValidFullDate } from "../../src/dates.js";
 import { replay, type Timeline } from "../../src/replay.js";
 import type { StructuredAsk } from "./ask.js";
-import { alignZones, compareAwardRuns, compareHotelRuns, MEMBER_LISTS, unionZones } from "./compare.js";
+import { alignZones, compareAwardRuns, compareHotelRuns, curatedZoneHome, MEMBER_LISTS, unionZones } from "./compare.js";
 import { chartSources, checkAwardPrices, checkDisagreements, checkHotelPrices, checkZones, type UnfoundPrice } from "./check.js";
-import { describeUnit, extractAward, extractHotel, resolveUnit, toAwardState, toHotelState, type AwardExtraction, type ReadPage } from "./extract.js";
+import { describeUnit, extractAward, extractHotel, resolveUnit, tableLabel, toAwardState, toHotelState, type AwardExtraction, type ReadPage } from "./extract.js";
 import type { CuratedZone } from "./sources.js";
 import { chartTimeline } from "./records.js";
 import { awardMarkdown, hotelMarkdown } from "./report.js";
@@ -26,13 +26,26 @@ function notices(input: { existing: Timeline | null; skipped: SkippedPage[]; tod
   return [...lines, ...input.skipped.map((page) => `${page.url} could not be read: ${page.reason}`)];
 }
 
+const zoneSetsOf = (state: AwardChartState): ZoneSet[] => zoneSets(state.zones, state.tables ?? []);
+
+const setTables = (set: ZoneSet, tables: Table[]): string => set.tables.map((t) => tableLabel(tables[t])).join(" and ");
+
+const inTableMap = (set: ZoneSet, tables: Table[]): string => (set.owner === "chart" ? "" : ` in the zone map of ${setTables(set, tables)}`);
+
 function emptyZoneNotices(state: AwardChartState): string[] {
-  return Object.entries(state.zones ?? {})
-    .filter(([, zone]) => zone.countries.length + zone.regions.length + zone.airports_include.length === 0)
-    .map(([slug]) => {
-      const rows = (state.tables ?? []).flatMap((t) => t.rows).filter((r) => r.from === slug || r.to === slug).length;
-      return `Zone ${slug} has no members; ${rows} ${rows === 1 ? "row" : "rows"} naming it can never match`;
-    });
+  const tables = state.tables ?? [];
+  return zoneSetsOf(state).flatMap((set) =>
+    Object.entries(set.zones)
+      .filter(([, zone]) => zone.countries.length + zone.regions.length + zone.airports_include.length === 0)
+      .map(([slug]) => {
+        const rows = set.tables.flatMap((t) => tables[t].rows).filter((r) => r.from === slug || r.to === slug).length;
+        return `Zone ${slug}${inTableMap(set, tables)} has no members; ${rows} ${rows === 1 ? "row" : "rows"} naming it can never match`;
+      }),
+  );
+}
+
+function basisOverrideNotices(state: AwardChartState): string[] {
+  return (state.tables ?? []).flatMap((t) => (t.distance_basis !== undefined && t.distance_basis !== state.distance_basis ? [`Table ${tableLabel(t)} prices per ${t.distance_basis} while the chart prices per ${state.distance_basis}; confirm`] : []));
 }
 
 function staleSeasonNotices(state: AwardChartState, today: string): string[] {
@@ -51,23 +64,41 @@ function wrappingSeasonNotices(state: AwardChartState): string[] {
 
 const usesKilometers = (x: AwardExtraction): boolean => x.distance_unit === "km" && x.tables.some((t) => t.rows.some((r) => r.distance_min !== null || r.distance_max !== null));
 
-function applyCuratedZones(zones: NonNullable<AwardChartState["zones"]> | null, curated: Record<string, CuratedZone>, airports?: Map<string, Airport>): { zones: NonNullable<AwardChartState["zones"]> | null; notices: string[] } {
-  const result = zones === null ? null : { ...zones };
+function curatedLists(zone: CuratedZone): Zone {
+  return Object.fromEntries(MEMBER_LISTS.map((list) => [list, [...new Set(zone[list].map((code) => code.trim().toUpperCase()))].sort()])) as unknown as Zone;
+}
+
+function applyCuratedZones(state: AwardChartState, curated: Record<string, CuratedZone>, airports?: Map<string, Airport>): { state: AwardChartState; notices: string[] } {
+  const tables = (state.tables ?? []).map((t) => (t.zones ? { ...t, zones: { ...t.zones } } : t));
+  const chartZones = state.zones === null ? null : { ...state.zones };
+  const tableSets = zoneSets(null, state.tables ?? []);
   const notices: string[] = [];
   for (const [slug, zone] of Object.entries(curated)) {
-    if (result === null || !(slug in result)) {
+    const home = curatedZoneHome(slug, new Set(Object.keys(chartZones ?? {})), tableSets.map((set) => new Set(Object.keys(set.zones))));
+    if (home.home === "none") {
       notices.push(`Curated zone ${slug} is not in the extracted chart; ignored`);
       continue;
     }
-    const lists = Object.fromEntries(MEMBER_LISTS.map((list) => [list, [...new Set(zone[list].map((code) => code.trim().toUpperCase()))].sort()])) as Record<(typeof MEMBER_LISTS)[number], string[]>;
-    result[slug] = lists;
+    if (home.home === "ambiguous") {
+      const labels = home.sets.map((i) => setTables(tableSets[i], tables));
+      notices.push(`Curated zone ${slug} is in ${home.sets.length} table zone maps (${labels.join("; ")}) and not in the chart's zones; ignored`);
+      continue;
+    }
+    const lists = curatedLists(zone);
+    let where = "";
+    if (home.home === "chart") chartZones![slug] = lists;
+    else {
+      const set = tableSets[home.set];
+      for (const t of set.tables) tables[t].zones![slug] = lists;
+      where = inTableMap(set, tables);
+    }
     if (airports && airports.size > 0) {
       const unknown = [...new Set([...lists.airports_include, ...lists.airports_exclude])].filter((code) => !airports.has(code));
       if (unknown.length > 0) notices.push(`Curated zone ${slug} names unknown airport(s) ${unknown.join(", ")}`);
     }
-    notices.push(`Zone ${slug} uses curated members from ${zone.source}${zone.note ? `: ${zone.note}` : ""}`);
+    notices.push(`Zone ${slug}${where} uses curated members from ${zone.source}${zone.note ? `: ${zone.note}` : ""}`);
   }
-  return { zones: result, notices };
+  return { state: { ...state, zones: chartZones, tables: state.tables === null ? null : tables }, notices };
 }
 
 export async function buildChart(input: {
@@ -116,9 +147,9 @@ export async function buildChart(input: {
     converted.state = { ...converted.state, dynamic_carriers: [...new Set([...converted.state.dynamic_carriers, ...dynamicFromRun2])].sort() };
     runNotices = [...converted.carved, ...runNotices, ...onlyRun2.map((id) => `Run 2 also marks ${id} as priced dynamically; treated as dynamic`)];
     const { dropped } = converted;
-    const curated = applyCuratedZones(converted.state.zones, input.curatedZones ?? {}, input.airports);
-    const state = { ...converted.state, zones: curated.zones };
-    runNotices = [...runNotices, ...curated.notices, ...emptyZoneNotices(state as AwardChartState), ...staleSeasonNotices(state as AwardChartState, input.today), ...wrappingSeasonNotices(state as AwardChartState), ...(usesKilometers(zoned.extraction) ? ["Distance bands converted from kilometers to miles"] : [])];
+    const curated = applyCuratedZones(converted.state, input.curatedZones ?? {}, input.airports);
+    const state = curated.state;
+    runNotices = [...runNotices, ...curated.notices, ...emptyZoneNotices(state), ...basisOverrideNotices(state), ...staleSeasonNotices(state, input.today), ...wrappingSeasonNotices(state), ...(usesKilometers(zoned.extraction) ? ["Distance bands converted from kilometers to miles"] : [])];
     if (state.pricing === "chart" && (state.tables ?? []).length === 0) throw new Error(`${input.programName}: no usable prices found on the pages`);
     const used = [...zoned.extraction.tables.flatMap((t) => t.rows.map((r) => r.page)), ...zoned.extraction.quotes.map((q) => q.page)];
     const sources = chartSources(used, zoned.extraction.quotes, input.pages, input.today);

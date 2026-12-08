@@ -55,3 +55,11 @@ test("a table with its own distance basis says so in its heading", () => {
   assert.match(awardMarkdown("XA Miles", pages, state, none), /### Partners, one-way, per segment/);
   assert.match(awardMarkdown("XA Miles", pages, awardChartState() as never, none), /### Partners, one-way\n/);
 });
+
+test("a table with its own zones lists them under its heading", () => {
+  const state = awardChartState() as any;
+  state.tables[1].zones = { europe: { countries: ["GB"], regions: [], regions_exclude: [], airports_include: [], airports_exclude: ["LCY"] } };
+  const md = awardMarkdown("XA Miles", pages, state, none);
+  assert.match(md, /### Own flights, one-way\n\nZones for this table:\n\n- \*\*europe\*\*: GB; not LCY\n\n\| From \|/);
+  assert.match(md, /### Partners, one-way\n\n\| From \|/);
+});

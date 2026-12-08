@@ -1,7 +1,7 @@
 import { CABINS } from "../../src/awards.js";
 import type { Source } from "../../src/replay.js";
 import { compactForMatch } from "../text/text.js";
-import type { AwardExtraction, HotelExtraction, ReadPage } from "./extract.js";
+import { extractedZoneSets, inZoneMap, type AwardExtraction, type HotelExtraction, type ReadPage } from "./extract.js";
 
 export interface UnfoundPrice {
   where: string;
@@ -127,12 +127,14 @@ export function checkZones(x: AwardExtraction, texts: string[]): { extraction: A
   const all = normalizeNames(texts.join("\n").replace(/[()]/g, " "));
   const copy = structuredClone(x);
   const removed: { zone: string; country: string }[] = [];
-  for (const zone of copy.zones) {
-    zone.countries = zone.countries.filter((code) => {
-      if (namesCountry(all, code)) return true;
-      removed.push({ zone: zone.slug, country: code.trim().toUpperCase() });
-      return false;
-    });
+  for (const set of extractedZoneSets(copy)) {
+    for (const zone of set.zones) {
+      zone.countries = zone.countries.filter((code) => {
+        if (namesCountry(all, code)) return true;
+        removed.push({ zone: `${zone.slug}${inZoneMap(set.map)}`, country: code.trim().toUpperCase() });
+        return false;
+      });
+    }
   }
   return { extraction: copy, removed };
 }

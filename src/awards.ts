@@ -26,6 +26,7 @@ export interface Table {
   trip: "one-way" | "round-trip";
   season: string | null;
   distance_basis?: "trip" | "segment";
+  zones?: Record<string, Zone>;
   rows: Row[];
 }
 export interface Notes {
@@ -140,11 +141,12 @@ function priceTable(state: AwardChartState, table: Table, legs: (readonly [Airpo
     const distance = tripDistance ?? distanceMiles(from, to);
     let zoneFrom: string | null = null;
     let zoneTo: string | null = null;
-    if (state.zones && !distanceOnly) {
-      zoneFrom = zonesOf(from, state.zones)[0] ?? null;
-      zoneTo = zonesOf(to, state.zones)[0] ?? null;
+    const zoneSet = table.zones ?? state.zones;
+    if (zoneSet && !distanceOnly) {
+      zoneFrom = zonesOf(from, zoneSet)[0] ?? null;
+      zoneTo = zonesOf(to, zoneSet)[0] ?? null;
       const missing = zoneFrom === null ? from : zoneTo === null ? to : null;
-      if (missing) return { kind: "unknown", reason: "no-zone", detail: `${missing.iata} is in no zone of this chart` };
+      if (missing) return { kind: "unknown", reason: "no-zone", detail: `${missing.iata} is in no zone of this ${table.zones ? "table" : "chart"}` };
     }
     const label = `${zoneFrom ?? from.iata} → ${zoneTo ?? to.iata}`;
     const row = table.rows.find((r) => matchesPair(r, zoneFrom, zoneTo) && inBand(r.distance, distance));

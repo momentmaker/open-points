@@ -245,14 +245,28 @@ test("tables that differ only in distance basis do not merge", () => {
   assert.ok(!dropped.some((d) => d.startsWith("merged")));
 });
 
-test("a table basis with no chart basis stated still flags the assumed chart basis for tables that lack one", () => {
+test("no assumed-basis flag when the chart basis is unstated but a kept table states segment", () => {
   const x = extraction({ distance_basis: null });
   x.tables = [{ ...x.tables[0], carriers: "own", distance_basis: "segment" }, { ...x.tables[0], carriers: "partners", distance_basis: null }];
+  const { dropped } = toAwardState(x, "global/programs/aeroplan", KNOWN);
+  assert.ok(!dropped.some((d) => d.startsWith("distance basis not stated")));
+});
+
+test("the assumed-basis flag still appears when every table states trip", () => {
+  const x = extraction({ distance_basis: null });
+  x.tables = [{ ...x.tables[0], carriers: "own", distance_basis: "trip" }, { ...x.tables[0], carriers: "partners", distance_basis: "trip" }];
   const { dropped } = toAwardState(x, "global/programs/aeroplan", KNOWN);
   assert.ok(dropped.includes("distance basis not stated; assumed trip (check: Avios-style charts price each flight)"));
 });
 
-test("no assumed-basis flag when every table states its own basis", () => {
+test("a segment table that is itself dropped does not silence the assumed-basis flag", () => {
+  const x = extraction({ distance_basis: null });
+  x.tables = [{ ...x.tables[0], carriers: "own", distance_basis: "segment", rows: [] }, { ...x.tables[0], carriers: "partners", distance_basis: null }];
+  const { dropped } = toAwardState(x, "global/programs/aeroplan", KNOWN);
+  assert.ok(dropped.includes("distance basis not stated; assumed trip (check: Avios-style charts price each flight)"));
+});
+
+test("no assumed-basis flag when every table states segment", () => {
   const x = extraction({ distance_basis: null });
   x.tables = [{ ...x.tables[0], carriers: "own", distance_basis: "segment" }, { ...x.tables[0], carriers: "partners", distance_basis: "segment" }];
   const { state, dropped } = toAwardState(x, "global/programs/aeroplan", KNOWN);
@@ -579,4 +593,171 @@ test("overlapping kilometer bands convert independently and fail validation", ()
 
 test("duplicate kilometer bands stay duplicates", () => {
   assert.deepEqual(kmBandsOf([[0, 800], [0, 800]]), [{ min: 0, max: 498 }, { min: 0, max: 498 }]);
+});
+
+const mapZone = (slug: string, over: Partial<ReturnType<typeof extraction>["zones"][number]> = {}) => ({ slug, name: slug, countries: [], regions: [], regions_exclude: [], airports_include: [], airports_exclude: [], ...over });
+
+const partnerMaps = () => {
+  const x = extraction({
+    surcharges_by_carrier: [],
+    zone_maps: [
+      { name: "Star Partners", zones: [mapZone("Americas", { countries: ["US"] }), mapZone("Europe", { countries: ["GB"] })] },
+      { name: "Oneworld", zones: [mapZone("North America", { countries: ["US"] }), mapZone("London", { airports_include: ["LHR"] })] },
+    ],
+  });
+  const row = x.tables[0].rows[0];
+  x.tables = [
+    { ...x.tables[0], carriers: "own", zone_map: "Star Partners", rows: [{ ...row, from: "Americas", to: "Europe" }] },
+    { ...x.tables[0], carriers: "partners", zone_map: "oneworld", rows: [{ ...row, from: "North America", to: "London" }] },
+  ];
+  return x;
+};
+
+const writtenIssues = (state: unknown) => {
+  const chart = timeline("award-chart", "global/award-charts/xa-miles", state as Record<string, unknown>);
+  return validateWrites(writeData(chartWorld()), new Map([[chart.id, chart as never]])).map((i) => i.message).join("\n");
+};
+
+test("a named zone map moves onto every table that names it; the chart keeps its own zones", () => {
+  const { state, dropped } = toAwardState(partnerMaps(), "global/programs/xa-miles", KNOWN);
+  assert.deepEqual(Object.keys(state.zones ?? {}), ["asia-1", "north-america"]);
+  assert.deepEqual(state.tables?.map((t) => [t.carriers, Object.keys(t.zones ?? {})]), [["own", ["americas", "europe"]], ["partners", ["london", "north-america"]]]);
+  assert.deepEqual(state.tables?.[1].zones?.london.airports_include, ["LHR"]);
+  assert.deepEqual(dropped, []);
+  assert.deepEqual(createSchemaValidator().validateState("award-chart", state), []);
+});
+
+test("two zone maps that both list LHR convert to a chart that validates", () => {
+  assert.equal(writtenIssues(toAwardState(partnerMaps(), "global/programs/xa-miles", KNOWN).state), "");
+});
+
+test("one zone map that lists LHR in two of its zones fails validation", () => {
+  const x = partnerMaps();
+  x.zone_maps[1].zones.push(mapZone("UK", { countries: ["GB"] }));
+  x.zone_maps[1].zones[1].countries = ["GB"];
+  assert.match(writtenIssues(toAwardState(x, "global/programs/xa-miles", KNOWN).state), /tables\[1\] zones "london" and "uk" both contain LHR/);
+});
+
+test("a table naming an unknown zone map is dropped and reported", () => {
+  const x = partnerMaps();
+  x.tables[1].zone_map = "SkyTeam";
+  const { state, dropped } = toAwardState(x, "global/programs/xa-miles", KNOWN);
+  assert.deepEqual(state.tables?.map((t) => t.carriers), ["own"]);
+  assert.ok(dropped.includes('a partners one-way table dropped: it names zone map "SkyTeam", which no zone map defines'), dropped.join("\n"));
+  assert.ok(dropped.includes("zone map oneworld dropped: no table names it"), dropped.join("\n"));
+});
+
+test("zone maps that share a name are all dropped, with the tables naming them", () => {
+  const x = partnerMaps();
+  x.zone_maps[0].name = "oneworld";
+  const { state, dropped } = toAwardState(x, "global/programs/xa-miles", KNOWN);
+  assert.deepEqual(state.tables, []);
+  assert.ok(dropped.includes("zone map oneworld dropped: two zone maps share that name"), dropped.join("\n"));
+  assert.ok(dropped.includes('a own one-way table dropped: it names zone map "Star Partners", which no zone map defines'), dropped.join("\n"));
+  assert.ok(dropped.includes('a partners one-way table dropped: it names zone map "oneworld", which was dropped'), dropped.join("\n"));
+});
+
+test("a zone map with no usable zones is dropped, with the tables naming it", () => {
+  const x = partnerMaps();
+  x.zone_maps[0].zones = [mapZone("!!!", { countries: ["US"] })];
+  const { state, dropped } = toAwardState(x, "global/programs/xa-miles", KNOWN);
+  assert.deepEqual(state.tables?.map((t) => t.carriers), ["partners"]);
+  assert.ok(dropped.includes('zone "!!!" in zone map star-partners dropped: its name has no letters or digits'), dropped.join("\n"));
+  assert.ok(dropped.includes("zone map star-partners dropped: it has no zones"), dropped.join("\n"));
+  assert.ok(dropped.includes('a own one-way table dropped: it names zone map "Star Partners", which was dropped'), dropped.join("\n"));
+});
+
+test("a zone map with an empty name is dropped and reported", () => {
+  const x = partnerMaps();
+  x.zone_maps[0].name = "???";
+  x.tables[0].zone_map = "???";
+  const { dropped } = toAwardState(x, "global/programs/xa-miles", KNOWN);
+  assert.ok(dropped.includes('zone map "???" dropped: its name has no letters or digits'), dropped.join("\n"));
+  assert.ok(dropped.includes('a own one-way table dropped: it names zone map "???", which no zone map defines'), dropped.join("\n"));
+});
+
+const LHR_AIRPORTS = new Map<string, Airport>([["LHR", airport("LHR", "GB", "GB-ENG", 51.4706, -0.4619)]]);
+
+test("carve-outs run within each zone map and never across sets", () => {
+  const x = partnerMaps();
+  x.zones = [mapZone("Europe", { countries: ["GB"] }), ...extraction().zones];
+  x.zone_maps[1].zones.push(mapZone("Europe", { countries: ["GB"] }));
+  const { state, carved } = toAwardState(x, "global/programs/xa-miles", KNOWN, LHR_AIRPORTS);
+  assert.deepEqual(state.zones?.europe.airports_exclude, []);
+  assert.deepEqual(state.tables?.[0].zones?.europe.airports_exclude, []);
+  assert.deepEqual(state.tables?.[1].zones?.europe.airports_exclude, ["LHR"]);
+  assert.deepEqual(carved, ["Zone europe in zone map oneworld now excludes LHR because zone london lists it; confirm the chart prices LHR from london"]);
+});
+
+test("the airport tidy runs within each zone map and names the map", () => {
+  const x = partnerMaps();
+  x.zone_maps[1].zones[1].airports_include = ["LHR", "PNH"];
+  x.zone_maps[1].zones[0].airports_include = ["JFK"];
+  const airports = new Map([...LHR_AIRPORTS, ["JFK", airport("JFK", "US", "US-NY", 40.6398, -73.7789)]]);
+  const { state, dropped } = toAwardState(x, "global/programs/xa-miles", KNOWN, airports);
+  assert.deepEqual(state.tables?.[1].zones?.london.airports_include, ["LHR"]);
+  assert.deepEqual(state.tables?.[1].zones?.["north-america"].airports_include, []);
+  assert.ok(dropped.includes("airport PNH dropped from zone london in zone map oneworld: it is not in the airports table"), dropped.join("\n"));
+});
+
+test("tables naming different zone maps never merge", () => {
+  const x = partnerMaps();
+  x.tables[1].carriers = "own";
+  const { state, dropped } = toAwardState(x, "global/programs/xa-miles", KNOWN);
+  assert.equal(state.tables?.length, 2);
+  assert.ok(!dropped.some((d) => d.startsWith("merged")));
+  assert.match(writtenIssues(state), /same carriers, trip and season; merge them/);
+});
+
+test("tables naming the same zone map merge as before", () => {
+  const x = partnerMaps();
+  x.tables[1] = { ...x.tables[0], rows: [{ ...x.tables[0].rows[0], from: "Europe", to: "Europe" }] };
+  const { state, dropped } = toAwardState(x, "global/programs/xa-miles", KNOWN);
+  assert.equal(state.tables?.length, 1);
+  assert.ok(dropped.includes("merged 2 tables for own one-way regular"));
+});
+
+test("a sibling table on another zone map never fills a cabin with none", () => {
+  const x = partnerMaps();
+  x.zone_maps[1].zones = x.zone_maps[0].zones.map((z) => ({ ...z, countries: z.slug === "Europe" ? ["FR"] : z.countries }));
+  const row = (first: number | "none" | null) => ({ ...x.tables[0].rows[0], prices: { economy: 1, premium: null, business: 2, first } });
+  x.tables = [
+    { ...x.tables[0], trip: "one-way", zone_map: "Star Partners", rows: [row(null)] },
+    { ...x.tables[0], trip: "round-trip", zone_map: "Oneworld", rows: [row("none")] },
+  ];
+  const { state } = toAwardState(x, "global/programs/xa-miles", KNOWN);
+  assert.equal(state.tables?.find((t) => t.trip === "one-way")?.rows[0].prices.first, null);
+  x.tables[1].zone_map = "Star Partners";
+  x.zone_maps = [x.zone_maps[0]];
+  assert.equal(toAwardState(x, "global/programs/xa-miles", KNOWN).state.tables?.find((t) => t.trip === "one-way")?.rows[0].prices.first, "none");
+});
+
+test("a table zone map identical to the chart's zones is left off the table", () => {
+  const x = partnerMaps();
+  x.zone_maps[0].zones = extraction().zones;
+  x.tables[0].rows = [{ ...x.tables[0].rows[0], from: "North America", to: "Asia 1" }];
+  const { state } = toAwardState(x, "global/programs/xa-miles", KNOWN);
+  assert.equal(state.tables?.[0].zones, undefined);
+  assert.notEqual(state.tables?.[1].zones, undefined);
+});
+
+test("canonicalAwardState orders a table's zones by slug and is idempotent", () => {
+  const { state } = toAwardState(partnerMaps(), "global/programs/xa-miles", KNOWN);
+  const shuffled = structuredClone(state);
+  shuffled.tables![1].zones = { "north-america": state.tables![1].zones!["north-america"], london: state.tables![1].zones!.london };
+  const canonical = canonicalAwardState(shuffled);
+  assert.deepEqual(Object.keys(canonical.tables![1].zones!), ["london", "north-america"]);
+  assert.deepEqual(canonicalAwardState(canonical), canonical);
+});
+
+test("the two-run comparison flags a table that has its own zones in one run only", () => {
+  const first = toAwardState(partnerMaps(), "global/programs/xa-miles", KNOWN).state;
+  const second = structuredClone(first);
+  delete second.tables![0].zones;
+  assert.deepEqual(compareAwardRuns(first, first), []);
+  assert.notDeepEqual(compareAwardRuns(first, second), []);
+});
+
+test("the award prompt asks for one zone map per distinct zone definition", () => {
+  assert.ok(AWARD_SYSTEM_PROMPT.includes("zone_maps: when tables use different zone definitions (for example each partner airline has its own zone map), put the zones the chart itself defines in zones and give every other map as a zone_maps entry with a name and its zones. Each table's zone_map is the name of the zone map its rows use, or null when it uses zones."));
 });

@@ -15,6 +15,7 @@ export function extraction(over: Partial<AwardExtraction> = {}): AwardExtraction
       { slug: "North America", name: "North America", countries: ["us", "CA"], regions: [], regions_exclude: [], airports_include: [], airports_exclude: [] },
       { slug: "Asia 1", name: "Asia 1", countries: ["JP"], regions: [], regions_exclude: [], airports_include: [], airports_exclude: [] },
     ],
+    zone_maps: [],
     tables: [
       {
         carriers: "partners",
@@ -22,6 +23,7 @@ export function extraction(over: Partial<AwardExtraction> = {}): AwardExtraction
         trip: "one-way",
         season: null,
         distance_basis: null,
+        zone_map: null,
         rows: [{ from: "North America", to: "Asia 1", symmetric: true, distance_min: null, distance_max: null, prices: prices(35000, 75000), page: 0 }],
       },
     ],

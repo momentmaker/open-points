@@ -20,6 +20,15 @@ function tableTitle(table: Table): string {
   return `${carriers}, ${table.trip}${table.season ? `, ${table.season}` : ""}${table.distance_basis ? `, per ${table.distance_basis}` : ""}`;
 }
 
+function zoneLines(zones: NonNullable<AwardChartState["zones"]>): string[] {
+  return Object.entries(zones).map(([slug, z]) => {
+    const parts = [[...z.countries, ...z.regions, ...z.airports_include].join(", ")];
+    const not = [...z.regions_exclude, ...z.airports_exclude];
+    if (not.length > 0) parts.push(`not ${not.join(", ")}`);
+    return `- **${slug}**: ${parts.join("; ")}`;
+  });
+}
+
 function findingsMarkdown(f: ChartFindings): string[] {
   const lines = [
     ...f.notices.map((notice) => `- ${notice}`),
@@ -36,18 +45,11 @@ const pagesMarkdown = (pages: ChartPage[]): string[] => ["### Sources", "", ...p
 export function awardMarkdown(programName: string, pages: ChartPage[], state: AwardChartState, findings: ChartFindings): string {
   const lines = [`## ${programName} award chart`, "", `Pricing: **${state.pricing}**. Unit: ${unitLabel(state.unit)}. One-ways: ${state.one_way ?? "not stated"}. Distance basis: ${state.distance_basis ?? "—"}. Surcharges: ${state.surcharges.default ?? "not stated"}.`, ""];
   if (state.dynamic_carriers.length > 0) lines.push(`Priced dynamically: ${state.dynamic_carriers.join(", ")}`, "");
-  if (state.zones) {
-    lines.push("### Zones", "");
-    for (const [slug, z] of Object.entries(state.zones)) {
-      const parts = [[...z.countries, ...z.regions, ...z.airports_include].join(", ")];
-      const not = [...z.regions_exclude, ...z.airports_exclude];
-      if (not.length > 0) parts.push(`not ${not.join(", ")}`);
-      lines.push(`- **${slug}**: ${parts.join("; ")}`);
-    }
-    lines.push("");
-  }
+  if (state.zones) lines.push("### Zones", "", ...zoneLines(state.zones), "");
   for (const table of state.tables ?? []) {
-    lines.push(`### ${tableTitle(table)}`, "", "| From | To | Miles | Economy | Premium | Business | First |", "|---|---|---|---|---|---|---|");
+    lines.push(`### ${tableTitle(table)}`, "");
+    if (table.zones) lines.push("Zones for this table:", "", ...zoneLines(table.zones), "");
+    lines.push("| From | To | Miles | Economy | Premium | Business | First |", "|---|---|---|---|---|---|---|");
     for (const row of table.rows) {
       const band = row.distance ? (row.distance.max === null ? `${n(row.distance.min)}+` : `${n(row.distance.min)}–${n(row.distance.max)}`) : "any";
       lines.push(`| ${row.from ?? "any"} | ${row.to ?? "any"}${row.symmetric ? "" : " (one way)"} | ${band} | ${CABINS.map((c) => cell(row.prices[c])).join(" | ")} |`);

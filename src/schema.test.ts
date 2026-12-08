@@ -294,6 +294,19 @@ test("a table may carry its own distance basis, trip or segment, and nothing els
   }
 });
 
+test("a table may carry its own zones, shaped like the chart's", () => {
+  const schemas = createSchemaValidator();
+  const europe = { countries: ["GB"], regions: [], regions_exclude: [], airports_include: [], airports_exclude: [] };
+  const valid = awardChartState();
+  (valid.tables as any)[0].zones = { europe, home: { ...europe, countries: ["US"] } };
+  assert.deepEqual(schemas.validateState("award-chart", valid), []);
+  for (const zones of [null, {}, { Europe: europe }, { europe: { countries: ["GB"] } }, { europe: { ...europe, airports_include: ["lhr"] } }]) {
+    const state = awardChartState();
+    (state.tables as any)[0].zones = zones;
+    assert.notDeepEqual(schemas.validateState("award-chart", state), [], JSON.stringify(zones));
+  }
+});
+
 test("award charts reject tables outside chart pricing, bad prices and bad codes", () => {
   const schemas = createSchemaValidator();
   const invalid = (state: unknown) => assert.notDeepEqual(schemas.validateState("award-chart", state), [], JSON.stringify(state));

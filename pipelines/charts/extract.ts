@@ -17,6 +17,15 @@ export interface ReadPage extends ChartPage {
 const price = z.union([z.number().int().positive(), z.literal("none")]).nullable().describe('Price in the chart\'s unit; "none" if this cabin cannot be booked here; null if not stated');
 const prices = z.object({ economy: price, premium: price, business: price, first: price });
 const level = z.enum(["none", "low", "high"]);
+const extractedZone = z.object({
+  slug: z.string(),
+  name: z.string(),
+  countries: z.array(z.string()).describe("ISO 3166-1 alpha-2 codes of countries a page names in this zone"),
+  regions: z.array(z.string()).describe("ISO 3166-2 codes of parts of countries put in this zone, such as US-HI"),
+  regions_exclude: z.array(z.string()),
+  airports_include: z.array(z.string()),
+  airports_exclude: z.array(z.string()),
+});
 
 export const awardExtractionSchema = z.object({
   pricing: z.enum(["chart", "dynamic", "unknown"]),
@@ -26,17 +35,8 @@ export const awardExtractionSchema = z.object({
   distance_unit: z.enum(["mi", "km"]).describe("The unit the chart prints its distance bands in"),
   one_way: z.enum(["allowed", "half-round-trip", "not-allowed"]).nullable(),
   distance_basis: z.enum(["trip", "segment"]).nullable(),
-  zones: z.array(
-    z.object({
-      slug: z.string(),
-      name: z.string(),
-      countries: z.array(z.string()).describe("ISO 3166-1 alpha-2 codes of countries a page names in this zone"),
-      regions: z.array(z.string()).describe("ISO 3166-2 codes of parts of countries put in this zone, such as US-HI"),
-      regions_exclude: z.array(z.string()),
-      airports_include: z.array(z.string()),
-      airports_exclude: z.array(z.string()),
-    }),
-  ),
+  zones: z.array(extractedZone),
+  zone_maps: z.array(z.object({ name: z.string(), zones: z.array(extractedZone) })).describe("Zone maps other than the chart's own zones, for tables that use a different zone definition"),
   tables: z.array(
     z.object({
       carriers: z.enum(["own", "partners", "all", "listed"]),
@@ -44,6 +44,7 @@ export const awardExtractionSchema = z.object({
       trip: z.enum(["one-way", "round-trip"]),
       season: z.string().nullable(),
       distance_basis: z.enum(["trip", "segment"]).nullable().describe("This table's own distance basis when it differs from the chart's; null otherwise"),
+      zone_map: z.string().nullable().describe("Name of the zone_maps entry this table's rows use; null when they use zones"),
       rows: z.array(
         z.object({
           from: z.string().nullable(),
@@ -104,6 +105,7 @@ export const AWARD_SYSTEM_PROMPT = `You read one airline loyalty program's award
 pricing: "chart" if the pages give fixed prices for award seats; "dynamic" if they say prices vary with demand (give any stated minimum per cabin as dynamic_floor and maximum as dynamic_cap); "unknown" if they say neither.
 unit_kind: the unit the prices are quoted in: points or miles are "points"; a cash currency is "currency" with its ISO 4217 code in unit_currency; a program's own currency (e.g. Airpoints Dollars) is "named" with its name in unit_name. Leave unit_currency and unit_name null otherwise.
 zones: one per zone the chart names. slug is the zone's own name; when the chart numbers its zones, slug is the number, as in zone-1 for "Japan (Zone 1)". countries are the ISO 3166-1 alpha-2 codes of the countries a page names in that zone; list only countries a page names. When a zone is defined by cities or airports rather than countries, list their IATA airport codes in airports_include (use every airport in the city's IATA metropolitan area, e.g. Tokyo (TYO) is HND and NRT, London (LON) is LHR, LGW, STN, LTN, LCY and SEN). When a zone is named for a country or part of one, such as South Korea or Hawaii, list that country or region code too. Use regions (ISO 3166-2: Hawaii is US-HI, Alaska US-AK, the Canary Islands ES-CN) and the exclude lists only when a page splits a country. If the chart prices by distance alone, return no zones and leave every row's from and to null. A table that prices by distance regardless of zones (common for partner awards) leaves from and to null on every row, even when the chart also has zones. When a chart splits one country into several zones (for example US West Coast and US East), list each zone's ISO 3166-2 regions or its airports, never the whole country in more than one zone.
+zone_maps: when tables use different zone definitions (for example each partner airline has its own zone map), put the zones the chart itself defines in zones and give every other map as a zone_maps entry with a name and its zones. Each table's zone_map is the name of the zone map its rows use, or null when it uses zones. Zones of different maps may share countries and airports; within one map, follow the rules above.
 tables: one per combination of carriers, trip unit and season the chart distinguishes. carriers is "own" for the program's own airline, "partners" for partner airlines, "all" when one table covers both, and "listed" with carrier_codes when a table covers named airlines only. trip is the unit the prices are quoted in. season is null unless prices are seasonal; season names must match the seasons list. When the pages give separate season calendars for different routes, list every calendar's date ranges under the season names they share. If a page gives season dates without a year, give them as MM-DD with recurring true.
 rows: from and to are zone slugs. symmetric is true unless the chart prices the reverse direction differently. distance_min and distance_max are the row's band in miles (distance_max null for "and over"). distance_max is the first mileage NOT in the band: a band printed 0–4,000 followed by 4,001–6,000 is distance_min 0, distance_max 4001, then 4001 and 6001. Both null when the row has no band. prices per cabin (economy, premium for premium economy, business, first): the points, "none" if the chart says that cabin can't be booked, null if the chart doesn't give it. If the chart marks a cabin as not available (N/A, —) for a zone pair, that cabin's price is "none". page is the number of the page the row's prices are copied from; prefer official pages.
 distance_unit is the unit the chart prints its distance bands in. Copy distance_min and distance_max exactly as printed, in that unit; do not convert them.
@@ -141,8 +143,9 @@ export function chartMessage(programName: string, today: string, pages: ReadPage
   return [`Program: ${programName}`, `Today: ${today}`, "", ...pages.flatMap((p, i) => [`<page number="${i}" kind="${p.kind}" url="${p.url}">`, p.text, "</page>", ""])].join("\n");
 }
 
-const tableKey = (t: Table): string => JSON.stringify([t.carriers, t.trip, t.season, t.distance_basis ?? null]);
+const tableKey = (t: Table): string => JSON.stringify([t.carriers, t.trip, t.season, t.distance_basis ?? null, t.zones ?? null]);
 const carriersLabel = (carriers: CarrierSet): string => (typeof carriers === "object" ? carriers.carriers.join(", ") : carriers);
+export const tableLabel = (t: Table): string => `${carriersLabel(t.carriers)} ${t.trip} ${t.season ?? "regular"}`;
 
 function mergeTables(tables: Table[], dropped: string[]): Table[] {
   const byKey = new Map<string, { table: Table; count: number }>();
@@ -156,7 +159,7 @@ function mergeTables(tables: Table[], dropped: string[]): Table[] {
     }
   }
   for (const { table, count } of byKey.values()) {
-    if (count > 1) dropped.push(`merged ${count} tables for ${carriersLabel(table.carriers)} ${table.trip} ${table.season ?? "regular"}`);
+    if (count > 1) dropped.push(`merged ${count} tables for ${tableLabel(table)}`);
   }
   return [...byKey.values()].map((m) => m.table);
 }
@@ -192,7 +195,8 @@ const rowKey = (row: Row): string => JSON.stringify([row.from, row.to, row.dista
 
 function fillNoneFromSiblings(tables: Table[], checkedNulls: Map<Row, Set<string>>, dropped: string[]): void {
   for (const table of tables) {
-    const siblings = tables.filter((o) => o !== table && JSON.stringify([o.carriers, o.season]) === JSON.stringify([table.carriers, table.season]));
+    const siblingKey = (t: Table): string => JSON.stringify([t.carriers, t.season, t.zones ?? null]);
+    const siblings = tables.filter((o) => o !== table && siblingKey(o) === siblingKey(table));
     for (const row of table.rows) {
       const key = rowKey(canonicalRow(row));
       for (const cabin of CABINS) {
@@ -215,7 +219,7 @@ function canonicalRow(row: Row): Row {
 
 const compareRows = (a: Row, b: Row): number => compareNullsFirst(a.from, b.from) || compareNullsFirst(a.to, b.to) || compareNullsFirst(a.distance?.min ?? null, b.distance?.min ?? null);
 
-const tableSortKey = (t: Table): string => JSON.stringify([t.carriers, t.trip, t.season ?? "", t.distance_basis ?? ""]);
+const tableSortKey = (t: Table): string => JSON.stringify([t.carriers, t.trip, t.season ?? "", t.distance_basis ?? "", t.zones ?? ""]);
 
 const nextDay = (date: string): string => new Date(Date.parse(`${date}T00:00:00Z`) + 86_400_000).toISOString().slice(0, 10);
 
@@ -251,8 +255,19 @@ function coalesceRanges(ranges: SeasonRange[]): SeasonRange[] {
   return [...full, ...recurring, ...invalid.map((r) => ({ ...r }))];
 }
 
+type ZoneSetLists = NonNullable<AwardChartState["zones"]>;
+
+const sortedZones = (zones: ZoneSetLists | Map<string, ZoneSetLists[string]>): ZoneSetLists =>
+  Object.fromEntries([...(zones instanceof Map ? zones : Object.entries(zones))].sort(([a], [b]) => compareNullsFirst(a, b)));
+
+function canonicalTableZones(zones: ZoneSetLists | undefined, chartZones: ZoneSetLists | null): { zones?: ZoneSetLists } {
+  if (zones === undefined) return {};
+  const own = sortedZones(zones);
+  return chartZones !== null && JSON.stringify(own) === JSON.stringify(sortedZones(chartZones)) ? {} : { zones: own };
+}
+
 export function canonicalAwardState(state: AwardChartState): AwardChartState {
-  const tables = state.tables === null ? null : state.tables.map(({ distance_basis, ...t }) => ({ ...t, ...(distance_basis !== undefined && distance_basis !== state.distance_basis ? { distance_basis } : {}), rows: t.rows.map(canonicalRow).sort(compareRows) })).sort((a, b) => compareNullsFirst(tableSortKey(a), tableSortKey(b)));
+  const tables = state.tables === null ? null : state.tables.map(({ distance_basis, zones, ...t }) => ({ ...t, ...(distance_basis !== undefined && distance_basis !== state.distance_basis ? { distance_basis } : {}), ...canonicalTableZones(zones, state.zones), rows: t.rows.map(canonicalRow).sort(compareRows) })).sort((a, b) => compareNullsFirst(tableSortKey(a), tableSortKey(b)));
   const seasons = state.seasons === null ? null : Object.fromEntries(Object.entries(state.seasons).map(([name, ranges]) => {
     return [name, coalesceRanges(ranges)];
   }));
@@ -267,19 +282,21 @@ export function canonicalHotelState(state: HotelChartState): HotelChartState {
 
 type ZoneLists = NonNullable<AwardChartState["zones"]>[string];
 
-function tidyAirportsInclude(slug: string, zone: ZoneLists, airports: Map<string, Airport>, dropped: string[]): string[] {
+export const inZoneMap = (map: string | null): string => (map === null ? "" : ` in zone map ${map}`);
+
+function tidyAirportsInclude(slug: string, map: string | null, zone: ZoneLists, airports: Map<string, Airport>, dropped: string[]): string[] {
   const withoutIncludes = { ...zone, airports_include: [] };
   return zone.airports_include.filter((code) => {
     const airport = airports.get(code);
     if (!airport) {
-      dropped.push(`airport ${code} dropped from zone ${slug}: it is not in the airports table`);
+      dropped.push(`airport ${code} dropped from zone ${slug}${inZoneMap(map)}: it is not in the airports table`);
       return false;
     }
     return !inZone(airport, withoutIncludes);
   });
 }
 
-function carveOutOwnZones(zoneMap: Map<string, ZoneLists>, airports: Map<string, Airport> | undefined, carved: string[]): void {
+function carveOutOwnZones(zoneMap: Map<string, ZoneLists>, map: string | null, airports: Map<string, Airport> | undefined, carved: string[]): void {
   for (const [keyA, a] of zoneMap) {
     for (const [keyB, b] of zoneMap) {
       if (keyA === keyB) continue;
@@ -287,16 +304,74 @@ function carveOutOwnZones(zoneMap: Map<string, ZoneLists>, airports: Map<string,
         const country = region.split("-")[0];
         if (!a.countries.includes(country) || b.countries.includes(country) || a.regions.includes(region) || a.regions_exclude.includes(region)) continue;
         a.regions_exclude = upperSorted([...a.regions_exclude, region]);
-        carved.push(`Zone ${keyA} now excludes ${region} because zone ${keyB} lists it; confirm the chart prices ${region} from ${keyB}`);
+        carved.push(`Zone ${keyA}${inZoneMap(map)} now excludes ${region} because zone ${keyB} lists it; confirm the chart prices ${region} from ${keyB}`);
       }
       for (const code of b.airports_include) {
         const airport = airports?.get(code);
         if (!airport || b.countries.includes(airport.country) || a.airports_include.includes(code) || a.airports_exclude.includes(code) || !a.countries.includes(airport.country)) continue;
         a.airports_exclude = upperSorted([...a.airports_exclude, code]);
-        carved.push(`Zone ${keyA} now excludes ${code} because zone ${keyB} lists it; confirm the chart prices ${code} from ${keyB}`);
+        carved.push(`Zone ${keyA}${inZoneMap(map)} now excludes ${code} because zone ${keyB} lists it; confirm the chart prices ${code} from ${keyB}`);
       }
     }
   }
+}
+
+export interface ExtractedZoneSet {
+  map: string | null;
+  zones: AwardExtraction["zones"];
+}
+
+export const extractedZoneSets = (x: AwardExtraction): ExtractedZoneSet[] => [{ map: null, zones: x.zones }, ...x.zone_maps.map((m) => ({ map: m.name, zones: m.zones }))];
+
+function buildZoneSet(extracted: AwardExtraction["zones"], map: string | null, airports: Map<string, Airport> | undefined, dropped: string[], carved: string[]): Map<string, ZoneLists> {
+  const zoneMap = new Map<string, ZoneLists>();
+  for (const z of extracted) {
+    const key = slugify(z.slug);
+    if (key === "") {
+      dropped.push(`zone "${z.slug}"${inZoneMap(map)} dropped: its name has no letters or digits`);
+    } else if (zoneMap.has(key)) {
+      dropped.push(`zone "${z.slug}"${inZoneMap(map)} dropped: its slug "${key}" repeats an earlier zone`);
+    } else {
+      zoneMap.set(key, { countries: upperSorted(z.countries), regions: upperSorted(z.regions), regions_exclude: upperSorted(z.regions_exclude), airports_include: upperSorted(z.airports_include), airports_exclude: upperSorted(z.airports_exclude) });
+    }
+  }
+  carveOutOwnZones(zoneMap, map, airports, carved);
+  if (airports && airports.size > 0) {
+    for (const [key, zone] of zoneMap) zone.airports_include = tidyAirportsInclude(key, map, zone, airports, dropped);
+  }
+  return zoneMap;
+}
+
+interface ZoneMaps {
+  usable: Map<string, ZoneSetLists | null>;
+  dropped: Set<string>;
+}
+
+function buildZoneMaps(x: AwardExtraction, chartZones: ZoneSetLists | null, airports: Map<string, Airport> | undefined, dropped: string[], carved: string[]): ZoneMaps {
+  const names = x.zone_maps.map((m) => slugify(m.name));
+  const named = new Set(x.tables.flatMap((t) => (t.zone_map === null ? [] : [slugify(t.zone_map)])));
+  const maps: ZoneMaps = { usable: new Map(), dropped: new Set() };
+  x.zone_maps.forEach((m, i) => {
+    const name = names[i];
+    if (name === "") {
+      dropped.push(`zone map "${m.name}" dropped: its name has no letters or digits`);
+    } else if (names.indexOf(name) !== names.lastIndexOf(name)) {
+      if (!maps.dropped.has(name)) dropped.push(`zone map ${name} dropped: two zone maps share that name`);
+      maps.dropped.add(name);
+    } else if (!named.has(name)) {
+      dropped.push(`zone map ${name} dropped: no table names it`);
+    } else {
+      const zones = buildZoneSet(m.zones, name, airports, dropped, carved);
+      if (zones.size === 0) {
+        dropped.push(`zone map ${name} dropped: it has no zones`);
+        maps.dropped.add(name);
+      } else {
+        const sorted = sortedZones(zones);
+        maps.usable.set(name, chartZones !== null && JSON.stringify(sorted) === JSON.stringify(chartZones) ? null : sorted);
+      }
+    }
+  });
+  return maps;
 }
 
 export function resolveUnit(x: AwardExtraction): PriceUnit | null {
@@ -317,25 +392,11 @@ export function toAwardState(x: AwardExtraction, program: string, knownCarriers:
   const unit = resolveUnit(x);
   if (unit === null) throw new Error(`the price unit is unclear (${describeUnit(x)})`);
   const dropped: string[] = [];
-  const isChart = x.pricing === "chart";
-  const zoneMap = new Map<string, NonNullable<AwardChartState["zones"]>[string]>();
-  for (const z of isChart ? x.zones : []) {
-    const key = slugify(z.slug);
-    if (key === "") {
-      dropped.push(`zone "${z.slug}" dropped: its name has no letters or digits`);
-    } else if (zoneMap.has(key)) {
-      dropped.push(`zone "${z.slug}" dropped: its slug "${key}" repeats an earlier zone`);
-    } else {
-      const zone = { countries: upperSorted(z.countries), regions: upperSorted(z.regions), regions_exclude: upperSorted(z.regions_exclude), airports_include: upperSorted(z.airports_include), airports_exclude: upperSorted(z.airports_exclude) };
-      zoneMap.set(key, zone);
-    }
-  }
   const carved: string[] = [];
-  carveOutOwnZones(zoneMap, airports, carved);
-  if (airports && airports.size > 0) {
-    for (const [key, zone] of zoneMap) zone.airports_include = tidyAirportsInclude(key, zone, airports, dropped);
-  }
-  const zones = zoneMap.size > 0 ? Object.fromEntries([...zoneMap].sort(([a], [b]) => a.localeCompare(b))) : null;
+  const isChart = x.pricing === "chart";
+  const chartZones = buildZoneSet(isChart ? x.zones : [], null, airports, dropped, carved);
+  const zones = chartZones.size > 0 ? sortedZones(chartZones) : null;
+  const zoneMaps = buildZoneMaps(isChart ? x : { ...x, zone_maps: [], tables: [] }, zones, airports, dropped, carved);
   const seasonMap = new Map<string, SeasonRange[]>();
   for (const s of isChart ? x.seasons : []) {
     const key = slugify(s.slug);
@@ -361,6 +422,12 @@ export function toAwardState(x: AwardExtraction, program: string, knownCarriers:
       dropped.push(`a ${t.carriers} ${t.trip} table with no rows dropped`);
       continue;
     }
+    const mapName = t.zone_map === null ? null : slugify(t.zone_map);
+    if (mapName !== null && !zoneMaps.usable.has(mapName)) {
+      dropped.push(`a ${t.carriers} ${t.trip} table dropped: it names zone map "${t.zone_map}", which ${zoneMaps.dropped.has(mapName) ? "was dropped" : "no zone map defines"}`);
+      continue;
+    }
+    const tableZones = mapName === null ? null : zoneMaps.usable.get(mapName)!;
     const season = t.season === null ? null : slugify(t.season);
     if (season !== null && !seasonMap.has(season)) {
       dropped.push(`table for season "${season}" dropped: the pages give no dates for that season`);
@@ -383,6 +450,7 @@ export function toAwardState(x: AwardExtraction, program: string, knownCarriers:
       trip: t.trip,
       season,
       ...(t.distance_basis !== null && t.distance_basis !== chartBasis ? { distance_basis: t.distance_basis } : {}),
+      ...(tableZones !== null ? { zones: structuredClone(tableZones) } : {}),
       rows: t.rows.map((r, rowIndex) => {
         const row: Row = {
           from: r.from === null ? null : slugify(r.from),
@@ -401,8 +469,7 @@ export function toAwardState(x: AwardExtraction, program: string, knownCarriers:
   const merged = mergeTables(tables, dropped);
   if (x.distance_unit === "km") convertKilometerBands(merged);
   fillNoneFromSiblings(merged, checkedNulls, dropped);
-  const someTableUsesChartBasis = x.tables.some((t) => t.rows.length > 0 && t.distance_basis === null);
-  if (isChart && x.distance_basis === null && someTableUsesChartBasis) dropped.push("distance basis not stated; assumed trip (check: Avios-style charts price each flight)");
+  if (isChart && x.distance_basis === null && !merged.some((t) => t.distance_basis === "segment")) dropped.push("distance basis not stated; assumed trip (check: Avios-style charts price each flight)");
 
   const byCarrier: AwardChartState["surcharges"]["by_carrier"] = {};
   for (const s of x.surcharges_by_carrier) {
