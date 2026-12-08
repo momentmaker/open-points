@@ -1,3 +1,4 @@
+import { SAME_COUNTRY } from "./awards.js";
 import { canonicalize } from "./canonical.js";
 import { statesOf } from "./checks.js";
 import { isValidMonthDay } from "./dates.js";
@@ -112,7 +113,7 @@ function checkTables(state: ChartState, operator: string | undefined, report: (m
     const zones = table.zones ?? state.zones ?? null;
     const zoneKeys = new Set(Object.keys(zones ?? {}));
     const zoneSetName = table.zones ? "the table's zones" : "zones";
-    if (typeof table.within === "string") {
+    if (typeof table.within === "string" && table.within !== SAME_COUNTRY) {
       if (zones === null) report(`tables[${t}] is limited to zone "${table.within}" but the chart has no zones`);
       else if (!zoneKeys.has(table.within)) report(`tables[${t}] is limited to zone "${table.within}", which is not in ${zoneSetName}`);
       else if (hasNoMembers(zones[table.within])) report(`tables[${t}] is limited to zone "${table.within}", which has no members`);
@@ -188,6 +189,7 @@ export function checkCharts(dataset: Dataset): Issue[] {
       checkTables(state, operator, report);
       for (const set of zoneSets(state.zones, state.tables ?? [])) {
         const owner = set.owner === "chart" ? "" : `${set.tables.map((t) => `tables[${t}]`).join(", ")} `;
+        if (Object.hasOwn(set.zones, SAME_COUNTRY)) report(`${owner}zone "${SAME_COUNTRY}" has the name same-country tables use; rename it`);
         checkCatchAll(set.zones, owner, report);
         checkZoneOverlap(set.zones, owner, airports, report);
       }

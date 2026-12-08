@@ -157,7 +157,7 @@
         "season": { "anyOf": [{ "$ref": "common.schema.json#/$defs/slug" }, { "type": "null" }] },
         "distance_basis": { "enum": ["trip", "segment"] },
         "zones": { "$ref": "#/$defs/zoneSet" },
-        "within": { "anyOf": [{ "$ref": "common.schema.json#/$defs/slug" }, { "$ref": "#/$defs/area" }] },
+        "within": { "anyOf": [{ "const": "same-country" }, { "$ref": "common.schema.json#/$defs/slug" }, { "$ref": "#/$defs/area" }] },
         "tier": {
           "type": "object",
           "required": ["name", "rank"],

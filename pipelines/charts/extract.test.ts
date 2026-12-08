@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { createSchemaValidator } from "../../src/schema.js";
-import { AWARD_SYSTEM_PROMPT, HOTEL_SYSTEM_PROMPT, canonicalAwardState, canonicalHotelState, chartMessage, resolveUnit, slugify, toAwardState, toHotelState, type HotelExtraction } from "./extract.js";
+import { AWARD_SYSTEM_PROMPT, HOTEL_SYSTEM_PROMPT, awardExtractionSchema, canonicalAwardState, canonicalHotelState, chartMessage, resolveUnit, slugify, toAwardState, toHotelState, type HotelExtraction } from "./extract.js";
 import { zonesOf, type Airport, type ListedZone, type Zone } from "../../src/geo.js";
 import { airport, airportsFile, chartWorld, TEST_AIRPORTS, timeline, writeData } from "../../src/test-fixtures.js";
 import { validateWrites } from "../partners/steps.js";
@@ -1029,4 +1029,31 @@ test("a table limited to a catch-all dropped with a named zone stops the convers
   const x = withRepeatedSlug();
   x.tables.push({ ...x.tables[0], carriers: "all", within: { zone: "Other Destinations", countries: [], regions: [], airports: [] }, rows: [{ ...x.tables[0].rows[0], from: "Other Destinations", to: "Other Destinations" }] });
   assert.throws(() => toAwardState(x, "global/programs/aeroplan", KNOWN), /the table limited to zone Other Destinations was dropped/);
+});
+
+const sameCountry = (over: Record<string, unknown> = {}) => {
+  const x = extraction({ surcharges_by_carrier: [] });
+  const general = x.tables[0];
+  x.tables = [general, { ...general, within: { same_country: true }, rows: [{ ...general.rows[0], from: null, to: null, distance_min: 0, prices: prices(7500, 15000) }], ...over }];
+  return x;
+};
+
+test("a table within one country is written as within same-country, and the chart validates", () => {
+  const { state } = toAwardState(sameCountry(), "global/programs/xa-miles", KNOWN);
+  assert.deepEqual(state.tables?.map((t) => t.within), [undefined, "same-country"]);
+  assert.equal(writtenIssues(state), "");
+});
+
+test("the model gives a table within one country as same_country true, never as a zone", () => {
+  const table = (within: unknown) => awardExtractionSchema.safeParse({ ...extraction(), tables: [{ ...extraction().tables[0], within }] });
+  assert.deepEqual((table({ same_country: true }).data?.tables[0].within), { same_country: true });
+  assert.equal(table({ same_country: false }).success, false);
+});
+
+test("a table within one country that is dropped stops the run", () => {
+  stopsWith(sameCountry({ rows: [] }), "the table limited to one country was dropped (it has no rows)");
+});
+
+test("the prompt asks for same_country when a table applies within one country, whichever country", () => {
+  assert.ok(AWARD_SYSTEM_PROMPT.includes("If a table applies to flights within one country, whichever country that is (for example partner domestic flights), set within to same_country."));
 });

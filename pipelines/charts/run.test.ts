@@ -722,3 +722,11 @@ test("a dropped catch-all that limits a table stops the run", async () => {
 test("a table limited to an area that the guard leaves with no rows stops the run", async () => {
   await assert.rejects(awardRun(withCatchAll([], { areaLimited: true })), /Aeroplan: zone asia-1 has no members, so the catch-all zone other-destinations was dropped, and table all one-way regular within CA priced only trips there; fix the chart's zones/);
 });
+
+test("a table within one country adds a line to check territories with their own country code", async () => {
+  const output = extraction();
+  output.tables.push({ ...output.tables[0], within: { same_country: true }, rows: [{ ...output.tables[0].rows[0], from: null, to: null, distance_min: 0, prices: prices(7500, 15000) }] });
+  const { timeline: written, markdown } = await awardRun(output);
+  assert.deepEqual((written?.initial.state as any).tables.map((t: any) => t.within), [undefined, "same-country"]);
+  assert.match(markdown, /- Table partners one-way regular within one country applies within one country; trips to territories with their own country code \(for example US–Puerto Rico\) take the general table; confirm against the source\n/);
+});

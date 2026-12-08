@@ -1,4 +1,4 @@
-import type { AwardChartState, Table } from "../../src/awards.js";
+import { SAME_COUNTRY, type AwardChartState, type Table } from "../../src/awards.js";
 import { hasNoMembers, isRestZone, zoneSets, type Airport, type ListedZone, type Zone, type ZoneSet } from "../../src/geo.js";
 import { isValidFullDate } from "../../src/dates.js";
 import { replay, type Timeline } from "../../src/replay.js";
@@ -81,6 +81,10 @@ function dropCatchAllBesideEmptyZone(state: AwardChartState, programName: string
 
 function basisOverrideNotices(state: AwardChartState): string[] {
   return (state.tables ?? []).flatMap((t) => (t.distance_basis !== undefined && t.distance_basis !== state.distance_basis ? [`Table ${tableLabel(t)} prices per ${t.distance_basis} while the chart prices per ${state.distance_basis}; confirm`] : []));
+}
+
+function sameCountryNotices(state: AwardChartState): string[] {
+  return (state.tables ?? []).flatMap((t) => (t.within === SAME_COUNTRY ? [`Table ${tableLabel(t)} applies within one country; trips to territories with their own country code (for example US–Puerto Rico) take the general table; confirm against the source`] : []));
 }
 
 function staleSeasonNotices(state: AwardChartState, today: string): string[] {
@@ -184,7 +188,7 @@ export async function buildChart(input: {
     const curated = applyCuratedZones(converted.state, input.curatedZones ?? {}, input.airports);
     const guarded = dropCatchAllBesideEmptyZone(curated.state, input.programName);
     const state = guarded.state;
-    runNotices = [...runNotices, ...curated.notices, ...guarded.notices, ...emptyZoneNotices(state), ...basisOverrideNotices(state), ...staleSeasonNotices(state, input.today), ...wrappingSeasonNotices(state), ...(usesKilometers(zoned.extraction) ? ["Distance bands converted from kilometers to miles"] : [])];
+    runNotices = [...runNotices, ...curated.notices, ...guarded.notices, ...emptyZoneNotices(state), ...basisOverrideNotices(state), ...sameCountryNotices(state), ...staleSeasonNotices(state, input.today), ...wrappingSeasonNotices(state), ...(usesKilometers(zoned.extraction) ? ["Distance bands converted from kilometers to miles"] : [])];
     if (state.pricing === "chart" && (state.tables ?? []).length === 0) throw new Error(`${input.programName}: no usable prices found on the pages`);
     const used = [...zoned.extraction.tables.flatMap((t) => t.rows.map((r) => r.page)), ...zoned.extraction.quotes.map((q) => q.page)];
     const sources = chartSources(used, zoned.extraction.quotes, input.pages, input.today);

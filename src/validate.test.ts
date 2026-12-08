@@ -521,3 +521,36 @@ test("a table may be limited to the catch-all zone, which has members implicitly
   (state.tables as any).push({ carriers: "partners", trip: "one-way", season: null, within: "elsewhere", rows: [zoneRow("elsewhere", "elsewhere")] });
   assert.equal(messagesFor(withChart(state)), "");
 });
+
+const sameCountryTable = (over: Record<string, unknown> = {}) => ({ ...distanceOnlyTable(), carriers: "partners", within: "same-country", ...over });
+
+test("a same-country table beside a zone table for the same carriers validates", () => {
+  const tables = chartRows();
+  tables.push(sameCountryTable());
+  assert.equal(messagesFor(withChart(awardChartState({ tables }))), "");
+  assert.equal(messagesFor(withChart(awardChartState({ zones: null, tables: [distanceOnlyTable(), sameCountryTable()] }))), "");
+});
+
+test("a same-country table may carry its own zones, a catch-all among them", () => {
+  const zones = { "group-1": zoneOf(["CN"]), "group-2": catchAll() };
+  const tables = chartRows();
+  tables.push(sameCountryTable({ zones, rows: [zoneRow("group-1", "group-1"), zoneRow("group-2", "group-2")] }));
+  assert.equal(messagesFor(withChart(awardChartState({ tables }))), "");
+});
+
+test("a same-country distance table clashes only with a same-country zone table", () => {
+  const clash = /tables\[0\] and tables\[2\] price the same carriers by zone and by distance; keep one/;
+  const tables = chartRows();
+  tables.push(sameCountryTable());
+  tables[0].within = "same-country";
+  assert.match(messagesFor(withChart(awardChartState({ tables }))), clash);
+});
+
+test("a zone named same-country fails, in the chart's zones or a table's", () => {
+  const state = awardChartState();
+  (state.zones as any)["same-country"] = zoneOf(["GB"]);
+  assert.match(messagesFor(withChart(state)), /zone "same-country" has the name same-country tables use; rename it/);
+  const tables = twoZoneMaps();
+  (tables[1].zones as any)["same-country"] = zoneOf(["GB"]);
+  assert.match(messagesFor(withChart(awardChartState({ tables }))), /tables\[1\] zone "same-country" has the name same-country tables use; rename it/);
+});

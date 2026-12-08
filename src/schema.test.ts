@@ -365,6 +365,7 @@ test("a table may be limited to a zone slug or to lists of countries, regions an
     return schemas.validateState("award-chart", state);
   };
   assert.deepEqual(withWithin("home"), []);
+  assert.deepEqual(withWithin("same-country"), []);
   assert.deepEqual(withWithin({ countries: ["US", "CA"], regions: [], airports: [] }), []);
   assert.deepEqual(withWithin({ countries: [], regions: ["US-HI"], airports: ["BKK"] }), []);
   for (const within of [null, "", "Home", { countries: [], regions: [], airports: [] }, { countries: ["US"] }, { countries: ["usa"], regions: [], airports: [] }, { countries: ["US"], regions: [], airports: [], zones: [] }]) {

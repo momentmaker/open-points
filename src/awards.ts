@@ -30,6 +30,8 @@ export interface Area {
   regions: string[];
   airports: string[];
 }
+// A within value that limits a table to trips inside one country, whichever country that is.
+export const SAME_COUNTRY = "same-country";
 export interface Table {
   carriers: CarrierSet;
   trip: "one-way" | "round-trip";
@@ -180,17 +182,18 @@ const inArea = (airport: Airport, area: Area): boolean => area.airports.includes
 
 // A within table applies only when every airport of the itinerary is inside its area.
 // null means the table names a zone its zone set lacks, so whether it applies is unknown.
-function areaTest(state: AwardChartState, table: Table): ((airport: Airport) => boolean) | null {
+function areaTest(state: AwardChartState, table: Table): ((airports: Airport[]) => boolean) | null {
   const within = table.within;
   if (within === undefined) return () => true;
-  if (typeof within !== "string") return (a) => inArea(a, within);
+  if (within === SAME_COUNTRY) return (airports) => airports.every((a) => a.country === airports[0].country);
+  if (typeof within !== "string") return (airports) => airports.every((a) => inArea(a, within));
   const zones = table.zones ?? state.zones;
-  return zones && Object.hasOwn(zones, within) ? (a) => zonesOf(a, zones).includes(within) : null;
+  return zones && Object.hasOwn(zones, within) ? (airports) => airports.every((a) => zonesOf(a, zones).includes(within)) : null;
 }
 
 const withinHolds = (state: AwardChartState, table: Table, stops: Airport[]): boolean | null => {
   const inside = areaTest(state, table);
-  return inside === null ? null : stops.every(inside);
+  return inside === null ? null : inside(stops);
 };
 
 // A per-flight limited table that holds for some legs but not the whole trip would price those legs
@@ -198,11 +201,11 @@ const withinHolds = (state: AwardChartState, table: Table, stops: Airport[]): bo
 function partlyInside(state: AwardChartState, table: Table, stops: Airport[]): boolean {
   const inside = areaTest(state, table);
   if (inside === null || table.within === undefined || (table.distance_basis ?? state.distance_basis) !== "segment") return false;
-  const legInside = stops.slice(1).some((to, i) => inside(stops[i]) && inside(to));
-  return legInside && !stops.every(inside);
+  const legInside = stops.slice(1).some((to, i) => inside([stops[i], to]));
+  return legInside && !inside(stops);
 }
 
-const areaName = (within: string | Area): string => (typeof within === "string" ? within : [...within.countries, ...within.regions, ...within.airports].join(", "));
+const areaName = (within: string | Area): string => (within === SAME_COUNTRY ? "one country" : typeof within === "string" ? within : [...within.countries, ...within.regions, ...within.airports].join(", "));
 
 // Precedence: a listed carrier table limited to the trip's area, then a listed table, then a general
 // table limited to the area, then a general table. A listed table and a general limited table both

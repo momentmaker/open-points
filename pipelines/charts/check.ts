@@ -1,7 +1,7 @@
 import { CABINS } from "../../src/awards.js";
 import type { Source } from "../../src/replay.js";
 import { compactForMatch } from "../text/text.js";
-import { extractedAreaLabel, extractedZoneSets, inZoneMap, slugify, upperSorted, type AwardExtraction, type HotelExtraction, type ReadPage } from "./extract.js";
+import { extractedAreaLabel, extractedZoneSets, inZoneMap, isSameCountry, slugify, upperSorted, type AwardExtraction, type HotelExtraction, type ReadPage } from "./extract.js";
 
 export interface UnfoundPrice {
   where: string;
@@ -198,7 +198,7 @@ const keptLine = (area: string, codes: string[]): string => `${area} limits a ta
 
 function limitingZones(x: AwardExtraction, map: string | null): Set<string> {
   const mapKey = map === null ? null : slugify(map);
-  return new Set(x.tables.flatMap((t) => ((t.zone_map === null ? null : slugify(t.zone_map)) === mapKey && t.within?.zone ? [slugify(t.within.zone)] : [])));
+  return new Set(x.tables.flatMap((t) => ((t.zone_map === null ? null : slugify(t.zone_map)) === mapKey && t.within !== null && !isSameCountry(t.within) && t.within.zone ? [slugify(t.within.zone)] : [])));
 }
 
 // A country no page names is removed from a zone, except from a zone or area that limits a table:
@@ -228,8 +228,9 @@ export function checkZones(x: AwardExtraction, texts: string[]): { extraction: A
     }
   }
   for (const { within } of copy.tables) {
-    const missing = within === null ? [] : upperSorted(unnamed(within.countries));
-    if (within !== null && missing.length > 0) notices.push(keptLine(`Area ${extractedAreaLabel(within)}`, missing));
+    if (within === null || isSameCountry(within)) continue;
+    const missing = upperSorted(unnamed(within.countries));
+    if (missing.length > 0) notices.push(keptLine(`Area ${extractedAreaLabel(within)}`, missing));
   }
   return { extraction: copy, removed, notices };
 }

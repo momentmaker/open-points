@@ -1,5 +1,5 @@
 import type { AwardChartState, HotelChartState, Row, Table } from "../../src/awards.js";
-import { areaLabel, canonicalAwardState, canonicalHotelState, extractedZoneSets, inZoneMap, slugify, upperSorted, type AwardExtraction, type ExtractedZoneSet } from "./extract.js";
+import { areaLabel, canonicalAwardState, canonicalHotelState, extractedZoneSets, inZoneMap, isSameCountry, slugify, upperSorted, type AwardExtraction, type ExtractedZoneSet } from "./extract.js";
 
 const MAX_LISTED = 10;
 export const MEMBER_LISTS = ["countries", "regions", "regions_exclude", "airports_include", "airports_exclude"] as const;
@@ -154,7 +154,7 @@ export function alignZones(first: AwardExtraction, second: AwardExtraction): { a
     const rename = (name: string | null): string | null => (name === null ? null : (mapping.get(slugify(name)) ?? name));
     for (const zone of set.zones) zone.slug = mapping.get(slugify(zone.slug)) ?? zone.slug;
     for (const table of aligned.tables.filter((t) => mapKey(t.zone_map) === key)) {
-      if (table.within?.zone) table.within.zone = rename(table.within.zone);
+      if (table.within !== null && !isSameCountry(table.within) && table.within.zone) table.within.zone = rename(table.within.zone);
       for (const row of table.rows) {
         row.from = rename(row.from);
         row.to = rename(row.to);

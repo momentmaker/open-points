@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { CABINS, type Area, type AwardChartState, type CarrierSet, type PriceTier, type PriceUnit, type HotelChartState, type Prices, type Row, type Table } from "../../src/awards.js";
+import { CABINS, SAME_COUNTRY, type Area, type AwardChartState, type CarrierSet, type PriceTier, type PriceUnit, type HotelChartState, type Prices, type Row, type Table } from "../../src/awards.js";
 import { canonicalize } from "../../src/canonical.js";
 import { isValidFullDate, isValidMonthDay } from "../../src/dates.js";
 import { inZone, isIsoCountry, isRestZone, type Airport, type ListedZone, type Zone } from "../../src/geo.js";
@@ -48,12 +48,15 @@ export const awardExtractionSchema = z.object({
       distance_basis: z.enum(["trip", "segment"]).nullable().describe("This table's own distance basis when it differs from the chart's; null otherwise"),
       zone_map: z.string().nullable().describe("Name of the zone_maps entry this table's rows use; null when they use zones"),
       within: z
-        .object({
-          zone: z.string().nullable().describe("A zone of the table's zone map that is the area; null when the area is given as codes"),
-          countries: z.array(z.string()).describe("ISO 3166-1 alpha-2 codes of the area's countries"),
-          regions: z.array(z.string()).describe("ISO 3166-2 codes of the area's parts of countries"),
-          airports: z.array(z.string()).describe("IATA codes of the area's airports"),
-        })
+        .union([
+          z.object({ same_country: z.literal(true) }).describe("The table applies to flights within one country, whichever country that is"),
+          z.object({
+            zone: z.string().nullable().describe("A zone of the table's zone map that is the area; null when the area is given as codes"),
+            countries: z.array(z.string()).describe("ISO 3166-1 alpha-2 codes of the area's countries"),
+            regions: z.array(z.string()).describe("ISO 3166-2 codes of the area's parts of countries"),
+            airports: z.array(z.string()).describe("IATA codes of the area's airports"),
+          }),
+        ])
         .nullable()
         .describe("The only area this table applies in; null when it applies everywhere"),
       tier_name: z.string().nullable().describe("The price tier this table's column is, named as the page names it (Saver, Promotion Award Ticket, PLUS miles); null when the chart has one price per route"),
@@ -100,6 +103,8 @@ export type AwardExtraction = Omit<z.infer<typeof awardExtractionSchema>, "zones
   zones: ExtractedZone[];
   zone_maps: { name: string; zones: ExtractedZone[] }[];
 };
+export type ExtractedWithin = NonNullable<AwardExtraction["tables"][number]["within"]>;
+export const isSameCountry = (within: ExtractedWithin): within is { same_country: true } => "same_country" in within;
 
 export const hotelExtractionSchema = z.object({
   pricing: z.enum(["chart", "dynamic", "unknown"]),
@@ -126,7 +131,7 @@ unit_kind: the unit the prices are quoted in: points or miles are "points"; a ca
 zones: one per zone the chart names. slug is the zone's own name; when the chart numbers its zones, slug is the number, as in zone-1 for "Japan (Zone 1)". countries are the ISO 3166-1 alpha-2 codes of the countries a page names in that zone; list only countries a page names. When a zone is defined by cities or airports rather than countries, list their IATA airport codes in airports_include (use every airport in the city's IATA metropolitan area, e.g. Tokyo (TYO) is HND and NRT, London (LON) is LHR, LGW, STN, LTN, LCY and SEN). When a zone is named for a country or part of one, such as South Korea or Hawaii, list that country or region code too. Use regions (ISO 3166-2: Hawaii is US-HI, Alaska US-AK, the Canary Islands ES-CN) and the exclude lists only when a page splits a country. If the chart prices by distance alone, return no zones and leave every row's from and to null. A table that prices by distance regardless of zones (common for partner awards) leaves from and to null on every row, even when the chart also has zones. When a chart splits one country into several zones (for example US West Coast and US East), list each zone's ISO 3166-2 regions or its airports, never the whole country in more than one zone. If a chart defines a zone as all other countries, any route not involving the listed countries, or other destinations, give that zone rest true and no members.
 zone_maps: when tables use different zone definitions (for example each partner airline has its own zone map), put the zones the chart itself defines in zones and give every other map as a zone_maps entry with a name and its zones. Each table's zone_map is the name of the zone map its rows use, or null when it uses zones. Zones of different maps may share countries and airports; within one map, follow the rules above.
 tables: one per combination of carriers, trip unit and season the chart distinguishes. carriers is "own" for the program's own airline, "partners" for partner airlines, "all" when one table covers both, and "listed" with carrier_codes when a table covers named airlines only. trip is the unit the prices are quoted in. season is null unless prices are seasonal; season names must match the seasons list. When the pages give separate season calendars for different routes, list every calendar's date ranges under the season names they share. If a page gives season dates without a year, give them as MM-DD with recurring true. If a chart prints parallel price columns for the same routes, such as Saver and Standard, Promotion and Award, or base and PLUS miles, write one table per column with tier_name as the page names it and tier_rank 1 for the cheapest.
-within: If a table applies only inside one area (e.g. flights within North America under a distance limit), set within to that area. A table for flights from one airport or country to anywhere is not a within table; leave within null. Give the area as one zone of the table's zone map in zone, or as codes in countries (ISO 3166-1 alpha-2), regions (ISO 3166-2) and airports (IATA), never both. A table applies only when every airport of the trip is inside its area. within is null for a table that applies everywhere.
+within: If a table applies only inside one area (e.g. flights within North America under a distance limit), set within to that area. If a table applies to flights within one country, whichever country that is (for example partner domestic flights), set within to same_country. A table for flights from one airport or country to anywhere is not a within table; leave within null. Give the area as one zone of the table's zone map in zone, or as codes in countries (ISO 3166-1 alpha-2), regions (ISO 3166-2) and airports (IATA), never both. A table applies only when every airport of the trip is inside its area. within is null for a table that applies everywhere.
 rows: from and to are zone slugs. symmetric is true unless the chart prices the reverse direction differently. distance_min and distance_max are the row's band in miles (distance_max null for "and over"). distance_max is the first mileage NOT in the band: a band printed 0–4,000 followed by 4,001–6,000 is distance_min 0, distance_max 4001, then 4001 and 6001. Both null when the row has no band. prices per cabin (economy, premium for premium economy, business, first): the points, "none" if the chart says that cabin can't be booked, null if the chart doesn't give it. If the chart marks a cabin as not available (N/A, —) for a zone pair, that cabin's price is "none". page is the number of the page the row's prices are copied from; prefer official pages.
 distance_unit is the unit the chart prints its distance bands in. Copy distance_min and distance_max exactly as printed, in that unit; do not convert them.
 distance_basis: "segment" if each flight is priced separately and added up (as with Avios), "trip" if the whole journey is priced once; null unless pricing is "chart". If the chart prices each flight of a connecting itinerary separately (Avios-style distance charts, as used by British Airways, Iberia, Qatar and others), distance_basis is "segment". If one table prices per flight and another per trip (e.g. own flights per segment, partner awards per direction), set distance_basis on each table. A table's distance_basis is null when it follows the chart's.
@@ -165,7 +170,7 @@ export function chartMessage(programName: string, today: string, pages: ReadPage
 
 const tableKey = (t: Table): string => JSON.stringify([t.carriers, t.trip, t.season, t.distance_basis ?? null, t.zones ?? null, t.within ?? null, t.tier ?? null]);
 const carriersLabel = (carriers: CarrierSet): string => (typeof carriers === "object" ? carriers.carriers.join(", ") : carriers);
-export const areaLabel = (within: string | Area): string => (typeof within === "string" ? `zone ${within}` : [...within.countries, ...within.regions, ...within.airports].join(", "));
+export const areaLabel = (within: string | Area): string => (within === SAME_COUNTRY ? "one country" : typeof within === "string" ? `zone ${within}` : [...within.countries, ...within.regions, ...within.airports].join(", "));
 export const tableLabel = (t: Table): string => `${carriersLabel(t.carriers)} ${t.trip} ${t.season ?? "regular"}${t.within === undefined ? "" : ` within ${areaLabel(t.within)}`}${t.tier ? ` (${t.tier.name})` : ""}`;
 
 function mergeTables(tables: Table[], dropped: string[]): Table[] {
@@ -420,13 +425,15 @@ function buildZoneMaps(x: AwardExtraction, chartZones: ZoneSetLists | null, airp
   return maps;
 }
 
-export function extractedAreaLabel(within: NonNullable<AwardExtraction["tables"][number]["within"]>): string {
+export function extractedAreaLabel(within: ExtractedWithin): string {
+  if (isSameCountry(within)) return "one country";
   const zone = within.zone?.trim() ? [`zone ${within.zone.trim()}`] : [];
   return [...zone, ...upperSorted(within.countries), ...upperSorted(within.regions), ...upperSorted(within.airports)].join(", ") || "an empty area";
 }
 
 function tableArea(extracted: AwardExtraction["tables"][number]["within"], zones: ZoneSetLists | null): { area?: Table["within"]; problem?: string } {
   if (extracted === null) return {};
+  if (isSameCountry(extracted)) return { area: SAME_COUNTRY };
   const area: Area = { countries: upperSorted(extracted.countries), regions: upperSorted(extracted.regions), airports: upperSorted(extracted.airports) };
   const hasCodes = area.countries.length + area.regions.length + area.airports.length > 0;
   const zone = extracted.zone === null ? "" : slugify(extracted.zone);
@@ -438,6 +445,7 @@ function tableArea(extracted: AwardExtraction["tables"][number]["within"], zones
 // The codes an area lists, before the airport tidy drops unknown airports from a zone.
 function extractedAreaCodes(x: AwardExtraction, mapName: string | null, within: string | Area): { countries: string[]; airports: string[] } {
   if (typeof within !== "string") return within;
+  if (within === SAME_COUNTRY) return { countries: [], airports: [] };
   const zones = mapName === null ? x.zones : (x.zone_maps.find((m) => slugify(m.name) === mapName)?.zones ?? []);
   const zone = zones.find((z) => slugify(z.slug) === within);
   if (zone?.rest) return { countries: [], airports: [] };
