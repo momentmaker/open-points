@@ -190,7 +190,7 @@ Steps:
 type AwardQuote =
   | { status: "priced"; program: string; points: number | { min: number; max: number };
       trip: "one-way" | "round-trip"; halved: boolean;
-      zones: { from: string | null; to: string | null } | null; distance: number; near_band_edge: boolean;
+      unit: PriceUnit; zones: { from: string | null; to: string | null } | null; distance: number; near_band_edge: boolean;
       season: string | null; surcharges: { level: "none" | "low" | "high" | null; typical_usd: number | null };
       verified: boolean; verified_as_of: string | null; sources: Source[]; notes: Notes }
   | { status: "dynamic"; program: string; floor: number | null; cap: number | null; verified: boolean; sources: Source[] }
