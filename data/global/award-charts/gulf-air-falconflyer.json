@@ -1,0 +1,54 @@
+{
+  "$schema": "https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0/schema/v0/award-chart.schema.json",
+  "id": "global/award-charts/gulf-air-falconflyer",
+  "events": [],
+  "initial": {
+    "effective": "2026-12-08",
+    "sources": [
+      {
+        "accessed": "2026-12-08",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "Use our handy calculators to see how many Falconflyer miles you could earn on your flight. Miles are based on one-way trip.",
+        "type": "primary",
+        "url": "https://falconflyer.gulfair.com/#/mileagecalculator?lang=en"
+      },
+      {
+        "accessed": "2026-12-08",
+        "archive_url": null,
+        "kind": "blog",
+        "quote": null,
+        "type": "secondary",
+        "url": "https://www.rewardexpert.com/blog/gulf-air-falconflyer-program-review/"
+      },
+      {
+        "accessed": "2026-12-08",
+        "archive_url": null,
+        "kind": "blog",
+        "quote": null,
+        "type": "secondary",
+        "url": "https://bolehmiles.com/2026/10/07/gulf-air-adds-kul-sin-fifth-freedom-flight-and-opens-a-new-daily-route-to-bahrain/"
+      }
+    ],
+    "state": {
+      "distance_basis": null,
+      "dynamic": null,
+      "dynamic_carriers": [],
+      "notes": {
+        "mixed_cabin": null,
+        "open_jaw": null,
+        "stopovers": null
+      },
+      "one_way": "allowed",
+      "pricing": "unknown",
+      "program": "global/programs/gulf-air-falconflyer",
+      "seasons": null,
+      "surcharges": {
+        "by_carrier": {},
+        "default": null
+      },
+      "tables": null,
+      "zones": null
+    }
+  }
+}
