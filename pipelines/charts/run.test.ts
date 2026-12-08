@@ -309,3 +309,112 @@ test("a carved zone is listed first under Check these", async () => {
   const { markdown } = await awardRun(x, { pages: withUs });
   assert.match(markdown, /### Check these\n\n(- .*\n)*- Zone mainland now excludes US-HI because zone hawaii lists it; confirm the chart prices US-HI from hawaii\n/);
 });
+
+test("a zone with no members is flagged with the rows that can never match", async () => {
+  const { markdown } = await awardRun(extraction({ zones: [zone("North America", ["US", "CA"]), zone("Asia 1", [])] }));
+  assert.match(markdown, /- Zone asia-1 has no members; 1 row naming it can never match\n/);
+});
+
+test("a zone filled by curation is not flagged as empty", async () => {
+  const { markdown } = await withCurated({ "asia-1": curated({ countries: ["JP"] }) }, extraction({ zones: [zone("North America", ["US", "CA"]), zone("Asia 1", [])] }));
+  assert.doesNotMatch(markdown, /has no members/);
+});
+
+const seasonal = (end: string) => {
+  const base = extraction();
+  return extraction({ seasons: [{ slug: "Peak", start: "2025-01-01", end }], tables: [{ ...base.tables[0], season: "Peak" }] });
+};
+
+test("a season whose ranges all ended before today is flagged as possibly out of date", async () => {
+  const { markdown } = await awardRun(seasonal("2025-12-31"));
+  assert.match(markdown, /- Season peak ends 2025-12-31, before today; the chart may be out of date\n/);
+});
+
+test("a season still running today is not flagged", async () => {
+  const { markdown } = await awardRun(seasonal("2026-12-08"));
+  assert.doesNotMatch(markdown, /before today/);
+});
+
+const seaPage = [{ ...pages[0], text: `${pages[0].text} Thailand Vietnam Singapore Malaysia Germany France Spain` }];
+const seaRun = (first: string[], secondSlug: string, second: string[]) => {
+  const base = extraction();
+  const rowTo = (to: string) => ({ ...base.tables[0], rows: [{ ...base.tables[0].rows[0], from: "North America", to }] });
+  const na = zone("North America", ["US", "CA"]);
+  return buildChart({
+    program: "global/programs/aeroplan", programName: "Aeroplan", kind: "award-chart", pages: seaPage,
+    ask: askSequence([extraction({ zones: [na, zone("southeast-asia", first)], tables: [rowTo("southeast-asia")] }), extraction({ zones: [na, zone(secondSlug, second)], tables: [rowTo(secondSlug)] })]),
+    knownCarriers: new Set(), existing: null, skipped: [], today: "2026-12-08", runs: 2,
+  });
+};
+
+test("a run 2 zone with another name and the same members is matched to the run 1 zone", async () => {
+  const { timeline: written, markdown } = await seaRun(["TH", "VN", "SG"], "sudeste-asiatico", ["TH", "VN", "SG", "MY"]);
+  assert.deepEqual(zonesOf(written)["southeast-asia"].countries, ["MY", "SG", "TH", "VN"]);
+  assert.equal(zonesOf(written)["sudeste-asiatico"], undefined);
+  assert.match(markdown, /- run 2 zone sudeste-asiatico matched run 1 zone southeast-asia\n/);
+  assert.doesNotMatch(markdown, /not added/);
+  assert.doesNotMatch(markdown, /disagree/);
+});
+
+test("a run 2 zone overlapping a run 1 zone by less than half stays unmatched", async () => {
+  const { timeline: written, markdown } = await seaRun(["TH", "VN", "SG"], "other", ["TH", "DE", "FR", "ES"]);
+  assert.deepEqual(zonesOf(written)["southeast-asia"].countries, ["SG", "TH", "VN"]);
+  assert.match(markdown, /- run 2 also found zone other; not added/);
+  assert.doesNotMatch(markdown, /matched run 1 zone/);
+});
+
+test("a run 1 zone already matched by slug is not taken by another run 2 zone", async () => {
+  const { markdown } = await seaRun(["TH", "VN", "SG"], "southeast-asia", ["TH", "VN", "SG"]);
+  assert.doesNotMatch(markdown, /matched run 1 zone|not added|disagree/);
+});
+
+test("a zone with no members counts several rows in the plural", async () => {
+  const base = extraction();
+  const row = (to: string) => ({ ...base.tables[0].rows[0], from: "North America", to });
+  const { markdown } = await awardRun(extraction({ zones: [zone("North America", ["US", "CA"]), zone("Asia 1", [])], tables: [{ ...base.tables[0], rows: [row("Asia 1"), { ...row("Asia 1"), distance_min: 0, distance_max: 5000 }] }] }));
+  assert.match(markdown, /- Zone asia-1 has no members; 2 rows naming it can never match\n/);
+});
+
+type ZoneSpec = [string, string[], string[]?];
+const zonesRun = (first: ZoneSpec[], second: ZoneSpec[]) => {
+  const base = extraction();
+  const na = zone("North America", ["US", "CA"]);
+  const build = (specs: ZoneSpec[]) => extraction({
+    zones: [na, ...specs.map(([slug, countries, airports = []]) => ({ ...zone(slug, countries), airports_include: airports }))],
+    tables: [{ ...base.tables[0], rows: specs.map(([slug]) => ({ ...base.tables[0].rows[0], from: "North America", to: slug })) }],
+  });
+  const page = [{ ...pages[0], text: `${pages[0].text} Japan Korea Thailand Vietnam Singapore Malaysia` }];
+  return buildChart({ program: "global/programs/aeroplan", programName: "Aeroplan", kind: "award-chart", pages: page, ask: askSequence([build(first), build(second)]), knownCarriers: new Set(), existing: null, skipped: [], today: "2026-12-08", runs: 2 });
+};
+
+test("a run 2 zone that straddles two run 1 zones is not matched to either", async () => {
+  const { timeline: written, markdown } = await zonesRun([["japan", ["JP"]], ["korea", ["KR"]]], [["north-asia", ["JP", "KR"]]]);
+  assert.deepEqual(zonesOf(written).japan.countries, ["JP"]);
+  assert.deepEqual(zonesOf(written).korea.countries, ["KR"]);
+  assert.match(markdown, /- run 2 also found zone north-asia; not added/);
+});
+
+test("the best-scoring pair wins, not the first run 2 zone in order", async () => {
+  const { timeline: written, markdown } = await zonesRun([["sea", ["TH", "VN", "SG"]]], [["mix", ["TH", "VN", "SG", "JP"]], ["sea2", ["TH", "VN", "SG"]]]);
+  assert.deepEqual(zonesOf(written).sea.countries, ["SG", "TH", "VN"]);
+  assert.match(markdown, /- run 2 zone sea2 matched run 1 zone sea\n/);
+  assert.match(markdown, /- run 2 also found zone mix; not added/);
+});
+
+test("a run 2 zone of metropolitan codes is not matched to a zone of one city plus another", async () => {
+  const { timeline: written, markdown } = await zonesRun([["tokyo", [], ["HND", "NRT"]], ["osaka", [], ["KIX"]]], [["tyo-osa", [], ["HND", "NRT", "KIX"]]]);
+  assert.equal(zonesOf(written)["tyo-osa"], undefined);
+  assert.doesNotMatch(markdown, /matched run 1 zone/);
+});
+
+test("a second run 2 zone with the members of an already matched zone is not added", async () => {
+  const { timeline: written, markdown } = await zonesRun([["southeast-asia", ["TH", "VN", "SG"]]], [["southeast-asia", ["TH", "VN", "SG"]], ["sudeste", ["TH", "VN", "SG"]]]);
+  assert.equal(zonesOf(written).sudeste, undefined);
+  assert.match(markdown, /- run 2 also found zone sudeste; not added/);
+  assert.doesNotMatch(markdown, /matched run 1 zone/);
+});
+
+test("a zone both runs name but fill with different members is flagged", async () => {
+  const { markdown } = await zonesRun([["southeast-asia", ["TH"]]], [["southeast-asia", ["MY"]]]);
+  assert.match(markdown, /- run 1 and run 2 both name zone southeast-asia but list different members; check it\n/);
+});

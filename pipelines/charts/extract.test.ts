@@ -223,6 +223,7 @@ test("the award prompt states the distance, airport and N/A conventions", () => 
     "A table that prices by distance regardless of zones (common for partner awards) leaves from and to null on every row, even when the chart also has zones.",
     "When a chart splits one country into several zones (for example US West Coast and US East), list each zone's ISO 3166-2 regions or its airports, never the whole country in more than one zone.",
     'If the chart marks a cabin as not available (N/A, —) for a zone pair, that cabin\'s price is "none".',
+    'If the chart prices each flight of a connecting itinerary separately (Avios-style distance charts, as used by British Airways, Iberia, Qatar and others), distance_basis is "segment".',
   ]) assert.ok(AWARD_SYSTEM_PROMPT.includes(sentence), sentence);
 });
 

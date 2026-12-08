@@ -3,7 +3,7 @@ import type { Airport } from "../../src/geo.js";
 import { isValidFullDate } from "../../src/dates.js";
 import { replay, type Timeline } from "../../src/replay.js";
 import type { StructuredAsk } from "./ask.js";
-import { compareAwardRuns, compareHotelRuns, MEMBER_LISTS, unionZones } from "./compare.js";
+import { alignZones, compareAwardRuns, compareHotelRuns, MEMBER_LISTS, unionZones } from "./compare.js";
 import { chartSources, checkAwardPrices, checkDisagreements, checkHotelPrices, checkZones, type UnfoundPrice } from "./check.js";
 import { extractAward, extractHotel, toAwardState, toHotelState, type AwardExtraction, type ReadPage } from "./extract.js";
 import type { CuratedZone } from "./sources.js";
@@ -24,6 +24,22 @@ function notices(input: { existing: Timeline | null; skipped: SkippedPage[]; tod
   if (dates.effective_future !== null && isValidFullDate(dates.effective_future) && dates.effective_future > input.today) lines.push(`A page announces a new chart from ${dates.effective_future}; rerun on or after that date`);
   if (dates.effective !== null && isValidFullDate(dates.effective) && dates.effective > input.today) lines.push(`The page's effective date ${dates.effective} is in the future; the record is dated today`);
   return [...lines, ...input.skipped.map((page) => `${page.url} could not be read: ${page.reason}`)];
+}
+
+function emptyZoneNotices(state: AwardChartState): string[] {
+  return Object.entries(state.zones ?? {})
+    .filter(([, zone]) => zone.countries.length + zone.regions.length + zone.airports_include.length === 0)
+    .map(([slug]) => {
+      const rows = (state.tables ?? []).flatMap((t) => t.rows).filter((r) => r.from === slug || r.to === slug).length;
+      return `Zone ${slug} has no members; ${rows} ${rows === 1 ? "row" : "rows"} naming it can never match`;
+    });
+}
+
+function staleSeasonNotices(state: AwardChartState, today: string): string[] {
+  return Object.entries(state.seasons ?? {}).flatMap(([key, ranges]) => {
+    const last = ranges.map((r) => r.end).sort().at(-1);
+    return last !== undefined && last < today ? [`Season ${key} ends ${last}, before today; the chart may be out of date`] : [];
+  });
 }
 
 function applyCuratedZones(zones: NonNullable<AwardChartState["zones"]> | null, curated: Record<string, CuratedZone>, airports?: Map<string, Airport>): { zones: NonNullable<AwardChartState["zones"]> | null; notices: string[] } {
@@ -74,10 +90,11 @@ export async function buildChart(input: {
       const raw2 = await extractAward(input.ask, input.programName, input.today, input.pages);
       const priced2 = checkAwardPrices(raw2, texts);
       const zoned2 = checkZones(priced2.extraction, texts);
-      const union = unionZones(firstZoned.extraction, zoned2.extraction, new Set(Object.keys(input.curatedZones ?? {})));
+      const { aligned, notices: alignNotices } = alignZones(firstZoned.extraction, zoned2.extraction);
+      const union = unionZones(firstZoned.extraction, aligned, new Set(Object.keys(input.curatedZones ?? {})));
       zoned = { ...firstZoned, extraction: union.extraction };
-      const state2 = convert(zoned2.extraction, priced2.unfound).state;
-      runNotices = [...union.notices, ...compareAwardRuns(convert(firstZoned.extraction, priced.unfound).state, state2)];
+      const state2 = convert(aligned, priced2.unfound).state;
+      runNotices = [...alignNotices, ...union.notices, ...compareAwardRuns(convert(firstZoned.extraction, priced.unfound).state, state2)];
       dynamicFromRun2 = state2.dynamic_carriers;
     }
     const converted = convert(zoned.extraction, priced.unfound);
@@ -87,7 +104,7 @@ export async function buildChart(input: {
     const { dropped } = converted;
     const curated = applyCuratedZones(converted.state.zones, input.curatedZones ?? {}, input.airports);
     const state = { ...converted.state, zones: curated.zones };
-    runNotices = [...runNotices, ...curated.notices];
+    runNotices = [...runNotices, ...curated.notices, ...emptyZoneNotices(state as AwardChartState), ...staleSeasonNotices(state as AwardChartState, input.today)];
     if (state.pricing === "chart" && (state.tables ?? []).length === 0) throw new Error(`${input.programName}: no usable prices found on the pages`);
     const used = [...zoned.extraction.tables.flatMap((t) => t.rows.map((r) => r.page)), ...zoned.extraction.quotes.map((q) => q.page)];
     const sources = chartSources(used, zoned.extraction.quotes, input.pages, input.today);
