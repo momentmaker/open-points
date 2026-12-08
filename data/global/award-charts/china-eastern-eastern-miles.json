@@ -1638,7 +1638,6 @@
                 "BR",
                 "CA",
                 "CD",
-                "CG",
                 "DZ",
                 "ID",
                 "IN",
@@ -1655,7 +1654,1396 @@
               ]
             },
             "group-3": {
-              "except": [],
+              "except": [
+                "CG"
+              ],
+              "rest": true
+            }
+          }
+        },
+        {
+          "carriers": {
+            "carriers": [
+              "global/carriers/ci"
+            ]
+          },
+          "rows": [
+            {
+              "distance": null,
+              "from": "central-south-africa",
+              "prices": {
+                "business": "none",
+                "economy": 30000,
+                "first": 50000,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": "central-south-africa"
+            },
+            {
+              "distance": null,
+              "from": "central-south-africa",
+              "prices": {
+                "business": "none",
+                "economy": 60000,
+                "first": 140000,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": "china-mainland"
+            },
+            {
+              "distance": null,
+              "from": "central-south-africa",
+              "prices": {
+                "business": "none",
+                "economy": 55000,
+                "first": 135000,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": "europe"
+            },
+            {
+              "distance": null,
+              "from": "central-south-africa",
+              "prices": {
+                "business": "none",
+                "economy": 80000,
+                "first": 200000,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": "hawaii"
+            },
+            {
+              "distance": null,
+              "from": "central-south-africa",
+              "prices": {
+                "business": "none",
+                "economy": 60000,
+                "first": 140000,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": "hk-mo-tw"
+            },
+            {
+              "distance": null,
+              "from": "central-south-africa",
+              "prices": {
+                "business": "none",
+                "economy": 80000,
+                "first": 200000,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": "mexico-caribbean-central-america"
+            },
+            {
+              "distance": null,
+              "from": "central-south-africa",
+              "prices": {
+                "business": "none",
+                "economy": 40000,
+                "first": 85000,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": "middle-east-north-africa"
+            },
+            {
+              "distance": null,
+              "from": "central-south-africa",
+              "prices": {
+                "business": "none",
+                "economy": 60000,
+                "first": 140000,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": "northeast-asia"
+            },
+            {
+              "distance": null,
+              "from": "central-south-africa",
+              "prices": {
+                "business": "none",
+                "economy": 65000,
+                "first": 155000,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": "south-america-north"
+            },
+            {
+              "distance": null,
+              "from": "central-south-africa",
+              "prices": {
+                "business": "none",
+                "economy": 55000,
+                "first": 135000,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": "south-america-south"
+            },
+            {
+              "distance": null,
+              "from": "central-south-africa",
+              "prices": {
+                "business": "none",
+                "economy": 40000,
+                "first": 85000,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": "south-central-asia"
+            },
+            {
+              "distance": null,
+              "from": "central-south-africa",
+              "prices": {
+                "business": "none",
+                "economy": 65000,
+                "first": 155000,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": "south-pacific"
+            },
+            {
+              "distance": null,
+              "from": "central-south-africa",
+              "prices": {
+                "business": "none",
+                "economy": 55000,
+                "first": 135000,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": "southeast-asia"
+            },
+            {
+              "distance": null,
+              "from": "central-south-africa",
+              "prices": {
+                "business": "none",
+                "economy": 70000,
+                "first": 160000,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": "us-canada"
+            },
+            {
+              "distance": null,
+              "from": "china-mainland",
+              "prices": {
+                "business": "none",
+                "economy": 55000,
+                "first": 135000,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": "europe"
+            },
+            {
+              "distance": null,
+              "from": "china-mainland",
+              "prices": {
+                "business": "none",
+                "economy": 50000,
+                "first": 120000,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": "hawaii"
+            },
+            {
+              "distance": null,
+              "from": "china-mainland",
+              "prices": {
+                "business": "none",
+                "economy": 25000,
+                "first": 50000,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": "hk-mo-tw"
+            },
+            {
+              "distance": null,
+              "from": "china-mainland",
+              "prices": {
+                "business": "none",
+                "economy": 60000,
+                "first": 140000,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": "mexico-caribbean-central-america"
+            },
+            {
+              "distance": null,
+              "from": "china-mainland",
+              "prices": {
+                "business": "none",
+                "economy": 50000,
+                "first": 120000,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": "middle-east-north-africa"
+            },
+            {
+              "distance": null,
+              "from": "china-mainland",
+              "prices": {
+                "business": "none",
+                "economy": 25000,
+                "first": 50000,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": "northeast-asia"
+            },
+            {
+              "distance": null,
+              "from": "china-mainland",
+              "prices": {
+                "business": "none",
+                "economy": 70000,
+                "first": 160000,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": "south-america-north"
+            },
+            {
+              "distance": null,
+              "from": "china-mainland",
+              "prices": {
+                "business": "none",
+                "economy": 85000,
+                "first": 210000,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": "south-america-south"
+            },
+            {
+              "distance": null,
+              "from": "china-mainland",
+              "prices": {
+                "business": "none",
+                "economy": 40000,
+                "first": 85000,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": "south-central-asia"
+            },
+            {
+              "distance": null,
+              "from": "china-mainland",
+              "prices": {
+                "business": "none",
+                "economy": 50000,
+                "first": 120000,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": "south-pacific"
+            },
+            {
+              "distance": null,
+              "from": "china-mainland",
+              "prices": {
+                "business": "none",
+                "economy": 35000,
+                "first": 70000,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": "southeast-asia"
+            },
+            {
+              "distance": null,
+              "from": "china-mainland",
+              "prices": {
+                "business": "none",
+                "economy": 60000,
+                "first": 140000,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": "us-canada"
+            },
+            {
+              "distance": null,
+              "from": "europe",
+              "prices": {
+                "business": "none",
+                "economy": 25000,
+                "first": 50000,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": "europe"
+            },
+            {
+              "distance": null,
+              "from": "europe",
+              "prices": {
+                "business": "none",
+                "economy": 65000,
+                "first": 155000,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": "hawaii"
+            },
+            {
+              "distance": null,
+              "from": "europe",
+              "prices": {
+                "business": "none",
+                "economy": 55000,
+                "first": 135000,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": "hk-mo-tw"
+            },
+            {
+              "distance": null,
+              "from": "europe",
+              "prices": {
+                "business": "none",
+                "economy": 55000,
+                "first": 135000,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": "mexico-caribbean-central-america"
+            },
+            {
+              "distance": null,
+              "from": "europe",
+              "prices": {
+                "business": "none",
+                "economy": 35000,
+                "first": 70000,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": "middle-east-north-africa"
+            },
+            {
+              "distance": null,
+              "from": "europe",
+              "prices": {
+                "business": "none",
+                "economy": 55000,
+                "first": 135000,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": "northeast-asia"
+            },
+            {
+              "distance": null,
+              "from": "europe",
+              "prices": {
+                "business": "none",
+                "economy": 55000,
+                "first": 135000,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": "south-america-north"
+            },
+            {
+              "distance": null,
+              "from": "europe",
+              "prices": {
+                "business": "none",
+                "economy": 60000,
+                "first": 140000,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": "south-america-south"
+            },
+            {
+              "distance": null,
+              "from": "europe",
+              "prices": {
+                "business": "none",
+                "economy": 50000,
+                "first": 120000,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": "south-central-asia"
+            },
+            {
+              "distance": null,
+              "from": "europe",
+              "prices": {
+                "business": "none",
+                "economy": 85000,
+                "first": 210000,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": "south-pacific"
+            },
+            {
+              "distance": null,
+              "from": "europe",
+              "prices": {
+                "business": "none",
+                "economy": 60000,
+                "first": 140000,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": "southeast-asia"
+            },
+            {
+              "distance": null,
+              "from": "europe",
+              "prices": {
+                "business": "none",
+                "economy": 50000,
+                "first": 120000,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": "us-canada"
+            },
+            {
+              "distance": null,
+              "from": "hawaii",
+              "prices": {
+                "business": "none",
+                "economy": 15000,
+                "first": 40000,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": "hawaii"
+            },
+            {
+              "distance": null,
+              "from": "hawaii",
+              "prices": {
+                "business": "none",
+                "economy": 50000,
+                "first": 120000,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": "hk-mo-tw"
+            },
+            {
+              "distance": null,
+              "from": "hawaii",
+              "prices": {
+                "business": "none",
+                "economy": 35000,
+                "first": 70000,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": "mexico-caribbean-central-america"
+            },
+            {
+              "distance": null,
+              "from": "hawaii",
+              "prices": {
+                "business": "none",
+                "economy": 75000,
+                "first": 180000,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": "middle-east-north-africa"
+            },
+            {
+              "distance": null,
+              "from": "hawaii",
+              "prices": {
+                "business": "none",
+                "economy": 50000,
+                "first": 120000,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": "northeast-asia"
+            },
+            {
+              "distance": null,
+              "from": "hawaii",
+              "prices": {
+                "business": "none",
+                "economy": 40000,
+                "first": 85000,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": "south-america-north"
+            },
+            {
+              "distance": null,
+              "from": "hawaii",
+              "prices": {
+                "business": "none",
+                "economy": 50000,
+                "first": 120000,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": "south-america-south"
+            },
+            {
+              "distance": null,
+              "from": "hawaii",
+              "prices": {
+                "business": "none",
+                "economy": 75000,
+                "first": 180000,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": "south-central-asia"
+            },
+            {
+              "distance": null,
+              "from": "hawaii",
+              "prices": {
+                "business": "none",
+                "economy": 50000,
+                "first": 120000,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": "south-pacific"
+            },
+            {
+              "distance": null,
+              "from": "hawaii",
+              "prices": {
+                "business": "none",
+                "economy": 55000,
+                "first": 135000,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": "southeast-asia"
+            },
+            {
+              "distance": null,
+              "from": "hawaii",
+              "prices": {
+                "business": "none",
+                "economy": 40000,
+                "first": 85000,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": "us-canada"
+            },
+            {
+              "distance": null,
+              "from": "hk-mo-tw",
+              "prices": {
+                "business": "none",
+                "economy": 25000,
+                "first": 50000,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": "hk-mo-tw"
+            },
+            {
+              "distance": null,
+              "from": "hk-mo-tw",
+              "prices": {
+                "business": "none",
+                "economy": 60000,
+                "first": 140000,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": "mexico-caribbean-central-america"
+            },
+            {
+              "distance": null,
+              "from": "hk-mo-tw",
+              "prices": {
+                "business": "none",
+                "economy": 50000,
+                "first": 120000,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": "middle-east-north-africa"
+            },
+            {
+              "distance": null,
+              "from": "hk-mo-tw",
+              "prices": {
+                "business": "none",
+                "economy": 25000,
+                "first": 50000,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": "northeast-asia"
+            },
+            {
+              "distance": null,
+              "from": "hk-mo-tw",
+              "prices": {
+                "business": "none",
+                "economy": 70000,
+                "first": 160000,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": "south-america-north"
+            },
+            {
+              "distance": null,
+              "from": "hk-mo-tw",
+              "prices": {
+                "business": "none",
+                "economy": 85000,
+                "first": 210000,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": "south-america-south"
+            },
+            {
+              "distance": null,
+              "from": "hk-mo-tw",
+              "prices": {
+                "business": "none",
+                "economy": 40000,
+                "first": 85000,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": "south-central-asia"
+            },
+            {
+              "distance": null,
+              "from": "hk-mo-tw",
+              "prices": {
+                "business": "none",
+                "economy": 50000,
+                "first": 120000,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": "south-pacific"
+            },
+            {
+              "distance": null,
+              "from": "hk-mo-tw",
+              "prices": {
+                "business": "none",
+                "economy": 35000,
+                "first": 70000,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": "southeast-asia"
+            },
+            {
+              "distance": null,
+              "from": "hk-mo-tw",
+              "prices": {
+                "business": "none",
+                "economy": 60000,
+                "first": 140000,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": "us-canada"
+            },
+            {
+              "distance": null,
+              "from": "mexico-caribbean-central-america",
+              "prices": {
+                "business": "none",
+                "economy": 25000,
+                "first": 50000,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": "mexico-caribbean-central-america"
+            },
+            {
+              "distance": null,
+              "from": "mexico-caribbean-central-america",
+              "prices": {
+                "business": "none",
+                "economy": 65000,
+                "first": 155000,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": "middle-east-north-africa"
+            },
+            {
+              "distance": null,
+              "from": "mexico-caribbean-central-america",
+              "prices": {
+                "business": "none",
+                "economy": 60000,
+                "first": 140000,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": "northeast-asia"
+            },
+            {
+              "distance": null,
+              "from": "mexico-caribbean-central-america",
+              "prices": {
+                "business": "none",
+                "economy": 35000,
+                "first": 70000,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": "south-america-north"
+            },
+            {
+              "distance": null,
+              "from": "mexico-caribbean-central-america",
+              "prices": {
+                "business": "none",
+                "economy": 45000,
+                "first": 110000,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": "south-america-south"
+            },
+            {
+              "distance": null,
+              "from": "mexico-caribbean-central-america",
+              "prices": {
+                "business": "none",
+                "economy": 70000,
+                "first": 160000,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": "south-central-asia"
+            },
+            {
+              "distance": null,
+              "from": "mexico-caribbean-central-america",
+              "prices": {
+                "business": "none",
+                "economy": 80000,
+                "first": 200000,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": "south-pacific"
+            },
+            {
+              "distance": null,
+              "from": "mexico-caribbean-central-america",
+              "prices": {
+                "business": "none",
+                "economy": 65000,
+                "first": 155000,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": "southeast-asia"
+            },
+            {
+              "distance": null,
+              "from": "mexico-caribbean-central-america",
+              "prices": {
+                "business": "none",
+                "economy": 30000,
+                "first": 50000,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": "us-canada"
+            },
+            {
+              "distance": null,
+              "from": "middle-east-north-africa",
+              "prices": {
+                "business": "none",
+                "economy": 30000,
+                "first": 50000,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": "middle-east-north-africa"
+            },
+            {
+              "distance": null,
+              "from": "middle-east-north-africa",
+              "prices": {
+                "business": "none",
+                "economy": 50000,
+                "first": 120000,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": "northeast-asia"
+            },
+            {
+              "distance": null,
+              "from": "middle-east-north-africa",
+              "prices": {
+                "business": "none",
+                "economy": 65000,
+                "first": 155000,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": "south-america-north"
+            },
+            {
+              "distance": null,
+              "from": "middle-east-north-africa",
+              "prices": {
+                "business": "none",
+                "economy": 70000,
+                "first": 160000,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": "south-america-south"
+            },
+            {
+              "distance": null,
+              "from": "middle-east-north-africa",
+              "prices": {
+                "business": "none",
+                "economy": 35000,
+                "first": 70000,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": "south-central-asia"
+            },
+            {
+              "distance": null,
+              "from": "middle-east-north-africa",
+              "prices": {
+                "business": "none",
+                "economy": 70000,
+                "first": 160000,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": "south-pacific"
+            },
+            {
+              "distance": null,
+              "from": "middle-east-north-africa",
+              "prices": {
+                "business": "none",
+                "economy": 50000,
+                "first": 120000,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": "southeast-asia"
+            },
+            {
+              "distance": null,
+              "from": "middle-east-north-africa",
+              "prices": {
+                "business": "none",
+                "economy": 65000,
+                "first": 155000,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": "us-canada"
+            },
+            {
+              "distance": null,
+              "from": "northeast-asia",
+              "prices": {
+                "business": "none",
+                "economy": 25000,
+                "first": 50000,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": "northeast-asia"
+            },
+            {
+              "distance": null,
+              "from": "northeast-asia",
+              "prices": {
+                "business": "none",
+                "economy": 70000,
+                "first": 160000,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": "south-america-north"
+            },
+            {
+              "distance": null,
+              "from": "northeast-asia",
+              "prices": {
+                "business": "none",
+                "economy": 85000,
+                "first": 210000,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": "south-america-south"
+            },
+            {
+              "distance": null,
+              "from": "northeast-asia",
+              "prices": {
+                "business": "none",
+                "economy": 40000,
+                "first": 85000,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": "south-central-asia"
+            },
+            {
+              "distance": null,
+              "from": "northeast-asia",
+              "prices": {
+                "business": "none",
+                "economy": 50000,
+                "first": 120000,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": "south-pacific"
+            },
+            {
+              "distance": null,
+              "from": "northeast-asia",
+              "prices": {
+                "business": "none",
+                "economy": 35000,
+                "first": 70000,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": "southeast-asia"
+            },
+            {
+              "distance": null,
+              "from": "northeast-asia",
+              "prices": {
+                "business": "none",
+                "economy": 60000,
+                "first": 140000,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": "us-canada"
+            },
+            {
+              "distance": null,
+              "from": "south-america-north",
+              "prices": {
+                "business": "none",
+                "economy": 25000,
+                "first": 50000,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": "south-america-north"
+            },
+            {
+              "distance": null,
+              "from": "south-america-north",
+              "prices": {
+                "business": "none",
+                "economy": 35000,
+                "first": 70000,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": "south-america-south"
+            },
+            {
+              "distance": null,
+              "from": "south-america-north",
+              "prices": {
+                "business": "none",
+                "economy": 85000,
+                "first": 210000,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": "south-central-asia"
+            },
+            {
+              "distance": null,
+              "from": "south-america-north",
+              "prices": {
+                "business": "none",
+                "economy": 75000,
+                "first": 180000,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": "south-pacific"
+            },
+            {
+              "distance": null,
+              "from": "south-america-north",
+              "prices": {
+                "business": "none",
+                "economy": 70000,
+                "first": 160000,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": "southeast-asia"
+            },
+            {
+              "distance": null,
+              "from": "south-america-north",
+              "prices": {
+                "business": "none",
+                "economy": 40000,
+                "first": 85000,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": "us-canada"
+            },
+            {
+              "distance": null,
+              "from": "south-america-south",
+              "prices": {
+                "business": "none",
+                "economy": 25000,
+                "first": 50000,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": "south-america-south"
+            },
+            {
+              "distance": null,
+              "from": "south-america-south",
+              "prices": {
+                "business": "none",
+                "economy": 90000,
+                "first": 220000,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": "south-central-asia"
+            },
+            {
+              "distance": null,
+              "from": "south-america-south",
+              "prices": {
+                "business": "none",
+                "economy": 65000,
+                "first": 155000,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": "south-pacific"
+            },
+            {
+              "distance": null,
+              "from": "south-america-south",
+              "prices": {
+                "business": "none",
+                "economy": 85000,
+                "first": 210000,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": "southeast-asia"
+            },
+            {
+              "distance": null,
+              "from": "south-america-south",
+              "prices": {
+                "business": "none",
+                "economy": 55000,
+                "first": 135000,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": "us-canada"
+            },
+            {
+              "distance": null,
+              "from": "south-central-asia",
+              "prices": {
+                "business": "none",
+                "economy": 25000,
+                "first": 50000,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": "south-central-asia"
+            },
+            {
+              "distance": null,
+              "from": "south-central-asia",
+              "prices": {
+                "business": "none",
+                "economy": 60000,
+                "first": 140000,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": "south-pacific"
+            },
+            {
+              "distance": null,
+              "from": "south-central-asia",
+              "prices": {
+                "business": "none",
+                "economy": 35000,
+                "first": 70000,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": "southeast-asia"
+            },
+            {
+              "distance": null,
+              "from": "south-central-asia",
+              "prices": {
+                "business": "none",
+                "economy": 65000,
+                "first": 155000,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": "us-canada"
+            },
+            {
+              "distance": null,
+              "from": "south-pacific",
+              "prices": {
+                "business": "none",
+                "economy": 25000,
+                "first": 50000,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": "south-pacific"
+            },
+            {
+              "distance": null,
+              "from": "south-pacific",
+              "prices": {
+                "business": "none",
+                "economy": 45000,
+                "first": 110000,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": "southeast-asia"
+            },
+            {
+              "distance": null,
+              "from": "south-pacific",
+              "prices": {
+                "business": "none",
+                "economy": 75000,
+                "first": 180000,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": "us-canada"
+            },
+            {
+              "distance": null,
+              "from": "southeast-asia",
+              "prices": {
+                "business": "none",
+                "economy": 25000,
+                "first": 50000,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": "southeast-asia"
+            },
+            {
+              "distance": null,
+              "from": "southeast-asia",
+              "prices": {
+                "business": "none",
+                "economy": 65000,
+                "first": 155000,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": "us-canada"
+            },
+            {
+              "distance": null,
+              "from": "us-canada",
+              "prices": {
+                "business": "none",
+                "economy": 25000,
+                "first": 50000,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": "us-canada"
+            }
+          ],
+          "season": null,
+          "trip": "one-way"
+        },
+        {
+          "carriers": {
+            "carriers": [
+              "global/carriers/ci"
+            ]
+          },
+          "rows": [
+            {
+              "distance": {
+                "max": 747,
+                "min": 0
+              },
+              "from": "cn-mainland",
+              "prices": {
+                "business": "none",
+                "economy": 15000,
+                "first": 30000,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": "cn-mainland"
+            },
+            {
+              "distance": {
+                "max": null,
+                "min": 747
+              },
+              "from": "cn-mainland",
+              "prices": {
+                "business": "none",
+                "economy": 25000,
+                "first": 60000,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": "cn-mainland"
+            },
+            {
+              "distance": null,
+              "from": "cn-taiwan",
+              "prices": {
+                "business": "none",
+                "economy": 15000,
+                "first": 40000,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": "cn-taiwan"
+            },
+            {
+              "distance": null,
+              "from": "group-2",
+              "prices": {
+                "business": "none",
+                "economy": 20000,
+                "first": 50000,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": "group-2"
+            },
+            {
+              "distance": null,
+              "from": "group-3",
+              "prices": {
+                "business": "none",
+                "economy": 15000,
+                "first": 40000,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": "group-3"
+            }
+          ],
+          "season": null,
+          "trip": "one-way",
+          "within": "same-country",
+          "zones": {
+            "cn-mainland": {
+              "airports_exclude": [],
+              "airports_include": [],
+              "countries": [
+                "CN"
+              ],
+              "regions": [],
+              "regions_exclude": []
+            },
+            "cn-taiwan": {
+              "airports_exclude": [],
+              "airports_include": [],
+              "countries": [
+                "TW"
+              ],
+              "regions": [],
+              "regions_exclude": []
+            },
+            "group-2": {
+              "airports_exclude": [],
+              "airports_include": [],
+              "countries": [
+                "AR",
+                "AU",
+                "BR",
+                "CA",
+                "CD",
+                "DZ",
+                "ID",
+                "IN",
+                "KZ",
+                "MX",
+                "RU",
+                "SA",
+                "SD",
+                "US"
+              ],
+              "regions": [],
+              "regions_exclude": [
+                "US-HI"
+              ]
+            },
+            "group-3": {
+              "except": [
+                "CG"
+              ],
               "rest": true
             }
           }
