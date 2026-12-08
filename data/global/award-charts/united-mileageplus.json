@@ -59,6 +59,9 @@
         "default": "none"
       },
       "tables": null,
+      "unit": {
+        "kind": "points"
+      },
       "zones": null
     }
   }

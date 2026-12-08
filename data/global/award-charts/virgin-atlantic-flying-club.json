@@ -99,6 +99,9 @@
           "trip": "one-way"
         }
       ],
+      "unit": {
+        "kind": "points"
+      },
       "zones": {
         "hawaii": {
           "airports_exclude": [],

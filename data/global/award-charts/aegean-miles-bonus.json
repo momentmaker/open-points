@@ -605,6 +605,9 @@
           "trip": "round-trip"
         }
       ],
+      "unit": {
+        "kind": "points"
+      },
       "zones": {
         "central-south-africa": {
           "airports_exclude": [],

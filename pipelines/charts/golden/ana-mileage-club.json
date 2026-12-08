@@ -14,6 +14,9 @@
   "expected": {
     "program": "global/programs/ana-mileage-club",
     "pricing": "chart",
+    "unit": {
+      "kind": "points"
+    },
     "one_way": "allowed",
     "zones": {
       "zone-1": {

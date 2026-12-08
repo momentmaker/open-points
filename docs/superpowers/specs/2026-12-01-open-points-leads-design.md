@@ -84,7 +84,7 @@ For a primary kind, the quote must appear on the page (whitespace-insensitive) a
 `applyLeads(timeline, leads)` returns the new timeline plus a report with three lists: applied, unconfirmed and conflicting.
 
 - **Narrow:**
-  - **When:** a confirmed `new` or `all` lead matches an event on the same path, with the same `from` and `to` after normalisation, and its date lies inside the event's window.
+  - **When:** a confirmed `new` or `all` lead matches an event on the same path, with the same `from` and `to` after normalization, and its date lies inside the event's window.
   - **Effect:** the event's `effective` becomes the lead date (or month), and the lead's source is appended. Snapshot sources stay.
 - **Existing cardholders:**
   - **When:** a confirmed `existing` lead, or an `all` lead whose date differs from the new-applicant event.

@@ -1,6 +1,6 @@
 import { CABINS, type AwardChartState, type HotelChartState, type Table } from "../../src/awards.js";
 import type { UnfoundPrice } from "./check.js";
-import type { AwardExtraction, ChartPage } from "./extract.js";
+import { areaLabel, type AwardExtraction, type ChartPage } from "./extract.js";
 
 export interface ChartFindings {
   notices: string[];
@@ -13,9 +13,20 @@ export interface ChartFindings {
 const n = (value: number): string => value.toLocaleString("en-US");
 const cell = (value: number | string | null | undefined): string => (typeof value === "number" ? n(value) : value === "none" ? "none" : "—");
 
+const unitLabel = (unit: AwardChartState["unit"]): string => (unit.kind === "points" ? "points" : unit.kind === "currency" ? unit.currency : unit.name);
+
 function tableTitle(table: Table): string {
   const carriers = typeof table.carriers === "object" ? table.carriers.carriers.join(", ") : table.carriers === "own" ? "Own flights" : table.carriers === "partners" ? "Partners" : "All airlines";
-  return `${carriers}, ${table.trip}${table.season ? `, ${table.season}` : ""}`;
+  return `${carriers}, ${table.trip}${table.season ? `, ${table.season}` : ""}${table.distance_basis ? `, per ${table.distance_basis}` : ""}${table.within === undefined ? "" : `, within ${areaLabel(table.within)}`}`;
+}
+
+function zoneLines(zones: NonNullable<AwardChartState["zones"]>): string[] {
+  return Object.entries(zones).map(([slug, z]) => {
+    const parts = [[...z.countries, ...z.regions, ...z.airports_include].join(", ")];
+    const not = [...z.regions_exclude, ...z.airports_exclude];
+    if (not.length > 0) parts.push(`not ${not.join(", ")}`);
+    return `- **${slug}**: ${parts.join("; ")}`;
+  });
 }
 
 function findingsMarkdown(f: ChartFindings): string[] {
@@ -32,20 +43,13 @@ function findingsMarkdown(f: ChartFindings): string[] {
 const pagesMarkdown = (pages: ChartPage[]): string[] => ["### Sources", "", ...pages.map((p, i) => `- page ${i}: ${p.url} (${p.kind})`), ""];
 
 export function awardMarkdown(programName: string, pages: ChartPage[], state: AwardChartState, findings: ChartFindings): string {
-  const lines = [`## ${programName} award chart`, "", `Pricing: **${state.pricing}**. One-ways: ${state.one_way ?? "not stated"}. Distance basis: ${state.distance_basis ?? "—"}. Surcharges: ${state.surcharges.default ?? "not stated"}.`, ""];
+  const lines = [`## ${programName} award chart`, "", `Pricing: **${state.pricing}**. Unit: ${unitLabel(state.unit)}. One-ways: ${state.one_way ?? "not stated"}. Distance basis: ${state.distance_basis ?? "—"}. Surcharges: ${state.surcharges.default ?? "not stated"}.`, ""];
   if (state.dynamic_carriers.length > 0) lines.push(`Priced dynamically: ${state.dynamic_carriers.join(", ")}`, "");
-  if (state.zones) {
-    lines.push("### Zones", "");
-    for (const [slug, z] of Object.entries(state.zones)) {
-      const parts = [[...z.countries, ...z.regions, ...z.airports_include].join(", ")];
-      const not = [...z.regions_exclude, ...z.airports_exclude];
-      if (not.length > 0) parts.push(`not ${not.join(", ")}`);
-      lines.push(`- **${slug}**: ${parts.join("; ")}`);
-    }
-    lines.push("");
-  }
+  if (state.zones) lines.push("### Zones", "", ...zoneLines(state.zones), "");
   for (const table of state.tables ?? []) {
-    lines.push(`### ${tableTitle(table)}`, "", "| From | To | Miles | Economy | Premium | Business | First |", "|---|---|---|---|---|---|---|");
+    lines.push(`### ${tableTitle(table)}`, "");
+    if (table.zones) lines.push("Zones for this table:", "", ...zoneLines(table.zones), "");
+    lines.push("| From | To | Miles | Economy | Premium | Business | First |", "|---|---|---|---|---|---|---|");
     for (const row of table.rows) {
       const band = row.distance ? (row.distance.max === null ? `${n(row.distance.min)}+` : `${n(row.distance.min)}–${n(row.distance.max)}`) : "any";
       lines.push(`| ${row.from ?? "any"} | ${row.to ?? "any"}${row.symmetric ? "" : " (one way)"} | ${band} | ${CABINS.map((c) => cell(row.prices[c])).join(" | ")} |`);

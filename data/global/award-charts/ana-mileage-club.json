@@ -1994,6 +1994,9 @@
           "trip": "round-trip"
         }
       ],
+      "unit": {
+        "kind": "points"
+      },
       "zones": {
         "zone-1": {
           "airports_exclude": [],

@@ -2,17 +2,13 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0/schema/v0/award-chart.state.schema.json",
   "type": "object",
-  "required": ["program", "pricing", "one_way", "zones", "tables", "distance_basis", "seasons", "surcharges", "dynamic", "dynamic_carriers", "notes"],
+  "required": ["program", "pricing", "unit", "one_way", "zones", "tables", "distance_basis", "seasons", "surcharges", "dynamic", "dynamic_carriers", "notes"],
   "properties": {
     "program": { "$ref": "common.schema.json#/$defs/id" },
     "pricing": { "enum": ["chart", "dynamic", "unknown"] },
+    "unit": { "$ref": "#/$defs/unit" },
     "one_way": { "enum": ["allowed", "half-round-trip", "not-allowed", null] },
-    "zones": {
-      "anyOf": [
-        { "type": "object", "minProperties": 1, "propertyNames": { "$ref": "common.schema.json#/$defs/slug" }, "additionalProperties": { "$ref": "#/$defs/zone" } },
-        { "type": "null" }
-      ]
-    },
+    "zones": { "anyOf": [{ "$ref": "#/$defs/zoneSet" }, { "type": "null" }] },
     "tables": { "anyOf": [{ "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/table" } }, { "type": "null" }] },
     "distance_basis": { "enum": ["trip", "segment", null] },
     "seasons": {
@@ -63,16 +59,41 @@
     { "if": { "properties": { "pricing": { "const": "unknown" } }, "required": ["pricing"] }, "then": { "properties": { "dynamic": { "type": "null" } } } }
   ],
   "$defs": {
+    "unit": {
+      "oneOf": [
+        { "type": "object", "required": ["kind"], "properties": { "kind": { "const": "points" } }, "additionalProperties": false },
+        { "type": "object", "required": ["kind", "currency"], "properties": { "kind": { "const": "currency" }, "currency": { "type": "string", "pattern": "^[A-Z]{3}$" } }, "additionalProperties": false },
+        { "type": "object", "required": ["kind", "name"], "properties": { "kind": { "const": "named" }, "name": { "type": "string", "minLength": 1 } }, "additionalProperties": false }
+      ]
+    },
     "level": { "enum": ["none", "low", "high", null] },
     "dateRange": {
-      "type": "object",
-      "required": ["start", "end"],
-      "properties": { "start": { "$ref": "common.schema.json#/$defs/fullDate" }, "end": { "$ref": "common.schema.json#/$defs/fullDate" } },
-      "additionalProperties": false
+      "oneOf": [
+        {
+          "type": "object",
+          "required": ["start", "end"],
+          "properties": { "start": { "$ref": "common.schema.json#/$defs/fullDate" }, "end": { "$ref": "common.schema.json#/$defs/fullDate" } },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": ["start", "end", "recurring"],
+          "properties": { "start": { "$ref": "common.schema.json#/$defs/monthDay" }, "end": { "$ref": "common.schema.json#/$defs/monthDay" }, "recurring": { "const": true } },
+          "additionalProperties": false
+        }
+      ]
     },
     "countries": { "type": "array", "items": { "type": "string", "pattern": "^[A-Z]{2}$" } },
     "regions": { "type": "array", "items": { "type": "string", "pattern": "^[A-Z]{2}-[A-Z0-9-]{1,6}$" } },
     "airports": { "type": "array", "items": { "type": "string", "pattern": "^[A-Z0-9]{3}$" } },
+    "area": {
+      "type": "object",
+      "required": ["countries", "regions", "airports"],
+      "properties": { "countries": { "$ref": "#/$defs/countries" }, "regions": { "$ref": "#/$defs/regions" }, "airports": { "$ref": "#/$defs/airports" } },
+      "additionalProperties": false,
+      "anyOf": [{ "properties": { "countries": { "minItems": 1 } } }, { "properties": { "regions": { "minItems": 1 } } }, { "properties": { "airports": { "minItems": 1 } } }]
+    },
+    "zoneSet": { "type": "object", "minProperties": 1, "propertyNames": { "$ref": "common.schema.json#/$defs/slug" }, "additionalProperties": { "$ref": "#/$defs/zone" } },
     "zone": {
       "type": "object",
       "required": ["countries", "regions", "regions_exclude", "airports_include", "airports_exclude"],
@@ -124,6 +145,9 @@
         "carriers": { "$ref": "#/$defs/carrierSet" },
         "trip": { "enum": ["one-way", "round-trip"] },
         "season": { "anyOf": [{ "$ref": "common.schema.json#/$defs/slug" }, { "type": "null" }] },
+        "distance_basis": { "enum": ["trip", "segment"] },
+        "zones": { "$ref": "#/$defs/zoneSet" },
+        "within": { "anyOf": [{ "$ref": "common.schema.json#/$defs/slug" }, { "$ref": "#/$defs/area" }] },
         "rows": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/row" } }
       },
       "additionalProperties": false

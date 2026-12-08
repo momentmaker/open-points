@@ -312,6 +312,9 @@
           "trip": "one-way"
         }
       ],
+      "unit": {
+        "kind": "points"
+      },
       "zones": {
         "central-america-caribbean": {
           "airports_exclude": [],

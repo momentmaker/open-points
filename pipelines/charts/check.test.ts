@@ -97,3 +97,37 @@ test("a parenthesised list on the page still names its countries", () => {
   const x = extraction({ zones: [{ ...extraction().zones[0], countries: ["JP", "KR"] }] });
   assert.deepEqual(checkZones(x, ["Asia 1 (Japan, Korea)"]).removed, []);
 });
+
+test("countries no page names are removed from table zone maps too, naming the map", () => {
+  const x = extraction({ zone_maps: [{ name: "Oneworld", zones: [{ ...extraction().zones[0], slug: "Europe", countries: ["GB", "FR"] }] }] });
+  const { extraction: checked, removed } = checkZones(x, ["North America: United States, Canada. Asia: Japan. Europe: United Kingdom"]);
+  assert.deepEqual(checked.zone_maps[0].zones[0].countries, ["GB"]);
+  assert.deepEqual(removed, [{ zone: "Europe in zone map Oneworld", country: "FR" }]);
+});
+
+const withinTable = (within: Partial<NonNullable<ReturnType<typeof extraction>["tables"][number]["within"]>>, over: Record<string, unknown> = {}) => {
+  const x = extraction({ zones: [{ ...extraction().zones[0], countries: ["US", "CA", "MX"] }, extraction().zones[1]] });
+  x.tables.push({ ...x.tables[0], within: { zone: null, countries: [], regions: [], airports: [], ...within }, ...over });
+  return x;
+};
+const NORTH_AMERICA_TEXT = ["Flights within North America (United States and Canada). Asia 1: Japan"];
+
+test("a zone that limits a table keeps countries no page names, with a line to check them", () => {
+  const { extraction: checked, removed, notices } = checkZones(withinTable({ zone: "North America" }), NORTH_AMERICA_TEXT);
+  assert.deepEqual(checked.zones[0].countries, ["US", "CA", "MX"]);
+  assert.deepEqual(removed, []);
+  assert.deepEqual(notices, ["Zone North America limits a table; no page names MX; trips there take that table's price"]);
+});
+
+test("a zone limiting a table on another zone map is still checked as before", () => {
+  const { extraction: checked, removed, notices } = checkZones(withinTable({ zone: "North America" }, { zone_map: "Oneworld" }), NORTH_AMERICA_TEXT);
+  assert.deepEqual(checked.zones[0].countries, ["US", "CA"]);
+  assert.deepEqual(removed, [{ zone: "North America", country: "MX" }]);
+  assert.deepEqual(notices, []);
+});
+
+test("an area given as codes keeps countries no page names, with a line to check them", () => {
+  const { extraction: checked, notices } = checkZones(withinTable({ countries: ["us", "CA", "MX"] }), NORTH_AMERICA_TEXT);
+  assert.deepEqual(checked.tables[1].within?.countries, ["us", "CA", "MX"]);
+  assert.deepEqual(notices, ["Area CA, MX, US limits a table; no page names MX; trips there take that table's price"]);
+});

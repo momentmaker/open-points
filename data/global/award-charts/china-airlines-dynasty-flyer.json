@@ -102,6 +102,9 @@
           "trip": "round-trip"
         }
       ],
+      "unit": {
+        "kind": "points"
+      },
       "zones": {
         "central-america": {
           "airports_exclude": [],

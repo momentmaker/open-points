@@ -243,6 +243,7 @@ export function awardChartState(overrides: Record<string, unknown> = {}) {
   return {
     program: "global/programs/xa-miles",
     pricing: "chart",
+    unit: { kind: "points" },
     one_way: "allowed",
     zones: { home: zone(["US"], [], ["US-HI"]), hawaii: zone([], ["US-HI"]), asia: zone(["JP", "KR"]) },
     tables: [

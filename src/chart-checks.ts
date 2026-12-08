@@ -1,6 +1,8 @@
+import { canonicalize } from "./canonical.js";
 import { statesOf } from "./checks.js";
+import { isValidMonthDay } from "./dates.js";
 import { stateOf, type Dataset, type Issue } from "./dataset.js";
-import { airportIndex, zonesOf, type Airport, type Zone } from "./geo.js";
+import { airportIndex, zoneSets, zonesOf, type Airport, type Zone } from "./geo.js";
 
 interface Band {
   min: number;
@@ -16,13 +18,17 @@ interface ChartTable {
   carriers: unknown;
   trip: string;
   season: string | null;
+  distance_basis?: string;
+  zones?: Record<string, Zone>;
+  within?: unknown;
   rows: ChartRow[];
 }
 interface ChartState {
   program: string;
   zones?: Record<string, Zone> | null;
+  distance_basis?: string | null;
   tables?: ChartTable[] | null;
-  seasons?: Record<string, { start: string; end: string }[]> | null;
+  seasons?: Record<string, { start: string; end: string; recurring?: true }[]> | null;
 }
 
 const slugOf = (id: string): string => id.slice(id.lastIndexOf("/") + 1);
@@ -37,6 +43,15 @@ const isDistanceOnly = (row: ChartRow): boolean => row.from === null && row.to =
 
 const isDistanceOnlyTable = (table: ChartTable): boolean => table.rows.length > 0 && table.rows.every(isDistanceOnly);
 const isZoneTable = (table: ChartTable): boolean => !isDistanceOnlyTable(table) && table.rows.some((r) => r.from !== null || r.to !== null);
+
+const canonicalJson = (value: unknown): string => JSON.stringify(canonicalize(value ?? null));
+
+function areaKey(within: unknown): unknown {
+  if (within === null || typeof within !== "object") return within ?? null;
+  return Object.fromEntries(Object.entries(within).map(([list, codes]) => [list, Array.isArray(codes) ? [...codes].sort() : codes]));
+}
+
+const hasNoMembers = (zone: Zone): boolean => zone.countries.length + zone.regions.length + zone.airports_include.length === 0;
 
 function carrierList(carriers: unknown): string[] | null {
   const list = (carriers as { carriers?: unknown } | null)?.carriers;
@@ -58,7 +73,7 @@ function checkTableClashes(tables: ChartTable[], operator: string | undefined, r
   tables.forEach((distanceTable, d) => {
     if (!isDistanceOnlyTable(distanceTable)) return;
     tables.forEach((zoneTable, z) => {
-      if (isZoneTable(zoneTable) && carriersClash(distanceTable.carriers, zoneTable.carriers, operator)) {
+      if (isZoneTable(zoneTable) && canonicalJson(areaKey(distanceTable.within)) === canonicalJson(areaKey(zoneTable.within)) && carriersClash(distanceTable.carriers, zoneTable.carriers, operator)) {
         report(`tables[${Math.min(d, z)}] and tables[${Math.max(d, z)}] price the same carriers by zone and by distance; keep one`);
       }
     });
@@ -66,19 +81,31 @@ function checkTableClashes(tables: ChartTable[], operator: string | undefined, r
 }
 
 function checkTables(state: ChartState, operator: string | undefined, report: (message: string) => void): void {
-  const zones = state.zones ?? null;
-  const zoneKeys = new Set(Object.keys(zones ?? {}));
   const seasonKeys = new Set(Object.keys(state.seasons ?? {}));
   for (const [key, ranges] of Object.entries(state.seasons ?? {})) {
-    for (const range of ranges) if (range.start > range.end) report(`season "${key}" range ${range.start} → ${range.end} ends before it starts`);
+    for (const range of ranges) {
+      if (range.recurring) {
+        if (!isValidMonthDay(range.start) || !isValidMonthDay(range.end)) report(`season "${key}" recurring range ${range.start} → ${range.end} has an impossible month and day`);
+      } else if (range.start > range.end) report(`season "${key}" range ${range.start} → ${range.end} ends before it starts`);
+    }
   }
   const firstWithKey = new Map<string, number>();
-  (state.tables ?? []).forEach((table, t) => {
-    const key = JSON.stringify([table.carriers, table.trip, table.season]);
+  const tables = state.tables ?? [];
+  tables.forEach((table, t) => {
+    const key = canonicalJson([table.carriers, table.trip, table.season, table.distance_basis ?? state.distance_basis ?? null, areaKey(table.within)]);
     const first = firstWithKey.get(key);
     if (first === undefined) firstWithKey.set(key, t);
+    else if (canonicalJson(tables[first].zones) !== canonicalJson(table.zones)) report(`tables[${first}] and tables[${t}] use different zone maps; one carrier set can use one zone map per trip and season`);
     else report(`tables[${first}] and tables[${t}] have the same carriers, trip and season; merge them`);
     if (table.season !== null && !seasonKeys.has(table.season)) report(`tables[${t}] uses season "${table.season}", which is not in seasons`);
+    const zones = table.zones ?? state.zones ?? null;
+    const zoneKeys = new Set(Object.keys(zones ?? {}));
+    const zoneSetName = table.zones ? "the table's zones" : "zones";
+    if (typeof table.within === "string") {
+      if (zones === null) report(`tables[${t}] is limited to zone "${table.within}" but the chart has no zones`);
+      else if (!zoneKeys.has(table.within)) report(`tables[${t}] is limited to zone "${table.within}", which is not in ${zoneSetName}`);
+      else if (hasNoMembers(zones[table.within])) report(`tables[${t}] is limited to zone "${table.within}", which has no members`);
+    }
     const withBand = table.rows.filter(isDistanceOnly).length;
     const namingZones = table.rows.filter((r) => r.from !== null || r.to !== null).length;
     if (zones !== null && withBand > 0 && namingZones > 0) {
@@ -88,7 +115,7 @@ function checkTables(state: ChartState, operator: string | undefined, report: (m
       const allowedDistanceOnly = zones !== null && isDistanceOnly(row);
       for (const end of allowedDistanceOnly ? [] : [row.from, row.to]) {
         if (zones === null && end !== null) report(`tables[${t}].rows[${r}] names zone "${end}" but the chart has no zones`);
-        if (zones !== null && (end === null || !zoneKeys.has(end))) report(`tables[${t}].rows[${r}] names zone "${end}", which is not in zones`);
+        if (zones !== null && (end === null || !zoneKeys.has(end))) report(`tables[${t}].rows[${r}] names zone "${end}", which is not in ${zoneSetName}`);
       }
       if (zones === null && row.distance === null) report(`tables[${t}].rows[${r}] has neither zones nor a distance band`);
       if (row.distance && row.distance.max !== null && row.distance.max <= row.distance.min) report(`tables[${t}].rows[${r}] distance band ${row.distance.min}–${row.distance.max} is empty`);
@@ -99,10 +126,10 @@ function checkTables(state: ChartState, operator: string | undefined, report: (m
       }
     });
   });
-  if (zones !== null) checkTableClashes(state.tables ?? [], operator, report);
+  if (zoneSets(state.zones, tables).length > 0) checkTableClashes(tables, operator, report);
 }
 
-function checkZoneOverlap(zones: Record<string, Zone>, airports: Airport[], report: (message: string) => void): void {
+function checkZoneOverlap(zones: Record<string, Zone>, owner: string, airports: Airport[], report: (message: string) => void): void {
   const clashes = new Map<string, string[]>();
   for (const airport of airports) {
     const found = zonesOf(airport, zones);
@@ -112,7 +139,7 @@ function checkZoneOverlap(zones: Record<string, Zone>, airports: Airport[], repo
   }
   for (const [pair, codes] of clashes) {
     const more = codes.length > 5 ? ` and ${codes.length - 5} more` : "";
-    report(`zones ${pair} both contain ${codes.slice(0, 5).join(", ")}${more}`);
+    report(`${owner}zones ${pair} both contain ${codes.slice(0, 5).join(", ")}${more}`);
   }
 }
 
@@ -136,7 +163,10 @@ export function checkCharts(dataset: Dataset): Issue[] {
       if (entity.kind === "hotel-chart") continue;
       const operator = program?.kind === "program" ? (stateOf(program) as { operator?: string } | null)?.operator : undefined;
       checkTables(state, operator, report);
-      if (state.zones) checkZoneOverlap(state.zones, airports, report);
+      for (const set of zoneSets(state.zones, state.tables ?? [])) {
+        const owner = set.owner === "chart" ? "" : `${set.tables.map((t) => `tables[${t}]`).join(", ")} `;
+        checkZoneOverlap(set.zones, owner, airports, report);
+      }
     }
   }
   return issues;

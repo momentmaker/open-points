@@ -5134,6 +5134,9 @@
           "trip": "one-way"
         }
       ],
+      "unit": {
+        "kind": "points"
+      },
       "zones": {
         "africa": {
           "airports_exclude": [],

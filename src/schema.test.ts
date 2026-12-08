@@ -267,6 +267,46 @@ test("award charts validate in each pricing mode", () => {
   for (const state of cases) assert.deepEqual(schemas.validateState("award-chart", state), [], JSON.stringify(state));
 });
 
+test("award charts accept the three price units and reject a malformed one", () => {
+  const schemas = createSchemaValidator();
+  for (const unit of [{ kind: "points" }, { kind: "currency", currency: "NZD" }, { kind: "named", name: "Airpoints Dollars" }]) {
+    assert.deepEqual(schemas.validateState("award-chart", awardChartState({ unit })), [], JSON.stringify(unit));
+  }
+  const missing: Record<string, unknown> = awardChartState();
+  delete missing.unit;
+  for (const unit of [undefined, { kind: "currency", currency: "nzd" }, { kind: "currency" }, { kind: "named", name: "" }, { kind: "named" }, { kind: "points", currency: "NZD" }, { kind: "dollars" }]) {
+    const state = unit === undefined ? missing : awardChartState({ unit });
+    assert.notDeepEqual(schemas.validateState("award-chart", state), [], JSON.stringify(unit));
+  }
+});
+
+test("a table may carry its own distance basis, trip or segment, and nothing else", () => {
+  const schemas = createSchemaValidator();
+  for (const basis of ["trip", "segment"]) {
+    const state = awardChartState();
+    (state.tables as any)[0].distance_basis = basis;
+    assert.deepEqual(schemas.validateState("award-chart", state), [], basis);
+  }
+  for (const basis of [null, "route", ""]) {
+    const state = awardChartState();
+    (state.tables as any)[0].distance_basis = basis;
+    assert.notDeepEqual(schemas.validateState("award-chart", state), [], String(basis));
+  }
+});
+
+test("a table may carry its own zones, shaped like the chart's", () => {
+  const schemas = createSchemaValidator();
+  const europe = { countries: ["GB"], regions: [], regions_exclude: [], airports_include: [], airports_exclude: [] };
+  const valid = awardChartState();
+  (valid.tables as any)[0].zones = { europe, home: { ...europe, countries: ["US"] } };
+  assert.deepEqual(schemas.validateState("award-chart", valid), []);
+  for (const zones of [null, {}, { Europe: europe }, { europe: { countries: ["GB"] } }, { europe: { ...europe, airports_include: ["lhr"] } }]) {
+    const state = awardChartState();
+    (state.tables as any)[0].zones = zones;
+    assert.notDeepEqual(schemas.validateState("award-chart", state), [], JSON.stringify(zones));
+  }
+});
+
 test("award charts reject tables outside chart pricing, bad prices and bad codes", () => {
   const schemas = createSchemaValidator();
   const invalid = (state: unknown) => assert.notDeepEqual(schemas.validateState("award-chart", state), [], JSON.stringify(state));
@@ -291,6 +331,21 @@ test("hotel charts validate, with categories only when priced by chart", () => {
   assert.deepEqual(schemas.validateState("hotel-chart", hotelChartState({ pricing: "dynamic", categories: null, dynamic: { floor: 5000, cap: 120000 } })), []);
   assert.notDeepEqual(schemas.validateState("hotel-chart", hotelChartState({ pricing: "dynamic" })), []);
   assert.notDeepEqual(schemas.validateState("hotel-chart", hotelChartState({ categories: { "1": { standard: 0 } } })), []);
+});
+
+test("a table may be limited to a zone slug or to lists of countries, regions and airports", () => {
+  const schemas = createSchemaValidator();
+  const withWithin = (within: unknown) => {
+    const state = awardChartState();
+    (state.tables as any)[0].within = within;
+    return schemas.validateState("award-chart", state);
+  };
+  assert.deepEqual(withWithin("home"), []);
+  assert.deepEqual(withWithin({ countries: ["US", "CA"], regions: [], airports: [] }), []);
+  assert.deepEqual(withWithin({ countries: [], regions: ["US-HI"], airports: ["BKK"] }), []);
+  for (const within of [null, "", "Home", { countries: [], regions: [], airports: [] }, { countries: ["US"] }, { countries: ["usa"], regions: [], airports: [] }, { countries: ["US"], regions: [], airports: [], zones: [] }]) {
+    assert.notDeepEqual(withWithin(within), [], JSON.stringify(within));
+  }
 });
 
 function cardWithTier(extra: Record<string, unknown>) {

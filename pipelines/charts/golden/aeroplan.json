@@ -20,6 +20,9 @@
   "expected": {
     "program": "global/programs/aeroplan",
     "pricing": "chart",
+    "unit": {
+      "kind": "points"
+    },
     "one_way": "allowed",
     "zones": {
       "atlantic": {

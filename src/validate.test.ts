@@ -278,10 +278,37 @@ test("a season that ends before it starts fails", () => {
   assert.match(messagesFor(withChart(awardChartState({ tables, seasons: { peak: [{ start: "2027-04-06", end: "2027-03-14" }] } }))), /ends before it starts/);
 });
 
+test("a recurring season may wrap the year end; an impossible month and day fails", () => {
+  const tables = chartRows();
+  tables[0].season = "winter";
+  assert.equal(messagesFor(withChart(awardChartState({ tables, seasons: { winter: [{ start: "12-15", end: "01-05", recurring: true }] } }))), "");
+  assert.match(messagesFor(withChart(awardChartState({ tables, seasons: { winter: [{ start: "02-30", end: "03-14", recurring: true }] } }))), /02-30/);
+});
+
+test("a recurring range with full dates, or a full range with month and day, fails the schema", () => {
+  const tables = chartRows();
+  tables[0].season = "winter";
+  assert.notEqual(messagesFor(withChart(awardChartState({ tables, seasons: { winter: [{ start: "2027-01-10", end: "2027-03-14", recurring: true }] } }))), "");
+  assert.notEqual(messagesFor(withChart(awardChartState({ tables, seasons: { winter: [{ start: "01-10", end: "03-14" }] } }))), "");
+  assert.notEqual(messagesFor(withChart(awardChartState({ tables, seasons: { winter: [{ start: "13-10", end: "03-14", recurring: true }] } }))), "");
+});
+
 test("two tables with the same carriers, trip and season fail", () => {
   const tables = chartRows();
   tables.push({ ...tables[0], rows: [tables[0].rows[3]] });
   assert.match(messagesFor(withChart(awardChartState({ tables }))), /tables\[0\] and tables\[2\] have the same carriers, trip and season; merge them/);
+});
+
+test("tables differing only by distance basis are not told to merge", () => {
+  const tables = chartRows();
+  tables.push({ ...tables[0], distance_basis: "segment", rows: [tables[0].rows[3]] } as (typeof tables)[number]);
+  assert.doesNotMatch(messagesFor(withChart(awardChartState({ tables, distance_basis: "trip" }))), /merge them/);
+});
+
+test("a table stating the chart's own distance basis still merges with one that inherits it", () => {
+  const tables = chartRows();
+  tables.push({ ...tables[0], distance_basis: "trip", rows: [tables[0].rows[3]] } as (typeof tables)[number]);
+  assert.match(messagesFor(withChart(awardChartState({ tables, distance_basis: "trip" }))), /tables\[0\] and tables\[2\] have the same carriers, trip and season; merge them/);
 });
 
 test("a zoned chart whose program is not in the dataset is reported, not thrown", () => {
@@ -305,4 +332,117 @@ test("a listed distance-only table clashes with an own zone table only when it l
   };
   assert.match(withListed(["global/carriers/xa"]), clash);
   assert.doesNotMatch(withListed(["global/carriers/xb"]), clash);
+});
+
+const zoneOf = (countries: string[], airports: string[] = []) => ({ countries, regions: [], regions_exclude: [], airports_include: airports, airports_exclude: [] });
+const zoneRow = (from: string, to: string) => ({ from, to, symmetric: true, distance: null, prices: { economy: 10000, premium: null, business: 20000, first: "none" } });
+const twoZoneMaps = () => [
+  { carriers: "own", trip: "one-way", season: null, zones: { home: zoneOf(["US"]), europe: zoneOf(["GB", "ES"]) }, rows: [zoneRow("home", "europe")] },
+  { carriers: "partners", trip: "one-way", season: null, zones: { americas: zoneOf(["US"]), london: zoneOf([], ["LHR"]) }, rows: [zoneRow("americas", "london")] },
+];
+
+test("two tables whose own zone maps both list LHR validate", () => {
+  assert.equal(messagesFor(withChart(awardChartState({ tables: twoZoneMaps() }))), "");
+  assert.equal(messagesFor(withChart(awardChartState({ zones: null, tables: twoZoneMaps() }))), "");
+});
+
+test("a table zone map listing LHR in two of its zones fails, naming the table", () => {
+  const tables = twoZoneMaps();
+  (tables[0].zones as any).london = zoneOf([], ["LHR"]);
+  assert.match(messagesFor(withChart(awardChartState({ tables }))), /tables\[0\] zones "europe" and "london" both contain LHR/);
+});
+
+test("tables sharing one zone map report its overlap once", () => {
+  const tables = twoZoneMaps();
+  (tables[0].zones as any).london = zoneOf([], ["LHR"]);
+  tables[1] = { ...structuredClone(tables[0]), carriers: "partners" };
+  const messages = messagesFor(withChart(awardChartState({ tables })));
+  assert.match(messages, /tables\[0\], tables\[1\] zones "europe" and "london" both contain LHR/);
+  assert.equal(messages.split("\n").filter((m) => m.includes("both contain")).length, 1);
+});
+
+test("a row in a table with its own zones must name one of them, not a chart zone", () => {
+  const tables = twoZoneMaps();
+  tables[1].rows.push(zoneRow("home", "asia"));
+  const messages = messagesFor(withChart(awardChartState({ tables })));
+  assert.match(messages, /tables\[1\]\.rows\[1\] names zone "home", which is not in the table's zones/);
+  assert.match(messages, /tables\[1\]\.rows\[1\] names zone "asia", which is not in the table's zones/);
+});
+
+test("a table with its own zones may not mix distance-only and zone rows", () => {
+  const tables = twoZoneMaps();
+  (tables[1].rows as any[]).push(distanceOnlyTable().rows[0]);
+  assert.match(messagesFor(withChart(awardChartState({ zones: null, tables }))), /tables\[1\] mixes zone rows and distance-only rows; split them/);
+});
+
+test("a distance-only table clashes with a zone table that uses its own zones, even on a chart without zones", () => {
+  const tables = [twoZoneMaps()[1], { ...distanceOnlyTable(), carriers: "partners" }];
+  assert.match(messagesFor(withChart(awardChartState({ zones: null, tables }))), /tables\[0\] and tables\[1\] price the same carriers by zone and by distance; keep one/);
+});
+
+const NORTH_AMERICA = { countries: ["CA", "US"], regions: [], airports: [] };
+
+test("a limited table beside a general one for the same carriers, trip and season is valid", () => {
+  const tables = chartRows();
+  tables.push({ ...structuredClone(tables[0]), within: NORTH_AMERICA, rows: [tables[0].rows[2]] });
+  tables.push({ ...structuredClone(tables[0]), within: "home", rows: [tables[0].rows[2]] });
+  assert.equal(messagesFor(withChart(awardChartState({ tables }))), "");
+});
+
+test("two tables limited to the same area with the same carriers, trip and season fail", () => {
+  const tables = chartRows();
+  tables.push({ ...structuredClone(tables[0]), within: NORTH_AMERICA, rows: [tables[0].rows[2]] });
+  tables.push({ ...structuredClone(tables[0]), within: { airports: [], regions: [], countries: ["CA", "US"] }, rows: [tables[0].rows[3]] });
+  assert.match(messagesFor(withChart(awardChartState({ tables }))), /tables\[2\] and tables\[3\] have the same carriers, trip and season; merge them/);
+});
+
+test("tables with the same carriers, trip and season on different zone maps say so", () => {
+  const tables = twoZoneMaps();
+  tables[1].carriers = "own";
+  const messages = messagesFor(withChart(awardChartState({ tables })));
+  assert.match(messages, /tables\[0\] and tables\[1\] use different zone maps; one carrier set can use one zone map per trip and season/);
+  assert.doesNotMatch(messages, /merge them/);
+});
+
+test("a table limited to a zone must name a zone of its own zone set", () => {
+  const tables = twoZoneMaps();
+  (tables[1] as any).within = "home";
+  assert.match(messagesFor(withChart(awardChartState({ tables }))), /tables\[1\] is limited to zone "home", which is not in the table's zones/);
+  (tables[1] as any).within = "americas";
+  assert.equal(messagesFor(withChart(awardChartState({ tables }))), "");
+  const chartTables = chartRows();
+  chartTables[0].within = "europe";
+  assert.match(messagesFor(withChart(awardChartState({ tables: chartTables }))), /tables\[0\] is limited to zone "europe", which is not in zones/);
+  const noZones = [{ ...distanceOnlyTable(), within: "home" }];
+  assert.match(messagesFor(withChart(awardChartState({ zones: null, tables: noZones }))), /tables\[0\] is limited to zone "home" but the chart has no zones/);
+});
+
+test("a limited distance table clashes only with a zone table limited to the same area", () => {
+  const clash = /price the same carriers by zone and by distance; keep one/;
+  const tables = chartRows();
+  tables.push({ ...distanceOnlyTable(), carriers: "partners", within: NORTH_AMERICA });
+  assert.doesNotMatch(messagesFor(withChart(awardChartState({ tables }))), clash);
+  const same = chartRows();
+  same[0].within = NORTH_AMERICA;
+  same.push({ ...distanceOnlyTable(), carriers: "partners", within: { ...NORTH_AMERICA } });
+  assert.match(messagesFor(withChart(awardChartState({ tables: same }))), clash);
+});
+
+test("a table limited to a zone with no members fails", () => {
+  const tables = twoZoneMaps();
+  (tables[1].zones as any).americas = zoneOf([]);
+  (tables[1] as any).within = "americas";
+  assert.match(messagesFor(withChart(awardChartState({ tables }))), /tables\[1\] is limited to zone "americas", which has no members/);
+});
+
+test("areas listing the same codes in another order are the same area", () => {
+  const clash = /price the same carriers by zone and by distance; keep one/;
+  const tables = chartRows();
+  tables[0].within = { countries: ["US", "CA"], regions: [], airports: [] };
+  tables.push({ ...distanceOnlyTable(), carriers: "partners", within: NORTH_AMERICA });
+  assert.match(messagesFor(withChart(awardChartState({ tables }))), clash);
+  const twice = chartRows();
+  twice.push({ ...structuredClone(twice[0]), within: { countries: ["US", "CA"], regions: [], airports: [] }, rows: [twice[0].rows[2]] });
+  twice.push({ ...structuredClone(twice[0]), within: NORTH_AMERICA, rows: [twice[0].rows[3]] });
+  assert.match(messagesFor(withChart(awardChartState({ tables: twice }))), /tables\[2\] and tables\[3\] have the same carriers, trip and season; merge them/);
 });
