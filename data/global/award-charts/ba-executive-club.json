@@ -129,6 +129,67 @@
           "trip": "one-way"
         },
         {
+          "carriers": "partners",
+          "rows": [
+            {
+              "distance": {
+                "max": 1151,
+                "min": 1
+              },
+              "from": null,
+              "prices": {
+                "business": 18500,
+                "economy": 10000,
+                "first": null,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": null
+            },
+            {
+              "distance": {
+                "max": 2001,
+                "min": 1151
+              },
+              "from": null,
+              "prices": {
+                "business": 24500,
+                "economy": 12500,
+                "first": null,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": null
+            },
+            {
+              "distance": {
+                "max": 3001,
+                "min": 2001
+              },
+              "from": null,
+              "prices": {
+                "business": 43000,
+                "economy": 14500,
+                "first": null,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": null
+            }
+          ],
+          "season": null,
+          "trip": "one-way",
+          "within": {
+            "airports": [],
+            "countries": [
+              "CA",
+              "MX",
+              "US"
+            ],
+            "regions": []
+          }
+        },
+        {
           "carriers": {
             "carriers": [
               "global/carriers/aa",
