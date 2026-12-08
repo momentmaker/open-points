@@ -1652,7 +1652,6 @@
             "NI",
             "PA",
             "PE",
-            "PR",
             "PY",
             "SR",
             "SV",
@@ -1660,8 +1659,7 @@
             "TC",
             "TT",
             "UY",
-            "VE",
-            "VI"
+            "VE"
           ],
           "regions": [],
           "regions_exclude": []
