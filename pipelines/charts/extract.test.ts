@@ -1112,3 +1112,18 @@ test("the prompt pins the round 3 extraction rules from the diagnosis", () => {
     "Keep charts with different zone maps (for example short-haul and long-haul) as separate tables.",
   ]) assert.ok(AWARD_SYSTEM_PROMPT.includes(sentence), sentence);
 });
+
+test("a flat any-to-any row with no band in a limited table prices every trip inside the area", () => {
+  const x = sameCountry();
+  x.tables[1].rows = [{ ...x.tables[1].rows[0], distance_min: null, distance_max: null }];
+  const { state } = toAwardState(x, "global/programs/xa-miles", KNOWN);
+  assert.deepEqual(state.tables?.[1].rows[0].distance, { min: 0, max: null });
+  assert.equal(writtenIssues(state), "");
+});
+
+test("an any-to-any row with no band in a general table is left without a band", () => {
+  const x = sameCountry();
+  x.tables[0].rows = [{ ...x.tables[0].rows[0], from: null, to: null, distance_min: null, distance_max: null }];
+  const { state } = toAwardState(x, "global/programs/xa-miles", KNOWN);
+  assert.equal(state.tables?.[0].rows[0].distance, null);
+});
