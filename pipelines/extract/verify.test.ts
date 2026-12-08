@@ -124,11 +124,11 @@ test("a number far from the quote still doesn't count", () => {
 test("an offer's points can't be backed by a dollar amount", () => {
   const page = "Earn $750 bonus cash back after you spend $6,000 on purchases in the first 3 months";
   const extraction = sampleExtraction();
-  extraction.public_offer = { value: { points: 750, spend_minor: 600000, currency: "USD", months: 3 }, quote: "Earn $750 bonus cash back" };
+  extraction.public_offer = { value: { points: 750, spend_minor: 600000, currency: "USD", months: 3 }, quote: "Earn $750 bonus cash back after you spend $6,000" };
   assert.equal(verifyQuotes(extraction, page).extracted.public_offer.value, null);
 });
 
-const AMEX_PAGE = "AS HIGH AS 85,000 Bonus Miles after you spend $6,000 in purchases in your first 6 months\n3X MILES At Delta\nTerms apply to every card in the Delta SkyMiles family, including the personal and business versions offered by the issuer.\nEarn miles at Delta";
+const AMEX_PAGE = "AS HIGH AS 85,000 Bonus Miles after you spend $6,000 in purchases in your first 6 months\n3X MILES At Delta & Hotels\nEarn miles at Delta";
 const ceilingOffer = (quote: string) => ({ value: { points: 85000, spend_minor: 600000, currency: "USD", months: 6, up_to: true }, quote });
 
 test("an offer quote without the spend amount is dropped", () => {
@@ -152,10 +152,17 @@ test("an offer's spend can't be backed by a number on the next line", () => {
   assert.equal(verifyQuotes(extraction, page).extracted.public_offer.value, null);
 });
 
-test("an earn rate whose quote doesn't state the rate is dropped", () => {
+test("a rate whose heading sits directly above the quote is kept", () => {
   const extraction = sampleExtraction();
   extraction.earn = [{ ...extraction.earn[0], label: "3X at Delta", points: 3, quote: "Earn miles at Delta" }];
-  assert.deepEqual(verifyQuotes(extraction, AMEX_PAGE).extracted.earn, []);
+  assert.equal(verifyQuotes(extraction, AMEX_PAGE).extracted.earn.length, 1);
+});
+
+test("an earn rate whose quote has no rate within the lookback is dropped", () => {
+  const page = `${AMEX_PAGE}\n${"filler text about the card ".repeat(5)}\nEarn miles on hotels`;
+  const extraction = sampleExtraction();
+  extraction.earn = [{ ...extraction.earn[0], label: "3X on hotels", points: 3, quote: "Earn miles on hotels" }];
+  assert.deepEqual(verifyQuotes(extraction, page).extracted.earn, []);
 });
 
 test("an earn rate whose quote states the rate is kept", () => {

@@ -16,6 +16,7 @@ export interface Rejected {
 }
 
 const TRADEMARKS = /[®™℠]/g;
+// Amex prints a rate as a heading ("3X MILES At Delta") on the line above the description the model quotes.
 const CONTEXT_CHARS = 24;
 
 export function statesNumber(quote: string, value: number, notDollars = false): boolean {

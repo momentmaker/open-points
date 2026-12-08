@@ -20,7 +20,7 @@ interface Options {
   program: string;
 }
 
-type Offer = { tiers: { spend: { amount: number; currency: string }; months: number; rewards: { type: string; points: number; program: string }[] }[]; eligibility_text: null; via: null };
+type Offer = { tiers: { spend: { amount: number; currency: string }; months: number; up_to?: boolean; rewards: { type: string; points: number; program: string }[] }[]; eligibility_text: null; via: null };
 
 const DAY_MS = 86_400_000;
 
@@ -74,6 +74,7 @@ export function toStateValue(base: unknown, value: LeadValue, path: string, prog
         {
           spend: { amount: value.spend_minor ?? tier?.spend.amount ?? 0, currency: "USD" },
           months: value.months ?? tier?.months ?? 3,
+          ...(tier?.up_to ? { up_to: true } : {}),
           rewards: [{ type: "points", points: value.points, program }],
         },
       ],
