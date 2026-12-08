@@ -31,12 +31,13 @@ test("the award report names carriers priced dynamically under the pricing line,
 test("the report lists every finding a reviewer must check", () => {
   const md = awardMarkdown("XA Miles", pages, awardChartState() as never, {
     notices: [],
-    unfound: [{ where: "tables[0] home → asia", cabin: "business", price: 75000, page: 0 }],
+    unfound: [{ where: "tables[0] home → asia", cabin: "business", price: 75000, page: 0 }, { where: "tables[0] home → asia", cabin: "economy", price: 35000, page: 0, reason: "range-end" }],
     removed: [{ zone: "asia", country: "CN" }],
     dropped: ["surcharge for unknown carrier ZZ"],
     disagreements: [{ from: "home", to: "asia", cabin: "business", official: 75000, official_page: 0, other: 70000, other_page: 1 }],
   });
   assert.match(md, /75,000 \(business, tables\[0\] home → asia\) is not on page 0; left unknown/);
+  assert.match(md, /35,000 \(economy, tables\[0\] home → asia\) is printed on page 0 only as one end of a range; left unknown/);
   assert.match(md, /CN removed from zone asia/);
   assert.match(md, /surcharge for unknown carrier ZZ/);
   assert.match(md, /page 0 says 75,000; page 1 says 70,000/);
