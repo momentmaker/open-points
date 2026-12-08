@@ -715,7 +715,7 @@
               "from": "central-america",
               "prices": {
                 "business": null,
-                "economy": null,
+                "economy": 20000,
                 "first": null,
                 "premium": null
               },
