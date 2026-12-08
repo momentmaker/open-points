@@ -17,7 +17,7 @@ export interface EarnState {
 }
 
 export interface OfferState {
-  tiers: { spend: Money; months: number; rewards: { type: "points"; points: number; program: string }[] }[];
+  tiers: { spend: Money; months: number; up_to?: true; rewards: { type: "points"; points: number; program: string }[] }[];
   eligibility_text: null;
   via: null;
 }
@@ -94,6 +94,7 @@ export function toCardFacts(e: ExtractedCard, programId: string, marketCurrency 
           {
             spend: { amount: offer.spend_minor, currency: money(offer.currency) },
             months: offer.months,
+            ...(offer.up_to ? { up_to: true as const } : {}),
             rewards: [{ type: "points", points: offer.points, program: programId }],
           },
         ],

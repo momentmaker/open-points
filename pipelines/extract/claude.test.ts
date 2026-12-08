@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { Budget, BudgetExceededError } from "./budget.js";
-import { ClaudeExtractor, EXTRACTION_MODEL, type ExtractionContext, type ParseClient } from "./claude.js";
+import { ClaudeExtractor, EXTRACTION_MODEL, SYSTEM_PROMPT, type ExtractionContext, type ParseClient } from "./claude.js";
 import { sampleExtraction } from "./fixtures.js";
 import { MemoryExtractionStore } from "./store.js";
 
@@ -132,4 +132,8 @@ test("isStored tells whether a page would be served without an API call", async 
   await extractor.extract(PAGE, CTX);
   assert.equal(extractor.storeHits, 1);
   assert.equal(requests.length, 1);
+});
+
+test("the prompt tells the model to flag bonuses stated as a ceiling", () => {
+  assert.match(SYSTEM_PROMPT, /If the page states the bonus as a ceiling \('as high as', 'up to'\), set up_to true\./);
 });

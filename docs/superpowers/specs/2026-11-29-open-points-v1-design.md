@@ -219,6 +219,7 @@ Money is always `{ "amount": <integer minor units>, "currency": "<ISO 4217>" }`,
     - `{ "type": "points", "points": <int>, "program": <program id> }`
     - `{ "type": "statement-credit", "amount": <money> }`
     - `{ "type": "certificate", "label": <text> }`
+  - A tier may carry `up_to: true` when the issuer states the bonus as a ceiling ("as high as 85,000 points"): the amount is the most an applicant can get, and individual offers may be lower. Absent means false.
   - `eligibility_text`: the issuer's wording, or `null`
   - `via`: the point site's name for `point-site` offers, else `null`
 

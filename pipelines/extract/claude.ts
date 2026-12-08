@@ -35,7 +35,7 @@ cap is the most spend the rate applies to when the page states one: "on the firs
 min_transaction_minor is the smallest single purchase that earns the rate: "2X on each purchase of $5,000 or more" is 500000. Otherwise it is null.
 cap_group names a cap shared by several rates: when "the first $2,000,000 in combined purchases each calendar year" covers five rates, give all five the same short label such as "bonus-2x" and repeat the cap on each. Otherwise cap_group is null.
 Foreign transaction fee: "no foreign transaction fees" is 0; "3% of each transaction" is 300.
-public_offer is the welcome bonus shown to the general public on this page.
+public_offer is the welcome bonus shown to the general public on this page. If the page states the bonus as a ceiling ('as high as', 'up to'), set up_to true.
 If this is not a page about this card's terms (an error page, a sign-in page, a list of many cards), set is_card_page to false and every value to null.`;
 
 export function userMessage(pageText: string, ctx: ExtractionContext): string {

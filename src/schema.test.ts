@@ -292,3 +292,21 @@ test("hotel charts validate, with categories only when priced by chart", () => {
   assert.notDeepEqual(schemas.validateState("hotel-chart", hotelChartState({ pricing: "dynamic" })), []);
   assert.notDeepEqual(schemas.validateState("hotel-chart", hotelChartState({ categories: { "1": { standard: 0 } } })), []);
 });
+
+function cardWithTier(extra: Record<string, unknown>) {
+  const tier = { spend: { amount: 600000, currency: "USD" }, months: 6, rewards: [{ type: "points", points: 85000, program: "us/programs/amex-mr" }], ...extra };
+  return validator.validateState("card", cardState({ offers: { public: { tiers: [tier], eligibility_text: null, via: null } } }));
+}
+
+test("an offer tier may say its bonus is a ceiling", () => {
+  assert.deepEqual(cardWithTier({ up_to: true }), []);
+  assert.deepEqual(cardWithTier({ up_to: false }), []);
+});
+
+test("an offer tier without up_to is still valid", () => {
+  assert.deepEqual(cardWithTier({}), []);
+});
+
+test("an offer tier's up_to must be a boolean", () => {
+  assert.notDeepEqual(cardWithTier({ up_to: "yes" }), []);
+});

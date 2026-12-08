@@ -137,3 +137,13 @@ test("the same category with and without a minimum purchase are two rates", () =
   extraction.earn = [base, { ...base, points: 5, min_transaction_minor: 1000000 }];
   assert.deepEqual(Object.keys(toCardFacts(extraction, PROGRAM).earn ?? {}).sort(), ["dining", "dining-min-1000000"]);
 });
+
+test("an offer stated as a ceiling carries up_to", () => {
+  const extraction = sampleExtraction();
+  extraction.public_offer.value = { points: 85000, spend_minor: 600000, currency: "USD", months: 6, up_to: true };
+  assert.equal(toCardFacts(extraction, PROGRAM).offers?.public.tiers[0].up_to, true);
+});
+
+test("an offer not stated as a ceiling leaves up_to out", () => {
+  assert.equal("up_to" in (toCardFacts(sampleExtraction(), PROGRAM).offers?.public.tiers[0] ?? {}), false);
+});
