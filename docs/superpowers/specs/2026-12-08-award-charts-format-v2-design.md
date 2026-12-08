@@ -15,7 +15,7 @@ The bulk run charted 36 of 57 programs. The rest fail, or were held back, becaus
 | C. Distance rule that differs by table | Turkish (own flights per segment, partners per direction) | one chart-wide `distance_basis` |
 | D. Seasons given without a year | AAdvantage, BA, Iberia ("Jan 10 – Mar 14") | the season is dropped, so off-peak dates quote the regular price |
 | E. Distances in kilometers | Air China, Air New Zealand | stored as miles unless the model converts |
-| F. A table that applies only inside one area | BA (flights within North America under 1,151 miles), Thai (own flights from Bangkok) | not expressible; the general table quotes them |
+| F. A table that applies only inside one area | BA (flights within North America under 1,151 miles) | not expressible; the general table quotes them |
 
 ## 2. Changes
 
@@ -49,6 +49,7 @@ The bulk run charted 36 of 57 programs. The rest fail, or were held back, becaus
 - The award and hotel extraction prompts ask for notes in American English (the owner's standard for all open-points prose). Source quotes stay verbatim.
 
 ## 3. Not in this round
+- Tables for flights from one airport or country to anywhere (Thai's own flights from Bangkok): not expressible yet; such a chart collides with its general table and stops on validation, so it stays unpriced rather than mispriced.
 - Dynamic pricing, live availability, stopover maths: unchanged from round 1.
 - Unit conversion between programs (Airpoints Dollars to miles): consumers compare units themselves.
 
