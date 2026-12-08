@@ -50,7 +50,7 @@ test("buildChart refuses a chart whose tables have no rows", async () => {
   );
 });
 
-const awardRun = (output: unknown, over: { existing?: Timeline | null; skipped?: { url: string; reason: string }[]; pages?: typeof pages } = {}) =>
+const awardRun = (output: unknown, over: { existing?: Timeline | null; skipped?: { url: string; reason: string }[]; pages?: typeof pages; airports?: Parameters<typeof buildChart>[0]["airports"] } = {}) =>
   buildChart({ program: "global/programs/aeroplan", programName: "Aeroplan", kind: "award-chart", pages, ask: askReturning(output), knownCarriers: new Set(), existing: null, skipped: [], today: "2026-12-08", ...over });
 
 test("replacing a fixed chart with unknown pricing is the first thing to check", async () => {
@@ -659,6 +659,13 @@ test("an unknown code in an area stops the run, naming the program", async () =>
   const output = limitedToNorthAmerica(["US", "CA", "UK"]);
   const airports = new Map([["JFK", airport("JFK", "US", "US-NY", 40.6398, -73.7789)]]);
   await assert.rejects(buildChart({ program: "global/programs/aeroplan", programName: "Aeroplan", kind: "award-chart", pages, ask: askReturning(output), knownCarriers: new Set(), existing: null, skipped: [], today: "2026-12-08", airports }), {
-    message: "Aeroplan: the area of table partners one-way regular within zone north-america lists unknown code(s) CA, UK; fix the chart's area before it can be priced",
+    message: "Aeroplan: the area of table partners one-way regular within zone north-america lists unknown code(s) UK; fix the chart's area before it can be priced",
   });
+});
+
+test("a real country with no airport stays in an area; unnamed, it gets the check line and the run goes on", async () => {
+  const airports = new Map([["JFK", airport("JFK", "US", "US-NY", 40.6398, -73.7789)], ["YYZ", airport("YYZ", "CA", "CA-ON", 43.6777, -79.6248)]]);
+  const { timeline: written, markdown } = await awardRun(limitedToNorthAmerica(["US", "CA", "MC"]), { airports });
+  assert.deepEqual(zonesOf(written)["north-america"].countries, ["CA", "MC", "US"]);
+  assert.ok(markdown.includes("- Zone North America limits a table; no page names US, MC; trips there take that table's price\n"), markdown);
 });

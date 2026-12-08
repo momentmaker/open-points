@@ -413,9 +413,20 @@ function extractedAreaCodes(x: AwardExtraction, mapName: string | null, within: 
   return { countries: upperSorted(zone?.countries ?? []), airports: upperSorted(zone?.airports_include ?? []) };
 }
 
+const regionNames = new Intl.DisplayNames(["en"], { type: "region" });
+
+// Codes Intl names that are not ISO 3166-1 countries: exceptionally or transitionally reserved, or user-assigned.
+const NOT_ISO_COUNTRIES = new Set(["AC", "CP", "CQ", "DG", "EA", "EU", "EZ", "IC", "QO", "TA", "UN", "XA", "XB", "ZZ"]);
+
+// Intl names deprecated aliases too (UK, SU, YU), so a code must also be its own canonical form.
+function isIsoCountry(code: string): boolean {
+  if (!/^[A-Z]{2}$/.test(code) || NOT_ISO_COUNTRIES.has(code) || regionNames.of(code) === code) return false;
+  return Intl.getCanonicalLocales(`und-${code}`)[0] === `und-${code}`;
+}
+
 function unknownAreaCodes(codes: { countries: string[]; airports: string[] }, airports: Map<string, Airport>): string[] {
   const countries = new Set([...airports.values()].map((a) => a.country));
-  return [...codes.countries.filter((code) => !countries.has(code)), ...codes.airports.filter((code) => !airports.has(code))];
+  return [...codes.countries.filter((code) => !countries.has(code) && !isIsoCountry(code)), ...codes.airports.filter((code) => !airports.has(code))];
 }
 
 const isBlank = (value: string | null): boolean => value === null || value.trim() === "";

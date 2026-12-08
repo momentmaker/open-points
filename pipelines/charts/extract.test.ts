@@ -903,6 +903,19 @@ test("known codes in an area, and unknown codes in a zone no table is limited to
   assert.doesNotThrow(() => toAwardState(x, "global/programs/xa-miles", KNOWN, TEST_AIRPORT_MAP));
 });
 
+test("a real country with no airport in the data does not stop an area; a code that is not ISO 3166-1 does", () => {
+  const zoneWith = (countries: string[]) => {
+    const x = limited({ zone: "North America" });
+    x.zones[0] = { ...x.zones[0], countries };
+    return x;
+  };
+  assert.doesNotThrow(() => toAwardState(zoneWith(["US", "MC", "VA"]), "global/programs/xa-miles", KNOWN, TEST_AIRPORT_MAP));
+  assert.doesNotThrow(() => toAwardState(limited({ countries: ["US", "MC"] }), "global/programs/xa-miles", KNOWN, TEST_AIRPORT_MAP));
+  for (const code of ["UK", "EU", "SU", "ZZ"]) {
+    assert.throws(() => toAwardState(zoneWith(["US", code]), "global/programs/xa-miles", KNOWN, TEST_AIRPORT_MAP), { message: new RegExp(`lists unknown code\\(s\\) ${code};`) }, code);
+  }
+});
+
 test("a points unit that also names a currency or unit is unclear", () => {
   assert.equal(resolveUnit(extraction({ unit_kind: "points", unit_currency: "NZD" })), null);
   assert.equal(resolveUnit(extraction({ unit_kind: "points", unit_name: "Airpoints Dollars" })), null);
