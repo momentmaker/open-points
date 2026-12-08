@@ -1,0 +1,614 @@
+{
+  "$schema": "https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0/schema/v0/award-chart.schema.json",
+  "id": "global/award-charts/ba-executive-club",
+  "events": [],
+  "initial": {
+    "effective": "2025-12-15",
+    "sources": [
+      {
+        "accessed": "2026-12-08",
+        "archive_url": null,
+        "kind": "blog",
+        "quote": null,
+        "type": "secondary",
+        "url": "https://www.turningleftforless.com/british-airways-short-haul-award-chart/"
+      },
+      {
+        "accessed": "2026-12-08",
+        "archive_url": null,
+        "kind": "blog",
+        "quote": null,
+        "type": "secondary",
+        "url": "https://awardtravelfinder.com/award-charts/british-airways"
+      },
+      {
+        "accessed": "2026-12-08",
+        "archive_url": null,
+        "kind": "blog",
+        "quote": null,
+        "type": "secondary",
+        "url": "https://milelion.com/2025/12/16/details-british-airways-avios-award-devaluation/"
+      },
+      {
+        "accessed": "2026-12-08",
+        "archive_url": null,
+        "kind": "blog",
+        "quote": null,
+        "type": "secondary",
+        "url": "https://thepointsguy.com/news/british-airways-2025-avios-devaluation/"
+      }
+    ],
+    "state": {
+      "distance_basis": "segment",
+      "dynamic": null,
+      "dynamic_carriers": [],
+      "notes": {
+        "mixed_cabin": null,
+        "open_jaw": null,
+        "stopovers": null
+      },
+      "one_way": "allowed",
+      "pricing": "chart",
+      "program": "global/programs/ba-executive-club",
+      "seasons": null,
+      "surcharges": {
+        "by_carrier": {
+          "global/carriers/ba": {
+            "level": "high",
+            "typical_usd": null
+          }
+        },
+        "default": null
+      },
+      "tables": [
+        {
+          "carriers": "partners",
+          "rows": [
+            {
+              "distance": {
+                "max": 651,
+                "min": 1
+              },
+              "from": null,
+              "prices": {
+                "business": 14000,
+                "economy": 6500,
+                "first": null,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": null
+            },
+            {
+              "distance": {
+                "max": 1151,
+                "min": 651
+              },
+              "from": null,
+              "prices": {
+                "business": 18500,
+                "economy": 10000,
+                "first": null,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": null
+            },
+            {
+              "distance": {
+                "max": 2001,
+                "min": 1151
+              },
+              "from": null,
+              "prices": {
+                "business": 24500,
+                "economy": 12500,
+                "first": null,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": null
+            },
+            {
+              "distance": {
+                "max": 3001,
+                "min": 2001
+              },
+              "from": null,
+              "prices": {
+                "business": 43000,
+                "economy": 14500,
+                "first": null,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": null
+            }
+          ],
+          "season": null,
+          "trip": "one-way"
+        },
+        {
+          "carriers": {
+            "carriers": [
+              "global/carriers/aa",
+              "global/carriers/as"
+            ]
+          },
+          "rows": [
+            {
+              "distance": {
+                "max": 651,
+                "min": 0
+              },
+              "from": null,
+              "prices": {
+                "business": null,
+                "economy": 13500,
+                "first": null,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": null
+            },
+            {
+              "distance": {
+                "max": 1151,
+                "min": 651
+              },
+              "from": null,
+              "prices": {
+                "business": null,
+                "economy": 18000,
+                "first": null,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": null
+            }
+          ],
+          "season": null,
+          "trip": "one-way",
+          "within": {
+            "airports": [],
+            "countries": [
+              "US"
+            ],
+            "regions": []
+          }
+        },
+        {
+          "carriers": {
+            "carriers": [
+              "global/carriers/cx"
+            ]
+          },
+          "rows": [
+            {
+              "distance": {
+                "max": 651,
+                "min": 1
+              },
+              "from": null,
+              "prices": {
+                "business": 23000,
+                "economy": 11000,
+                "first": null,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": null
+            },
+            {
+              "distance": {
+                "max": 1151,
+                "min": 651
+              },
+              "from": null,
+              "prices": {
+                "business": 33000,
+                "economy": 13500,
+                "first": null,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": null
+            },
+            {
+              "distance": {
+                "max": 2001,
+                "min": 1151
+              },
+              "from": null,
+              "prices": {
+                "business": 36000,
+                "economy": 16000,
+                "first": null,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": null
+            },
+            {
+              "distance": {
+                "max": 3001,
+                "min": 2001
+              },
+              "from": null,
+              "prices": {
+                "business": 51500,
+                "economy": 17500,
+                "first": null,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": null
+            }
+          ],
+          "season": null,
+          "trip": "one-way"
+        },
+        {
+          "carriers": {
+            "carriers": [
+              "global/carriers/jl"
+            ]
+          },
+          "rows": [
+            {
+              "distance": {
+                "max": 651,
+                "min": 1
+              },
+              "from": null,
+              "prices": {
+                "business": 19500,
+                "economy": 12000,
+                "first": null,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": null
+            },
+            {
+              "distance": {
+                "max": 1151,
+                "min": 651
+              },
+              "from": null,
+              "prices": {
+                "business": 29500,
+                "economy": 12500,
+                "first": null,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": null
+            },
+            {
+              "distance": {
+                "max": 2001,
+                "min": 1151
+              },
+              "from": null,
+              "prices": {
+                "business": 34500,
+                "economy": 16000,
+                "first": null,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": null
+            },
+            {
+              "distance": {
+                "max": 3001,
+                "min": 2001
+              },
+              "from": null,
+              "prices": {
+                "business": 51500,
+                "economy": 17500,
+                "first": null,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": null
+            }
+          ],
+          "season": null,
+          "trip": "one-way"
+        }
+      ],
+      "unit": {
+        "kind": "points"
+      },
+      "zones": {
+        "lh-27500": {
+          "airports_exclude": [],
+          "airports_include": [
+            "ACC",
+            "LOS"
+          ],
+          "countries": [],
+          "regions": [],
+          "regions_exclude": []
+        },
+        "lh-27500-first": {
+          "airports_exclude": [],
+          "airports_include": [
+            "AUH",
+            "BAH",
+            "BOS",
+            "DOH",
+            "DXB",
+            "IAD",
+            "JFK",
+            "ORD",
+            "YYZ"
+          ],
+          "countries": [],
+          "regions": [],
+          "regions_exclude": []
+        },
+        "lh-33000": {
+          "airports_exclude": [],
+          "airports_include": [
+            "ANU",
+            "BGI",
+            "CPT",
+            "CUN",
+            "DEL",
+            "MEX",
+            "NBO"
+          ],
+          "countries": [],
+          "regions": [],
+          "regions_exclude": []
+        },
+        "lh-33000-first": {
+          "airports_exclude": [],
+          "airports_include": [
+            "ATL",
+            "BOM",
+            "JNB",
+            "LAX",
+            "MIA",
+            "MLE",
+            "SFO"
+          ],
+          "countries": [],
+          "regions": [],
+          "regions_exclude": []
+        },
+        "lh-38500": {
+          "airports_exclude": [],
+          "airports_include": [
+            "BKK",
+            "GRU",
+            "HKG",
+            "MRU"
+          ],
+          "countries": [],
+          "regions": [],
+          "regions_exclude": []
+        },
+        "lh-38500-first": {
+          "airports_exclude": [],
+          "airports_include": [
+            "HND",
+            "PVG"
+          ],
+          "countries": [],
+          "regions": [],
+          "regions_exclude": []
+        },
+        "lh-44000": {
+          "airports_exclude": [],
+          "airports_include": [
+            "EZE"
+          ],
+          "countries": [],
+          "regions": [],
+          "regions_exclude": []
+        },
+        "lh-44000-first": {
+          "airports_exclude": [],
+          "airports_include": [
+            "KUL",
+            "SIN"
+          ],
+          "countries": [],
+          "regions": [],
+          "regions_exclude": []
+        },
+        "lh-abuja": {
+          "airports_exclude": [],
+          "airports_include": [
+            "ABV"
+          ],
+          "countries": [],
+          "regions": [],
+          "regions_exclude": []
+        },
+        "lh-sydney": {
+          "airports_exclude": [],
+          "airports_include": [
+            "SYD"
+          ],
+          "countries": [],
+          "regions": [],
+          "regions_exclude": []
+        },
+        "london": {
+          "airports_exclude": [],
+          "airports_include": [
+            "LCY",
+            "LGW",
+            "LHR",
+            "LTN",
+            "SEN",
+            "STN"
+          ],
+          "countries": [],
+          "regions": [],
+          "regions_exclude": []
+        },
+        "sh-10000": {
+          "airports_exclude": [],
+          "airports_include": [
+            "ABZ",
+            "AMS",
+            "BER",
+            "BHD",
+            "BLL",
+            "BOD",
+            "BRU",
+            "BSL",
+            "CDG",
+            "CGN",
+            "CMF",
+            "CPH",
+            "DUB",
+            "DUS",
+            "EAS",
+            "EDI",
+            "EGC",
+            "FRA",
+            "GCI",
+            "GLA",
+            "GNB",
+            "GOT",
+            "GVA",
+            "HAJ",
+            "HAM",
+            "INN",
+            "INV",
+            "JER",
+            "LIN",
+            "LUX",
+            "LYS",
+            "MAN",
+            "MPL",
+            "MRS",
+            "MUC",
+            "MXP",
+            "NCE",
+            "NCL",
+            "NUE",
+            "PRG",
+            "RTM",
+            "SZG",
+            "TLN",
+            "TLS",
+            "TRN",
+            "ZRH"
+          ],
+          "countries": [],
+          "regions": [],
+          "regions_exclude": []
+        },
+        "sh-13000": {
+          "airports_exclude": [],
+          "airports_include": [
+            "AGP",
+            "ALC",
+            "ALG",
+            "ARN",
+            "BCN",
+            "BDS",
+            "BIA",
+            "BLQ",
+            "BRI",
+            "BUD",
+            "CAG",
+            "DBV",
+            "FAO",
+            "FCO",
+            "FLR",
+            "FSC",
+            "GIB",
+            "GRZ",
+            "IBZ",
+            "KRK",
+            "LIS",
+            "LJU",
+            "MAD",
+            "MAH",
+            "NAP",
+            "OLB",
+            "OPO",
+            "OSL",
+            "PEG",
+            "PMI",
+            "PMO",
+            "PSA",
+            "RMI",
+            "SPU",
+            "SVQ",
+            "TIV",
+            "VCE",
+            "VIE",
+            "VLC",
+            "VRN",
+            "WAW"
+          ],
+          "countries": [],
+          "regions": [],
+          "regions_exclude": []
+        },
+        "sh-15000": {
+          "airports_exclude": [],
+          "airports_include": [
+            "ACE",
+            "AGA",
+            "AMM",
+            "ATH",
+            "AYT",
+            "BJV",
+            "CAI",
+            "CFU",
+            "CHQ",
+            "CTA",
+            "DLM",
+            "EFL",
+            "FNC",
+            "FUE",
+            "HER",
+            "IST",
+            "IVL",
+            "JMK",
+            "JSI",
+            "JTR",
+            "KEF",
+            "KGS",
+            "KLX",
+            "LCA",
+            "LPA",
+            "MLA",
+            "OTP",
+            "PDL",
+            "PFO",
+            "PVK",
+            "RAK",
+            "RBA",
+            "RHO",
+            "RVN",
+            "SKG",
+            "SOF",
+            "SSH",
+            "TBS",
+            "TFS",
+            "TIA",
+            "TLV",
+            "TOS",
+            "ZTH"
+          ],
+          "countries": [],
+          "regions": [],
+          "regions_exclude": []
+        }
+      }
+    }
+  }
+}
