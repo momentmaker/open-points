@@ -147,7 +147,7 @@ export function slugify(text: string): string {
   return text.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
 }
 
-const upperSorted = (codes: string[]): string[] => [...new Set(codes.map((c) => c.trim().toUpperCase()))].sort();
+export const upperSorted = (codes: string[]): string[] => [...new Set(codes.map((c) => c.trim().toUpperCase()))].sort();
 const carrierId = (code: string): string => `global/carriers/${code.trim().toLowerCase()}`;
 
 export function chartMessage(programName: string, today: string, pages: ReadPage[]): string {
@@ -390,7 +390,7 @@ function buildZoneMaps(x: AwardExtraction, chartZones: ZoneSetLists | null, airp
   return maps;
 }
 
-function extractedAreaLabel(within: NonNullable<AwardExtraction["tables"][number]["within"]>): string {
+export function extractedAreaLabel(within: NonNullable<AwardExtraction["tables"][number]["within"]>): string {
   const zone = within.zone?.trim() ? [`zone ${within.zone.trim()}`] : [];
   return [...zone, ...upperSorted(within.countries), ...upperSorted(within.regions), ...upperSorted(within.airports)].join(", ") || "an empty area";
 }
@@ -405,6 +405,15 @@ function tableArea(extracted: AwardExtraction["tables"][number]["within"], zones
   return zones !== null && Object.hasOwn(zones, zone) ? { area: zone } : { problem: `it is limited to zone "${extracted.zone}", which its zones lack` };
 }
 
+function unknownAreaCodes(table: Table, airports: Map<string, Airport>): string[] {
+  if (table.within === undefined || typeof table.within === "string") return [];
+  const countries = new Set([...airports.values()].map((a) => a.country));
+  const unknown = [...table.within.countries.filter((code) => !countries.has(code)), ...table.within.airports.filter((code) => !airports.has(code))];
+  return unknown.map((code) => `${code} in the area of table ${tableLabel(table)} is unknown`);
+}
+
+const isBlank = (value: string | null): boolean => value === null || value.trim() === "";
+
 export function resolveUnit(x: AwardExtraction): PriceUnit | null {
   if (x.unit_kind === "currency") {
     const currency = x.unit_currency?.trim().toUpperCase() ?? "";
@@ -414,10 +423,10 @@ export function resolveUnit(x: AwardExtraction): PriceUnit | null {
     const name = x.unit_name?.trim() ?? "";
     return name === "" ? null : { kind: "named", name };
   }
-  return { kind: "points" };
+  return isBlank(x.unit_currency) && isBlank(x.unit_name) ? { kind: "points" } : null;
 }
 
-export const describeUnit = (x: AwardExtraction): string => `${x.unit_kind}, ${x.unit_kind === "currency" ? x.unit_currency : x.unit_kind === "named" ? x.unit_name : "points"}`;
+export const describeUnit = (x: AwardExtraction): string => `${x.unit_kind}, ${x.unit_kind === "currency" ? x.unit_currency : x.unit_kind === "named" ? x.unit_name : `currency ${x.unit_currency}, name ${x.unit_name}`}`;
 
 export function toAwardState(x: AwardExtraction, program: string, knownCarriers: Set<string>, airports?: Map<string, Airport>, unfound: UnfoundPrice[] = []): { state: AwardChartState; dropped: string[]; carved: string[] } {
   const unit = resolveUnit(x);
@@ -487,7 +496,7 @@ export function toAwardState(x: AwardExtraction, program: string, knownCarriers:
       }
       carriers = { carriers: ids };
     }
-    tables.push({
+    const table: Table = {
       carriers,
       trip: t.trip,
       season,
@@ -506,7 +515,9 @@ export function toAwardState(x: AwardExtraction, program: string, knownCarriers:
         if (nulled.length > 0) checkedNulls.set(row, new Set(nulled));
         return row;
       }),
-    });
+    };
+    if (airports && airports.size > 0) dropped.push(...unknownAreaCodes(table, airports));
+    tables.push(table);
   }
 
   // A dropped limited table would leave the trips inside its area to the general table: a wrong price.

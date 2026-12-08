@@ -18,6 +18,7 @@ interface ChartTable {
   carriers: unknown;
   trip: string;
   season: string | null;
+  distance_basis?: string;
   zones?: Record<string, Zone>;
   within?: unknown;
   rows: ChartRow[];
@@ -25,6 +26,7 @@ interface ChartTable {
 interface ChartState {
   program: string;
   zones?: Record<string, Zone> | null;
+  distance_basis?: string | null;
   tables?: ChartTable[] | null;
   seasons?: Record<string, { start: string; end: string; recurring?: true }[]> | null;
 }
@@ -90,7 +92,7 @@ function checkTables(state: ChartState, operator: string | undefined, report: (m
   const firstWithKey = new Map<string, number>();
   const tables = state.tables ?? [];
   tables.forEach((table, t) => {
-    const key = canonicalJson([table.carriers, table.trip, table.season, areaKey(table.within)]);
+    const key = canonicalJson([table.carriers, table.trip, table.season, table.distance_basis ?? state.distance_basis ?? null, areaKey(table.within)]);
     const first = firstWithKey.get(key);
     if (first === undefined) firstWithKey.set(key, t);
     else if (canonicalJson(tables[first].zones) !== canonicalJson(table.zones)) report(`tables[${first}] and tables[${t}] use different zone maps; one carrier set can use one zone map per trip and season`);

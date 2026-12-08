@@ -635,3 +635,22 @@ test("a zone with no members counts the tables limited to it, and the written ch
   assert.match(markdown, /- Zone london in the zone map of .* has no members; 2 rows naming it and 1 table limited to it can never match\n/);
   assert.match(issuesOf(written), /tables\[2\] is limited to zone "london", which has no members/);
 });
+
+const limitedToNorthAmerica = (countries: string[]) => {
+  const x = extraction({ zones: [zone("North America", countries), zone("Asia 1", ["JP"])] });
+  x.tables.push({ ...x.tables[0], within: { zone: "North America", countries: [], regions: [], airports: [] }, rows: [{ ...x.tables[0].rows[0], to: "North America" }] });
+  return x;
+};
+const KEPT_US = "- Zone North America limits a table; no page names US; trips there take that table's price\n";
+
+test("a country no page names stays in a zone that limits a table, listed to check", async () => {
+  const { timeline: written, markdown } = await awardRun(limitedToNorthAmerica(["US", "CA"]));
+  assert.deepEqual(zonesOf(written)["north-america"].countries, ["CA", "US"]);
+  assert.ok(markdown.includes(KEPT_US), markdown);
+});
+
+test("a country run 2 adds to a zone that limits a table is kept and listed to check", async () => {
+  const { timeline: written, markdown } = await twoRuns(limitedToNorthAmerica(["CA"]), limitedToNorthAmerica(["US", "CA"]));
+  assert.deepEqual(zonesOf(written)["north-america"].countries, ["CA", "US"]);
+  assert.ok(markdown.includes(KEPT_US), markdown);
+});

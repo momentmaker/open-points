@@ -137,7 +137,8 @@ export async function buildChart(input: {
       const zoned2 = checkZones(priced2.extraction, texts);
       const { aligned, notices: alignNotices } = alignZones(firstZoned.extraction, zoned2.extraction);
       const union = unionZones(firstZoned.extraction, aligned, new Set(Object.keys(input.curatedZones ?? {})));
-      zoned = { ...firstZoned, extraction: union.extraction };
+      const rechecked = checkZones(union.extraction, texts);
+      zoned = { ...rechecked, removed: [...firstZoned.removed, ...rechecked.removed] };
       const state2 = convert(aligned, priced2.unfound).state;
       runNotices = [...alignNotices, ...union.notices, ...compareAwardRuns(convert(firstZoned.extraction, priced.unfound).state, state2)];
       dynamicFromRun2 = state2.dynamic_carriers;
@@ -145,7 +146,7 @@ export async function buildChart(input: {
     const converted = convert(zoned.extraction, priced.unfound);
     const onlyRun2 = dynamicFromRun2.filter((id) => !converted.state.dynamic_carriers.includes(id));
     converted.state = { ...converted.state, dynamic_carriers: [...new Set([...converted.state.dynamic_carriers, ...dynamicFromRun2])].sort() };
-    runNotices = [...converted.carved, ...runNotices, ...onlyRun2.map((id) => `Run 2 also marks ${id} as priced dynamically; treated as dynamic`)];
+    runNotices = [...converted.carved, ...zoned.notices, ...runNotices, ...onlyRun2.map((id) => `Run 2 also marks ${id} as priced dynamically; treated as dynamic`)];
     const { dropped } = converted;
     const curated = applyCuratedZones(converted.state, input.curatedZones ?? {}, input.airports);
     const state = curated.state;

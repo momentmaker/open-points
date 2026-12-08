@@ -481,3 +481,25 @@ test("inside the area, seasons are picked among the limited tables only", () => 
   assert.equal(points(awardPrice(dataset, trip("JFK", "LHR", { date: "2027-03-20" }), { asOf: "2026-12-07" })), 50000);
   assert.equal(points(awardPrice(dataset, trip("JFK", "ORD"), { asOf: "2026-12-07" })), 9000);
 });
+
+test("a trip partly inside the area of a per-flight limited table is unknown, not the general price", () => {
+  const quote = awardPrice(avios(partnerTables()), trip("YYZ", "LHR", { via: ["ORD"] }), { asOf: "2026-12-07" });
+  assert.equal(quote.status, "unknown");
+  assert.match(quote.status === "unknown" ? quote.detail : "", /part of this trip is inside CA, US, whose table this chart prices per flight; price it leg by leg/);
+});
+
+test("a trip partly inside a per-flight limited zone names the zone", () => {
+  const zone = (countries: string[]) => ({ countries, regions: [], regions_exclude: [], airports_include: [], airports_exclude: [] });
+  const dataset = avios([
+    { carriers: "partners", trip: "one-way", season: null, rows: generalBands() },
+    { carriers: "partners", trip: "one-way", season: null, zones: { "north-america": zone(["US", "CA"]) }, within: "north-america", rows: shortHaulBands() },
+  ]);
+  const quote = awardPrice(dataset, trip("YYZ", "LHR", { via: ["ORD"] }), { asOf: "2026-12-07" });
+  assert.match(quote.status === "unknown" ? quote.detail : "", /part of this trip is inside north-america/);
+});
+
+test("a trip partly inside the area of a whole-trip limited table takes the general price", () => {
+  const tables = partnerTables().map((t) => ({ ...t, distance_basis: "trip" }));
+  const quote = awardPrice(avios(tables), trip("YYZ", "LHR", { via: ["ORD"] }), { asOf: "2026-12-07" });
+  assert.equal(quote.status, "priced");
+});

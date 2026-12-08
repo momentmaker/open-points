@@ -171,13 +171,29 @@ const inArea = (airport: Airport, area: Area): boolean => area.airports.includes
 
 // A within table applies only when every airport of the itinerary is inside its area.
 // null means the table names a zone its zone set lacks, so whether it applies is unknown.
-function withinHolds(state: AwardChartState, table: Table, stops: Airport[]): boolean | null {
+function areaTest(state: AwardChartState, table: Table): ((airport: Airport) => boolean) | null {
   const within = table.within;
-  if (within === undefined) return true;
-  if (typeof within !== "string") return stops.every((a) => inArea(a, within));
+  if (within === undefined) return () => true;
+  if (typeof within !== "string") return (a) => inArea(a, within);
   const zones = table.zones ?? state.zones;
-  return zones && Object.hasOwn(zones, within) ? stops.every((a) => inZone(a, zones[within])) : null;
+  return zones && Object.hasOwn(zones, within) ? (a) => inZone(a, zones[within]) : null;
 }
+
+const withinHolds = (state: AwardChartState, table: Table, stops: Airport[]): boolean | null => {
+  const inside = areaTest(state, table);
+  return inside === null ? null : stops.every(inside);
+};
+
+// A per-flight limited table that holds for some legs but not the whole trip would price those legs
+// itself, so pricing the whole trip from the general table would be wrong.
+function partlyInside(state: AwardChartState, table: Table, stops: Airport[]): boolean {
+  const inside = areaTest(state, table);
+  if (inside === null || table.within === undefined || (table.distance_basis ?? state.distance_basis) !== "segment") return false;
+  const legInside = stops.slice(1).some((to, i) => inside(stops[i]) && inside(to));
+  return legInside && !stops.every(inside);
+}
+
+const areaName = (within: string | Area): string => (typeof within === "string" ? within : [...within.countries, ...within.regions, ...within.airports].join(", "));
 
 // Precedence: a listed carrier table limited to the trip's area, then a listed table, then a general
 // table limited to the area, then a general table. A listed table and a general limited table both
@@ -187,6 +203,8 @@ function matchingTables(state: AwardChartState, carrier: string, own: boolean, s
   const candidates = (state.tables ?? []).filter((t) => isListed(t) || t.carriers === "all" || t.carriers === (own ? "own" : "partners"));
   const unresolved = candidates.find((t) => withinHolds(state, t, stops) === null);
   if (unresolved) return `a table is limited to zone "${unresolved.within}", which its zones lack`;
+  const partly = candidates.find((t) => partlyInside(state, t, stops));
+  if (partly?.within !== undefined) return `part of this trip is inside ${areaName(partly.within)}, whose table this chart prices per flight; price it leg by leg`;
   const applying = candidates.filter((t) => withinHolds(state, t, stops));
   const tier = (listed: boolean, limited: boolean) => applying.filter((t) => isListed(t) === listed && (t.within !== undefined) === limited);
   const [listedLimited, listed, generalLimited, general] = [tier(true, true), tier(true, false), tier(false, true), tier(false, false)];

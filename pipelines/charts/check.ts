@@ -1,7 +1,7 @@
 import { CABINS } from "../../src/awards.js";
 import type { Source } from "../../src/replay.js";
 import { compactForMatch } from "../text/text.js";
-import { extractedZoneSets, inZoneMap, type AwardExtraction, type HotelExtraction, type ReadPage } from "./extract.js";
+import { extractedAreaLabel, extractedZoneSets, inZoneMap, slugify, upperSorted, type AwardExtraction, type HotelExtraction, type ReadPage } from "./extract.js";
 
 export interface UnfoundPrice {
   where: string;
@@ -123,20 +123,40 @@ function namesCountry(normalizedText: string, code: string): boolean {
     .some((name) => new RegExp(`(?<![a-z])${escape(name)}(?![a-z])`).test(normalizedText));
 }
 
-export function checkZones(x: AwardExtraction, texts: string[]): { extraction: AwardExtraction; removed: { zone: string; country: string }[] } {
+const keptLine = (area: string, codes: string[]): string => `${area} limits a table; no page names ${codes.join(", ")}; trips there take that table's price`;
+
+function limitingZones(x: AwardExtraction, map: string | null): Set<string> {
+  const mapKey = map === null ? null : slugify(map);
+  return new Set(x.tables.flatMap((t) => ((t.zone_map === null ? null : slugify(t.zone_map)) === mapKey && t.within?.zone ? [slugify(t.within.zone)] : [])));
+}
+
+// A country no page names is removed from a zone, except from a zone or area that limits a table:
+// removing it there would send trips inside the area to the general table, a wrong price.
+export function checkZones(x: AwardExtraction, texts: string[]): { extraction: AwardExtraction; removed: { zone: string; country: string }[]; notices: string[] } {
   const all = normalizeNames(texts.join("\n").replace(/[()]/g, " "));
   const copy = structuredClone(x);
   const removed: { zone: string; country: string }[] = [];
+  const notices: string[] = [];
+  const unnamed = (codes: string[]): string[] => codes.filter((code) => !namesCountry(all, code)).map((code) => code.trim().toUpperCase());
   for (const set of extractedZoneSets(copy)) {
+    const limiting = limitingZones(copy, set.map);
     for (const zone of set.zones) {
-      zone.countries = zone.countries.filter((code) => {
-        if (namesCountry(all, code)) return true;
-        removed.push({ zone: `${zone.slug}${inZoneMap(set.map)}`, country: code.trim().toUpperCase() });
-        return false;
-      });
+      const missing = unnamed(zone.countries);
+      if (missing.length === 0) continue;
+      const label = `${zone.slug}${inZoneMap(set.map)}`;
+      if (limiting.has(slugify(zone.slug))) {
+        notices.push(keptLine(`Zone ${label}`, missing));
+        continue;
+      }
+      zone.countries = zone.countries.filter((code) => !missing.includes(code.trim().toUpperCase()));
+      removed.push(...missing.map((country) => ({ zone: label, country })));
     }
   }
-  return { extraction: copy, removed };
+  for (const { within } of copy.tables) {
+    const missing = within === null ? [] : upperSorted(unnamed(within.countries));
+    if (within !== null && missing.length > 0) notices.push(keptLine(`Area ${extractedAreaLabel(within)}`, missing));
+  }
+  return { extraction: copy, removed, notices };
 }
 
 export function checkDisagreements(x: AwardExtraction, texts: string[]): AwardExtraction["disagreements"] {

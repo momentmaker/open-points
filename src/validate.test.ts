@@ -299,6 +299,18 @@ test("two tables with the same carriers, trip and season fail", () => {
   assert.match(messagesFor(withChart(awardChartState({ tables }))), /tables\[0\] and tables\[2\] have the same carriers, trip and season; merge them/);
 });
 
+test("tables differing only by distance basis are not told to merge", () => {
+  const tables = chartRows();
+  tables.push({ ...tables[0], distance_basis: "segment", rows: [tables[0].rows[3]] } as (typeof tables)[number]);
+  assert.doesNotMatch(messagesFor(withChart(awardChartState({ tables, distance_basis: "trip" }))), /merge them/);
+});
+
+test("a table stating the chart's own distance basis still merges with one that inherits it", () => {
+  const tables = chartRows();
+  tables.push({ ...tables[0], distance_basis: "trip", rows: [tables[0].rows[3]] } as (typeof tables)[number]);
+  assert.match(messagesFor(withChart(awardChartState({ tables, distance_basis: "trip" }))), /tables\[0\] and tables\[2\] have the same carriers, trip and season; merge them/);
+});
+
 test("a zoned chart whose program is not in the dataset is reported, not thrown", () => {
   const tables = chartRows();
   tables.push({ ...distanceOnlyTable(), carriers: "partners" });

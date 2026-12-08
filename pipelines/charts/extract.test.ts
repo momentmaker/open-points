@@ -878,3 +878,18 @@ test("the two-run comparison flags a table limited to an area in one run only", 
 test("the award prompt never offers a from-one-place table as a within example", () => {
   assert.doesNotMatch(AWARD_SYSTEM_PROMPT, /home airport/);
 });
+
+test("area codes the airports table lacks are reported", () => {
+  const airports = new Map(TEST_AIRPORTS.map((a) => [a.iata, a]));
+  const { state, dropped } = toAwardState(limited({ countries: ["US", "UK"], airports: ["ZZZ", "JFK"] }), "global/programs/xa-miles", KNOWN, airports);
+  assert.deepEqual(state.tables?.[1].within, { countries: ["UK", "US"], regions: [], airports: ["JFK", "ZZZ"] });
+  const label = "partners one-way regular within UK, US, JFK, ZZZ";
+  assert.deepEqual(dropped.filter((d) => d.includes("in the area of table")), [`UK in the area of table ${label} is unknown`, `ZZZ in the area of table ${label} is unknown`]);
+});
+
+test("a points unit that also names a currency or unit is unclear", () => {
+  assert.equal(resolveUnit(extraction({ unit_kind: "points", unit_currency: "NZD" })), null);
+  assert.equal(resolveUnit(extraction({ unit_kind: "points", unit_name: "Airpoints Dollars" })), null);
+  assert.deepEqual(resolveUnit(extraction({ unit_kind: "points", unit_currency: " ", unit_name: "" })), { kind: "points" });
+  assert.throws(() => toAwardState(extraction({ unit_kind: "points", unit_currency: "NZD" }), "global/programs/xa-miles", KNOWN), { message: "the price unit is unclear (points, currency NZD, name null)" });
+});
