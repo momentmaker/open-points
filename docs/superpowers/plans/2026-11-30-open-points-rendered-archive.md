@@ -37,7 +37,7 @@ Everything after page text (extraction, quote checks, change detection, bisect, 
 1. **A cached render must never trigger a browser or a wait.** Reruns and bisect probes depend on it. Test in Task 1.
 2. **A page that never reaches network idle,** because archived pages often keep polling, must still be read after the timeout, not fail. Test in Task 2.
 3. **The browser must be closed when a run ends, fails or stops at a limit,** or the process hangs. Tests in Task 2, wired in Task 3.
-4. **A refused-connection error from Chrome reaches `PacedRenderer` with its `net::ERR_CONNECTION_REFUSED` text intact,** so the block is recognised. Test across Tasks 1 and 2.
+4. **A refused-connection error from Chrome reaches `PacedRenderer` with its `net::ERR_CONNECTION_REFUSED` text intact,** so the block is recognized. Test across Tasks 1 and 2.
 5. **Raw targets behave exactly as before** after the observer moves to `PageSource`. The existing observe tests run through `RawPageSource` in Task 3.
 
 ## File Structure

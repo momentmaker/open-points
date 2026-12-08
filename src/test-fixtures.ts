@@ -243,6 +243,7 @@ export function awardChartState(overrides: Record<string, unknown> = {}) {
   return {
     program: "global/programs/xa-miles",
     pricing: "chart",
+    unit: { kind: "points" },
     one_way: "allowed",
     zones: { home: zone(["US"], [], ["US-HI"]), hawaii: zone([], ["US-HI"]), asia: zone(["JP", "KR"]) },
     tables: [
@@ -268,6 +269,7 @@ export function awardChartState(overrides: Record<string, unknown> = {}) {
     seasons: null,
     surcharges: { default: "low", by_carrier: { "global/carriers/xb": { level: "high", typical_usd: 450 } } },
     dynamic: null,
+    dynamic_carriers: [],
     notes: { stopovers: "One stopover for 5,000 points", open_jaw: null, mixed_cabin: null },
     ...overrides,
   };

@@ -6,10 +6,44 @@ import type { StructuredAsk } from "./ask.js";
 import type { ChartPage } from "./extract.js";
 import { isPdfUrl, pdfText, type BytesFetch } from "./pdf.js";
 
-export type Targets = Record<string, { name: string; pages: ChartPage[] }>;
+export interface CuratedZone {
+  countries: string[];
+  regions: string[];
+  regions_exclude: string[];
+  airports_include: string[];
+  airports_exclude: string[];
+  source: string;
+  note: string | null;
+}
+
+export type Targets = Record<string, { name: string; pages: ChartPage[]; zones?: Record<string, CuratedZone> }>;
+
+const curatedZoneSchema = z.strictObject({
+  countries: z.array(z.string()).default([]),
+  regions: z.array(z.string()).default([]),
+  regions_exclude: z.array(z.string()).default([]),
+  airports_include: z.array(z.string()).default([]),
+  airports_exclude: z.array(z.string()).default([]),
+  source: z.string().url(),
+  note: z.string().nullable().default(null),
+});
+
+const ZONE_SLUG = /^[a-z0-9][a-z0-9-]*$/;
+
+function checkCuratedZones(program: string, entry: Targets[string]): void {
+  if (entry.zones === undefined) return;
+  for (const [slug, zone] of Object.entries(entry.zones)) {
+    if (!ZONE_SLUG.test(slug)) throw new Error(`targets.json: ${program} curated zone key "${slug}" is not a slug (lower-case letters, digits and hyphens)`);
+    const parsed = curatedZoneSchema.safeParse(zone);
+    if (!parsed.success) throw new Error(`targets.json: ${program} curated zone "${slug}" is malformed: ${parsed.error.issues.map((i) => `${i.path.join(".") || "zone"} ${i.message}`).join("; ")}`);
+    entry.zones[slug] = parsed.data;
+  }
+}
 
 export function loadTargets(file: string): Targets {
-  return JSON.parse(readFileSync(file, "utf-8")) as Targets;
+  const targets = JSON.parse(readFileSync(file, "utf-8")) as Targets;
+  for (const [program, entry] of Object.entries(targets)) checkCuratedZones(program, entry);
+  return targets;
 }
 
 export function saveTargets(file: string, targets: Targets): void {

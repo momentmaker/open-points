@@ -97,6 +97,7 @@ function refsOf(kind: Kind, state: State): Ref[] {
         const listed = (table.carriers as { carriers?: unknown } | null)?.carriers;
         if (Array.isArray(listed)) listed.forEach((id, i) => add(`tables[${t}].carriers[${i}]`, id, "carrier"));
       });
+      if (Array.isArray(state.dynamic_carriers)) state.dynamic_carriers.forEach((id, i) => add(`dynamic_carriers[${i}]`, id, "carrier"));
       for (const id of keysOf((state.surcharges as { by_carrier?: unknown } | null)?.by_carrier)) add(`surcharges.by_carrier.${id}`, id, "carrier");
       break;
     }

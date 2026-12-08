@@ -1375,6 +1375,72 @@
           "url": "https://onemileatatime.com/news/ihg-rewards-credit-card-changes/"
         }
       ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 180000,
+                    "program": "global/programs/ihg-one-rewards",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 300000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 140000,
+                    "program": "global/programs/ihg-one-rewards",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 300000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2026-12-07",
+        "not_before": "2026-10-11"
+      },
+      "key": "2026-12-offers-public",
+      "note": "Seen by the watcher's first check on 2026-12-07; our data's last recorded date before that was 2026-10-11.",
+      "sources": [
+        {
+          "accessed": "2026-12-07",
+          "archive_url": null,
+          "kind": "official-page",
+          "quote": "Earn 140,000 Bonus Points after you spend $3,000 on purchases in the first 3 months from account opening.",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/premier"
+        }
+      ]
     }
   ],
   "initial": {

@@ -286,3 +286,12 @@ test("a fee-only change does not mention rules", async () => {
   assert.equal(await checkPage(CARD, d), "changed");
   assert.doesNotMatch(d.forge.prs.get("watch/us-cards-amex-gold")?.bodies[0] ?? "", /Rules that govern/);
 });
+
+test("a card's first-seen ceiling offer is described as up to in the PR body", async () => {
+  const found = extraction(32500);
+  found.extracted.public_offer = { value: { points: 85000, spend_minor: 600000, currency: "USD", months: 6, up_to: true }, quote: "AS HIGH AS 85,000 Bonus Miles after you spend $6,000" };
+  const d = deps({ extracted: found });
+  await seen(d, OLD_PAGE);
+  assert.equal(await checkPage(CARD, d), "changed");
+  assert.match(d.forge.prs.get("watch/us-cards-amex-gold")?.bodies[0] ?? "", /\/offers: nothing → up to 85,000 points after \$6,000 in 6 months/);
+});

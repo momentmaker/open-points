@@ -345,6 +345,72 @@
           "url": "https://frequentmiler.com/all-the-existing-ihg-credit-cards-have-been-refreshed-here-are-the-changes/"
         }
       ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 125000,
+                    "program": "global/programs/ihg-one-rewards",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 200000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 80000,
+                    "program": "global/programs/ihg-one-rewards",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 200000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2026-12-07",
+        "not_before": "2026-10-04"
+      },
+      "key": "2026-12-offers-public",
+      "note": "Seen by the watcher's first check on 2026-12-07; our data's last recorded date before that was 2026-10-04.",
+      "sources": [
+        {
+          "accessed": "2026-12-07",
+          "archive_url": null,
+          "kind": "official-page",
+          "quote": "New Cardmember Bonus – 80,000 Points: To qualify, you must make $2,000 in purchases during the first 3 months from account opening.",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/one-rewards"
+        }
+      ]
     }
   ],
   "initial": {

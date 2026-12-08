@@ -1,0 +1,60 @@
+{
+  "$schema": "https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0/schema/v0/award-chart.schema.json",
+  "id": "global/award-charts/latam-pass",
+  "events": [],
+  "initial": {
+    "effective": "2026-12-07",
+    "sources": [
+      {
+        "accessed": "2026-12-07",
+        "archive_url": null,
+        "kind": "blog",
+        "quote": null,
+        "type": "secondary",
+        "url": "https://pointsnav.com/reward-programs/latam-airlines"
+      },
+      {
+        "accessed": "2026-12-07",
+        "archive_url": null,
+        "kind": "blog",
+        "quote": null,
+        "type": "secondary",
+        "url": "https://upgradedpoints.com/travel/airlines/best-ways-to-redeem-latam-pass-miles/"
+      },
+      {
+        "accessed": "2026-12-07",
+        "archive_url": null,
+        "kind": "blog",
+        "quote": null,
+        "type": "secondary",
+        "url": "https://thepointsguy.com/loyalty-programs/latam-pass-rewards"
+      }
+    ],
+    "state": {
+      "distance_basis": null,
+      "dynamic": {
+        "cap": null,
+        "floor": null
+      },
+      "dynamic_carriers": [],
+      "notes": {
+        "mixed_cabin": null,
+        "open_jaw": "Open jaws are permitted as long as the open jaw occurs wholly within the same zone.",
+        "stopovers": "Stopovers are allowed on award bookings as long as no segment is operated by Iberia."
+      },
+      "one_way": "allowed",
+      "pricing": "dynamic",
+      "program": "global/programs/latam-pass",
+      "seasons": null,
+      "surcharges": {
+        "by_carrier": {},
+        "default": "low"
+      },
+      "tables": null,
+      "unit": {
+        "kind": "points"
+      },
+      "zones": null
+    }
+  }
+}

@@ -161,6 +161,72 @@
           "url": "https://www.capitalone.com/learn-grow/business-resources/business-credit-cards-sole-proprietors/"
         }
       ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 50000,
+                    "program": "us/programs/capital-one-miles",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 450000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 100000,
+                    "program": "us/programs/capital-one-miles",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 1000000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2026-12-07",
+        "not_before": "2026-12-06"
+      },
+      "key": "2026-12-offers-public",
+      "note": "Seen by the watcher's first check on 2026-12-07; our data's last recorded date before that was 2026-12-06.",
+      "sources": [
+        {
+          "accessed": "2026-12-07",
+          "archive_url": null,
+          "kind": "official-page",
+          "quote": "Earn 100,000 bonus miles when you spend $10,000 in the first 3 months",
+          "type": "primary",
+          "url": "https://www.capitalone.com/small-business/credit-cards/venture-business/"
+        }
+      ]
     }
   ],
   "initial": {

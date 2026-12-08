@@ -642,6 +642,72 @@
           "url": "https://www.chase.com/personal/credit-cards/education/basics/business-credit-card-faqs"
         }
       ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 190000,
+                    "program": "global/programs/ihg-one-rewards",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 500000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 150000,
+                    "program": "global/programs/ihg-one-rewards",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 400000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2026-12-07",
+        "not_before": "2026-12-06"
+      },
+      "key": "2026-12-offers-public",
+      "note": "Seen by the watcher's first check on 2026-12-07; our data's last recorded date before that was 2026-12-06.",
+      "sources": [
+        {
+          "accessed": "2026-12-07",
+          "archive_url": "https://web.archive.org/web/20261207182303/https://creditcards.chase.com/business-credit-cards/IHG/business",
+          "kind": "official-page",
+          "quote": "Earn 150,000 Bonus Points after spending $4,000 on purchases in the first 3 months from account opening.",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/business-credit-cards/IHG/business"
+        }
+      ]
     }
   ],
   "initial": {

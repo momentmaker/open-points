@@ -1,0 +1,47 @@
+{
+  "$schema": "https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0/schema/v0/hotel-chart.schema.json",
+  "id": "global/hotel-charts/leading-hotels-of-the-world-leaders-club",
+  "events": [],
+  "initial": {
+    "effective": "2026-12-07",
+    "sources": [
+      {
+        "accessed": "2026-12-07",
+        "archive_url": null,
+        "kind": "blog",
+        "quote": null,
+        "type": "secondary",
+        "url": "https://www.crazy4points.com/programs/leading-hotels"
+      },
+      {
+        "accessed": "2026-12-07",
+        "archive_url": null,
+        "kind": "blog",
+        "quote": null,
+        "type": "secondary",
+        "url": "https://onemileatatime.com/guides/leading-hotels-of-the-world-leaders-club/"
+      },
+      {
+        "accessed": "2026-12-07",
+        "archive_url": null,
+        "kind": "blog",
+        "quote": null,
+        "type": "secondary",
+        "url": "https://pointsnav.com/reward-programs/leaders-club"
+      }
+    ],
+    "state": {
+      "categories": null,
+      "dynamic": {
+        "cap": null,
+        "floor": 4000
+      },
+      "notes": {
+        "free_night": null,
+        "other": "Points prices follow each hotel's published cash rate, taxes and fees are charged on top of award stays, and you won't see the exact amount until you have enough points to book."
+      },
+      "pricing": "dynamic",
+      "program": "global/programs/leading-hotels-of-the-world-leaders-club"
+    }
+  }
+}

@@ -1,0 +1,405 @@
+{
+  "$schema": "https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0/schema/v0/award-chart.schema.json",
+  "id": "global/award-charts/aeromexico-rewards",
+  "events": [],
+  "initial": {
+    "effective": "2026-12-08",
+    "sources": [
+      {
+        "accessed": "2026-12-08",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "Norteamérica 1:\nEUA (excepto Nueva York, Seattle y Chicago)\n18,000\n22,000",
+        "type": "primary",
+        "url": "https://cmsbusiness.aeromexicorewards.com/mx/corp/utiliza/boletos-rewards/boletos-rewards/"
+      },
+      {
+        "accessed": "2026-12-08",
+        "archive_url": null,
+        "kind": "blog",
+        "quote": null,
+        "type": "secondary",
+        "url": "https://awardfares.com/blog/aeromexico-guide/"
+      },
+      {
+        "accessed": "2026-12-08",
+        "archive_url": null,
+        "kind": "blog",
+        "quote": null,
+        "type": "secondary",
+        "url": "https://10xtravel.com/aeromexico-rewards-award-charts/"
+      }
+    ],
+    "state": {
+      "distance_basis": "trip",
+      "dynamic": null,
+      "dynamic_carriers": [
+        "global/carriers/af",
+        "global/carriers/dl",
+        "global/carriers/kl"
+      ],
+      "notes": {
+        "mixed_cabin": null,
+        "open_jaw": null,
+        "stopovers": "One stopover is allowed on an eligible round-trip award, subject to routing and connection limits."
+      },
+      "one_way": "allowed",
+      "pricing": "chart",
+      "program": "global/programs/aeromexico-rewards",
+      "seasons": {
+        "high": [
+          {
+            "end": "2026-04-12",
+            "start": "2026-03-26"
+          },
+          {
+            "end": "2026-08-23",
+            "start": "2026-07-12"
+          },
+          {
+            "end": "2027-01-10",
+            "start": "2026-12-11"
+          }
+        ],
+        "low": [
+          {
+            "end": "2026-03-25",
+            "start": "2026-01-01"
+          },
+          {
+            "end": "2026-07-11",
+            "start": "2026-04-13"
+          },
+          {
+            "end": "2026-12-10",
+            "start": "2026-08-24"
+          }
+        ]
+      },
+      "surcharges": {
+        "by_carrier": {},
+        "default": null
+      },
+      "tables": [
+        {
+          "carriers": "all",
+          "rows": [
+            {
+              "distance": null,
+              "from": "central-america-caribbean",
+              "prices": {
+                "business": 91000,
+                "economy": 39000,
+                "first": null,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": "mexico"
+            },
+            {
+              "distance": null,
+              "from": "europe",
+              "prices": {
+                "business": 180000,
+                "economy": 90000,
+                "first": null,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": "mexico"
+            },
+            {
+              "distance": null,
+              "from": "mexico",
+              "prices": {
+                "business": 28000,
+                "economy": 14000,
+                "first": null,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": "mexico"
+            },
+            {
+              "distance": null,
+              "from": "mexico",
+              "prices": {
+                "business": 43000,
+                "economy": 22000,
+                "first": null,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": "north-america-1"
+            },
+            {
+              "distance": null,
+              "from": "mexico",
+              "prices": {
+                "business": 72000,
+                "economy": 38000,
+                "first": null,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": "north-america-2"
+            },
+            {
+              "distance": null,
+              "from": "mexico",
+              "prices": {
+                "business": 326000,
+                "economy": 110000,
+                "first": null,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": "northeast-asia"
+            },
+            {
+              "distance": null,
+              "from": "mexico",
+              "prices": {
+                "business": 91000,
+                "economy": 39000,
+                "first": null,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": "northern-south-america"
+            },
+            {
+              "distance": null,
+              "from": "mexico",
+              "prices": {
+                "business": 326000,
+                "economy": 110000,
+                "first": null,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": "southeast-asia"
+            },
+            {
+              "distance": null,
+              "from": "mexico",
+              "prices": {
+                "business": 130000,
+                "economy": 66000,
+                "first": null,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": "southern-south-america"
+            }
+          ],
+          "season": "high",
+          "trip": "one-way"
+        },
+        {
+          "carriers": "all",
+          "rows": [
+            {
+              "distance": null,
+              "from": "central-america-caribbean",
+              "prices": {
+                "business": 70000,
+                "economy": 30000,
+                "first": null,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": "mexico"
+            },
+            {
+              "distance": null,
+              "from": "europe",
+              "prices": {
+                "business": 150000,
+                "economy": 75000,
+                "first": null,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": "mexico"
+            },
+            {
+              "distance": null,
+              "from": "mexico",
+              "prices": {
+                "business": 23000,
+                "economy": 10000,
+                "first": null,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": "mexico"
+            },
+            {
+              "distance": null,
+              "from": "mexico",
+              "prices": {
+                "business": 36000,
+                "economy": 18000,
+                "first": null,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": "north-america-1"
+            },
+            {
+              "distance": null,
+              "from": "mexico",
+              "prices": {
+                "business": 52000,
+                "economy": 30000,
+                "first": null,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": "north-america-2"
+            },
+            {
+              "distance": null,
+              "from": "mexico",
+              "prices": {
+                "business": 230000,
+                "economy": 80000,
+                "first": null,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": "northeast-asia"
+            },
+            {
+              "distance": null,
+              "from": "mexico",
+              "prices": {
+                "business": 70000,
+                "economy": 30000,
+                "first": null,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": "northern-south-america"
+            },
+            {
+              "distance": null,
+              "from": "mexico",
+              "prices": {
+                "business": 230000,
+                "economy": 80000,
+                "first": null,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": "southeast-asia"
+            },
+            {
+              "distance": null,
+              "from": "mexico",
+              "prices": {
+                "business": 100000,
+                "economy": 50000,
+                "first": null,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": "southern-south-america"
+            }
+          ],
+          "season": "low",
+          "trip": "one-way"
+        }
+      ],
+      "unit": {
+        "kind": "points"
+      },
+      "zones": {
+        "central-america-caribbean": {
+          "airports_exclude": [],
+          "airports_include": [],
+          "countries": [],
+          "regions": [],
+          "regions_exclude": []
+        },
+        "europe": {
+          "airports_exclude": [],
+          "airports_include": [],
+          "countries": [],
+          "regions": [],
+          "regions_exclude": []
+        },
+        "mexico": {
+          "airports_exclude": [],
+          "airports_include": [],
+          "countries": [
+            "MX"
+          ],
+          "regions": [],
+          "regions_exclude": []
+        },
+        "north-america-1": {
+          "airports_exclude": [
+            "EWR",
+            "JFK",
+            "LGA",
+            "MDW",
+            "ORD",
+            "SEA"
+          ],
+          "airports_include": [],
+          "countries": [
+            "US"
+          ],
+          "regions": [],
+          "regions_exclude": []
+        },
+        "north-america-2": {
+          "airports_exclude": [],
+          "airports_include": [
+            "EWR",
+            "JFK",
+            "LGA",
+            "MDW",
+            "ORD",
+            "SEA"
+          ],
+          "countries": [
+            "CA"
+          ],
+          "regions": [],
+          "regions_exclude": []
+        },
+        "northeast-asia": {
+          "airports_exclude": [],
+          "airports_include": [],
+          "countries": [],
+          "regions": [],
+          "regions_exclude": []
+        },
+        "northern-south-america": {
+          "airports_exclude": [],
+          "airports_include": [],
+          "countries": [],
+          "regions": [],
+          "regions_exclude": []
+        },
+        "southeast-asia": {
+          "airports_exclude": [],
+          "airports_include": [],
+          "countries": [],
+          "regions": [],
+          "regions_exclude": []
+        },
+        "southern-south-america": {
+          "airports_exclude": [],
+          "airports_include": [],
+          "countries": [],
+          "regions": [],
+          "regions_exclude": []
+        }
+      }
+    }
+  }
+}

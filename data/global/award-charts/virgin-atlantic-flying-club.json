@@ -1,0 +1,141 @@
+{
+  "$schema": "https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0/schema/v0/award-chart.schema.json",
+  "id": "global/award-charts/virgin-atlantic-flying-club",
+  "events": [],
+  "initial": {
+    "effective": "2026-12-08",
+    "sources": [
+      {
+        "accessed": "2026-12-08",
+        "archive_url": null,
+        "kind": "blog",
+        "quote": null,
+        "type": "secondary",
+        "url": "https://frequentmiler.com/virgin-atlantic-still-has-award-charts-and-theyre-pretty-good/"
+      },
+      {
+        "accessed": "2026-12-08",
+        "archive_url": null,
+        "kind": "blog",
+        "quote": null,
+        "type": "secondary",
+        "url": "https://awardfares.com/blog/flying-club-guide/"
+      }
+    ],
+    "state": {
+      "distance_basis": "trip",
+      "dynamic": null,
+      "dynamic_carriers": [
+        "global/carriers/vs"
+      ],
+      "notes": {
+        "mixed_cabin": null,
+        "open_jaw": null,
+        "stopovers": null
+      },
+      "one_way": "allowed",
+      "pricing": "chart",
+      "program": "global/programs/virgin-atlantic-flying-club",
+      "seasons": null,
+      "surcharges": {
+        "by_carrier": {
+          "global/carriers/dl": {
+            "level": "high",
+            "typical_usd": 1000
+          },
+          "global/carriers/vs": {
+            "level": "high",
+            "typical_usd": 586
+          }
+        },
+        "default": "high"
+      },
+      "tables": [
+        {
+          "carriers": {
+            "carriers": [
+              "global/carriers/nh"
+            ]
+          },
+          "rows": [
+            {
+              "distance": null,
+              "from": "hawaii",
+              "prices": {
+                "business": 37500,
+                "economy": null,
+                "first": 57500,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": "japan"
+            },
+            {
+              "distance": null,
+              "from": "japan",
+              "prices": {
+                "business": 60000,
+                "economy": null,
+                "first": 85000,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": "us-central-east"
+            },
+            {
+              "distance": null,
+              "from": "japan",
+              "prices": {
+                "business": 52500,
+                "economy": null,
+                "first": 72500,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": "us-west-coast"
+            }
+          ],
+          "season": null,
+          "trip": "one-way"
+        }
+      ],
+      "unit": {
+        "kind": "points"
+      },
+      "zones": {
+        "hawaii": {
+          "airports_exclude": [],
+          "airports_include": [],
+          "countries": [],
+          "regions": [
+            "US-HI"
+          ],
+          "regions_exclude": []
+        },
+        "japan": {
+          "airports_exclude": [],
+          "airports_include": [],
+          "countries": [
+            "JP"
+          ],
+          "regions": [],
+          "regions_exclude": []
+        },
+        "us-central-east": {
+          "airports_exclude": [],
+          "airports_include": [],
+          "countries": [],
+          "regions": [],
+          "regions_exclude": []
+        },
+        "us-west-coast": {
+          "airports_exclude": [],
+          "airports_include": [],
+          "countries": [],
+          "regions": [],
+          "regions_exclude": []
+        }
+      }
+    }
+  }
+}

@@ -35,6 +35,12 @@ test("values are described the way a person would search for them", () => {
   assert.equal(describeValue("/fx_fee_bps", 0), "no foreign transaction fee");
 });
 
+test("an offer stated as a ceiling is described as up to", () => {
+  const ceiling = offer(85000, 600000, 6);
+  (ceiling.tiers[0] as Record<string, unknown>).up_to = true;
+  assert.equal(describeValue("/offers/public", ceiling), "up to 85,000 points after $6,000 in 6 months");
+});
+
 test("a wide window gets a dating question for new applicants and existing cardholders", () => {
   const questions = questionsFor(TIMELINE, "The Platinum Card from American Express", "2026-12-01");
   assert.ok(questions.some((q) => q.includes("annual fee changed from $550 to $695 between 2020-12-21 and 2021-08-27")));
