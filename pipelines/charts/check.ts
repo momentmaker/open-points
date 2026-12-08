@@ -33,9 +33,26 @@ function separatedForm(n: number): string | null {
 const STANDALONE_NUMBER = (digits: string) => new RegExp(`(?<![0-9.,\\p{L}])${digits}(?![0-9%\\p{L}]|[.,][0-9])`, "gu");
 const MIN_NUMBERS_IN_TABLE_ROW = 3;
 
+// Some pages extract one table cell per line; a number alone on its line counts as a cell
+// only when other lone-number lines sit close by, so a stray page number never does.
+const CELL_LINE = /^\s*[0-9]+(?:\.[0-9]+)?\s*$/;
+const CELL_NEIGHBORHOOD = 3;
+
+const countNumbers = (line: string): number => (line.match(STANDALONE_NUMBER("[0-9]+(?:\\.[0-9]+)?")) ?? []).length;
+
+function isTableLine(lines: string[], i: number): boolean {
+  if (countNumbers(lines[i]) >= MIN_NUMBERS_IN_TABLE_ROW) return true;
+  if (!CELL_LINE.test(lines[i])) return false;
+  const nearby = lines.slice(Math.max(0, i - CELL_NEIGHBORHOOD), i + CELL_NEIGHBORHOOD + 1).filter((line) => CELL_LINE.test(line)).length;
+  return nearby >= MIN_NUMBERS_IN_TABLE_ROW;
+}
+
 function tableRowsAfterThousandsLabels(text: string): string[] {
   const labeled = [...text.matchAll(SAYS_VALUES_IN_THOUSANDS)].map((m) => text.slice(m.index, m.index + THOUSANDS_LABEL_REACH));
-  return labeled.flatMap((block) => block.split("\n")).filter((line) => (line.match(STANDALONE_NUMBER("[0-9]+(?:\\.[0-9]+)?")) ?? []).length >= MIN_NUMBERS_IN_TABLE_ROW);
+  return labeled.flatMap((block) => {
+    const lines = block.split("\n");
+    return lines.filter((_, i) => isTableLine(lines, i));
+  });
 }
 
 export type PriceStatement = "alone" | "range-end" | "absent";
