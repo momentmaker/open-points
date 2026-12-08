@@ -135,7 +135,7 @@
                 "business": 38750,
                 "economy": 13000,
                 "first": 51500,
-                "premium": 25750
+                "premium": null
               },
               "symmetric": true,
               "to": null
