@@ -36,6 +36,14 @@
         "quote": null,
         "type": "secondary",
         "url": "https://10xtravel.com/qatar-airways-privilege-club-award-charts/"
+      },
+      {
+        "accessed": "2026-12-07",
+        "archive_url": null,
+        "kind": "blog",
+        "quote": null,
+        "type": "secondary",
+        "url": "https://onemileatatime.com/guides/redeem-qatar-airways-avios/"
       }
     ],
     "state": {
@@ -114,7 +122,7 @@
                 "business": 38750,
                 "economy": 13000,
                 "first": 51500,
-                "premium": 25250
+                "premium": null
               },
               "symmetric": true,
               "to": null
