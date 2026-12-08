@@ -57,6 +57,12 @@ test("a price printed alone anywhere on the page counts, even if it also ends a 
   assert.equal(priceStatement("Economy 10,000", 20000), "absent");
 });
 
+test("a dash on its own line or in a row that uses dashes for empty cells is not a range", () => {
+  assert.equal(priceStatement("Peak\n140,000\n–\n255,000\n315,000", 255000), "alone");
+  assert.equal(priceStatement("Japan domestic flights 8,500 - 14,500 -", 14500), "alone");
+  assert.equal(priceStatement("North America–Mexico 12,500 - 49,500", 49500), "range-end");
+});
+
 test("a price printed only as a range end becomes null and says so", () => {
   const { extraction: checked, unfound } = checkAwardPrices(extraction(), ["Economy 35,000 – 45,000; Business 75,000"]);
   assert.equal(checked.tables[0].rows[0].prices.economy, null);

@@ -40,15 +40,28 @@ function tableRowsAfterThousandsLabels(text: string): string[] {
 
 export type PriceStatement = "alone" | "range-end" | "absent";
 
-const RANGE_BEFORE = /[0-9]\s*(?:[–—-]|\bto)\s*$/i;
-const RANGE_AFTER = /^\s*(?:[–—-]|to\b)\s*[0-9]/i;
+const RANGE_BEFORE = /[0-9][^\S\n]*(?:[–—-]|\bto)[^\S\n]*$/i;
+const RANGE_AFTER = /^[^\S\n]*(?:[–—-]|to\b)[^\S\n]*[0-9]/i;
 const RANGE_CONTEXT = 12;
+const DASH = /^[–—-]$/;
+const NUMBER_TOKEN = /^\(?[0-9][0-9,.]*k?[;:,.)]*$/i;
+
+function lineAround(text: string, index: number): string {
+  const end = text.indexOf("\n", index);
+  return text.slice(text.lastIndexOf("\n", index) + 1, end < 0 ? text.length : end);
+}
+
+function usesDashesForEmptyCells(line: string): boolean {
+  const tokens = line.trim().split(/\s+/);
+  return tokens.some((token, i) => DASH.test(token) && !(NUMBER_TOKEN.test(tokens[i - 1] ?? "") && NUMBER_TOKEN.test(tokens[i + 1] ?? "")));
+}
 
 function statements(text: string, pattern: RegExp): PriceStatement[] {
   return [...text.matchAll(pattern)].map((m) => {
     const before = text.slice(Math.max(0, m.index - RANGE_CONTEXT), m.index);
     const after = text.slice(m.index + m[0].length, m.index + m[0].length + RANGE_CONTEXT);
-    return RANGE_BEFORE.test(before) || RANGE_AFTER.test(after) ? "range-end" : "alone";
+    const inRange = (RANGE_BEFORE.test(before) || RANGE_AFTER.test(after)) && !usesDashesForEmptyCells(lineAround(text, m.index));
+    return inRange ? "range-end" : "alone";
   });
 }
 
