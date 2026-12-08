@@ -12,6 +12,37 @@ test("a price is found in its common written forms, not inside a bigger number",
   assert.equal(statesPrice("costs 75,0001", 75000), false);
 });
 
+test("a price written with a space or dot thousands separator is found", () => {
+  assert.equal(statesPrice("Mainland Portugal 1 990\n29 000", 29000), true);
+  assert.equal(statesPrice("Europe 1 5 990", 5990), true);
+  assert.equal(statesPrice("twenty thousand (20.000) miles", 20000), true);
+  assert.equal(statesPrice("129 000", 29000), false);
+});
+
+test("a price in thousands is found only on a page that says its values are in thousands", () => {
+  const eva = "The award chart below applies to economy class (values expressed in thousands of miles):\nTaiwan 40 40 105 115 81 90.5 100";
+  assert.equal(statesPrice(eva, 115000), true);
+  assert.equal(statesPrice(eva, 90500), true);
+  assert.equal(statesPrice(eva, 120000), false);
+  assert.equal(statesPrice("Taiwan 40 40 105 115 81 90.5 100", 115000), false);
+  assert.equal(statesPrice("Mileage required for a round-trip flight (in 1000km)\nZone F Europe 90 180 260", 180000), true);
+  assert.equal(statesPrice("Mileage required (in 1,000 miles)\nZone F 90 180 260", 90000), true);
+});
+
+test("a price in thousands far below the page's thousands label is not found", () => {
+  const page = `Values in thousands of miles.\nTaiwan 60 75 90\n${"Terms and conditions apply. ".repeat(300)}\nEurope 105 115 125`;
+  assert.equal(statesPrice(page, 60000), true);
+  assert.equal(statesPrice(page, 115000), false);
+});
+
+test("a number next to a percent sign or a word never counts as a price in thousands", () => {
+  const page = "Values in thousands of miles.\nSave 40% on the 115th flight\nTaiwan 60 75 90\nPage 12";
+  assert.equal(statesPrice(page, 40000), false);
+  assert.equal(statesPrice(page, 115000), false);
+  assert.equal(statesPrice(page, 60000), true);
+  assert.equal(statesPrice(page, 12000), false);
+});
+
 test("prices not stated on their page become null and are listed", () => {
   const { extraction: checked, unfound } = checkAwardPrices(extraction(), ["Economy 35,000 only"]);
   assert.equal(checked.tables[0].rows[0].prices.business, null);

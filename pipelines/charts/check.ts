@@ -19,8 +19,35 @@ function priceForms(n: number): string[] {
   return forms;
 }
 
+const THOUSANDS_SEPARATOR = "[ \\u00A0\\u2009\\u202F.]";
+const SAYS_VALUES_IN_THOUSANDS = /\bin thousands\b|\bthousands of (miles|points|avios)\b|\(in 1,?000|\(0{3}s?\)|'0{3}s?\b|[x×] ?1,?000\b/gi;
+// A chart that says "values in thousands" usually says it once, above a few tables; text further on is not covered.
+const THOUSANDS_LABEL_REACH = 6000;
+
+function separatedForm(n: number): string | null {
+  const groups = n.toLocaleString("en-US").split(",");
+  return groups.length > 1 ? groups.join(THOUSANDS_SEPARATOR) : null;
+}
+
+const STANDALONE_NUMBER = (digits: string) => new RegExp(`(?<![0-9.,\\p{L}])${digits}(?![0-9%\\p{L}]|[.,][0-9])`, "gu");
+const MIN_NUMBERS_IN_TABLE_ROW = 3;
+
+function tableRowsAfterThousandsLabels(text: string): string[] {
+  const labeled = [...text.matchAll(SAYS_VALUES_IN_THOUSANDS)].map((m) => text.slice(m.index, m.index + THOUSANDS_LABEL_REACH));
+  return labeled.flatMap((block) => block.split("\n")).filter((line) => (line.match(STANDALONE_NUMBER("[0-9]+(?:\\.[0-9]+)?")) ?? []).length >= MIN_NUMBERS_IN_TABLE_ROW);
+}
+
+function statesInThousands(text: string, n: number): boolean {
+  if (n < 1000 || n % 10 !== 0) return false;
+  const form = STANDALONE_NUMBER(escape(String(n / 1000)));
+  return tableRowsAfterThousandsLabels(text).some((line) => line.match(form) !== null);
+}
+
 export function statesPrice(text: string, n: number): boolean {
-  return priceForms(n).some((form) => new RegExp(`(?<![0-9.,])${escape(form)}(?![0-9]|[.,][0-9])`).test(text));
+  const bounded = (pattern: string) => new RegExp(`(?<![0-9.,])${pattern}(?![0-9]|[.,][0-9])`);
+  const separated = separatedForm(n);
+  const patterns = [...priceForms(n).map((form) => escape(form)), ...(separated ? [separated] : [])];
+  return patterns.some((pattern) => bounded(pattern).test(text)) || statesInThousands(text, n);
 }
 
 export function checkAwardPrices(x: AwardExtraction, texts: string[]): { extraction: AwardExtraction; unfound: UnfoundPrice[] } {
