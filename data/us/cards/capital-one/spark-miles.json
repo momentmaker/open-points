@@ -168,46 +168,6 @@
       "changes": [
         {
           "from": {
-            "amount": 9500,
-            "currency": "USD",
-            "first_year_waived": true,
-            "tax_included": null,
-            "waiver_condition": null
-          },
-          "op": "set",
-          "path": "/annual_fee",
-          "to": {
-            "amount": 9500,
-            "currency": "USD",
-            "first_year_waived": false,
-            "tax_included": null,
-            "waiver_condition": null
-          }
-        }
-      ],
-      "effective": {
-        "not_after": "2026-12-07",
-        "not_before": "2026-12-06"
-      },
-      "key": "2026-12-annual-fee",
-      "note": "Seen by the watcher's first check on 2026-12-07; our data's last recorded date before that was 2026-12-06.",
-      "sources": [
-        {
-          "accessed": "2026-12-07",
-          "archive_url": null,
-          "kind": "official-page",
-          "quote": "$95 annual fee",
-          "type": "primary",
-          "url": "https://www.capitalone.com/small-business/credit-cards/venture-business/"
-        }
-      ]
-    },
-    {
-      "announced": null,
-      "audience": "new",
-      "changes": [
-        {
-          "from": {
             "eligibility_text": null,
             "tiers": [
               {
