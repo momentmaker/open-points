@@ -32,7 +32,7 @@ function zoneLines(zones: NonNullable<AwardChartState["zones"]>): string[] {
 function findingsMarkdown(f: ChartFindings): string[] {
   const lines = [
     ...f.notices.map((notice) => `- ${notice}`),
-    ...f.unfound.map((u) => `- ${n(u.price)} (${u.cabin}, ${u.where}) is not on page ${u.page}; left unknown`),
+    ...f.unfound.map((u) => `- ${n(u.price)} (${u.cabin}, ${u.where}) ${u.reason === "range-end" ? `is printed on page ${u.page} only as one end of a range` : `is not on page ${u.page}`}; left unknown`),
     ...f.removed.map((r) => `- ${r.country} removed from zone ${r.zone}: no page names it`),
     ...f.dropped.map((d) => `- ${d}`),
     ...f.disagreements.map((d) => `- ${d.from ?? "any"} → ${d.to ?? "any"} ${d.cabin}: page ${d.official_page} says ${n(d.official)}; page ${d.other_page} says ${n(d.other)} (official kept)`),

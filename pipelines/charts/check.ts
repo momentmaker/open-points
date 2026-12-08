@@ -9,6 +9,7 @@ export interface UnfoundPrice {
   cabin: string;
   price: number;
   page: number;
+  reason?: "range-end";
 }
 
 const escape = (s: string): string => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -37,17 +38,56 @@ function tableRowsAfterThousandsLabels(text: string): string[] {
   return labeled.flatMap((block) => block.split("\n")).filter((line) => (line.match(STANDALONE_NUMBER("[0-9]+(?:\\.[0-9]+)?")) ?? []).length >= MIN_NUMBERS_IN_TABLE_ROW);
 }
 
-function statesInThousands(text: string, n: number): boolean {
-  if (n < 1000 || n % 10 !== 0) return false;
+export type PriceStatement = "alone" | "range-end" | "absent";
+
+const RANGE_BEFORE = /[0-9][^\S\n]*(?:[–—-]|\bto)[^\S\n]*$/i;
+const RANGE_AFTER = /^[^\S\n]*(?:[–—-]|to\b)[^\S\n]*[0-9]/i;
+const RANGE_CONTEXT = 12;
+const DASH = /^[–—-]$/;
+const NUMBER_TOKEN = /^\(?[0-9][0-9,.]*k?[;:,.)]*$/i;
+
+function lineAround(text: string, index: number): string {
+  const end = text.indexOf("\n", index);
+  return text.slice(text.lastIndexOf("\n", index) + 1, end < 0 ? text.length : end);
+}
+
+function usesDashesForEmptyCells(line: string): boolean {
+  const tokens = line.trim().split(/\s+/);
+  return tokens.some((token, i) => DASH.test(token) && !(NUMBER_TOKEN.test(tokens[i - 1] ?? "") && NUMBER_TOKEN.test(tokens[i + 1] ?? "")));
+}
+
+function statements(text: string, pattern: RegExp): PriceStatement[] {
+  return [...text.matchAll(pattern)].map((m) => {
+    const before = text.slice(Math.max(0, m.index - RANGE_CONTEXT), m.index);
+    const after = text.slice(m.index + m[0].length, m.index + m[0].length + RANGE_CONTEXT);
+    const inRange = (RANGE_BEFORE.test(before) || RANGE_AFTER.test(after)) && !usesDashesForEmptyCells(lineAround(text, m.index));
+    return inRange ? "range-end" : "alone";
+  });
+}
+
+function inThousandsStatements(text: string, n: number): PriceStatement[] {
+  if (n < 1000 || n % 10 !== 0) return [];
   const form = STANDALONE_NUMBER(escape(String(n / 1000)));
-  return tableRowsAfterThousandsLabels(text).some((line) => line.match(form) !== null);
+  return tableRowsAfterThousandsLabels(text).flatMap((line) => statements(line, form));
+}
+
+export function priceStatement(text: string, n: number): PriceStatement {
+  const bounded = (pattern: string) => new RegExp(`(?<![0-9.,])${pattern}(?![0-9]|[.,][0-9])`, "g");
+  const separated = separatedForm(n);
+  const patterns = [...priceForms(n).map((form) => escape(form)), ...(separated ? [separated] : [])];
+  const found = [...patterns.flatMap((pattern) => statements(text, bounded(pattern))), ...inThousandsStatements(text, n)];
+  if (found.includes("alone")) return "alone";
+  return found.length > 0 ? "range-end" : "absent";
 }
 
 export function statesPrice(text: string, n: number): boolean {
-  const bounded = (pattern: string) => new RegExp(`(?<![0-9.,])${pattern}(?![0-9]|[.,][0-9])`);
-  const separated = separatedForm(n);
-  const patterns = [...priceForms(n).map((form) => escape(form)), ...(separated ? [separated] : [])];
-  return patterns.some((pattern) => bounded(pattern).test(text)) || statesInThousands(text, n);
+  return priceStatement(text, n) !== "absent";
+}
+
+function unstatedReason(text: string, n: number): Pick<UnfoundPrice, "reason"> | null {
+  const statement = priceStatement(text, n);
+  if (statement === "alone") return null;
+  return statement === "range-end" ? { reason: "range-end" } : {};
 }
 
 export function checkAwardPrices(x: AwardExtraction, texts: string[]): { extraction: AwardExtraction; unfound: UnfoundPrice[] } {
@@ -57,8 +97,10 @@ export function checkAwardPrices(x: AwardExtraction, texts: string[]): { extract
     table.rows.forEach((row, r) => {
       for (const cabin of CABINS) {
         const price = row.prices[cabin];
-        if (typeof price !== "number" || statesPrice(texts[row.page] ?? "", price)) continue;
-        unfound.push({ where: `tables[${t}] ${row.from ?? "any"} → ${row.to ?? "any"}`, cell: { table: t, row: r }, cabin, price, page: row.page });
+        if (typeof price !== "number") continue;
+        const reason = unstatedReason(texts[row.page] ?? "", price);
+        if (!reason) continue;
+        unfound.push({ where: `tables[${t}] ${row.from ?? "any"} → ${row.to ?? "any"}`, cell: { table: t, row: r }, cabin, price, page: row.page, ...reason });
         row.prices[cabin] = null;
       }
     }),
@@ -81,8 +123,10 @@ export function checkHotelPrices(x: HotelExtraction, texts: string[]): { extract
   const unfound: UnfoundPrice[] = [];
   for (const category of copy.categories) {
     for (const entry of category.prices) {
-      if (entry.points === null || statesPrice(texts[category.page] ?? "", entry.points)) continue;
-      unfound.push({ where: `category ${category.category}`, cabin: entry.season, price: entry.points, page: category.page });
+      if (entry.points === null) continue;
+      const reason = unstatedReason(texts[category.page] ?? "", entry.points);
+      if (!reason) continue;
+      unfound.push({ where: `category ${category.category}`, cabin: entry.season, price: entry.points, page: category.page, ...reason });
       entry.points = null;
     }
   }

@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { checkAwardPrices, checkDisagreements, checkHotelPrices, checkZones, chartSources, countryNames, statesPrice } from "./check.js";
+import { checkAwardPrices, checkDisagreements, checkHotelPrices, checkZones, chartSources, countryNames, priceStatement, statesPrice } from "./check.js";
 import { extraction } from "./fixtures.js";
 
 test("a price is found in its common written forms, not inside a bigger number", () => {
@@ -41,6 +41,39 @@ test("a number next to a percent sign or a word never counts as a price in thous
   assert.equal(statesPrice(page, 115000), false);
   assert.equal(statesPrice(page, 60000), true);
   assert.equal(statesPrice(page, 12000), false);
+});
+
+test("a price printed only as one end of a range is a range end", () => {
+  assert.equal(priceStatement("Domestic economy 5,900 – 12,900 points", 5900), "range-end");
+  assert.equal(priceStatement("Domestic economy 5,900 – 12,900 points", 12900), "range-end");
+  assert.equal(priceStatement("economy 5,900-12,900", 5900), "range-end");
+  assert.equal(priceStatement("from 5,900 to 12,900 points", 5900), "range-end");
+});
+
+test("a price printed alone anywhere on the page counts, even if it also ends a range", () => {
+  assert.equal(priceStatement("Saver 5,900. Varies 5,900 – 12,900", 5900), "alone");
+  assert.equal(priceStatement("(A3) 1,201-2,000 15,000 26,000", 15000), "alone");
+  assert.equal(priceStatement("Economy 10,000 - Business 20,000", 10000), "alone");
+  assert.equal(priceStatement("Economy 10,000", 20000), "absent");
+});
+
+test("a dash on its own line or in a row that uses dashes for empty cells is not a range", () => {
+  assert.equal(priceStatement("Peak\n140,000\n–\n255,000\n315,000", 255000), "alone");
+  assert.equal(priceStatement("Japan domestic flights 8,500 - 14,500 -", 14500), "alone");
+  assert.equal(priceStatement("North America–Mexico 12,500 - 49,500", 49500), "range-end");
+});
+
+test("a price printed only as a range end becomes null and says so", () => {
+  const { extraction: checked, unfound } = checkAwardPrices(extraction(), ["Economy 35,000 – 45,000; Business 75,000"]);
+  assert.equal(checked.tables[0].rows[0].prices.economy, null);
+  assert.equal(checked.tables[0].rows[0].prices.business, 75000);
+  assert.deepEqual(unfound, [{ where: "tables[0] North America → Asia 1", cell: { table: 0, row: 0 }, cabin: "economy", price: 35000, page: 0, reason: "range-end" }]);
+});
+
+test("a dynamic floor may be the low end of a range", () => {
+  const x = extraction({ pricing: "dynamic", dynamic_floor: { economy: 35000, premium: null, business: null, first: null } });
+  const { extraction: checked } = checkAwardPrices(x, ["Economy 35,000 – 45,000; Business 75,000"]);
+  assert.equal(checked.dynamic_floor?.economy, 35000);
 });
 
 test("prices not stated on their page become null and are listed", () => {
