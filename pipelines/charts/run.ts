@@ -69,36 +69,28 @@ function curatedLists(zone: CuratedZone): Zone {
 }
 
 function applyCuratedZones(state: AwardChartState, curated: Record<string, CuratedZone>, airports?: Map<string, Airport>): { state: AwardChartState; notices: string[] } {
-  const tables = (state.tables ?? []).map((t) => (t.zones ? { ...t, zones: { ...t.zones } } : t));
   const chartZones = state.zones === null ? null : { ...state.zones };
-  const tableSets = zoneSets(null, state.tables ?? []);
+  const tableSets = zoneSets(null, state.tables ?? []).map((set) => new Set(Object.keys(set.zones)));
   const notices: string[] = [];
   for (const [slug, zone] of Object.entries(curated)) {
-    const home = curatedZoneHome(slug, new Set(Object.keys(chartZones ?? {})), tableSets.map((set) => new Set(Object.keys(set.zones))));
-    if (home.home === "none") {
+    const home = curatedZoneHome(slug, new Set(Object.keys(chartZones ?? {})), tableSets);
+    if (home === "none") {
       notices.push(`Curated zone ${slug} is not in the extracted chart; ignored`);
       continue;
     }
-    if (home.home === "ambiguous") {
-      const labels = home.sets.map((i) => setTables(tableSets[i], tables));
-      notices.push(`Curated zone ${slug} is in ${home.sets.length} table zone maps (${labels.join("; ")}) and not in the chart's zones; ignored`);
+    if (home === "table-only") {
+      notices.push(`Curated zone ${slug} is only in a table's zone map; ignored`);
       continue;
     }
     const lists = curatedLists(zone);
-    let where = "";
-    if (home.home === "chart") chartZones![slug] = lists;
-    else {
-      const set = tableSets[home.set];
-      for (const t of set.tables) tables[t].zones![slug] = lists;
-      where = inTableMap(set, tables);
-    }
+    chartZones![slug] = lists;
     if (airports && airports.size > 0) {
       const unknown = [...new Set([...lists.airports_include, ...lists.airports_exclude])].filter((code) => !airports.has(code));
       if (unknown.length > 0) notices.push(`Curated zone ${slug} names unknown airport(s) ${unknown.join(", ")}`);
     }
-    notices.push(`Zone ${slug}${where} uses curated members from ${zone.source}${zone.note ? `: ${zone.note}` : ""}`);
+    notices.push(`Zone ${slug} uses curated members from ${zone.source}${zone.note ? `: ${zone.note}` : ""}`);
   }
-  return { state: { ...state, zones: chartZones, tables: state.tables === null ? null : tables }, notices };
+  return { state: { ...state, zones: chartZones }, notices };
 }
 
 export async function buildChart(input: {

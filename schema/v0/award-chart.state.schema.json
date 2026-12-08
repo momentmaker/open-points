@@ -86,6 +86,13 @@
     "countries": { "type": "array", "items": { "type": "string", "pattern": "^[A-Z]{2}$" } },
     "regions": { "type": "array", "items": { "type": "string", "pattern": "^[A-Z]{2}-[A-Z0-9-]{1,6}$" } },
     "airports": { "type": "array", "items": { "type": "string", "pattern": "^[A-Z0-9]{3}$" } },
+    "area": {
+      "type": "object",
+      "required": ["countries", "regions", "airports"],
+      "properties": { "countries": { "$ref": "#/$defs/countries" }, "regions": { "$ref": "#/$defs/regions" }, "airports": { "$ref": "#/$defs/airports" } },
+      "additionalProperties": false,
+      "anyOf": [{ "properties": { "countries": { "minItems": 1 } } }, { "properties": { "regions": { "minItems": 1 } } }, { "properties": { "airports": { "minItems": 1 } } }]
+    },
     "zoneSet": { "type": "object", "minProperties": 1, "propertyNames": { "$ref": "common.schema.json#/$defs/slug" }, "additionalProperties": { "$ref": "#/$defs/zone" } },
     "zone": {
       "type": "object",
@@ -140,6 +147,7 @@
         "season": { "anyOf": [{ "$ref": "common.schema.json#/$defs/slug" }, { "type": "null" }] },
         "distance_basis": { "enum": ["trip", "segment"] },
         "zones": { "$ref": "#/$defs/zoneSet" },
+        "within": { "anyOf": [{ "$ref": "common.schema.json#/$defs/slug" }, { "$ref": "#/$defs/area" }] },
         "rows": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/row" } }
       },
       "additionalProperties": false

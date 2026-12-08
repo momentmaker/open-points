@@ -332,3 +332,18 @@ test("hotel charts validate, with categories only when priced by chart", () => {
   assert.notDeepEqual(schemas.validateState("hotel-chart", hotelChartState({ pricing: "dynamic" })), []);
   assert.notDeepEqual(schemas.validateState("hotel-chart", hotelChartState({ categories: { "1": { standard: 0 } } })), []);
 });
+
+test("a table may be limited to a zone slug or to lists of countries, regions and airports", () => {
+  const schemas = createSchemaValidator();
+  const withWithin = (within: unknown) => {
+    const state = awardChartState();
+    (state.tables as any)[0].within = within;
+    return schemas.validateState("award-chart", state);
+  };
+  assert.deepEqual(withWithin("home"), []);
+  assert.deepEqual(withWithin({ countries: ["US", "CA"], regions: [], airports: [] }), []);
+  assert.deepEqual(withWithin({ countries: [], regions: ["US-HI"], airports: ["BKK"] }), []);
+  for (const within of [null, "", "Home", { countries: [], regions: [], airports: [] }, { countries: ["US"] }, { countries: ["usa"], regions: [], airports: [] }, { countries: ["US"], regions: [], airports: [], zones: [] }]) {
+    assert.notDeepEqual(withWithin(within), [], JSON.stringify(within));
+  }
+});

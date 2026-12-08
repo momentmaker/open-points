@@ -1,5 +1,5 @@
 import type { AwardChartState, HotelChartState, Row, Table } from "../../src/awards.js";
-import { canonicalAwardState, canonicalHotelState, extractedZoneSets, inZoneMap, slugify, type AwardExtraction, type ExtractedZoneSet } from "./extract.js";
+import { areaLabel, canonicalAwardState, canonicalHotelState, extractedZoneSets, inZoneMap, slugify, type AwardExtraction, type ExtractedZoneSet } from "./extract.js";
 
 const MAX_LISTED = 10;
 export const MEMBER_LISTS = ["countries", "regions", "regions_exclude", "airports_include", "airports_exclude"] as const;
@@ -21,7 +21,7 @@ function tableCells(tables: Table[] | null, cells: Cells): void {
     return;
   }
   for (const table of tables) {
-    const base = `tables[${carriersLabel(table)}, ${table.trip}, ${table.season ?? "all seasons"}${table.distance_basis ? `, ${table.distance_basis}` : ""}${table.zones ? ", own zones" : ""}]`;
+    const base = `tables[${carriersLabel(table)}, ${table.trip}, ${table.season ?? "all seasons"}${table.distance_basis ? `, ${table.distance_basis}` : ""}${table.zones ? ", own zones" : ""}${table.within === undefined ? "" : `, within ${areaLabel(table.within)}`}]`;
     const seen = new Set<string>();
     for (const row of table.rows) {
       let rowKey = `${base}.${row.from ?? "any"}>${row.to ?? "any"} ${bandLabel(row)}`;
@@ -143,6 +143,7 @@ export function alignZones(first: AwardExtraction, second: AwardExtraction): { a
     const rename = (name: string | null): string | null => (name === null ? null : (mapping.get(slugify(name)) ?? name));
     for (const zone of set.zones) zone.slug = mapping.get(slugify(zone.slug)) ?? zone.slug;
     for (const table of aligned.tables.filter((t) => mapKey(t.zone_map) === key)) {
+      if (table.within?.zone) table.within.zone = rename(table.within.zone);
       for (const row of table.rows) {
         row.from = rename(row.from);
         row.to = rename(row.to);
@@ -152,24 +153,17 @@ export function alignZones(first: AwardExtraction, second: AwardExtraction): { a
   return { aligned, notices };
 }
 
-export function curatedZoneHome(slug: string, chart: Set<string>, tableSets: Set<string>[]): { home: "chart" } | { home: "table"; set: number } | { home: "none" } | { home: "ambiguous"; sets: number[] } {
-  if (chart.has(slug)) return { home: "chart" };
-  const sets = tableSets.flatMap((zones, i) => (zones.has(slug) ? [i] : []));
-  if (sets.length === 0) return { home: "none" };
-  return sets.length === 1 ? { home: "table", set: sets[0] } : { home: "ambiguous", sets };
+// Curated zones apply to the chart's zones only: a partner's map that shares a slug is a different zone.
+export function curatedZoneHome(slug: string, chart: Set<string>, tableSets: Set<string>[]): "chart" | "table-only" | "none" {
+  if (chart.has(slug)) return "chart";
+  return tableSets.some((zones) => zones.has(slug)) ? "table-only" : "none";
 }
 
 export function unionZones(first: AwardExtraction, second: AwardExtraction, replaced: Set<string> = new Set()): { extraction: AwardExtraction; notices: string[] } {
   const extraction = structuredClone(first);
   const notices: string[] = [];
   const sets = extractedZoneSets(extraction);
-  const slugsOf = (set: ExtractedZoneSet): Set<string> => new Set(set.zones.map((z) => slugify(z.slug)));
-  const tableSets = sets.filter((set) => set.map !== null);
-  const curatedHere = (key: string, set: ExtractedZoneSet): boolean => {
-    if (!replaced.has(key)) return false;
-    const home = curatedZoneHome(key, slugsOf(sets[0]), tableSets.map(slugsOf));
-    return set.map === null ? home.home === "chart" : home.home === "table" && tableSets[home.set].zones === set.zones;
-  };
+  const curatedHere = (key: string, set: ExtractedZoneSet): boolean => set.map === null && replaced.has(key);
   for (const set of sets) {
     const mapName = mapKey(set.map);
     const where = inZoneMap(mapName);

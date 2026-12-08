@@ -1,3 +1,4 @@
+import { canonicalize } from "./canonical.js";
 import { statesOf } from "./checks.js";
 import { isValidMonthDay } from "./dates.js";
 import { stateOf, type Dataset, type Issue } from "./dataset.js";
@@ -18,6 +19,7 @@ interface ChartTable {
   trip: string;
   season: string | null;
   zones?: Record<string, Zone>;
+  within?: unknown;
   rows: ChartRow[];
 }
 interface ChartState {
@@ -40,6 +42,8 @@ const isDistanceOnly = (row: ChartRow): boolean => row.from === null && row.to =
 const isDistanceOnlyTable = (table: ChartTable): boolean => table.rows.length > 0 && table.rows.every(isDistanceOnly);
 const isZoneTable = (table: ChartTable): boolean => !isDistanceOnlyTable(table) && table.rows.some((r) => r.from !== null || r.to !== null);
 
+const canonicalJson = (value: unknown): string => JSON.stringify(canonicalize(value ?? null));
+
 function carrierList(carriers: unknown): string[] | null {
   const list = (carriers as { carriers?: unknown } | null)?.carriers;
   return Array.isArray(list) ? (list as string[]) : null;
@@ -60,7 +64,7 @@ function checkTableClashes(tables: ChartTable[], operator: string | undefined, r
   tables.forEach((distanceTable, d) => {
     if (!isDistanceOnlyTable(distanceTable)) return;
     tables.forEach((zoneTable, z) => {
-      if (isZoneTable(zoneTable) && carriersClash(distanceTable.carriers, zoneTable.carriers, operator)) {
+      if (isZoneTable(zoneTable) && canonicalJson(distanceTable.within) === canonicalJson(zoneTable.within) && carriersClash(distanceTable.carriers, zoneTable.carriers, operator)) {
         report(`tables[${Math.min(d, z)}] and tables[${Math.max(d, z)}] price the same carriers by zone and by distance; keep one`);
       }
     });
@@ -77,15 +81,21 @@ function checkTables(state: ChartState, operator: string | undefined, report: (m
     }
   }
   const firstWithKey = new Map<string, number>();
-  (state.tables ?? []).forEach((table, t) => {
-    const key = JSON.stringify([table.carriers, table.trip, table.season]);
+  const tables = state.tables ?? [];
+  tables.forEach((table, t) => {
+    const key = canonicalJson([table.carriers, table.trip, table.season, table.within]);
     const first = firstWithKey.get(key);
     if (first === undefined) firstWithKey.set(key, t);
+    else if (canonicalJson(tables[first].zones) !== canonicalJson(table.zones)) report(`tables[${first}] and tables[${t}] use different zone maps; one carrier set can use one zone map per trip and season`);
     else report(`tables[${first}] and tables[${t}] have the same carriers, trip and season; merge them`);
     if (table.season !== null && !seasonKeys.has(table.season)) report(`tables[${t}] uses season "${table.season}", which is not in seasons`);
     const zones = table.zones ?? state.zones ?? null;
     const zoneKeys = new Set(Object.keys(zones ?? {}));
     const zoneSetName = table.zones ? "the table's zones" : "zones";
+    if (typeof table.within === "string") {
+      if (zones === null) report(`tables[${t}] is limited to zone "${table.within}" but the chart has no zones`);
+      else if (!zoneKeys.has(table.within)) report(`tables[${t}] is limited to zone "${table.within}", which is not in ${zoneSetName}`);
+    }
     const withBand = table.rows.filter(isDistanceOnly).length;
     const namingZones = table.rows.filter((r) => r.from !== null || r.to !== null).length;
     if (zones !== null && withBand > 0 && namingZones > 0) {
@@ -106,7 +116,7 @@ function checkTables(state: ChartState, operator: string | undefined, report: (m
       }
     });
   });
-  if (zoneSets(state.zones, state.tables ?? []).length > 0) checkTableClashes(state.tables ?? [], operator, report);
+  if (zoneSets(state.zones, tables).length > 0) checkTableClashes(tables, operator, report);
 }
 
 function checkZoneOverlap(zones: Record<string, Zone>, owner: string, airports: Airport[], report: (message: string) => void): void {

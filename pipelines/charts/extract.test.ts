@@ -706,7 +706,7 @@ test("tables naming different zone maps never merge", () => {
   const { state, dropped } = toAwardState(x, "global/programs/xa-miles", KNOWN);
   assert.equal(state.tables?.length, 2);
   assert.ok(!dropped.some((d) => d.startsWith("merged")));
-  assert.match(writtenIssues(state), /same carriers, trip and season; merge them/);
+  assert.match(writtenIssues(state), /use different zone maps; one carrier set can use one zone map per trip and season/);
 });
 
 test("tables naming the same zone map merge as before", () => {
@@ -760,4 +760,93 @@ test("the two-run comparison flags a table that has its own zones in one run onl
 
 test("the award prompt asks for one zone map per distinct zone definition", () => {
   assert.ok(AWARD_SYSTEM_PROMPT.includes("zone_maps: when tables use different zone definitions (for example each partner airline has its own zone map), put the zones the chart itself defines in zones and give every other map as a zone_maps entry with a name and its zones. Each table's zone_map is the name of the zone map its rows use, or null when it uses zones."));
+});
+
+test("canonicalAwardState leaves off a table map equal to the chart's zones whatever its key order", () => {
+  const { state } = toAwardState(extraction(), "global/programs/xa-miles", KNOWN);
+  const reordered = Object.fromEntries(Object.entries(state.zones!).reverse().map(([slug, z]) => [slug, Object.fromEntries(Object.entries(z).reverse())])) as typeof state.zones;
+  const withMap = { ...state, tables: state.tables!.map((t) => ({ ...t, zones: reordered! })) };
+  assert.equal(canonicalAwardState(withMap).tables?.[0].zones, undefined);
+});
+
+const WITHIN_NONE: NonNullable<ReturnType<typeof extraction>["tables"][number]["within"]> = { zone: null, countries: [], regions: [], airports: [] };
+const limited = (within: Partial<typeof WITHIN_NONE> | null, over: Record<string, unknown> = {}) => {
+  const x = extraction({ surcharges_by_carrier: [] });
+  const general = x.tables[0];
+  x.tables = [general, { ...general, within: within === null ? null : { ...WITHIN_NONE, ...within }, rows: [{ ...general.rows[0], prices: prices(20000, 40000) }], ...over }];
+  return x;
+};
+
+test("a table limited to codes keeps them upper-cased and sorted, and the chart validates", () => {
+  const { state, dropped } = toAwardState(limited({ countries: ["us", "CA"], regions: ["us-hi"], airports: ["jfk"] }), "global/programs/xa-miles", KNOWN);
+  assert.deepEqual(state.tables?.map((t) => t.within), [undefined, { countries: ["CA", "US"], regions: ["US-HI"], airports: ["JFK"] }]);
+  assert.ok(!dropped.some((d) => d.startsWith("merged")), dropped.join("\n"));
+  assert.equal(writtenIssues(state), "");
+});
+
+test("a table limited to a zone keeps its slug, resolved against the table's zone map", () => {
+  const { state } = toAwardState(limited({ zone: "North America" }), "global/programs/xa-miles", KNOWN);
+  assert.equal(state.tables?.[1].within, "north-america");
+  const x = partnerMaps();
+  x.tables[1].within = { ...WITHIN_NONE, zone: "London" };
+  assert.equal(toAwardState(x, "global/programs/xa-miles", KNOWN).state.tables?.[1].within, "london");
+});
+
+test("a table limited to a zone its zone set lacks is dropped and reported", () => {
+  const x = partnerMaps();
+  x.tables[1].within = { ...WITHIN_NONE, zone: "Asia 1" };
+  const { state, dropped } = toAwardState(x, "global/programs/xa-miles", KNOWN);
+  assert.deepEqual(state.tables?.map((t) => t.carriers), ["own"]);
+  assert.ok(dropped.includes('a partners one-way table dropped: it is limited to zone "Asia 1", which its zones lack'), dropped.join("\n"));
+});
+
+test("a table whose area names nothing, or both a zone and codes, is dropped and reported", () => {
+  const empty = toAwardState(limited({}), "global/programs/xa-miles", KNOWN);
+  assert.equal(empty.state.tables?.length, 1);
+  assert.ok(empty.dropped.includes("a partners one-way table dropped: its within area names no zone and no codes"), empty.dropped.join("\n"));
+  const both = toAwardState(limited({ zone: "North America", countries: ["US"] }), "global/programs/xa-miles", KNOWN);
+  assert.equal(both.state.tables?.length, 1);
+  assert.ok(both.dropped.includes("a partners one-way table dropped: its within area names both a zone and codes"), both.dropped.join("\n"));
+});
+
+test("a table without an area has no within", () => {
+  const { state } = toAwardState(extraction(), "global/programs/xa-miles", KNOWN);
+  assert.equal("within" in state.tables![0], false);
+});
+
+test("tables limited to the same area merge; a limited table never merges with a general one", () => {
+  const x = limited({ countries: ["US", "CA"] });
+  x.tables.push({ ...x.tables[1], within: { ...WITHIN_NONE, countries: ["ca", "us"] }, rows: [{ ...x.tables[1].rows[0], from: "Asia 1", to: "Asia 1" }] });
+  const { state, dropped } = toAwardState(x, "global/programs/xa-miles", KNOWN);
+  assert.equal(state.tables?.length, 2);
+  assert.ok(dropped.includes("merged 2 tables for partners one-way regular within CA, US"), dropped.join("\n"));
+});
+
+test("a general table never fills a limited table's cabin with none", () => {
+  const x = limited({ countries: ["US"] }, { trip: "round-trip" });
+  x.tables[0].rows[0].prices = { economy: 1, premium: null, business: 2, first: "none" };
+  x.tables[1].rows[0].prices = { economy: 1, premium: null, business: 2, first: null };
+  const { state } = toAwardState(x, "global/programs/xa-miles", KNOWN);
+  assert.equal(state.tables?.find((t) => t.within !== undefined)?.rows[0].prices.first, null);
+});
+
+test("canonicalAwardState orders limited tables after general ones and sorts their codes", () => {
+  const { state } = toAwardState(limited({ countries: ["US"] }), "global/programs/xa-miles", KNOWN);
+  const shuffled = structuredClone(state);
+  shuffled.tables!.reverse();
+  shuffled.tables![0].within = { countries: ["US", "CA"], regions: [], airports: [] };
+  const canonical = canonicalAwardState(shuffled);
+  assert.deepEqual(canonical.tables?.map((t) => t.within), [undefined, { countries: ["CA", "US"], regions: [], airports: [] }]);
+  assert.deepEqual(canonicalAwardState(canonical), canonical);
+});
+
+test("the two-run comparison flags a table limited to an area in one run only", () => {
+  const first = toAwardState(limited({ countries: ["US"] }), "global/programs/xa-miles", KNOWN).state;
+  const second = toAwardState(limited({ countries: ["CA"] }), "global/programs/xa-miles", KNOWN).state;
+  assert.deepEqual(compareAwardRuns(first, first), []);
+  assert.match(compareAwardRuns(first, second).join("\n"), /within US/);
+});
+
+test("the award prompt asks for the area a table is limited to", () => {
+  assert.ok(AWARD_SYSTEM_PROMPT.includes("If a table applies only inside one area (e.g. flights within North America under a distance limit, or a program's own flights from its home airport), set within to that area."));
 });

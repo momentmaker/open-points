@@ -1,3 +1,4 @@
+import { canonicalize } from "./canonical.js";
 import type { Dataset } from "./dataset.js";
 import { AIRPORTS_ID } from "./kinds.js";
 
@@ -54,7 +55,7 @@ export function zoneSets(chartZones: Record<string, Zone> | null | undefined, ta
   const byContent = new Map<string, ZoneSet>();
   tables.forEach((t, i) => {
     if (t.zones === undefined) return;
-    const key = JSON.stringify(t.zones);
+    const key = JSON.stringify(canonicalize(t.zones));
     const seen = byContent.get(key);
     if (seen) seen.tables.push(i);
     else {

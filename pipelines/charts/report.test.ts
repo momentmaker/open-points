@@ -63,3 +63,12 @@ test("a table with its own zones lists them under its heading", () => {
   assert.match(md, /### Own flights, one-way\n\nZones for this table:\n\n- \*\*europe\*\*: GB; not LCY\n\n\| From \|/);
   assert.match(md, /### Partners, one-way\n\n\| From \|/);
 });
+
+test("a table limited to an area names it in its heading", () => {
+  const state = awardChartState() as any;
+  state.tables[0].within = { countries: ["CA", "US"], regions: ["MX-BCS"], airports: [] };
+  state.tables[1].within = "home";
+  const md = awardMarkdown("XA Miles", pages, state, none);
+  assert.match(md, /### Partners, one-way, within CA, US, MX-BCS\n/);
+  assert.match(md, /### Own flights, one-way, within zone home\n/);
+});

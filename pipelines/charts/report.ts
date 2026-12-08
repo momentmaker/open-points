@@ -1,6 +1,6 @@
 import { CABINS, type AwardChartState, type HotelChartState, type Table } from "../../src/awards.js";
 import type { UnfoundPrice } from "./check.js";
-import type { AwardExtraction, ChartPage } from "./extract.js";
+import { areaLabel, type AwardExtraction, type ChartPage } from "./extract.js";
 
 export interface ChartFindings {
   notices: string[];
@@ -17,7 +17,7 @@ const unitLabel = (unit: AwardChartState["unit"]): string => (unit.kind === "poi
 
 function tableTitle(table: Table): string {
   const carriers = typeof table.carriers === "object" ? table.carriers.carriers.join(", ") : table.carriers === "own" ? "Own flights" : table.carriers === "partners" ? "Partners" : "All airlines";
-  return `${carriers}, ${table.trip}${table.season ? `, ${table.season}` : ""}${table.distance_basis ? `, per ${table.distance_basis}` : ""}`;
+  return `${carriers}, ${table.trip}${table.season ? `, ${table.season}` : ""}${table.distance_basis ? `, per ${table.distance_basis}` : ""}${table.within === undefined ? "" : `, within ${areaLabel(table.within)}`}`;
 }
 
 function zoneLines(zones: NonNullable<AwardChartState["zones"]>): string[] {

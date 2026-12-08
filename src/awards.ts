@@ -1,6 +1,6 @@
 import { stateOf, type Dataset, type Entity } from "./dataset.js";
 import { isValidFullDate, toWindow } from "./dates.js";
-import { airportIndex, distanceMiles, zonesOf, type Airport, type Zone } from "./geo.js";
+import { airportIndex, distanceMiles, inZone, zonesOf, type Airport, type Zone } from "./geo.js";
 import { isVerifiedAsOf, type Source, type Timeline } from "./replay.js";
 import { canBook } from "./routes.js";
 
@@ -21,12 +21,18 @@ export interface Row {
   prices: Prices;
 }
 export type CarrierSet = "own" | "partners" | "all" | { carriers: string[] };
+export interface Area {
+  countries: string[];
+  regions: string[];
+  airports: string[];
+}
 export interface Table {
   carriers: CarrierSet;
   trip: "one-way" | "round-trip";
   season: string | null;
   distance_basis?: "trip" | "segment";
   zones?: Record<string, Zone>;
+  within?: string | Area;
   rows: Row[];
 }
 export interface Notes {
@@ -161,16 +167,37 @@ function priceTable(state: AwardChartState, table: Table, legs: (readonly [Airpo
   return { kind: "priced", points: total, zones, nearEdge };
 }
 
-function matchingTables(state: AwardChartState, carrier: string, own: boolean): Table[] {
-  const all = state.tables ?? [];
-  const listed = all.filter((t) => typeof t.carriers === "object" && t.carriers.carriers.includes(carrier));
-  if (listed.length > 0) return listed;
-  return all.filter((t) => t.carriers === "all" || t.carriers === (own ? "own" : "partners"));
+const inArea = (airport: Airport, area: Area): boolean => area.airports.includes(airport.iata) || area.regions.includes(airport.region) || area.countries.includes(airport.country);
+
+// A within table applies only when every airport of the itinerary is inside its area.
+// null means the table names a zone its zone set lacks, so whether it applies is unknown.
+function withinHolds(state: AwardChartState, table: Table, stops: Airport[]): boolean | null {
+  const within = table.within;
+  if (within === undefined) return true;
+  if (typeof within !== "string") return stops.every((a) => inArea(a, within));
+  const zones = table.zones ?? state.zones;
+  return zones && Object.hasOwn(zones, within) ? stops.every((a) => inZone(a, zones[within])) : null;
 }
 
-function pickTables(state: AwardChartState, carrier: string, own: boolean, date: string | undefined): Table[] {
-  const matching = matchingTables(state, carrier, own);
-  if (date === undefined) return matching;
+// Precedence: a listed carrier table limited to the trip's area, then a listed table, then a general
+// table limited to the area, then a general table. A listed table and a general limited table both
+// applying could each be meant, so that case is left unknown rather than guessed.
+function matchingTables(state: AwardChartState, carrier: string, own: boolean, stops: Airport[]): Table[] | string {
+  const isListed = (t: Table): boolean => typeof t.carriers === "object" && t.carriers.carriers.includes(carrier);
+  const candidates = (state.tables ?? []).filter((t) => isListed(t) || t.carriers === "all" || t.carriers === (own ? "own" : "partners"));
+  const unresolved = candidates.find((t) => withinHolds(state, t, stops) === null);
+  if (unresolved) return `a table is limited to zone "${unresolved.within}", which its zones lack`;
+  const applying = candidates.filter((t) => withinHolds(state, t, stops));
+  const tier = (listed: boolean, limited: boolean) => applying.filter((t) => isListed(t) === listed && (t.within !== undefined) === limited);
+  const [listedLimited, listed, generalLimited, general] = [tier(true, true), tier(true, false), tier(false, true), tier(false, false)];
+  if (listedLimited.length > 0) return listedLimited;
+  if (listed.length > 0 && generalLimited.length > 0) return `both a table naming ${carrier} and a table limited to an area apply; check the chart`;
+  return [listed, generalLimited, general].find((t) => t.length > 0) ?? [];
+}
+
+function pickTables(state: AwardChartState, carrier: string, own: boolean, stops: Airport[], date: string | undefined): Table[] | string {
+  const matching = matchingTables(state, carrier, own, stops);
+  if (typeof matching === "string" || date === undefined) return matching;
   const seasonal = matching.filter((t) => t.season !== null && (state.seasons?.[t.season] ?? []).some((r) => inSeason(r, date)));
   if (seasonal.length > 0) return seasonal;
   return matching.filter((t) => t.season === null);
@@ -211,7 +238,8 @@ export function awardPrice(dataset: Dataset, request: AwardRequest, opts: { asOf
 
   const programState = stateOf(dataset.entities.get(program) as Entity, { asOf }) as { operator?: string } | null;
   const own = programState?.operator === carrier;
-  const tables = pickTables(state, carrier, own, request.date);
+  const tables = pickTables(state, carrier, own, stops, request.date);
+  if (typeof tables === "string") return { status: "unknown", program, reason: "no-row", detail: `${tables} in ${entity.id}` };
   if (tables.length === 0) {
     const when = request.date ? ` for ${request.date}` : "";
     return { status: "unknown", program, reason: "no-row", detail: `no ${own ? "own-flight" : "partner"} table${when} in ${entity.id}` };
@@ -238,6 +266,7 @@ export function awardPrice(dataset: Dataset, request: AwardRequest, opts: { asOf
   const max = Math.max(...values);
   const single = chosen.length === 1;
   const first = chosen[0].p;
+  const sameZones = chosen.every((x) => JSON.stringify(x.p.result.zones) === JSON.stringify(first.result.zones));
   return {
     status: "priced",
     program,
@@ -245,7 +274,7 @@ export function awardPrice(dataset: Dataset, request: AwardRequest, opts: { asOf
     unit: state.unit,
     trip: units[0].trip,
     halved: units[0].halved,
-    zones: first.result.zones,
+    zones: sameZones ? first.result.zones : null,
     distance,
     near_band_edge: chosen.some((x) => x.p.result.nearEdge),
     season: single ? first.table.season : null,

@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { awardOptions, awardPrice, hotelPrice, inSeason } from "./awards.js";
 import { at, AWARD, carrier, datasetWith, setChart, XA } from "./award-fixtures.js";
 import { distanceMiles } from "./geo.js";
-import { airlineProgramState, awardChartState, carrierState, event, hotelChartState, source, timeline } from "./test-fixtures.js";
+import { airlineProgramState, airport, airportsFile, awardChartState, carrierState, event, hotelChartState, source, TEST_AIRPORTS, timeline } from "./test-fixtures.js";
 
 const base = { program: XA, from: "SFO", to: "HND", cabin: "business" as const, carrier: carrier("xb") };
 const points = (q: unknown) => (q as { points: unknown }).points;
@@ -352,4 +352,132 @@ test("a table without its own zones still uses the chart's", () => {
   const state = partnerZoneMaps();
   (state.tables as any)[1] = structuredClone((awardChartState().tables as any)[0]);
   assert.equal(points(awardPrice(datasetWith((w) => setChart(w, state)), base, { asOf: "2026-12-07" })), 75000);
+});
+
+test("a multi-table quote gives zones only when every chosen table resolved the same ones", () => {
+  const same = awardPrice(datasetWith((w) => setChart(w, seasonal())), base, { asOf: "2026-12-07" });
+  assert.deepEqual(same.status === "priced" && same.zones, { from: "home", to: "asia" });
+  const state = seasonal();
+  const zone = (countries: string[]) => ({ countries, regions: [], regions_exclude: [], airports_include: [], airports_exclude: [] });
+  (state.tables as any)[2].zones = { us: zone(["US"]), japan: zone(["JP"]) };
+  (state.tables as any)[2].rows = [{ ...(state.tables as any)[2].rows[0], from: "us", to: "japan" }];
+  const mixed = awardPrice(datasetWith((w) => setChart(w, state)), base, { asOf: "2026-12-07" });
+  assert.deepEqual(points(mixed), { min: 75000, max: 95000 });
+  assert.equal(mixed.status === "priced" && mixed.zones, null);
+});
+
+const NORTH_AMERICA_AIRPORTS = [...TEST_AIRPORTS, airport("ORD", "US", "US-IL", 41.9786, -87.9048), airport("YYZ", "CA", "CA-ON", 43.6777, -79.6248)].sort((a, b) => a.iata.localeCompare(b.iata));
+const band = (min: number, max: number | null, business: number) => ({ from: null, to: null, symmetric: true, distance: { min, max }, prices: { economy: null, premium: null, business, first: null } });
+const NORTH_AMERICA = { countries: ["CA", "US"], regions: [], airports: [] };
+const generalBands = () => [band(0, 1151, 11000), band(1151, 3000, 20000), band(3000, 4000, 25000), band(4000, null, 50000)];
+const shortHaulBands = () => [band(0, 1151, 9000)];
+
+function avios(tables: Record<string, unknown>[], overrides: Record<string, unknown> = {}) {
+  const state = awardChartState({ zones: null, distance_basis: "segment", tables, ...overrides });
+  return datasetWith((w) => {
+    w["global/geo/airports"] = airportsFile(NORTH_AMERICA_AIRPORTS);
+    setChart(w, state);
+  });
+}
+
+const partnerTables = () => [
+  { carriers: "partners", trip: "one-way", season: null, rows: generalBands() },
+  { carriers: "partners", trip: "one-way", season: null, within: NORTH_AMERICA, rows: shortHaulBands() },
+];
+const trip = (from: string, to: string, over: Record<string, unknown> = {}) => ({ ...base, from, to, ...over });
+
+test("a table limited to North America prices JFK to ORD; the general table prices JFK to LHR", () => {
+  const dataset = avios(partnerTables());
+  assert.equal(points(awardPrice(dataset, trip("JFK", "ORD"), { asOf: "2026-12-07" })), 9000);
+  assert.equal(points(awardPrice(dataset, trip("JFK", "LHR"), { asOf: "2026-12-07" })), 25000);
+});
+
+test("the limited table wins over the general one when both could price the trip", () => {
+  const dataset = avios(partnerTables());
+  const quote = awardPrice(dataset, trip("JFK", "YYZ"), { asOf: "2026-12-07" });
+  assert.equal(points(quote), 9000);
+  const reversed = avios([...partnerTables()].reverse());
+  assert.equal(points(awardPrice(reversed, trip("YYZ", "JFK"), { asOf: "2026-12-07" })), 9000);
+});
+
+test("a limited table never prices a trip with any airport outside its area; the general table does", () => {
+  const dataset = avios([{ ...partnerTables()[0] }, { ...partnerTables()[1], rows: [band(0, null, 1)] }]);
+  const general = (from: string, to: string) => {
+    const miles = distanceMiles(at(from), at(to));
+    return generalBands().find((b) => miles >= b.distance.min && (b.distance.max === null || miles < b.distance.max))!.prices.business;
+  };
+  assert.equal(points(awardPrice(dataset, trip("LHR", "JFK"), { asOf: "2026-12-07" })), general("LHR", "JFK"));
+  assert.equal(points(awardPrice(dataset, trip("JFK", "LHR"), { asOf: "2026-12-07" })), general("JFK", "LHR"));
+  assert.equal(points(awardPrice(dataset, trip("JFK", "SFO", { via: ["LHR"] }), { asOf: "2026-12-07" })), general("JFK", "LHR") + general("LHR", "SFO"));
+  assert.equal(points(awardPrice(dataset, trip("JFK", "SFO", { via: ["ORD"] }), { asOf: "2026-12-07" })), 2);
+});
+
+test("a trip inside the area beyond the limited table's bands is unknown, not the general price", () => {
+  const quote = awardPrice(avios(partnerTables()), trip("JFK", "SFO"), { asOf: "2026-12-07" });
+  assert.equal(quote.status === "unknown" && quote.reason, "no-row");
+});
+
+test("a limited table may name a zone, resolved against the table's own zones", () => {
+  const zone = (countries: string[]) => ({ countries, regions: [], regions_exclude: [], airports_include: [], airports_exclude: [] });
+  const dataset = avios([
+    { carriers: "partners", trip: "one-way", season: null, rows: generalBands() },
+    { carriers: "partners", trip: "one-way", season: null, zones: { "north-america": zone(["US", "CA"]) }, within: "north-america", rows: shortHaulBands() },
+  ]);
+  assert.equal(points(awardPrice(dataset, trip("JFK", "ORD"), { asOf: "2026-12-07" })), 9000);
+  assert.equal(points(awardPrice(dataset, trip("JFK", "LHR"), { asOf: "2026-12-07" })), 25000);
+});
+
+test("a limited table naming a zone its zone set lacks makes the quote unknown", () => {
+  const dataset = avios([
+    { carriers: "partners", trip: "one-way", season: null, rows: generalBands() },
+    { carriers: "partners", trip: "one-way", season: null, within: "north-america", rows: shortHaulBands() },
+  ]);
+  const quote = awardPrice(dataset, trip("JFK", "LHR"), { asOf: "2026-12-07" });
+  assert.equal(quote.status, "unknown");
+  assert.match(quote.status === "unknown" ? quote.detail : "", /north-america/);
+});
+
+test("a limited table naming the carrier does not hide the general table outside its area", () => {
+  const dataset = avios([
+    { carriers: "partners", trip: "one-way", season: null, rows: generalBands() },
+    { carriers: { carriers: [carrier("xb")] }, trip: "one-way", season: null, within: NORTH_AMERICA, rows: shortHaulBands() },
+  ]);
+  assert.equal(points(awardPrice(dataset, trip("JFK", "ORD"), { asOf: "2026-12-07" })), 9000);
+  assert.equal(points(awardPrice(dataset, trip("JFK", "LHR"), { asOf: "2026-12-07" })), 25000);
+});
+
+test("a limited table naming the carrier beats a general table naming it inside the area", () => {
+  const dataset = avios([
+    { carriers: { carriers: [carrier("xb")] }, trip: "one-way", season: null, rows: generalBands() },
+    { carriers: { carriers: [carrier("xb")] }, trip: "one-way", season: null, within: NORTH_AMERICA, rows: shortHaulBands() },
+  ]);
+  assert.equal(points(awardPrice(dataset, trip("JFK", "ORD"), { asOf: "2026-12-07" })), 9000);
+});
+
+test("a limited partners table and a table naming the carrier both applying is unknown, not a guess", () => {
+  const dataset = avios([
+    { carriers: { carriers: [carrier("xb")] }, trip: "one-way", season: null, rows: generalBands() },
+    { carriers: "partners", trip: "one-way", season: null, within: NORTH_AMERICA, rows: shortHaulBands() },
+  ]);
+  const inside = awardPrice(dataset, trip("JFK", "ORD"), { asOf: "2026-12-07" });
+  assert.equal(inside.status, "unknown");
+  assert.match(inside.status === "unknown" ? inside.detail : "", /limited to an area/);
+  assert.equal(points(awardPrice(dataset, trip("JFK", "LHR"), { asOf: "2026-12-07" })), 25000);
+});
+
+test("a limited table applies only to the carriers it covers", () => {
+  const dataset = avios([
+    { carriers: "all", trip: "one-way", season: null, rows: generalBands() },
+    { carriers: "own", trip: "one-way", season: null, within: NORTH_AMERICA, rows: shortHaulBands() },
+  ]);
+  assert.equal(points(awardPrice(dataset, trip("JFK", "ORD"), { asOf: "2026-12-07" })), 11000);
+  assert.equal(points(awardPrice(dataset, trip("JFK", "ORD", { carrier: carrier("xa") }), { asOf: "2026-12-07" })), 9000);
+});
+
+test("inside the area, seasons are picked among the limited tables only", () => {
+  const seasons = { peak: [{ start: "2027-03-14", end: "2027-04-06" }] };
+  const dataset = avios([...partnerTables(), { carriers: "partners", trip: "one-way", season: "peak", rows: generalBands().map((b) => ({ ...b, prices: { ...b.prices, business: b.prices.business * 2 } })) }], { seasons });
+  assert.equal(points(awardPrice(dataset, trip("JFK", "ORD", { date: "2027-03-20" }), { asOf: "2026-12-07" })), 9000);
+  assert.equal(points(awardPrice(dataset, trip("JFK", "LHR", { date: "2027-03-20" }), { asOf: "2026-12-07" })), 50000);
+  assert.equal(points(awardPrice(dataset, trip("JFK", "ORD"), { asOf: "2026-12-07" })), 9000);
 });

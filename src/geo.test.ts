@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { loadDataset } from "./dataset.js";
-import { airportIndex, distanceMiles, inZone, zonesOf, type Airport, type Zone } from "./geo.js";
+import { airportIndex, distanceMiles, inZone, zoneSets, zonesOf, type Airport, type Zone } from "./geo.js";
 import { chartWorld, smallWorld, TEST_AIRPORTS, writeData } from "./test-fixtures.js";
 
 const at = (code: string): Airport => {
@@ -44,4 +44,11 @@ test("airportIndex reads the airports table, and is empty without one", () => {
   const index = airportIndex(loadDataset(writeData(chartWorld())).dataset);
   assert.equal(index.get("HND")?.region, "JP-13");
   assert.equal(airportIndex(loadDataset(writeData(smallWorld())).dataset).size, 0);
+});
+
+test("zoneSets groups table maps with the same zones whatever their key order", () => {
+  const europe = zone({ countries: ["GB"] });
+  const reordered = { airports_exclude: [], airports_include: [], regions_exclude: [], regions: [], countries: ["GB"] } as Zone;
+  const sets = zoneSets(null, [{ zones: { europe, home: zone({ countries: ["US"] }) } }, { zones: { home: zone({ countries: ["US"] }), europe: reordered } }]);
+  assert.deepEqual(sets.map((s) => s.tables), [[0, 1]]);
 });
