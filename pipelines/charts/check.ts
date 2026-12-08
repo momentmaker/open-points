@@ -21,7 +21,7 @@ function priceForms(n: number): string[] {
 }
 
 const THOUSANDS_SEPARATOR = "[ \\u00A0\\u2009\\u202F.]";
-const SAYS_VALUES_IN_THOUSANDS = /\bin thousands\b|\bthousands of (miles|points|avios)\b|\(in 1,?000|\(0{3}s?\)|'0{3}s?\b|[x×] ?1,?000\b/gi;
+const SAYS_VALUES_IN_THOUSANDS = /\bin thousands\b|\bthousands of (miles|points|avios)\b|\(in 1,?000|\(0{3}s?\)|'0{3}s?\b|[x×] ?1,?000\b|单位[：:]\s*千/gi;
 // A chart that says "values in thousands" usually says it once, above a few tables; text further on is not covered.
 const THOUSANDS_LABEL_REACH = 6000;
 

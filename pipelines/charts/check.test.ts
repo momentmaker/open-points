@@ -29,6 +29,14 @@ test("a price in thousands is found only on a page that says its values are in t
   assert.equal(statesPrice("Mileage required (in 1,000 miles)\nZone F 90 180 260", 90000), true);
 });
 
+test("a Chinese unit label in thousands of points counts as a thousands label", () => {
+  const own = "东航中国大陆航线兑奖标准（单位：千点，单程）\n| 1-600公里 | 6 | 8 | 11";
+  assert.equal(statesPrice(own, 6000), true);
+  assert.equal(statesPrice(own, 11000), true);
+  assert.equal(statesPrice("合作伙伴航班之国内航线单程兑奖标准表（单位：千点）\n| 1-1200KM | 15 | 25 | 30", 25000), true);
+  assert.equal(statesPrice("| 1-600公里 | 6 | 8 | 11", 6000), false);
+});
+
 test("a price in thousands far below the page's thousands label is not found", () => {
   const page = `Values in thousands of miles.\nTaiwan 60 75 90\n${"Terms and conditions apply. ".repeat(300)}\nEurope 105 115 125`;
   assert.equal(statesPrice(page, 60000), true);
