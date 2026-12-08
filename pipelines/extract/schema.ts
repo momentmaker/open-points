@@ -57,6 +57,7 @@ export function extractedCardSchema(categories: [string, ...string[]]) {
           spend_minor: z.number().int(),
           currency: z.string(),
           months: z.number().int(),
+          up_to: z.boolean().optional().describe("True when the page states the bonus as a ceiling: 'as high as 85,000' or 'up to 85,000'"),
         })
         .nullable(),
       quote,

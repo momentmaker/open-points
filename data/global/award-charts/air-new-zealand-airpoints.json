@@ -1,0 +1,201 @@
+{
+  "$schema": "https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0/schema/v0/award-chart.schema.json",
+  "id": "global/award-charts/air-new-zealand-airpoints",
+  "events": [],
+  "initial": {
+    "effective": "2018-11-06",
+    "sources": [
+      {
+        "accessed": "2026-12-07",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "The chart is to be applied to every sector of a partner itinerary.",
+        "type": "primary",
+        "url": "https://www.airnewzealand.com/en-nz/airline-partner-reward-chart"
+      },
+      {
+        "accessed": "2026-12-07",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "10,000 + 750 1,600 2,500",
+        "type": "primary",
+        "url": "https://www.airnewzealand.com.au/airline-partner-reward-chart"
+      },
+      {
+        "accessed": "2026-12-07",
+        "archive_url": null,
+        "kind": "blog",
+        "quote": null,
+        "type": "secondary",
+        "url": "https://www.pointhacks.com.au/airpoints/using-airpoints-dollars-partner-airlines/"
+      },
+      {
+        "accessed": "2026-12-07",
+        "archive_url": null,
+        "kind": "blog",
+        "quote": null,
+        "type": "secondary",
+        "url": "https://www.australianfrequentflyer.com.au/best-airpoints-dollars-redemptions/"
+      }
+    ],
+    "state": {
+      "distance_basis": "segment",
+      "dynamic": null,
+      "dynamic_carriers": [
+        "global/carriers/nz"
+      ],
+      "notes": {
+        "mixed_cabin": null,
+        "open_jaw": null,
+        "stopovers": "Rewards are charged per sector, so a stop at a connecting point costs no extra Airpoints Dollars."
+      },
+      "one_way": "allowed",
+      "pricing": "chart",
+      "program": "global/programs/air-new-zealand-airpoints",
+      "seasons": null,
+      "surcharges": {
+        "by_carrier": {
+          "global/carriers/tg": {
+            "level": "none",
+            "typical_usd": null
+          }
+        },
+        "default": null
+      },
+      "tables": [
+        {
+          "carriers": "partners",
+          "rows": [
+            {
+              "distance": {
+                "max": 622,
+                "min": 0
+              },
+              "from": null,
+              "prices": {
+                "business": 250,
+                "economy": 125,
+                "first": 375,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": null
+            },
+            {
+              "distance": {
+                "max": 1243,
+                "min": 622
+              },
+              "from": null,
+              "prices": {
+                "business": 300,
+                "economy": 150,
+                "first": 400,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": null
+            },
+            {
+              "distance": {
+                "max": 1865,
+                "min": 1243
+              },
+              "from": null,
+              "prices": {
+                "business": 500,
+                "economy": 250,
+                "first": 750,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": null
+            },
+            {
+              "distance": {
+                "max": 2486,
+                "min": 1865
+              },
+              "from": null,
+              "prices": {
+                "business": 650,
+                "economy": 375,
+                "first": 1000,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": null
+            },
+            {
+              "distance": {
+                "max": 3107,
+                "min": 2486
+              },
+              "from": null,
+              "prices": {
+                "business": 800,
+                "economy": 450,
+                "first": 1250,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": null
+            },
+            {
+              "distance": {
+                "max": 4661,
+                "min": 3107
+              },
+              "from": null,
+              "prices": {
+                "business": 1000,
+                "economy": 550,
+                "first": 1500,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": null
+            },
+            {
+              "distance": {
+                "max": 6214,
+                "min": 4661
+              },
+              "from": null,
+              "prices": {
+                "business": 1300,
+                "economy": 650,
+                "first": 2000,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": null
+            },
+            {
+              "distance": {
+                "max": null,
+                "min": 6214
+              },
+              "from": null,
+              "prices": {
+                "business": 1600,
+                "economy": 750,
+                "first": 2500,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": null
+            }
+          ],
+          "season": null,
+          "trip": "one-way"
+        }
+      ],
+      "unit": {
+        "kind": "named",
+        "name": "Airpoints Dollars"
+      },
+      "zones": null
+    }
+  }
+}

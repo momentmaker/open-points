@@ -24,8 +24,8 @@ export function describeValue(path: string, value: unknown): string {
   if (value === undefined || value === null) return "nothing";
   if (path === "/annual_fee") return money((value as { amount: number }).amount);
   if (path === "/offers/public") {
-    const tier = (value as { tiers: { spend: { amount: number }; months: number; rewards: { points: number }[] }[] }).tiers[0];
-    return `${tier.rewards[0].points.toLocaleString("en-US")} points after ${money(tier.spend.amount)} in ${tier.months} months`;
+    const tier = (value as { tiers: { spend: { amount: number }; months: number; up_to?: boolean; rewards: { points: number }[] }[] }).tiers[0];
+    return `${tier.up_to ? "up to " : ""}${tier.rewards[0].points.toLocaleString("en-US")} points after ${money(tier.spend.amount)} in ${tier.months} months`;
   }
   if (path === "/fx_fee_bps") return value === 0 ? "no foreign transaction fee" : `${(value as number) / 100}%`;
   return `${(value as { points: number }).points}x`;

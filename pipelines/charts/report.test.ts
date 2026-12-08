@@ -16,6 +16,18 @@ test("the award report shows each table as a markdown table with zones and bands
   assert.match(md, /https:\/\/air\.example\/chart/);
 });
 
+test("the award report shows the unit next to the pricing", () => {
+  assert.match(awardMarkdown("XA Miles", pages, awardChartState() as never, none), /Pricing: \*\*chart\*\*\. Unit: points\./);
+  assert.match(awardMarkdown("XA Miles", pages, awardChartState({ unit: { kind: "named", name: "Airpoints Dollars" } }) as never, none), /Unit: Airpoints Dollars\./);
+  assert.match(awardMarkdown("XA Miles", pages, awardChartState({ unit: { kind: "currency", currency: "NZD" } }) as never, none), /Unit: NZD\./);
+});
+
+test("the award report names carriers priced dynamically under the pricing line, only when there are some", () => {
+  const listed = awardMarkdown("XA Miles", pages, awardChartState({ dynamic_carriers: ["global/carriers/xb", "global/carriers/xa"] }) as never, none);
+  assert.match(listed, /Surcharges: low\.\n\nPriced dynamically: global\/carriers\/xb, global\/carriers\/xa\n/);
+  assert.doesNotMatch(awardMarkdown("XA Miles", pages, awardChartState() as never, none), /Priced dynamically/);
+});
+
 test("the report lists every finding a reviewer must check", () => {
   const md = awardMarkdown("XA Miles", pages, awardChartState() as never, {
     notices: [],
@@ -35,4 +47,28 @@ test("the hotel report shows a category by season table", () => {
   assert.match(md, /\| Category \| off-peak \| peak \| standard \|/);
   assert.match(md, /\| 1 \| 3,500 \| 6,500 \| 5,000 \|/);
   assert.match(md, /\| 2 \| 6,500 \| — \| 8,000 \|/);
+});
+
+test("a table with its own distance basis says so in its heading", () => {
+  const state = awardChartState() as any;
+  state.tables[0].distance_basis = "segment";
+  assert.match(awardMarkdown("XA Miles", pages, state, none), /### Partners, one-way, per segment/);
+  assert.match(awardMarkdown("XA Miles", pages, awardChartState() as never, none), /### Partners, one-way\n/);
+});
+
+test("a table with its own zones lists them under its heading", () => {
+  const state = awardChartState() as any;
+  state.tables[1].zones = { europe: { countries: ["GB"], regions: [], regions_exclude: [], airports_include: [], airports_exclude: ["LCY"] } };
+  const md = awardMarkdown("XA Miles", pages, state, none);
+  assert.match(md, /### Own flights, one-way\n\nZones for this table:\n\n- \*\*europe\*\*: GB; not LCY\n\n\| From \|/);
+  assert.match(md, /### Partners, one-way\n\n\| From \|/);
+});
+
+test("a table limited to an area names it in its heading", () => {
+  const state = awardChartState() as any;
+  state.tables[0].within = { countries: ["CA", "US"], regions: ["MX-BCS"], airports: [] };
+  state.tables[1].within = "home";
+  const md = awardMarkdown("XA Miles", pages, state, none);
+  assert.match(md, /### Partners, one-way, within CA, US, MX-BCS\n/);
+  assert.match(md, /### Own flights, one-way, within zone home\n/);
 });

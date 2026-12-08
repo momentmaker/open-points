@@ -20,6 +20,9 @@
   "expected": {
     "program": "global/programs/aeroplan",
     "pricing": "chart",
+    "unit": {
+      "kind": "points"
+    },
     "one_way": "allowed",
     "zones": {
       "atlantic": {
@@ -416,6 +419,12 @@
       "by_carrier": {}
     },
     "dynamic": null,
+    "dynamic_carriers": [
+      "global/carriers/ac",
+      "global/carriers/ek",
+      "global/carriers/ey",
+      "global/carriers/ua"
+    ],
     "notes": {
       "stopovers": "One stopover can be added to a one-way award for 5,000 points.",
       "open_jaw": null,

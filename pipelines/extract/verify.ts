@@ -16,6 +16,7 @@ export interface Rejected {
 }
 
 const TRADEMARKS = /[®™℠]/g;
+// Amex prints a rate as a heading ("3X MILES At Delta") on the line above the description the model quotes.
 const CONTEXT_CHARS = 24;
 
 export function statesNumber(quote: string, value: number, notDollars = false): boolean {
@@ -74,8 +75,10 @@ export function verifyQuotes(extracted: ExtractedCard, pageText: string): { extr
     check("fx_fee_bps", fx.quote, onPage(fx.quote) && statesFxFee(fx.quote, bps), () => (fx.value = null));
   }
   if (offer.value !== null) {
-    const { points } = offer.value;
-    check("public_offer", offer.quote, onPage(offer.quote) && (statesNumber(offer.quote, points, true) || statesNumberNearby(withContext(offer.quote), points, true)), () => (offer.value = null));
+    const { points, spend_minor } = offer.value;
+    const statesPoints = (quote: string) => statesNumber(quote, points, true) || statesNumberNearby(withContext(quote), points, true);
+    const statesSpend = (quote: string) => statesNumber(quote, spend_minor / 100) || statesNumber(quote, spend_minor);
+    check("public_offer", offer.quote, onPage(offer.quote) && statesPoints(offer.quote) && statesSpend(offer.quote), () => (offer.value = null));
   }
   result.earn = result.earn.filter((rate) => {
     if (onPage(rate.quote) && (statesNumber(rate.quote, rate.points) || statesNumberNearby(withContext(rate.quote), rate.points))) return true;

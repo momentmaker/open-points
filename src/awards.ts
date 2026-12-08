@@ -1,6 +1,6 @@
 import { stateOf, type Dataset, type Entity } from "./dataset.js";
 import { isValidFullDate, toWindow } from "./dates.js";
-import { airportIndex, distanceMiles, zonesOf, type Airport, type Zone } from "./geo.js";
+import { airportIndex, distanceMiles, inZone, zonesOf, type Airport, type Zone } from "./geo.js";
 import { isVerifiedAsOf, type Source, type Timeline } from "./replay.js";
 import { canBook } from "./routes.js";
 
@@ -21,10 +21,18 @@ export interface Row {
   prices: Prices;
 }
 export type CarrierSet = "own" | "partners" | "all" | { carriers: string[] };
+export interface Area {
+  countries: string[];
+  regions: string[];
+  airports: string[];
+}
 export interface Table {
   carriers: CarrierSet;
   trip: "one-way" | "round-trip";
   season: string | null;
+  distance_basis?: "trip" | "segment";
+  zones?: Record<string, Zone>;
+  within?: string | Area;
   rows: Row[];
 }
 export interface Notes {
@@ -32,16 +40,28 @@ export interface Notes {
   open_jaw: string | null;
   mixed_cabin: string | null;
 }
+export type PriceUnit = { kind: "points" } | { kind: "currency"; currency: string } | { kind: "named"; name: string };
+
+export type SeasonRange = { start: string; end: string } | { start: string; end: string; recurring: true };
+
+export function inSeason(range: SeasonRange, date: string): boolean {
+  if (!("recurring" in range)) return range.start <= date && date <= range.end;
+  const monthDay = date.slice(5);
+  return range.start <= range.end ? range.start <= monthDay && monthDay <= range.end : monthDay >= range.start || monthDay <= range.end;
+}
+
 export interface AwardChartState {
   program: string;
   pricing: "chart" | "dynamic" | "unknown";
+  unit: PriceUnit;
   one_way: "allowed" | "half-round-trip" | "not-allowed" | null;
   zones: Record<string, Zone> | null;
   tables: Table[] | null;
   distance_basis: "trip" | "segment" | null;
-  seasons: Record<string, { start: string; end: string }[]> | null;
+  seasons: Record<string, SeasonRange[]> | null;
   surcharges: { default: Level; by_carrier: Record<string, { level: Level; typical_usd: number | null }> };
   dynamic: { floor: Prices | null; cap: Prices | null } | null;
+  dynamic_carriers: string[];
   notes: Notes;
 }
 
@@ -60,6 +80,7 @@ export type AwardQuote =
       status: "priced";
       program: string;
       points: number | { min: number; max: number };
+      unit: PriceUnit;
       trip: "one-way" | "round-trip";
       halved: boolean;
       zones: { from: string | null; to: string | null } | null;
@@ -72,7 +93,7 @@ export type AwardQuote =
       sources: Source[];
       notes: Notes;
     }
-  | { status: "dynamic"; program: string; floor: number | null; cap: number | null; verified: boolean; sources: Source[] }
+  | { status: "dynamic"; program: string; floor: number | null; cap: number | null; unit: PriceUnit; verified: boolean; sources: Source[] }
   | { status: "not-bookable"; program: string; reason: "carrier" | "cabin" }
   | { status: "unknown"; program: string; reason: "no-chart" | "no-zone" | "no-row" | "no-price"; detail: string };
 
@@ -121,15 +142,17 @@ function priceTable(state: AwardChartState, table: Table, legs: (readonly [Airpo
   let total = 0;
   let nearEdge = false;
   let zones: { from: string | null; to: string | null } | null = null;
+  const distanceOnly = table.rows.length > 0 && table.rows.every((r) => r.from === null && r.to === null && r.distance !== null);
   for (const [from, to] of legs) {
     const distance = tripDistance ?? distanceMiles(from, to);
     let zoneFrom: string | null = null;
     let zoneTo: string | null = null;
-    if (state.zones) {
-      zoneFrom = zonesOf(from, state.zones)[0] ?? null;
-      zoneTo = zonesOf(to, state.zones)[0] ?? null;
+    const zoneSet = table.zones ?? state.zones;
+    if (zoneSet && !distanceOnly) {
+      zoneFrom = zonesOf(from, zoneSet)[0] ?? null;
+      zoneTo = zonesOf(to, zoneSet)[0] ?? null;
       const missing = zoneFrom === null ? from : zoneTo === null ? to : null;
-      if (missing) return { kind: "unknown", reason: "no-zone", detail: `${missing.iata} is in no zone of this chart` };
+      if (missing) return { kind: "unknown", reason: "no-zone", detail: `${missing.iata} is in no zone of this ${table.zones ? "table" : "chart"}` };
     }
     const label = `${zoneFrom ?? from.iata} → ${zoneTo ?? to.iata}`;
     const row = table.rows.find((r) => matchesPair(r, zoneFrom, zoneTo) && inBand(r.distance, distance));
@@ -144,18 +167,57 @@ function priceTable(state: AwardChartState, table: Table, legs: (readonly [Airpo
   return { kind: "priced", points: total, zones, nearEdge };
 }
 
-function matchingTables(state: AwardChartState, carrier: string, own: boolean): Table[] {
-  const all = state.tables ?? [];
-  const listed = all.filter((t) => typeof t.carriers === "object" && t.carriers.carriers.includes(carrier));
-  if (listed.length > 0) return listed;
-  return all.filter((t) => t.carriers === "all" || t.carriers === (own ? "own" : "partners"));
+const inArea = (airport: Airport, area: Area): boolean => area.airports.includes(airport.iata) || area.regions.includes(airport.region) || area.countries.includes(airport.country);
+
+// A within table applies only when every airport of the itinerary is inside its area.
+// null means the table names a zone its zone set lacks, so whether it applies is unknown.
+function areaTest(state: AwardChartState, table: Table): ((airport: Airport) => boolean) | null {
+  const within = table.within;
+  if (within === undefined) return () => true;
+  if (typeof within !== "string") return (a) => inArea(a, within);
+  const zones = table.zones ?? state.zones;
+  return zones && Object.hasOwn(zones, within) ? (a) => inZone(a, zones[within]) : null;
 }
 
-function pickTables(state: AwardChartState, carrier: string, own: boolean, date: string | undefined): Table[] {
-  const matching = matchingTables(state, carrier, own);
-  if (date === undefined) return matching;
-  const inSeason = matching.filter((t) => t.season !== null && (state.seasons?.[t.season] ?? []).some((r) => r.start <= date && date <= r.end));
-  if (inSeason.length > 0) return inSeason;
+const withinHolds = (state: AwardChartState, table: Table, stops: Airport[]): boolean | null => {
+  const inside = areaTest(state, table);
+  return inside === null ? null : stops.every(inside);
+};
+
+// A per-flight limited table that holds for some legs but not the whole trip would price those legs
+// itself, so pricing the whole trip from the general table would be wrong.
+function partlyInside(state: AwardChartState, table: Table, stops: Airport[]): boolean {
+  const inside = areaTest(state, table);
+  if (inside === null || table.within === undefined || (table.distance_basis ?? state.distance_basis) !== "segment") return false;
+  const legInside = stops.slice(1).some((to, i) => inside(stops[i]) && inside(to));
+  return legInside && !stops.every(inside);
+}
+
+const areaName = (within: string | Area): string => (typeof within === "string" ? within : [...within.countries, ...within.regions, ...within.airports].join(", "));
+
+// Precedence: a listed carrier table limited to the trip's area, then a listed table, then a general
+// table limited to the area, then a general table. A listed table and a general limited table both
+// applying could each be meant, so that case is left unknown rather than guessed.
+function matchingTables(state: AwardChartState, carrier: string, own: boolean, stops: Airport[]): Table[] | string {
+  const isListed = (t: Table): boolean => typeof t.carriers === "object" && t.carriers.carriers.includes(carrier);
+  const candidates = (state.tables ?? []).filter((t) => isListed(t) || t.carriers === "all" || t.carriers === (own ? "own" : "partners"));
+  const unresolved = candidates.find((t) => withinHolds(state, t, stops) === null);
+  if (unresolved) return `a table is limited to zone "${unresolved.within}", which its zones lack`;
+  const partly = candidates.find((t) => partlyInside(state, t, stops));
+  if (partly?.within !== undefined) return `part of this trip is inside ${areaName(partly.within)}, whose table this chart prices per flight; price it leg by leg`;
+  const applying = candidates.filter((t) => withinHolds(state, t, stops));
+  const tier = (listed: boolean, limited: boolean) => applying.filter((t) => isListed(t) === listed && (t.within !== undefined) === limited);
+  const [listedLimited, listed, generalLimited, general] = [tier(true, true), tier(true, false), tier(false, true), tier(false, false)];
+  if (listedLimited.length > 0) return listedLimited;
+  if (listed.length > 0 && generalLimited.length > 0) return `both a table naming ${carrier} and a table limited to an area apply; check the chart`;
+  return [listed, generalLimited, general].find((t) => t.length > 0) ?? [];
+}
+
+function pickTables(state: AwardChartState, carrier: string, own: boolean, stops: Airport[], date: string | undefined): Table[] | string {
+  const matching = matchingTables(state, carrier, own, stops);
+  if (typeof matching === "string" || date === undefined) return matching;
+  const seasonal = matching.filter((t) => t.season !== null && (state.seasons?.[t.season] ?? []).some((r) => inSeason(r, date)));
+  if (seasonal.length > 0) return seasonal;
   return matching.filter((t) => t.season === null);
 }
 
@@ -185,21 +247,26 @@ export function awardPrice(dataset: Dataset, request: AwardRequest, opts: { asOf
       const value = prices?.[cabin];
       return typeof value === "number" ? value : null;
     };
-    return { status: "dynamic", program, floor: pick(state.dynamic?.floor), cap: pick(state.dynamic?.cap), verified: prov.verified, sources: prov.sources };
+    return { status: "dynamic", program, floor: pick(state.dynamic?.floor), cap: pick(state.dynamic?.cap), unit: state.unit, verified: prov.verified, sources: prov.sources };
+  }
+
+  if (state.dynamic_carriers.includes(carrier)) {
+    return { status: "dynamic", program, floor: null, cap: null, unit: state.unit, verified: prov.verified, sources: prov.sources };
   }
 
   const programState = stateOf(dataset.entities.get(program) as Entity, { asOf }) as { operator?: string } | null;
   const own = programState?.operator === carrier;
-  const tables = pickTables(state, carrier, own, request.date);
+  const tables = pickTables(state, carrier, own, stops, request.date);
+  if (typeof tables === "string") return { status: "unknown", program, reason: "no-row", detail: `${tables} in ${entity.id}` };
   if (tables.length === 0) {
     const when = request.date ? ` for ${request.date}` : "";
     return { status: "unknown", program, reason: "no-row", detail: `no ${own ? "own-flight" : "partner"} table${when} in ${entity.id}` };
   }
   const legs = stops.slice(1).map((to, i) => [stops[i], to] as const);
   const distance = legs.reduce((sum, [from, to]) => sum + distanceMiles(from, to), 0);
-  const perSegment = state.distance_basis === "segment";
   const priced: { table: Table; result: Extract<TableResult, { kind: "priced" }> }[] = [];
   for (const table of tables) {
+    const perSegment = (table.distance_basis ?? state.distance_basis) === "segment";
     const result = priceTable(state, table, perSegment ? legs : [[stops[0], stops[stops.length - 1]]], perSegment ? null : distance, cabin);
     if (result.kind === "priced") priced.push({ table, result });
     else if (result.kind === "unknown") {
@@ -217,13 +284,15 @@ export function awardPrice(dataset: Dataset, request: AwardRequest, opts: { asOf
   const max = Math.max(...values);
   const single = chosen.length === 1;
   const first = chosen[0].p;
+  const sameZones = chosen.every((x) => JSON.stringify(x.p.result.zones) === JSON.stringify(first.result.zones));
   return {
     status: "priced",
     program,
     points: min === max ? min : { min, max },
+    unit: state.unit,
     trip: units[0].trip,
     halved: units[0].halved,
-    zones: first.result.zones,
+    zones: sameZones ? first.result.zones : null,
     distance,
     near_band_edge: chosen.some((x) => x.p.result.nearEdge),
     season: single ? first.table.season : null,
@@ -245,8 +314,8 @@ export function awardOptions(dataset: Dataset, request: Omit<AwardRequest, "prog
     .map((e) => e.id)
     .filter((id) => canBook(dataset, id, request.carrier, { asOf }))
     .sort();
-  const rank = (q: AwardQuote) => (q.status === "priced" ? 0 : q.status === "dynamic" ? 1 : 2);
-  const lowest = (q: AwardQuote) => (q.status !== "priced" ? 0 : typeof q.points === "number" ? q.points : q.points.min);
+  const rank = (q: AwardQuote) => (q.status === "priced" ? (q.unit.kind === "points" ? 0 : 1) : q.status === "dynamic" ? 2 : 3);
+  const lowest = (q: AwardQuote) => (q.status !== "priced" || q.unit.kind !== "points" ? 0 : typeof q.points === "number" ? q.points : q.points.min);
   return programs
     .map((program) => awardPrice(dataset, { ...request, program }, { asOf }))
     .filter((q) => q.status !== "not-bookable")

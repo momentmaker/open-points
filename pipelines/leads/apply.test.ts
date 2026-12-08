@@ -249,3 +249,9 @@ test("a copied earn rate keeps the minimum purchase and cap group of the rate it
   assert.deepEqual(copied.min_transaction, { amount: 500000, currency: "USD" });
   assert.equal(copied.cap_group, "bonus-2x");
 });
+
+test("applying a lead to a ceiling offer keeps up_to", () => {
+  const base = { tiers: [{ spend: { amount: 600000, currency: "USD" }, months: 6, up_to: true, rewards: [{ type: "points", points: 85000, program: "us/programs/amex-mr" }] }], eligibility_text: null, via: null };
+  const next = toStateValue(base, value({ points: 75000 }), "/offers/public", "us/programs/amex-mr") as { tiers: { up_to?: boolean }[] };
+  assert.equal(next.tiers[0].up_to, true);
+});

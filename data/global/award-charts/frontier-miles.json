@@ -1,0 +1,73 @@
+{
+  "$schema": "https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0/schema/v0/award-chart.schema.json",
+  "id": "global/award-charts/frontier-miles",
+  "events": [],
+  "initial": {
+    "effective": "2026-12-07",
+    "sources": [
+      {
+        "accessed": "2026-12-07",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "Redeem your miles for award flights starting at just 5,000 miles each way, plus applicable taxes and fees starting at $5.60. And remember, there are no blackout dates!",
+        "type": "primary",
+        "url": "https://www.flyfrontier.com/frontiermiles/how-to-use-miles/"
+      },
+      {
+        "accessed": "2026-12-07",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "Choose your flight based on availability and miles required.",
+        "type": "primary",
+        "url": "https://www.flyfrontier.com/myfrontier/frontier-miles/use-miles/"
+      },
+      {
+        "accessed": "2026-12-07",
+        "archive_url": null,
+        "kind": "blog",
+        "quote": null,
+        "type": "secondary",
+        "url": "https://thepointsguy.com/loyalty-programs/ultimate-guide-frontier-miles"
+      },
+      {
+        "accessed": "2026-12-07",
+        "archive_url": null,
+        "kind": "blog",
+        "quote": null,
+        "type": "secondary",
+        "url": "https://thepointsguy.com/airline/frontier-business-bundle-worth-it"
+      }
+    ],
+    "state": {
+      "distance_basis": null,
+      "dynamic": {
+        "cap": null,
+        "floor": {
+          "business": 13000,
+          "economy": 5000,
+          "first": null,
+          "premium": 9000
+        }
+      },
+      "dynamic_carriers": [],
+      "notes": {
+        "mixed_cabin": null,
+        "open_jaw": null,
+        "stopovers": null
+      },
+      "one_way": "allowed",
+      "pricing": "dynamic",
+      "program": "global/programs/frontier-miles",
+      "seasons": null,
+      "surcharges": {
+        "by_carrier": {},
+        "default": null
+      },
+      "tables": null,
+      "unit": {
+        "kind": "points"
+      },
+      "zones": null
+    }
+  }
+}

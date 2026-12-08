@@ -1,0 +1,36 @@
+{
+  "$schema": "https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0/schema/v0/hotel-chart.schema.json",
+  "id": "global/hotel-charts/accor-live-limitless",
+  "events": [],
+  "initial": {
+    "effective": "2026-12-08",
+    "sources": [
+      {
+        "accessed": "2026-12-08",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "2,000 Reward Points will lead to a discount of 40 euros on the booking, and Reward Points (after 2,000 Reward Points) can only be used in multiples of 2,000 Reward Points.",
+        "type": "primary",
+        "url": "https://all.accor.com/a/en/loyalty-program/legal/terms-and-conditions.html"
+      },
+      {
+        "accessed": "2026-12-08",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "From 2,000 Reward points: 2,000 points = EUR 40 off",
+        "type": "primary",
+        "url": "https://all.accor.com/a/en/offers/meapac/save-with-reward-points.html"
+      }
+    ],
+    "state": {
+      "categories": null,
+      "dynamic": null,
+      "notes": {
+        "free_night": null,
+        "other": "There is no award chart; Reward Points are a fixed-value discount on the stay (2,000 points = EUR 40 off when booking online; at the hotel the minimum is 1,000 points = EUR 20 off), with up to 1,000,000 points per stay, and IntercityHotel, Steigenberger, MAXX, Jaz in the City and Zleep hotels don't accept points."
+      },
+      "pricing": "unknown",
+      "program": "global/programs/accor-live-limitless"
+    }
+  }
+}
