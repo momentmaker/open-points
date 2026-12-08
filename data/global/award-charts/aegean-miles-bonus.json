@@ -1,0 +1,922 @@
+{
+  "$schema": "https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0/schema/v0/award-chart.schema.json",
+  "id": "global/award-charts/aegean-miles-bonus",
+  "events": [],
+  "initial": {
+    "effective": "2026-12-08",
+    "sources": [
+      {
+        "accessed": "2026-12-08",
+        "archive_url": null,
+        "kind": "blog",
+        "quote": null,
+        "type": "secondary",
+        "url": "https://10xtravel.com/aegean-airlines-milesbonus-award-charts/"
+      },
+      {
+        "accessed": "2026-12-08",
+        "archive_url": null,
+        "kind": "blog",
+        "quote": null,
+        "type": "secondary",
+        "url": "https://upgradedpoints.com/travel/airlines/best-ways-to-redeem-aegean-airlines-miles-bonus-miles/"
+      },
+      {
+        "accessed": "2026-12-08",
+        "archive_url": null,
+        "kind": "blog",
+        "quote": null,
+        "type": "secondary",
+        "url": "https://travel-dealz.com/blog/aegean-miles-bonus-sweet-spots/"
+      }
+    ],
+    "state": {
+      "distance_basis": "trip",
+      "dynamic": null,
+      "dynamic_carriers": [],
+      "notes": {
+        "mixed_cabin": "Mixed-cabin awards are not permitted.",
+        "open_jaw": "Open-jaw tickets are not permitted.",
+        "stopovers": "Stopovers are not permitted on partner awards; layovers are limited to 23 hours, otherwise segments are priced separately."
+      },
+      "one_way": "half-round-trip",
+      "pricing": "chart",
+      "program": "global/programs/aegean-miles-bonus",
+      "seasons": null,
+      "surcharges": {
+        "by_carrier": {
+          "global/carriers/ek": {
+            "level": "high",
+            "typical_usd": null
+          },
+          "global/carriers/lh": {
+            "level": "high",
+            "typical_usd": null
+          }
+        },
+        "default": "high"
+      },
+      "tables": [
+        {
+          "carriers": "partners",
+          "rows": [
+            {
+              "distance": null,
+              "from": "central-south-africa",
+              "prices": {
+                "business": 42000,
+                "economy": 25000,
+                "first": 80000,
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "central-south-africa"
+            },
+            {
+              "distance": null,
+              "from": "central-south-africa",
+              "prices": {
+                "business": 90000,
+                "economy": 60000,
+                "first": 120000,
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "central-south-america"
+            },
+            {
+              "distance": null,
+              "from": "central-south-africa",
+              "prices": {
+                "business": 110000,
+                "economy": 80000,
+                "first": 150000,
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "europe-north-africa"
+            },
+            {
+              "distance": null,
+              "from": "central-south-africa",
+              "prices": {
+                "business": 110000,
+                "economy": 80000,
+                "first": 150000,
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "far-east"
+            },
+            {
+              "distance": null,
+              "from": "central-south-africa",
+              "prices": {
+                "business": 150000,
+                "economy": 100000,
+                "first": 200000,
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "hawaii"
+            },
+            {
+              "distance": null,
+              "from": "central-south-africa",
+              "prices": {
+                "business": 60000,
+                "economy": 40000,
+                "first": 90000,
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "middle-east"
+            },
+            {
+              "distance": null,
+              "from": "central-south-africa",
+              "prices": {
+                "business": 90000,
+                "economy": 60000,
+                "first": 120000,
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "near-east-central-asia"
+            },
+            {
+              "distance": null,
+              "from": "central-south-africa",
+              "prices": {
+                "business": 110000,
+                "economy": 80000,
+                "first": 150000,
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "north-america"
+            },
+            {
+              "distance": null,
+              "from": "central-south-africa",
+              "prices": {
+                "business": 110000,
+                "economy": 80000,
+                "first": 150000,
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "oceania"
+            },
+            {
+              "distance": null,
+              "from": "central-south-america",
+              "prices": {
+                "business": 42000,
+                "economy": 25000,
+                "first": 80000,
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "central-south-america"
+            },
+            {
+              "distance": null,
+              "from": "central-south-america",
+              "prices": {
+                "business": 110000,
+                "economy": 80000,
+                "first": 150000,
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "europe-north-africa"
+            },
+            {
+              "distance": null,
+              "from": "central-south-america",
+              "prices": {
+                "business": 150000,
+                "economy": 100000,
+                "first": 200000,
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "far-east"
+            },
+            {
+              "distance": null,
+              "from": "central-south-america",
+              "prices": {
+                "business": 110000,
+                "economy": 80000,
+                "first": 150000,
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "hawaii"
+            },
+            {
+              "distance": null,
+              "from": "central-south-america",
+              "prices": {
+                "business": 110000,
+                "economy": 80000,
+                "first": 150000,
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "middle-east"
+            },
+            {
+              "distance": null,
+              "from": "central-south-america",
+              "prices": {
+                "business": 150000,
+                "economy": 100000,
+                "first": 200000,
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "near-east-central-asia"
+            },
+            {
+              "distance": null,
+              "from": "central-south-america",
+              "prices": {
+                "business": 90000,
+                "economy": 60000,
+                "first": 120000,
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "north-america"
+            },
+            {
+              "distance": null,
+              "from": "central-south-america",
+              "prices": {
+                "business": 150000,
+                "economy": 100000,
+                "first": 200000,
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "oceania"
+            },
+            {
+              "distance": null,
+              "from": "europe-north-africa",
+              "prices": {
+                "business": 50000,
+                "economy": 30000,
+                "first": null,
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "europe-north-africa"
+            },
+            {
+              "distance": null,
+              "from": "europe-north-africa",
+              "prices": {
+                "business": 130000,
+                "economy": 90000,
+                "first": 180000,
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "far-east"
+            },
+            {
+              "distance": null,
+              "from": "europe-north-africa",
+              "prices": {
+                "business": 150000,
+                "economy": 100000,
+                "first": 200000,
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "hawaii"
+            },
+            {
+              "distance": null,
+              "from": "europe-north-africa",
+              "prices": {
+                "business": 60000,
+                "economy": 40000,
+                "first": 90000,
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "middle-east"
+            },
+            {
+              "distance": null,
+              "from": "europe-north-africa",
+              "prices": {
+                "business": 110000,
+                "economy": 70000,
+                "first": 150000,
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "near-east-central-asia"
+            },
+            {
+              "distance": null,
+              "from": "europe-north-africa",
+              "prices": {
+                "business": 110000,
+                "economy": 70000,
+                "first": 150000,
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "north-america"
+            },
+            {
+              "distance": null,
+              "from": "europe-north-africa",
+              "prices": {
+                "business": 150000,
+                "economy": 100000,
+                "first": 200000,
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "oceania"
+            },
+            {
+              "distance": null,
+              "from": "far-east",
+              "prices": {
+                "business": 65000,
+                "economy": 35000,
+                "first": 90000,
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "far-east"
+            },
+            {
+              "distance": null,
+              "from": "far-east",
+              "prices": {
+                "business": 110000,
+                "economy": 80000,
+                "first": 150000,
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "hawaii"
+            },
+            {
+              "distance": null,
+              "from": "far-east",
+              "prices": {
+                "business": 90000,
+                "economy": 60000,
+                "first": 120000,
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "middle-east"
+            },
+            {
+              "distance": null,
+              "from": "far-east",
+              "prices": {
+                "business": 90000,
+                "economy": 60000,
+                "first": 120000,
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "near-east-central-asia"
+            },
+            {
+              "distance": null,
+              "from": "far-east",
+              "prices": {
+                "business": 150000,
+                "economy": 100000,
+                "first": 200000,
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "north-america"
+            },
+            {
+              "distance": null,
+              "from": "far-east",
+              "prices": {
+                "business": 110000,
+                "economy": 80000,
+                "first": 150000,
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "oceania"
+            },
+            {
+              "distance": null,
+              "from": "hawaii",
+              "prices": {
+                "business": 42000,
+                "economy": 25000,
+                "first": 80000,
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "hawaii"
+            },
+            {
+              "distance": null,
+              "from": "hawaii",
+              "prices": {
+                "business": 150000,
+                "economy": 100000,
+                "first": 200000,
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "middle-east"
+            },
+            {
+              "distance": null,
+              "from": "hawaii",
+              "prices": {
+                "business": 110000,
+                "economy": 80000,
+                "first": 150000,
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "near-east-central-asia"
+            },
+            {
+              "distance": null,
+              "from": "hawaii",
+              "prices": {
+                "business": 110000,
+                "economy": 80000,
+                "first": 150000,
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "north-america"
+            },
+            {
+              "distance": null,
+              "from": "hawaii",
+              "prices": {
+                "business": 110000,
+                "economy": 80000,
+                "first": 150000,
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "oceania"
+            },
+            {
+              "distance": null,
+              "from": "middle-east",
+              "prices": {
+                "business": 42000,
+                "economy": 25000,
+                "first": 80000,
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "middle-east"
+            },
+            {
+              "distance": null,
+              "from": "middle-east",
+              "prices": {
+                "business": 60000,
+                "economy": 40000,
+                "first": 90000,
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "near-east-central-asia"
+            },
+            {
+              "distance": null,
+              "from": "middle-east",
+              "prices": {
+                "business": 110000,
+                "economy": 80000,
+                "first": 150000,
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "north-america"
+            },
+            {
+              "distance": null,
+              "from": "middle-east",
+              "prices": {
+                "business": 110000,
+                "economy": 80000,
+                "first": 150000,
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "oceania"
+            },
+            {
+              "distance": null,
+              "from": "near-east-central-asia",
+              "prices": {
+                "business": 42000,
+                "economy": 25000,
+                "first": 80000,
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "near-east-central-asia"
+            },
+            {
+              "distance": null,
+              "from": "near-east-central-asia",
+              "prices": {
+                "business": 150000,
+                "economy": 100000,
+                "first": 200000,
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "north-america"
+            },
+            {
+              "distance": null,
+              "from": "near-east-central-asia",
+              "prices": {
+                "business": 110000,
+                "economy": 80000,
+                "first": 150000,
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "oceania"
+            },
+            {
+              "distance": null,
+              "from": "north-america",
+              "prices": {
+                "business": 42000,
+                "economy": 25000,
+                "first": 80000,
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "north-america"
+            },
+            {
+              "distance": null,
+              "from": "north-america",
+              "prices": {
+                "business": 150000,
+                "economy": 100000,
+                "first": 200000,
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "oceania"
+            },
+            {
+              "distance": null,
+              "from": "oceania",
+              "prices": {
+                "business": 42000,
+                "economy": 25000,
+                "first": 80000,
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "oceania"
+            }
+          ],
+          "season": null,
+          "trip": "round-trip"
+        }
+      ],
+      "zones": {
+        "central-south-africa": {
+          "airports_exclude": [],
+          "airports_include": [],
+          "countries": [
+            "AO",
+            "BF",
+            "BI",
+            "BJ",
+            "BW",
+            "CD",
+            "CF",
+            "CG",
+            "CM",
+            "CV",
+            "DJ",
+            "ER",
+            "ET",
+            "GA",
+            "GH",
+            "GM",
+            "GN",
+            "GQ",
+            "GW",
+            "IO",
+            "KE",
+            "KM",
+            "LR",
+            "LS",
+            "MG",
+            "ML",
+            "MR",
+            "MU",
+            "MW",
+            "MZ",
+            "NA",
+            "NE",
+            "NG",
+            "RE",
+            "RW",
+            "SC",
+            "SH",
+            "SL",
+            "SN",
+            "SO",
+            "ST",
+            "SZ",
+            "TD",
+            "TG",
+            "TZ",
+            "UG",
+            "YT",
+            "ZA",
+            "ZM",
+            "ZW"
+          ],
+          "regions": [
+            "ES-CE",
+            "ES-CN",
+            "ES-ML",
+            "PT-30",
+            "YE-SU"
+          ],
+          "regions_exclude": []
+        },
+        "central-south-america": {
+          "airports_exclude": [],
+          "airports_include": [],
+          "countries": [
+            "AR",
+            "BO",
+            "BR",
+            "BZ",
+            "CL",
+            "CO",
+            "CR",
+            "EC",
+            "GF",
+            "GS",
+            "GT",
+            "GY",
+            "HN",
+            "NI",
+            "PA",
+            "PE",
+            "PY",
+            "SR",
+            "SV",
+            "UY",
+            "VE"
+          ],
+          "regions": [],
+          "regions_exclude": []
+        },
+        "europe-north-africa": {
+          "airports_exclude": [],
+          "airports_include": [],
+          "countries": [
+            "AD",
+            "AL",
+            "AM",
+            "AT",
+            "AZ",
+            "BA",
+            "BE",
+            "BG",
+            "BY",
+            "CH",
+            "CY",
+            "CZ",
+            "DE",
+            "DK",
+            "DZ",
+            "EE",
+            "EG",
+            "EH",
+            "ES",
+            "FI",
+            "FR",
+            "GB",
+            "GE",
+            "GR",
+            "HR",
+            "HU",
+            "IE",
+            "IL",
+            "IS",
+            "IT",
+            "LI",
+            "LT",
+            "LU",
+            "LV",
+            "LY",
+            "MA",
+            "MC",
+            "MD",
+            "ME",
+            "MK",
+            "MT",
+            "NL",
+            "NO",
+            "PL",
+            "PT",
+            "RO",
+            "RS",
+            "RU",
+            "SD",
+            "SE",
+            "SI",
+            "SK",
+            "TN",
+            "TR",
+            "UA"
+          ],
+          "regions": [],
+          "regions_exclude": [
+            "ES-CE",
+            "ES-CN",
+            "ES-ML",
+            "PT-30"
+          ]
+        },
+        "far-east": {
+          "airports_exclude": [],
+          "airports_include": [],
+          "countries": [
+            "BN",
+            "CN",
+            "HK",
+            "ID",
+            "JP",
+            "KH",
+            "KP",
+            "KR",
+            "LA",
+            "MM",
+            "MN",
+            "MO",
+            "MY",
+            "PH",
+            "SG",
+            "TH",
+            "TW",
+            "VN"
+          ],
+          "regions": [],
+          "regions_exclude": []
+        },
+        "hawaii": {
+          "airports_exclude": [],
+          "airports_include": [],
+          "countries": [],
+          "regions": [
+            "US-HI"
+          ],
+          "regions_exclude": []
+        },
+        "middle-east": {
+          "airports_exclude": [],
+          "airports_include": [],
+          "countries": [
+            "AE",
+            "BH",
+            "IQ",
+            "IR",
+            "JO",
+            "KW",
+            "LB",
+            "OM",
+            "QA",
+            "SA",
+            "SY",
+            "YE"
+          ],
+          "regions": [],
+          "regions_exclude": [
+            "YE-SU"
+          ]
+        },
+        "near-east-central-asia": {
+          "airports_exclude": [],
+          "airports_include": [],
+          "countries": [
+            "AF",
+            "BD",
+            "BT",
+            "IN",
+            "KG",
+            "KZ",
+            "LK",
+            "MV",
+            "NP",
+            "PK",
+            "TJ",
+            "TM",
+            "UZ"
+          ],
+          "regions": [],
+          "regions_exclude": []
+        },
+        "north-america": {
+          "airports_exclude": [],
+          "airports_include": [],
+          "countries": [
+            "AG",
+            "AI",
+            "AW",
+            "BB",
+            "BL",
+            "BM",
+            "BS",
+            "CA",
+            "CU",
+            "DM",
+            "DO",
+            "GD",
+            "GL",
+            "GP",
+            "HT",
+            "JM",
+            "KN",
+            "KY",
+            "LC",
+            "MF",
+            "MQ",
+            "MS",
+            "MX",
+            "PR",
+            "TC",
+            "TT",
+            "US",
+            "VG",
+            "VI"
+          ],
+          "regions": [],
+          "regions_exclude": [
+            "US-HI"
+          ]
+        },
+        "oceania": {
+          "airports_exclude": [],
+          "airports_include": [],
+          "countries": [
+            "AS",
+            "AU",
+            "CK",
+            "FJ",
+            "FM",
+            "GU",
+            "KI",
+            "MH",
+            "MP",
+            "NC",
+            "NR",
+            "NU",
+            "NZ",
+            "PF",
+            "PG",
+            "PN",
+            "PW",
+            "SB",
+            "TK",
+            "TO",
+            "TV",
+            "VU",
+            "WF",
+            "WS"
+          ],
+          "regions": [],
+          "regions_exclude": []
+        }
+      }
+    }
+  }
+}
