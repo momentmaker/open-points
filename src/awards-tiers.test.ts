@@ -122,3 +122,19 @@ test("awardOptions ranks a tiered quote whose cheapest tier lacks the cabin by i
   const quotes = awardOptions(withRival(6000, state), request, { asOf });
   assert.deepEqual(quotes.map((q) => q.program), ["global/programs/xb-plus", XA]);
 });
+
+test("a dearer tier priced only per round trip makes the quote unknown, not a partial range", () => {
+  const state = tieredChartState();
+  (state.tables as any)[0].trip = "round-trip";
+  const quote = quoteFor(state);
+  assert.equal(quote.status === "unknown" && quote.reason, "no-row");
+  assert.match(quote.status === "unknown" ? quote.detail : "", /the Award Ticket tier is priced only per round trip; check the chart/);
+});
+
+test("a cheaper tier priced only per round trip makes the quote unknown, not a wrong lowest price", () => {
+  const state = tieredChartState({ one_way: null });
+  (state.tables as any)[1].trip = "round-trip";
+  const quote = quoteFor(state);
+  assert.equal(quote.status === "unknown" && quote.reason, "no-row");
+  assert.match(quote.status === "unknown" ? quote.detail : "", /the Promotion Award Ticket tier is priced only per round trip; check the chart/);
+});

@@ -320,6 +320,8 @@ export function awardPrice(dataset: Dataset, request: AwardRequest, opts: { asOf
   const allUnits = priced.map((p) => ({ p, unit: tripUnit(p.table.trip, state.one_way, p.result.points) }));
   const oneWay = allUnits.filter((x) => x.unit.trip === "one-way");
   const chosen = oneWay.length > 0 ? oneWay : allUnits;
+  const roundTripOnly = allUnits.find((x) => x.p.table.tier && !chosen.some((c) => c.p.table.tier?.rank === x.p.table.tier?.rank));
+  if (roundTripOnly) return { status: "unknown", program, reason: "no-row", detail: `the ${roundTripOnly.p.table.tier?.name} tier is priced only per round trip; check the chart in ${entity.id}` };
   const units = chosen.map((x) => x.unit);
   const tiers = tables.some((t) => t.tier) ? tierQuotes(chosen.map((x) => ({ table: x.p.table, points: x.unit.points }))) : null;
   const single = chosen.length === 1;
