@@ -22,7 +22,7 @@ The bulk run charted 36 of 57 programs. The rest fail, or were held back, becaus
 ### A. Price unit
 - Chart state gains `unit`: `{ "kind": "points" }`, `{ "kind": "currency", "currency": "<ISO 4217>" }` or `{ "kind": "named", "name": "<unit name>" }`. Airpoints Dollars is a program's own unit, not an ISO currency, so it is `named`. Existing data is migrated to `points` explicitly, except Air New Zealand (`named`, "Airpoints Dollars").
 - Quotes carry the unit. `awardOptions` sorts priced quotes by points only among `points` charts; priced quotes in any other unit are listed after them, ordered by program id, with their unit. No conversion.
-- Extraction reports `unit_kind`, `unit_currency` and `unit_name`; the converter records the unit. A currency without a valid ISO code, or a named unit without a name, is written as `points` and listed under "Check these".
+- Extraction reports `unit_kind`, `unit_currency` and `unit_name`; the converter records the unit. A currency without a valid ISO code, or a named unit without a name, stops the run (`<program>: the price unit is unclear (...); check the pages`), in either of the two runs; the two-run comparison flags a unit that differs.
 - Both prompts ask for American English notes and quotes copied exactly as the page writes them.
 
 ### B. Table-level zones

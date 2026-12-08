@@ -164,6 +164,18 @@ test("runs that differ on dynamic carriers are flagged", async () => {
   assert.match(markdown, /dynamic_carriers: run 1 \[\], run 2 \["global\/carriers\/lh"\]/);
 });
 
+test("runs that differ on the unit are flagged", async () => {
+  const { markdown } = await twoRuns(extraction(), extraction({ unit_kind: "named", unit_name: "Airpoints Dollars" }));
+  assert.match(markdown, /unit: run 1 \{"kind":"points"\}, run 2 \{"kind":"named","name":"Airpoints Dollars"\}/);
+});
+
+test("buildChart refuses a chart whose price unit is unclear, in either run", async () => {
+  const unclear = extraction({ unit_kind: "currency", unit_currency: null });
+  const input = { program: "global/programs/aeroplan", programName: "Aeroplan", kind: "award-chart" as const, pages, knownCarriers: new Set<string>(), existing: null, skipped: [], today: "2026-12-08" };
+  await assert.rejects(buildChart({ ...input, ask: askReturning(unclear) }), /Aeroplan: the price unit is unclear \(currency, null\); check the pages/);
+  await assert.rejects(buildChart({ ...input, ask: askSequence([extraction(), unclear]), runs: 2 }), /the price unit is unclear/);
+});
+
 test("hotel runs that differ on a category price are flagged", async () => {
   const hotel = (points: number) => ({ pricing: "chart", categories: [{ category: "1", prices: [{ season: "Standard", points }], page: 0 }], dynamic_floor: null, dynamic_cap: null, notes: { free_night: null, other: null }, effective: null, effective_future: null, quotes: [] });
   const ask = askSequence([hotel(35000), hotel(30000)]);

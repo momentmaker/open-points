@@ -5,7 +5,7 @@ import { replay, type Timeline } from "../../src/replay.js";
 import type { StructuredAsk } from "./ask.js";
 import { alignZones, compareAwardRuns, compareHotelRuns, MEMBER_LISTS, unionZones } from "./compare.js";
 import { chartSources, checkAwardPrices, checkDisagreements, checkHotelPrices, checkZones, type UnfoundPrice } from "./check.js";
-import { extractAward, extractHotel, toAwardState, toHotelState, type AwardExtraction, type ReadPage } from "./extract.js";
+import { describeUnit, extractAward, extractHotel, resolveUnit, toAwardState, toHotelState, type AwardExtraction, type ReadPage } from "./extract.js";
 import type { CuratedZone } from "./sources.js";
 import { chartTimeline } from "./records.js";
 import { awardMarkdown, hotelMarkdown } from "./report.js";
@@ -80,6 +80,10 @@ export async function buildChart(input: {
   const id = `global/${input.kind === "award-chart" ? "award-charts" : "hotel-charts"}/${input.program.slice(input.program.lastIndexOf("/") + 1)}`;
   if (input.kind === "award-chart") {
     const raw = await extractAward(input.ask, input.programName, input.today, input.pages);
+    const requireUnit = (x: AwardExtraction): void => {
+      if (resolveUnit(x) === null) throw new Error(`${input.programName}: the price unit is unclear (${describeUnit(x)}); check the pages`);
+    };
+    requireUnit(raw);
     const priced = checkAwardPrices(raw, texts);
     const firstZoned = checkZones(priced.extraction, texts);
     const convert = (extraction: AwardExtraction, unfound: UnfoundPrice[]) => toAwardState(extraction, input.program, input.knownCarriers, input.airports, unfound);
@@ -88,6 +92,7 @@ export async function buildChart(input: {
     let dynamicFromRun2: string[] = [];
     if (runs >= 2) {
       const raw2 = await extractAward(input.ask, input.programName, input.today, input.pages);
+      requireUnit(raw2);
       const priced2 = checkAwardPrices(raw2, texts);
       const zoned2 = checkZones(priced2.extraction, texts);
       const { aligned, notices: alignNotices } = alignZones(firstZoned.extraction, zoned2.extraction);

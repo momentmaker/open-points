@@ -250,20 +250,23 @@ function carveOutOwnZones(zoneMap: Map<string, ZoneLists>, airports: Map<string,
   }
 }
 
-function toUnit(x: AwardExtraction, dropped: string[]): PriceUnit {
+export function resolveUnit(x: AwardExtraction): PriceUnit | null {
   if (x.unit_kind === "currency") {
     const currency = x.unit_currency?.trim().toUpperCase() ?? "";
-    if (/^[A-Z]{3}$/.test(currency)) return { kind: "currency", currency };
-    dropped.push(`unit is a currency but "${x.unit_currency ?? ""}" is not an ISO 4217 code; written as points (check: the chart's prices may not be points)`);
-  } else if (x.unit_kind === "named") {
+    return /^[A-Z]{3}$/.test(currency) ? { kind: "currency", currency } : null;
+  }
+  if (x.unit_kind === "named") {
     const name = x.unit_name?.trim() ?? "";
-    if (name !== "") return { kind: "named", name };
-    dropped.push("unit is a program's own currency but it has no name; written as points (check: the chart's prices may not be points)");
+    return name === "" ? null : { kind: "named", name };
   }
   return { kind: "points" };
 }
 
+export const describeUnit = (x: AwardExtraction): string => `${x.unit_kind}, ${x.unit_kind === "currency" ? x.unit_currency : x.unit_kind === "named" ? x.unit_name : "points"}`;
+
 export function toAwardState(x: AwardExtraction, program: string, knownCarriers: Set<string>, airports?: Map<string, Airport>, unfound: UnfoundPrice[] = []): { state: AwardChartState; dropped: string[]; carved: string[] } {
+  const unit = resolveUnit(x);
+  if (unit === null) throw new Error(`the price unit is unclear (${describeUnit(x)})`);
   const dropped: string[] = [];
   const isChart = x.pricing === "chart";
   const zoneMap = new Map<string, NonNullable<AwardChartState["zones"]>[string]>();
@@ -362,7 +365,7 @@ export function toAwardState(x: AwardExtraction, program: string, knownCarriers:
   const state: AwardChartState = {
     program,
     pricing: x.pricing,
-    unit: toUnit(x, dropped),
+    unit,
     one_way: x.one_way,
     zones,
     tables: isChart ? merged : null,

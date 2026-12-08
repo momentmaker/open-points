@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { createSchemaValidator } from "../../src/schema.js";
-import { AWARD_SYSTEM_PROMPT, HOTEL_SYSTEM_PROMPT, canonicalAwardState, canonicalHotelState, chartMessage, slugify, toAwardState, toHotelState, type HotelExtraction } from "./extract.js";
+import { AWARD_SYSTEM_PROMPT, HOTEL_SYSTEM_PROMPT, canonicalAwardState, canonicalHotelState, chartMessage, resolveUnit, slugify, toAwardState, toHotelState, type HotelExtraction } from "./extract.js";
 import type { Airport } from "../../src/geo.js";
 import { airport, airportsFile, chartWorld, TEST_AIRPORTS, timeline, writeData } from "../../src/test-fixtures.js";
 import { validateWrites } from "../partners/steps.js";
@@ -60,12 +60,9 @@ test("each extracted unit becomes a chart unit", () => {
   assert.deepEqual(unitOf({ unit_kind: "named", unit_name: " Airpoints Dollars " }), { kind: "named", name: "Airpoints Dollars" });
 });
 
-test("a unit the page leaves incomplete is written as points and listed under Check these", () => {
+test("resolveUnit returns null for a unit the model left incomplete", () => {
   for (const over of [{ unit_kind: "currency" as const, unit_currency: null }, { unit_kind: "currency" as const, unit_currency: "dollars" }, { unit_kind: "named" as const, unit_name: "  " }]) {
-    const { state, dropped } = toAwardState(extraction(over), "global/programs/aeroplan", KNOWN);
-    assert.deepEqual(state.unit, { kind: "points" });
-    assert.ok(dropped.some((d) => /unit/.test(d)), JSON.stringify(over));
-    assert.deepEqual(createSchemaValidator().validateState("award-chart", state), []);
+    assert.equal(resolveUnit(extraction(over)), null, JSON.stringify(over));
   }
 });
 
