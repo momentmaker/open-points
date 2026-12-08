@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { createSchemaValidator } from "../../src/schema.js";
 import { AWARD_SYSTEM_PROMPT, HOTEL_SYSTEM_PROMPT, canonicalAwardState, canonicalHotelState, chartMessage, resolveUnit, slugify, toAwardState, toHotelState, type HotelExtraction } from "./extract.js";
-import type { Airport, ListedZone, Zone } from "../../src/geo.js";
+import { zonesOf, type Airport, type ListedZone, type Zone } from "../../src/geo.js";
 import { airport, airportsFile, chartWorld, TEST_AIRPORTS, timeline, writeData } from "../../src/test-fixtures.js";
 import { validateWrites } from "../partners/steps.js";
 import { checkAwardPrices } from "./check.js";
@@ -1008,4 +1008,25 @@ test("a zone marked rest that lists members becomes a catch-all, its members dro
   const { state, dropped } = toAwardState(catchAllChart({ countries: ["SG", "HK"], airports_include: ["LHR"] }), "global/programs/aeroplan", KNOWN, AIRPORTS);
   assert.deepEqual(state.zones?.["other-destinations"], { rest: true, except: [] });
   assert.ok(dropped.includes("zone other-destinations is the catch-all zone, so the members it lists (HK, SG, LHR) were dropped"), dropped.join("\n"));
+});
+
+const withRepeatedSlug = () => {
+  const x = catchAllChart({});
+  x.zones.splice(2, 0, mapZone("Asia 1", { countries: ["KR"] }));
+  return x;
+};
+
+test("a named zone dropped from a set with a catch-all drops the catch-all and its rows, so that zone's trips are unknown", () => {
+  const { state, dropped } = toAwardState(withRepeatedSlug(), "global/programs/aeroplan", KNOWN);
+  assert.equal(state.zones?.["other-destinations"], undefined);
+  assert.deepEqual(state.tables?.[0].rows.map((r) => [r.from, r.to]), [["asia-1", "north-america"]]);
+  assert.ok(dropped.includes('zone "Asia 1" was dropped, so the catch-all zone other-destinations was dropped; trips there are unknown'), dropped.join("\n"));
+  assert.deepEqual(zonesOf(TEST_AIRPORTS.find((a) => a.iata === "ICN")!, state.zones ?? {}), []);
+  assert.deepEqual(createSchemaValidator().validateState("award-chart", state), []);
+});
+
+test("a table limited to a catch-all dropped with a named zone stops the conversion", () => {
+  const x = withRepeatedSlug();
+  x.tables.push({ ...x.tables[0], carriers: "all", within: { zone: "Other Destinations", countries: [], regions: [], airports: [] }, rows: [{ ...x.tables[0].rows[0], from: "Other Destinations", to: "Other Destinations" }] });
+  assert.throws(() => toAwardState(x, "global/programs/aeroplan", KNOWN), /the table limited to zone Other Destinations was dropped/);
 });

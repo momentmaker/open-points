@@ -352,20 +352,35 @@ function catchAllZone(z: ExtractedZone, key: string, map: string | null, dropped
   return { rest: true, except: upperSorted(z.except ?? []) };
 }
 
-function buildZoneSet(extracted: ExtractedZone[], map: string | null, airports: Map<string, Airport> | undefined, dropped: string[], carved: string[]): Map<string, Zone> {
+// Catch-all zones removed because a named zone of their set was dropped, by zone map (null for the chart's zones).
+type LostCatchAlls = Map<string | null, Set<string>>;
+
+// A dropped named zone's airports would fall to the catch-all at a guessed price, so the catch-all goes too.
+function dropCatchAllsBesideDroppedZones(zoneMap: Map<string, Zone>, droppedNamed: string[], map: string | null, lost: LostCatchAlls, dropped: string[]): void {
+  if (droppedNamed.length === 0) return;
+  for (const [key, zone] of zoneMap) {
+    if (!isRestZone(zone)) continue;
+    zoneMap.delete(key);
+    lost.set(map, new Set([...(lost.get(map) ?? []), key]));
+    dropped.push(`zone ${droppedNamed.join(", ")}${inZoneMap(map)} was dropped, so the catch-all zone ${key} was dropped; trips there are unknown`);
+  }
+}
+
+function buildZoneSet(extracted: ExtractedZone[], map: string | null, airports: Map<string, Airport> | undefined, dropped: string[], carved: string[], lost: LostCatchAlls): Map<string, Zone> {
   const zoneMap = new Map<string, Zone>();
+  const droppedNamed: string[] = [];
   for (const z of extracted) {
     const key = slugify(z.slug);
-    if (key === "") {
-      dropped.push(`zone "${z.slug}"${inZoneMap(map)} dropped: its name has no letters or digits`);
-    } else if (zoneMap.has(key)) {
-      dropped.push(`zone "${z.slug}"${inZoneMap(map)} dropped: its slug "${key}" repeats an earlier zone`);
+    if (key === "" || zoneMap.has(key)) {
+      dropped.push(`zone "${z.slug}"${inZoneMap(map)} dropped: ${key === "" ? "its name has no letters or digits" : `its slug "${key}" repeats an earlier zone`}`);
+      if (!z.rest) droppedNamed.push(`"${z.slug}"`);
     } else if (z.rest) {
       zoneMap.set(key, catchAllZone(z, key, map, dropped));
     } else {
       zoneMap.set(key, { countries: upperSorted(z.countries), regions: upperSorted(z.regions), regions_exclude: upperSorted(z.regions_exclude), airports_include: upperSorted(z.airports_include), airports_exclude: upperSorted(z.airports_exclude) });
     }
   }
+  dropCatchAllsBesideDroppedZones(zoneMap, droppedNamed, map, lost, dropped);
   carveOutOwnZones(zoneMap, map, airports, carved);
   if (airports && airports.size > 0) {
     for (const [key, zone] of zoneMap) if (!isRestZone(zone)) zone.airports_include = tidyAirportsInclude(key, map, zone, airports, dropped);
@@ -378,7 +393,7 @@ interface ZoneMaps {
   dropped: Set<string>;
 }
 
-function buildZoneMaps(x: AwardExtraction, chartZones: ZoneSetLists | null, airports: Map<string, Airport> | undefined, dropped: string[], carved: string[]): ZoneMaps {
+function buildZoneMaps(x: AwardExtraction, chartZones: ZoneSetLists | null, airports: Map<string, Airport> | undefined, dropped: string[], carved: string[], lost: LostCatchAlls): ZoneMaps {
   const names = x.zone_maps.map((m) => slugify(m.name));
   const named = new Set(x.tables.flatMap((t) => (t.zone_map === null ? [] : [slugify(t.zone_map)])));
   const maps: ZoneMaps = { usable: new Map(), dropped: new Set() };
@@ -392,7 +407,7 @@ function buildZoneMaps(x: AwardExtraction, chartZones: ZoneSetLists | null, airp
     } else if (!named.has(name)) {
       dropped.push(`zone map ${name} dropped: no table names it`);
     } else {
-      const zones = buildZoneSet(m.zones, name, airports, dropped, carved);
+      const zones = buildZoneSet(m.zones, name, airports, dropped, carved, lost);
       if (zones.size === 0) {
         dropped.push(`zone map ${name} dropped: it has no zones`);
         maps.dropped.add(name);
@@ -459,9 +474,10 @@ export function toAwardState(x: AwardExtraction, program: string, knownCarriers:
   const dropped: string[] = [];
   const carved: string[] = [];
   const isChart = x.pricing === "chart";
-  const chartZones = buildZoneSet(isChart ? x.zones : [], null, airports, dropped, carved);
+  const lostCatchAlls: LostCatchAlls = new Map();
+  const chartZones = buildZoneSet(isChart ? x.zones : [], null, airports, dropped, carved, lostCatchAlls);
   const zones = chartZones.size > 0 ? sortedZones(chartZones) : null;
-  const zoneMaps = buildZoneMaps(isChart ? x : { ...x, zone_maps: [], tables: [] }, zones, airports, dropped, carved);
+  const zoneMaps = buildZoneMaps(isChart ? x : { ...x, zone_maps: [], tables: [] }, zones, airports, dropped, carved, lostCatchAlls);
   const seasonMap = new Map<string, SeasonRange[]>();
   for (const s of isChart ? x.seasons : []) {
     const key = slugify(s.slug);
@@ -494,6 +510,12 @@ export function toAwardState(x: AwardExtraction, program: string, knownCarriers:
       continue;
     }
     const mapName = t.zone_map === null ? null : slugify(t.zone_map);
+    const lost = lostCatchAlls.get(mapName) ?? new Set<string>();
+    const namesLost = (r: AwardExtraction["tables"][number]["rows"][number]): boolean => [r.from, r.to].some((end) => end !== null && lost.has(slugify(end)));
+    if (t.rows.every(namesLost)) {
+      drop(t, `a ${t.carriers} ${t.trip} table dropped: every row names a dropped catch-all zone`, "every row names a dropped catch-all zone");
+      continue;
+    }
     if (mapName !== null && !zoneMaps.usable.has(mapName)) {
       const reason = `it names zone map "${t.zone_map}", which ${zoneMaps.dropped.has(mapName) ? "was dropped" : "no zone map defines"}`;
       drop(t, `a ${t.carriers} ${t.trip} table dropped: ${reason}`, reason);
@@ -530,7 +552,8 @@ export function toAwardState(x: AwardExtraction, program: string, knownCarriers:
       ...(tableZones !== null ? { zones: structuredClone(tableZones) } : {}),
       ...(within.area !== undefined ? { within: within.area } : {}),
       ...tableTier(t),
-      rows: t.rows.map((r, rowIndex) => {
+      rows: t.rows.flatMap((r, rowIndex) => {
+        if (namesLost(r)) return [];
         const row: Row = {
           from: r.from === null ? null : slugify(r.from),
           to: r.to === null ? null : slugify(r.to),
@@ -540,7 +563,7 @@ export function toAwardState(x: AwardExtraction, program: string, knownCarriers:
         };
         const nulled = unfound.filter((u) => u.cell?.table === tableIndex && u.cell.row === rowIndex).map((u) => u.cabin);
         if (nulled.length > 0) checkedNulls.set(row, new Set(nulled));
-        return row;
+        return [row];
       }),
     };
     if (isBlank(t.tier_name) !== (t.tier_rank === null)) dropped.push(`tier of table ${tableLabel(table)} dropped: it needs both a tier_name and a tier_rank`);

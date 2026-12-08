@@ -690,10 +690,11 @@ test("a real country with no airport stays in an area; unnamed, it gets the chec
 });
 
 const catchAllZone = (slug: string) => ({ ...zone(slug, []), rest: true });
-const withCatchAll = (asia: string[], over: { limited?: boolean } = {}) => {
+const withCatchAll = (asia: string[], over: { limited?: boolean; areaLimited?: boolean } = {}) => {
   const x = extraction({ zones: [zone("North America", ["US", "CA", "MX"]), zone("Asia 1", asia), catchAllZone("Other Destinations")] });
   const base = x.tables[0];
   base.rows.push({ ...base.rows[0], to: "Other Destinations" });
+  if (over.areaLimited) x.tables.push({ ...base, carriers: "all", within: { zone: null, countries: ["CA"], regions: [], airports: [] }, rows: [{ ...base.rows[0], from: "North America", to: "Other Destinations" }] });
   if (over.limited) x.tables.push({ ...base, carriers: "all", within: { zone: "Other Destinations", countries: [], regions: [], airports: [] }, rows: [{ ...base.rows[0], from: "Other Destinations", to: "Other Destinations" }] });
   return x;
 };
@@ -716,4 +717,8 @@ test("a named zone with no members drops the catch-all and the rows naming it", 
 
 test("a dropped catch-all that limits a table stops the run", async () => {
   await assert.rejects(awardRun(withCatchAll([], { limited: true })), /Aeroplan: zone asia-1 has no members, so the catch-all zone other-destinations cannot be kept, and table all one-way regular within zone other-destinations is limited to it; fix the chart's zones/);
+});
+
+test("a table limited to an area that the guard leaves with no rows stops the run", async () => {
+  await assert.rejects(awardRun(withCatchAll([], { areaLimited: true })), /Aeroplan: zone asia-1 has no members, so the catch-all zone other-destinations was dropped, and table all one-way regular within CA priced only trips there; fix the chart's zones/);
 });

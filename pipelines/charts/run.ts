@@ -49,8 +49,8 @@ function emptyZoneNotices(state: AwardChartState): string[] {
 const withoutZones = (zones: Record<string, Zone>, slugs: string[]): Record<string, Zone> => Object.fromEntries(Object.entries(zones).filter(([slug]) => !slugs.includes(slug)));
 
 // An empty named zone means the catch-all would take airports that zone should hold, at a guessed
-// price, so the catch-all goes and trips there are unknown. A table limited to it can't be dropped
-// safely (its trips would fall to the general table), so that stops the run.
+// price, so the catch-all goes and trips there are unknown. A limited table can't be dropped safely
+// (its area's trips would fall to the general table), so losing one stops the run.
 function dropCatchAllBesideEmptyZone(state: AwardChartState, programName: string): { state: AwardChartState; notices: string[] } {
   const tables = structuredClone(state.tables ?? []);
   let zones = state.zones;
@@ -70,6 +70,9 @@ function dropCatchAllBesideEmptyZone(state: AwardChartState, programName: string
     for (const t of set.tables) {
       if (set.owner === "tables") tables[t].zones = kept;
       tables[t].rows = tables[t].rows.filter((r) => !catchAlls.includes(r.from ?? "") && !catchAlls.includes(r.to ?? ""));
+      if (tables[t].rows.length === 0 && tables[t].within !== undefined) {
+        throw new Error(`${programName}: zone ${empty[0]} has no members, so the catch-all zone ${catchAlls.join(", ")} was dropped, and table ${tableLabel(tables[t])} priced only trips there; fix the chart's zones`);
+      }
     }
   }
   if (notices.length === 0) return { state, notices };
