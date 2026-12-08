@@ -191,6 +191,10 @@
           "trip": "one-way"
         }
       ],
+      "unit": {
+        "kind": "named",
+        "name": "Airpoints Dollars"
+      },
       "zones": null
     }
   }

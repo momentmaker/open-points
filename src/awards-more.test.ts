@@ -112,6 +112,34 @@ test("awardOptions lists bookable programs: priced by points, then dynamic, then
   ]);
 });
 
+test("quotes carry the chart's price unit", () => {
+  const unit = { kind: "named", name: "Airpoints Dollars" };
+  const priced = awardPrice(datasetWith((w) => setChart(w, awardChartState({ unit }))), base, { asOf: "2026-12-07" });
+  assert.deepEqual(priced.status === "priced" && priced.unit, unit);
+  const dynamic = awardPrice(datasetWith((w) => setChart(w, awardChartState({ unit, dynamic_carriers: [carrier("xb")] }))), base, { asOf: "2026-12-07" });
+  assert.deepEqual(dynamic.status === "dynamic" && dynamic.unit, unit);
+  const plain = awardPrice(datasetWith(), base, { asOf: "2026-12-07" });
+  assert.deepEqual(plain.status === "priced" && plain.unit, { kind: "points" });
+});
+
+test("awardOptions ranks a named-unit quote after every points quote, however small its number", () => {
+  const dataset = datasetWith((w) => {
+    w["global/programs/xb-plus"] = timeline("program", "global/programs/xb-plus", airlineProgramState("global/carriers/xa"));
+    const dollars = awardChartState({ program: "global/programs/xb-plus", unit: { kind: "named", name: "Airpoints Dollars" } });
+    (dollars.tables as any)[0].rows[0].prices.business = 1300;
+    w["global/award-charts/xb-plus"] = timeline("award-chart", "global/award-charts/xb-plus", dollars);
+    w["global/programs/xb-club"] = timeline("program", "global/programs/xb-club", airlineProgramState("global/carriers/xb"));
+    w["global/award-charts/xb-club"] = timeline("award-chart", "global/award-charts/xb-club", awardChartState({ program: "global/programs/xb-club", pricing: "dynamic", zones: null, tables: null, seasons: null, distance_basis: null, dynamic: { floor: null, cap: null } }));
+  });
+  const { program: _drop, ...request } = base;
+  const quotes = awardOptions(dataset, request, { asOf: "2026-12-07" });
+  assert.deepEqual(quotes.map((q) => [q.program, q.status, points(q)]), [
+    [XA, "priced", 75000],
+    ["global/programs/xb-plus", "priced", 1300],
+    ["global/programs/xb-club", "dynamic", undefined],
+  ]);
+});
+
 test("a carrier listed as dynamic in a chart is dynamic, the operator included, while others stay priced", () => {
   const dataset = datasetWith((w) => setChart(w, awardChartState({ dynamic_carriers: [carrier("xb"), carrier("xa")] })));
   const ask = (c: string) => awardPrice(dataset, { ...base, carrier: carrier(c) }, { asOf: "2026-12-07" });

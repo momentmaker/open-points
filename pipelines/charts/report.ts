@@ -13,6 +13,8 @@ export interface ChartFindings {
 const n = (value: number): string => value.toLocaleString("en-US");
 const cell = (value: number | string | null | undefined): string => (typeof value === "number" ? n(value) : value === "none" ? "none" : "—");
 
+const unitLabel = (unit: AwardChartState["unit"]): string => (unit.kind === "points" ? "points" : unit.kind === "currency" ? unit.currency : unit.name);
+
 function tableTitle(table: Table): string {
   const carriers = typeof table.carriers === "object" ? table.carriers.carriers.join(", ") : table.carriers === "own" ? "Own flights" : table.carriers === "partners" ? "Partners" : "All airlines";
   return `${carriers}, ${table.trip}${table.season ? `, ${table.season}` : ""}`;
@@ -32,7 +34,7 @@ function findingsMarkdown(f: ChartFindings): string[] {
 const pagesMarkdown = (pages: ChartPage[]): string[] => ["### Sources", "", ...pages.map((p, i) => `- page ${i}: ${p.url} (${p.kind})`), ""];
 
 export function awardMarkdown(programName: string, pages: ChartPage[], state: AwardChartState, findings: ChartFindings): string {
-  const lines = [`## ${programName} award chart`, "", `Pricing: **${state.pricing}**. One-ways: ${state.one_way ?? "not stated"}. Distance basis: ${state.distance_basis ?? "—"}. Surcharges: ${state.surcharges.default ?? "not stated"}.`, ""];
+  const lines = [`## ${programName} award chart`, "", `Pricing: **${state.pricing}**. Unit: ${unitLabel(state.unit)}. One-ways: ${state.one_way ?? "not stated"}. Distance basis: ${state.distance_basis ?? "—"}. Surcharges: ${state.surcharges.default ?? "not stated"}.`, ""];
   if (state.dynamic_carriers.length > 0) lines.push(`Priced dynamically: ${state.dynamic_carriers.join(", ")}`, "");
   if (state.zones) {
     lines.push("### Zones", "");

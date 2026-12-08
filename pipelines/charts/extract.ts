@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { CABINS, type AwardChartState, type CarrierSet, type HotelChartState, type Prices, type Row, type Table } from "../../src/awards.js";
+import { CABINS, type AwardChartState, type CarrierSet, type PriceUnit, type HotelChartState, type Prices, type Row, type Table } from "../../src/awards.js";
 import { isValidFullDate } from "../../src/dates.js";
 import { inZone, type Airport } from "../../src/geo.js";
 import type { StructuredAsk } from "./ask.js";
@@ -14,12 +14,15 @@ export interface ReadPage extends ChartPage {
   text: string;
 }
 
-const price = z.union([z.number().int().positive(), z.literal("none")]).nullable().describe('Points; "none" if this cabin cannot be booked here; null if not stated');
+const price = z.union([z.number().int().positive(), z.literal("none")]).nullable().describe('Price in the chart\'s unit; "none" if this cabin cannot be booked here; null if not stated');
 const prices = z.object({ economy: price, premium: price, business: price, first: price });
 const level = z.enum(["none", "low", "high"]);
 
 export const awardExtractionSchema = z.object({
   pricing: z.enum(["chart", "dynamic", "unknown"]),
+  unit_kind: z.enum(["points", "currency", "named"]).describe('The unit the prices are quoted in: points or miles are "points"; a cash currency is "currency"; a program\'s own currency is "named"'),
+  unit_currency: z.string().nullable().describe("ISO 4217 code when unit_kind is currency"),
+  unit_name: z.string().nullable().describe("The unit's name when unit_kind is named, such as Airpoints Dollars"),
   one_way: z.enum(["allowed", "half-round-trip", "not-allowed"]).nullable(),
   distance_basis: z.enum(["trip", "segment"]).nullable(),
   zones: z.array(
@@ -96,7 +99,8 @@ export type HotelExtraction = z.infer<typeof hotelExtractionSchema>;
 
 export const AWARD_SYSTEM_PROMPT = `You read one airline loyalty program's award prices from the numbered pages given and return them as structured data.
 
-pricing: "chart" if the pages give fixed points prices for award seats; "dynamic" if they say prices vary with demand (give any stated minimum per cabin as dynamic_floor and maximum as dynamic_cap); "unknown" if they say neither.
+pricing: "chart" if the pages give fixed prices for award seats; "dynamic" if they say prices vary with demand (give any stated minimum per cabin as dynamic_floor and maximum as dynamic_cap); "unknown" if they say neither.
+unit_kind: the unit the prices are quoted in: points or miles are "points"; a cash currency is "currency" with its ISO 4217 code in unit_currency; a program's own currency (e.g. Airpoints Dollars) is "named" with its name in unit_name. Leave unit_currency and unit_name null otherwise.
 zones: one per zone the chart names. slug is the zone's own name; when the chart numbers its zones, slug is the number, as in zone-1 for "Japan (Zone 1)". countries are the ISO 3166-1 alpha-2 codes of the countries a page names in that zone; list only countries a page names. When a zone is defined by cities or airports rather than countries, list their IATA airport codes in airports_include (use every airport in the city's IATA metropolitan area, e.g. Tokyo (TYO) is HND and NRT, London (LON) is LHR, LGW, STN, LTN, LCY and SEN). When a zone is named for a country or part of one, such as South Korea or Hawaii, list that country or region code too. Use regions (ISO 3166-2: Hawaii is US-HI, Alaska US-AK, the Canary Islands ES-CN) and the exclude lists only when a page splits a country. If the chart prices by distance alone, return no zones and leave every row's from and to null. A table that prices by distance regardless of zones (common for partner awards) leaves from and to null on every row, even when the chart also has zones. When a chart splits one country into several zones (for example US West Coast and US East), list each zone's ISO 3166-2 regions or its airports, never the whole country in more than one zone.
 tables: one per combination of carriers, trip unit and season the chart distinguishes. carriers is "own" for the program's own airline, "partners" for partner airlines, "all" when one table covers both, and "listed" with carrier_codes when a table covers named airlines only. trip is the unit the prices are quoted in. season is null unless prices are seasonal; season names must match the seasons list. When the pages give separate season calendars for different routes, list every calendar's date ranges under the season names they share.
 rows: from and to are zone slugs. symmetric is true unless the chart prices the reverse direction differently. distance_min and distance_max are the row's band in miles (distance_max null for "and over"). distance_max is the first mileage NOT in the band: a band printed 0–4,000 followed by 4,001–6,000 is distance_min 0, distance_max 4001, then 4001 and 6001. Both null when the row has no band. prices per cabin (economy, premium for premium economy, business, first): the points, "none" if the chart says that cabin can't be booked, null if the chart doesn't give it. If the chart marks a cabin as not available (N/A, —) for a zone pair, that cabin's price is "none". page is the number of the page the row's prices are copied from; prefer official pages.
@@ -109,7 +113,8 @@ effective: the date this chart took effect, if a page states it, as YYYY-MM-DD.
 Return the chart in force today. If a page announces a future chart, ignore it except to set effective_future to its start date.
 quotes: for each page you used, one short line copied exactly from it, such as a table row.
 disagreements: when an official page and another page give different prices for the same row and cabin, list both with their page numbers.
-Only report what the pages state.`;
+Only report what the pages state.
+Write every note in American English; copy quotes exactly as the page writes them.`;
 
 export const HOTEL_SYSTEM_PROMPT = `You read one hotel loyalty program's award night prices from the numbered pages given and return them as structured data.
 
@@ -119,7 +124,8 @@ notes: free_night is one short sentence on any free-night benefit on award stays
 effective: the date this chart took effect, if a page states it, as YYYY-MM-DD.
 Return the chart in force today. If a page announces a future chart, ignore it except to set effective_future to its start date.
 quotes: for each page you used, one short line copied exactly from it.
-Only report what the pages state.`;
+Only report what the pages state.
+Write every note in American English; copy quotes exactly as the page writes them.`;
 
 export function slugify(text: string): string {
   return text.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
@@ -244,6 +250,19 @@ function carveOutOwnZones(zoneMap: Map<string, ZoneLists>, airports: Map<string,
   }
 }
 
+function toUnit(x: AwardExtraction, dropped: string[]): PriceUnit {
+  if (x.unit_kind === "currency") {
+    const currency = x.unit_currency?.trim().toUpperCase() ?? "";
+    if (/^[A-Z]{3}$/.test(currency)) return { kind: "currency", currency };
+    dropped.push(`unit is a currency but "${x.unit_currency ?? ""}" is not an ISO 4217 code; written as points (check: the chart's prices may not be points)`);
+  } else if (x.unit_kind === "named") {
+    const name = x.unit_name?.trim() ?? "";
+    if (name !== "") return { kind: "named", name };
+    dropped.push("unit is a program's own currency but it has no name; written as points (check: the chart's prices may not be points)");
+  }
+  return { kind: "points" };
+}
+
 export function toAwardState(x: AwardExtraction, program: string, knownCarriers: Set<string>, airports?: Map<string, Airport>, unfound: UnfoundPrice[] = []): { state: AwardChartState; dropped: string[]; carved: string[] } {
   const dropped: string[] = [];
   const isChart = x.pricing === "chart";
@@ -343,6 +362,7 @@ export function toAwardState(x: AwardExtraction, program: string, knownCarriers:
   const state: AwardChartState = {
     program,
     pricing: x.pricing,
+    unit: toUnit(x, dropped),
     one_way: x.one_way,
     zones,
     tables: isChart ? merged : null,

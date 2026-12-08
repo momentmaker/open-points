@@ -267,6 +267,19 @@ test("award charts validate in each pricing mode", () => {
   for (const state of cases) assert.deepEqual(schemas.validateState("award-chart", state), [], JSON.stringify(state));
 });
 
+test("award charts accept the three price units and reject a malformed one", () => {
+  const schemas = createSchemaValidator();
+  for (const unit of [{ kind: "points" }, { kind: "currency", currency: "NZD" }, { kind: "named", name: "Airpoints Dollars" }]) {
+    assert.deepEqual(schemas.validateState("award-chart", awardChartState({ unit })), [], JSON.stringify(unit));
+  }
+  const missing: Record<string, unknown> = awardChartState();
+  delete missing.unit;
+  for (const unit of [undefined, { kind: "currency", currency: "nzd" }, { kind: "currency" }, { kind: "named", name: "" }, { kind: "named" }, { kind: "points", currency: "NZD" }, { kind: "dollars" }]) {
+    const state = unit === undefined ? missing : awardChartState({ unit });
+    assert.notDeepEqual(schemas.validateState("award-chart", state), [], JSON.stringify(unit));
+  }
+});
+
 test("award charts reject tables outside chart pricing, bad prices and bad codes", () => {
   const schemas = createSchemaValidator();
   const invalid = (state: unknown) => assert.notDeepEqual(schemas.validateState("award-chart", state), [], JSON.stringify(state));

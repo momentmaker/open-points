@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { createSchemaValidator } from "../../src/schema.js";
-import { AWARD_SYSTEM_PROMPT, canonicalAwardState, canonicalHotelState, chartMessage, slugify, toAwardState, toHotelState, type HotelExtraction } from "./extract.js";
+import { AWARD_SYSTEM_PROMPT, HOTEL_SYSTEM_PROMPT, canonicalAwardState, canonicalHotelState, chartMessage, slugify, toAwardState, toHotelState, type HotelExtraction } from "./extract.js";
 import type { Airport } from "../../src/geo.js";
 import { airport, airportsFile, chartWorld, TEST_AIRPORTS, timeline, writeData } from "../../src/test-fixtures.js";
 import { validateWrites } from "../partners/steps.js";
@@ -51,6 +51,34 @@ test("seasons group by slug; a table naming an unknown season is dropped and rep
   assert.deepEqual(state.tables?.map((t) => t.season), [null, "peak"]);
   assert.ok(dropped.some((d) => /shoulder/.test(d)));
   assert.deepEqual(createSchemaValidator().validateState("award-chart", state), []);
+});
+
+test("each extracted unit becomes a chart unit", () => {
+  const unitOf = (over: Parameters<typeof extraction>[0]) => toAwardState(extraction(over), "global/programs/aeroplan", KNOWN).state.unit;
+  assert.deepEqual(unitOf({}), { kind: "points" });
+  assert.deepEqual(unitOf({ unit_kind: "currency", unit_currency: " nzd " }), { kind: "currency", currency: "NZD" });
+  assert.deepEqual(unitOf({ unit_kind: "named", unit_name: " Airpoints Dollars " }), { kind: "named", name: "Airpoints Dollars" });
+});
+
+test("a unit the page leaves incomplete is written as points and listed under Check these", () => {
+  for (const over of [{ unit_kind: "currency" as const, unit_currency: null }, { unit_kind: "currency" as const, unit_currency: "dollars" }, { unit_kind: "named" as const, unit_name: "  " }]) {
+    const { state, dropped } = toAwardState(extraction(over), "global/programs/aeroplan", KNOWN);
+    assert.deepEqual(state.unit, { kind: "points" });
+    assert.ok(dropped.some((d) => /unit/.test(d)), JSON.stringify(over));
+    assert.deepEqual(createSchemaValidator().validateState("award-chart", state), []);
+  }
+});
+
+test("both prompts ask for American English and exact quotes", () => {
+  const sentence = "Write every note in American English; copy quotes exactly as the page writes them.";
+  assert.ok(AWARD_SYSTEM_PROMPT.includes(sentence));
+  assert.ok(HOTEL_SYSTEM_PROMPT.includes(sentence));
+});
+
+test("the award prompt defines the three units", () => {
+  assert.match(AWARD_SYSTEM_PROMPT, /unit_kind/);
+  assert.match(AWARD_SYSTEM_PROMPT, /points or miles are "points"/);
+  assert.match(AWARD_SYSTEM_PROMPT, /Airpoints Dollars\) is "named"/);
 });
 
 test("dynamic carrier codes map to carrier ids; unknown ones are dropped and reported", () => {

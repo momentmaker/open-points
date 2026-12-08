@@ -704,6 +704,9 @@
           "trip": "one-way"
         }
       ],
+      "unit": {
+        "kind": "points"
+      },
       "zones": {
         "ahmedabad": {
           "airports_exclude": [],

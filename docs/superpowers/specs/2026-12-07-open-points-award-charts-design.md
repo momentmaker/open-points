@@ -49,6 +49,7 @@ A normal timeline (`initial` plus `events`, parent spec §4.2). The id's slug eq
 {
   "program": "global/programs/aeroplan",
   "pricing": "chart",
+  "unit": { "kind": "points" },
   "one_way": "allowed",
   "zones": {
     "north-america": { "countries": ["US", "CA", "MX"], "regions": [], "regions_exclude": ["US-HI"], "airports_include": [], "airports_exclude": [] },
@@ -79,6 +80,7 @@ A normal timeline (`initial` plus `events`, parent spec §4.2). The id's slug eq
 |---|---|
 | `program` | The program id. Must be an airline program |
 | `pricing` | `chart`, `dynamic` or `unknown`. With `dynamic` or `unknown`, `zones`, `tables`, `seasons` and `distance_basis` are `null` |
+| `unit` | Required in every pricing mode (airline charts only): the unit the prices are quoted in. `{ "kind": "points" }`, `{ "kind": "currency", "currency": "NZD" }` (ISO 4217, three capital letters) or `{ "kind": "named", "name": "Airpoints Dollars" }` (a program's own unit, non-empty name). Priced and dynamic quotes carry it |
 | `one_way` | `allowed`, `half-round-trip` (a one-way costs half the round-trip price), `not-allowed`, or `null` |
 | `zones` | Zone slug → membership (§5.2). `null` for charts priced on distance alone |
 | `tables` | A list of price tables, each for one carrier set, one trip unit and one season |
@@ -300,3 +302,4 @@ Official chart URLs join the watcher's weekly page list. A changed official page
 - A zone left with no countries, regions or airports after the checks, the union and curation is listed under "Check these" with the number of rows naming it, since those rows can never match.
 - A season whose every range ended before today is listed under "Check these" with its last end date: the page may describe a chart that has since been replaced.
 - Before the union and the comparison, each run 2 zone is matched to a run 1 zone: the same slug first, otherwise by membership (Jaccard overlap of countries, regions and airports_include of at least 0.5, assigned best score first). A run 2 zone is left unmatched when its best score ties between two run 1 zones or it shares any member with a run 1 zone other than its candidate, so two run 1 zones are never merged. A matched zone is unioned into its run 1 zone and its rows are renamed before comparing, and a rename is listed ("run 2 zone <a> matched run 1 zone <b>"); a zone both runs name but list with under 0.5 overlap is flagged. This handles run 2 renaming a zone with substantially the same members (language, IATA codes versus names); it does not repair zones run 1 left empty or near-empty, which G2 flags. Unmatched run 2 zones are still reported and not added.
+- Round 2, price unit: `unit` is required on award chart state; `awardOptions` ranks priced quotes with a `points` unit by points first, then priced quotes in any other unit by program id (never compared across units), then dynamic, then unknown. The `unit_kind`, `unit_currency` and `unit_name` extraction fields build it; both extraction prompts ask for American English notes and exact quotes.

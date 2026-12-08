@@ -2,10 +2,11 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0/schema/v0/award-chart.state.schema.json",
   "type": "object",
-  "required": ["program", "pricing", "one_way", "zones", "tables", "distance_basis", "seasons", "surcharges", "dynamic", "dynamic_carriers", "notes"],
+  "required": ["program", "pricing", "unit", "one_way", "zones", "tables", "distance_basis", "seasons", "surcharges", "dynamic", "dynamic_carriers", "notes"],
   "properties": {
     "program": { "$ref": "common.schema.json#/$defs/id" },
     "pricing": { "enum": ["chart", "dynamic", "unknown"] },
+    "unit": { "$ref": "#/$defs/unit" },
     "one_way": { "enum": ["allowed", "half-round-trip", "not-allowed", null] },
     "zones": {
       "anyOf": [
@@ -63,6 +64,13 @@
     { "if": { "properties": { "pricing": { "const": "unknown" } }, "required": ["pricing"] }, "then": { "properties": { "dynamic": { "type": "null" } } } }
   ],
   "$defs": {
+    "unit": {
+      "oneOf": [
+        { "type": "object", "required": ["kind"], "properties": { "kind": { "const": "points" } }, "additionalProperties": false },
+        { "type": "object", "required": ["kind", "currency"], "properties": { "kind": { "const": "currency" }, "currency": { "type": "string", "pattern": "^[A-Z]{3}$" } }, "additionalProperties": false },
+        { "type": "object", "required": ["kind", "name"], "properties": { "kind": { "const": "named" }, "name": { "type": "string", "minLength": 1 } }, "additionalProperties": false }
+      ]
+    },
     "level": { "enum": ["none", "low", "high", null] },
     "dateRange": {
       "type": "object",

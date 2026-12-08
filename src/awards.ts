@@ -32,9 +32,12 @@ export interface Notes {
   open_jaw: string | null;
   mixed_cabin: string | null;
 }
+export type PriceUnit = { kind: "points" } | { kind: "currency"; currency: string } | { kind: "named"; name: string };
+
 export interface AwardChartState {
   program: string;
   pricing: "chart" | "dynamic" | "unknown";
+  unit: PriceUnit;
   one_way: "allowed" | "half-round-trip" | "not-allowed" | null;
   zones: Record<string, Zone> | null;
   tables: Table[] | null;
@@ -61,6 +64,7 @@ export type AwardQuote =
       status: "priced";
       program: string;
       points: number | { min: number; max: number };
+      unit: PriceUnit;
       trip: "one-way" | "round-trip";
       halved: boolean;
       zones: { from: string | null; to: string | null } | null;
@@ -73,7 +77,7 @@ export type AwardQuote =
       sources: Source[];
       notes: Notes;
     }
-  | { status: "dynamic"; program: string; floor: number | null; cap: number | null; verified: boolean; sources: Source[] }
+  | { status: "dynamic"; program: string; floor: number | null; cap: number | null; unit: PriceUnit; verified: boolean; sources: Source[] }
   | { status: "not-bookable"; program: string; reason: "carrier" | "cabin" }
   | { status: "unknown"; program: string; reason: "no-chart" | "no-zone" | "no-row" | "no-price"; detail: string };
 
@@ -187,11 +191,11 @@ export function awardPrice(dataset: Dataset, request: AwardRequest, opts: { asOf
       const value = prices?.[cabin];
       return typeof value === "number" ? value : null;
     };
-    return { status: "dynamic", program, floor: pick(state.dynamic?.floor), cap: pick(state.dynamic?.cap), verified: prov.verified, sources: prov.sources };
+    return { status: "dynamic", program, floor: pick(state.dynamic?.floor), cap: pick(state.dynamic?.cap), unit: state.unit, verified: prov.verified, sources: prov.sources };
   }
 
   if (state.dynamic_carriers.includes(carrier)) {
-    return { status: "dynamic", program, floor: null, cap: null, verified: prov.verified, sources: prov.sources };
+    return { status: "dynamic", program, floor: null, cap: null, unit: state.unit, verified: prov.verified, sources: prov.sources };
   }
 
   const programState = stateOf(dataset.entities.get(program) as Entity, { asOf }) as { operator?: string } | null;
@@ -227,6 +231,7 @@ export function awardPrice(dataset: Dataset, request: AwardRequest, opts: { asOf
     status: "priced",
     program,
     points: min === max ? min : { min, max },
+    unit: state.unit,
     trip: units[0].trip,
     halved: units[0].halved,
     zones: first.result.zones,
@@ -251,8 +256,8 @@ export function awardOptions(dataset: Dataset, request: Omit<AwardRequest, "prog
     .map((e) => e.id)
     .filter((id) => canBook(dataset, id, request.carrier, { asOf }))
     .sort();
-  const rank = (q: AwardQuote) => (q.status === "priced" ? 0 : q.status === "dynamic" ? 1 : 2);
-  const lowest = (q: AwardQuote) => (q.status !== "priced" ? 0 : typeof q.points === "number" ? q.points : q.points.min);
+  const rank = (q: AwardQuote) => (q.status === "priced" ? (q.unit.kind === "points" ? 0 : 1) : q.status === "dynamic" ? 2 : 3);
+  const lowest = (q: AwardQuote) => (q.status !== "priced" || q.unit.kind !== "points" ? 0 : typeof q.points === "number" ? q.points : q.points.min);
   return programs
     .map((program) => awardPrice(dataset, { ...request, program }, { asOf }))
     .filter((q) => q.status !== "not-bookable")

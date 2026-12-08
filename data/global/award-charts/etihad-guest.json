@@ -371,6 +371,9 @@
           "trip": "one-way"
         }
       ],
+      "unit": {
+        "kind": "points"
+      },
       "zones": null
     }
   }

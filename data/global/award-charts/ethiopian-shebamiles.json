@@ -92,6 +92,9 @@
           "trip": "round-trip"
         }
       ],
+      "unit": {
+        "kind": "points"
+      },
       "zones": {
         "australia-new-zealand-and-oceania": {
           "airports_exclude": [],

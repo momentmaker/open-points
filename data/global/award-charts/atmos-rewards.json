@@ -687,6 +687,9 @@
           "trip": "one-way"
         }
       ],
+      "unit": {
+        "kind": "points"
+      },
       "zones": {
         "americas": {
           "airports_exclude": [],

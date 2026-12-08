@@ -383,6 +383,9 @@
           "trip": "one-way"
         }
       ],
+      "unit": {
+        "kind": "points"
+      },
       "zones": {
         "atlantic": {
           "airports_exclude": [],

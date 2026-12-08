@@ -5,6 +5,9 @@ export const prices = (economy: number | null, business: number | null) => ({ ec
 export function extraction(over: Partial<AwardExtraction> = {}): AwardExtraction {
   return {
     pricing: "chart",
+    unit_kind: "points",
+    unit_currency: null,
+    unit_name: null,
     one_way: "allowed",
     distance_basis: "trip",
     zones: [

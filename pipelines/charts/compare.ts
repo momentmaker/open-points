@@ -37,6 +37,7 @@ function awardCells(state: AwardChartState): Cells {
   const canonical = canonicalAwardState(state);
   const cells: Cells = new Map();
   cells.set("pricing", canonical.pricing);
+  cells.set("unit", JSON.stringify(canonical.unit));
   cells.set("one_way", String(canonical.one_way));
   cells.set("distance_basis", String(canonical.distance_basis));
   cells.set("dynamic_carriers", JSON.stringify([...canonical.dynamic_carriers].sort()));
