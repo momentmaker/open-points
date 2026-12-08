@@ -17,7 +17,7 @@ const unitLabel = (unit: AwardChartState["unit"]): string => (unit.kind === "poi
 
 function tableTitle(table: Table): string {
   const carriers = typeof table.carriers === "object" ? table.carriers.carriers.join(", ") : table.carriers === "own" ? "Own flights" : table.carriers === "partners" ? "Partners" : "All airlines";
-  return `${carriers}, ${table.trip}${table.season ? `, ${table.season}` : ""}`;
+  return `${carriers}, ${table.trip}${table.season ? `, ${table.season}` : ""}${table.distance_basis ? `, per ${table.distance_basis}` : ""}`;
 }
 
 function findingsMarkdown(f: ChartFindings): string[] {

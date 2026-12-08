@@ -25,6 +25,7 @@ export interface Table {
   carriers: CarrierSet;
   trip: "one-way" | "round-trip";
   season: string | null;
+  distance_basis?: "trip" | "segment";
   rows: Row[];
 }
 export interface Notes {
@@ -215,9 +216,9 @@ export function awardPrice(dataset: Dataset, request: AwardRequest, opts: { asOf
   }
   const legs = stops.slice(1).map((to, i) => [stops[i], to] as const);
   const distance = legs.reduce((sum, [from, to]) => sum + distanceMiles(from, to), 0);
-  const perSegment = state.distance_basis === "segment";
   const priced: { table: Table; result: Extract<TableResult, { kind: "priced" }> }[] = [];
   for (const table of tables) {
+    const perSegment = (table.distance_basis ?? state.distance_basis) === "segment";
     const result = priceTable(state, table, perSegment ? legs : [[stops[0], stops[stops.length - 1]]], perSegment ? null : distance, cabin);
     if (result.kind === "priced") priced.push({ table, result });
     else if (result.kind === "unknown") {

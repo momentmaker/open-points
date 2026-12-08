@@ -280,6 +280,20 @@ test("award charts accept the three price units and reject a malformed one", () 
   }
 });
 
+test("a table may carry its own distance basis, trip or segment, and nothing else", () => {
+  const schemas = createSchemaValidator();
+  for (const basis of ["trip", "segment"]) {
+    const state = awardChartState();
+    (state.tables as any)[0].distance_basis = basis;
+    assert.deepEqual(schemas.validateState("award-chart", state), [], basis);
+  }
+  for (const basis of [null, "route", ""]) {
+    const state = awardChartState();
+    (state.tables as any)[0].distance_basis = basis;
+    assert.notDeepEqual(schemas.validateState("award-chart", state), [], String(basis));
+  }
+});
+
 test("award charts reject tables outside chart pricing, bad prices and bad codes", () => {
   const schemas = createSchemaValidator();
   const invalid = (state: unknown) => assert.notDeepEqual(schemas.validateState("award-chart", state), [], JSON.stringify(state));

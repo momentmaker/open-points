@@ -7,6 +7,7 @@ import { airport, airportsFile, chartWorld, TEST_AIRPORTS, timeline, writeData }
 import { validateWrites } from "../partners/steps.js";
 import { checkAwardPrices } from "./check.js";
 import { extraction, prices } from "./fixtures.js";
+import { compareAwardRuns } from "./compare.js";
 
 const KNOWN = new Set(["global/carriers/lh", "global/carriers/nh"]);
 
@@ -218,6 +219,58 @@ test("a chart with no stated distance basis assumes trip and says so", () => {
   const { state, dropped } = toAwardState(extraction({ distance_basis: null }), "global/programs/aeroplan", KNOWN);
   assert.equal(state.distance_basis, "trip");
   assert.ok(dropped.includes("distance basis not stated; assumed trip (check: Avios-style charts price each flight)"));
+});
+
+function mixedBasis() {
+  const x = extraction({ distance_basis: "trip" });
+  x.tables = [
+    { ...x.tables[0], carriers: "own", distance_basis: "segment" },
+    { ...x.tables[0], carriers: "partners", distance_basis: "trip" },
+  ];
+  return x;
+}
+
+test("a table's own distance basis is kept when it differs from the chart's and left off when it matches", () => {
+  const { state } = toAwardState(mixedBasis(), "global/programs/aeroplan", KNOWN);
+  assert.equal(state.distance_basis, "trip");
+  assert.deepEqual(state.tables?.map((t) => [t.carriers, t.distance_basis]), [["own", "segment"], ["partners", undefined]]);
+  assert.deepEqual(createSchemaValidator().validateState("award-chart", state), []);
+});
+
+test("tables that differ only in distance basis do not merge", () => {
+  const x = extraction({ distance_basis: "trip" });
+  x.tables = [{ ...x.tables[0], distance_basis: "segment" }, { ...x.tables[0], distance_basis: null }];
+  const { state, dropped } = toAwardState(x, "global/programs/aeroplan", KNOWN);
+  assert.equal(state.tables?.length, 2);
+  assert.ok(!dropped.some((d) => d.startsWith("merged")));
+});
+
+test("a table basis with no chart basis stated still flags the assumed chart basis for tables that lack one", () => {
+  const x = extraction({ distance_basis: null });
+  x.tables = [{ ...x.tables[0], carriers: "own", distance_basis: "segment" }, { ...x.tables[0], carriers: "partners", distance_basis: null }];
+  const { dropped } = toAwardState(x, "global/programs/aeroplan", KNOWN);
+  assert.ok(dropped.includes("distance basis not stated; assumed trip (check: Avios-style charts price each flight)"));
+});
+
+test("no assumed-basis flag when every table states its own basis", () => {
+  const x = extraction({ distance_basis: null });
+  x.tables = [{ ...x.tables[0], carriers: "own", distance_basis: "segment" }, { ...x.tables[0], carriers: "partners", distance_basis: "segment" }];
+  const { state, dropped } = toAwardState(x, "global/programs/aeroplan", KNOWN);
+  assert.ok(!dropped.some((d) => d.startsWith("distance basis not stated")));
+  assert.deepEqual(state.tables?.map((t) => t.distance_basis), ["segment", "segment"]);
+});
+
+test("the two-run comparison flags a table whose basis differs between runs", () => {
+  const first = toAwardState(mixedBasis(), "global/programs/aeroplan", KNOWN).state;
+  const x = mixedBasis();
+  x.tables[0].distance_basis = "trip";
+  const second = toAwardState(x, "global/programs/aeroplan", KNOWN).state;
+  assert.deepEqual(compareAwardRuns(first, first), []);
+  assert.notDeepEqual(compareAwardRuns(first, second), []);
+});
+
+test("the award prompt tells the model to set distance_basis per table when tables differ", () => {
+  assert.ok(AWARD_SYSTEM_PROMPT.includes("If one table prices per flight and another per trip (e.g. own flights per segment, partner awards per direction), set distance_basis on each table."));
 });
 
 test("toAwardState output is canonical: oriented rows, sorted rows and tables, de-duplicated season ranges", () => {

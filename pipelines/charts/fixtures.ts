@@ -21,6 +21,7 @@ export function extraction(over: Partial<AwardExtraction> = {}): AwardExtraction
         carrier_codes: [],
         trip: "one-way",
         season: null,
+        distance_basis: null,
         rows: [{ from: "North America", to: "Asia 1", symmetric: true, distance_min: null, distance_max: null, prices: prices(35000, 75000), page: 0 }],
       },
     ],

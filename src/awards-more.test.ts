@@ -105,6 +105,46 @@ test("a per-segment chart prices each leg and adds them", () => {
   assert.equal(quote.status === "priced" && quote.zones, null);
 });
 
+function mixedBasisState(overrides: Record<string, unknown> = {}) {
+  const band = (min: number, max: number | null, business: number) => ({ from: null, to: null, symmetric: true, distance: { min, max }, prices: { economy: null, premium: null, business, first: null } });
+  return awardChartState({
+    zones: null,
+    distance_basis: "trip",
+    tables: [
+      { carriers: "own", trip: "one-way", season: null, distance_basis: "segment", rows: [band(0, 6000, 20000), band(6000, null, 70000)] },
+      { carriers: "partners", trip: "one-way", season: null, rows: [band(0, 6000, 40000), band(6000, null, 90000)] },
+    ],
+    ...overrides,
+  });
+}
+
+test("a segment own table prices each leg while a trip partner table prices the whole trip", () => {
+  const dataset = datasetWith((w) => setChart(w, mixedBasisState()));
+  const via = { ...base, via: ["ICN"] };
+  const own = awardPrice(dataset, { ...via, carrier: carrier("xa") }, { asOf: "2026-12-07" });
+  const partner = awardPrice(dataset, via, { asOf: "2026-12-07" });
+  assert.equal(points(own), 20000 + 20000);
+  assert.equal(points(partner), 90000);
+});
+
+test("a table without its own basis uses the chart's", () => {
+  const state = mixedBasisState({ distance_basis: "segment" });
+  (state.tables as any)[0].distance_basis = "trip";
+  const dataset = datasetWith((w) => setChart(w, state));
+  const via = { ...base, via: ["ICN"] };
+  assert.equal(points(awardPrice(dataset, { ...via, carrier: carrier("xa") }, { asOf: "2026-12-07" })), 70000);
+  assert.equal(points(awardPrice(dataset, via, { asOf: "2026-12-07" })), 40000 + 40000);
+});
+
+test("tables of one quote with different bases each price their own way, giving a range", () => {
+  const state = mixedBasisState();
+  (state.tables as any)[0].carriers = "all";
+  (state.tables as any)[1].carriers = "all";
+  const dataset = datasetWith((w) => setChart(w, state));
+  const quote = awardPrice(dataset, { ...base, via: ["ICN"] }, { asOf: "2026-12-07" });
+  assert.deepEqual(points(quote), { min: 40000, max: 90000 });
+});
+
 test("a chart event changes prices from its date, and its sources join the quote", () => {
   const dataset = datasetWith((w) => {
     const devalued = structuredClone(awardChartState().tables as any);

@@ -48,3 +48,10 @@ test("the hotel report shows a category by season table", () => {
   assert.match(md, /\| 1 \| 3,500 \| 6,500 \| 5,000 \|/);
   assert.match(md, /\| 2 \| 6,500 \| — \| 8,000 \|/);
 });
+
+test("a table with its own distance basis says so in its heading", () => {
+  const state = awardChartState() as any;
+  state.tables[0].distance_basis = "segment";
+  assert.match(awardMarkdown("XA Miles", pages, state, none), /### Partners, one-way, per segment/);
+  assert.match(awardMarkdown("XA Miles", pages, awardChartState() as never, none), /### Partners, one-way\n/);
+});

@@ -21,7 +21,7 @@ function tableCells(tables: Table[] | null, cells: Cells): void {
     return;
   }
   for (const table of tables) {
-    const base = `tables[${carriersLabel(table)}, ${table.trip}, ${table.season ?? "all seasons"}]`;
+    const base = `tables[${carriersLabel(table)}, ${table.trip}, ${table.season ?? "all seasons"}${table.distance_basis ? `, ${table.distance_basis}` : ""}]`;
     const seen = new Set<string>();
     for (const row of table.rows) {
       let rowKey = `${base}.${row.from ?? "any"}>${row.to ?? "any"} ${bandLabel(row)}`;

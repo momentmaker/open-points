@@ -43,6 +43,7 @@ export const awardExtractionSchema = z.object({
       carrier_codes: z.array(z.string()).describe("Two-character IATA codes when carriers is listed"),
       trip: z.enum(["one-way", "round-trip"]),
       season: z.string().nullable(),
+      distance_basis: z.enum(["trip", "segment"]).nullable().describe("This table's own distance basis when it differs from the chart's; null otherwise"),
       rows: z.array(
         z.object({
           from: z.string().nullable(),
@@ -106,7 +107,7 @@ zones: one per zone the chart names. slug is the zone's own name; when the chart
 tables: one per combination of carriers, trip unit and season the chart distinguishes. carriers is "own" for the program's own airline, "partners" for partner airlines, "all" when one table covers both, and "listed" with carrier_codes when a table covers named airlines only. trip is the unit the prices are quoted in. season is null unless prices are seasonal; season names must match the seasons list. When the pages give separate season calendars for different routes, list every calendar's date ranges under the season names they share. If a page gives season dates without a year, give them as MM-DD with recurring true.
 rows: from and to are zone slugs. symmetric is true unless the chart prices the reverse direction differently. distance_min and distance_max are the row's band in miles (distance_max null for "and over"). distance_max is the first mileage NOT in the band: a band printed 0–4,000 followed by 4,001–6,000 is distance_min 0, distance_max 4001, then 4001 and 6001. Both null when the row has no band. prices per cabin (economy, premium for premium economy, business, first): the points, "none" if the chart says that cabin can't be booked, null if the chart doesn't give it. If the chart marks a cabin as not available (N/A, —) for a zone pair, that cabin's price is "none". page is the number of the page the row's prices are copied from; prefer official pages.
 distance_unit is the unit the chart prints its distance bands in. Copy distance_min and distance_max exactly as printed, in that unit; do not convert them.
-distance_basis: "segment" if each flight is priced separately and added up (as with Avios), "trip" if the whole journey is priced once; null unless pricing is "chart". If the chart prices each flight of a connecting itinerary separately (Avios-style distance charts, as used by British Airways, Iberia, Qatar and others), distance_basis is "segment".
+distance_basis: "segment" if each flight is priced separately and added up (as with Avios), "trip" if the whole journey is priced once; null unless pricing is "chart". If the chart prices each flight of a connecting itinerary separately (Avios-style distance charts, as used by British Airways, Iberia, Qatar and others), distance_basis is "segment". If one table prices per flight and another per trip (e.g. own flights per segment, partner awards per direction), set distance_basis on each table. A table's distance_basis is null when it follows the chart's.
 one_way: "allowed" if one-way awards are sold, "half-round-trip" if a one-way costs half a round-trip, "not-allowed" if only round-trips are sold; null if the pages don't say.
 surcharges_default is the usual level of carrier-imposed surcharges on these awards ("none", "low", "high"), null if not stated; surcharges_by_carrier lists airlines the pages single out, by two-character IATA code, with a typical amount in US dollars if stated.
 dynamic_carrier_codes: two-character IATA codes of airlines the pages say this program prices dynamically rather than from this chart (for example "Select Partners" or the program's own flights); those airlines' prices must not be put in any table.
@@ -140,7 +141,7 @@ export function chartMessage(programName: string, today: string, pages: ReadPage
   return [`Program: ${programName}`, `Today: ${today}`, "", ...pages.flatMap((p, i) => [`<page number="${i}" kind="${p.kind}" url="${p.url}">`, p.text, "</page>", ""])].join("\n");
 }
 
-const tableKey = (t: Table): string => JSON.stringify([t.carriers, t.trip, t.season]);
+const tableKey = (t: Table): string => JSON.stringify([t.carriers, t.trip, t.season, t.distance_basis ?? null]);
 const carriersLabel = (carriers: CarrierSet): string => (typeof carriers === "object" ? carriers.carriers.join(", ") : carriers);
 
 function mergeTables(tables: Table[], dropped: string[]): Table[] {
@@ -214,7 +215,7 @@ function canonicalRow(row: Row): Row {
 
 const compareRows = (a: Row, b: Row): number => compareNullsFirst(a.from, b.from) || compareNullsFirst(a.to, b.to) || compareNullsFirst(a.distance?.min ?? null, b.distance?.min ?? null);
 
-const tableSortKey = (t: Table): string => JSON.stringify([t.carriers, t.trip, t.season ?? ""]);
+const tableSortKey = (t: Table): string => JSON.stringify([t.carriers, t.trip, t.season ?? "", t.distance_basis ?? ""]);
 
 const nextDay = (date: string): string => new Date(Date.parse(`${date}T00:00:00Z`) + 86_400_000).toISOString().slice(0, 10);
 
@@ -251,7 +252,7 @@ function coalesceRanges(ranges: SeasonRange[]): SeasonRange[] {
 }
 
 export function canonicalAwardState(state: AwardChartState): AwardChartState {
-  const tables = state.tables === null ? null : state.tables.map((t) => ({ ...t, rows: t.rows.map(canonicalRow).sort(compareRows) })).sort((a, b) => compareNullsFirst(tableSortKey(a), tableSortKey(b)));
+  const tables = state.tables === null ? null : state.tables.map(({ distance_basis, ...t }) => ({ ...t, ...(distance_basis !== undefined && distance_basis !== state.distance_basis ? { distance_basis } : {}), rows: t.rows.map(canonicalRow).sort(compareRows) })).sort((a, b) => compareNullsFirst(tableSortKey(a), tableSortKey(b)));
   const seasons = state.seasons === null ? null : Object.fromEntries(Object.entries(state.seasons).map(([name, ranges]) => {
     return [name, coalesceRanges(ranges)];
   }));
@@ -352,6 +353,7 @@ export function toAwardState(x: AwardExtraction, program: string, knownCarriers:
   }
   const seasons = seasonMap.size > 0 ? Object.fromEntries([...seasonMap].sort(([a], [b]) => a.localeCompare(b))) : null;
 
+  const chartBasis = x.distance_basis ?? "trip";
   const tables: Table[] = [];
   const checkedNulls = new Map<Row, Set<string>>();
   for (const [tableIndex, t] of (isChart ? x.tables : []).entries()) {
@@ -380,6 +382,7 @@ export function toAwardState(x: AwardExtraction, program: string, knownCarriers:
       carriers,
       trip: t.trip,
       season,
+      ...(t.distance_basis !== null && t.distance_basis !== chartBasis ? { distance_basis: t.distance_basis } : {}),
       rows: t.rows.map((r, rowIndex) => {
         const row: Row = {
           from: r.from === null ? null : slugify(r.from),
@@ -398,7 +401,8 @@ export function toAwardState(x: AwardExtraction, program: string, knownCarriers:
   const merged = mergeTables(tables, dropped);
   if (x.distance_unit === "km") convertKilometerBands(merged);
   fillNoneFromSiblings(merged, checkedNulls, dropped);
-  if (isChart && x.distance_basis === null) dropped.push("distance basis not stated; assumed trip (check: Avios-style charts price each flight)");
+  const someTableUsesChartBasis = x.tables.some((t) => t.rows.length > 0 && t.distance_basis === null);
+  if (isChart && x.distance_basis === null && someTableUsesChartBasis) dropped.push("distance basis not stated; assumed trip (check: Avios-style charts price each flight)");
 
   const byCarrier: AwardChartState["surcharges"]["by_carrier"] = {};
   for (const s of x.surcharges_by_carrier) {

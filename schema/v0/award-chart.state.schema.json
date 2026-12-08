@@ -142,6 +142,7 @@
         "carriers": { "$ref": "#/$defs/carrierSet" },
         "trip": { "enum": ["one-way", "round-trip"] },
         "season": { "anyOf": [{ "$ref": "common.schema.json#/$defs/slug" }, { "type": "null" }] },
+        "distance_basis": { "enum": ["trip", "segment"] },
         "rows": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/row" } }
       },
       "additionalProperties": false
