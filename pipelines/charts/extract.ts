@@ -238,6 +238,13 @@ function fillNoneFromSiblings(tables: Table[], checkedNulls: Map<Row, Set<string
 
 const compareNullsFirst = <T extends string | number>(a: T | null, b: T | null): number => (a === b ? 0 : a === null ? -1 : b === null ? 1 : a < b ? -1 : 1);
 
+// A limited table's flat price ("any trip within one country") arrives as an any-to-any row
+// with no band; an open band from 0 lets it match every trip inside the area.
+function rowBand(r: AwardExtraction["tables"][number]["rows"][number], limited: boolean): Row["distance"] {
+  if (r.distance_min !== null || r.distance_max !== null) return { min: r.distance_min ?? 0, max: r.distance_max };
+  return limited && r.from === null && r.to === null ? { min: 0, max: null } : null;
+}
+
 function canonicalRow(row: Row): Row {
   const swap = row.symmetric && row.from !== null && row.to !== null && row.from > row.to;
   return swap ? { ...row, from: row.to, to: row.from } : row;
@@ -588,7 +595,7 @@ export function toAwardState(x: AwardExtraction, program: string, knownCarriers:
           from: r.from === null ? null : slugify(r.from),
           to: r.to === null ? null : slugify(r.to),
           symmetric: r.symmetric,
-          distance: r.distance_min === null && r.distance_max === null ? null : { min: r.distance_min ?? 0, max: r.distance_max },
+          distance: rowBand(r, within.area !== undefined),
           prices: r.prices as Prices,
         };
         const nulled = unfound.filter((u) => u.cell?.table === tableIndex && u.cell.row === rowIndex).map((u) => u.cabin);
