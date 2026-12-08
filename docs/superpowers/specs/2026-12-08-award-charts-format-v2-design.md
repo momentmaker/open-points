@@ -49,12 +49,12 @@ The bulk run charted 36 of 57 programs. The rest fail, or were held back, becaus
 - The award and hotel extraction prompts ask for notes in American English (the owner's standard for all open-points prose). Source quotes stay verbatim.
 
 ## 3. Not in this round
-- Tables for flights from one airport or country to anywhere (Thai's own flights from Bangkok): not expressible yet; such a chart collides with its general table and stops on validation, so it stays unpriced rather than mispriced.
+- Tables for flights from one airport or country to anywhere (Thai's own flights from Bangkok): not expressible yet. The converter merges tables with the same carriers, trip, season, basis, zones and area, so such a table may be merged into its general table; validation then flags or stops the chart only when the merged rows overlap or mix zone and distance-only rows, and a merge without either passes. Royal Orchid (#269) therefore stays held and is not rerun this round.
 - Dynamic pricing, live availability, stopover maths: unchanged from round 1.
 - Unit conversion between programs (Airpoints Dollars to miles): consumers compare units themselves.
 
 ## 4. Build and order
-One plan, tasks in this order: G and A (smallest, fixes a misleading ranking now) → D → E → C → B → F. Each task: schema, pricing, checks, extraction prompt and converter, spec §11 line, tests, and the affected goldens. After the plan lands, rerun the 11 failed and 3 format-held programs (Turkish, BA, Thai) through the usual review.
+One plan, tasks in this order: G and A (smallest, fixes a misleading ranking now) → D → E → C → B → F. Each task: schema, pricing, checks, extraction prompt and converter, spec §11 line, tests, and the affected goldens. After the plan lands, rerun the 11 failed and 2 format-held programs (Turkish, BA) through the usual review; Thai stays held (§3).
 
 ## 5. Testing
 - Schema and validation fixtures for each new field, valid and invalid.
