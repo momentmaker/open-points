@@ -259,10 +259,52 @@ test("award charts validate in each pricing mode", () => {
     awardChartState(),
     awardChartState({ ...NO_TABLES, pricing: "dynamic", dynamic: { floor: { economy: 5000, premium: null, business: 20000, first: null }, cap: null } }),
     awardChartState({ ...NO_TABLES, pricing: "unknown", one_way: null }),
+    awardChartState({ dynamic_carriers: ["global/carriers/xb", "global/carriers/xa"] }),
+    awardChartState({ ...NO_TABLES, pricing: "dynamic", dynamic: { floor: null, cap: null }, dynamic_carriers: [] }),
     awardChartState({ seasons: { peak: [{ start: "2027-03-14", end: "2027-04-06" }] } }),
     awardChartState({ zones: null, tables: [{ carriers: { carriers: ["global/carriers/xb"] }, trip: "round-trip", season: null, rows: [{ from: null, to: null, symmetric: true, distance: { min: 0, max: 650 }, prices: { economy: 7500, premium: null, business: 15000, first: null } }] }], distance_basis: "segment" }),
   ];
   for (const state of cases) assert.deepEqual(schemas.validateState("award-chart", state), [], JSON.stringify(state));
+});
+
+test("award charts accept the three price units and reject a malformed one", () => {
+  const schemas = createSchemaValidator();
+  for (const unit of [{ kind: "points" }, { kind: "currency", currency: "NZD" }, { kind: "named", name: "Airpoints Dollars" }]) {
+    assert.deepEqual(schemas.validateState("award-chart", awardChartState({ unit })), [], JSON.stringify(unit));
+  }
+  const missing: Record<string, unknown> = awardChartState();
+  delete missing.unit;
+  for (const unit of [undefined, { kind: "currency", currency: "nzd" }, { kind: "currency" }, { kind: "named", name: "" }, { kind: "named" }, { kind: "points", currency: "NZD" }, { kind: "dollars" }]) {
+    const state = unit === undefined ? missing : awardChartState({ unit });
+    assert.notDeepEqual(schemas.validateState("award-chart", state), [], JSON.stringify(unit));
+  }
+});
+
+test("a table may carry its own distance basis, trip or segment, and nothing else", () => {
+  const schemas = createSchemaValidator();
+  for (const basis of ["trip", "segment"]) {
+    const state = awardChartState();
+    (state.tables as any)[0].distance_basis = basis;
+    assert.deepEqual(schemas.validateState("award-chart", state), [], basis);
+  }
+  for (const basis of [null, "route", ""]) {
+    const state = awardChartState();
+    (state.tables as any)[0].distance_basis = basis;
+    assert.notDeepEqual(schemas.validateState("award-chart", state), [], String(basis));
+  }
+});
+
+test("a table may carry its own zones, shaped like the chart's", () => {
+  const schemas = createSchemaValidator();
+  const europe = { countries: ["GB"], regions: [], regions_exclude: [], airports_include: [], airports_exclude: [] };
+  const valid = awardChartState();
+  (valid.tables as any)[0].zones = { europe, home: { ...europe, countries: ["US"] } };
+  assert.deepEqual(schemas.validateState("award-chart", valid), []);
+  for (const zones of [null, {}, { Europe: europe }, { europe: { countries: ["GB"] } }, { europe: { ...europe, airports_include: ["lhr"] } }]) {
+    const state = awardChartState();
+    (state.tables as any)[0].zones = zones;
+    assert.notDeepEqual(schemas.validateState("award-chart", state), [], JSON.stringify(zones));
+  }
 });
 
 test("award charts reject tables outside chart pricing, bad prices and bad codes", () => {
@@ -271,6 +313,11 @@ test("award charts reject tables outside chart pricing, bad prices and bad codes
   invalid(awardChartState({ pricing: "dynamic" }));
   invalid(awardChartState({ ...NO_TABLES, pricing: "unknown", dynamic: { floor: null, cap: null } }));
   invalid(awardChartState({ distance_basis: null }));
+  invalid(awardChartState({ dynamic_carriers: ["UA"] }));
+  invalid(awardChartState({ dynamic_carriers: ["global/carriers/xb", "global/carriers/xb"] }));
+  const missing: Record<string, unknown> = awardChartState();
+  delete missing.dynamic_carriers;
+  invalid(missing);
   const negative = awardChartState();
   (negative.tables as any)[0].rows[0].prices.business = -5;
   invalid(negative);
@@ -284,4 +331,37 @@ test("hotel charts validate, with categories only when priced by chart", () => {
   assert.deepEqual(schemas.validateState("hotel-chart", hotelChartState({ pricing: "dynamic", categories: null, dynamic: { floor: 5000, cap: 120000 } })), []);
   assert.notDeepEqual(schemas.validateState("hotel-chart", hotelChartState({ pricing: "dynamic" })), []);
   assert.notDeepEqual(schemas.validateState("hotel-chart", hotelChartState({ categories: { "1": { standard: 0 } } })), []);
+});
+
+test("a table may be limited to a zone slug or to lists of countries, regions and airports", () => {
+  const schemas = createSchemaValidator();
+  const withWithin = (within: unknown) => {
+    const state = awardChartState();
+    (state.tables as any)[0].within = within;
+    return schemas.validateState("award-chart", state);
+  };
+  assert.deepEqual(withWithin("home"), []);
+  assert.deepEqual(withWithin({ countries: ["US", "CA"], regions: [], airports: [] }), []);
+  assert.deepEqual(withWithin({ countries: [], regions: ["US-HI"], airports: ["BKK"] }), []);
+  for (const within of [null, "", "Home", { countries: [], regions: [], airports: [] }, { countries: ["US"] }, { countries: ["usa"], regions: [], airports: [] }, { countries: ["US"], regions: [], airports: [], zones: [] }]) {
+    assert.notDeepEqual(withWithin(within), [], JSON.stringify(within));
+  }
+});
+
+function cardWithTier(extra: Record<string, unknown>) {
+  const tier = { spend: { amount: 600000, currency: "USD" }, months: 6, rewards: [{ type: "points", points: 85000, program: "us/programs/amex-mr" }], ...extra };
+  return validator.validateState("card", cardState({ offers: { public: { tiers: [tier], eligibility_text: null, via: null } } }));
+}
+
+test("an offer tier may say its bonus is a ceiling", () => {
+  assert.deepEqual(cardWithTier({ up_to: true }), []);
+  assert.deepEqual(cardWithTier({ up_to: false }), []);
+});
+
+test("an offer tier without up_to is still valid", () => {
+  assert.deepEqual(cardWithTier({}), []);
+});
+
+test("an offer tier's up_to must be a boolean", () => {
+  assert.notDeepEqual(cardWithTier({ up_to: "yes" }), []);
 });

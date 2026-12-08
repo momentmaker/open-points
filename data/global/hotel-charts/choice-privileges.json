@@ -1,0 +1,52 @@
+{
+  "$schema": "https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0/schema/v0/hotel-chart.schema.json",
+  "id": "global/hotel-charts/choice-privileges",
+  "events": [],
+  "initial": {
+    "effective": "2026-12-07",
+    "sources": [
+      {
+        "accessed": "2026-12-07",
+        "archive_url": null,
+        "kind": "blog",
+        "quote": null,
+        "type": "secondary",
+        "url": "https://onemileatatime.com/deals/buy-choice-privileges-points/"
+      },
+      {
+        "accessed": "2026-12-07",
+        "archive_url": null,
+        "kind": "blog",
+        "quote": null,
+        "type": "secondary",
+        "url": "https://frequentmiler.com/choice-privileges-complete-guide/"
+      },
+      {
+        "accessed": "2026-12-07",
+        "archive_url": null,
+        "kind": "blog",
+        "quote": null,
+        "type": "secondary",
+        "url": "https://awardwallet.com/hotels/choice-privileges/"
+      },
+      {
+        "accessed": "2026-12-07",
+        "archive_url": null,
+        "kind": "blog",
+        "quote": null,
+        "type": "secondary",
+        "url": "https://upgradedpoints.com/travel/hotels/best-ways-to-redeem-choice-privileges-hotel-rewards-points/"
+      }
+    ],
+    "state": {
+      "categories": null,
+      "dynamic": null,
+      "notes": {
+        "free_night": null,
+        "other": "No published award chart; awards are priced by property and date (about 6,000-45,000 points per night, up to 75,000 in Asia-Pacific), can be booked up to 50 weeks out with no blackout dates, and Titanium members get an annual 50%-off award coupon."
+      },
+      "pricing": "unknown",
+      "program": "global/programs/choice-privileges"
+    }
+  }
+}

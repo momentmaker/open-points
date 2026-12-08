@@ -1,0 +1,68 @@
+{
+  "$schema": "https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0/schema/v0/award-chart.schema.json",
+  "id": "global/award-charts/united-mileageplus",
+  "events": [],
+  "initial": {
+    "effective": "2026-12-07",
+    "sources": [
+      {
+        "accessed": "2026-12-07",
+        "archive_url": null,
+        "kind": "blog",
+        "quote": null,
+        "type": "secondary",
+        "url": "https://www.loyaltytip.com/airline/united-airlines/united-mileageplus-award-chart/"
+      },
+      {
+        "accessed": "2026-12-07",
+        "archive_url": null,
+        "kind": "blog",
+        "quote": null,
+        "type": "secondary",
+        "url": "https://viewfromthewing.com/united-airlines-raises-saver-business-class-awards-to-europe-even-cardholders-need-more-miles/"
+      },
+      {
+        "accessed": "2026-12-07",
+        "archive_url": null,
+        "kind": "blog",
+        "quote": null,
+        "type": "secondary",
+        "url": "https://10xtravel.com/united-airlines-mileageplus-award-charts/"
+      },
+      {
+        "accessed": "2026-12-07",
+        "archive_url": null,
+        "kind": "blog",
+        "quote": null,
+        "type": "secondary",
+        "url": "https://awardwallet.com/airlines/united-mileageplus/partner-award-chart/"
+      }
+    ],
+    "state": {
+      "distance_basis": null,
+      "dynamic": {
+        "cap": null,
+        "floor": null
+      },
+      "dynamic_carriers": [],
+      "notes": {
+        "mixed_cabin": null,
+        "open_jaw": null,
+        "stopovers": null
+      },
+      "one_way": "allowed",
+      "pricing": "dynamic",
+      "program": "global/programs/united-mileageplus",
+      "seasons": null,
+      "surcharges": {
+        "by_carrier": {},
+        "default": "none"
+      },
+      "tables": null,
+      "unit": {
+        "kind": "points"
+      },
+      "zones": null
+    }
+  }
+}

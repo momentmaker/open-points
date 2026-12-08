@@ -1,0 +1,60 @@
+{
+  "$schema": "https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0/schema/v0/award-chart.schema.json",
+  "id": "global/award-charts/vueling-club",
+  "events": [],
+  "initial": {
+    "effective": "2026-12-07",
+    "sources": [
+      {
+        "accessed": "2026-12-07",
+        "archive_url": null,
+        "kind": "blog",
+        "quote": null,
+        "type": "secondary",
+        "url": "https://www.headforpoints.com/2025/10/27/how-to-earn-and-spend-avios-on-vueling-flights-3/"
+      },
+      {
+        "accessed": "2026-12-07",
+        "archive_url": null,
+        "kind": "blog",
+        "quote": null,
+        "type": "secondary",
+        "url": "https://10xtravel.com/vueling-club-program-guide/"
+      },
+      {
+        "accessed": "2026-12-07",
+        "archive_url": null,
+        "kind": "blog",
+        "quote": null,
+        "type": "secondary",
+        "url": "https://maxyourtrip.com/vueling-club-avios/"
+      }
+    ],
+    "state": {
+      "distance_basis": null,
+      "dynamic": {
+        "cap": null,
+        "floor": null
+      },
+      "dynamic_carriers": [],
+      "notes": {
+        "mixed_cabin": null,
+        "open_jaw": null,
+        "stopovers": null
+      },
+      "one_way": null,
+      "pricing": "dynamic",
+      "program": "global/programs/vueling-club",
+      "seasons": null,
+      "surcharges": {
+        "by_carrier": {},
+        "default": null
+      },
+      "tables": null,
+      "unit": {
+        "kind": "points"
+      },
+      "zones": null
+    }
+  }
+}

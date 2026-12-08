@@ -56,6 +56,12 @@ const MAX_VALUE_CHARS = 120;
 
 function showValue(path: string, value: unknown): string {
   if (value === undefined || value === null) return "nothing";
+  if (path === "/offers") {
+    try {
+      return describeValue("/offers/public", (value as { public: unknown }).public);
+    } catch {
+    }
+  }
   if (DESCRIBED_PATHS.includes(path) || path.startsWith("/earn/")) {
     try {
       return describeValue(path, value);

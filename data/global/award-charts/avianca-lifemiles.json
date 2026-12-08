@@ -1,0 +1,57 @@
+{
+  "$schema": "https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0/schema/v0/award-chart.schema.json",
+  "id": "global/award-charts/avianca-lifemiles",
+  "events": [],
+  "initial": {
+    "effective": "2026-12-07",
+    "sources": [
+      {
+        "accessed": "2026-12-07",
+        "archive_url": null,
+        "kind": "blog",
+        "quote": null,
+        "type": "secondary",
+        "url": "https://frequentmiler.com/avianca-sucks-some-of-the-life-out-of-lifemiles/"
+      },
+      {
+        "accessed": "2026-12-07",
+        "archive_url": null,
+        "kind": "blog",
+        "quote": null,
+        "type": "secondary",
+        "url": "https://upgradedpoints.com/news/lifemiles-award-chart-changes/"
+      },
+      {
+        "accessed": "2026-12-07",
+        "archive_url": null,
+        "kind": "blog",
+        "quote": null,
+        "type": "secondary",
+        "url": "https://frequentmiler.com/lifemiles-has-increased-some-award-costs-reduced-others-45k-business-class-to-uk-ireland/"
+      }
+    ],
+    "state": {
+      "distance_basis": null,
+      "dynamic": null,
+      "dynamic_carriers": [],
+      "notes": {
+        "mixed_cabin": "A blog says LifeMiles no longer prices mixed-cabin awards proportionally, so an economy segment barely lowers the price, and sometimes raises it.",
+        "open_jaw": null,
+        "stopovers": null
+      },
+      "one_way": "allowed",
+      "pricing": "unknown",
+      "program": "global/programs/avianca-lifemiles",
+      "seasons": null,
+      "surcharges": {
+        "by_carrier": {},
+        "default": null
+      },
+      "tables": null,
+      "unit": {
+        "kind": "points"
+      },
+      "zones": null
+    }
+  }
+}
