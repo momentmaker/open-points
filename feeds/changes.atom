@@ -7,6 +7,54 @@
   <link rel="self" href="https://raw.githubusercontent.com/momentmaker/open-points/main/feeds/changes.atom"/>
   <author><name>open-points</name></author>
   <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/amex/delta-gold-business#2026-12-offers</id>
+    <title>Delta SkyMiles Gold Business American Express Card: /offers changed</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/delta-gold-business.json"/>
+    <updated>2026-12-07T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/amex/delta-platinum-business#2026-12-earn-flights</id>
+    <title>Delta SkyMiles Platinum Business American Express Card: earn rate on flights: new, 3x (new applicants)</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/delta-platinum-business.json"/>
+    <updated>2026-12-07T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/amex/delta-platinum-business#2026-12-earn-hotels</id>
+    <title>Delta SkyMiles Platinum Business American Express Card: earn rate on hotels: new, 3x (new applicants)</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/delta-platinum-business.json"/>
+    <updated>2026-12-07T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/amex/delta-platinum-business#2026-12-offers</id>
+    <title>Delta SkyMiles Platinum Business American Express Card: /offers changed</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/delta-platinum-business.json"/>
+    <updated>2026-12-07T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/amex/delta-reserve-business#2026-12-earn-office-supplies</id>
+    <title>Delta SkyMiles Reserve Business American Express Card: earn rate on office-supplies: new, 1.5x (new applicants)</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/delta-reserve-business.json"/>
+    <updated>2026-12-07T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/amex/delta-reserve-business#2026-12-earn-shipping</id>
+    <title>Delta SkyMiles Reserve Business American Express Card: earn rate on shipping: new, 1.5x (new applicants)</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/delta-reserve-business.json"/>
+    <updated>2026-12-07T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/amex/delta-reserve-business#2026-12-earn-transit</id>
+    <title>Delta SkyMiles Reserve Business American Express Card: earn rate on transit: new, 1.5x (new applicants)</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/delta-reserve-business.json"/>
+    <updated>2026-12-07T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/amex/delta-reserve-business#2026-12-offers</id>
+    <title>Delta SkyMiles Reserve Business American Express Card: /offers changed</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/delta-reserve-business.json"/>
+    <updated>2026-12-07T00:00:00Z</updated>
+  </entry>
+  <entry>
     <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/amex/hilton-aspire#2026-12-offers-public</id>
     <title>Hilton Honors American Express Aspire Card: public welcome offer: 175,000 points after $6,000 in 6 months → 200,000 points after $6,000 in 6 months (new applicants)</title>
     <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/hilton-aspire.json"/>
@@ -1156,54 +1204,6 @@
     <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/southwest-performance-business#2025-08-annual-fee</id>
     <title>Southwest Rapid Rewards® Performance Business Credit Card: annual fee: $199 → $299 (new applicants)</title>
     <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/southwest-performance-business.json"/>
-    <updated>2025-07-24T00:00:00Z</updated>
-  </entry>
-  <entry>
-    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/southwest-performance-business#2025-08-earn-dining</id>
-    <title>Southwest Rapid Rewards® Performance Business Credit Card: earn rate on dining: new, 2x (new applicants)</title>
-    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/southwest-performance-business.json"/>
-    <updated>2025-07-24T00:00:00Z</updated>
-  </entry>
-  <entry>
-    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/southwest-performance-business#2025-08-earn-gas</id>
-    <title>Southwest Rapid Rewards® Performance Business Credit Card: earn rate on gas: new, 2x (new applicants)</title>
-    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/southwest-performance-business.json"/>
-    <updated>2025-07-24T00:00:00Z</updated>
-  </entry>
-  <entry>
-    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/southwest-performance-business#2025-08-earn-hotels</id>
-    <title>Southwest Rapid Rewards® Performance Business Credit Card: earn rate on hotels: 3x → 2x (new applicants)</title>
-    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/southwest-performance-business.json"/>
-    <updated>2025-07-24T00:00:00Z</updated>
-  </entry>
-  <entry>
-    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/southwest-plus#2025-07-annual-fee</id>
-    <title>Southwest Rapid Rewards® Plus Credit Card: annual fee: $69 → $99 (new applicants)</title>
-    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/southwest-plus.json"/>
-    <updated>2025-07-24T00:00:00Z</updated>
-  </entry>
-  <entry>
-    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/southwest-premier-business#2025-08-annual-fee</id>
-    <title>Southwest Rapid Rewards® Premier Business Credit Card: annual fee: $99 → $149 (new applicants)</title>
-    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/southwest-premier-business.json"/>
-    <updated>2025-07-24T00:00:00Z</updated>
-  </entry>
-  <entry>
-    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/southwest-premier-business#2025-08-earn-dining</id>
-    <title>Southwest Rapid Rewards® Premier Business Credit Card: earn rate on dining: new, 2x (new applicants)</title>
-    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/southwest-premier-business.json"/>
-    <updated>2025-07-24T00:00:00Z</updated>
-  </entry>
-  <entry>
-    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/southwest-premier-business#2025-08-earn-gas</id>
-    <title>Southwest Rapid Rewards® Premier Business Credit Card: earn rate on gas: new, 2x (new applicants)</title>
-    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/southwest-premier-business.json"/>
-    <updated>2025-07-24T00:00:00Z</updated>
-  </entry>
-  <entry>
-    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/southwest-premier#2025-07-annual-fee</id>
-    <title>Southwest Rapid Rewards® Premier Credit Card: annual fee: $99 → $149 (new applicants)</title>
-    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/southwest-premier.json"/>
     <updated>2025-07-24T00:00:00Z</updated>
   </entry>
 </feed>

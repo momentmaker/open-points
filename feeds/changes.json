@@ -5,6 +5,86 @@
   "feed_url": "https://raw.githubusercontent.com/momentmaker/open-points/main/feeds/changes.json",
   "items": [
     {
+      "id": "us/cards/amex/delta-gold-business#2026-12-offers",
+      "title": "Delta SkyMiles Gold Business American Express Card: /offers changed",
+      "content_text": "Delta SkyMiles Gold Business American Express Card: /offers changed",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/delta-gold-business.json",
+      "date_published": "2026-12-07T00:00:00Z",
+      "_open_points": {
+        "verified": true
+      }
+    },
+    {
+      "id": "us/cards/amex/delta-platinum-business#2026-12-earn-flights",
+      "title": "Delta SkyMiles Platinum Business American Express Card: earn rate on flights: new, 3x (new applicants)",
+      "content_text": "Delta SkyMiles Platinum Business American Express Card: earn rate on flights: new, 3x (new applicants)",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/delta-platinum-business.json",
+      "date_published": "2026-12-07T00:00:00Z",
+      "_open_points": {
+        "verified": true
+      }
+    },
+    {
+      "id": "us/cards/amex/delta-platinum-business#2026-12-earn-hotels",
+      "title": "Delta SkyMiles Platinum Business American Express Card: earn rate on hotels: new, 3x (new applicants)",
+      "content_text": "Delta SkyMiles Platinum Business American Express Card: earn rate on hotels: new, 3x (new applicants)",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/delta-platinum-business.json",
+      "date_published": "2026-12-07T00:00:00Z",
+      "_open_points": {
+        "verified": true
+      }
+    },
+    {
+      "id": "us/cards/amex/delta-platinum-business#2026-12-offers",
+      "title": "Delta SkyMiles Platinum Business American Express Card: /offers changed",
+      "content_text": "Delta SkyMiles Platinum Business American Express Card: /offers changed",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/delta-platinum-business.json",
+      "date_published": "2026-12-07T00:00:00Z",
+      "_open_points": {
+        "verified": true
+      }
+    },
+    {
+      "id": "us/cards/amex/delta-reserve-business#2026-12-earn-office-supplies",
+      "title": "Delta SkyMiles Reserve Business American Express Card: earn rate on office-supplies: new, 1.5x (new applicants)",
+      "content_text": "Delta SkyMiles Reserve Business American Express Card: earn rate on office-supplies: new, 1.5x (new applicants)",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/delta-reserve-business.json",
+      "date_published": "2026-12-07T00:00:00Z",
+      "_open_points": {
+        "verified": true
+      }
+    },
+    {
+      "id": "us/cards/amex/delta-reserve-business#2026-12-earn-shipping",
+      "title": "Delta SkyMiles Reserve Business American Express Card: earn rate on shipping: new, 1.5x (new applicants)",
+      "content_text": "Delta SkyMiles Reserve Business American Express Card: earn rate on shipping: new, 1.5x (new applicants)",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/delta-reserve-business.json",
+      "date_published": "2026-12-07T00:00:00Z",
+      "_open_points": {
+        "verified": true
+      }
+    },
+    {
+      "id": "us/cards/amex/delta-reserve-business#2026-12-earn-transit",
+      "title": "Delta SkyMiles Reserve Business American Express Card: earn rate on transit: new, 1.5x (new applicants)",
+      "content_text": "Delta SkyMiles Reserve Business American Express Card: earn rate on transit: new, 1.5x (new applicants)",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/delta-reserve-business.json",
+      "date_published": "2026-12-07T00:00:00Z",
+      "_open_points": {
+        "verified": true
+      }
+    },
+    {
+      "id": "us/cards/amex/delta-reserve-business#2026-12-offers",
+      "title": "Delta SkyMiles Reserve Business American Express Card: /offers changed",
+      "content_text": "Delta SkyMiles Reserve Business American Express Card: /offers changed",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/delta-reserve-business.json",
+      "date_published": "2026-12-07T00:00:00Z",
+      "_open_points": {
+        "verified": true
+      }
+    },
+    {
       "id": "us/cards/amex/hilton-aspire#2026-12-offers-public",
       "title": "Hilton Honors American Express Aspire Card: public welcome offer: 175,000 points after $6,000 in 6 months → 200,000 points after $6,000 in 6 months (new applicants)",
       "content_text": "Hilton Honors American Express Aspire Card: public welcome offer: 175,000 points after $6,000 in 6 months → 200,000 points after $6,000 in 6 months (new applicants)",
@@ -1919,86 +1999,6 @@
       "title": "Southwest Rapid Rewards® Performance Business Credit Card: annual fee: $199 → $299 (new applicants)",
       "content_text": "Southwest Rapid Rewards® Performance Business Credit Card: annual fee: $199 → $299 (new applicants)",
       "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/southwest-performance-business.json",
-      "date_published": "2025-07-24T00:00:00Z",
-      "_open_points": {
-        "verified": true
-      }
-    },
-    {
-      "id": "us/cards/chase/southwest-performance-business#2025-08-earn-dining",
-      "title": "Southwest Rapid Rewards® Performance Business Credit Card: earn rate on dining: new, 2x (new applicants)",
-      "content_text": "Southwest Rapid Rewards® Performance Business Credit Card: earn rate on dining: new, 2x (new applicants)",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/southwest-performance-business.json",
-      "date_published": "2025-07-24T00:00:00Z",
-      "_open_points": {
-        "verified": true
-      }
-    },
-    {
-      "id": "us/cards/chase/southwest-performance-business#2025-08-earn-gas",
-      "title": "Southwest Rapid Rewards® Performance Business Credit Card: earn rate on gas: new, 2x (new applicants)",
-      "content_text": "Southwest Rapid Rewards® Performance Business Credit Card: earn rate on gas: new, 2x (new applicants)",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/southwest-performance-business.json",
-      "date_published": "2025-07-24T00:00:00Z",
-      "_open_points": {
-        "verified": true
-      }
-    },
-    {
-      "id": "us/cards/chase/southwest-performance-business#2025-08-earn-hotels",
-      "title": "Southwest Rapid Rewards® Performance Business Credit Card: earn rate on hotels: 3x → 2x (new applicants)",
-      "content_text": "Southwest Rapid Rewards® Performance Business Credit Card: earn rate on hotels: 3x → 2x (new applicants)",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/southwest-performance-business.json",
-      "date_published": "2025-07-24T00:00:00Z",
-      "_open_points": {
-        "verified": true
-      }
-    },
-    {
-      "id": "us/cards/chase/southwest-plus#2025-07-annual-fee",
-      "title": "Southwest Rapid Rewards® Plus Credit Card: annual fee: $69 → $99 (new applicants)",
-      "content_text": "Southwest Rapid Rewards® Plus Credit Card: annual fee: $69 → $99 (new applicants)",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/southwest-plus.json",
-      "date_published": "2025-07-24T00:00:00Z",
-      "_open_points": {
-        "verified": true
-      }
-    },
-    {
-      "id": "us/cards/chase/southwest-premier-business#2025-08-annual-fee",
-      "title": "Southwest Rapid Rewards® Premier Business Credit Card: annual fee: $99 → $149 (new applicants)",
-      "content_text": "Southwest Rapid Rewards® Premier Business Credit Card: annual fee: $99 → $149 (new applicants)",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/southwest-premier-business.json",
-      "date_published": "2025-07-24T00:00:00Z",
-      "_open_points": {
-        "verified": true
-      }
-    },
-    {
-      "id": "us/cards/chase/southwest-premier-business#2025-08-earn-dining",
-      "title": "Southwest Rapid Rewards® Premier Business Credit Card: earn rate on dining: new, 2x (new applicants)",
-      "content_text": "Southwest Rapid Rewards® Premier Business Credit Card: earn rate on dining: new, 2x (new applicants)",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/southwest-premier-business.json",
-      "date_published": "2025-07-24T00:00:00Z",
-      "_open_points": {
-        "verified": true
-      }
-    },
-    {
-      "id": "us/cards/chase/southwest-premier-business#2025-08-earn-gas",
-      "title": "Southwest Rapid Rewards® Premier Business Credit Card: earn rate on gas: new, 2x (new applicants)",
-      "content_text": "Southwest Rapid Rewards® Premier Business Credit Card: earn rate on gas: new, 2x (new applicants)",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/southwest-premier-business.json",
-      "date_published": "2025-07-24T00:00:00Z",
-      "_open_points": {
-        "verified": true
-      }
-    },
-    {
-      "id": "us/cards/chase/southwest-premier#2025-07-annual-fee",
-      "title": "Southwest Rapid Rewards® Premier Credit Card: annual fee: $99 → $149 (new applicants)",
-      "content_text": "Southwest Rapid Rewards® Premier Credit Card: annual fee: $99 → $149 (new applicants)",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/southwest-premier.json",
       "date_published": "2025-07-24T00:00:00Z",
       "_open_points": {
         "verified": true
