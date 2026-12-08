@@ -37,6 +37,18 @@ test("a Chinese unit label in thousands of points counts as a thousands label", 
   assert.equal(statesPrice("| 1-600公里 | 6 | 8 | 11", 6000), false);
 });
 
+test("a price in thousands is found in a table extracted one cell per line", () => {
+  const page = "东航中国大陆航线兑奖标准（单位：千点，单程）\n航程距离\n经济舱（X舱）\n公务舱（O舱）\n头等舱（A舱）\n1-600公里\n6\n8\n11\n601-1200公里\n12\n18\n25";
+  assert.equal(statesPrice(page, 6000), true);
+  assert.equal(statesPrice(page, 25000), true);
+  assert.equal(statesPrice(page, 7000), false);
+});
+
+test("a lone number line in a thousands block counts only among other cell lines", () => {
+  const page = "Values in thousands of miles.\nSee the notes below.\n12\nTerms apply to every award.\nPage";
+  assert.equal(statesPrice(page, 12000), false);
+});
+
 test("a price in thousands far below the page's thousands label is not found", () => {
   const page = `Values in thousands of miles.\nTaiwan 60 75 90\n${"Terms and conditions apply. ".repeat(300)}\nEurope 105 115 125`;
   assert.equal(statesPrice(page, 60000), true);
