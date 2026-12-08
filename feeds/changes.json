@@ -5,6 +5,56 @@
   "feed_url": "https://raw.githubusercontent.com/momentmaker/open-points/main/feeds/changes.json",
   "items": [
     {
+      "id": "global/award-charts/cathay-asia-miles#2027-01-partner-awards",
+      "title": "global/award-charts/cathay-asia-miles: /tables changed",
+      "content_text": "global/award-charts/cathay-asia-miles: /tables changed (unverified: secondary sources only)",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/global/award-charts/cathay-asia-miles.json",
+      "date_published": "2027-01-05T00:00:00Z",
+      "_open_points": {
+        "verified": false
+      }
+    },
+    {
+      "id": "global/award-charts/air-china-phoenixmiles#chart-2026-12-08",
+      "title": "global/award-charts/air-china-phoenixmiles: /notes changed",
+      "content_text": "global/award-charts/air-china-phoenixmiles: /notes changed",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/global/award-charts/air-china-phoenixmiles.json",
+      "date_published": "2026-12-08T00:00:00Z",
+      "_open_points": {
+        "verified": true
+      }
+    },
+    {
+      "id": "global/award-charts/copa-connectmiles#chart-2026-12-08",
+      "title": "global/award-charts/copa-connectmiles: /notes changed",
+      "content_text": "global/award-charts/copa-connectmiles: /notes changed (unverified: secondary sources only)",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/global/award-charts/copa-connectmiles.json",
+      "date_published": "2026-12-08T00:00:00Z",
+      "_open_points": {
+        "verified": false
+      }
+    },
+    {
+      "id": "global/award-charts/eva-air-infinity-mileage-lands#chart-2026-12-08",
+      "title": "global/award-charts/eva-air-infinity-mileage-lands: /notes changed",
+      "content_text": "global/award-charts/eva-air-infinity-mileage-lands: /notes changed (unverified: secondary sources only)",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/global/award-charts/eva-air-infinity-mileage-lands.json",
+      "date_published": "2026-12-08T00:00:00Z",
+      "_open_points": {
+        "verified": false
+      }
+    },
+    {
+      "id": "global/award-charts/saudia-alfursan#chart-2026-12-08",
+      "title": "global/award-charts/saudia-alfursan: /one_way changed",
+      "content_text": "global/award-charts/saudia-alfursan: /one_way changed (unverified: secondary sources only)",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/global/award-charts/saudia-alfursan.json",
+      "date_published": "2026-12-08T00:00:00Z",
+      "_open_points": {
+        "verified": false
+      }
+    },
+    {
       "id": "us/cards/amex/delta-gold-business#2026-12-offers",
       "title": "Delta SkyMiles Gold Business American Express Card: /offers changed",
       "content_text": "Delta SkyMiles Gold Business American Express Card: /offers changed",
@@ -1950,56 +2000,6 @@
       "content_text": "Southwest Rapid Rewards® Premier Credit Card: earn rate on car-rentals: removed (was 2x) (new applicants)",
       "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/southwest-premier.json",
       "date_published": "2025-07-25T00:00:00Z",
-      "_open_points": {
-        "verified": true
-      }
-    },
-    {
-      "id": "us/cards/chase/southwest-premier#2025-07-earn-hotels",
-      "title": "Southwest Rapid Rewards® Premier Credit Card: earn rate on hotels: removed (was 2x) (new applicants)",
-      "content_text": "Southwest Rapid Rewards® Premier Credit Card: earn rate on hotels: removed (was 2x) (new applicants)",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/southwest-premier.json",
-      "date_published": "2025-07-25T00:00:00Z",
-      "_open_points": {
-        "verified": true
-      }
-    },
-    {
-      "id": "us/cards/chase/southwest-premier#2025-07-earn-internet-cable-phone",
-      "title": "Southwest Rapid Rewards® Premier Credit Card: earn rate on internet-cable-phone: removed (was 2x) (new applicants)",
-      "content_text": "Southwest Rapid Rewards® Premier Credit Card: earn rate on internet-cable-phone: removed (was 2x) (new applicants)",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/southwest-premier.json",
-      "date_published": "2025-07-25T00:00:00Z",
-      "_open_points": {
-        "verified": true
-      }
-    },
-    {
-      "id": "us/cards/chase/southwest-premier#2025-07-earn-streaming",
-      "title": "Southwest Rapid Rewards® Premier Credit Card: earn rate on streaming: removed (was 2x) (new applicants)",
-      "content_text": "Southwest Rapid Rewards® Premier Credit Card: earn rate on streaming: removed (was 2x) (new applicants)",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/southwest-premier.json",
-      "date_published": "2025-07-25T00:00:00Z",
-      "_open_points": {
-        "verified": true
-      }
-    },
-    {
-      "id": "us/cards/chase/southwest-premier#2025-07-earn-transit",
-      "title": "Southwest Rapid Rewards® Premier Credit Card: earn rate on transit: removed (was 2x) (new applicants)",
-      "content_text": "Southwest Rapid Rewards® Premier Credit Card: earn rate on transit: removed (was 2x) (new applicants)",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/southwest-premier.json",
-      "date_published": "2025-07-25T00:00:00Z",
-      "_open_points": {
-        "verified": true
-      }
-    },
-    {
-      "id": "us/cards/chase/southwest-performance-business#2025-08-annual-fee",
-      "title": "Southwest Rapid Rewards® Performance Business Credit Card: annual fee: $199 → $299 (new applicants)",
-      "content_text": "Southwest Rapid Rewards® Performance Business Credit Card: annual fee: $199 → $299 (new applicants)",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/southwest-performance-business.json",
-      "date_published": "2025-07-24T00:00:00Z",
       "_open_points": {
         "verified": true
       }

@@ -2,10 +2,40 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <title>open-points changes</title>
   <id>https://github.com/momentmaker/open-points/feeds/changes</id>
-  <updated>2026-12-07T00:00:00Z</updated>
+  <updated>2027-01-05T00:00:00Z</updated>
   <link rel="alternate" href="https://github.com/momentmaker/open-points"/>
   <link rel="self" href="https://raw.githubusercontent.com/momentmaker/open-points/main/feeds/changes.atom"/>
   <author><name>open-points</name></author>
+  <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/global/award-charts/cathay-asia-miles#2027-01-partner-awards</id>
+    <title>global/award-charts/cathay-asia-miles: /tables changed [unverified]</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/global/award-charts/cathay-asia-miles.json"/>
+    <updated>2027-01-05T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/global/award-charts/air-china-phoenixmiles#chart-2026-12-08</id>
+    <title>global/award-charts/air-china-phoenixmiles: /notes changed</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/global/award-charts/air-china-phoenixmiles.json"/>
+    <updated>2026-12-08T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/global/award-charts/copa-connectmiles#chart-2026-12-08</id>
+    <title>global/award-charts/copa-connectmiles: /notes changed [unverified]</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/global/award-charts/copa-connectmiles.json"/>
+    <updated>2026-12-08T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/global/award-charts/eva-air-infinity-mileage-lands#chart-2026-12-08</id>
+    <title>global/award-charts/eva-air-infinity-mileage-lands: /notes changed [unverified]</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/global/award-charts/eva-air-infinity-mileage-lands.json"/>
+    <updated>2026-12-08T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/global/award-charts/saudia-alfursan#chart-2026-12-08</id>
+    <title>global/award-charts/saudia-alfursan: /one_way changed [unverified]</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/global/award-charts/saudia-alfursan.json"/>
+    <updated>2026-12-08T00:00:00Z</updated>
+  </entry>
   <entry>
     <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/amex/delta-gold-business#2026-12-offers</id>
     <title>Delta SkyMiles Gold Business American Express Card: /offers changed</title>
@@ -1175,35 +1205,5 @@
     <title>Southwest Rapid Rewards® Premier Credit Card: earn rate on car-rentals: removed (was 2x) (new applicants)</title>
     <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/southwest-premier.json"/>
     <updated>2025-07-25T00:00:00Z</updated>
-  </entry>
-  <entry>
-    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/southwest-premier#2025-07-earn-hotels</id>
-    <title>Southwest Rapid Rewards® Premier Credit Card: earn rate on hotels: removed (was 2x) (new applicants)</title>
-    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/southwest-premier.json"/>
-    <updated>2025-07-25T00:00:00Z</updated>
-  </entry>
-  <entry>
-    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/southwest-premier#2025-07-earn-internet-cable-phone</id>
-    <title>Southwest Rapid Rewards® Premier Credit Card: earn rate on internet-cable-phone: removed (was 2x) (new applicants)</title>
-    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/southwest-premier.json"/>
-    <updated>2025-07-25T00:00:00Z</updated>
-  </entry>
-  <entry>
-    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/southwest-premier#2025-07-earn-streaming</id>
-    <title>Southwest Rapid Rewards® Premier Credit Card: earn rate on streaming: removed (was 2x) (new applicants)</title>
-    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/southwest-premier.json"/>
-    <updated>2025-07-25T00:00:00Z</updated>
-  </entry>
-  <entry>
-    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/southwest-premier#2025-07-earn-transit</id>
-    <title>Southwest Rapid Rewards® Premier Credit Card: earn rate on transit: removed (was 2x) (new applicants)</title>
-    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/southwest-premier.json"/>
-    <updated>2025-07-25T00:00:00Z</updated>
-  </entry>
-  <entry>
-    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/southwest-performance-business#2025-08-annual-fee</id>
-    <title>Southwest Rapid Rewards® Performance Business Credit Card: annual fee: $199 → $299 (new applicants)</title>
-    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/southwest-performance-business.json"/>
-    <updated>2025-07-24T00:00:00Z</updated>
   </entry>
 </feed>
