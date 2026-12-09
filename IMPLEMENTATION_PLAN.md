@@ -12,7 +12,7 @@ Spec: `docs/superpowers/specs/2026-11-29-open-points-v1-design.md`
 **Goal**: Format fixes, fetch layer, Wayback, page text, Claude extractor, accuracy set and runner.
 **Success Criteria**: All tests pass; `npm run eval:accuracy` meets precision ≥ 0.98 and recall ≥ 0.80 on the hand-verified set.
 **Tests**: fetch, wayback, text, verify, facts, budget, extractor (stubbed client), accuracy scoring. Details in `docs/superpowers/plans/2026-11-29-open-points-extraction.md`.
-**Status**: Complete (gate met 2026-11-30; the accuracy set still needs a human review)
+**Status**: Complete (gate met 2026-11-30). The accuracy set was filled by Claude; on 2026-12-09 an independent agent re-read all 26 pages and 314 of 318 values agreed (one fix, #375). No person has checked it.
 
 ## Stage 2b: Wayback backfill
 **Goal**: URL discovery, observations, change detection, bisect, assembly, evidence and PRs, one card at a time.
@@ -21,19 +21,24 @@ Spec: `docs/superpowers/specs/2026-11-29-open-points-v1-design.md`
 **Status**: Complete (Sapphire Reserve backfill merged in PR #1 on 2026-11-30)
 
 ## Stage 2c: Leads and agreements
-**Goal**: Blog leads, CFPB card agreements, existing-cardholder events, issuers whose archived pages are JavaScript-only.
+**Goal**: Blog leads, existing-cardholder events, issuers whose archived pages are JavaScript-only. (CFPB card agreements were dropped on 2026-12-09: blog leads and live pages cover what they were for.)
 **Success Criteria**: Amex Platinum history with sourced events; Sapphire Reserve existing-cardholder fee dates.
-**Tests**: To be planned.
-**Status**: Not Started
+**Tests**: Rendered archive, leads and lead evaluation; details in `docs/superpowers/plans/2026-11-30-open-points-rendered-archive.md` and `2026-12-01-open-points-leads.md`.
+**Status**: Complete (2026-12-09). Rendered archive and blog leads are built; Amex Platinum's existing-cardholder fee events cite Amex press releases and Sapphire Reserve's existing-cardholder fee chain is recorded (#378).
 
 ## Stage 3: Watcher + feeds
-**Goal**: Daily page watch, Save Page Now, triage and extraction, draft PRs, RSS leads, `status` branch, change feeds.
-**Success Criteria**: Runs daily for 14 days with no unresolved staleness issues.
-**Tests**: Normalizer, change classification, dry-run PRs.
-**Status**: Not Started
+**Goal**: Weekly page watch and daily feed watch (pages went weekly on 2026-11-30, spec §5.3), Save Page Now, triage and extraction, draft PRs, RSS leads with a noise filter, `status` branch, change feeds.
+**Success Criteria**: Runs on schedule for 14 days with no unresolved staleness issues, counted from the first run that covers every card (2026-12-14), so 2026-12-28 at the earliest. Check with `npm run watch:report`.
+**Tests**: Normalizer, change classification, dry-run PRs; details in `docs/superpowers/plans/2026-12-01-open-points-watcher.md`.
+**Status**: Built and running (2026-12-09); waiting on the 14-day criterion. Sites that block non-browser clients or whose robots.txt can't be read (united.com, thankyou.com) aren't watched; the feeds cover them.
+
+## Added along the way
+- Bulk backfill of every in-scope US card (97), plus hand-added cards where the live page blocked reads: `docs/superpowers/plans/2026-12-02-open-points-bulk-backfill.md`.
+- Card application rules: `docs/superpowers/plans/2026-12-06-open-points-application-rules.md`.
+- Award and hotel charts (three format rounds) and programs' bookable partners: `docs/superpowers/plans/2026-12-07-*` and `2026-12-08-*`.
 
 ## Stage 4: Distribution + release
-**Goal**: npm package and CLI, generated types, `redirects.json`, `check-breaking`, release workflow, SQLite asset, docs site, `llms.txt`.
-**Success Criteria**: A tagged 0.x release is installable from npm and served from jsDelivr; the docs site is live.
+**Goal**: npm package and CLI, generated types, `redirects.json`, `check-breaking`, release workflow, SQLite asset, a site for people to browse the data at op.iexj.com, `llms.txt`, and a rewritten README as the last step.
+**Success Criteria**: A tagged 0.x release is installable from npm and served from jsDelivr; op.iexj.com is live.
 **Tests**: check-breaking, package exports, CLI.
 **Status**: Not Started

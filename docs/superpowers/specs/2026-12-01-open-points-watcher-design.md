@@ -20,7 +20,7 @@ The backfill records each card's history up to today. The watcher keeps it curre
 
 ### Not in this part
 
-- CFPB agreements. Skipped for now and picked up with the bulk US backfill.
+- CFPB agreements. Dropped on 2026-12-09: blog leads and live pages cover what they were for.
 - A program extractor. A substantive change on a program page opens an issue, not a PR.
 - Transfer bonuses as data. The data model has no place for them yet; posts about them become issues.
 - Auto-merging. A human merges every PR.

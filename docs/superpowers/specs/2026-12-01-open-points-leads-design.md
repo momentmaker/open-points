@@ -28,7 +28,7 @@ Leads are dated claims from blogs and issuer announcements. They close these gap
 
 - History before a card's first readable snapshot, such as Platinum's $450 → $550 in 2017. Adding it means rebuilding the initial state from leads, and most other fields at that date would be unknown.
 - Crawling specific sites' archives. Discovery is targeted web search only.
-- CFPB agreements (Plan 2c, part 3).
+- CFPB agreements (Plan 2c, part 3; dropped on 2026-12-09, see `IMPLEMENTATION_PLAN.md`).
 
 ## 2. Decisions
 
