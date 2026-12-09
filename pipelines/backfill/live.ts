@@ -1,17 +1,39 @@
 import type { HostClock } from "../fetch/http.js";
 import type { LivePages } from "../watch/live.js";
+import type { Observation } from "./observe.js";
+
+export type LiveCheck = { ok: true; texts: Map<string, string> } | { ok: false; message: string };
 
 // History comes from Wayback only for pages the live site serves normally, so
 // anything but a 200 page with real content stops the card: a 404 or a blank
 // shell can be how a site answers bots.
-export async function liveBlock(pages: LivePages, id: string, urls: string[], render: boolean): Promise<string | null> {
+export async function readLive(pages: LivePages, id: string, urls: string[], render: boolean): Promise<LiveCheck> {
+  const texts = new Map<string, string>();
   for (const url of urls) {
     const read = await pages.read({ kind: "card", id, file: `data/${id}.json`, name: id, url, render, program: null });
     if (!read.ok) {
-      return `${id}: live page unavailable (${read.reason}); add current state by hand. ${url} could not be read, so no history is built from its archived copies.`;
+      return {
+        ok: false,
+        message: `${id}: live page unavailable (${read.reason}); add current state by hand. ${url} could not be read, so no history is built from its archived copies.`,
+      };
     }
+    texts.set(url, read.text);
   }
-  return null;
+  return { ok: true, texts };
+}
+
+const samePage = (url: string): string =>
+  url
+    .split("?")[0]
+    .replace(/^https?:\/\/(www\.)?/i, "")
+    .replace(/\/+$/, "")
+    .toLowerCase();
+
+// A target's other URLs are the card's earlier addresses, so the page the
+// newest snapshot was taken of is the one that says what the card is today.
+export function liveUrlFor(urls: string[], observations: Observation[]): string {
+  const newest = observations.at(-1)?.snapshot.original;
+  return urls.find((url) => newest !== undefined && samePage(url) === samePage(newest)) ?? urls[urls.length - 1];
 }
 
 export interface PacedLiveRendererOptions {

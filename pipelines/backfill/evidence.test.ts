@@ -68,3 +68,15 @@ test("the check by hand list is there even when nothing changed", () => {
 test("no rate quoted with 'up to' means no check by hand list", () => {
   assert.doesNotMatch(evidenceMarkdown(TIMELINE, [CHANGE], { snapshots: 1, spentUsd: 0 }, new Map([["/earn/dining", "5X points on dining"]])), /Check by hand/);
 });
+
+test("a change first seen on the live page links the live page, not an archive", () => {
+  const live: DatedChange = { ...CHANGE, window: { not_before: "2025-08-20", not_after: "2026-12-09" }, firstNew: snap("20261209000000", "https://card.test/live"), live: true };
+  const row = evidenceMarkdown(TIMELINE, [live], { snapshots: 1, spentUsd: 0 }).split("\n").find((l) => l.startsWith("| `/annual_fee`"));
+  assert.match(row ?? "", /\| \[live page, 2026-12-09\]\(https:\/\/card\.test\/live\) \|/);
+  assert.doesNotMatch(row ?? "", /web\.archive\.org\/web\/20261209000000/);
+});
+
+test("the evidence says whether the live page was the final reading", () => {
+  assert.match(evidenceMarkdown(TIMELINE, [], { snapshots: 3, spentUsd: 0, livePage: "https://card.test/live" }), /The final reading is the live page https:\/\/card\.test\/live\./);
+  assert.match(evidenceMarkdown(TIMELINE, [], { snapshots: 3, spentUsd: 0, livePage: null }), /The live page gave no reading, so the newest values come from the archive; check them against the live page\./);
+});

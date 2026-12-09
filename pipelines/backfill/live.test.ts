@@ -3,7 +3,8 @@ import assert from "node:assert/strict";
 import { MemoryHostClock } from "../fetch/http.js";
 import type { LivePages, LiveRead } from "../watch/live.js";
 import type { WatchTarget } from "../watch/targets.js";
-import { liveBlock, PacedLiveRenderer } from "./live.js";
+import { obs, snap } from "./fixtures.js";
+import { liveUrlFor, PacedLiveRenderer, readLive } from "./live.js";
 
 const ID = "us/cards/barclays/jetblue-plus";
 const OLD = "https://cards.example.com/old-card/";
@@ -17,6 +18,11 @@ function pages(reads: Record<string, LiveRead>, seen: WatchTarget[] = []): LiveP
       return reads[target.url];
     },
   };
+}
+
+async function liveBlock(...args: Parameters<typeof readLive>): Promise<string | null> {
+  const read = await readLive(...args);
+  return read.ok ? null : read.message;
 }
 
 const ok: LiveRead = { ok: true, text: "JetBlue Plus Card earns 6X points" };
@@ -84,4 +90,27 @@ test("live renders of one host wait for the host's turn", async () => {
   now += 1000;
   assert.equal(await renderer.renderUrl(NEW), `<p>${NEW}</p>`);
   assert.deepEqual(slept, [4000]);
+});
+
+test("the live pages' text is kept for the backfill's final reading", async () => {
+  const read = await readLive(pages({ [OLD]: ok, [NEW]: { ok: true, text: "JetBlue Plus Card earns 3X points" } }), ID, [OLD, NEW], false);
+  assert.deepEqual(read, { ok: true, texts: new Map([[OLD, ok.text], [NEW, "JetBlue Plus Card earns 3X points"]]) });
+});
+
+test("an unavailable live page gives the stop message instead of text", async () => {
+  const read = await readLive(pages({ [NEW]: failed("status 403") }), ID, [NEW], false);
+  assert.equal(read.ok, false);
+  assert.match(read.ok ? "" : read.message, STOP);
+});
+
+const at = (timestamp: string, original: string) => ({ ...obs(timestamp, {}), snapshot: snap(timestamp, original) });
+
+test("the live reading comes from the page the newest snapshot was taken of", () => {
+  const observations = [at("20190101000000", NEW), at("20200101000000", "http://www.cards.example.com/OLD-card?src=x"), at("20210101000000", "https://cards.example.com/old-card")];
+  assert.equal(liveUrlFor([OLD, NEW], observations), OLD);
+});
+
+test("the live reading falls back to the target's last page when no snapshot matches one", () => {
+  assert.equal(liveUrlFor([OLD, NEW], [at("20210101000000", "https://elsewhere.example.com/")]), NEW);
+  assert.equal(liveUrlFor([OLD, NEW], []), NEW);
 });

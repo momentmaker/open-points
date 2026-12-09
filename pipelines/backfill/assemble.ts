@@ -3,6 +3,7 @@ import type { Change } from "../../src/pointer.js";
 import { findOverlaps, replaySteps, type Source, type Timeline, type TimelineEvent } from "../../src/replay.js";
 import type { SchemaValidator } from "../../src/schema.js";
 import { archiveUrl, type Snapshot } from "../wayback/wayback.js";
+import { observedWindow } from "./bisect.js";
 import { firstEstablished, type DetectedChange } from "./changes.js";
 import type { Observation } from "./observe.js";
 
@@ -21,6 +22,7 @@ export interface DatedChange extends DetectedChange {
   lastOld: Snapshot;
   firstNew: Snapshot;
   quote: string | null;
+  live?: true;
 }
 
 const TRACKED_PATHS = ["/network", "/annual_fee", "/fx_fee_bps", "/offers/public"];
@@ -62,10 +64,21 @@ export function eventKey(window: DateSpec, path: string, used: Set<string>): str
   return key;
 }
 
-function source(snapshot: Snapshot, quote: string | null, accessed: string): Source {
+export function liveChange(change: DetectedChange, lastArchived: Observation, live: Observation): DatedChange {
+  return {
+    ...change,
+    window: observedWindow(lastArchived, live),
+    lastOld: lastArchived.snapshot,
+    firstNew: live.snapshot,
+    quote: live.quotes.get(change.path) ?? null,
+    live: true,
+  };
+}
+
+function source(snapshot: Snapshot, quote: string | null, accessed: string, live = false): Source {
   return {
     url: snapshot.original,
-    archive_url: archiveUrl(snapshot),
+    archive_url: live ? null : archiveUrl(snapshot),
     type: "primary",
     kind: "official-page",
     accessed,
@@ -101,8 +114,8 @@ function initial(target: BackfillTarget, observations: Observation[], accessed: 
   const state = baseState(target);
   const sources = new Map<string, Source>();
   const cite = (o: Observation, path: string) => {
-    const s = source(o.snapshot, o.quotes.get(path) ?? null, accessed);
-    sources.set(`${s.archive_url} ${s.quote}`, s);
+    const s = source(o.snapshot, o.quotes.get(path) ?? null, accessed, o.live);
+    sources.set(`${s.archive_url ?? s.url} ${s.quote}`, s);
   };
   for (const path of TRACKED_PATHS) {
     const first = firstEstablished(observations, path);
@@ -144,8 +157,10 @@ export function assembleTimeline(
     effective: c.window,
     audience: "new",
     changes: [operation(c)],
-    sources: [source(c.firstNew, c.quote, accessed)],
-    note: `First shown in the Wayback snapshot of ${c.firstNew.timestamp}; the snapshot of ${c.lastOld.timestamp} still showed the previous value.`,
+    sources: [source(c.firstNew, c.quote, accessed, c.live)],
+    note: c.live
+      ? `First seen on the live page on ${accessed}; the snapshot of ${c.lastOld.timestamp} still showed the previous value.`
+      : `First shown in the Wayback snapshot of ${c.firstNew.timestamp}; the snapshot of ${c.lastOld.timestamp} still showed the previous value.`,
   }));
   return { $schema: CARD_SCHEMA, id, initial: initial(target, observations, accessed), events };
 }

@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { createSchemaValidator } from "../../src/schema.js";
-import { assembleTimeline, baseState, checkTimeline, eventKey, finalEarnQuotes, orderWindows, shortQuote, type BackfillTarget, type DatedChange } from "./assemble.js";
+import { assembleTimeline, baseState, checkTimeline, eventKey, finalEarnQuotes, liveChange, orderWindows, shortQuote, type BackfillTarget, type DatedChange } from "./assemble.js";
 import { fee, obs, rate, snap } from "./fixtures.js";
 
 const ID = "us/cards/chase/sapphire-reserve";
@@ -146,4 +146,41 @@ test("each earn rate of the final state keeps the quote it was last read with", 
     ["/earn/travel", "3X on travel"],
   ]);
   assert.deepEqual([...finalEarnQuotes(OBSERVATIONS, [dropOther])], []);
+});
+
+const TODAY = "2026-12-09";
+const LIVE_PAGE = "https://card.test/page";
+const live = (values: Record<string, unknown>) => ({ ...obs("20261209000000", values), live: true as const });
+
+test("a change first seen on the live page is dated from the last archived reading to today, without bisecting", () => {
+  const before = { ...obs("20250901000000", { "/annual_fee": fee(55000) }), dataFrom: "2025-08-20" };
+  const now = live({ "/annual_fee": fee(79500) });
+  const change = liveChange({ path: "/annual_fee", op: "set", from: fee(55000), to: fee(79500), before: 2, after: 3 }, before, now);
+  assert.deepEqual(change.window, { not_before: "2025-08-20", not_after: TODAY });
+  assert.equal(change.lastOld, before.snapshot);
+  assert.equal(change.firstNew, now.snapshot);
+  assert.equal(change.quote, "quote for /annual_fee");
+  assert.equal(change.live, true);
+});
+
+test("an event from the live page cites the live page, not an archive", () => {
+  const series = [...OBSERVATIONS, live({ "/annual_fee": fee(79500) })];
+  const change = liveChange({ path: "/annual_fee", op: "set", from: fee(55000), to: fee(79500), before: 2, after: 3 }, series[2], series[3]);
+  const timeline = assembleTimeline(ID, TARGET, series, [FEE_CHANGE, change], TODAY);
+  const event = timeline.events.find((e) => e.key === "2026-12-annual-fee");
+  assert.deepEqual(event?.sources, [
+    { url: LIVE_PAGE, archive_url: null, type: "primary", kind: "official-page", accessed: TODAY, quote: "quote for /annual_fee" },
+  ]);
+  assert.equal(event?.note, `First seen on the live page on ${TODAY}; the snapshot of 20200301000000 still showed the previous value.`);
+  assert.deepEqual(checkTimeline(createSchemaValidator(), timeline), []);
+});
+
+test("a field only the live page shows starts in the initial state, citing the live page", () => {
+  const series = [obs("20190301000000", { "/annual_fee": fee(45000) }), obs("20190901000000", { "/annual_fee": fee(45000) }), live({ "/fx_fee_bps": 0, "/earn/dining": rate("dining", 3) })];
+  const timeline = assembleTimeline(ID, TARGET, series, [], TODAY);
+  const state = timeline.initial.state as { fx_fee_bps: number; earn: Record<string, unknown> };
+  assert.equal(state.fx_fee_bps, 0);
+  assert.deepEqual(Object.keys(state.earn), ["dining"]);
+  assert.ok(timeline.initial.sources.some((s) => s.url === LIVE_PAGE && s.archive_url === null && s.quote === "quote for /fx_fee_bps"));
+  assert.deepEqual(checkTimeline(createSchemaValidator(), timeline), []);
 });

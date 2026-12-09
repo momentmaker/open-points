@@ -16,6 +16,7 @@ export interface Observation {
   values: TrackedValues;
   earnKnown: boolean;
   quotes: Map<string, string>;
+  live?: true;
 }
 
 export interface Extractor {
@@ -69,17 +70,30 @@ export class SnapshotObserver {
     return this.seen.get(key) ?? null;
   }
 
+  async observeLive(url: string, text: string, today: string): Promise<Observation | null> {
+    const snapshot: Snapshot = { timestamp: `${today.replace(/-/g, "")}000000`, original: url, digest: "live" };
+    const observation = await this.fromText(text, snapshot, `live page ${url}`);
+    return observation && { ...observation, live: true };
+  }
+
   private async read(snapshot: Snapshot): Promise<Observation | null> {
-    const log = this.deps.log ?? (() => undefined);
-    const where = `${snapshot.timestamp} ${snapshot.original}`;
     const page = await this.deps.pages.read(snapshot);
+    const where = `${snapshot.timestamp} ${snapshot.original}`;
     if (!page.ok) {
-      log(`skip ${where}: ${page.reason}`);
+      this.log(`skip ${where}: ${page.reason}`);
       return null;
     }
-    const text = page.text;
+    const observation = await this.fromText(page.text, snapshot, where);
+    return observation && { ...observation, dataFrom: page.dataFrom ?? observation.dataFrom, dataUntil: page.dataUntil ?? observation.dataUntil };
+  }
+
+  private log(message: string): void {
+    this.deps.log?.(message);
+  }
+
+  private async fromText(text: string, snapshot: Snapshot, where: string): Promise<Observation | null> {
     if (looksBlank(text)) {
-      log(`skip ${where}: blank page`);
+      this.log(`skip ${where}: blank page`);
       return null;
     }
     let extracted: ExtractedCard;
@@ -92,19 +106,20 @@ export class SnapshotObserver {
       }));
     } catch (error) {
       if (error instanceof BudgetExceededError) throw error;
-      log(`skip ${where}: extraction failed (${(error as Error).message})`);
+      this.log(`skip ${where}: extraction failed (${(error as Error).message})`);
       return null;
     }
     if (!extracted.is_card_page) {
-      log(`skip ${where}: not a page about this card`);
+      this.log(`skip ${where}: not a page about this card`);
       return null;
     }
     const facts = toCardFacts(extracted, this.deps.program);
+    const date = snapshotDate(snapshot);
     return {
       snapshot,
-      date: snapshotDate(snapshot),
-      dataFrom: page.dataFrom ?? snapshotDate(snapshot),
-      dataUntil: page.dataUntil ?? snapshotDate(snapshot),
+      date,
+      dataFrom: date,
+      dataUntil: date,
       values: trackedValues(facts),
       earnKnown: facts.earn !== undefined,
       quotes: factQuotes(extracted),

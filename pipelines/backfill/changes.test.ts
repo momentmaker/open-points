@@ -160,3 +160,30 @@ test("an earn rate that comes back paying something else is a removal and an add
     ],
   );
 });
+
+const live = (values: Record<string, unknown>) => ({ ...obs("20261209000000", values), live: true as const });
+
+test("a live page that lacks a field or an earn rate doesn't remove it", () => {
+  const archived = [
+    obs(T[0], { "/annual_fee": fee(9900), "/earn/dining": rate("dining", 3), "/earn/other": rate("other", 1) }),
+    obs(T[1], { "/annual_fee": fee(9900), "/earn/dining": rate("dining", 3), "/earn/other": rate("other", 1) }),
+  ];
+  assert.deepEqual(detectChanges([...archived, live({ "/earn/other": rate("other", 1) })]), []);
+});
+
+test("a value the live page shows differently is a change on the live reading", () => {
+  const archived = [obs(T[0], { "/annual_fee": fee(9900) }), obs(T[1], { "/annual_fee": fee(9900) }), obs(T[2], {})];
+  assert.deepEqual(detectChanges([...archived, live({ "/annual_fee": fee(12900) })]), [
+    { path: "/annual_fee", op: "set", from: fee(9900), to: fee(12900), before: 1, after: 3 },
+  ]);
+});
+
+test("an earn rate missing from recent snapshots that the live page still shows was never removed", () => {
+  const archived = series([{ "/earn/dining": rate("dining", 3) }, { "/earn/dining": rate("dining", 3) }, {}, {}]);
+  assert.deepEqual(detectChanges([...archived, live({ "/earn/dining": rate("dining", 3) })]), []);
+});
+
+test("classify reads a live page that lacks the field as unknown", () => {
+  const change = { path: "/earn/travel", op: "add" as const, to: rate("travel", 3), before: 0, after: 1 };
+  assert.equal(classify(live({ "/earn/dining": rate("dining", 2) }), change), "unknown");
+});
