@@ -1,0 +1,27 @@
+{
+  "$schema": "https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0/schema/v0/issuer.schema.json",
+  "id": "us/issuers/bank-of-america",
+  "events": [],
+  "initial": {
+    "effective": "2026-12-08",
+    "sources": [
+      {
+        "accessed": "2026-12-08",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": null,
+        "type": "primary",
+        "url": "https://www.bankofamerica.com"
+      }
+    ],
+    "state": {
+      "links": {
+        "official": "https://www.bankofamerica.com"
+      },
+      "name": {
+        "en": "Bank of America"
+      },
+      "parent": "none"
+    }
+  }
+}

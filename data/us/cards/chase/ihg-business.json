@@ -607,6 +607,39 @@
       ]
     },
     {
+      "announced": "2026-10-01",
+      "audience": "all",
+      "changes": [
+        {
+          "from": "IHG One Rewards Premier Business Credit Card",
+          "op": "set",
+          "path": "/name/en",
+          "to": "IHG One Rewards Business Credit Card"
+        }
+      ],
+      "effective": "2026-10-01",
+      "key": "2026-10-name",
+      "note": null,
+      "sources": [
+        {
+          "accessed": "2026-12-08",
+          "archive_url": null,
+          "kind": "press-release",
+          "quote": "WILMINGTON, DE & ATLANTA, October 1, 2026 – Today, Chase and IHG® Hotels & Resorts announced enhanced IHG One Rewards Credit Cards",
+          "type": "primary",
+          "url": "https://media.chase.com/news/ihg-premier-select-card-portfolio-updates"
+        },
+        {
+          "accessed": "2026-12-08",
+          "archive_url": null,
+          "kind": "press-release",
+          "quote": "Previously known as the IHG One Rewards Premier Business Card, the IHG One Rewards Business Credit Card ($200 Annual Fee) is built for business owners",
+          "type": "primary",
+          "url": "https://media.chase.com/news/ihg-premier-select-card-portfolio-updates"
+        }
+      ]
+    },
+    {
       "announced": null,
       "audience": "all",
       "changes": [
@@ -928,7 +961,7 @@
         "terms": null
       },
       "name": {
-        "en": "IHG One Rewards Business Credit Card"
+        "en": "IHG One Rewards Premier Business Credit Card"
       },
       "network": "mastercard",
       "offers": {

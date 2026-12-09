@@ -1654,5 +1654,735 @@
         "terms": null
       }
     }
+  },
+  "us/cards/chase/aeroplan": {
+    "card": "Chase Air Canada Aeroplan Card",
+    "urls": [
+      "https://creditcards.chase.com/travel-credit-cards/aircanada/aeroplan"
+    ],
+    "static": {
+      "name": {
+        "en": "Chase Air Canada Aeroplan Card"
+      },
+      "issuer": "us/issuers/chase",
+      "network": "mastercard",
+      "segment": "personal",
+      "family": "aeroplan",
+      "status": "active",
+      "predecessor": null,
+      "program": "global/programs/aeroplan",
+      "business": "none",
+      "requires_local_credit_history": null,
+      "links": {
+        "official": "https://creditcards.chase.com/travel-credit-cards/aircanada/aeroplan",
+        "terms": null
+      }
+    }
+  },
+  "us/cards/chase/sapphire-reserve-business": {
+    "card": "Chase Sapphire Reserve for Business",
+    "urls": [
+      "https://creditcards.chase.com/business-credit-cards/sapphire/reserve"
+    ],
+    "static": {
+      "name": {
+        "en": "Chase Sapphire Reserve for Business"
+      },
+      "issuer": "us/issuers/chase",
+      "network": "visa",
+      "segment": "business",
+      "family": "sapphire",
+      "status": "active",
+      "predecessor": null,
+      "program": "us/programs/chase-ur",
+      "business": null,
+      "requires_local_credit_history": null,
+      "links": {
+        "official": "https://creditcards.chase.com/business-credit-cards/sapphire/reserve",
+        "terms": null
+      }
+    }
+  },
+  "us/cards/chase/ihg-premier-select": {
+    "card": "IHG One Rewards Premier Select Credit Card",
+    "urls": [
+      "https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/premier-select"
+    ],
+    "static": {
+      "name": {
+        "en": "IHG One Rewards Premier Select Credit Card"
+      },
+      "issuer": "us/issuers/chase",
+      "network": "mastercard",
+      "segment": "personal",
+      "family": "ihg",
+      "status": "active",
+      "predecessor": null,
+      "program": "global/programs/ihg-one-rewards",
+      "business": "none",
+      "requires_local_credit_history": null,
+      "links": {
+        "official": "https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/premier-select",
+        "terms": null
+      }
+    }
+  },
+  "us/cards/citi/aadvantage-platinum-select": {
+    "card": "Citi / AAdvantage Platinum Select World Elite Mastercard",
+    "render": true,
+    "urls": [
+      "https://www.citi.com/credit-cards/citi-aadvantage-platinum-elite-credit-card",
+      "https://www.citi.com/credit-cards/citi-aadvantage-platinum-select-world-elite-mastercard"
+    ],
+    "static": {
+      "name": {
+        "en": "Citi / AAdvantage Platinum Select World Elite Mastercard"
+      },
+      "issuer": "us/issuers/citi",
+      "network": "mastercard",
+      "segment": "personal",
+      "family": "aadvantage",
+      "status": "active",
+      "predecessor": null,
+      "program": "global/programs/aadvantage",
+      "business": "none",
+      "requires_local_credit_history": null,
+      "links": {
+        "official": "https://www.citi.com/credit-cards/citi-aadvantage-platinum-select-world-elite-mastercard",
+        "terms": null
+      }
+    }
+  },
+  "us/cards/citi/aadvantage-executive": {
+    "card": "Citi / AAdvantage Executive World Legend Mastercard",
+    "render": true,
+    "urls": [
+      "https://www.citi.com/credit-cards/citi-aadvantage-executive-world-elite-mastercard",
+      "https://www.citi.com/credit-cards/citi-aadvantage-executive-world-legend-mastercard"
+    ],
+    "static": {
+      "name": {
+        "en": "Citi / AAdvantage Executive World Legend Mastercard"
+      },
+      "issuer": "us/issuers/citi",
+      "network": "mastercard",
+      "segment": "personal",
+      "family": "aadvantage",
+      "status": "active",
+      "predecessor": null,
+      "program": "global/programs/aadvantage",
+      "business": "none",
+      "requires_local_credit_history": null,
+      "links": {
+        "official": "https://www.citi.com/credit-cards/citi-aadvantage-executive-world-legend-mastercard",
+        "terms": null
+      }
+    }
+  },
+  "us/cards/citi/aadvantage-globe": {
+    "card": "Citi / AAdvantage Globe Mastercard",
+    "render": true,
+    "urls": [
+      "https://www.citi.com/credit-cards/citi-aadvantage-globe-mastercard"
+    ],
+    "static": {
+      "name": {
+        "en": "Citi / AAdvantage Globe Mastercard"
+      },
+      "issuer": "us/issuers/citi",
+      "network": "mastercard",
+      "segment": "personal",
+      "family": "aadvantage",
+      "status": "active",
+      "predecessor": null,
+      "program": "global/programs/aadvantage",
+      "business": "none",
+      "requires_local_credit_history": null,
+      "links": {
+        "official": "https://www.citi.com/credit-cards/citi-aadvantage-globe-mastercard",
+        "terms": null
+      }
+    }
+  },
+  "us/cards/citi/aadvantage-business": {
+    "card": "Citi / AAdvantage Business World Elite Mastercard",
+    "render": true,
+    "urls": [
+      "https://www.citi.com/credit-cards/citi-aadvantage-business-credit-card"
+    ],
+    "static": {
+      "name": {
+        "en": "Citi / AAdvantage Business World Elite Mastercard"
+      },
+      "issuer": "us/issuers/citi",
+      "network": "mastercard",
+      "segment": "business",
+      "family": "aadvantage",
+      "status": "active",
+      "predecessor": null,
+      "program": "global/programs/aadvantage",
+      "business": null,
+      "requires_local_credit_history": null,
+      "links": {
+        "official": "https://www.citi.com/credit-cards/citi-aadvantage-business-credit-card",
+        "terms": null
+      }
+    }
+  },
+  "us/cards/bank-of-america/atmos-rewards-ascent": {
+    "card": "Atmos Rewards Ascent Visa Signature Credit Card",
+    "render": true,
+    "urls": [
+      "https://www.bankofamerica.com/credit-cards/products/alaska-airlines-credit-card/"
+    ],
+    "static": {
+      "name": {
+        "en": "Atmos Rewards Ascent Visa Signature Credit Card"
+      },
+      "issuer": "us/issuers/bank-of-america",
+      "network": "visa",
+      "segment": "personal",
+      "family": "atmos",
+      "status": "active",
+      "predecessor": null,
+      "program": "global/programs/atmos-rewards",
+      "business": "none",
+      "requires_local_credit_history": null,
+      "links": {
+        "official": "https://www.bankofamerica.com/credit-cards/products/alaska-airlines-credit-card/",
+        "terms": null
+      }
+    }
+  },
+  "us/cards/bank-of-america/atmos-rewards-summit": {
+    "card": "Atmos Rewards Summit Visa Infinite Credit Card",
+    "render": true,
+    "urls": [
+      "https://www.bankofamerica.com/credit-cards/products/alaska-airlines-infinite-credit-card/"
+    ],
+    "static": {
+      "name": {
+        "en": "Atmos Rewards Summit Visa Infinite Credit Card"
+      },
+      "issuer": "us/issuers/bank-of-america",
+      "network": "visa",
+      "segment": "personal",
+      "family": "atmos",
+      "status": "active",
+      "predecessor": null,
+      "program": "global/programs/atmos-rewards",
+      "business": "none",
+      "requires_local_credit_history": null,
+      "links": {
+        "official": "https://www.bankofamerica.com/credit-cards/products/alaska-airlines-infinite-credit-card/",
+        "terms": null
+      }
+    }
+  },
+  "us/cards/bank-of-america/atmos-rewards-business": {
+    "card": "Atmos Rewards Visa Signature Business Card",
+    "render": true,
+    "urls": [
+      "https://business.bankofamerica.com/en/credit-cards/atmos-rewards"
+    ],
+    "static": {
+      "name": {
+        "en": "Atmos Rewards Visa Signature Business Card"
+      },
+      "issuer": "us/issuers/bank-of-america",
+      "network": "visa",
+      "segment": "business",
+      "family": "atmos",
+      "status": "active",
+      "predecessor": null,
+      "program": "global/programs/atmos-rewards",
+      "business": null,
+      "requires_local_credit_history": null,
+      "links": {
+        "official": "https://business.bankofamerica.com/en/credit-cards/atmos-rewards",
+        "terms": null
+      }
+    }
+  },
+  "us/cards/bank-of-america/air-france-klm": {
+    "card": "Air France KLM Visa Signature Credit Card",
+    "render": true,
+    "urls": [
+      "https://www.bankofamerica.com/credit-cards/products/air-france-credit-card/"
+    ],
+    "static": {
+      "name": {
+        "en": "Air France KLM Visa Signature Credit Card"
+      },
+      "issuer": "us/issuers/bank-of-america",
+      "network": "visa",
+      "segment": "personal",
+      "family": "air-france-klm",
+      "status": "active",
+      "predecessor": null,
+      "program": "global/programs/flying-blue",
+      "business": "none",
+      "requires_local_credit_history": null,
+      "links": {
+        "official": "https://www.bankofamerica.com/credit-cards/products/air-france-credit-card/",
+        "terms": null
+      }
+    }
+  },
+  "us/cards/barclays/jetblue-plus": {
+    "card": "JetBlue Plus Card",
+    "urls": [
+      "https://cards.barclaycardus.com/banking/cards/jetblue-plus-card/"
+    ],
+    "static": {
+      "name": {
+        "en": "JetBlue Plus Card"
+      },
+      "issuer": "us/issuers/barclays",
+      "network": "mastercard",
+      "segment": "personal",
+      "family": "jetblue",
+      "status": "active",
+      "predecessor": null,
+      "program": "global/programs/jetblue-trueblue",
+      "business": "none",
+      "requires_local_credit_history": null,
+      "links": {
+        "official": "https://cards.barclaycardus.com/banking/cards/jetblue-plus-card/",
+        "terms": null
+      }
+    }
+  },
+  "us/cards/barclays/jetblue-premier": {
+    "card": "JetBlue Premier Card",
+    "urls": [
+      "https://cards.barclaycardus.com/banking/cards/jetblue-premier-card/"
+    ],
+    "static": {
+      "name": {
+        "en": "JetBlue Premier Card"
+      },
+      "issuer": "us/issuers/barclays",
+      "network": "mastercard",
+      "segment": "personal",
+      "family": "jetblue",
+      "status": "active",
+      "predecessor": null,
+      "program": "global/programs/jetblue-trueblue",
+      "business": "none",
+      "requires_local_credit_history": null,
+      "links": {
+        "official": "https://cards.barclaycardus.com/banking/cards/jetblue-premier-card/",
+        "terms": null
+      }
+    }
+  },
+  "us/cards/barclays/jetblue-business": {
+    "card": "JetBlue Business Card",
+    "urls": [
+      "https://cards.barclaycardus.com/banking/cards/jetblue-business-card/"
+    ],
+    "static": {
+      "name": {
+        "en": "JetBlue Business Card"
+      },
+      "issuer": "us/issuers/barclays",
+      "network": "mastercard",
+      "segment": "business",
+      "family": "jetblue",
+      "status": "active",
+      "predecessor": null,
+      "program": "global/programs/jetblue-trueblue",
+      "business": null,
+      "requires_local_credit_history": null,
+      "links": {
+        "official": "https://cards.barclaycardus.com/banking/cards/jetblue-business-card/",
+        "terms": null
+      }
+    }
+  },
+  "us/cards/barclays/frontier": {
+    "card": "Frontier Airlines World Mastercard",
+    "urls": [
+      "https://cards.barclaycardus.com/banking/cards/frontier-airlines-world-mastercard/"
+    ],
+    "static": {
+      "name": {
+        "en": "Frontier Airlines World Mastercard"
+      },
+      "issuer": "us/issuers/barclays",
+      "network": "mastercard",
+      "segment": "personal",
+      "family": "frontier",
+      "status": "active",
+      "predecessor": null,
+      "program": "global/programs/frontier-miles",
+      "business": "none",
+      "requires_local_credit_history": null,
+      "links": {
+        "official": "https://cards.barclaycardus.com/banking/cards/frontier-airlines-world-mastercard/",
+        "terms": null
+      }
+    }
+  },
+  "us/cards/barclays/emirates-skywards-rewards": {
+    "card": "Emirates Skywards Rewards World Elite Mastercard",
+    "urls": [
+      "https://cards.barclaycardus.com/banking/cards/emirates-skywards-rewards-world-elite-mastercard/"
+    ],
+    "static": {
+      "name": {
+        "en": "Emirates Skywards Rewards World Elite Mastercard"
+      },
+      "issuer": "us/issuers/barclays",
+      "network": "mastercard",
+      "segment": "personal",
+      "family": "emirates",
+      "status": "active",
+      "predecessor": null,
+      "program": "global/programs/emirates-skywards",
+      "business": "none",
+      "requires_local_credit_history": null,
+      "links": {
+        "official": "https://cards.barclaycardus.com/banking/cards/emirates-skywards-rewards-world-elite-mastercard/",
+        "terms": null
+      }
+    }
+  },
+  "us/cards/barclays/emirates-skywards-premium": {
+    "card": "Emirates Skywards Premium World Elite Mastercard",
+    "urls": [
+      "https://cards.barclaycardus.com/banking/cards/emirates-skywards-premium-world-elite-mastercard/"
+    ],
+    "static": {
+      "name": {
+        "en": "Emirates Skywards Premium World Elite Mastercard"
+      },
+      "issuer": "us/issuers/barclays",
+      "network": "mastercard",
+      "segment": "personal",
+      "family": "emirates",
+      "status": "active",
+      "predecessor": null,
+      "program": "global/programs/emirates-skywards",
+      "business": "none",
+      "requires_local_credit_history": null,
+      "links": {
+        "official": "https://cards.barclaycardus.com/banking/cards/emirates-skywards-premium-world-elite-mastercard/",
+        "terms": null
+      }
+    }
+  },
+  "us/cards/barclays/miles-and-more": {
+    "card": "Miles & More World Elite Mastercard",
+    "urls": [
+      "https://cards.barclaycardus.com/banking/cards/lufthansa-miles-more-world-elite-mastercard/"
+    ],
+    "static": {
+      "name": {
+        "en": "Miles & More World Elite Mastercard"
+      },
+      "issuer": "us/issuers/barclays",
+      "network": "mastercard",
+      "segment": "personal",
+      "family": "miles-and-more",
+      "status": "active",
+      "predecessor": null,
+      "program": "global/programs/miles-and-more",
+      "business": "none",
+      "requires_local_credit_history": null,
+      "links": {
+        "official": "https://cards.barclaycardus.com/banking/cards/lufthansa-miles-more-world-elite-mastercard/",
+        "terms": null
+      }
+    }
+  },
+  "us/cards/us-bank/skypass-select": {
+    "card": "SKYPASS Select Visa Signature Card",
+    "urls": [
+      "https://www.skypassvisa.com/credit/visaSelectCard.do"
+    ],
+    "static": {
+      "name": {
+        "en": "SKYPASS Select Visa Signature Card"
+      },
+      "issuer": "us/issuers/us-bank",
+      "network": "visa",
+      "segment": "personal",
+      "family": "skypass",
+      "status": "active",
+      "predecessor": null,
+      "program": "global/programs/korean-air-skypass",
+      "business": "none",
+      "requires_local_credit_history": null,
+      "links": {
+        "official": "https://www.skypassvisa.com/credit/visaSelectCard.do",
+        "terms": null
+      }
+    }
+  },
+  "us/cards/us-bank/skypass": {
+    "card": "SKYPASS Visa Signature Card",
+    "urls": [
+      "https://www.skypassvisa.com/credit/visaSignatureCard.do"
+    ],
+    "static": {
+      "name": {
+        "en": "SKYPASS Visa Signature Card"
+      },
+      "issuer": "us/issuers/us-bank",
+      "network": "visa",
+      "segment": "personal",
+      "family": "skypass",
+      "status": "active",
+      "predecessor": null,
+      "program": "global/programs/korean-air-skypass",
+      "business": "none",
+      "requires_local_credit_history": null,
+      "links": {
+        "official": "https://www.skypassvisa.com/credit/visaSignatureCard.do",
+        "terms": null
+      }
+    }
+  },
+  "us/cards/us-bank/skypass-business": {
+    "card": "SKYPASS Visa Signature Business Card",
+    "urls": [
+      "https://www.skypassvisa.com/credit/visaBusinessCard.do"
+    ],
+    "static": {
+      "name": {
+        "en": "SKYPASS Visa Signature Business Card"
+      },
+      "issuer": "us/issuers/us-bank",
+      "network": "visa",
+      "segment": "business",
+      "family": "skypass",
+      "status": "active",
+      "predecessor": null,
+      "program": "global/programs/korean-air-skypass",
+      "business": null,
+      "requires_local_credit_history": null,
+      "links": {
+        "official": "https://www.skypassvisa.com/credit/visaBusinessCard.do",
+        "terms": null
+      }
+    }
+  },
+  "us/cards/synchrony/virgin-red": {
+    "card": "Virgin Red Rewards Mastercard",
+    "urls": [
+      "https://www.synchrony.com/partner/virgin-red-rewards-card"
+    ],
+    "static": {
+      "name": {
+        "en": "Virgin Red Rewards Mastercard"
+      },
+      "issuer": "us/issuers/synchrony",
+      "network": "mastercard",
+      "segment": "personal",
+      "family": "virgin-red",
+      "status": "active",
+      "predecessor": null,
+      "program": "global/programs/virgin-red",
+      "business": "none",
+      "requires_local_credit_history": null,
+      "links": {
+        "official": "https://www.synchrony.com/partner/virgin-red-rewards-card",
+        "terms": null
+      }
+    }
+  },
+  "us/cards/fnbo/etihad-guest-premier": {
+    "card": "Etihad Guest Premier Visa Signature Card",
+    "urls": [
+      "https://www.etihad.com/en-us/etihadguest/our-partners/financial/uscard"
+    ],
+    "static": {
+      "name": {
+        "en": "Etihad Guest Premier Visa Signature Card"
+      },
+      "issuer": "us/issuers/fnbo",
+      "network": "visa",
+      "segment": "personal",
+      "family": "etihad",
+      "status": "active",
+      "predecessor": null,
+      "program": "global/programs/etihad-guest",
+      "business": "none",
+      "requires_local_credit_history": null,
+      "links": {
+        "official": "https://www.etihad.com/en-us/etihadguest/our-partners/financial/uscard",
+        "terms": null
+      }
+    }
+  },
+  "us/cards/fnbo/etihad-guest": {
+    "card": "Etihad Guest Visa Signature Card",
+    "urls": [
+      "https://www.etihad.com/en-us/etihadguest/our-partners/financial/uscard"
+    ],
+    "static": {
+      "name": {
+        "en": "Etihad Guest Visa Signature Card"
+      },
+      "issuer": "us/issuers/fnbo",
+      "network": "visa",
+      "segment": "personal",
+      "family": "etihad",
+      "status": "active",
+      "predecessor": null,
+      "program": "global/programs/etihad-guest",
+      "business": "none",
+      "requires_local_credit_history": null,
+      "links": {
+        "official": "https://www.etihad.com/en-us/etihadguest/our-partners/financial/uscard",
+        "terms": null
+      }
+    }
+  },
+  "us/cards/cardless/qatar-infinite": {
+    "card": "Qatar Airways Privilege Club Infinite Credit Card",
+    "urls": [
+      "https://www.cardless.com/cards/qatar/premium"
+    ],
+    "static": {
+      "name": {
+        "en": "Qatar Airways Privilege Club Infinite Credit Card"
+      },
+      "issuer": "us/issuers/first-electronic-bank",
+      "network": "visa",
+      "segment": "personal",
+      "family": "qatar",
+      "status": "active",
+      "predecessor": null,
+      "program": "global/programs/qatar-privilege-club",
+      "business": "none",
+      "requires_local_credit_history": null,
+      "links": {
+        "official": "https://www.cardless.com/cards/qatar/premium",
+        "terms": null
+      }
+    }
+  },
+  "us/cards/cardless/qatar-signature": {
+    "card": "Qatar Airways Privilege Club Signature Credit Card",
+    "urls": [
+      "https://www.cardless.com/cards/qatar/compare"
+    ],
+    "static": {
+      "name": {
+        "en": "Qatar Airways Privilege Club Signature Credit Card"
+      },
+      "issuer": "us/issuers/first-electronic-bank",
+      "network": "visa",
+      "segment": "personal",
+      "family": "qatar",
+      "status": "active",
+      "predecessor": null,
+      "program": "global/programs/qatar-privilege-club",
+      "business": "none",
+      "requires_local_credit_history": null,
+      "links": {
+        "official": "https://www.cardless.com/cards/qatar/compare",
+        "terms": null
+      }
+    }
+  },
+  "us/cards/cardless/latam-world-elite": {
+    "card": "LATAM Airlines World Elite Mastercard",
+    "urls": [
+      "https://www.cardless.com/cards/latam/world-elite"
+    ],
+    "static": {
+      "name": {
+        "en": "LATAM Airlines World Elite Mastercard"
+      },
+      "issuer": "us/issuers/first-electronic-bank",
+      "network": "mastercard",
+      "segment": "personal",
+      "family": "latam",
+      "status": "active",
+      "predecessor": null,
+      "program": "global/programs/latam-pass",
+      "business": "none",
+      "requires_local_credit_history": null,
+      "links": {
+        "official": "https://www.cardless.com/cards/latam/world-elite",
+        "terms": null
+      }
+    }
+  },
+  "us/cards/cardless/avianca-lifemiles": {
+    "card": "avianca lifemiles American Express Card",
+    "urls": [
+      "https://www.cardless.com/cards/avianca/lifemiles"
+    ],
+    "static": {
+      "name": {
+        "en": "avianca lifemiles American Express Card"
+      },
+      "issuer": "us/issuers/first-electronic-bank",
+      "network": "amex",
+      "segment": "personal",
+      "family": "avianca-lifemiles",
+      "status": "active",
+      "predecessor": null,
+      "program": "global/programs/avianca-lifemiles",
+      "business": "none",
+      "requires_local_credit_history": null,
+      "links": {
+        "official": "https://www.cardless.com/cards/avianca/lifemiles",
+        "terms": null
+      }
+    }
+  },
+  "us/cards/cardless/avianca-lifemiles-elite": {
+    "card": "avianca lifemiles American Express Elite Card",
+    "urls": [
+      "https://www.cardless.com/cards/avianca/lifemiles-elite"
+    ],
+    "static": {
+      "name": {
+        "en": "avianca lifemiles American Express Elite Card"
+      },
+      "issuer": "us/issuers/first-electronic-bank",
+      "network": "amex",
+      "segment": "personal",
+      "family": "avianca-lifemiles",
+      "status": "active",
+      "predecessor": null,
+      "program": "global/programs/avianca-lifemiles",
+      "business": "none",
+      "requires_local_credit_history": null,
+      "links": {
+        "official": "https://www.cardless.com/cards/avianca/lifemiles-elite",
+        "terms": null
+      }
+    }
+  },
+  "us/cards/cardless/tap-miles-and-go": {
+    "card": "TAP Miles&Go American Express Credit Card",
+    "urls": [
+      "https://www.cardless.com/cards/tap-air-portugal"
+    ],
+    "static": {
+      "name": {
+        "en": "TAP Miles&Go American Express Credit Card"
+      },
+      "issuer": "us/issuers/first-electronic-bank",
+      "network": "amex",
+      "segment": "personal",
+      "family": "tap",
+      "status": "active",
+      "predecessor": null,
+      "program": "global/programs/tap-miles-and-go",
+      "business": "none",
+      "requires_local_credit_history": null,
+      "links": {
+        "official": "https://www.cardless.com/cards/tap-air-portugal",
+        "terms": null
+      }
+    }
   }
 }

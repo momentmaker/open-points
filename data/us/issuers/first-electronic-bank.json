@@ -1,0 +1,35 @@
+{
+  "$schema": "https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0/schema/v0/issuer.schema.json",
+  "id": "us/issuers/first-electronic-bank",
+  "events": [],
+  "initial": {
+    "effective": "2026-12-08",
+    "sources": [
+      {
+        "accessed": "2026-12-08",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": null,
+        "type": "primary",
+        "url": "https://firstelectronic.bank"
+      },
+      {
+        "accessed": "2026-12-08",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "All other cards offered by Cardless are issued by First Electronic Bank,",
+        "type": "primary",
+        "url": "https://www.cardless.com/cards"
+      }
+    ],
+    "state": {
+      "links": {
+        "official": "https://firstelectronic.bank"
+      },
+      "name": {
+        "en": "First Electronic Bank"
+      },
+      "parent": "none"
+    }
+  }
+}

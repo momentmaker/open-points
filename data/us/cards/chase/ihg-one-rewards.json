@@ -347,6 +347,39 @@
       ]
     },
     {
+      "announced": "2026-10-01",
+      "audience": "all",
+      "changes": [
+        {
+          "from": "IHG One Rewards Traveler Credit Card",
+          "op": "set",
+          "path": "/name/en",
+          "to": "IHG One Rewards Credit Card"
+        }
+      ],
+      "effective": "2026-10-01",
+      "key": "2026-10-name",
+      "note": null,
+      "sources": [
+        {
+          "accessed": "2026-12-08",
+          "archive_url": null,
+          "kind": "press-release",
+          "quote": "WILMINGTON, DE & ATLANTA, October 1, 2026 – Today, Chase and IHG® Hotels & Resorts announced enhanced IHG One Rewards Credit Cards",
+          "type": "primary",
+          "url": "https://media.chase.com/news/ihg-premier-select-card-portfolio-updates"
+        },
+        {
+          "accessed": "2026-12-08",
+          "archive_url": null,
+          "kind": "press-release",
+          "quote": "Formerly known as the IHG One Rewards Traveler Card, the no-Annual Fee IHG One Rewards Credit Card is an entry point for earning points toward future stays.",
+          "type": "primary",
+          "url": "https://media.chase.com/news/ihg-premier-select-card-portfolio-updates"
+        }
+      ]
+    },
+    {
       "announced": null,
       "audience": "new",
       "changes": [
@@ -599,7 +632,7 @@
         "terms": null
       },
       "name": {
-        "en": "IHG One Rewards Credit Card"
+        "en": "IHG One Rewards Traveler Credit Card"
       },
       "network": "mastercard",
       "offers": {
