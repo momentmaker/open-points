@@ -1,0 +1,562 @@
+{
+  "$schema": "https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0/schema/v0/card.schema.json",
+  "id": "us/cards/us-bank/skypass-business",
+  "events": [
+    {
+      "announced": null,
+      "audience": "all",
+      "changes": [
+        {
+          "from": null,
+          "op": "set",
+          "path": "/annual_fee",
+          "to": {
+            "amount": 9500,
+            "currency": "USD",
+            "first_year_waived": false,
+            "tax_included": null,
+            "waiver_condition": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2018-10-08",
+        "not_before": "2009-10-08"
+      },
+      "key": "2018-10-annual-fee",
+      "note": "First shown in the Wayback snapshot of 20181008; the 2009-10-08 snapshot did not state it and no earlier snapshot was checked.",
+      "sources": [
+        {
+          "accessed": "2026-12-09",
+          "archive_url": "https://web.archive.org/web/20181008092858/http://www.skypassvisa.com:80/credit/visaBusinessCard.do",
+          "kind": "official-page",
+          "quote": "Annual fee: $95",
+          "type": "primary",
+          "url": "http://www.skypassvisa.com:80/credit/visaBusinessCard.do"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "all",
+      "changes": [
+        {
+          "from": null,
+          "op": "set",
+          "path": "/offers",
+          "to": {
+            "public": {
+              "eligibility_text": null,
+              "tiers": [
+                {
+                  "months": 3,
+                  "rewards": [
+                    {
+                      "points": 30000,
+                      "program": "global/programs/korean-air-skypass",
+                      "type": "points"
+                    }
+                  ],
+                  "spend": {
+                    "amount": 300000,
+                    "currency": "USD"
+                  }
+                }
+              ],
+              "via": null
+            }
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2018-10-08",
+        "not_before": "2009-10-08"
+      },
+      "key": "2018-10-offers",
+      "note": "First shown in the Wayback snapshot of 20181008; the 2009-10-08 snapshot did not state it and no earlier snapshot was checked.",
+      "sources": [
+        {
+          "accessed": "2026-12-09",
+          "archive_url": "https://web.archive.org/web/20181008092858/http://www.skypassvisa.com:80/credit/visaBusinessCard.do",
+          "kind": "official-page",
+          "quote": "30,000 Bonus Miles after you spend $3,000 within first 90 days",
+          "type": "primary",
+          "url": "http://www.skypassvisa.com:80/credit/visaBusinessCard.do"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "all",
+      "changes": [
+        {
+          "from": null,
+          "op": "set",
+          "path": "/fx_fee_bps",
+          "to": 0
+        }
+      ],
+      "effective": {
+        "not_after": "2013-01-09",
+        "not_before": "2009-10-08"
+      },
+      "key": "2013-fx-fee",
+      "note": "First shown in the Wayback snapshot of 20130109; the 2009-10-08 snapshot did not state it and no earlier snapshot was checked.",
+      "sources": [
+        {
+          "accessed": "2026-12-09",
+          "archive_url": "https://web.archive.org/web/20130109172518/http://www.skypassvisa.com:80/credit/visaBusinessCard.do",
+          "kind": "official-page",
+          "quote": "No foreign transaction fee",
+          "type": "primary",
+          "url": "http://www.skypassvisa.com:80/credit/visaBusinessCard.do"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "op": "add",
+          "path": "/earn/gas",
+          "to": {
+            "auto_top_category": false,
+            "cap": null,
+            "cap_group": null,
+            "category": "gas",
+            "channel": "any",
+            "label": "2 Miles for every net eligible $1 you spend at Gas Stations",
+            "min_transaction": null,
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 2,
+            "rotating": false,
+            "rounding": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2018-09-06",
+        "not_before": "2018-08-06"
+      },
+      "key": "2018-09-earn-gas",
+      "note": "First shown in the Wayback snapshot of 20180906115417; the snapshot of 20180806175618 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-09",
+          "archive_url": "https://web.archive.org/web/20180906115417/http://www.skypassvisa.com:80/credit/visaBusinessCard.do",
+          "kind": "official-page",
+          "quote": "2 Miles for every net eligible $1 you spend at Gas Stations and Hotels",
+          "type": "primary",
+          "url": "http://www.skypassvisa.com:80/credit/visaBusinessCard.do"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "op": "add",
+          "path": "/earn/hotels",
+          "to": {
+            "auto_top_category": false,
+            "cap": null,
+            "cap_group": null,
+            "category": "hotels",
+            "channel": "any",
+            "label": "2 Miles for every net eligible $1 you spend at Hotels",
+            "min_transaction": null,
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 2,
+            "rotating": false,
+            "rounding": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2018-09-06",
+        "not_before": "2018-08-06"
+      },
+      "key": "2018-09-earn-hotels",
+      "note": "First shown in the Wayback snapshot of 20180906115417; the snapshot of 20180806175618 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-09",
+          "archive_url": "https://web.archive.org/web/20180906115417/http://www.skypassvisa.com:80/credit/visaBusinessCard.do",
+          "kind": "official-page",
+          "quote": "2 Miles for every net eligible $1 you spend at Gas Stations and Hotels",
+          "type": "primary",
+          "url": "http://www.skypassvisa.com:80/credit/visaBusinessCard.do"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "amount": 9500,
+            "currency": "USD",
+            "first_year_waived": false,
+            "tax_included": null,
+            "waiver_condition": null
+          },
+          "op": "set",
+          "path": "/annual_fee",
+          "to": {
+            "amount": 9900,
+            "currency": "USD",
+            "first_year_waived": false,
+            "tax_included": null,
+            "waiver_condition": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2023-09-26",
+        "not_before": "2023-03-26"
+      },
+      "key": "2023-09-annual-fee",
+      "note": "First shown in the Wayback snapshot of 20230926015346; the snapshot of 20230326180556 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-09",
+          "archive_url": "https://web.archive.org/web/20230926015346/https://www.skypassvisa.com/credit/visaBusinessCard.do",
+          "kind": "official-page",
+          "quote": "$99 annual fee",
+          "type": "primary",
+          "url": "https://www.skypassvisa.com/credit/visaBusinessCard.do"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "op": "add",
+          "path": "/earn/dining",
+          "to": {
+            "auto_top_category": false,
+            "cap": null,
+            "cap_group": null,
+            "category": "dining",
+            "channel": "any",
+            "label": "2X miles on dining, including takeout and restaurant delivery",
+            "min_transaction": null,
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 2,
+            "rotating": false,
+            "rounding": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2023-09-26",
+        "not_before": "2023-03-26"
+      },
+      "key": "2023-09-earn-dining",
+      "note": "First shown in the Wayback snapshot of 20230926015346; the snapshot of 20230326180556 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-09",
+          "archive_url": "https://web.archive.org/web/20230926015346/https://www.skypassvisa.com/credit/visaBusinessCard.do",
+          "kind": "official-page",
+          "quote": "2X miles on dining, including takeout and restaurant delivery",
+          "type": "primary",
+          "url": "https://www.skypassvisa.com/credit/visaBusinessCard.do"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "auto_top_category": false,
+            "cap": null,
+            "cap_group": null,
+            "category": "hotels",
+            "channel": "any",
+            "label": "2 Miles for every net eligible $1 you spend at Hotels",
+            "min_transaction": null,
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 2,
+            "rotating": false,
+            "rounding": null
+          },
+          "op": "remove",
+          "path": "/earn/hotels"
+        }
+      ],
+      "effective": {
+        "not_after": "2023-09-26",
+        "not_before": "2023-03-26"
+      },
+      "key": "2023-09-earn-hotels",
+      "note": "First shown in the Wayback snapshot of 20230926015346; the snapshot of 20230326180556 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-09",
+          "archive_url": "https://web.archive.org/web/20230926015346/https://www.skypassvisa.com/credit/visaBusinessCard.do",
+          "kind": "official-page",
+          "quote": null,
+          "type": "primary",
+          "url": "https://www.skypassvisa.com/credit/visaBusinessCard.do"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "op": "add",
+          "path": "/earn/internet-cable-phone",
+          "to": {
+            "auto_top_category": false,
+            "cap": null,
+            "cap_group": null,
+            "category": "internet-cable-phone",
+            "channel": "any",
+            "label": "2X miles on cell phone",
+            "min_transaction": null,
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 2,
+            "rotating": false,
+            "rounding": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2023-09-26",
+        "not_before": "2023-03-26"
+      },
+      "key": "2023-09-earn-internet-cable-phone",
+      "note": "First shown in the Wayback snapshot of 20230926015346; the snapshot of 20230326180556 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-09",
+          "archive_url": "https://web.archive.org/web/20230926015346/https://www.skypassvisa.com/credit/visaBusinessCard.do",
+          "kind": "official-page",
+          "quote": "2X miles on cell phone and office supplies",
+          "type": "primary",
+          "url": "https://www.skypassvisa.com/credit/visaBusinessCard.do"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "op": "add",
+          "path": "/earn/office-supplies",
+          "to": {
+            "auto_top_category": false,
+            "cap": null,
+            "cap_group": null,
+            "category": "office-supplies",
+            "channel": "any",
+            "label": "2X miles on office supplies",
+            "min_transaction": null,
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 2,
+            "rotating": false,
+            "rounding": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2023-09-26",
+        "not_before": "2023-03-26"
+      },
+      "key": "2023-09-earn-office-supplies",
+      "note": "First shown in the Wayback snapshot of 20230926015346; the snapshot of 20230326180556 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-09",
+          "archive_url": "https://web.archive.org/web/20230926015346/https://www.skypassvisa.com/credit/visaBusinessCard.do",
+          "kind": "official-page",
+          "quote": "2X miles on cell phone and office supplies",
+          "type": "primary",
+          "url": "https://www.skypassvisa.com/credit/visaBusinessCard.do"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 30000,
+                    "program": "global/programs/korean-air-skypass",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 300000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 50000,
+                    "program": "global/programs/korean-air-skypass",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 500000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2023-09-26",
+        "not_before": "2023-03-26"
+      },
+      "key": "2023-09-offers-public",
+      "note": "First shown in the Wayback snapshot of 20230926015346; the snapshot of 20230326180556 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-09",
+          "archive_url": "https://web.archive.org/web/20230926015346/https://www.skypassvisa.com/credit/visaBusinessCard.do",
+          "kind": "official-page",
+          "quote": "Earn 50,000 Bonus Miles when you spend $5,000 in eligible purchases within the first 90 days.",
+          "type": "primary",
+          "url": "https://www.skypassvisa.com/credit/visaBusinessCard.do"
+        }
+      ]
+    }
+  ],
+  "initial": {
+    "effective": "2009-10-08",
+    "sources": [
+      {
+        "accessed": "2026-12-09",
+        "archive_url": "https://web.archive.org/web/20091008153032/http://www.skypassvisa.com:80/credit/visaBusinessCard.do",
+        "kind": "official-page",
+        "quote": "SKYPASS VISA ® CARD",
+        "type": "primary",
+        "url": "http://www.skypassvisa.com:80/credit/visaBusinessCard.do"
+      },
+      {
+        "accessed": "2026-12-09",
+        "archive_url": "https://web.archive.org/web/20091008153032/http://www.skypassvisa.com:80/credit/visaBusinessCard.do",
+        "kind": "official-page",
+        "quote": "대한항공 항공권 구입 시 $1당 2마일을 드립니다.",
+        "type": "primary",
+        "url": "http://www.skypassvisa.com:80/credit/visaBusinessCard.do"
+      },
+      {
+        "accessed": "2026-12-09",
+        "archive_url": "https://web.archive.org/web/20091008153032/http://www.skypassvisa.com:80/credit/visaBusinessCard.do",
+        "kind": "official-page",
+        "quote": "사용하시는 $1당 1마일을 드립니다.",
+        "type": "primary",
+        "url": "http://www.skypassvisa.com:80/credit/visaBusinessCard.do"
+      }
+    ],
+    "state": {
+      "annual_fee": null,
+      "benefits": null,
+      "business": null,
+      "card_type": null,
+      "credits": null,
+      "earn": {
+        "flights": {
+          "auto_top_category": false,
+          "cap": null,
+          "cap_group": null,
+          "category": "flights",
+          "channel": "any",
+          "label": "대한항공 항공권 구입 시 $1당 2마일",
+          "min_transaction": null,
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 2,
+          "rotating": false,
+          "rounding": null
+        },
+        "other": {
+          "auto_top_category": false,
+          "cap": null,
+          "cap_group": null,
+          "category": "other",
+          "channel": "any",
+          "label": "사용하시는 $1당 1마일",
+          "min_transaction": null,
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 1,
+          "rotating": false,
+          "rounding": null
+        }
+      },
+      "family": "skypass",
+      "fx_fee_bps": null,
+      "issuer": "us/issuers/us-bank",
+      "links": {
+        "official": "https://www.skypassvisa.com/credit/visaBusinessCard.do",
+        "terms": null
+      },
+      "name": {
+        "en": "SKYPASS Visa Signature Business Card"
+      },
+      "network": "visa",
+      "offers": null,
+      "predecessor": null,
+      "program": "global/programs/korean-air-skypass",
+      "requires_local_credit_history": null,
+      "segment": "business",
+      "status": "active"
+    }
+  }
+}
