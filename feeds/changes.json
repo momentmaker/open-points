@@ -1747,11 +1747,11 @@
     {
       "id": "us/cards/amex/platinum#2026-01-annual-fee-existing",
       "title": "The Platinum Card from American Express: annual fee: $695 → $895 (existing cardholders)",
-      "content_text": "The Platinum Card from American Express: annual fee: $695 → $895 (existing cardholders) (unverified: secondary sources only)",
+      "content_text": "The Platinum Card from American Express: annual fee: $695 → $895 (existing cardholders)",
       "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/platinum.json",
       "date_published": "2026-01-02T00:00:00Z",
       "_open_points": {
-        "verified": false
+        "verified": true
       }
     },
     {
@@ -1895,6 +1895,16 @@
       }
     },
     {
+      "id": "us/cards/chase/sapphire-reserve#2025-10-annual-fee-existing",
+      "title": "Chase Sapphire Reserve: annual fee: $550 → $795 (existing cardholders)",
+      "content_text": "Chase Sapphire Reserve: annual fee: $550 → $795 (existing cardholders)",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/sapphire-reserve.json",
+      "date_published": "2025-10-27T00:00:00Z",
+      "_open_points": {
+        "verified": true
+      }
+    },
+    {
       "id": "us/cards/amex/green#2025-10-offers-public",
       "title": "American Express Green Card: public welcome offer: 60,000 points after $3,000 in 6 months → 40,000 points after $3,000 in 6 months (new applicants)",
       "content_text": "American Express Green Card: public welcome offer: 60,000 points after $3,000 in 6 months → 40,000 points after $3,000 in 6 months (new applicants) (unverified: secondary sources only)",
@@ -1988,16 +1998,6 @@
       "id": "us/cards/amex/business-platinum#2025-09-earn-large-purchases",
       "title": "The Business Platinum Card from American Express: earn rate on large-purchases: new, 2x",
       "content_text": "The Business Platinum Card from American Express: earn rate on large-purchases: new, 2x (unverified: secondary sources only)",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/business-platinum.json",
-      "date_published": "2025-09-18T00:00:00Z",
-      "_open_points": {
-        "verified": false
-      }
-    },
-    {
-      "id": "us/cards/amex/business-platinum#2025-09-earn-shipping",
-      "title": "The Business Platinum Card from American Express: earn rate on shipping: new, 2x",
-      "content_text": "The Business Platinum Card from American Express: earn rate on shipping: new, 2x (unverified: secondary sources only)",
       "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/business-platinum.json",
       "date_published": "2025-09-18T00:00:00Z",
       "_open_points": {

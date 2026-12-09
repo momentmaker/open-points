@@ -1052,7 +1052,7 @@
   </entry>
   <entry>
     <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/amex/platinum#2026-01-annual-fee-existing</id>
-    <title>The Platinum Card from American Express: annual fee: $695 → $895 (existing cardholders) [unverified]</title>
+    <title>The Platinum Card from American Express: annual fee: $695 → $895 (existing cardholders)</title>
     <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/platinum.json"/>
     <updated>2026-01-02T00:00:00Z</updated>
   </entry>
@@ -1141,6 +1141,12 @@
     <updated>2025-11-01T00:00:00Z</updated>
   </entry>
   <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/sapphire-reserve#2025-10-annual-fee-existing</id>
+    <title>Chase Sapphire Reserve: annual fee: $550 → $795 (existing cardholders)</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/sapphire-reserve.json"/>
+    <updated>2025-10-27T00:00:00Z</updated>
+  </entry>
+  <entry>
     <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/amex/green#2025-10-offers-public</id>
     <title>American Express Green Card: public welcome offer: 60,000 points after $3,000 in 6 months → 40,000 points after $3,000 in 6 months (new applicants) [unverified]</title>
     <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/green.json"/>
@@ -1197,12 +1203,6 @@
   <entry>
     <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/amex/business-platinum#2025-09-earn-large-purchases</id>
     <title>The Business Platinum Card from American Express: earn rate on large-purchases: new, 2x [unverified]</title>
-    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/business-platinum.json"/>
-    <updated>2025-09-18T00:00:00Z</updated>
-  </entry>
-  <entry>
-    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/amex/business-platinum#2025-09-earn-shipping</id>
-    <title>The Business Platinum Card from American Express: earn rate on shipping: new, 2x [unverified]</title>
     <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/business-platinum.json"/>
     <updated>2025-09-18T00:00:00Z</updated>
   </entry>
