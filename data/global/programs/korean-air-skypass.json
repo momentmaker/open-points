@@ -12,13 +12,31 @@
         "quote": null,
         "type": "secondary",
         "url": "https://upgradedpoints.com/travel/hotels/world-of-hyatt-transfer-partners/"
+      },
+      {
+        "accessed": "2026-12-08",
+        "archive_url": null,
+        "kind": "blog",
+        "quote": null,
+        "type": "secondary",
+        "url": "https://awardwallet.com/airlines/redeem-korean-air-skypass-miles/"
       }
     ],
     "state": {
       "bookable": {
         "default": "alliance",
         "exclude": null,
-        "include": null
+        "include": {
+          "cz": {
+            "note": null
+          },
+          "ek": {
+            "note": null
+          },
+          "jl": {
+            "note": null
+          }
+        }
       },
       "links": {
         "official": null

@@ -12,13 +12,28 @@
         "quote": null,
         "type": "secondary",
         "url": "https://upgradedpoints.com/travel/hotels/world-of-hyatt-transfer-partners/"
+      },
+      {
+        "accessed": "2026-12-08",
+        "archive_url": null,
+        "kind": "blog",
+        "quote": null,
+        "type": "secondary",
+        "url": "https://awardhack.com/award-programs/china-eastern-eastern-miles"
       }
     ],
     "state": {
       "bookable": {
         "default": "alliance",
         "exclude": null,
-        "include": null
+        "include": {
+          "jl": {
+            "note": null
+          },
+          "qf": {
+            "note": null
+          }
+        }
       },
       "links": {
         "official": null

@@ -12,13 +12,25 @@
         "quote": null,
         "type": "secondary",
         "url": "https://upgradedpoints.com/travel/hotels/world-of-hyatt-transfer-partners/"
+      },
+      {
+        "accessed": "2026-12-08",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "Dynasty Flyer members can now use their miles to redeem JetBlue tickets",
+        "type": "primary",
+        "url": "https://www.china-airlines.com/nz/en/about-china-airlines/media/news/20260506.html"
       }
     ],
     "state": {
       "bookable": {
         "default": "alliance",
         "exclude": null,
-        "include": null
+        "include": {
+          "b6": {
+            "note": null
+          }
+        }
       },
       "links": {
         "official": null

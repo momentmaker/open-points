@@ -12,13 +12,33 @@
         "quote": null,
         "type": "secondary",
         "url": "https://upgradedpoints.com/credit-cards/amex-membership-rewards-transfer-partners/"
+      },
+      {
+        "accessed": "2026-12-08",
+        "archive_url": null,
+        "kind": "blog",
+        "quote": null,
+        "type": "secondary",
+        "url": "https://awardwallet.com/airlines/delta-skymiles/delta-partner-airlines"
+      },
+      {
+        "accessed": "2026-12-08",
+        "archive_url": null,
+        "kind": "blog",
+        "quote": null,
+        "type": "secondary",
+        "url": "https://10xtravel.com/delta-skymiles-award-booking-instructions/"
       }
     ],
     "state": {
       "bookable": {
         "default": "alliance",
         "exclude": null,
-        "include": null
+        "include": {
+          "la": {
+            "note": null
+          }
+        }
       },
       "links": {
         "official": null
