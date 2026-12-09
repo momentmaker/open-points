@@ -265,16 +265,6 @@
       }
     },
     {
-      "id": "us/cards/amex/hilton-honors-business#2026-12-offers",
-      "title": "Hilton Honors American Express Business Card: /offers changed",
-      "content_text": "Hilton Honors American Express Business Card: /offers changed",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/hilton-honors-business.json",
-      "date_published": "2026-12-07T00:00:00Z",
-      "_open_points": {
-        "verified": true
-      }
-    },
-    {
       "id": "us/cards/amex/marriott-bevy#2026-12-offers-public",
       "title": "Marriott Bonvoy Bevy® American Express® Card: public welcome offer: 135,000 points after $7,000 in 6 months → 85,000 points after $5,000 in 6 months (new applicants)",
       "content_text": "Marriott Bonvoy Bevy® American Express® Card: public welcome offer: 135,000 points after $7,000 in 6 months → 85,000 points after $5,000 in 6 months (new applicants)",
@@ -1105,13 +1095,33 @@
       }
     },
     {
+      "id": "us/cards/amex/hilton-honors-business#2026-12-offers",
+      "title": "Hilton Honors American Express Business Card: /offers changed",
+      "content_text": "Hilton Honors American Express Business Card: /offers changed",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/hilton-honors-business.json",
+      "date_published": "2026-09-10T00:00:00Z",
+      "_open_points": {
+        "verified": true
+      }
+    },
+    {
       "id": "us/cards/amex/hilton-honors#2026-09-offers-public",
       "title": "Hilton Honors American Express Card: public welcome offer: 100,000 points after $2,000 in 6 months → 70,000 points after $2,000 in 6 months (new applicants)",
-      "content_text": "Hilton Honors American Express Card: public welcome offer: 100,000 points after $2,000 in 6 months → 70,000 points after $2,000 in 6 months (new applicants) (unverified: secondary sources only)",
+      "content_text": "Hilton Honors American Express Card: public welcome offer: 100,000 points after $2,000 in 6 months → 70,000 points after $2,000 in 6 months (new applicants)",
       "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/hilton-honors.json",
       "date_published": "2026-09-10T00:00:00Z",
       "_open_points": {
-        "verified": false
+        "verified": true
+      }
+    },
+    {
+      "id": "us/cards/amex/hilton-surpass#2026-09-offers-public",
+      "title": "Hilton Honors American Express Surpass® Card: public welcome offer terms changed (new applicants)",
+      "content_text": "Hilton Honors American Express Surpass® Card: public welcome offer terms changed (new applicants)",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/hilton-surpass.json",
+      "date_published": "2026-09-10T00:00:00Z",
+      "_open_points": {
+        "verified": true
       }
     },
     {
@@ -1988,16 +1998,6 @@
       "id": "us/cards/amex/business-platinum#2025-09-earn-shipping",
       "title": "The Business Platinum Card from American Express: earn rate on shipping: new, 2x",
       "content_text": "The Business Platinum Card from American Express: earn rate on shipping: new, 2x (unverified: secondary sources only)",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/business-platinum.json",
-      "date_published": "2025-09-18T00:00:00Z",
-      "_open_points": {
-        "verified": false
-      }
-    },
-    {
-      "id": "us/cards/amex/business-platinum#2025-09-earn-software-cloud",
-      "title": "The Business Platinum Card from American Express: earn rate on software-cloud: new, 2x",
-      "content_text": "The Business Platinum Card from American Express: earn rate on software-cloud: new, 2x (unverified: secondary sources only)",
       "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/business-platinum.json",
       "date_published": "2025-09-18T00:00:00Z",
       "_open_points": {
