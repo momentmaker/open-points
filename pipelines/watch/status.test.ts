@@ -29,7 +29,7 @@ test("seen posts older than the limit are dropped", () => {
 
 test("skipped posts older than the limit are dropped with the seen ones", () => {
   const status = emptyStatus();
-  const post = { title: "t", link: "https://blog.test/t", skip: "rumor" as const, by: "title" as const };
+  const post = { title: "t", link: "https://blog.test/t", published: null, skip: "rumor" as const, by: "title" as const };
   status.feedsSkipped = { old: { ...post, seen: "2026-08-01" }, recent: { ...post, seen: "2026-11-20" } };
   pruneSeen(status, "2026-12-01", 90);
   assert.deepEqual(Object.keys(status.feedsSkipped), ["recent"]);

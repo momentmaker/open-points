@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { emptyStatus } from "./status.js";
 import type { Dataset, Entity } from "../../src/dataset.js";
-import { CLASSIFY_SYSTEM_PROMPT, classifyMessage, dynamicallyPriced, newItems, parseFeed, SKIP_KINDS, titleSkip, type FeedItem } from "./feeds.js";
+import { CLASSIFY_SYSTEM_PROMPT, classifyMessage, dynamicallyPriced, newItems, offerAmounts, parseFeed, SKIP_KINDS, titleSkip, type FeedItem } from "./feeds.js";
 
 const RSS = `<?xml version="1.0"?><rss version="2.0"><channel><title>DoC</title>
 <item><title>Amex Gold Annual Fee Going To $350</title><link>https://www.doctorofcredit.com/amex-gold-350/</link>
@@ -45,7 +45,7 @@ test("a title tagged as a rumor is skipped by rule", () => {
 
 test("weekly deal roundups are skipped by rule", () => {
   assert.equal(titleSkip(post("Last Chance Deals: Virgin & Venture Rewards increased welcome offers, Marriott & IHG points sales, & more", "https://frequentmiler.com/last-chance-deals/")), "roundup");
-  assert.equal(titleSkip(post("Frequent Miler's week in review: Sapphire news")), "roundup");
+  assert.equal(titleSkip(post("Week in Review: Sapphire news and more")), "roundup");
   assert.equal(titleSkip(post("Weekly Deals Roundup")), "roundup");
 });
 
@@ -61,15 +61,24 @@ test("titles that may carry real news are left to the classifier", () => {
     "United increases saver award pricing across many destinations",
     "Earn 10K-20K bonus miles when joining AAdvantage Business",
     "This week only: Capital One Venture X 100K offer",
+    "Amex Platinum 175K offer: our week in review of the new benefits",
+    "The best posts last week said the Venture X fee would rise; it did",
   ]) {
     assert.equal(titleSkip(post(title)), null, title);
   }
+});
+
+test("offer amounts are read from 80K and 80,000 forms, not from dollar amounts", () => {
+  assert.deepEqual(offerAmounts("Increased 80K welcome offer (Last Call)"), [80_000]);
+  assert.deepEqual(offerAmounts("now offers 80,000 Rapid Rewards points after you spend $1,000 and 2.5K bonus"), [80_000, 2_500]);
+  assert.deepEqual(offerAmounts("ends 12/15/26 at 7 am; $95 fee"), []);
 });
 
 test("the classifier is told every skip kind and to keep the post when unsure", () => {
   for (const kind of SKIP_KINDS) assert.match(CLASSIFY_SYSTEM_PROMPT, new RegExp(`- ${kind}:`));
   assert.match(CLASSIFY_SYSTEM_PROMPT, /When you are not sure, answer "none"/);
   assert.match(CLASSIFY_SYSTEM_PROMPT, /new or changed public welcome offer/);
+  assert.match(CLASSIFY_SYSTEM_PROMPT, /skip applies only to posts of kind "other"/);
 });
 
 test("the classification message marks programs whose awards are priced dynamically", () => {
@@ -91,4 +100,13 @@ function chart(slug: string, pricing: string): Entity {
 test("charts priced dynamically name both the chart and its program", () => {
   const dataset: Dataset = { entities: new Map([chart("united-mileageplus", "dynamic"), chart("aeroplan", "chart")].map((e) => [e.id, e])) };
   assert.deepEqual([...dynamicallyPriced(dataset)].sort(), ["global/award-charts/united-mileageplus", "global/programs/united-mileageplus"]);
+});
+
+test("a skipped post stays out of the new posts until its title or date changes", () => {
+  const status = emptyStatus();
+  const [item] = parseFeed(RSS);
+  status.feedsSkipped[item.guid] = { seen: "2026-12-07", title: item.title, link: item.link, published: item.published, skip: "rumor", by: "title" };
+  assert.ok(!newItems([item], status).includes(item));
+  assert.equal(newItems([{ ...item, title: "Amex Gold Annual Fee Now $350" }], status).length, 1);
+  assert.equal(newItems([{ ...item, published: "2026-12-08" }], status).length, 1);
 });

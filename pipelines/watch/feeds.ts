@@ -80,7 +80,7 @@ export function parseFeed(xml: string): FeedItem[] {
 
 const TITLE_RULES: [SkipKind, RegExp][] = [
   ["rumor", /^\s*(\[rumou?r\]|rumou?r:)/i],
-  ["roundup", /^\s*last chance deals\b|\bweek in review\b|\bweekly (deals? )?round-?up\b|\bbest posts (of )?last week\b/i],
+  ["roundup", /^\s*(last chance deals|week in review|weekly (deals? )?round-?up|best posts (of )?last week)\b/i],
 ];
 
 export function titleSkip(item: FeedItem): SkipKind | null {
@@ -99,8 +99,19 @@ export function dynamicallyPriced(dataset: Dataset): Set<string> {
   return ids;
 }
 
+export function offerAmounts(text: string): number[] {
+  const thousands = [...text.matchAll(/(?<![$\d.,])(\d+(?:\.\d+)?)\s?K\b/gi)].map((m) => Math.round(Number(m[1]) * 1000));
+  const written = [...text.matchAll(/(?<![$\d.,])(\d{1,3}(?:,\d{3})+)(?![\d,])/g)].map((m) => Number(m[1].replaceAll(",", "")));
+  return [...new Set([...written, ...thousands])];
+}
+
+function skippedUnchanged(item: FeedItem, status: StatusData): boolean {
+  const skipped = status.feedsSkipped[item.guid];
+  return skipped !== undefined && skipped.title === item.title && skipped.published === item.published;
+}
+
 export function newItems(items: FeedItem[], status: StatusData): FeedItem[] {
-  return items.filter((item) => !(item.guid in status.feedsSeen));
+  return items.filter((item) => !(item.guid in status.feedsSeen) && !skippedUnchanged(item, status));
 }
 
 export const CLASSIFY_SYSTEM_PROMPT = `You sort posts from points-and-miles blogs for a dataset of travel credit cards and rewards programs.
@@ -109,7 +120,7 @@ A post is in scope when it reports: a change to a credit card's annual fee, welc
 Deals for specific merchants, bank account bonuses, trip reports, news about airlines or hotels that does not change a card or program, and opinion pieces are out of scope.
 List in card_ids only ids from the tracked list that the post is about. Do not invent ids.
 
-Set skip when an in-scope post brings no new public data for the dataset:
+Set skip when an in-scope post brings no new public data for the dataset. Such a post is kind "other"; skip applies only to posts of kind "other". If a post also reports a real change (a public offer, fee or earn change, a new card, a transfer bonus or partner change, a devaluation of a published chart), give it that change's kind and skip "none".
 - rumor: rumors, leaks or speculation about a card or change the issuer hasn't announced.
 - targeted-offer: offers only some people get: targeted, invitation-only, "no lifetime language" (NLL), upgrade, retention, referral-only or CardMatch offers.
 - roundup: weekly or daily lists of deals, of what's ending soon, or of the best posts.

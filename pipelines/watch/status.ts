@@ -18,6 +18,7 @@ export interface SkippedPost {
   seen: string;
   title: string;
   link: string;
+  published: string | null;
   skip: SkipKind;
   by: "title" | "classifier";
 }

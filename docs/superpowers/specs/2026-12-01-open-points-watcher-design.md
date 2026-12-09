@@ -62,7 +62,7 @@ Each run writes its actions and costs to `$GITHUB_STEP_SUMMARY`.
 | `last-verified.json` | card id → date of last successful verification |
 | `pages.json` | URL → normalized hash, date of last successful check, date of last change, date of last Wayback save, consecutive failures |
 | `feeds-seen.json` | post GUID → date first seen; entries older than 90 days are dropped |
-| `feeds-skipped.json` | post GUID → date, title, link, skip kind and what decided it (`title` or `classifier`) for every post skipped as noise (§3.6); dropped with `feeds-seen.json` |
+| `feeds-skipped.json` | post GUID → date, title, link, published date, skip kind and what decided it (`title` or `classifier`) for every post skipped as noise (§3.6). A skipped post isn't marked seen: it is read again if its title or date changes. Entries older than 90 days are dropped with `feeds-seen.json` |
 | `spend.json` | `YYYY-MM` → model spend in USD |
 
 **R2 bucket** (private): the latest normalized text of each watched URL, keyed by the SHA-256 of the URL. Raw fetched content is never committed (parent spec §5.1).
@@ -105,7 +105,7 @@ After each page run, every card whose `last_verified` is more than 14 days old g
 
 1. **Feeds.** `watch/feeds.json` lists the RSS feeds: Doctor of Credit, One Mile at a Time and Frequent Miler. Prince of Travel (Canada) was removed when v1 narrowed to the US on 2026-12-03.
 2. **New posts only.** Fetch each feed politely; skip posts already in `feeds-seen.json`.
-3. **Skip noise by title.** A title tagged as a rumor (`[Rumor]`, `Rumor:`) or a weekly roundup (`Last Chance Deals`, "week in review", "weekly roundup", "best posts last week") is skipped before any model call. These rules cover only titles that can't announce a change.
+3. **Skip noise by title.** A title that starts with a rumor tag (`[Rumor]`, `Rumor:`) or a roundup name (`Last Chance Deals`, "Week in Review", "Weekly Roundup", "Best Posts Last Week") is skipped before any model call. The rules are anchored to the start of the title, so they only match titles that can't announce a change.
 4. **Classify.** The small model gets the title, the summary and the list of tracked cards and programs, with programs whose award chart is `pricing: dynamic` marked "awards priced dynamically". It returns `in_scope`, a `kind` (`card-change`, `new-card`, `transfer-bonus`, `transfer-partner`, `devaluation`, `other`), the ids of the tracked cards it mentions, and `skip`: `none`, or why the post brings no new public data:
 
    | `skip` | For |
@@ -117,7 +117,9 @@ After each page run, every card whose `last_verified` is more than 14 days old g
    | `program-promo` | loyalty program promotions and rules that aren't card terms (join bonuses, promo codes, Companion Pass deadlines) |
    | `offer-ending` | "Last Call" or "ending soon" reminders with no new value |
 
-   A post announcing a new or changed public offer, fee, earn rate, transfer partner or bonus, or published chart is always `none`, and so is any post the model is unsure about: a missed change costs more than an extra issue. A skipped post opens nothing. An `offer-ending` post still re-checks the card's pages (§3.4), so an offer we haven't recorded still becomes a PR. Every skipped post is logged with its kind and recorded in `feeds-skipped.json`.
+   A noise post is kind `other`, and `skip` is honored only on kind `other`: a post the classifier gives a change kind (`card-change`, `new-card`, `transfer-bonus`, `transfer-partner`, `devaluation`) is always handled as a change, whatever its `skip`. The model is told to answer `none` when unsure, because a missed change costs more than an extra issue.
+
+   A skipped post still re-checks the pages (§3.4) of the cards and programs it names; only its issue is left out. An `offer-ending` post is skipped only when every offer amount in its title and summary (`80K`, `80,000`) matches a points amount in the named cards' recorded public offers. If it names no amount, or names one we haven't recorded, it opens a lead issue. Every skipped post is logged with its kind and recorded in `feeds-skipped.json`.
 
    The rules were drawn from 12 lead issues triaged on 2026-12-09, where only one (#220) was new data; the 12 are the test fixtures.
 5. **A post about a tracked card:**
