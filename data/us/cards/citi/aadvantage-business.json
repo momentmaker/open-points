@@ -1,7 +1,94 @@
 {
   "$schema": "https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0/schema/v0/card.schema.json",
   "id": "us/cards/citi/aadvantage-business",
-  "events": [],
+  "events": [
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "public": {
+              "eligibility_text": null,
+              "tiers": [
+                {
+                  "months": 6,
+                  "rewards": [
+                    {
+                      "points": 20000,
+                      "program": "global/programs/aadvantage",
+                      "type": "points"
+                    }
+                  ],
+                  "spend": {
+                    "amount": 150000,
+                    "currency": "USD"
+                  }
+                }
+              ],
+              "via": null
+            }
+          },
+          "op": "set",
+          "path": "/offers",
+          "to": {
+            "public": {
+              "eligibility_text": null,
+              "tiers": [
+                {
+                  "months": 5,
+                  "rewards": [
+                    {
+                      "points": 75000,
+                      "program": "global/programs/aadvantage",
+                      "type": "points"
+                    }
+                  ],
+                  "spend": {
+                    "amount": 500000,
+                    "currency": "USD"
+                  }
+                }
+              ],
+              "via": null
+            }
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2026-12-09",
+        "not_before": "2025-06-25"
+      },
+      "key": "2026-offer-75k",
+      "note": "Start date of the 75,000-mile offer is unknown; it replaced the 20,000-mile offer seen in the 20250625 snapshot. creditcards.aa.com and The Points Guy (page dated 2026-11-16) agree it is current.",
+      "sources": [
+        {
+          "accessed": "2026-12-09",
+          "archive_url": null,
+          "kind": "official-page",
+          "quote": "Earn 75,000 American Airlines AAdvantage® bonus miles to redeem for business travel",
+          "type": "primary",
+          "url": "https://creditcards.aa.com/credit-cards/citi-business-card-american-airlines-direct/"
+        },
+        {
+          "accessed": "2026-12-09",
+          "archive_url": null,
+          "kind": "official-page",
+          "quote": "Bonus miles earned after you or your employees spend $5,000 in purchases within the first 5 months of account opening",
+          "type": "primary",
+          "url": "https://creditcards.aa.com/credit-cards/citi-business-card-american-airlines-direct/"
+        },
+        {
+          "accessed": "2026-12-09",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://thepointsguy.com/credit-cards/aadvantage-citi-best-welcome-offers/"
+        }
+      ]
+    }
+  ],
   "initial": {
     "effective": "2025-06-25",
     "sources": [
@@ -15,11 +102,11 @@
       },
       {
         "accessed": "2026-12-09",
-        "archive_url": "https://web.archive.org/web/20250625090230/https://www.citi.com/credit-cards/citi-aadvantage-business-credit-card",
+        "archive_url": null,
         "kind": "official-page",
-        "quote": "$0 intro annual fee, No annual fee after the first year",
+        "quote": "The annual fee for this credit card is $99. However, this fee is waived for the first 12 months of account opening.",
         "type": "primary",
-        "url": "https://www.citi.com/credit-cards/citi-aadvantage-business-credit-card"
+        "url": "https://creditcards.aa.com/credit-cards/citi-business-card-american-airlines-direct/"
       },
       {
         "accessed": "2026-12-09",
@@ -64,9 +151,9 @@
     ],
     "state": {
       "annual_fee": {
-        "amount": 0,
+        "amount": 9900,
         "currency": "USD",
-        "first_year_waived": false,
+        "first_year_waived": true,
         "tax_included": null,
         "waiver_condition": null
       },
