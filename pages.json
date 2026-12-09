@@ -176,19 +176,19 @@
     "saved": "2026-12-08"
   },
   "https://creditcards.chase.com/travel-credit-cards/southwest/premier": {
-    "changed": "2026-12-07",
-    "checked": "2026-12-07",
+    "changed": "2026-12-09",
+    "checked": "2026-12-09",
     "failing": false,
-    "hash": "4f1b0d14087061d68e3f36a296e3a4db2b6e80f549567448a5fba2174d2f877e",
-    "okStreak": 2,
-    "saved": "2026-12-07"
+    "hash": "b1f61d657516b5ae0c7090d5fb64ff8160c29c4133e0e277af4333f03b0dfffb",
+    "okStreak": 3,
+    "saved": "2026-12-09"
   },
   "https://creditcards.chase.com/travel-credit-cards/southwest/priority": {
     "changed": "2026-12-07",
-    "checked": "2026-12-07",
+    "checked": "2026-12-09",
     "failing": false,
     "hash": "62ce0c76315ce8f00eaa9cdfd6028a35ac43f469e1429401e8e7e8c292a688e0",
-    "okStreak": 2,
+    "okStreak": 3,
     "saved": "2026-12-07"
   },
   "https://creditcards.chase.com/travel-credit-cards/united/club-infinite": {
@@ -548,6 +548,14 @@
     "hash": "331cbaa2d61634dcb4825a0b41b3f0d6bbb76dda31167fcdcc5ebb73cc82ea7d",
     "okStreak": 2,
     "saved": null
+  },
+  "https://www.citi.com/credit-cards/citi-aadvantage-business-credit-card": {
+    "changed": "2026-12-09",
+    "checked": "2026-12-09",
+    "failing": false,
+    "hash": "0a469ccee0613e528b646f8d189784b30db580e5b0eae2332cfba524a71b14e0",
+    "okStreak": 1,
+    "saved": "2026-12-09"
   },
   "https://www.citi.com/credit-cards/citi-double-cash-credit-card": {
     "changed": "2026-12-07",
