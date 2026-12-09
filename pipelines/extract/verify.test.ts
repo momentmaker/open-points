@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { sampleExtraction } from "./fixtures.js";
-import { verifyQuotes } from "./verify.js";
+import { statesDate, verifyQuotes } from "./verify.js";
 
 const PAGE = [
   "Chase Sapphire Reserve",

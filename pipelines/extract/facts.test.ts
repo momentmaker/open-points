@@ -178,3 +178,15 @@ test("a key the page also gives as the card's own rate is not unknown", () => {
   assert.equal(toCardFacts(extraction, PROGRAM).earn?.hotels.points, 10);
   assert.deepEqual([...programTotalKeys(extraction)], []);
 });
+
+test("an offer's end date carries into the facts", () => {
+  const extracted = sampleExtraction();
+  extracted.public_offer.value = { points: 60000, spend_minor: 400000, currency: "USD", months: 3, ends: "2027-01-13" };
+  assert.equal(toCardFacts(extracted, PROGRAM).offers?.public.ends, "2027-01-13");
+});
+
+test("an offer without an end date has no ends field", () => {
+  const extracted = sampleExtraction();
+  extracted.public_offer.value = { points: 60000, spend_minor: 400000, currency: "USD", months: 3, ends: null };
+  assert.equal("ends" in (toCardFacts(extracted, PROGRAM).offers?.public ?? {}), false);
+});
