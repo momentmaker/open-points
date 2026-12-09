@@ -12,13 +12,49 @@
         "quote": "Transfer rates vary between Capital One airline partners, but most offer a 1:1 conversion ratio:",
         "type": "primary",
         "url": "https://www.capitalone.com/learn-grow/money-management/venture-miles-transfer-partnerships/"
+      },
+      {
+        "accessed": "2026-12-08",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "Azul",
+        "type": "primary",
+        "url": "https://www.flytap.com/en-us/miles-and-go/use-miles/buy-ticket"
+      },
+      {
+        "accessed": "2026-12-08",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "Emirates",
+        "type": "primary",
+        "url": "https://www.flytap.com/en-us/miles-and-go/use-miles/buy-ticket"
+      },
+      {
+        "accessed": "2026-12-08",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "GOL",
+        "type": "primary",
+        "url": "https://www.flytap.com/en-us/miles-and-go/use-miles/buy-ticket"
+      },
+      {
+        "accessed": "2026-12-08",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "Sata Azores Airlines",
+        "type": "primary",
+        "url": "https://www.flytap.com/en-us/miles-and-go/use-miles/buy-ticket"
       }
     ],
     "state": {
       "bookable": {
         "default": "alliance",
         "exclude": null,
-        "include": null
+        "include": {
+          "ek": {
+            "note": null
+          }
+        }
       },
       "links": {
         "official": null

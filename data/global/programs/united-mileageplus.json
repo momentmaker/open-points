@@ -12,13 +12,47 @@
         "quote": null,
         "type": "primary",
         "url": "https://www.united.com/en/us/fly/mileageplus.html"
+      },
+      {
+        "accessed": "2026-12-08",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "Aer Lingus",
+        "type": "primary",
+        "url": "https://www.united.com/en/us/mileageplus/miles-pooling/"
+      },
+      {
+        "accessed": "2026-12-08",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "JetBlue",
+        "type": "primary",
+        "url": "https://www.united.com/en/us/mileageplus/miles-pooling/"
+      },
+      {
+        "accessed": "2026-12-08",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "Virgin Australia",
+        "type": "primary",
+        "url": "https://www.united.com/en/us/mileageplus/miles-pooling/"
       }
     ],
     "state": {
       "bookable": {
         "default": "alliance",
         "exclude": null,
-        "include": null
+        "include": {
+          "b6": {
+            "note": null
+          },
+          "ei": {
+            "note": null
+          },
+          "va": {
+            "note": null
+          }
+        }
       },
       "links": {
         "official": "https://www.united.com/en/us/fly/mileageplus.html"
