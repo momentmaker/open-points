@@ -223,6 +223,7 @@ Money is always `{ "amount": <integer minor units>, "currency": "<ISO 4217>" }`,
   - Extraction keeps an offer only if its quote states both the bonus points and the spend amount, and keeps an earn rate only if its quote states the rate; otherwise the value is dropped.
   - `eligibility_text`: the issuer's wording, or `null`
   - `via`: the point site's name for `point-site` offers, else `null`
+  - `ends` (optional): the last day the offer can be opened, `YYYY-MM-DD`, when the issuer states one. Absent means no end date is known.
 
   An offer that ends is a `remove` operation.
 - `links`: `official`, plus `terms` or `null`

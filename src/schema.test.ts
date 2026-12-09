@@ -401,3 +401,16 @@ test("an offer tier without up_to is still valid", () => {
 test("an offer tier's up_to must be a boolean", () => {
   assert.notDeepEqual(cardWithTier({ up_to: "yes" }), []);
 });
+
+function cardWithOfferEnds(ends: unknown) {
+  const tier = { spend: { amount: 400000, currency: "USD" }, months: 3, rewards: [{ type: "points", points: 60000, program: "us/programs/chase-ur" }] };
+  return validator.validateState("card", cardState({ offers: { public: { tiers: [tier], eligibility_text: null, via: null, ends } } }));
+}
+
+test("an offer may carry an end date", () => {
+  assert.deepEqual(cardWithOfferEnds("2027-01-13"), []);
+});
+
+test("an offer end date must be a full date", () => {
+  assert.notDeepEqual(cardWithOfferEnds("2027-01"), []);
+});
