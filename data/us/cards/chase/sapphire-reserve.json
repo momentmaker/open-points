@@ -69,7 +69,7 @@
       ]
     },
     {
-      "announced": null,
+      "announced": "2020-01-08",
       "audience": "new",
       "changes": [
         {
@@ -91,12 +91,9 @@
           }
         }
       ],
-      "effective": {
-        "not_after": "2020-01-14",
-        "not_before": "2020-01-13"
-      },
+      "effective": "2020-01-12",
       "key": "2020-01-annual-fee",
-      "note": "First shown in the Wayback snapshot of 20200114181737; the snapshot of 20200113102446 still showed the previous value.",
+      "note": "Chase's release gives January 12, 2020 for new applicants. The product page first showed $550 in the Wayback snapshot of 20200114181737; the snapshot of 20200113102446 still showed the previous value.",
       "sources": [
         {
           "accessed": "2026-11-30",
@@ -105,6 +102,110 @@
           "quote": "$550 annual fee",
           "type": "primary",
           "url": "https://creditcards.chase.com/rewards-credit-cards/sapphire/reserve"
+        },
+        {
+          "accessed": "2026-12-09",
+          "archive_url": "https://web.archive.org/web/20220120025039/https://www.businesswire.com/news/home/20200108005831/en/",
+          "kind": "press-release",
+          "quote": "The annual fee for the Chase Sapphire Reserve card will be $550 beginning January 12, 2020.",
+          "type": "primary",
+          "url": "https://www.businesswire.com/news/home/20200108005831/en/"
+        }
+      ]
+    },
+    {
+      "announced": "2020-01-08",
+      "audience": "existing",
+      "changes": [
+        {
+          "from": {
+            "amount": 45000,
+            "currency": "USD",
+            "first_year_waived": false,
+            "tax_included": null,
+            "waiver_condition": null
+          },
+          "op": "set",
+          "path": "/annual_fee",
+          "to": {
+            "amount": 55000,
+            "currency": "USD",
+            "first_year_waived": false,
+            "tax_included": null,
+            "waiver_condition": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2020-04-02",
+        "not_before": "2020-04-01"
+      },
+      "key": "2020-04-annual-fee-existing",
+      "note": "Chase's release says renewals \"after April 1, 2020\" without saying whether April 1 itself counts, so the date is a window. Existing cardholders renewing from April 1 to July 2020 were billed $550 and got a one-time $100 statement credit (Doctor of Credit, quoting Chase's secure message), which is not an annual fee change.",
+      "sources": [
+        {
+          "accessed": "2026-12-09",
+          "archive_url": "https://web.archive.org/web/20220120025039/https://www.businesswire.com/news/home/20200108005831/en/",
+          "kind": "press-release",
+          "quote": "Existing cardmembers will be notified of the change and see the updated fee on their next renewal date after April 1, 2020.",
+          "type": "primary",
+          "url": "https://www.businesswire.com/news/home/20200108005831/en/"
+        },
+        {
+          "accessed": "2026-12-09",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://www.doctorofcredit.com/chase-sending-100-statement-credit-to-sapphire-reserve-cardholders-to-partially-offset-annual-fee-ymmv/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "existing",
+      "changes": [
+        {
+          "from": {
+            "amount": 55000,
+            "currency": "USD",
+            "first_year_waived": false,
+            "tax_included": null,
+            "waiver_condition": null
+          },
+          "op": "set",
+          "path": "/annual_fee",
+          "to": {
+            "amount": 45000,
+            "currency": "USD",
+            "first_year_waived": false,
+            "tax_included": null,
+            "waiver_condition": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2020-08-01",
+        "not_before": "2020-07-01"
+      },
+      "key": "2020-07-annual-fee-existing",
+      "note": "Chase's 2020 pandemic relief: existing cardholders renewed at $450. Chase's May 28, 2020 press release does not mention the fee. Doctor of Credit gives renewals from July 1 at $450; CNBC Select gives renewals from August 1 (with the $100 credit through July 31), so the date is a window.",
+      "sources": [
+        {
+          "accessed": "2026-12-09",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://www.doctorofcredit.com/chase-announces-major-temporary-benefits-on-sapphire-reserve-preferred-1-5-cents-cashout-easy-travel-credit-450-renewal/"
+        },
+        {
+          "accessed": "2026-12-09",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://www.cnbc.com/select/chase-adds-limited-time-benefits-to-sapphire-cards-with-pay-yourself-back-feature/"
         }
       ]
     },
@@ -171,6 +272,54 @@
           "quote": "60,000 Bonus Points After You Spend $4,000 On Purchases In The First 3 Months From Account Opening",
           "type": "primary",
           "url": "https://creditcards.chase.com/rewards-credit-cards/sapphire/reserve"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "existing",
+      "changes": [
+        {
+          "from": {
+            "amount": 45000,
+            "currency": "USD",
+            "first_year_waived": false,
+            "tax_included": null,
+            "waiver_condition": null
+          },
+          "op": "set",
+          "path": "/annual_fee",
+          "to": {
+            "amount": 55000,
+            "currency": "USD",
+            "first_year_waived": false,
+            "tax_included": null,
+            "waiver_condition": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2021-04-02",
+        "not_before": "2021-04-01"
+      },
+      "key": "2021-04-annual-fee-existing",
+      "note": "The $450 renewal fee ran through March 2021 (The Points Guy, from Chase). From April 2021 the fee posted at $550 again (Doctor of Credit, 4/2/21). Renewals from April through July 2021, for cards opened before January 12, 2020, got a one-time $100 statement credit, which is not an annual fee change; from August 1, 2021 there was no credit. No public Chase notice states the date.",
+      "sources": [
+        {
+          "accessed": "2026-12-09",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://thepointsguy.com/news/sapphire-reserve-annual-fee-credit-coronavirus/"
+        },
+        {
+          "accessed": "2026-12-09",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://www.doctorofcredit.com/chase-sending-100-statement-credit-to-sapphire-reserve-cardholders-to-partially-offset-annual-fee-ymmv/"
         }
       ]
     },
@@ -936,6 +1085,46 @@
           "archive_url": null,
           "kind": "press-release",
           "quote": "The annual fee is now $795 with a $195 annual fee for authorized user cards, and no foreign transaction fees.",
+          "type": "primary",
+          "url": "https://media.chase.com/news/the-most-rewarding-cards-are-here"
+        }
+      ]
+    },
+    {
+      "announced": "2025-06-23",
+      "audience": "existing",
+      "changes": [
+        {
+          "from": {
+            "amount": 55000,
+            "currency": "USD",
+            "first_year_waived": false,
+            "tax_included": null,
+            "waiver_condition": null
+          },
+          "op": "set",
+          "path": "/annual_fee",
+          "to": {
+            "amount": 79500,
+            "currency": "USD",
+            "first_year_waived": false,
+            "tax_included": null,
+            "waiver_condition": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2025-10-27",
+        "not_before": "2025-10-26"
+      },
+      "key": "2025-10-annual-fee-existing",
+      "note": "Applies to cardmembers who applied before June 23, 2025. Chase says \"following October 26, 2025\" without saying whether October 26 itself counts, so the date is a window.",
+      "sources": [
+        {
+          "accessed": "2026-12-09",
+          "archive_url": null,
+          "kind": "press-release",
+          "quote": "Their annual fee will be adjusted to $795 on their next anniversary date following October 26, 2025.",
           "type": "primary",
           "url": "https://media.chase.com/news/the-most-rewarding-cards-are-here"
         }

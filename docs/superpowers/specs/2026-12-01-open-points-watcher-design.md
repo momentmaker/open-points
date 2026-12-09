@@ -76,6 +76,15 @@ Each run writes its actions and costs to `$GITHUB_STEP_SUMMARY`.
 
 Pages that needed rendering in the backfill (Amex, Capital One) are rendered with `PlaywrightRenderer`; the rest are plain fetches with `PoliteFetcher`. Which hosts render is listed in `watch/hosts.json`.
 
+**Pages that aren't watched.** A site that blocks non-browser clients, or whose `robots.txt` can't be read, isn't watched: the robots rules (`pipelines/leads/robots.ts`) don't allow fetching a host whose `robots.txt` can't be read, and the watcher doesn't work around a block. Such a host or page goes in the `skip` list in `watch/hosts.json`, each entry with a `host` or a `url`, the `reason` and the `since` date:
+
+| Host | Since | Reason |
+|---|---|---|
+| `www.united.com` | 2026-12-09 | Resets every non-browser connection, `robots.txt` included (#218) |
+| `www.thankyou.com` | 2026-12-09 | Serves a blank self-submitting form to plain fetches; `robots.txt` returns HTTP 500 (#219) |
+
+The data keeps the programs' official links; only the watcher passes them over. A skipped page gets no page check, no failure issue and no staleness issue. The next page or feed run drops it from `pages.json` and closes its open failure issue with the reason. `npm run watch:report` lists it as "not watched: <reason>", never as stale, failing or never verified. The daily blog feeds (§3.6) cover these programs: they stay in the tracked list the feed classifier sees, so a post about them still becomes a `lead` issue.
+
 **GitHub Actions access.** Issuer sites may block datacenter IPs. The first plan task renders every watched page from an Actions runner. Any host that fails moves to Cloudflare Browser Rendering, behind the existing `PageSource` interface. Only the render step changes.
 
 ### 3.4 Page check
@@ -155,7 +164,7 @@ The output depends only on the data, so the workflow commits only when the conte
 
 `npm run watch:pages -- [--card <id>] [--dry-run]` and `npm run watch:feeds -- [--dry-run]` run the same code locally. `--dry-run` uses a disk blob store and prints the PRs and issues it would open instead of creating them.
 
-`npm run watch:report` prints the health check in one place: each card's and program's last verified age, anything past `stale_days`, failing pages, the recent `watch-pages` and `watch-feeds` runs, and this month's spend against the cap. It reads the `status` branch and `gh run list`, makes no model calls and always exits 0.
+`npm run watch:report` prints the health check in one place: each card's and program's last verified age, anything past `stale_days`, failing pages, pages the skip list leaves unwatched with the reason, the recent `watch-pages` and `watch-feeds` runs, and this month's spend against the cap. It reads the `status` branch and `gh run list`, makes no model calls and always exits 0.
 
 ## 4. Testing
 

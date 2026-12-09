@@ -9,7 +9,9 @@ import { closeOnce, openWatch } from "./watch-common.js";
 const ctx = await openWatch({ runBudgetUsd: (c) => c.feeds_run_usd });
 const robots = new RobotsGate(ctx.fetcher);
 const dynamic = dynamicallyPriced(loadDataset(join(ctx.root, "data")).dataset);
-const tracked = [...new Map(ctx.targets.map((t) => [t.id, { id: t.id, name: t.name, dynamic: dynamic.has(t.id) }])).values()];
+const tracked = [
+  ...new Map([...ctx.targets, ...ctx.skipped.map((s) => s.target)].map((t) => [t.id, { id: t.id, name: t.name, dynamic: dynamic.has(t.id) }])).values(),
+];
 const programs = new Map(ctx.targets.filter((t) => t.program).map((t) => [t.id, t.program as string]));
 const close = closeOnce(ctx, `watch: feeds ${ctx.today}`);
 try {
