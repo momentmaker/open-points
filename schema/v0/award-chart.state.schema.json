@@ -164,6 +164,7 @@
           "properties": { "name": { "type": "string", "minLength": 1 }, "rank": { "type": "integer", "minimum": 1 } },
           "additionalProperties": false
         },
+        "connections_change_price": { "const": true },
         "rows": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/row" } }
       },
       "additionalProperties": false

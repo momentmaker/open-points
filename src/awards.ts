@@ -40,6 +40,7 @@ export interface Table {
   zones?: Record<string, Zone>;
   within?: string | Area;
   tier?: PriceTier;
+  connections_change_price?: true;
   rows: Row[];
 }
 export interface Notes {
@@ -271,6 +272,12 @@ function unknownDetail(detail: string, table: Table, tables: Table[]): string {
   return `${detail}${where.length > 0 ? ` (${where.join(", ")})` : ""}${severalSeasons ? "; give a travel date" : ""}`;
 }
 
+function connectionTableName(table: Table, own: boolean): string {
+  const area = table.within === undefined ? "" : ` for ${areaName(table.within)}`;
+  const tier = table.tier ? ` ${table.tier.name} tier` : "";
+  return `${own ? "own-flight" : "partner"}${tier} table${area}`;
+}
+
 function tripUnit(trip: Table["trip"], oneWay: AwardChartState["one_way"], points: number) {
   if (trip === "one-way") return { points, trip: "one-way" as const, halved: false };
   if (oneWay === "half-round-trip") return { points: Math.ceil(points / 2), trip: "one-way" as const, halved: true };
@@ -311,6 +318,11 @@ export function awardPrice(dataset: Dataset, request: AwardRequest, opts: { asOf
   if (tables.length === 0) {
     const when = request.date ? ` for ${request.date}` : "";
     return { status: "unknown", program, reason: "no-row", detail: `no ${own ? "own-flight" : "partner"} table${when} in ${entity.id}` };
+  }
+  const connectionPriced = (request.via ?? []).length > 0 ? tables.find((t) => t.connections_change_price) : undefined;
+  if (connectionPriced) {
+    const detail = `this chart's ${connectionTableName(connectionPriced, own)} prices a trip with connections differently; price it without connections or check the program in ${entity.id}`;
+    return { status: "unknown", program, reason: "no-row", detail };
   }
   const legs = stops.slice(1).map((to, i) => [stops[i], to] as const);
   const distance = legs.reduce((sum, [from, to]) => sum + distanceMiles(from, to), 0);
