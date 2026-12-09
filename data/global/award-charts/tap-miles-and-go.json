@@ -105,6 +105,7 @@
       "tables": [
         {
           "carriers": "partners",
+          "connections_change_price": true,
           "rows": [
             {
               "distance": null,
