@@ -16,10 +16,10 @@
       {
         "accessed": "2026-12-08",
         "archive_url": null,
-        "kind": "blog",
+        "kind": "official-page",
         "quote": null,
         "type": "secondary",
-        "url": "https://10xtravel.com/copa-airlines-connectmiles-program-guide/"
+        "url": "https://www.copaair.com/en-us/connectmiles/miles/earn-miles-with-other-airlines/"
       }
     ],
     "state": {
@@ -27,14 +27,11 @@
         "default": "alliance",
         "exclude": null,
         "include": {
-          "am": {
-            "note": null
-          },
           "ek": {
             "note": null
           },
           "kl": {
-            "note": null
+            "note": "PTY–AMS–PTY only"
           }
         }
       },

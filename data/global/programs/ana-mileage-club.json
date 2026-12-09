@@ -17,14 +17,6 @@
         "accessed": "2026-12-08",
         "archive_url": null,
         "kind": "official-page",
-        "quote": "Etihad Airways (EY)",
-        "type": "primary",
-        "url": "https://www.ana.co.jp/en/us/amc/partner-flight-awards/"
-      },
-      {
-        "accessed": "2026-12-08",
-        "archive_url": null,
-        "kind": "official-page",
         "quote": "Virgin Atlantic (VS)",
         "type": "primary",
         "url": "https://www.ana.co.jp/en/us/amc/partner-flight-awards/"
@@ -51,9 +43,6 @@
         "default": "alliance",
         "exclude": null,
         "include": {
-          "ey": {
-            "note": null
-          },
           "va": {
             "note": null
           },

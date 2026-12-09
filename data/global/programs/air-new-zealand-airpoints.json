@@ -28,14 +28,6 @@
         "quote": "Virgin Atlantic",
         "type": "primary",
         "url": "https://www.airnewzealand.com/co-operation-partners"
-      },
-      {
-        "accessed": "2026-12-08",
-        "archive_url": null,
-        "kind": "official-page",
-        "quote": "Qantas",
-        "type": "primary",
-        "url": "https://www.airnewzealand.com/co-operation-partners"
       }
     ],
     "state": {
@@ -44,9 +36,6 @@
         "exclude": null,
         "include": {
           "ey": {
-            "note": null
-          },
-          "qf": {
             "note": null
           },
           "vs": {
