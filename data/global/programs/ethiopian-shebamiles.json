@@ -12,13 +12,37 @@
         "quote": "Ethiopian Airlines ShebaMiles 3:1",
         "type": "primary",
         "url": "https://www.marriott.com/loyalty/redeem/travel/points-to-miles.mi"
+      },
+      {
+        "accessed": "2026-12-08",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "Plan your trips and use your miles to book your next flight on flights operated by ASKY.",
+        "type": "primary",
+        "url": "https://shebamiles.ethiopianairlines.com/miles/spend-miles"
+      },
+      {
+        "accessed": "2026-12-08",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "Plan your trips and use your miles to book your next award on Malawian Airlines flights.",
+        "type": "primary",
+        "url": "https://shebamiles.ethiopianairlines.com/miles/spend-miles"
+      },
+      {
+        "accessed": "2026-12-08",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "Use your ShebaMiles miles to book award travel on GOL Airlines within Brazil and South America",
+        "type": "primary",
+        "url": "https://shebamiles.ethiopianairlines.com/miles/spend-miles"
       }
     ],
     "state": {
       "bookable": {
         "default": "alliance",
         "exclude": null,
-        "include": null
+        "include": {}
       },
       "links": {
         "official": null

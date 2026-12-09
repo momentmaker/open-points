@@ -63,6 +63,84 @@
           "url": "https://www.aircanada.com/content/aircanada/ca/en/aco/home/book/routes-and-partners/star-alliance-and-other-airline-partners/star-alliance.html/"
         }
       ]
+    },
+    {
+      "announced": "2026-06-23",
+      "audience": "all",
+      "changes": [
+        {
+          "from": {
+            "a3": true,
+            "ac": true,
+            "ai": true,
+            "av": true,
+            "az": true,
+            "br": true,
+            "ca": true,
+            "cm": true,
+            "et": true,
+            "lh": true,
+            "lo": true,
+            "lx": true,
+            "ms": true,
+            "nh": true,
+            "nz": true,
+            "os": true,
+            "ou": true,
+            "oz": true,
+            "sa": true,
+            "sn": true,
+            "sq": true,
+            "tg": true,
+            "tk": true,
+            "tp": true,
+            "ua": true,
+            "zh": true
+          },
+          "op": "set",
+          "path": "/members",
+          "to": {
+            "a3": true,
+            "ac": true,
+            "ai": true,
+            "av": true,
+            "az": true,
+            "br": true,
+            "ca": true,
+            "cm": true,
+            "et": true,
+            "lh": true,
+            "lo": true,
+            "lx": true,
+            "ms": true,
+            "nh": true,
+            "nz": true,
+            "os": true,
+            "ou": true,
+            "sa": true,
+            "sn": true,
+            "sq": true,
+            "tg": true,
+            "tk": true,
+            "tp": true,
+            "ua": true,
+            "zh": true
+          }
+        }
+      ],
+      "effective": "2026-12-16",
+      "key": "2026-12-asiana-exit",
+      "note": null,
+      "sources": [
+        {
+          "accessed": "2026-12-08",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://upgradedpoints.com/news/asiana-airlines-star-alliance-exit-date/"
+        }
+      ]
     }
   ],
   "initial": {

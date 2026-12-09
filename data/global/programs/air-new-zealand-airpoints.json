@@ -12,13 +12,36 @@
         "quote": "Air New Zealand Koru 200:1",
         "type": "primary",
         "url": "https://www.marriott.com/loyalty/redeem/travel/points-to-miles.mi"
+      },
+      {
+        "accessed": "2026-12-08",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "Etihad Airways",
+        "type": "primary",
+        "url": "https://www.airnewzealand.com/co-operation-partners"
+      },
+      {
+        "accessed": "2026-12-08",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "Virgin Atlantic",
+        "type": "primary",
+        "url": "https://www.airnewzealand.com/co-operation-partners"
       }
     ],
     "state": {
       "bookable": {
         "default": "alliance",
         "exclude": null,
-        "include": null
+        "include": {
+          "ey": {
+            "note": null
+          },
+          "vs": {
+            "note": null
+          }
+        }
       },
       "links": {
         "official": null
