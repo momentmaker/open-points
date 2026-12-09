@@ -3,16 +3,8 @@
   "id": "global/award-charts/turkish-airlines-miles-and-smiles",
   "events": [],
   "initial": {
-    "effective": "2026-09-24",
+    "effective": "2025-12-03",
     "sources": [
-      {
-        "accessed": "2026-12-08",
-        "archive_url": "https://web.archive.org/web/20261114044234/https://www.turkishairlines.com/en-tr/miles-and-smiles/redeem-miles/redeem-miles-on-flights/turkish-airlines-award-tickets/",
-        "kind": "official-page",
-        "quote": "*Applicable Mile amount for direct flights with Star Alliance member and other partner airlines from/to Hawaii in the United States.",
-        "type": "primary",
-        "url": "https://www.turkishairlines.com/en-tr/miles-and-smiles/redeem-miles/redeem-miles-on-flights/turkish-airlines-award-tickets/"
-      },
       {
         "accessed": "2026-12-08",
         "archive_url": null,
@@ -35,7 +27,39 @@
         "kind": "blog",
         "quote": null,
         "type": "secondary",
+        "url": "https://thepointsguy.com/loyalty-programs/all-about-turkish-miles-smiles"
+      },
+      {
+        "accessed": "2026-12-08",
+        "archive_url": null,
+        "kind": "blog",
+        "quote": null,
+        "type": "secondary",
+        "url": "https://upgradedpoints.com/travel/airlines/best-ways-to-redeem-turkish-airlines-miles-smiles/"
+      },
+      {
+        "accessed": "2026-12-08",
+        "archive_url": null,
+        "kind": "blog",
+        "quote": null,
+        "type": "secondary",
         "url": "https://frequentmiler.com/best-uses-for-turkish-miles-smiles-miles/"
+      },
+      {
+        "accessed": "2026-12-08",
+        "archive_url": null,
+        "kind": "blog",
+        "quote": null,
+        "type": "secondary",
+        "url": "https://frequentmiler.com/turkish-miles-smiles-complete-guide/"
+      },
+      {
+        "accessed": "2026-12-08",
+        "archive_url": null,
+        "kind": "blog",
+        "quote": null,
+        "type": "secondary",
+        "url": "https://frequentmiler.com/a-trip-down-the-turkish-miles-smiles-rabbit-hole/"
       }
     ],
     "state": {
@@ -201,8 +225,8 @@
               "distance": null,
               "from": "turkiye",
               "prices": {
-                "business": 100000,
-                "economy": 50000,
+                "business": null,
+                "economy": null,
                 "first": "none",
                 "premium": "none"
               },
@@ -357,8 +381,8 @@
               "distance": null,
               "from": "turkiye",
               "prices": {
-                "business": 180000,
-                "economy": 80000,
+                "business": null,
+                "economy": null,
                 "first": "none",
                 "premium": "none"
               },
@@ -1408,7 +1432,6 @@
           "airports_include": [],
           "countries": [
             "BF",
-            "BI",
             "BJ",
             "CD",
             "CG",
@@ -1668,7 +1691,6 @@
           "airports_exclude": [],
           "airports_include": [],
           "countries": [
-            "AO",
             "KM",
             "MG",
             "MU",
