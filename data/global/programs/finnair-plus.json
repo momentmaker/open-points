@@ -12,13 +12,33 @@
         "quote": "Transfer rates vary between Capital One airline partners, but most offer a 1:1 conversion ratio:",
         "type": "primary",
         "url": "https://www.capitalone.com/learn-grow/money-management/venture-miles-transfer-partnerships/"
+      },
+      {
+        "accessed": "2026-12-08",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "Finnair Plus members can also use their Avios to purchase award flights for the partner airlines listed below.",
+        "type": "primary",
+        "url": "https://www.finnair.com/en/finnair-plus/collect-and-use-avios/use-avios-on-award-flights-with-partners"
+      },
+      {
+        "accessed": "2026-12-08",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "LATAM Airlines",
+        "type": "primary",
+        "url": "https://www.finnair.com/en/finnair-plus/collect-and-use-avios/use-avios-on-award-flights-with-partners"
       }
     ],
     "state": {
       "bookable": {
         "default": "alliance",
         "exclude": null,
-        "include": null
+        "include": {
+          "la": {
+            "note": null
+          }
+        }
       },
       "links": {
         "official": null

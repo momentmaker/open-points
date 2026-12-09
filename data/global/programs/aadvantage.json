@@ -12,13 +12,31 @@
         "quote": "American Airlines AAdvantage®** 3:1",
         "type": "primary",
         "url": "https://www.marriott.com/loyalty/redeem/travel/points-to-miles.mi"
+      },
+      {
+        "accessed": "2026-12-08",
+        "archive_url": null,
+        "kind": "blog",
+        "quote": null,
+        "type": "secondary",
+        "url": "https://awardwallet.com/airlines/american-aadvantage/american-airlines-partners/"
       }
     ],
     "state": {
       "bookable": {
         "default": "alliance",
         "exclude": null,
-        "include": null
+        "include": {
+          "cz": {
+            "note": null
+          },
+          "ei": {
+            "note": null
+          },
+          "ey": {
+            "note": null
+          }
+        }
       },
       "links": {
         "official": null

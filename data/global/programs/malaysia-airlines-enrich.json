@@ -12,13 +12,34 @@
         "quote": null,
         "type": "secondary",
         "url": "https://upgradedpoints.com/travel/hotels/hilton-honors-transfer-partners/"
+      },
+      {
+        "accessed": "2026-12-08",
+        "archive_url": null,
+        "kind": "blog",
+        "quote": null,
+        "type": "secondary",
+        "url": "https://www.australianfrequentflyer.com.au/overview-malaysia-airlines-enrich-redemptions/"
       }
     ],
     "state": {
       "bookable": {
         "default": "alliance",
         "exclude": null,
-        "include": null
+        "include": {
+          "af": {
+            "note": null
+          },
+          "ek": {
+            "note": null
+          },
+          "ey": {
+            "note": null
+          },
+          "kl": {
+            "note": null
+          }
+        }
       },
       "links": {
         "official": null

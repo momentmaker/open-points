@@ -12,13 +12,31 @@
         "quote": "Transfer rates vary between Capital One airline partners, but most offer a 1:1 conversion ratio:",
         "type": "primary",
         "url": "https://www.capitalone.com/learn-grow/money-management/venture-miles-transfer-partnerships/"
+      },
+      {
+        "accessed": "2026-12-08",
+        "archive_url": null,
+        "kind": "blog",
+        "quote": null,
+        "type": "secondary",
+        "url": "https://www.headforpoints.com/2026/05/20/which-36-airlines-can-you-book-with-avios-points/"
       }
     ],
     "state": {
       "bookable": {
         "default": "alliance",
         "exclude": null,
-        "include": null
+        "include": {
+          "cz": {
+            "note": null
+          },
+          "ei": {
+            "note": null
+          },
+          "la": {
+            "note": null
+          }
+        }
       },
       "links": {
         "official": null
