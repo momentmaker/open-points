@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { checkIdentity, checkReferences, checkRuleCards, checkScope } from "./checks.js";
+import { checkIdentity, checkMoneyCents, checkReferences, checkRuleCards, checkScope } from "./checks.js";
 import { loadDataset } from "./dataset.js";
 import { airlineProgramState, cardState, event, issuerState, ruleState, smallWorld, timeline, tl, writeData } from "./test-fixtures.js";
 
@@ -156,4 +156,38 @@ test("a rule's families must belong to some card of its issuer, in any state", (
   assert.match(text, /us\/rules\/test-bank\/on: params\.on\.family "rubies" is not the family of any us\/issuers\/test-bank card/);
   assert.match(text, /us\/rules\/test-bank\/holding: params\.while_holding\.family "opals"/);
   assert.doesNotMatch(text, /test-bank\/ok/);
+});
+
+const offerWith = (spend: number) => ({
+  online: { tiers: [{ spend: { amount: spend, currency: "USD" }, months: 3, rewards: [] }] },
+});
+
+test("an offer spend that looks like dollars is reported with its dollar reading", () => {
+  const world = smallWorld();
+  world[CARD] = timeline("card", CARD, cardState({ offers: offerWith(7000) }));
+  assert.equal(messages(checkMoneyCents(load(world))), `${CARD}: offer spend 7000 cents ($70) looks like dollars, not cents`);
+});
+
+test("an offer spend in cents and a card with no offers pass the money check", () => {
+  const world = smallWorld();
+  world[CARD] = timeline("card", CARD, cardState({ offers: offerWith(400000) }));
+  assert.deepEqual(checkMoneyCents(load(world)), []);
+  assert.deepEqual(checkMoneyCents(load(smallWorld())), []);
+});
+
+test("an annual fee that looks like dollars is reported, but zero is fine", () => {
+  const fee = (amount: number) => ({ amount, currency: "USD", tax_included: null, first_year_waived: false, waiver_condition: null });
+  const world = smallWorld();
+  world[CARD] = timeline("card", CARD, cardState({ annual_fee: fee(95) }));
+  assert.equal(messages(checkMoneyCents(load(world))), `${CARD}: annual fee 95 cents ($0.95) looks like dollars, not cents`);
+  world[CARD] = timeline("card", CARD, cardState({ annual_fee: fee(0) }));
+  assert.deepEqual(checkMoneyCents(load(world)), []);
+});
+
+test("money in a later event's replaced values is checked too, once", () => {
+  const world = smallWorld();
+  world[CARD] = timeline("card", CARD, cardState({ offers: offerWith(400000) }), [
+    event("bump", "2024-01-01", [{ op: "set", path: "/offers/online", from: offerWith(400000).online, to: offerWith(7000).online }]),
+  ]);
+  assert.equal(messages(checkMoneyCents(load(world))), `${CARD}: offer spend 7000 cents ($70) looks like dollars, not cents`);
 });

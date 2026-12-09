@@ -185,6 +185,41 @@ export function checkDates(dataset: Dataset): Issue[] {
   return issues;
 }
 
+const MIN_PLAUSIBLE_OFFER_SPEND_CENTS = 10000;
+const MIN_PLAUSIBLE_ANNUAL_FEE_CENTS = 1000;
+
+type Offers = Record<string, { tiers?: { spend?: { amount?: unknown } }[] }>;
+
+function looksLikeDollars(amount: unknown, limit: number): amount is number {
+  return typeof amount === "number" && amount > 0 && amount < limit;
+}
+
+function dollars(cents: number): string {
+  return `$${Number.isInteger(cents / 100) ? cents / 100 : (cents / 100).toFixed(2)}`;
+}
+
+export function checkMoneyCents(dataset: Dataset): Issue[] {
+  const issues = new Map<string, Issue>();
+  for (const entity of dataset.entities.values()) {
+    if (entity.kind !== "card") continue;
+    const report = (label: string, cents: number) => {
+      const message = `${entity.id}: ${label} ${cents} cents (${dollars(cents)}) looks like dollars, not cents`;
+      issues.set(message, { file: entity.file, message });
+    };
+    for (const state of statesOf(entity)) {
+      const fee = (state.annual_fee as { amount?: unknown } | null)?.amount;
+      if (looksLikeDollars(fee, MIN_PLAUSIBLE_ANNUAL_FEE_CENTS)) report("annual fee", fee);
+      for (const offer of Object.values((state.offers ?? {}) as Offers)) {
+        for (const tier of offer.tiers ?? []) {
+          const spend = tier.spend?.amount;
+          if (looksLikeDollars(spend, MIN_PLAUSIBLE_OFFER_SPEND_CENTS)) report("offer spend", spend);
+        }
+      }
+    }
+  }
+  return [...issues.values()];
+}
+
 function reachesAirline(start: string, edges: Map<string, Set<string>>, airline: Set<string>): boolean {
   const seen = new Set([start]);
   const queue = [start];
