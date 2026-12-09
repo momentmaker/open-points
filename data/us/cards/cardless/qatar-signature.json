@@ -36,6 +36,22 @@
         "quote": "Earn up to 40,000 Avios 20,000 Avios After your first transaction 20,000 Avios After spending a total of $3,000 in the first 90 days *",
         "type": "primary",
         "url": "https://www.cardless.com/cards/qatar/compare"
+      },
+      {
+        "accessed": "2026-12-09",
+        "archive_url": null,
+        "kind": "blog",
+        "quote": null,
+        "type": "secondary",
+        "url": "https://onemileatatime.com/news/qatar-airways-cardless-credit-card/"
+      },
+      {
+        "accessed": "2026-12-09",
+        "archive_url": null,
+        "kind": "blog",
+        "quote": null,
+        "type": "secondary",
+        "url": "https://upgradedpoints.com/news/qatar-airways-new-credit-cards/"
       }
     ],
     "state": {
@@ -50,7 +66,56 @@
       "business": "none",
       "card_type": null,
       "credits": null,
-      "earn": null,
+      "earn": {
+        "dining": {
+          "auto_top_category": false,
+          "cap": null,
+          "cap_group": null,
+          "category": "dining",
+          "channel": "any",
+          "label": "At restaurants",
+          "min_transaction": null,
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 2,
+          "rotating": false,
+          "rounding": null
+        },
+        "flights": {
+          "auto_top_category": false,
+          "cap": null,
+          "cap_group": null,
+          "category": "flights",
+          "channel": "direct",
+          "label": "On Qatar Airways purchases",
+          "min_transaction": null,
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 4,
+          "rotating": false,
+          "rounding": null
+        },
+        "other": {
+          "auto_top_category": false,
+          "cap": null,
+          "cap_group": null,
+          "category": "other",
+          "channel": "any",
+          "label": "Everything else",
+          "min_transaction": null,
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 1,
+          "rotating": false,
+          "rounding": null
+        }
+      },
       "family": "qatar",
       "fx_fee_bps": 0,
       "issuer": "us/issuers/first-electronic-bank",
