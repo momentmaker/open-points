@@ -67,6 +67,69 @@
           "url": "https://cards.barclaycardus.com/banking/cards/jetblue-premier-card/"
         }
       ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 90000,
+                    "program": "global/programs/jetblue-trueblue",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 500000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 80000,
+                    "program": "global/programs/jetblue-trueblue",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 500000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": "2026-12-09",
+      "key": "2026-12-offers-public",
+      "note": "Current-state correction from the issuer page read on 2026-12-09.",
+      "sources": [
+        {
+          "accessed": "2026-12-09",
+          "archive_url": null,
+          "kind": "official-page",
+          "quote": "Earn 80,000 bonus points after spending $5,000 on purchases and paying the annual fee in full, both within the first 90 days",
+          "type": "primary",
+          "url": "https://cards.barclaycardus.com/banking/cards/jetblue-premier-card/"
+        }
+      ]
     }
   ],
   "initial": {
