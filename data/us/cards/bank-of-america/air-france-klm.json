@@ -1,0 +1,104 @@
+{
+  "$schema": "https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0/schema/v0/card.schema.json",
+  "id": "us/cards/bank-of-america/air-france-klm",
+  "events": [],
+  "initial": {
+    "effective": "2026-12-09",
+    "sources": [
+      {
+        "accessed": "2026-12-09",
+        "archive_url": null,
+        "kind": "blog",
+        "quote": null,
+        "type": "secondary",
+        "url": "https://onemileatatime.com/reviews/credit-cards/bank-of-america/air-france-klm-flying-blue-card/"
+      }
+    ],
+    "state": {
+      "annual_fee": {
+        "amount": 8900,
+        "currency": "USD",
+        "first_year_waived": false,
+        "tax_included": null,
+        "waiver_condition": null
+      },
+      "benefits": {
+        "anniversary-miles": {
+          "detail": "5,000 Flying Blue miles on the account anniversary.",
+          "kind": "other",
+          "label": "Anniversary miles"
+        }
+      },
+      "business": "none",
+      "card_type": "credit",
+      "credits": null,
+      "earn": {
+        "dining": {
+          "auto_top_category": false,
+          "cap": null,
+          "cap_group": null,
+          "category": "dining",
+          "channel": "any",
+          "label": "3 Flying Blue miles per $1 on dining",
+          "min_transaction": null,
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 3,
+          "rotating": false,
+          "rounding": null
+        },
+        "other": {
+          "auto_top_category": false,
+          "cap": null,
+          "cap_group": null,
+          "category": "other",
+          "channel": "any",
+          "label": "1.5 Flying Blue miles per $1 on all other purchases",
+          "min_transaction": null,
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 1.5,
+          "rotating": false,
+          "rounding": null
+        },
+        "skyteam": {
+          "auto_top_category": false,
+          "cap": null,
+          "cap_group": null,
+          "category": "flights",
+          "channel": "direct",
+          "label": "3 Flying Blue miles per $1 on Air France, KLM and SkyTeam member airline purchases",
+          "min_transaction": null,
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 3,
+          "rotating": false,
+          "rounding": null
+        }
+      },
+      "family": "air-france-klm",
+      "fx_fee_bps": 0,
+      "issuer": "us/issuers/bank-of-america",
+      "links": {
+        "official": "https://www.bankofamerica.com/credit-cards/products/air-france-credit-card/",
+        "terms": null
+      },
+      "name": {
+        "en": "Air France KLM Visa Signature Credit Card"
+      },
+      "network": "visa",
+      "offers": null,
+      "predecessor": null,
+      "program": "global/programs/flying-blue",
+      "requires_local_credit_history": null,
+      "segment": "personal",
+      "status": "active"
+    }
+  }
+}
