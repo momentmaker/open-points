@@ -1,0 +1,286 @@
+{
+  "$schema": "https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0/schema/v0/card.schema.json",
+  "id": "us/cards/citi/aadvantage-business",
+  "events": [
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "public": {
+              "eligibility_text": null,
+              "tiers": [
+                {
+                  "months": 6,
+                  "rewards": [
+                    {
+                      "points": 20000,
+                      "program": "global/programs/aadvantage",
+                      "type": "points"
+                    }
+                  ],
+                  "spend": {
+                    "amount": 150000,
+                    "currency": "USD"
+                  }
+                }
+              ],
+              "via": null
+            }
+          },
+          "op": "set",
+          "path": "/offers",
+          "to": {
+            "public": {
+              "eligibility_text": null,
+              "tiers": [
+                {
+                  "months": 5,
+                  "rewards": [
+                    {
+                      "points": 75000,
+                      "program": "global/programs/aadvantage",
+                      "type": "points"
+                    }
+                  ],
+                  "spend": {
+                    "amount": 500000,
+                    "currency": "USD"
+                  }
+                }
+              ],
+              "via": null
+            }
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2026-12-09",
+        "not_before": "2025-06-25"
+      },
+      "key": "2026-offer-75k",
+      "note": "Start date of the 75,000-mile offer is unknown; it replaced the 20,000-mile offer seen in the 20250625 snapshot. creditcards.aa.com and The Points Guy (page dated 2026-11-16) agree it is current.",
+      "sources": [
+        {
+          "accessed": "2026-12-09",
+          "archive_url": null,
+          "kind": "official-page",
+          "quote": "Earn 75,000 American Airlines AAdvantage® bonus miles to redeem for business travel",
+          "type": "primary",
+          "url": "https://creditcards.aa.com/credit-cards/citi-business-card-american-airlines-direct/"
+        },
+        {
+          "accessed": "2026-12-09",
+          "archive_url": null,
+          "kind": "official-page",
+          "quote": "Bonus miles earned after you or your employees spend $5,000 in purchases within the first 5 months of account opening",
+          "type": "primary",
+          "url": "https://creditcards.aa.com/credit-cards/citi-business-card-american-airlines-direct/"
+        },
+        {
+          "accessed": "2026-12-09",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://thepointsguy.com/credit-cards/aadvantage-citi-best-welcome-offers/"
+        }
+      ]
+    }
+  ],
+  "initial": {
+    "effective": "2025-06-25",
+    "sources": [
+      {
+        "accessed": "2026-12-09",
+        "archive_url": "https://web.archive.org/web/20250625090230/https://www.citi.com/credit-cards/citi-aadvantage-business-credit-card",
+        "kind": "official-page",
+        "quote": "CITI ® / AADVANTAGE BUSINESS ™ WORLD ELITE MASTERCARD ®",
+        "type": "primary",
+        "url": "https://www.citi.com/credit-cards/citi-aadvantage-business-credit-card"
+      },
+      {
+        "accessed": "2026-12-09",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "The annual fee for this credit card is $99. However, this fee is waived for the first 12 months of account opening.",
+        "type": "primary",
+        "url": "https://creditcards.aa.com/credit-cards/citi-business-card-american-airlines-direct/"
+      },
+      {
+        "accessed": "2026-12-09",
+        "archive_url": "https://web.archive.org/web/20250625090230/https://www.citi.com/credit-cards/citi-aadvantage-business-credit-card",
+        "kind": "official-page",
+        "quote": "No foreign transaction fees",
+        "type": "primary",
+        "url": "https://www.citi.com/credit-cards/citi-aadvantage-business-credit-card"
+      },
+      {
+        "accessed": "2026-12-09",
+        "archive_url": "https://web.archive.org/web/20250625090230/https://www.citi.com/credit-cards/citi-aadvantage-business-credit-card",
+        "kind": "official-page",
+        "quote": "Earn 20,000 American Airlines AAdvantage ® bonus miles after $ 1,500 in purchases within the first 6 months of account opening.",
+        "type": "primary",
+        "url": "https://www.citi.com/credit-cards/citi-aadvantage-business-credit-card"
+      },
+      {
+        "accessed": "2026-12-09",
+        "archive_url": "https://web.archive.org/web/20250625090230/https://www.citi.com/credit-cards/citi-aadvantage-business-credit-card",
+        "kind": "official-page",
+        "quote": "Earn 2 AAdvantage ® miles for every $1 spent at telecommunications merchants, cable and satellite providers, car rental merchants and at gas stations.",
+        "type": "primary",
+        "url": "https://www.citi.com/credit-cards/citi-aadvantage-business-credit-card"
+      },
+      {
+        "accessed": "2026-12-09",
+        "archive_url": "https://web.archive.org/web/20250625090230/https://www.citi.com/credit-cards/citi-aadvantage-business-credit-card",
+        "kind": "official-page",
+        "quote": "Earn 2 AAdvantage ® miles for every $1 spent on eligible American Airlines purchases.",
+        "type": "primary",
+        "url": "https://www.citi.com/credit-cards/citi-aadvantage-business-credit-card"
+      },
+      {
+        "accessed": "2026-12-09",
+        "archive_url": "https://web.archive.org/web/20250625090230/https://www.citi.com/credit-cards/citi-aadvantage-business-credit-card",
+        "kind": "official-page",
+        "quote": "Earn 1 AAdvantage ® mile for every $1 spent on all other purchases.",
+        "type": "primary",
+        "url": "https://www.citi.com/credit-cards/citi-aadvantage-business-credit-card"
+      }
+    ],
+    "state": {
+      "annual_fee": {
+        "amount": 9900,
+        "currency": "USD",
+        "first_year_waived": true,
+        "tax_included": null,
+        "waiver_condition": null
+      },
+      "benefits": null,
+      "business": null,
+      "card_type": null,
+      "credits": null,
+      "earn": {
+        "car-rentals": {
+          "auto_top_category": false,
+          "cap": null,
+          "cap_group": null,
+          "category": "car-rentals",
+          "channel": "any",
+          "label": "2 miles per $1 at car rental merchants",
+          "min_transaction": null,
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 2,
+          "rotating": false,
+          "rounding": null
+        },
+        "flights": {
+          "auto_top_category": false,
+          "cap": null,
+          "cap_group": null,
+          "category": "flights",
+          "channel": "direct",
+          "label": "2 miles per $1 on eligible American Airlines purchases",
+          "min_transaction": null,
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 2,
+          "rotating": false,
+          "rounding": null
+        },
+        "gas": {
+          "auto_top_category": false,
+          "cap": null,
+          "cap_group": null,
+          "category": "gas",
+          "channel": "any",
+          "label": "2 miles per $1 at gas stations",
+          "min_transaction": null,
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 2,
+          "rotating": false,
+          "rounding": null
+        },
+        "internet-cable-phone": {
+          "auto_top_category": false,
+          "cap": null,
+          "cap_group": null,
+          "category": "internet-cable-phone",
+          "channel": "any",
+          "label": "2 miles per $1 at telecommunications merchants, cable and satellite providers",
+          "min_transaction": null,
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 2,
+          "rotating": false,
+          "rounding": null
+        },
+        "other": {
+          "auto_top_category": false,
+          "cap": null,
+          "cap_group": null,
+          "category": "other",
+          "channel": "any",
+          "label": "1 mile per $1 on all other purchases",
+          "min_transaction": null,
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 1,
+          "rotating": false,
+          "rounding": null
+        }
+      },
+      "family": "aadvantage",
+      "fx_fee_bps": 0,
+      "issuer": "us/issuers/citi",
+      "links": {
+        "official": "https://www.citi.com/credit-cards/citi-aadvantage-business-credit-card",
+        "terms": null
+      },
+      "name": {
+        "en": "Citi / AAdvantage Business World Elite Mastercard"
+      },
+      "network": "mastercard",
+      "offers": {
+        "public": {
+          "eligibility_text": null,
+          "tiers": [
+            {
+              "months": 6,
+              "rewards": [
+                {
+                  "points": 20000,
+                  "program": "global/programs/aadvantage",
+                  "type": "points"
+                }
+              ],
+              "spend": {
+                "amount": 150000,
+                "currency": "USD"
+              }
+            }
+          ],
+          "via": null
+        }
+      },
+      "predecessor": null,
+      "program": "global/programs/aadvantage",
+      "requires_local_credit_history": null,
+      "segment": "business",
+      "status": "active"
+    }
+  }
+}
