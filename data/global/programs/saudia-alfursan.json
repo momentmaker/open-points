@@ -12,13 +12,33 @@
         "quote": "Saudia Alfursan 3:1",
         "type": "primary",
         "url": "https://www.marriott.com/loyalty/redeem/travel/points-to-miles.mi"
+      },
+      {
+        "accessed": "2026-12-08",
+        "archive_url": null,
+        "kind": "blog",
+        "quote": null,
+        "type": "secondary",
+        "url": "https://www.crazy4points.com/programs/saudia"
+      },
+      {
+        "accessed": "2026-12-08",
+        "archive_url": null,
+        "kind": "blog",
+        "quote": null,
+        "type": "secondary",
+        "url": "https://www.listmag.com/en/travel-stay/guides/gcc-airline-loyalty-programs-compared-how-to-maximise-miles-tiers-and-travel-rewards-3754"
       }
     ],
     "state": {
       "bookable": {
         "default": "alliance",
         "exclude": null,
-        "include": null
+        "include": {
+          "ey": {
+            "note": null
+          }
+        }
       },
       "links": {
         "official": null
