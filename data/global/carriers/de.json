@@ -19,7 +19,7 @@
       "name": {
         "en": "Condor"
       },
-      "program": "none"
+      "program": null
     }
   }
 }
