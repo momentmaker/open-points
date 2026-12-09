@@ -5,7 +5,7 @@ import { airport, awardChartState, chartWorld, timeline, writeData } from "../..
 import { validateWrites } from "../partners/steps.js";
 import type { AskRequest, StructuredAsk } from "./ask.js";
 import { extraction, prices } from "./fixtures.js";
-import { buildChart } from "./run.js";
+import { buildChart, type SkippedPage } from "./run.js";
 
 const askReturning = (output: unknown): StructuredAsk => ({
   ask: async <T>(req: AskRequest<T>) => req.schema.parse(output),
@@ -50,7 +50,7 @@ test("buildChart refuses a chart whose tables have no rows", async () => {
   );
 });
 
-const awardRun = (output: unknown, over: { existing?: Timeline | null; skipped?: { url: string; reason: string }[]; pages?: typeof pages; airports?: Parameters<typeof buildChart>[0]["airports"] } = {}) =>
+const awardRun = (output: unknown, over: { existing?: Timeline | null; skipped?: SkippedPage[]; pages?: typeof pages; airports?: Parameters<typeof buildChart>[0]["airports"] } = {}) =>
   buildChart({ program: "global/programs/aeroplan", programName: "Aeroplan", kind: "award-chart", pages, ask: askReturning(output), knownCarriers: new Set(), existing: null, skipped: [], today: "2026-12-08", ...over });
 
 test("replacing a fixed chart with unknown pricing is the first thing to check", async () => {
@@ -62,6 +62,11 @@ test("replacing a fixed chart with unknown pricing is the first thing to check",
 test("source pages that could not be read are listed to check", async () => {
   const { markdown } = await awardRun(extraction(), { skipped: [{ url: "https://air.example/partners.pdf", reason: "HTTP 403" }] });
   assert.match(markdown, /- https:\/\/air\.example\/partners\.pdf could not be read: HTTP 403/);
+});
+
+test("a page skipped for robots.txt is listed to check without saying it could not be read", async () => {
+  const { markdown } = await awardRun(extraction(), { skipped: [{ url: "https://air.example/chart", reason: "robots.txt disallows it", robots: true }] });
+  assert.match(markdown, /- https:\/\/air\.example\/chart skipped: robots\.txt disallows it/);
 });
 
 test("a future effective date is dated today and flagged", async () => {

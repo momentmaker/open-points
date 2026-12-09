@@ -1,10 +1,10 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { z } from "zod";
-import type { Fetcher } from "../fetch/http.js";
+import type { PageFetcher, Robots } from "../watch/live.js";
 import { pageText } from "../partners/steps.js";
 import type { StructuredAsk } from "./ask.js";
 import type { ChartPage } from "./extract.js";
-import { isPdfUrl, pdfText, type BytesFetch } from "./pdf.js";
+import { isPdfUrl, pdfText } from "./pdf.js";
 
 export interface CuratedZone {
   countries: string[];
@@ -65,9 +65,22 @@ export async function findChartSources(ask: StructuredAsk, programName: string, 
   return pages.filter((p) => p.url.startsWith("https://")).slice(0, 4);
 }
 
-export async function readSource(page: ChartPage, deps: { fetcher: Fetcher; renderer: { renderUrl(url: string): Promise<string> }; fetchBytes: BytesFetch }): Promise<string> {
+export class RobotsSkip extends Error {}
+
+async function checkRobots(robots: Robots, url: string): Promise<void> {
+  let allowed: boolean;
+  try {
+    allowed = await robots.allowed(url);
+  } catch (error) {
+    throw new RobotsSkip(`robots.txt could not be checked: ${error instanceof Error ? error.message : String(error)}`);
+  }
+  if (!allowed) throw new RobotsSkip("robots.txt disallows it");
+}
+
+export async function readSource(page: ChartPage, deps: { fetcher: PageFetcher; renderer: { renderUrl(url: string): Promise<string> }; robots: Robots }): Promise<string> {
+  await checkRobots(deps.robots, page.url);
   if (!isPdfUrl(page.url)) return pageText(page, deps.fetcher, deps.renderer);
-  const response = await deps.fetchBytes(page.url);
+  const response = await deps.fetcher.getBytes(page.url);
   if (response.status !== 200) throw new Error(`${page.url} returned HTTP ${response.status}`);
   return pdfText(response.bytes);
 }
