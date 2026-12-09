@@ -35,6 +35,66 @@
       }
     },
     {
+      "id": "us/cards/barclays/emirates-skywards-premium#2026-12-offers-public",
+      "title": "Emirates Skywards Premium World Elite Mastercard: public welcome offer: 70,000 points after $3,000 in 3 months → 50,000 points after $3,000 in 3 months (new applicants)",
+      "content_text": "Emirates Skywards Premium World Elite Mastercard: public welcome offer: 70,000 points after $3,000 in 3 months → 50,000 points after $3,000 in 3 months (new applicants)",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/barclays/emirates-skywards-premium.json",
+      "date_published": "2026-12-09T00:00:00Z",
+      "_open_points": {
+        "verified": true
+      }
+    },
+    {
+      "id": "us/cards/barclays/jetblue-plus#2026-12-offers-public",
+      "title": "JetBlue Plus Card: public welcome offer: 70,000 points after $1,000 in 3 months → 60,000 points after $1,000 in 3 months (new applicants)",
+      "content_text": "JetBlue Plus Card: public welcome offer: 70,000 points after $1,000 in 3 months → 60,000 points after $1,000 in 3 months (new applicants)",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/barclays/jetblue-plus.json",
+      "date_published": "2026-12-09T00:00:00Z",
+      "_open_points": {
+        "verified": true
+      }
+    },
+    {
+      "id": "us/cards/barclays/jetblue-premier#2026-12-offers-public",
+      "title": "JetBlue Premier Card: public welcome offer: 90,000 points after $5,000 in 3 months → 80,000 points after $5,000 in 3 months (new applicants)",
+      "content_text": "JetBlue Premier Card: public welcome offer: 90,000 points after $5,000 in 3 months → 80,000 points after $5,000 in 3 months (new applicants)",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/barclays/jetblue-premier.json",
+      "date_published": "2026-12-09T00:00:00Z",
+      "_open_points": {
+        "verified": true
+      }
+    },
+    {
+      "id": "us/cards/barclays/miles-and-more#2026-12-offers-public",
+      "title": "Miles & More World Elite Mastercard: public welcome offer: 70,000 points after $4,000 in 3 months → 50,000 points after $3,000 in 3 months (new applicants)",
+      "content_text": "Miles & More World Elite Mastercard: public welcome offer: 70,000 points after $4,000 in 3 months → 50,000 points after $3,000 in 3 months (new applicants)",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/barclays/miles-and-more.json",
+      "date_published": "2026-12-09T00:00:00Z",
+      "_open_points": {
+        "verified": true
+      }
+    },
+    {
+      "id": "us/cards/chase/aeroplan#2026-12-offers-public",
+      "title": "Chase Air Canada Aeroplan Card: public welcome offer: 75,000 points after $4,000 in 3 months → 60,000 points after $3,000 in 3 months (new applicants)",
+      "content_text": "Chase Air Canada Aeroplan Card: public welcome offer: 75,000 points after $4,000 in 3 months → 60,000 points after $3,000 in 3 months (new applicants)",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/aeroplan.json",
+      "date_published": "2026-12-09T00:00:00Z",
+      "_open_points": {
+        "verified": true
+      }
+    },
+    {
+      "id": "us/cards/chase/ihg-premier-select#2026-12-offers-public",
+      "title": "IHG One Rewards Premier Select Credit Card: public welcome offer: 200,000 points after $5,000 in 3 months → 150,000 points after $4,000 in 3 months (new applicants)",
+      "content_text": "IHG One Rewards Premier Select Credit Card: public welcome offer: 200,000 points after $5,000 in 3 months → 150,000 points after $4,000 in 3 months (new applicants)",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/ihg-premier-select.json",
+      "date_published": "2026-12-09T00:00:00Z",
+      "_open_points": {
+        "verified": true
+      }
+    },
+    {
       "id": "us/cards/citi/aadvantage-business#2026-offer-75k",
       "title": "Citi / AAdvantage Business World Elite Mastercard: /offers changed",
       "content_text": "Citi / AAdvantage Business World Elite Mastercard: /offers changed",
@@ -605,11 +665,31 @@
       }
     },
     {
+      "id": "us/cards/barclays/frontier#2026-10-earn-flights",
+      "title": "Frontier Airlines World Mastercard: earn rate on flights: 15x → 17x (new applicants)",
+      "content_text": "Frontier Airlines World Mastercard: earn rate on flights: 15x → 17x (new applicants)",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/barclays/frontier.json",
+      "date_published": "2026-10-27T00:00:00Z",
+      "_open_points": {
+        "verified": true
+      }
+    },
+    {
       "id": "us/cards/chase/united-gateway#2026-10-earn-flights",
       "title": "United Gateway℠ Card: earn rate on flights: 5x → 2x (new applicants)",
       "content_text": "United Gateway℠ Card: earn rate on flights: 5x → 2x (new applicants)",
       "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/united-gateway.json",
       "date_published": "2026-10-22T00:00:00Z",
+      "_open_points": {
+        "verified": true
+      }
+    },
+    {
+      "id": "us/cards/barclays/jetblue-plus#2026-10-offers-public",
+      "title": "JetBlue Plus Card: public welcome offer: 60,000 points after $1,000 in 3 months → 70,000 points after $1,000 in 3 months (new applicants)",
+      "content_text": "JetBlue Plus Card: public welcome offer: 60,000 points after $1,000 in 3 months → 70,000 points after $1,000 in 3 months (new applicants)",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/barclays/jetblue-plus.json",
+      "date_published": "2026-10-20T00:00:00Z",
       "_open_points": {
         "verified": true
       }
@@ -645,11 +725,31 @@
       }
     },
     {
+      "id": "us/cards/barclays/miles-and-more#2026-10-offers-public",
+      "title": "Miles & More World Elite Mastercard: public welcome offer: 60,000 points after $3,000 in 3 months → 70,000 points after $4,000 in 3 months (new applicants)",
+      "content_text": "Miles & More World Elite Mastercard: public welcome offer: 60,000 points after $3,000 in 3 months → 70,000 points after $4,000 in 3 months (new applicants)",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/barclays/miles-and-more.json",
+      "date_published": "2026-10-19T00:00:00Z",
+      "_open_points": {
+        "verified": true
+      }
+    },
+    {
       "id": "us/cards/chase/united-club-business#2026-10-offers-public",
       "title": "United Club℠ Business Card: public welcome offer: 100,000 points after $5,000 in 3 months → 90,000 points after $5,000 in 3 months (new applicants)",
       "content_text": "United Club℠ Business Card: public welcome offer: 100,000 points after $5,000 in 3 months → 90,000 points after $5,000 in 3 months (new applicants)",
       "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/united-club-business.json",
       "date_published": "2026-10-19T00:00:00Z",
+      "_open_points": {
+        "verified": true
+      }
+    },
+    {
+      "id": "us/cards/chase/sapphire-reserve-business#2026-10-earn-advertising",
+      "title": "Chase Sapphire Reserve for Business: earn rate on advertising terms changed (new applicants)",
+      "content_text": "Chase Sapphire Reserve for Business: earn rate on advertising terms changed (new applicants)",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/sapphire-reserve-business.json",
+      "date_published": "2026-10-13T00:00:00Z",
       "_open_points": {
         "verified": true
       }
@@ -670,6 +770,76 @@
       "content_text": "United℠ Business Card: public welcome offer: 100,000 points after $5,000 in 3 months → 90,000 points after $5,000 in 3 months (new applicants)",
       "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/united-business.json",
       "date_published": "2026-10-13T00:00:00Z",
+      "_open_points": {
+        "verified": true
+      }
+    },
+    {
+      "id": "us/cards/chase/aeroplan#2026-10-annual-fee",
+      "title": "Chase Air Canada Aeroplan Card: annual fee: $95 → $195 (new applicants)",
+      "content_text": "Chase Air Canada Aeroplan Card: annual fee: $95 → $195 (new applicants)",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/aeroplan.json",
+      "date_published": "2026-10-11T00:00:00Z",
+      "_open_points": {
+        "verified": true
+      }
+    },
+    {
+      "id": "us/cards/chase/aeroplan#2026-10-earn-dining",
+      "title": "Chase Air Canada Aeroplan Card: earn rate on dining: 3x → 2x (new applicants)",
+      "content_text": "Chase Air Canada Aeroplan Card: earn rate on dining: 3x → 2x (new applicants)",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/aeroplan.json",
+      "date_published": "2026-10-11T00:00:00Z",
+      "_open_points": {
+        "verified": true
+      }
+    },
+    {
+      "id": "us/cards/chase/aeroplan#2026-10-earn-flights",
+      "title": "Chase Air Canada Aeroplan Card: earn rate on flights terms changed (new applicants)",
+      "content_text": "Chase Air Canada Aeroplan Card: earn rate on flights terms changed (new applicants)",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/aeroplan.json",
+      "date_published": "2026-10-11T00:00:00Z",
+      "_open_points": {
+        "verified": true
+      }
+    },
+    {
+      "id": "us/cards/chase/aeroplan#2026-10-earn-gas",
+      "title": "Chase Air Canada Aeroplan Card: earn rate on gas: new, 2x (new applicants)",
+      "content_text": "Chase Air Canada Aeroplan Card: earn rate on gas: new, 2x (new applicants)",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/aeroplan.json",
+      "date_published": "2026-10-11T00:00:00Z",
+      "_open_points": {
+        "verified": true
+      }
+    },
+    {
+      "id": "us/cards/chase/aeroplan#2026-10-earn-groceries",
+      "title": "Chase Air Canada Aeroplan Card: earn rate on groceries: 3x → 2x (new applicants)",
+      "content_text": "Chase Air Canada Aeroplan Card: earn rate on groceries: 3x → 2x (new applicants)",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/aeroplan.json",
+      "date_published": "2026-10-11T00:00:00Z",
+      "_open_points": {
+        "verified": true
+      }
+    },
+    {
+      "id": "us/cards/chase/aeroplan#2026-10-earn-travel",
+      "title": "Chase Air Canada Aeroplan Card: earn rate on travel: new, 3x (new applicants)",
+      "content_text": "Chase Air Canada Aeroplan Card: earn rate on travel: new, 3x (new applicants)",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/aeroplan.json",
+      "date_published": "2026-10-11T00:00:00Z",
+      "_open_points": {
+        "verified": true
+      }
+    },
+    {
+      "id": "us/cards/chase/aeroplan#2026-10-offers-public",
+      "title": "Chase Air Canada Aeroplan Card: public welcome offer: 60,000 points after $3,000 in 3 months → 75,000 points after $4,000 in 3 months (new applicants)",
+      "content_text": "Chase Air Canada Aeroplan Card: public welcome offer: 60,000 points after $3,000 in 3 months → 75,000 points after $4,000 in 3 months (new applicants)",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/aeroplan.json",
+      "date_published": "2026-10-11T00:00:00Z",
       "_open_points": {
         "verified": true
       }
@@ -945,6 +1115,16 @@
       }
     },
     {
+      "id": "us/cards/barclays/jetblue-premier#2026-09-offers-public",
+      "title": "JetBlue Premier Card: public welcome offer: 70,000 points after $5,000 in 3 months → 90,000 points after $5,000 in 3 months (new applicants)",
+      "content_text": "JetBlue Premier Card: public welcome offer: 70,000 points after $5,000 in 3 months → 90,000 points after $5,000 in 3 months (new applicants)",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/barclays/jetblue-premier.json",
+      "date_published": "2026-09-08T00:00:00Z",
+      "_open_points": {
+        "verified": true
+      }
+    },
+    {
       "id": "us/cards/chase/aer-lingus#2026-09-offers-public",
       "title": "Aer Lingus Visa Signature® Credit Card: public welcome offer: 75,000 points after $5,000 in 3 months → 90,000 points after $5,000 in 3 months (new applicants)",
       "content_text": "Aer Lingus Visa Signature® Credit Card: public welcome offer: 75,000 points after $5,000 in 3 months → 90,000 points after $5,000 in 3 months (new applicants) (unverified: secondary sources only)",
@@ -1035,6 +1215,26 @@
       }
     },
     {
+      "id": "us/cards/barclays/emirates-skywards-premium#2026-08-offers-public",
+      "title": "Emirates Skywards Premium World Elite Mastercard: public welcome offer: 50,000 points after $3,000 in 3 months → 70,000 points after $3,000 in 3 months (new applicants)",
+      "content_text": "Emirates Skywards Premium World Elite Mastercard: public welcome offer: 50,000 points after $3,000 in 3 months → 70,000 points after $3,000 in 3 months (new applicants)",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/barclays/emirates-skywards-premium.json",
+      "date_published": "2026-08-18T00:00:00Z",
+      "_open_points": {
+        "verified": true
+      }
+    },
+    {
+      "id": "us/cards/barclays/jetblue-business#2026-08-offers-public",
+      "title": "JetBlue Business Card: public welcome offer: 50,000 points after $2,000 in 3 months → 50,000 points after $4,000 in 3 months (new applicants)",
+      "content_text": "JetBlue Business Card: public welcome offer: 50,000 points after $2,000 in 3 months → 50,000 points after $4,000 in 3 months (new applicants)",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/barclays/jetblue-business.json",
+      "date_published": "2026-08-18T00:00:00Z",
+      "_open_points": {
+        "verified": true
+      }
+    },
+    {
       "id": "us/cards/amex/green#2026-07-status",
       "title": "American Express Green Card: /status changed",
       "content_text": "American Express Green Card: /status changed (unverified: secondary sources only)",
@@ -1050,6 +1250,16 @@
       "content_text": "World of Hyatt Business Credit Card: public welcome offer: 60,000 points after $5,000 in 3 months → 70,000 points after $7,000 in 3 months (new applicants)",
       "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/world-of-hyatt-business.json",
       "date_published": "2026-07-16T00:00:00Z",
+      "_open_points": {
+        "verified": true
+      }
+    },
+    {
+      "id": "us/cards/chase/sapphire-reserve-business#2026-07-offers-public",
+      "title": "Chase Sapphire Reserve for Business: public welcome offer: 150,000 points after $20,000 in 3 months → 200,000 points after $30,000 in 6 months (new applicants)",
+      "content_text": "Chase Sapphire Reserve for Business: public welcome offer: 150,000 points after $20,000 in 3 months → 200,000 points after $30,000 in 6 months (new applicants)",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/sapphire-reserve-business.json",
+      "date_published": "2026-07-13T00:00:00Z",
       "_open_points": {
         "verified": true
       }
@@ -1360,6 +1570,26 @@
       "content_text": "Delta SkyMiles® Gold American Express Card: public welcome offer: 70,000 points after $2,000 in 3 months → 50,000 points after $2,000 in 6 months (new applicants)",
       "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/delta-gold.json",
       "date_published": "2026-02-09T00:00:00Z",
+      "_open_points": {
+        "verified": true
+      }
+    },
+    {
+      "id": "us/cards/chase/aeroplan#2026-02-offers-public",
+      "title": "Chase Air Canada Aeroplan Card: public welcome offer: 75,000 points after $4,000 in 3 months → 60,000 points after $3,000 in 3 months (new applicants)",
+      "content_text": "Chase Air Canada Aeroplan Card: public welcome offer: 75,000 points after $4,000 in 3 months → 60,000 points after $3,000 in 3 months (new applicants)",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/aeroplan.json",
+      "date_published": "2026-02-08T00:00:00Z",
+      "_open_points": {
+        "verified": true
+      }
+    },
+    {
+      "id": "us/cards/chase/sapphire-reserve-business#2026-02-offers-public",
+      "title": "Chase Sapphire Reserve for Business: public welcome offer: 200,000 points after $30,000 in 6 months → 150,000 points after $20,000 in 3 months (new applicants)",
+      "content_text": "Chase Sapphire Reserve for Business: public welcome offer: 200,000 points after $30,000 in 6 months → 150,000 points after $20,000 in 3 months (new applicants)",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/sapphire-reserve-business.json",
+      "date_published": "2026-02-08T00:00:00Z",
       "_open_points": {
         "verified": true
       }
@@ -1770,236 +2000,6 @@
       "content_text": "Marriott Bonvoy Boundless® Credit Card: public welcome offer: 100,000 points after $3,000 in 3 months → 125,000 points after $3,000 in 3 months (new applicants)",
       "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/marriott-boundless.json",
       "date_published": "2025-09-25T00:00:00Z",
-      "_open_points": {
-        "verified": true
-      }
-    },
-    {
-      "id": "us/cards/amex/business-platinum#2025-09-earn-construction-hardware",
-      "title": "The Business Platinum Card from American Express: earn rate on construction-hardware: new, 2x",
-      "content_text": "The Business Platinum Card from American Express: earn rate on construction-hardware: new, 2x (unverified: secondary sources only)",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/business-platinum.json",
-      "date_published": "2025-09-18T00:00:00Z",
-      "_open_points": {
-        "verified": false
-      }
-    },
-    {
-      "id": "us/cards/amex/business-platinum#2025-09-earn-electronics",
-      "title": "The Business Platinum Card from American Express: earn rate on electronics: new, 2x",
-      "content_text": "The Business Platinum Card from American Express: earn rate on electronics: new, 2x (unverified: secondary sources only)",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/business-platinum.json",
-      "date_published": "2025-09-18T00:00:00Z",
-      "_open_points": {
-        "verified": false
-      }
-    },
-    {
-      "id": "us/cards/amex/business-platinum#2025-09-earn-large-purchases",
-      "title": "The Business Platinum Card from American Express: earn rate on large-purchases: new, 2x",
-      "content_text": "The Business Platinum Card from American Express: earn rate on large-purchases: new, 2x (unverified: secondary sources only)",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/business-platinum.json",
-      "date_published": "2025-09-18T00:00:00Z",
-      "_open_points": {
-        "verified": false
-      }
-    },
-    {
-      "id": "us/cards/amex/business-platinum#2025-09-earn-shipping",
-      "title": "The Business Platinum Card from American Express: earn rate on shipping: new, 2x",
-      "content_text": "The Business Platinum Card from American Express: earn rate on shipping: new, 2x (unverified: secondary sources only)",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/business-platinum.json",
-      "date_published": "2025-09-18T00:00:00Z",
-      "_open_points": {
-        "verified": false
-      }
-    },
-    {
-      "id": "us/cards/amex/business-platinum#2025-09-earn-software-cloud",
-      "title": "The Business Platinum Card from American Express: earn rate on software-cloud: new, 2x",
-      "content_text": "The Business Platinum Card from American Express: earn rate on software-cloud: new, 2x (unverified: secondary sources only)",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/business-platinum.json",
-      "date_published": "2025-09-18T00:00:00Z",
-      "_open_points": {
-        "verified": false
-      }
-    },
-    {
-      "id": "us/cards/amex/platinum#2025-11-annual-fee",
-      "title": "The Platinum Card from American Express: annual fee: $695 → $895 (new applicants)",
-      "content_text": "The Platinum Card from American Express: annual fee: $695 → $895 (new applicants)",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/platinum.json",
-      "date_published": "2025-09-18T00:00:00Z",
-      "_open_points": {
-        "verified": true
-      }
-    },
-    {
-      "id": "us/cards/chase/ink-business-unlimited#2025-09-offers-public",
-      "title": "Ink Business Unlimited: public welcome offer: 75,000 points after $6,000 in 3 months → 90,000 points after $6,000 in 3 months (new applicants)",
-      "content_text": "Ink Business Unlimited: public welcome offer: 75,000 points after $6,000 in 3 months → 90,000 points after $6,000 in 3 months (new applicants) (unverified: secondary sources only)",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/ink-business-unlimited.json",
-      "date_published": "2025-09-15T00:00:00Z",
-      "_open_points": {
-        "verified": false
-      }
-    },
-    {
-      "id": "us/cards/amex/platinum#2025-09-offers-public",
-      "title": "The Platinum Card from American Express: public welcome offer: 125,000 points after $8,000 in 6 months → 175,000 points after $8,000 in 6 months (new applicants)",
-      "content_text": "The Platinum Card from American Express: public welcome offer: 125,000 points after $8,000 in 6 months → 175,000 points after $8,000 in 6 months (new applicants)",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/platinum.json",
-      "date_published": "2025-09-05T00:00:00Z",
-      "_open_points": {
-        "verified": true
-      }
-    },
-    {
-      "id": "us/cards/chase/british-airways#2025-09-offers-public",
-      "title": "British Airways Visa Signature® Credit Card: public welcome offer: 75,000 points after $5,000 in 3 months → 100,000 points after $7,500 in 6 months (new applicants)",
-      "content_text": "British Airways Visa Signature® Credit Card: public welcome offer: 75,000 points after $5,000 in 3 months → 100,000 points after $7,500 in 6 months (new applicants) (unverified: secondary sources only)",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/british-airways.json",
-      "date_published": "2025-09-01T00:00:00Z",
-      "_open_points": {
-        "verified": false
-      }
-    },
-    {
-      "id": "us/cards/chase/southwest-performance-business#2025-09-offers-public",
-      "title": "Southwest Rapid Rewards® Performance Business Credit Card: public welcome offer: 80,000 points after $5,000 in 3 months → 120,000 points after $10,000 in 3 months (new applicants)",
-      "content_text": "Southwest Rapid Rewards® Performance Business Credit Card: public welcome offer: 80,000 points after $5,000 in 3 months → 120,000 points after $10,000 in 3 months (new applicants) (unverified: secondary sources only)",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/southwest-performance-business.json",
-      "date_published": "2025-09-01T00:00:00Z",
-      "_open_points": {
-        "verified": false
-      }
-    },
-    {
-      "id": "us/cards/chase/world-of-hyatt#2025-08-offers-public",
-      "title": "World of Hyatt Credit Card: public welcome offer: 25,000 points after $12,000 in 6 months → 30,000 points after $3,000 in 3 months (new applicants)",
-      "content_text": "World of Hyatt Credit Card: public welcome offer: 25,000 points after $12,000 in 6 months → 30,000 points after $3,000 in 3 months (new applicants) (unverified: secondary sources only)",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/world-of-hyatt.json",
-      "date_published": "2025-08-30T00:00:00Z",
-      "_open_points": {
-        "verified": false
-      }
-    },
-    {
-      "id": "us/cards/chase/southwest-performance-business#2025-08-earn-advertising",
-      "title": "Southwest Rapid Rewards® Performance Business Credit Card: earn rate on advertising: removed (was 2x) (new applicants)",
-      "content_text": "Southwest Rapid Rewards® Performance Business Credit Card: earn rate on advertising: removed (was 2x) (new applicants)",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/southwest-performance-business.json",
-      "date_published": "2025-08-15T00:00:00Z",
-      "_open_points": {
-        "verified": true
-      }
-    },
-    {
-      "id": "us/cards/chase/southwest-performance-business#2025-08-earn-car-rentals",
-      "title": "Southwest Rapid Rewards® Performance Business Credit Card: earn rate on car-rentals: removed (was 3x) (new applicants)",
-      "content_text": "Southwest Rapid Rewards® Performance Business Credit Card: earn rate on car-rentals: removed (was 3x) (new applicants)",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/southwest-performance-business.json",
-      "date_published": "2025-08-15T00:00:00Z",
-      "_open_points": {
-        "verified": true
-      }
-    },
-    {
-      "id": "us/cards/chase/southwest-performance-business#2025-08-earn-internet-cable-phone",
-      "title": "Southwest Rapid Rewards® Performance Business Credit Card: earn rate on internet-cable-phone: removed (was 2x) (new applicants)",
-      "content_text": "Southwest Rapid Rewards® Performance Business Credit Card: earn rate on internet-cable-phone: removed (was 2x) (new applicants)",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/southwest-performance-business.json",
-      "date_published": "2025-08-15T00:00:00Z",
-      "_open_points": {
-        "verified": true
-      }
-    },
-    {
-      "id": "us/cards/chase/southwest-premier-business#2025-08-earn-car-rentals",
-      "title": "Southwest Rapid Rewards® Premier Business Credit Card: earn rate on car-rentals: removed (was 2x) (new applicants)",
-      "content_text": "Southwest Rapid Rewards® Premier Business Credit Card: earn rate on car-rentals: removed (was 2x) (new applicants)",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/southwest-premier-business.json",
-      "date_published": "2025-08-15T00:00:00Z",
-      "_open_points": {
-        "verified": true
-      }
-    },
-    {
-      "id": "us/cards/chase/southwest-premier-business#2025-08-earn-hotels",
-      "title": "Southwest Rapid Rewards® Premier Business Credit Card: earn rate on hotels: removed (was 2x) (new applicants)",
-      "content_text": "Southwest Rapid Rewards® Premier Business Credit Card: earn rate on hotels: removed (was 2x) (new applicants)",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/southwest-premier-business.json",
-      "date_published": "2025-08-15T00:00:00Z",
-      "_open_points": {
-        "verified": true
-      }
-    },
-    {
-      "id": "us/cards/chase/southwest-premier-business#2025-08-earn-transit",
-      "title": "Southwest Rapid Rewards® Premier Business Credit Card: earn rate on transit: removed (was 2x) (new applicants)",
-      "content_text": "Southwest Rapid Rewards® Premier Business Credit Card: earn rate on transit: removed (was 2x) (new applicants)",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/southwest-premier-business.json",
-      "date_published": "2025-08-15T00:00:00Z",
-      "_open_points": {
-        "verified": true
-      }
-    },
-    {
-      "id": "us/cards/chase/southwest-priority#2025-08-earn-car-rentals",
-      "title": "Southwest Rapid Rewards® Priority Credit Card: earn rate on car-rentals: removed (was 2x) (new applicants)",
-      "content_text": "Southwest Rapid Rewards® Priority Credit Card: earn rate on car-rentals: removed (was 2x) (new applicants)",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/southwest-priority.json",
-      "date_published": "2025-08-12T00:00:00Z",
-      "_open_points": {
-        "verified": true
-      }
-    },
-    {
-      "id": "us/cards/chase/southwest-priority#2025-08-earn-hotels",
-      "title": "Southwest Rapid Rewards® Priority Credit Card: earn rate on hotels: removed (was 2x) (new applicants)",
-      "content_text": "Southwest Rapid Rewards® Priority Credit Card: earn rate on hotels: removed (was 2x) (new applicants)",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/southwest-priority.json",
-      "date_published": "2025-08-12T00:00:00Z",
-      "_open_points": {
-        "verified": true
-      }
-    },
-    {
-      "id": "us/cards/chase/southwest-priority#2025-08-earn-internet-cable-phone",
-      "title": "Southwest Rapid Rewards® Priority Credit Card: earn rate on internet-cable-phone: removed (was 2x) (new applicants)",
-      "content_text": "Southwest Rapid Rewards® Priority Credit Card: earn rate on internet-cable-phone: removed (was 2x) (new applicants)",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/southwest-priority.json",
-      "date_published": "2025-08-12T00:00:00Z",
-      "_open_points": {
-        "verified": true
-      }
-    },
-    {
-      "id": "us/cards/chase/southwest-priority#2025-08-earn-streaming",
-      "title": "Southwest Rapid Rewards® Priority Credit Card: earn rate on streaming: removed (was 2x) (new applicants)",
-      "content_text": "Southwest Rapid Rewards® Priority Credit Card: earn rate on streaming: removed (was 2x) (new applicants)",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/southwest-priority.json",
-      "date_published": "2025-08-12T00:00:00Z",
-      "_open_points": {
-        "verified": true
-      }
-    },
-    {
-      "id": "us/cards/chase/southwest-priority#2025-08-earn-transit",
-      "title": "Southwest Rapid Rewards® Priority Credit Card: earn rate on transit: removed (was 2x) (new applicants)",
-      "content_text": "Southwest Rapid Rewards® Priority Credit Card: earn rate on transit: removed (was 2x) (new applicants)",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/southwest-priority.json",
-      "date_published": "2025-08-12T00:00:00Z",
-      "_open_points": {
-        "verified": true
-      }
-    },
-    {
-      "id": "us/cards/chase/southwest-plus#2025-07-earn-car-rentals",
-      "title": "Southwest Rapid Rewards® Plus Credit Card: earn rate on car-rentals: removed (was 2x) (new applicants)",
-      "content_text": "Southwest Rapid Rewards® Plus Credit Card: earn rate on car-rentals: removed (was 2x) (new applicants)",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/southwest-plus.json",
-      "date_published": "2025-07-29T00:00:00Z",
       "_open_points": {
         "verified": true
       }
