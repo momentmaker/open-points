@@ -1,0 +1,191 @@
+{
+  "$schema": "https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0/schema/v0/card.schema.json",
+  "id": "us/cards/cardless/latam-world-elite",
+  "events": [],
+  "initial": {
+    "effective": "2022-06-27",
+    "sources": [
+      {
+        "accessed": "2026-12-09",
+        "archive_url": "https://web.archive.org/web/20220627054559/https://www.cardless.com/cards/latam/world-elite",
+        "kind": "official-page",
+        "quote": "LATAM Airlines World Elite Mastercard",
+        "type": "primary",
+        "url": "https://www.cardless.com/cards/latam/world-elite"
+      },
+      {
+        "accessed": "2026-12-09",
+        "archive_url": "https://web.archive.org/web/20220627054559/https://www.cardless.com/cards/latam/world-elite",
+        "kind": "official-page",
+        "quote": "$99 annual fee",
+        "type": "primary",
+        "url": "https://www.cardless.com/cards/latam/world-elite"
+      },
+      {
+        "accessed": "2026-12-09",
+        "archive_url": "https://web.archive.org/web/20220627054559/https://www.cardless.com/cards/latam/world-elite",
+        "kind": "official-page",
+        "quote": "No foreign transaction fees",
+        "type": "primary",
+        "url": "https://www.cardless.com/cards/latam/world-elite"
+      },
+      {
+        "accessed": "2026-12-09",
+        "archive_url": "https://web.archive.org/web/20220627054559/https://www.cardless.com/cards/latam/world-elite",
+        "kind": "official-page",
+        "quote": "Earn 40,000 LATAM Pass Miles Enough for select premium-cabin travel, after spending $2,500 in the first three months",
+        "type": "primary",
+        "url": "https://www.cardless.com/cards/latam/world-elite"
+      },
+      {
+        "accessed": "2026-12-09",
+        "archive_url": "https://web.archive.org/web/20220627054559/https://www.cardless.com/cards/latam/world-elite",
+        "kind": "official-page",
+        "quote": "3x Restaurants",
+        "type": "primary",
+        "url": "https://www.cardless.com/cards/latam/world-elite"
+      },
+      {
+        "accessed": "2026-12-09",
+        "archive_url": "https://web.archive.org/web/20220627054559/https://www.cardless.com/cards/latam/world-elite",
+        "kind": "official-page",
+        "quote": "4x LATAM Airlines purchases",
+        "type": "primary",
+        "url": "https://www.cardless.com/cards/latam/world-elite"
+      },
+      {
+        "accessed": "2026-12-09",
+        "archive_url": "https://web.archive.org/web/20220627054559/https://www.cardless.com/cards/latam/world-elite",
+        "kind": "official-page",
+        "quote": "1x Everything else",
+        "type": "primary",
+        "url": "https://www.cardless.com/cards/latam/world-elite"
+      },
+      {
+        "accessed": "2026-12-09",
+        "archive_url": "https://web.archive.org/web/20220627054559/https://www.cardless.com/cards/latam/world-elite",
+        "kind": "official-page",
+        "quote": "3x Rideshare, taxis, and public transit",
+        "type": "primary",
+        "url": "https://www.cardless.com/cards/latam/world-elite"
+      }
+    ],
+    "state": {
+      "annual_fee": {
+        "amount": 9900,
+        "currency": "USD",
+        "first_year_waived": false,
+        "tax_included": null,
+        "waiver_condition": null
+      },
+      "benefits": null,
+      "business": "none",
+      "card_type": null,
+      "credits": null,
+      "earn": {
+        "dining": {
+          "auto_top_category": false,
+          "cap": null,
+          "cap_group": null,
+          "category": "dining",
+          "channel": "any",
+          "label": "Restaurants",
+          "min_transaction": null,
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 3,
+          "rotating": false,
+          "rounding": null
+        },
+        "flights": {
+          "auto_top_category": false,
+          "cap": null,
+          "cap_group": null,
+          "category": "flights",
+          "channel": "direct",
+          "label": "LATAM Airlines purchases",
+          "min_transaction": null,
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 4,
+          "rotating": false,
+          "rounding": null
+        },
+        "other": {
+          "auto_top_category": false,
+          "cap": null,
+          "cap_group": null,
+          "category": "other",
+          "channel": "any",
+          "label": "Everything else",
+          "min_transaction": null,
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 1,
+          "rotating": false,
+          "rounding": null
+        },
+        "transit": {
+          "auto_top_category": false,
+          "cap": null,
+          "cap_group": null,
+          "category": "transit",
+          "channel": "any",
+          "label": "Rideshare, taxis, and public transit",
+          "min_transaction": null,
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 3,
+          "rotating": false,
+          "rounding": null
+        }
+      },
+      "family": "latam",
+      "fx_fee_bps": 0,
+      "issuer": "us/issuers/first-electronic-bank",
+      "links": {
+        "official": "https://www.cardless.com/cards/latam/world-elite",
+        "terms": null
+      },
+      "name": {
+        "en": "LATAM Airlines World Elite Mastercard"
+      },
+      "network": "mastercard",
+      "offers": {
+        "public": {
+          "eligibility_text": null,
+          "tiers": [
+            {
+              "months": 3,
+              "rewards": [
+                {
+                  "points": 40000,
+                  "program": "global/programs/latam-pass",
+                  "type": "points"
+                }
+              ],
+              "spend": {
+                "amount": 250000,
+                "currency": "USD"
+              }
+            }
+          ],
+          "via": null
+        }
+      },
+      "predecessor": null,
+      "program": "global/programs/latam-pass",
+      "requires_local_credit_history": null,
+      "segment": "personal",
+      "status": "active"
+    }
+  }
+}
