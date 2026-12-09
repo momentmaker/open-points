@@ -250,6 +250,25 @@ export async function checkPage(target: WatchTarget, deps: PageDeps): Promise<Pa
   }
 }
 
+export async function dropUnwatched(targets: WatchTarget[], deps: Pick<PageDeps, "status" | "forge" | "log">): Promise<string[]> {
+  const watched = new Set(targets.map((t) => t.url));
+  const dropped: string[] = [];
+  for (const url of Object.keys(deps.status.pages).filter((u) => !watched.has(u))) {
+    if (deps.status.pages[url].failing) {
+      try {
+        await closeIssueTitled(deps.forge, failureTitle(url), "The data no longer links this page, so the watcher stopped checking it.");
+      } catch (error) {
+        deps.log(`${url}: no longer watched, but its failure issue could not be closed: ${(error as Error).message}`);
+        continue;
+      }
+    }
+    delete deps.status.pages[url];
+    dropped.push(url);
+    deps.log(`${"dropped".padEnd(14)} ${url} (no longer watched)`);
+  }
+  return dropped;
+}
+
 export async function runPages(targets: WatchTarget[], deps: PageDeps, config: WatchConfig, budgetSpent: () => number): Promise<Map<string, PageOutcome>> {
   const outcomes = new Map<string, PageOutcome>();
   for (const target of targets) {

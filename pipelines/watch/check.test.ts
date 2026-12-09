@@ -6,8 +6,8 @@ import { formatJson } from "../../src/canonical.js";
 import { minimalPdf } from "../charts/fixtures.js";
 import { blobKey } from "./blob.js";
 import type { WatchTarget } from "./targets.js";
-import { checkPage, runPages } from "./check.js";
-import { CARD, deps, earnRate, extraction, OLD_PAGE, NEW_PAGE, PROGRAM, RULES, seen, TIMELINE_WITH_EARN } from "./fixtures.js";
+import { checkPage, dropUnwatched, runPages } from "./check.js";
+import { CARD, CARD2, deps, earnRate, extraction, OLD_PAGE, NEW_PAGE, PROGRAM, RULES, seen, TIMELINE_WITH_EARN } from "./fixtures.js";
 import { LivePageReader, type LiveRead } from "./live.js";
 import { hashText, normalizePage } from "./normalize.js";
 import { ScriptedTriage } from "./triage.js";
@@ -126,6 +126,32 @@ test("three successful checks in a row close the failure issue", async () => {
   assert.equal(d.forge.issues[0].open, true);
   await checkPage(CARD, { ...ok, today: "2026-12-28" });
   assert.equal(d.forge.issues[0].open, false);
+});
+
+test("pages the data no longer links are dropped from the status", async () => {
+  const d = deps();
+  await seen(d, OLD_PAGE);
+  d.status.pages["https://www.capitalone.com/small-business/credit-cards/spark-miles/"] = { hash: null, checked: null, changed: null, saved: "2026-12-02", failing: false, okStreak: 0 };
+  assert.deepEqual(await dropUnwatched([CARD], d), ["https://www.capitalone.com/small-business/credit-cards/spark-miles/"]);
+  assert.deepEqual(Object.keys(d.status.pages), [CARD.url]);
+});
+
+test("a dropped page's open failure issue is closed", async () => {
+  const d = deps({ page: { ok: false, reason: "blank page" } });
+  await checkPage(CARD2, d);
+  await dropUnwatched([CARD], d);
+  assert.equal(d.forge.issues[0].open, false);
+  assert.match(d.forge.issues[0].comments.at(-1) ?? "", /no longer links/);
+});
+
+test("a dropped page whose failure issue can't be closed stays, to be closed next run", async () => {
+  const d = deps({ page: { ok: false, reason: "blank page" } });
+  await checkPage(CARD2, d);
+  d.forge.closeIssue = async () => {
+    throw new Error("gh: HTTP 502");
+  };
+  assert.deepEqual(await dropUnwatched([CARD], d), []);
+  assert.ok(d.status.pages[CARD2.url]);
 });
 
 test("a GitHub error while closing the failure issue doesn't fail the check", async () => {
