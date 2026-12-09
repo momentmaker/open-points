@@ -36,12 +36,46 @@
         "quote": null,
         "type": "secondary",
         "url": "https://awardwallet.com/news/airlines/emirates-qantas-partner-award-chart-changes/"
+      },
+      {
+        "accessed": "2026-12-08",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": null,
+        "type": "secondary",
+        "url": "https://www.emirates.com/english/help/faq-topics/emirates-skywards/"
+      },
+      {
+        "accessed": "2026-12-08",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": null,
+        "type": "secondary",
+        "url": "https://www.emirates.com/us/english/skywards/miles-calculator/"
+      },
+      {
+        "accessed": "2026-12-08",
+        "archive_url": null,
+        "kind": "blog",
+        "quote": null,
+        "type": "secondary",
+        "url": "https://upgradedpoints.com/travel/airlines/how-to-redeem-emirates-skywards-miles/"
+      },
+      {
+        "accessed": "2026-12-08",
+        "archive_url": null,
+        "kind": "blog",
+        "quote": null,
+        "type": "secondary",
+        "url": "https://milesbeyondborders.com/best-ways-to-spend-emirates-skywards-miles/"
       }
     ],
     "state": {
       "distance_basis": "trip",
       "dynamic": null,
-      "dynamic_carriers": [],
+      "dynamic_carriers": [
+        "global/carriers/ek"
+      ],
       "notes": {
         "mixed_cabin": null,
         "open_jaw": null,
