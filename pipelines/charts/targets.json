@@ -1619,7 +1619,319 @@
         "kind": "blog",
         "render": false
       }
-    ]
+    ],
+    "zones": {
+      "star-south-east-asia-1": {
+        "countries": [
+          "BN",
+          "ID",
+          "MY",
+          "SG"
+        ],
+        "regions": [],
+        "regions_exclude": [],
+        "airports_include": [],
+        "airports_exclude": [],
+        "source": "https://www.singaporeair.com/content/dam/sia/web-assets/pdfs/ppsclub-krisflyer/krisflyer/progupdates/awardcharts/StarAllianceRound-TripAwardChartupdated1Nov25.pdf"
+      },
+      "star-south-east-asia-2": {
+        "countries": [
+          "KH",
+          "LA",
+          "MM",
+          "PH",
+          "TH",
+          "VN"
+        ],
+        "regions": [],
+        "regions_exclude": [],
+        "airports_include": [],
+        "airports_exclude": [],
+        "source": "https://www.singaporeair.com/content/dam/sia/web-assets/pdfs/ppsclub-krisflyer/krisflyer/progupdates/awardcharts/StarAllianceRound-TripAwardChartupdated1Nov25.pdf"
+      },
+      "star-north-asia-1": {
+        "countries": [
+          "HK",
+          "MO",
+          "TW"
+        ],
+        "regions": [],
+        "regions_exclude": [],
+        "airports_include": [],
+        "airports_exclude": [],
+        "source": "https://www.singaporeair.com/content/dam/sia/web-assets/pdfs/ppsclub-krisflyer/krisflyer/progupdates/awardcharts/StarAllianceRound-TripAwardChartupdated1Nov25.pdf"
+      },
+      "star-central-south-asia": {
+        "countries": [
+          "AF",
+          "BD",
+          "IN",
+          "KG",
+          "KZ",
+          "LK",
+          "MV",
+          "NP",
+          "PK",
+          "TJ",
+          "TM",
+          "UZ"
+        ],
+        "regions": [],
+        "regions_exclude": [],
+        "airports_include": [],
+        "airports_exclude": [],
+        "source": "https://www.singaporeair.com/content/dam/sia/web-assets/pdfs/ppsclub-krisflyer/krisflyer/progupdates/awardcharts/StarAllianceRound-TripAwardChartupdated1Nov25.pdf"
+      },
+      "star-north-asia-2": {
+        "countries": [
+          "CN",
+          "FM",
+          "GU",
+          "JP",
+          "KR",
+          "PW"
+        ],
+        "regions": [
+          "RU-AMU",
+          "RU-BU",
+          "RU-CHU",
+          "RU-KAM",
+          "RU-KHA",
+          "RU-MAG",
+          "RU-PRI",
+          "RU-SA",
+          "RU-SAK",
+          "RU-YEV",
+          "RU-ZAB"
+        ],
+        "regions_exclude": [],
+        "airports_include": [],
+        "airports_exclude": [],
+        "source": "https://www.singaporeair.com/content/dam/sia/web-assets/pdfs/ppsclub-krisflyer/krisflyer/progupdates/awardcharts/StarAllianceRound-TripAwardChartupdated1Nov25.pdf",
+        "note": "Official list: China, Guam, Japan, Micronesia, Palau, Russian Far East, South Korea. Russian Far East is the Far Eastern Federal District's eleven subjects, as in the EVA chart."
+      },
+      "star-south-west-pacific": {
+        "countries": [
+          "AU",
+          "CK",
+          "FJ",
+          "NF",
+          "NU",
+          "NZ",
+          "PF",
+          "TO",
+          "VU",
+          "WS"
+        ],
+        "regions": [],
+        "regions_exclude": [],
+        "airports_include": [],
+        "airports_exclude": [],
+        "source": "https://www.singaporeair.com/content/dam/sia/web-assets/pdfs/ppsclub-krisflyer/krisflyer/progupdates/awardcharts/StarAllianceRound-TripAwardChartupdated1Nov25.pdf",
+        "note": "Tahiti is listed; French Polynesia (PF) stands for it. Samoa is WS, not American Samoa."
+      },
+      "star-middle-east-north-africa": {
+        "countries": [
+          "AE",
+          "AM",
+          "AZ",
+          "BH",
+          "CY",
+          "DZ",
+          "EG",
+          "GE",
+          "IL",
+          "IQ",
+          "IR",
+          "JO",
+          "KW",
+          "LB",
+          "LY",
+          "MA",
+          "OM",
+          "QA",
+          "SA",
+          "SY",
+          "TN",
+          "TR",
+          "YE"
+        ],
+        "regions": [],
+        "regions_exclude": [],
+        "airports_include": [],
+        "airports_exclude": [],
+        "source": "https://www.singaporeair.com/content/dam/sia/web-assets/pdfs/ppsclub-krisflyer/krisflyer/progupdates/awardcharts/StarAllianceRound-TripAwardChartupdated1Nov25.pdf"
+      },
+      "star-europe": {
+        "countries": [
+          "AL",
+          "AT",
+          "BA",
+          "BE",
+          "BG",
+          "CH",
+          "CZ",
+          "DE",
+          "DK",
+          "EE",
+          "ES",
+          "FI",
+          "FR",
+          "GB",
+          "GR",
+          "HR",
+          "HU",
+          "IE",
+          "IT",
+          "LT",
+          "LU",
+          "LV",
+          "ME",
+          "MK",
+          "MT",
+          "NL",
+          "NO",
+          "PL",
+          "PT",
+          "RO",
+          "RS",
+          "RU",
+          "SE",
+          "SI",
+          "SK",
+          "UA"
+        ],
+        "regions": [],
+        "regions_exclude": [
+          "RU-AMU",
+          "RU-BU",
+          "RU-CHU",
+          "RU-KAM",
+          "RU-KHA",
+          "RU-MAG",
+          "RU-PRI",
+          "RU-SA",
+          "RU-SAK",
+          "RU-YEV",
+          "RU-ZAB"
+        ],
+        "airports_include": [],
+        "airports_exclude": [],
+        "source": "https://www.singaporeair.com/content/dam/sia/web-assets/pdfs/ppsclub-krisflyer/krisflyer/progupdates/awardcharts/StarAllianceRound-TripAwardChartupdated1Nov25.pdf",
+        "note": "Official list, including Russia minus the Russian Far East (in North Asia 2). The Canary Islands come in through Spain. Countries the list omits (Iceland, Belarus, Moldova, Kosovo and the microstates) are left out."
+      },
+      "star-north-america": {
+        "countries": [
+          "CA",
+          "US"
+        ],
+        "regions": [],
+        "regions_exclude": [
+          "US-HI"
+        ],
+        "airports_include": [],
+        "airports_exclude": [],
+        "source": "https://www.singaporeair.com/content/dam/sia/web-assets/pdfs/ppsclub-krisflyer/krisflyer/progupdates/awardcharts/StarAllianceRound-TripAwardChartupdated1Nov25.pdf",
+        "note": "Canada, USA (except Hawaii)."
+      },
+      "star-hawaii-central-america": {
+        "countries": [
+          "AG",
+          "AI",
+          "AW",
+          "BB",
+          "BL",
+          "BM",
+          "BQ",
+          "BS",
+          "CR",
+          "CU",
+          "CW",
+          "DM",
+          "DO",
+          "GD",
+          "GP",
+          "GT",
+          "HT",
+          "JM",
+          "KN",
+          "KY",
+          "LC",
+          "MF",
+          "MQ",
+          "MS",
+          "MX",
+          "NI",
+          "PA",
+          "PR",
+          "SV",
+          "SX",
+          "TC",
+          "TT",
+          "VC",
+          "VG",
+          "VI"
+        ],
+        "regions": [
+          "US-HI"
+        ],
+        "regions_exclude": [],
+        "airports_include": [],
+        "airports_exclude": [],
+        "source": "https://www.singaporeair.com/content/dam/sia/web-assets/pdfs/ppsclub-krisflyer/krisflyer/progupdates/awardcharts/StarAllianceRound-TripAwardChartupdated1Nov25.pdf",
+        "note": "Official list: Bermuda, Caribbean, Costa Rica, El Salvador, Guatemala, Hawaii, Mexico, Nicaragua, Panama, Puerto Rico. Caribbean is spelled out as the Caribbean island countries and territories, including Aruba, Curacao, Caribbean Netherlands, the Bahamas and Turks and Caicos. Belize and Honduras are not listed, so they are left out."
+      },
+      "star-south-america": {
+        "countries": [
+          "AR",
+          "BO",
+          "BR",
+          "CL",
+          "CO",
+          "EC",
+          "PE",
+          "PY",
+          "UY",
+          "VE"
+        ],
+        "regions": [],
+        "regions_exclude": [],
+        "airports_include": [],
+        "airports_exclude": [],
+        "source": "https://www.singaporeair.com/content/dam/sia/web-assets/pdfs/ppsclub-krisflyer/krisflyer/progupdates/awardcharts/StarAllianceRound-TripAwardChartupdated1Nov25.pdf"
+      },
+      "star-central-south-africa": {
+        "countries": [
+          "AO",
+          "BI",
+          "BW",
+          "CG",
+          "CI",
+          "ET",
+          "GH",
+          "GQ",
+          "MG",
+          "MU",
+          "MW",
+          "MZ",
+          "NA",
+          "NG",
+          "SD",
+          "SN",
+          "TZ",
+          "UG",
+          "ZA",
+          "ZM",
+          "ZW"
+        ],
+        "regions": [],
+        "regions_exclude": [],
+        "airports_include": [],
+        "airports_exclude": [],
+        "source": "https://www.singaporeair.com/content/dam/sia/web-assets/pdfs/ppsclub-krisflyer/krisflyer/progupdates/awardcharts/StarAllianceRound-TripAwardChartupdated1Nov25.pdf",
+        "note": "Official list. Congo is read as the Republic of the Congo (CG); the Democratic Republic of the Congo, Kenya and other unlisted countries are left out."
+      }
+    }
   },
   "global/programs/southwest-rapid-rewards": {
     "name": "Rapid Rewards",
