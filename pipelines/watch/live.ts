@@ -1,3 +1,4 @@
+import { fetchBytes, isPdfUrl, pdfText, type BytesFetch } from "../charts/pdf.js";
 import type { Fetcher } from "../fetch/http.js";
 import { htmlToText, looksBlank } from "../text/text.js";
 import { stripChrome } from "./normalize.js";
@@ -20,9 +21,11 @@ export class LivePageReader implements LivePages {
   constructor(
     private readonly fetcher: Fetcher,
     private readonly renderer: { renderUrl(url: string): Promise<string> },
+    private readonly fetchPdf: BytesFetch = fetchBytes,
   ) {}
 
   async read(target: WatchTarget): Promise<LiveRead> {
+    if (isPdfUrl(target.url)) return this.readPdf(target.url);
     let html: string;
     if (target.render) {
       try {
@@ -39,9 +42,27 @@ export class LivePageReader implements LivePages {
         return { ok: false, reason: `fetch failed: ${(error as Error).message}` };
       }
     }
-    const text = htmlToText(stripChrome(html));
-    if (looksChallenged(text)) return { ok: false, reason: "blocked: the site served a bot challenge" };
-    if (looksBlank(text)) return { ok: false, reason: "blank page" };
-    return { ok: true, text };
+    return checked(htmlToText(stripChrome(html)));
   }
+
+  private async readPdf(url: string): Promise<LiveRead> {
+    let response: Awaited<ReturnType<BytesFetch>>;
+    try {
+      response = await this.fetchPdf(url);
+    } catch (error) {
+      return { ok: false, reason: `fetch failed: ${(error as Error).message}` };
+    }
+    if (response.status !== 200) return { ok: false, reason: `status ${response.status}` };
+    try {
+      return checked(await pdfText(response.bytes));
+    } catch (error) {
+      return { ok: false, reason: `PDF could not be read: ${(error as Error).message}` };
+    }
+  }
+}
+
+function checked(text: string): LiveRead {
+  if (looksChallenged(text)) return { ok: false, reason: "blocked: the site served a bot challenge" };
+  if (looksBlank(text)) return { ok: false, reason: "blank page" };
+  return { ok: true, text };
 }

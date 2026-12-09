@@ -1,5 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { minimalPdf } from "../charts/fixtures.js";
 import type { CachedResponse } from "../fetch/cache.js";
 import { LivePageReader, looksChallenged } from "./live.js";
 import type { WatchTarget } from "./targets.js";
@@ -50,4 +51,29 @@ test("navigation and footer text are not part of the page text", async () => {
   const html = `<nav>Personal Business Sign in</nav>${LONG}<footer>Terms apply</footer>`;
   const read = await new LivePageReader(fetcher(200, html), renderer("")).read(target(false));
   assert.equal(read.ok && !read.text.includes("Sign in") && !read.text.includes("Terms apply"), true);
+});
+
+const PDF_CHART: WatchTarget = { kind: "chart", id: "global/award-charts/air-china-phoenixmiles", file: "data/global/award-charts/air-china-phoenixmiles.json", name: "PhoenixMiles award chart", url: "https://www.airchina.com.cn/chart.pdf", render: true, program: null };
+const unused = {
+  fetcher: { get: async (): Promise<CachedResponse> => { throw new Error("a PDF must not go through the HTML fetcher"); } },
+  renderer: { renderUrl: async (): Promise<string> => { throw new Error("a PDF must not be rendered"); } },
+};
+
+test("a PDF page is fetched as bytes and read with pdfText", async () => {
+  const fetched: string[] = [];
+  const bytes = async (url: string) => (fetched.push(url), { status: 200, bytes: minimalPdf("Business 75,000 miles one way.\n".repeat(15)) });
+  const read = await new LivePageReader(unused.fetcher, unused.renderer, bytes).read(PDF_CHART);
+  assert.equal(read.ok && read.text.includes("Business 75,000 miles"), true);
+  assert.deepEqual(fetched, [PDF_CHART.url]);
+});
+
+test("a PDF with an error status is a failed read", async () => {
+  const bytes = async () => ({ status: 404, bytes: new Uint8Array() });
+  assert.deepEqual(await new LivePageReader(unused.fetcher, unused.renderer, bytes).read(PDF_CHART), { ok: false, reason: "status 404" });
+});
+
+test("a file that is not a PDF is a failed read", async () => {
+  const bytes = async () => ({ status: 200, bytes: new TextEncoder().encode("<html>not a pdf</html>") });
+  const read = await new LivePageReader(unused.fetcher, unused.renderer, bytes).read(PDF_CHART);
+  assert.equal(!read.ok && read.reason.startsWith("PDF could not be read:"), true);
 });

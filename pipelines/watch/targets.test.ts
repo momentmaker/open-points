@@ -124,12 +124,36 @@ test("a chart entry without pages is skipped with a warning", (t) => {
   assert.equal(warn.mock.callCount(), 1);
 });
 
-test("an official PDF chart page is skipped with a warning; the entry's HTML page is kept", (t) => {
+test("an official PDF chart page is watched like an HTML one", (t) => {
   const warn = t.mock.method(console, "warn", () => {});
   const root = chartRoot(JSON.stringify({
     "global/programs/aeroplan": { name: "Aeroplan", pages: [{ url: "https://www.aircanada.com/chart.pdf", kind: "official-page", render: false }, GOOD_ENTRY.pages[0]] },
   }));
   const charts = watchTargets(root, { render: [] }).filter((t) => t.kind === "chart");
-  assert.deepEqual(charts.map((t) => t.url), ["https://www.aircanada.com/chart"]);
-  assert.deepEqual(warn.mock.calls.map((c) => c.arguments[0]), ["global/programs/aeroplan: https://www.aircanada.com/chart.pdf is a PDF; the watcher doesn't read PDFs yet"]);
+  assert.deepEqual(charts.map((t) => t.url), ["https://www.aircanada.com/chart.pdf", "https://www.aircanada.com/chart"]);
+  assert.equal(warn.mock.callCount(), 0);
+});
+
+const blog = (n: number) => ({ url: `https://blog${n}.example/aeroplan`, kind: "blog", render: false });
+
+test("a chart with no official page watches at most two blog pages, in the file's order, as secondary", () => {
+  const root = chartRoot(JSON.stringify({
+    "global/programs/aeroplan": { name: "Aeroplan", pages: [{ url: "https://forum.example/aeroplan", kind: "forum", render: false }, blog(1), blog(2), blog(3)] },
+  }));
+  const charts = watchTargets(root, { render: [] }).filter((t) => t.kind === "chart");
+  assert.deepEqual(charts.map((t) => [t.url, t.secondary]), [["https://blog1.example/aeroplan", true], ["https://blog2.example/aeroplan", true]]);
+});
+
+test("a chart with an official HTML page watches no blog pages", () => {
+  const root = chartRoot(JSON.stringify({ "global/programs/aeroplan": { name: "Aeroplan", pages: [blog(1), GOOD_ENTRY.pages[0], blog(2)] } }));
+  const charts = watchTargets(root, { render: [] }).filter((t) => t.kind === "chart");
+  assert.deepEqual(charts.map((t) => [t.url, t.secondary]), [["https://www.aircanada.com/chart", undefined]]);
+});
+
+test("a chart whose only official page is a PDF watches the PDF and no blog pages", () => {
+  const root = chartRoot(JSON.stringify({
+    "global/programs/aeroplan": { name: "Aeroplan", pages: [{ url: "https://www.aircanada.com/chart.pdf", kind: "official-page", render: false }, blog(1)] },
+  }));
+  const charts = watchTargets(root, { render: [] }).filter((t) => t.kind === "chart");
+  assert.deepEqual(charts.map((t) => t.url), ["https://www.aircanada.com/chart.pdf"]);
 });

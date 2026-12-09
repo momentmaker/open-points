@@ -1,7 +1,6 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join, relative } from "node:path";
 import { replay, type Timeline } from "../../src/replay.js";
-import { isPdfUrl } from "../charts/pdf.js";
 
 export interface WatchTarget {
   kind: "card" | "program" | "chart";
@@ -11,6 +10,7 @@ export interface WatchTarget {
   url: string;
   render: boolean;
   program: string | null;
+  secondary?: boolean;
 }
 
 export interface HostsConfig {
@@ -30,7 +30,21 @@ function kindOf(file: string): WatchTarget["kind"] | null {
   return null;
 }
 
-type ChartTargetsFile = Record<string, { name: string; pages?: { url: string; kind: string; render: boolean }[] }>;
+type ChartPageEntry = { url: string; kind: string; render: boolean };
+type ChartTargetsFile = Record<string, { name: string; pages?: ChartPageEntry[] }>;
+
+const MAX_BLOGS_PER_CHART = 2;
+
+function parseablePages(targetsFile: string, program: string, pages: ChartPageEntry[]): { page: ChartPageEntry; host: string }[] {
+  return pages.flatMap((page) => {
+    try {
+      return [{ page, host: new URL(page.url).host }];
+    } catch {
+      console.warn(`${targetsFile}: ${program} has a page URL that does not parse: ${page.url}; skipped`);
+      return [];
+    }
+  });
+}
 
 function chartTargets(root: string, hosts: HostsConfig): WatchTarget[] {
   const targetsFile = join(root, "pipelines/charts/targets.json");
@@ -51,19 +65,20 @@ function chartTargets(root: string, hosts: HostsConfig): WatchTarget[] {
     const slug = program.slice(program.lastIndexOf("/") + 1);
     const file = ["award-charts", "hotel-charts"].map((folder) => `data/global/${folder}/${slug}.json`).find((f) => existsSync(join(root, f)));
     if (!file) continue;
-    for (const page of entry.pages.filter((p) => p.kind === "official-page")) {
-      if (isPdfUrl(page.url)) {
-        console.warn(`${program}: ${page.url} is a PDF; the watcher doesn't read PDFs yet`);
-        continue;
-      }
-      let host: string;
-      try {
-        host = new URL(page.url).host;
-      } catch {
-        console.warn(`${targetsFile}: ${program} has a page URL that does not parse: ${page.url}; skipped`);
-        continue;
-      }
-      charts.push({ kind: "chart", id: file.slice("data/".length, -".json".length), file, name: `${entry.name} award chart`, url: page.url, render: page.render || hosts.render.includes(host), program: null });
+    const official = parseablePages(targetsFile, program, entry.pages.filter((p) => p.kind === "official-page"));
+    const watched = official.length > 0 ? official : parseablePages(targetsFile, program, entry.pages.filter((p) => p.kind === "blog")).slice(0, MAX_BLOGS_PER_CHART);
+    const secondary = official.length === 0;
+    for (const { page, host } of watched) {
+      charts.push({
+        kind: "chart",
+        id: file.slice("data/".length, -".json".length),
+        file,
+        name: `${entry.name} award chart`,
+        url: page.url,
+        render: page.render || hosts.render.includes(host),
+        program: null,
+        ...(secondary ? { secondary: true } : {}),
+      });
     }
   }
   return charts;

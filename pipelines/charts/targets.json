@@ -1003,6 +1003,16 @@
     "name": "Royal Orchid Plus",
     "pages": [
       {
+        "url": "https://www.thaiairways.com/content/dam/thaiairways/pdf/THAI%20and%20Star%20Alliance%20Awards%20Chart%20-One%20way.pdf",
+        "kind": "official-page",
+        "render": false
+      },
+      {
+        "url": "https://www.thaiairways.com/content/dam/thaiairways/pdf/THAI-and%20Star-Alliance-Award-Chart-with-Zones.pdf",
+        "kind": "official-page",
+        "render": false
+      },
+      {
         "url": "https://10xtravel.com/thai-airways-royal-orchid-plus-award-charts/",
         "kind": "blog",
         "render": false
