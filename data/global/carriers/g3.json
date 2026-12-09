@@ -1,0 +1,25 @@
+{
+  "$schema": "https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0/schema/v0/carrier.schema.json",
+  "id": "global/carriers/g3",
+  "events": [],
+  "initial": {
+    "effective": "2026-12-09",
+    "sources": [
+      {
+        "accessed": "2026-12-09",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "Spending miles on GOL",
+        "type": "primary",
+        "url": "https://voyager.flysaa.com/non-star-partner-award"
+      }
+    ],
+    "state": {
+      "iata": "G3",
+      "name": {
+        "en": "GOL"
+      },
+      "program": null
+    }
+  }
+}

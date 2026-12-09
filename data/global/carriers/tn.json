@@ -1,0 +1,25 @@
+{
+  "$schema": "https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0/schema/v0/carrier.schema.json",
+  "id": "global/carriers/tn",
+  "events": [],
+  "initial": {
+    "effective": "2026-12-09",
+    "sources": [
+      {
+        "accessed": "2026-12-09",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "Book award travel on Air Tahiti Nui through us.",
+        "type": "primary",
+        "url": "https://www.alaskaair.com/atmosrewards/content/partners/airlines/air-tahiti-nui"
+      }
+    ],
+    "state": {
+      "iata": "TN",
+      "name": {
+        "en": "Air Tahiti Nui"
+      },
+      "program": null
+    }
+  }
+}

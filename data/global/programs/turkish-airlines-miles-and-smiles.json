@@ -26,7 +26,14 @@
       "bookable": {
         "default": "alliance",
         "exclude": null,
-        "include": {}
+        "include": {
+          "ad": {
+            "note": null
+          },
+          "g3": {
+            "note": null
+          }
+        }
       },
       "links": {
         "official": null

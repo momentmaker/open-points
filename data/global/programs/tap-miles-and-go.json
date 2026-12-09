@@ -51,7 +51,16 @@
         "default": "alliance",
         "exclude": null,
         "include": {
+          "ad": {
+            "note": null
+          },
           "ek": {
+            "note": null
+          },
+          "g3": {
+            "note": null
+          },
+          "s4": {
             "note": null
           }
         }
