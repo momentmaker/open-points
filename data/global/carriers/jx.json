@@ -1,0 +1,25 @@
+{
+  "$schema": "https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0/schema/v0/carrier.schema.json",
+  "id": "global/carriers/jx",
+  "events": [],
+  "initial": {
+    "effective": "2026-12-09",
+    "sources": [
+      {
+        "accessed": "2026-12-09",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "Book award travel on STARLUX Airlines through us.",
+        "type": "primary",
+        "url": "https://www.alaskaair.com/atmosrewards/content/partners/airlines/starlux"
+      }
+    ],
+    "state": {
+      "iata": "JX",
+      "name": {
+        "en": "STARLUX Airlines"
+      },
+      "program": "none"
+    }
+  }
+}

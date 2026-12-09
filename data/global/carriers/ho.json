@@ -1,0 +1,25 @@
+{
+  "$schema": "https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0/schema/v0/carrier.schema.json",
+  "id": "global/carriers/ho",
+  "events": [],
+  "initial": {
+    "effective": "2026-12-09",
+    "sources": [
+      {
+        "accessed": "2026-12-09",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "These include Garuda Indonesia, Malaysia Airlines, Virgin Australia and Juneyao Airlines.",
+        "type": "primary",
+        "url": "https://www.singaporeair.com/en_UK/us/ppsclub-krisflyer/use-miles/redeem-miles/award-tickets-on-partner-airlines/"
+      }
+    ],
+    "state": {
+      "iata": "HO",
+      "name": {
+        "en": "Juneyao Airlines"
+      },
+      "program": "none"
+    }
+  }
+}

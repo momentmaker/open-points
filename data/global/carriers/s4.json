@@ -1,0 +1,25 @@
+{
+  "$schema": "https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0/schema/v0/carrier.schema.json",
+  "id": "global/carriers/s4",
+  "events": [],
+  "initial": {
+    "effective": "2026-12-09",
+    "sources": [
+      {
+        "accessed": "2026-12-09",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "Sata Azores Airlines",
+        "type": "primary",
+        "url": "https://www.flytap.com/en-us/miles-and-go/use-miles/buy-ticket"
+      }
+    ],
+    "state": {
+      "iata": "S4",
+      "name": {
+        "en": "SATA Azores Airlines"
+      },
+      "program": "none"
+    }
+  }
+}

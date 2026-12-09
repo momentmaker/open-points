@@ -1,0 +1,25 @@
+{
+  "$schema": "https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0/schema/v0/carrier.schema.json",
+  "id": "global/carriers/ad",
+  "events": [],
+  "initial": {
+    "effective": "2026-12-09",
+    "sources": [
+      {
+        "accessed": "2026-12-09",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "you can use your accumulated Miles to plan your next trip by issuing award tickets on program partner airlines Azul, GOL, and Olympic Air.",
+        "type": "primary",
+        "url": "https://www.turkishairlines.com/en-kt/miles-and-smiles/redeem-miles/redeem-miles-on-flights/award-travel-terms-conditions/"
+      }
+    ],
+    "state": {
+      "iata": "AD",
+      "name": {
+        "en": "Azul"
+      },
+      "program": "none"
+    }
+  }
+}

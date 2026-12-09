@@ -44,6 +44,46 @@
         "quote": "Book award travel on Korean Air through us.",
         "type": "primary",
         "url": "https://www.alaskaair.com/atmosrewards/content/partners/airlines/korean-air"
+      },
+      {
+        "accessed": "2026-12-09",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "Book award travel on Air Tahiti Nui through us.",
+        "type": "primary",
+        "url": "https://www.alaskaair.com/atmosrewards/content/partners/airlines/air-tahiti-nui"
+      },
+      {
+        "accessed": "2026-12-09",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "Book award travel on Condor through us.",
+        "type": "primary",
+        "url": "https://www.alaskaair.com/atmosrewards/content/partners/airlines/condor"
+      },
+      {
+        "accessed": "2026-12-09",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "Book award travel on Icelandair through us.",
+        "type": "primary",
+        "url": "https://www.alaskaair.com/atmosrewards/content/partners/airlines/icelandair"
+      },
+      {
+        "accessed": "2026-12-09",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "Book award travel on Philippine Airlines through us",
+        "type": "primary",
+        "url": "https://www.alaskaair.com/atmosrewards/content/partners/airlines/philippine-airlines"
+      },
+      {
+        "accessed": "2026-12-09",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "Book award travel on STARLUX Airlines through us.",
+        "type": "primary",
+        "url": "https://www.alaskaair.com/atmosrewards/content/partners/airlines/starlux"
       }
     ],
     "state": {
@@ -51,13 +91,28 @@
         "default": "alliance",
         "exclude": null,
         "include": {
+          "de": {
+            "note": null
+          },
           "ei": {
+            "note": null
+          },
+          "fi": {
             "note": null
           },
           "hu": {
             "note": null
           },
+          "jx": {
+            "note": null
+          },
           "ke": {
+            "note": null
+          },
+          "pr": {
+            "note": null
+          },
+          "tn": {
             "note": null
           }
         }
