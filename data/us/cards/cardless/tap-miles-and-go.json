@@ -1,0 +1,183 @@
+{
+  "$schema": "https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0/schema/v0/card.schema.json",
+  "id": "us/cards/cardless/tap-miles-and-go",
+  "events": [],
+  "initial": {
+    "effective": "2023-10-16",
+    "sources": [
+      {
+        "accessed": "2026-12-09",
+        "archive_url": "https://web.archive.org/web/20231016132327/https://www.cardless.com/cards/tap-air-portugal",
+        "kind": "official-page",
+        "quote": "Backed by the safety and security of American Express",
+        "type": "primary",
+        "url": "https://www.cardless.com/cards/tap-air-portugal"
+      },
+      {
+        "accessed": "2026-12-09",
+        "archive_url": "https://web.archive.org/web/20231016132327/https://www.cardless.com/cards/tap-air-portugal",
+        "kind": "official-page",
+        "quote": "$79 annual fee",
+        "type": "primary",
+        "url": "https://www.cardless.com/cards/tap-air-portugal"
+      },
+      {
+        "accessed": "2026-12-09",
+        "archive_url": "https://web.archive.org/web/20231016132327/https://www.cardless.com/cards/tap-air-portugal",
+        "kind": "official-page",
+        "quote": "$0 Foreign transaction fee",
+        "type": "primary",
+        "url": "https://www.cardless.com/cards/tap-air-portugal"
+      },
+      {
+        "accessed": "2026-12-09",
+        "archive_url": "https://web.archive.org/web/20240224135345/https://www.cardless.com/cards/tap-air-portugal",
+        "kind": "official-page",
+        "quote": "Earn 40,000 Bonus Miles Apply now → $79 annual fee † * After spending $2,500 in the first 90 days.",
+        "type": "primary",
+        "url": "https://www.cardless.com/cards/tap-air-portugal"
+      },
+      {
+        "accessed": "2026-12-09",
+        "archive_url": "https://web.archive.org/web/20231016132327/https://www.cardless.com/cards/tap-air-portugal",
+        "kind": "official-page",
+        "quote": "2 x On hotels, car rentals & rideshare",
+        "type": "primary",
+        "url": "https://www.cardless.com/cards/tap-air-portugal"
+      },
+      {
+        "accessed": "2026-12-09",
+        "archive_url": "https://web.archive.org/web/20231016132327/https://www.cardless.com/cards/tap-air-portugal",
+        "kind": "official-page",
+        "quote": "3 x On flights & all other purchases from TAP Air Portugal",
+        "type": "primary",
+        "url": "https://www.cardless.com/cards/tap-air-portugal"
+      },
+      {
+        "accessed": "2026-12-09",
+        "archive_url": "https://web.archive.org/web/20231016132327/https://www.cardless.com/cards/tap-air-portugal",
+        "kind": "official-page",
+        "quote": "1 x On all other purchases",
+        "type": "primary",
+        "url": "https://www.cardless.com/cards/tap-air-portugal"
+      }
+    ],
+    "state": {
+      "annual_fee": {
+        "amount": 7900,
+        "currency": "USD",
+        "first_year_waived": false,
+        "tax_included": null,
+        "waiver_condition": null
+      },
+      "benefits": null,
+      "business": "none",
+      "card_type": null,
+      "credits": null,
+      "earn": {
+        "car-rentals": {
+          "auto_top_category": false,
+          "cap": null,
+          "cap_group": null,
+          "category": "car-rentals",
+          "channel": "any",
+          "label": "2 x On hotels, car rentals & rideshare",
+          "min_transaction": null,
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 2,
+          "rotating": false,
+          "rounding": null
+        },
+        "flights": {
+          "auto_top_category": false,
+          "cap": null,
+          "cap_group": null,
+          "category": "flights",
+          "channel": "direct",
+          "label": "3 x On flights & all other purchases from TAP Air Portugal",
+          "min_transaction": null,
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 3,
+          "rotating": false,
+          "rounding": null
+        },
+        "hotels": {
+          "auto_top_category": false,
+          "cap": null,
+          "cap_group": null,
+          "category": "hotels",
+          "channel": "any",
+          "label": "2 x On hotels, car rentals & rideshare",
+          "min_transaction": null,
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 2,
+          "rotating": false,
+          "rounding": null
+        },
+        "other": {
+          "auto_top_category": false,
+          "cap": null,
+          "cap_group": null,
+          "category": "other",
+          "channel": "any",
+          "label": "1 x On all other purchases",
+          "min_transaction": null,
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 1,
+          "rotating": false,
+          "rounding": null
+        }
+      },
+      "family": "tap",
+      "fx_fee_bps": 0,
+      "issuer": "us/issuers/first-electronic-bank",
+      "links": {
+        "official": "https://www.cardless.com/cards/tap-air-portugal",
+        "terms": null
+      },
+      "name": {
+        "en": "TAP Miles&Go American Express Credit Card"
+      },
+      "network": "amex",
+      "offers": {
+        "public": {
+          "eligibility_text": null,
+          "tiers": [
+            {
+              "months": 3,
+              "rewards": [
+                {
+                  "points": 40000,
+                  "program": "global/programs/tap-miles-and-go",
+                  "type": "points"
+                }
+              ],
+              "spend": {
+                "amount": 250000,
+                "currency": "USD"
+              }
+            }
+          ],
+          "via": null
+        }
+      },
+      "predecessor": null,
+      "program": "global/programs/tap-miles-and-go",
+      "requires_local_credit_history": null,
+      "segment": "personal",
+      "status": "active"
+    }
+  }
+}
