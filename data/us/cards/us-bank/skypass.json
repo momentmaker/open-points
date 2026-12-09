@@ -4,6 +4,117 @@
   "events": [
     {
       "announced": null,
+      "audience": "all",
+      "changes": [
+        {
+          "from": null,
+          "op": "set",
+          "path": "/annual_fee",
+          "to": {
+            "amount": 9500,
+            "currency": "USD",
+            "first_year_waived": false,
+            "tax_included": null,
+            "waiver_condition": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2018-10-05",
+        "not_before": "2009-10-08"
+      },
+      "key": "2018-10-annual-fee",
+      "note": "First shown in the Wayback snapshot of 20181005; the 2009-10-08 snapshot did not state it and no earlier snapshot was checked.",
+      "sources": [
+        {
+          "accessed": "2026-12-09",
+          "archive_url": "https://web.archive.org/web/20181005093018/http://www.skypassvisa.com:80/credit/visaSignatureCard.do",
+          "kind": "official-page",
+          "quote": "Annual fee: $95",
+          "type": "primary",
+          "url": "http://www.skypassvisa.com:80/credit/visaSignatureCard.do"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "all",
+      "changes": [
+        {
+          "from": null,
+          "op": "set",
+          "path": "/offers",
+          "to": {
+            "public": {
+              "eligibility_text": null,
+              "tiers": [
+                {
+                  "months": 3,
+                  "rewards": [
+                    {
+                      "points": 30000,
+                      "program": "global/programs/korean-air-skypass",
+                      "type": "points"
+                    }
+                  ],
+                  "spend": {
+                    "amount": 300000,
+                    "currency": "USD"
+                  }
+                }
+              ],
+              "via": null
+            }
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2018-10-05",
+        "not_before": "2009-10-08"
+      },
+      "key": "2018-10-offers",
+      "note": "First shown in the Wayback snapshot of 20181005; the 2009-10-08 snapshot did not state it and no earlier snapshot was checked.",
+      "sources": [
+        {
+          "accessed": "2026-12-09",
+          "archive_url": "https://web.archive.org/web/20181005093018/http://www.skypassvisa.com:80/credit/visaSignatureCard.do",
+          "kind": "official-page",
+          "quote": "30,000 Bonus Miles after you spend $3,000 within first 90 days",
+          "type": "primary",
+          "url": "http://www.skypassvisa.com:80/credit/visaSignatureCard.do"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "all",
+      "changes": [
+        {
+          "from": null,
+          "op": "set",
+          "path": "/fx_fee_bps",
+          "to": 0
+        }
+      ],
+      "effective": {
+        "not_after": "2012-08-15",
+        "not_before": "2009-10-08"
+      },
+      "key": "2012-fx-fee",
+      "note": "First shown in the Wayback snapshot of 20120815; the 2009-10-08 snapshot did not state it and no earlier snapshot was checked.",
+      "sources": [
+        {
+          "accessed": "2026-12-09",
+          "archive_url": "https://web.archive.org/web/20120815040343/http://www.skypassvisa.com:80/credit/visaSignatureCard.do?",
+          "kind": "official-page",
+          "quote": "No foreign transaction fee",
+          "type": "primary",
+          "url": "http://www.skypassvisa.com:80/credit/visaSignatureCard.do?"
+        }
+      ]
+    },
+    {
+      "announced": null,
       "audience": "new",
       "changes": [
         {
@@ -290,30 +401,6 @@
       },
       {
         "accessed": "2026-12-09",
-        "archive_url": "https://web.archive.org/web/20181005093018/http://www.skypassvisa.com:80/credit/visaSignatureCard.do",
-        "kind": "official-page",
-        "quote": "Annual fee: $95",
-        "type": "primary",
-        "url": "http://www.skypassvisa.com:80/credit/visaSignatureCard.do"
-      },
-      {
-        "accessed": "2026-12-09",
-        "archive_url": "https://web.archive.org/web/20120815040343/http://www.skypassvisa.com:80/credit/visaSignatureCard.do?",
-        "kind": "official-page",
-        "quote": "No foreign transaction fee",
-        "type": "primary",
-        "url": "http://www.skypassvisa.com:80/credit/visaSignatureCard.do?"
-      },
-      {
-        "accessed": "2026-12-09",
-        "archive_url": "https://web.archive.org/web/20181005093018/http://www.skypassvisa.com:80/credit/visaSignatureCard.do",
-        "kind": "official-page",
-        "quote": "30,000 Bonus Miles after you spend $3,000 within first 90 days",
-        "type": "primary",
-        "url": "http://www.skypassvisa.com:80/credit/visaSignatureCard.do"
-      },
-      {
-        "accessed": "2026-12-09",
         "archive_url": "https://web.archive.org/web/20091008153047/http://www.skypassvisa.com:80/credit/visaSignatureCard.do",
         "kind": "official-page",
         "quote": "대한항공 항공권 구입 시 $1당 2마일을 드립니다.",
@@ -330,13 +417,7 @@
       }
     ],
     "state": {
-      "annual_fee": {
-        "amount": 9500,
-        "currency": "USD",
-        "first_year_waived": false,
-        "tax_included": null,
-        "waiver_condition": null
-      },
+      "annual_fee": null,
       "benefits": null,
       "business": "none",
       "card_type": null,
@@ -376,7 +457,7 @@
         }
       },
       "family": "skypass",
-      "fx_fee_bps": 0,
+      "fx_fee_bps": null,
       "issuer": "us/issuers/us-bank",
       "links": {
         "official": "https://www.skypassvisa.com/credit/visaSignatureCard.do",
@@ -386,28 +467,7 @@
         "en": "SKYPASS Visa Signature Card"
       },
       "network": "visa",
-      "offers": {
-        "public": {
-          "eligibility_text": null,
-          "tiers": [
-            {
-              "months": 3,
-              "rewards": [
-                {
-                  "points": 30000,
-                  "program": "global/programs/korean-air-skypass",
-                  "type": "points"
-                }
-              ],
-              "spend": {
-                "amount": 300000,
-                "currency": "USD"
-              }
-            }
-          ],
-          "via": null
-        }
-      },
+      "offers": null,
       "predecessor": null,
       "program": "global/programs/korean-air-skypass",
       "requires_local_credit_history": null,
