@@ -260,7 +260,7 @@
                 }
               ],
               "spend": {
-                "amount": 7000,
+                "amount": 700000,
                 "currency": "USD"
               },
               "up_to": true
