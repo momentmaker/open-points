@@ -14,7 +14,7 @@ The backfill records each card's history up to today. The watcher keeps it curre
 - A change to a card's annual fee, welcome offer, earn rates or foreign transaction fee on its official page becomes a draft PR within a week. The PR has events, sources and an evidence table, and passes `npm run validate`.
 - An in-scope blog post about a tracked card triggers a check of that card's pages the same day, and its leads can narrow the date of the change.
 - Fetch failures, stale cards and a reached budget cap each show up as an issue. Nothing fails silently.
-- Model spend stays under a monthly cap, $30 by default.
+- Model spend stays under a monthly cap: `monthly_cap_usd` in `watch/config.json`, currently $50. It started at $30 and went to $50 on 2026-12-06 (#167), when the dataset passed 60 cards (bulk-backfill design §5).
 - `feeds/changes.atom` and `feeds/changes.json` are current after every merge to `main`.
 - The watcher runs for 3 weeks with no open staleness issues (the 1.0 condition in the parent spec §8).
 
@@ -32,7 +32,7 @@ The backfill records each card's history up to today. The watcher keeps it curre
 | Scope | One spec and one plan for page watcher, freshness, feed watcher and change feeds |
 | Runtime | GitHub Actions on a schedule, plus manual dispatch |
 | Models | Anthropic API with `ANTHROPIC_API_KEY` as a repo secret. Triage and feed classification: `claude-haiku-5-5`. Extraction: the existing `EXTRACTION_MODEL` (`claude-opus-5-5`). |
-| Budget | A per-run budget and a monthly cap ($30 default). At the cap, runs still record verification but make no model calls, and one issue says so. |
+| Budget | A per-run budget and a monthly cap (now $50; $30 at first, see §1). At the cap, runs still record verification but make no model calls, and one issue says so. |
 | Change detection | Previous normalized page text kept in a private Cloudflare R2 bucket; a small model triages each diff as cosmetic or substantive; only substantive changes are extracted |
 | Feed posts | A post about a tracked card re-checks that card's pages, then its leads go through `checkLead` and `applyLeads`. Applied leads go into the card's draft PR; otherwise an issue lists the leads and reasons. |
 | Review | A human merges every PR. An open watcher PR or issue for the same card or page is updated instead of duplicated. |
@@ -159,7 +159,7 @@ The output depends only on the data, so the workflow commits only when the conte
 | Feed classification | about 40 posts a day, under $0.01 each |
 | Feed lead extraction | a few posts a week, about $0.07 each |
 | First run | about $3 |
-| Monthly | about $5–15 now, $20–40 at full US scale; capped at $30 by default |
+| Monthly | about $5–15 now, $20–40 at full US scale; capped at $50 (was $30) |
 
 ## 6. Risks
 
