@@ -1,7 +1,81 @@
 {
   "$schema": "https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0/schema/v0/card.schema.json",
   "id": "us/cards/citi/aadvantage-platinum-select",
-  "events": [],
+  "events": [
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": null,
+          "op": "set",
+          "path": "/offers",
+          "to": {
+            "public": {
+              "eligibility_text": null,
+              "tiers": [
+                {
+                  "months": 4,
+                  "rewards": [
+                    {
+                      "points": 80000,
+                      "program": "global/programs/aadvantage",
+                      "type": "points"
+                    }
+                  ],
+                  "spend": {
+                    "amount": 350000,
+                    "currency": "USD"
+                  }
+                }
+              ],
+              "via": null
+            }
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2026-01-26",
+        "not_before": "2021-04-05"
+      },
+      "key": "2026-offer-80k",
+      "note": "The 2021 snapshot showed no legible offer, so the initial state has none. The 80,000-mile offer was on the page by the 20260126 snapshot; the start date is unknown. creditcards.aa.com and The Points Guy (page dated 2026-11-16) agree it is current.",
+      "sources": [
+        {
+          "accessed": "2026-12-09",
+          "archive_url": "https://web.archive.org/web/20260126004124/https://www.citi.com/credit-cards/citi-aadvantage-platinum-select-world-elite-mastercard",
+          "kind": "official-page",
+          "quote": "Earn 80,000 AAdvantage ® bonus miles after $ 3,500 in purchases in the first 4 months",
+          "type": "primary",
+          "url": "https://www.citi.com/credit-cards/citi-aadvantage-platinum-select-world-elite-mastercard"
+        },
+        {
+          "accessed": "2026-12-09",
+          "archive_url": null,
+          "kind": "official-page",
+          "quote": "Earn 80,000 American Airlines AAdvantage® bonus miles plus travel benefits",
+          "type": "primary",
+          "url": "https://creditcards.aa.com/credit-cards/citi-platinum-card-american-airlines-direct/"
+        },
+        {
+          "accessed": "2026-12-09",
+          "archive_url": null,
+          "kind": "official-page",
+          "quote": "Bonus miles earned after $3,500 in purchases within the first 4 months of account opening",
+          "type": "primary",
+          "url": "https://creditcards.aa.com/credit-cards/citi-platinum-card-american-airlines-direct/"
+        },
+        {
+          "accessed": "2026-12-09",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://thepointsguy.com/credit-cards/aadvantage-citi-best-welcome-offers/"
+        }
+      ]
+    }
+  ],
   "initial": {
     "effective": "2021-04-05",
     "sources": [
@@ -28,14 +102,6 @@
         "quote": "No Foreign Transaction Fees",
         "type": "primary",
         "url": "https://www.citi.com/credit-cards/citi-aadvantage-platinum-elite-credit-card"
-      },
-      {
-        "accessed": "2026-12-09",
-        "archive_url": "https://web.archive.org/web/20260126004124/https://www.citi.com/credit-cards/citi-aadvantage-platinum-select-world-elite-mastercard",
-        "kind": "official-page",
-        "quote": "Earn 80,000 AAdvantage ® bonus miles after $ 3,500 in purchases in the first 4 months",
-        "type": "primary",
-        "url": "https://www.citi.com/credit-cards/citi-aadvantage-platinum-select-world-elite-mastercard"
       },
       {
         "accessed": "2026-12-09",
@@ -151,28 +217,7 @@
         "en": "Citi / AAdvantage Platinum Select World Elite Mastercard"
       },
       "network": "mastercard",
-      "offers": {
-        "public": {
-          "eligibility_text": null,
-          "tiers": [
-            {
-              "months": 4,
-              "rewards": [
-                {
-                  "points": 80000,
-                  "program": "global/programs/aadvantage",
-                  "type": "points"
-                }
-              ],
-              "spend": {
-                "amount": 350000,
-                "currency": "USD"
-              }
-            }
-          ],
-          "via": null
-        }
-      },
+      "offers": null,
       "predecessor": null,
       "program": "global/programs/aadvantage",
       "requires_local_credit_history": null,
