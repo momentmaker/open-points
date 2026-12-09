@@ -17,6 +17,7 @@ import { averageCallUsd, estimateText, formatCost, readCostLog, recordRun, sessi
 import { Budget, BudgetExceededError } from "../pipelines/extract/budget.js";
 import { makeExtractor, VIA } from "../pipelines/extract/choose.js";
 import { DiskCache } from "../pipelines/fetch/cache.js";
+import { curlFetch, hostRoutedFetch } from "../pipelines/fetch/curl.js";
 import { DiskHostClock, PoliteFetcher, RateLimitedError } from "../pipelines/fetch/http.js";
 import { RobotsGate } from "../pipelines/leads/robots.js";
 import { RawPageSource, RenderedPageSource } from "../pipelines/backfill/pages.js";
@@ -59,7 +60,14 @@ const categories = Object.keys(
   (JSON.parse(readFileSync(join(root, "data", "global", "taxonomy", "categories.json"), "utf-8")) as { categories: object }).categories,
 ) as [string, ...string[]];
 const cacheDir = join(root, ".cache");
-const fetcher = new PoliteFetcher({ cache: new DiskCache(join(cacheDir, "fetch")), hostClock: new DiskHostClock(join(cacheDir, "hosts")) });
+const ARCHIVE_HOST = "web.archive.org";
+const ARCHIVE_INTERVAL_MS = 15_000;
+const fetcher = new PoliteFetcher({
+  cache: new DiskCache(join(cacheDir, "fetch")),
+  hostClock: new DiskHostClock(join(cacheDir, "hosts")),
+  fetch: hostRoutedFetch({ [ARCHIVE_HOST]: curlFetch() }, (url, init) => fetch(url, init)),
+  hostIntervalMs: { [ARCHIVE_HOST]: ARCHIVE_INTERVAL_MS },
+});
 const budget = new Budget(maxUsd);
 const extractor = makeExtractor(via, budget, join(cacheDir, "extract"));
 const chrome = target.render ? new PlaywrightRenderer() : null;

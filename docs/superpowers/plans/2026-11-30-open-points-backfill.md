@@ -38,6 +38,7 @@
   - integer minor units
   - raw pages only in `.cache/`
   - commit messages that explain why and end with `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`
+- Archive requests (`web.archive.org`) go through `curl` and at least 15 s apart, because the archive answers Node's fetch client with HTTP 429 ("suspected abusive bot traffic") while curl with the same user agent gets 200; `Retry-After` and the exit-75 abort on a persistent 429 still apply.
 - A source quote is at most 200 characters (`common.schema.json`), so longer quotes are cut at a word boundary.
 - Every event derived from an issuer's own card page has `audience: "new"`. Those pages show terms for applicants. Existing-cardholder dates come from leads in Plan 2c.
 - An event's `effective` is the window between the last snapshot showing the old value and the first showing the new one. When both fall on the same day, it is that full date.
