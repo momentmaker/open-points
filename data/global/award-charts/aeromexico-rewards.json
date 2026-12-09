@@ -28,6 +28,14 @@
         "quote": null,
         "type": "secondary",
         "url": "https://10xtravel.com/aeromexico-rewards-award-charts/"
+      },
+      {
+        "accessed": "2026-12-08",
+        "archive_url": null,
+        "kind": "blog",
+        "quote": null,
+        "type": "secondary",
+        "url": "https://upgradedpoints.com/travel/airlines/best-ways-to-redeem-aeromexico-rewards-points/"
       }
     ],
     "state": {
@@ -319,14 +327,80 @@
         "central-america-caribbean": {
           "airports_exclude": [],
           "airports_include": [],
-          "countries": [],
+          "countries": [
+            "AW",
+            "BB",
+            "BM",
+            "BQ",
+            "BS",
+            "BZ",
+            "CR",
+            "CU",
+            "CW",
+            "DO",
+            "GD",
+            "GP",
+            "GT",
+            "HN",
+            "HT",
+            "JM",
+            "KN",
+            "KY",
+            "LC",
+            "MQ",
+            "NI",
+            "PA",
+            "SV",
+            "SX",
+            "TC",
+            "TT"
+          ],
           "regions": [],
           "regions_exclude": []
         },
         "europe": {
           "airports_exclude": [],
           "airports_include": [],
-          "countries": [],
+          "countries": [
+            "AL",
+            "AT",
+            "BA",
+            "BE",
+            "BG",
+            "BY",
+            "CH",
+            "CY",
+            "CZ",
+            "DE",
+            "DK",
+            "EE",
+            "ES",
+            "FI",
+            "FR",
+            "GB",
+            "GR",
+            "HU",
+            "IE",
+            "IS",
+            "IT",
+            "LT",
+            "LU",
+            "LV",
+            "MC",
+            "MD",
+            "MK",
+            "MT",
+            "NL",
+            "NO",
+            "PL",
+            "PT",
+            "RO",
+            "RS",
+            "SE",
+            "SI",
+            "SK",
+            "UA"
+          ],
           "regions": [],
           "regions_exclude": []
         },
@@ -353,7 +427,9 @@
             "US"
           ],
           "regions": [],
-          "regions_exclude": []
+          "regions_exclude": [
+            "US-HI"
+          ]
         },
         "north-america-2": {
           "airports_exclude": [],
@@ -374,28 +450,59 @@
         "northeast-asia": {
           "airports_exclude": [],
           "airports_include": [],
-          "countries": [],
+          "countries": [
+            "JP",
+            "KR"
+          ],
           "regions": [],
           "regions_exclude": []
         },
         "northern-south-america": {
           "airports_exclude": [],
           "airports_include": [],
-          "countries": [],
+          "countries": [
+            "CO",
+            "EC",
+            "GF",
+            "GY",
+            "PE",
+            "SR",
+            "VE"
+          ],
           "regions": [],
           "regions_exclude": []
         },
         "southeast-asia": {
           "airports_exclude": [],
           "airports_include": [],
-          "countries": [],
+          "countries": [
+            "HK",
+            "ID",
+            "KH",
+            "LA",
+            "MM",
+            "MN",
+            "MY",
+            "PH",
+            "SG",
+            "TH",
+            "TW",
+            "VN"
+          ],
           "regions": [],
           "regions_exclude": []
         },
         "southern-south-america": {
           "airports_exclude": [],
           "airports_include": [],
-          "countries": [],
+          "countries": [
+            "AR",
+            "BO",
+            "BR",
+            "CL",
+            "PY",
+            "UY"
+          ],
           "regions": [],
           "regions_exclude": []
         }
