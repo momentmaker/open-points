@@ -423,7 +423,9 @@ interface ZoneMaps {
   dropped: Set<string>;
 }
 
-function buildZoneMaps(x: AwardExtraction, chartZones: ZoneSetLists | null, airports: Map<string, Airport> | undefined, dropped: string[], carved: string[], lost: LostCatchAlls): ZoneMaps {
+export type ZoneMapCurator = (map: string, zones: Map<string, Zone>) => void;
+
+function buildZoneMaps(x: AwardExtraction, chartZones: ZoneSetLists | null, airports: Map<string, Airport> | undefined, dropped: string[], carved: string[], lost: LostCatchAlls, curate?: ZoneMapCurator): ZoneMaps {
   const names = x.zone_maps.map((m) => slugify(m.name));
   const named = new Set(x.tables.flatMap((t) => (t.zone_map === null ? [] : [slugify(t.zone_map)])));
   const maps: ZoneMaps = { usable: new Map(), dropped: new Set() };
@@ -438,6 +440,7 @@ function buildZoneMaps(x: AwardExtraction, chartZones: ZoneSetLists | null, airp
       dropped.push(`zone map ${name} dropped: no table names it`);
     } else {
       const zones = buildZoneSet(m.zones, name, airports, dropped, carved, lost);
+      curate?.(name, zones);
       if (zones.size === 0) {
         dropped.push(`zone map ${name} dropped: it has no zones`);
         maps.dropped.add(name);
@@ -501,7 +504,7 @@ export function resolveUnit(x: AwardExtraction): PriceUnit | null {
 
 export const describeUnit = (x: AwardExtraction): string => `${x.unit_kind}, ${x.unit_kind === "currency" ? x.unit_currency : x.unit_kind === "named" ? x.unit_name : `currency ${x.unit_currency}, name ${x.unit_name}`}`;
 
-export function toAwardState(x: AwardExtraction, program: string, knownCarriers: Set<string>, airports?: Map<string, Airport>, unfound: UnfoundPrice[] = []): { state: AwardChartState; dropped: string[]; carved: string[] } {
+export function toAwardState(x: AwardExtraction, program: string, knownCarriers: Set<string>, airports?: Map<string, Airport>, unfound: UnfoundPrice[] = [], curateZoneMap?: ZoneMapCurator): { state: AwardChartState; dropped: string[]; carved: string[] } {
   const unit = resolveUnit(x);
   if (unit === null) throw new Error(`the price unit is unclear (${describeUnit(x)})`);
   const dropped: string[] = [];
@@ -510,7 +513,7 @@ export function toAwardState(x: AwardExtraction, program: string, knownCarriers:
   const lostCatchAlls: LostCatchAlls = new Map();
   const chartZones = buildZoneSet(isChart ? x.zones : [], null, airports, dropped, carved, lostCatchAlls);
   const zones = chartZones.size > 0 ? sortedZones(chartZones) : null;
-  const zoneMaps = buildZoneMaps(isChart ? x : { ...x, zone_maps: [], tables: [] }, zones, airports, dropped, carved, lostCatchAlls);
+  const zoneMaps = buildZoneMaps(isChart ? x : { ...x, zone_maps: [], tables: [] }, zones, airports, dropped, carved, lostCatchAlls, curateZoneMap);
   const seasonMap = new Map<string, SeasonRange[]>();
   for (const s of isChart ? x.seasons : []) {
     const key = slugify(s.slug);

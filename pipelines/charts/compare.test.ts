@@ -39,7 +39,7 @@ test("the union of two catch-alls unions their except lists", () => {
 test("a zone only run 2 found has its countries excepted from run 1's catch-all, so trips there are unknown", () => {
   const india = { ...listed("India", ["IN", "JP"]), regions: ["LK-1"], airports_include: ["MLE"] };
   const airports = new Map([["MLE", airport("MLE", "MV", "MV-MLE", 4.1918, 73.5291)]]);
-  const { extraction: union, notices } = unionZones(withZones(catchAll("Other Destinations", ["MX"])), withZones(india), new Set(), airports);
+  const { extraction: union, notices } = unionZones(withZones(catchAll("Other Destinations", ["MX"])), withZones(india), new Map(), airports);
   assert.deepEqual((union.zones[2] as Zone).except, ["IN", "LK", "MV", "MX"]);
   assert.ok(notices.includes("run 2 also found zone india; not added, so the catch-all zone other-destinations excepts IN, LK, MV and trips there are unknown"), notices.join("\n"));
 });

@@ -1688,6 +1688,113 @@
         "source": "https://10xtravel.com/eva-air-infinity-mileagelands-award-charts/",
         "note": "Star Alliance chart."
       }
+    },
+    "zone_maps": {
+      "eva-air-uni-air": {
+        "america": {
+          "countries": [
+            "CA",
+            "US"
+          ],
+          "regions": [],
+          "regions_exclude": [],
+          "airports_include": [],
+          "airports_exclude": [
+            "BWI",
+            "DAL",
+            "DCA",
+            "DFW",
+            "EWR",
+            "HOU",
+            "IAD",
+            "IAH",
+            "JFK",
+            "LGA",
+            "MDW",
+            "ORD",
+            "YTZ",
+            "YYZ"
+          ],
+          "source": "https://10xtravel.com/eva-air-infinity-mileagelands-award-charts/",
+          "note": "EVA/UNI Air own-flight zone, copied from the chart's EVA table (PR #323)."
+        },
+        "america-long-haul": {
+          "countries": [],
+          "regions": [],
+          "regions_exclude": [],
+          "airports_include": [
+            "BWI",
+            "DAL",
+            "DCA",
+            "DFW",
+            "EWR",
+            "HOU",
+            "IAD",
+            "IAH",
+            "JFK",
+            "LGA",
+            "MDW",
+            "ORD",
+            "YTZ",
+            "YYZ"
+          ],
+          "airports_exclude": [],
+          "source": "https://10xtravel.com/eva-air-infinity-mileagelands-award-charts/",
+          "note": "EVA/UNI Air own-flight zone, copied from the chart's EVA table (PR #323)."
+        },
+        "asia": {
+          "countries": [
+            "CN"
+          ],
+          "regions": [],
+          "regions_exclude": [],
+          "airports_include": [],
+          "airports_exclude": [],
+          "source": "https://10xtravel.com/eva-air-infinity-mileagelands-award-charts/",
+          "note": "EVA/UNI Air own-flight zone, copied from the chart's EVA table (PR #323)."
+        },
+        "europe": {
+          "countries": [],
+          "regions": [],
+          "regions_exclude": [],
+          "airports_include": [],
+          "airports_exclude": [],
+          "source": "https://10xtravel.com/eva-air-infinity-mileagelands-award-charts/",
+          "note": "EVA/UNI Air own-flight zone, copied from the chart's EVA table (PR #323)."
+        },
+        "hong-kong-macau": {
+          "countries": [
+            "HK",
+            "MO"
+          ],
+          "regions": [],
+          "regions_exclude": [],
+          "airports_include": [],
+          "airports_exclude": [],
+          "source": "https://10xtravel.com/eva-air-infinity-mileagelands-award-charts/",
+          "note": "EVA/UNI Air own-flight zone, copied from the chart's EVA table (PR #323)."
+        },
+        "oceania": {
+          "countries": [],
+          "regions": [],
+          "regions_exclude": [],
+          "airports_include": [],
+          "airports_exclude": [],
+          "source": "https://10xtravel.com/eva-air-infinity-mileagelands-award-charts/",
+          "note": "EVA/UNI Air own-flight zone, copied from the chart's EVA table (PR #323)."
+        },
+        "taiwan": {
+          "countries": [
+            "TW"
+          ],
+          "regions": [],
+          "regions_exclude": [],
+          "airports_include": [],
+          "airports_exclude": [],
+          "source": "https://10xtravel.com/eva-air-infinity-mileagelands-award-charts/",
+          "note": "EVA/UNI Air own-flight zone, copied from the chart's EVA table (PR #323)."
+        }
+      }
     }
   },
   "global/programs/finnair-plus": {
@@ -1713,7 +1820,2470 @@
         "kind": "blog",
         "render": false
       }
-    ]
+    ],
+    "zone_maps": {
+      "alaska-hawaiian": {
+        "australia": {
+          "countries": [
+            "AU"
+          ],
+          "regions": [],
+          "regions_exclude": [],
+          "airports_include": [],
+          "airports_exclude": [],
+          "source": "https://www.finnair.com/us-en/finnair-plus/collect-and-use-avios/use-avios-on-award-flights-with-partners",
+          "note": "Alaska Airlines and Hawaiian Airlines partner zone, copied from the chart's Alaska Airlines and Hawaiian Airlines table (PR #326)."
+        },
+        "hawaii": {
+          "countries": [],
+          "regions": [
+            "US-HI"
+          ],
+          "regions_exclude": [],
+          "airports_include": [],
+          "airports_exclude": [],
+          "source": "https://www.finnair.com/us-en/finnair-plus/collect-and-use-avios/use-avios-on-award-flights-with-partners",
+          "note": "Alaska Airlines and Hawaiian Airlines partner zone, copied from the chart's Alaska Airlines and Hawaiian Airlines table (PR #326)."
+        },
+        "japan": {
+          "countries": [
+            "JP"
+          ],
+          "regions": [],
+          "regions_exclude": [],
+          "airports_include": [],
+          "airports_exclude": [],
+          "source": "https://www.finnair.com/us-en/finnair-plus/collect-and-use-avios/use-avios-on-award-flights-with-partners",
+          "note": "Alaska Airlines and Hawaiian Airlines partner zone, copied from the chart's Alaska Airlines and Hawaiian Airlines table (PR #326)."
+        },
+        "mexico": {
+          "countries": [
+            "MX"
+          ],
+          "regions": [],
+          "regions_exclude": [],
+          "airports_include": [],
+          "airports_exclude": [],
+          "source": "https://www.finnair.com/us-en/finnair-plus/collect-and-use-avios/use-avios-on-award-flights-with-partners",
+          "note": "Alaska Airlines and Hawaiian Airlines partner zone, copied from the chart's Alaska Airlines and Hawaiian Airlines table (PR #326)."
+        },
+        "new-zealand": {
+          "countries": [
+            "NZ"
+          ],
+          "regions": [],
+          "regions_exclude": [],
+          "airports_include": [],
+          "airports_exclude": [],
+          "source": "https://www.finnair.com/us-en/finnair-plus/collect-and-use-avios/use-avios-on-award-flights-with-partners",
+          "note": "Alaska Airlines and Hawaiian Airlines partner zone, copied from the chart's Alaska Airlines and Hawaiian Airlines table (PR #326)."
+        },
+        "north-america": {
+          "countries": [
+            "CA",
+            "US"
+          ],
+          "regions": [],
+          "regions_exclude": [
+            "US-CT",
+            "US-DC",
+            "US-DE",
+            "US-FL",
+            "US-GA",
+            "US-HI",
+            "US-MA",
+            "US-MD",
+            "US-ME",
+            "US-NC",
+            "US-NH",
+            "US-NJ",
+            "US-NY",
+            "US-PA",
+            "US-RI",
+            "US-SC",
+            "US-VA",
+            "US-VT",
+            "US-WV"
+          ],
+          "airports_include": [],
+          "airports_exclude": [],
+          "source": "https://www.finnair.com/us-en/finnair-plus/collect-and-use-avios/use-avios-on-award-flights-with-partners",
+          "note": "Alaska Airlines and Hawaiian Airlines partner zone, copied from the chart's Alaska Airlines and Hawaiian Airlines table (PR #326)."
+        },
+        "northern-europe": {
+          "countries": [
+            "FI"
+          ],
+          "regions": [],
+          "regions_exclude": [],
+          "airports_include": [
+            "ARN",
+            "BMA",
+            "BOO",
+            "CPH",
+            "GDN",
+            "GOT",
+            "KKN",
+            "NYO",
+            "OSL",
+            "RIX",
+            "TLL",
+            "TRF",
+            "UME",
+            "VBY",
+            "VNO",
+            "VST",
+            "WAW",
+            "WMI"
+          ],
+          "airports_exclude": [],
+          "source": "https://www.finnair.com/us-en/finnair-plus/collect-and-use-avios/use-avios-on-award-flights-with-partners",
+          "note": "Alaska Airlines and Hawaiian Airlines partner zone, copied from the chart's Alaska Airlines and Hawaiian Airlines table (PR #326)."
+        },
+        "south-korea": {
+          "countries": [
+            "KR"
+          ],
+          "regions": [],
+          "regions_exclude": [],
+          "airports_include": [],
+          "airports_exclude": [],
+          "source": "https://www.finnair.com/us-en/finnair-plus/collect-and-use-avios/use-avios-on-award-flights-with-partners",
+          "note": "Alaska Airlines and Hawaiian Airlines partner zone, copied from the chart's Alaska Airlines and Hawaiian Airlines table (PR #326)."
+        },
+        "south-pacific": {
+          "countries": [
+            "AS",
+            "CK",
+            "FJ",
+            "NC",
+            "NU",
+            "PF",
+            "PG",
+            "SB",
+            "TO",
+            "TV",
+            "VU",
+            "WF",
+            "WS"
+          ],
+          "regions": [],
+          "regions_exclude": [],
+          "airports_include": [],
+          "airports_exclude": [],
+          "source": "https://www.finnair.com/us-en/finnair-plus/collect-and-use-avios/use-avios-on-award-flights-with-partners",
+          "note": "Alaska Airlines and Hawaiian Airlines partner zone, copied from the chart's Alaska Airlines and Hawaiian Airlines table (PR #326)."
+        },
+        "us-east-coast": {
+          "countries": [],
+          "regions": [
+            "US-CT",
+            "US-DE",
+            "US-FL",
+            "US-GA",
+            "US-MA",
+            "US-MD",
+            "US-ME",
+            "US-NC",
+            "US-NH",
+            "US-NJ",
+            "US-NY",
+            "US-RI",
+            "US-SC",
+            "US-VA"
+          ],
+          "regions_exclude": [],
+          "airports_include": [],
+          "airports_exclude": [],
+          "source": "https://www.finnair.com/us-en/finnair-plus/collect-and-use-avios/use-avios-on-award-flights-with-partners",
+          "note": "Alaska Airlines and Hawaiian Airlines partner zone, copied from the chart's Alaska Airlines and Hawaiian Airlines table (PR #326)."
+        }
+      },
+      "american": {
+        "caribbean-mexico": {
+          "countries": [
+            "AG",
+            "AI",
+            "AW",
+            "BB",
+            "BL",
+            "BQ",
+            "BS",
+            "CU",
+            "CW",
+            "DM",
+            "DO",
+            "GD",
+            "GP",
+            "HT",
+            "JM",
+            "KN",
+            "KY",
+            "LC",
+            "MF",
+            "MQ",
+            "MS",
+            "MX",
+            "PR",
+            "SX",
+            "TC",
+            "TT",
+            "VC",
+            "VG",
+            "VI"
+          ],
+          "regions": [],
+          "regions_exclude": [],
+          "airports_include": [],
+          "airports_exclude": [],
+          "source": "https://www.finnair.com/us-en/finnair-plus/collect-and-use-avios/use-avios-on-award-flights-with-partners",
+          "note": "American Airlines partner zone, copied from the chart's American Airlines table (PR #326)."
+        },
+        "europe": {
+          "countries": [
+            "AD",
+            "AL",
+            "AT",
+            "BA",
+            "BE",
+            "BG",
+            "BY",
+            "CH",
+            "CZ",
+            "DE",
+            "DK",
+            "EE",
+            "ES",
+            "FI",
+            "FO",
+            "FR",
+            "GB",
+            "GG",
+            "GI",
+            "GR",
+            "HR",
+            "HU",
+            "IE",
+            "IM",
+            "IS",
+            "IT",
+            "JE",
+            "LI",
+            "LT",
+            "LU",
+            "LV",
+            "MC",
+            "MD",
+            "ME",
+            "MK",
+            "MT",
+            "NL",
+            "NO",
+            "PL",
+            "PT",
+            "RO",
+            "RS",
+            "SE",
+            "SI",
+            "SK",
+            "SM",
+            "UA",
+            "VA"
+          ],
+          "regions": [],
+          "regions_exclude": [],
+          "airports_include": [],
+          "airports_exclude": [],
+          "source": "https://www.finnair.com/us-en/finnair-plus/collect-and-use-avios/use-avios-on-award-flights-with-partners",
+          "note": "American Airlines partner zone, copied from the chart's American Airlines table (PR #326)."
+        },
+        "far-east": {
+          "countries": [
+            "BN",
+            "CN",
+            "HK",
+            "ID",
+            "JP",
+            "KH",
+            "KR",
+            "LA",
+            "MM",
+            "MN",
+            "MO",
+            "MY",
+            "PH",
+            "SG",
+            "TH",
+            "TL",
+            "TW",
+            "VN"
+          ],
+          "regions": [],
+          "regions_exclude": [],
+          "airports_include": [],
+          "airports_exclude": [],
+          "source": "https://www.finnair.com/us-en/finnair-plus/collect-and-use-avios/use-avios-on-award-flights-with-partners",
+          "note": "American Airlines partner zone, copied from the chart's American Airlines table (PR #326)."
+        },
+        "hawaii-central-america": {
+          "countries": [
+            "BZ",
+            "CR",
+            "GT",
+            "HN",
+            "NI",
+            "PA",
+            "SV"
+          ],
+          "regions": [
+            "US-HI"
+          ],
+          "regions_exclude": [],
+          "airports_include": [],
+          "airports_exclude": [],
+          "source": "https://www.finnair.com/us-en/finnair-plus/collect-and-use-avios/use-avios-on-award-flights-with-partners",
+          "note": "American Airlines partner zone, copied from the chart's American Airlines table (PR #326)."
+        },
+        "north-america": {
+          "countries": [
+            "CA",
+            "US"
+          ],
+          "regions": [],
+          "regions_exclude": [
+            "US-HI"
+          ],
+          "airports_include": [],
+          "airports_exclude": [],
+          "source": "https://www.finnair.com/us-en/finnair-plus/collect-and-use-avios/use-avios-on-award-flights-with-partners",
+          "note": "American Airlines partner zone, copied from the chart's American Airlines table (PR #326)."
+        },
+        "south-america": {
+          "countries": [
+            "AR",
+            "BO",
+            "BR",
+            "CL",
+            "CO",
+            "EC",
+            "PE",
+            "PY",
+            "UY",
+            "VE"
+          ],
+          "regions": [],
+          "regions_exclude": [],
+          "airports_include": [],
+          "airports_exclude": [],
+          "source": "https://www.finnair.com/us-en/finnair-plus/collect-and-use-avios/use-avios-on-award-flights-with-partners",
+          "note": "American Airlines partner zone, copied from the chart's American Airlines table (PR #326)."
+        }
+      },
+      "cathay": {
+        "asia": {
+          "countries": [
+            "BD",
+            "BN",
+            "BT",
+            "ID",
+            "JP",
+            "KH",
+            "KR",
+            "LA",
+            "LK",
+            "MM",
+            "MN",
+            "MO",
+            "MV",
+            "MY",
+            "NP",
+            "PK",
+            "SG",
+            "TH",
+            "TL",
+            "VN"
+          ],
+          "regions": [],
+          "regions_exclude": [],
+          "airports_include": [],
+          "airports_exclude": [],
+          "source": "https://www.finnair.com/us-en/finnair-plus/collect-and-use-avios/use-avios-on-award-flights-with-partners",
+          "note": "Cathay Pacific partner zone, copied from the chart's Cathay Pacific table (PR #326)."
+        },
+        "china-taiwan-philippines": {
+          "countries": [
+            "CN",
+            "PH",
+            "TW"
+          ],
+          "regions": [],
+          "regions_exclude": [],
+          "airports_include": [],
+          "airports_exclude": [],
+          "source": "https://www.finnair.com/us-en/finnair-plus/collect-and-use-avios/use-avios-on-award-flights-with-partners",
+          "note": "Cathay Pacific partner zone, copied from the chart's Cathay Pacific table (PR #326)."
+        },
+        "europe": {
+          "countries": [
+            "AD",
+            "AL",
+            "AT",
+            "BA",
+            "BE",
+            "BG",
+            "BY",
+            "CH",
+            "CZ",
+            "DE",
+            "DK",
+            "EE",
+            "ES",
+            "FI",
+            "FO",
+            "FR",
+            "GB",
+            "GG",
+            "GI",
+            "GR",
+            "HR",
+            "HU",
+            "IE",
+            "IM",
+            "IS",
+            "IT",
+            "JE",
+            "LI",
+            "LT",
+            "LU",
+            "LV",
+            "MC",
+            "MD",
+            "ME",
+            "MK",
+            "MT",
+            "NL",
+            "NO",
+            "PL",
+            "PT",
+            "RO",
+            "RS",
+            "SE",
+            "SI",
+            "SK",
+            "SM",
+            "UA",
+            "VA"
+          ],
+          "regions": [],
+          "regions_exclude": [],
+          "airports_include": [],
+          "airports_exclude": [],
+          "source": "https://www.finnair.com/us-en/finnair-plus/collect-and-use-avios/use-avios-on-award-flights-with-partners",
+          "note": "Cathay Pacific partner zone, copied from the chart's Cathay Pacific table (PR #326)."
+        },
+        "hong-kong": {
+          "countries": [
+            "HK"
+          ],
+          "regions": [],
+          "regions_exclude": [],
+          "airports_include": [],
+          "airports_exclude": [],
+          "source": "https://www.finnair.com/us-en/finnair-plus/collect-and-use-avios/use-avios-on-award-flights-with-partners",
+          "note": "Cathay Pacific partner zone, copied from the chart's Cathay Pacific table (PR #326)."
+        },
+        "middle-east-india": {
+          "countries": [
+            "AE",
+            "BH",
+            "IL",
+            "IN",
+            "IQ",
+            "IR",
+            "JO",
+            "KW",
+            "LB",
+            "OM",
+            "QA",
+            "SA",
+            "SY",
+            "YE"
+          ],
+          "regions": [],
+          "regions_exclude": [],
+          "airports_include": [],
+          "airports_exclude": [],
+          "source": "https://www.finnair.com/us-en/finnair-plus/collect-and-use-avios/use-avios-on-award-flights-with-partners",
+          "note": "Cathay Pacific partner zone, copied from the chart's Cathay Pacific table (PR #326)."
+        },
+        "north-america": {
+          "countries": [
+            "CA",
+            "US"
+          ],
+          "regions": [],
+          "regions_exclude": [],
+          "airports_include": [],
+          "airports_exclude": [],
+          "source": "https://www.finnair.com/us-en/finnair-plus/collect-and-use-avios/use-avios-on-award-flights-with-partners",
+          "note": "Cathay Pacific partner zone, copied from the chart's Cathay Pacific table (PR #326)."
+        },
+        "south-africa": {
+          "countries": [
+            "ZA"
+          ],
+          "regions": [],
+          "regions_exclude": [],
+          "airports_include": [],
+          "airports_exclude": [],
+          "source": "https://www.finnair.com/us-en/finnair-plus/collect-and-use-avios/use-avios-on-award-flights-with-partners",
+          "note": "Cathay Pacific partner zone, copied from the chart's Cathay Pacific table (PR #326)."
+        },
+        "south-america": {
+          "countries": [
+            "AR",
+            "BO",
+            "BR",
+            "CL",
+            "CO",
+            "EC",
+            "PE",
+            "PY",
+            "UY",
+            "VE"
+          ],
+          "regions": [],
+          "regions_exclude": [],
+          "airports_include": [],
+          "airports_exclude": [],
+          "source": "https://www.finnair.com/us-en/finnair-plus/collect-and-use-avios/use-avios-on-award-flights-with-partners",
+          "note": "Cathay Pacific partner zone, copied from the chart's Cathay Pacific table (PR #326)."
+        },
+        "south-pacific": {
+          "countries": [
+            "AS",
+            "AU",
+            "CK",
+            "FJ",
+            "NC",
+            "NU",
+            "NZ",
+            "PF",
+            "PG",
+            "SB",
+            "TO",
+            "TV",
+            "VU",
+            "WF",
+            "WS"
+          ],
+          "regions": [],
+          "regions_exclude": [],
+          "airports_include": [],
+          "airports_exclude": [],
+          "source": "https://www.finnair.com/us-en/finnair-plus/collect-and-use-avios/use-avios-on-award-flights-with-partners",
+          "note": "Cathay Pacific partner zone, copied from the chart's Cathay Pacific table (PR #326)."
+        }
+      },
+      "fiji": {
+        "australia-nz-pacific": {
+          "countries": [
+            "AS",
+            "AU",
+            "CK",
+            "KI",
+            "NC",
+            "NU",
+            "NZ",
+            "PF",
+            "PG",
+            "SB",
+            "TO",
+            "TV",
+            "VU",
+            "WF",
+            "WS"
+          ],
+          "regions": [],
+          "regions_exclude": [],
+          "airports_include": [],
+          "airports_exclude": [],
+          "source": "https://www.finnair.com/us-en/finnair-plus/collect-and-use-avios/use-avios-on-award-flights-with-partners",
+          "note": "Fiji Airways partner zone, copied from the chart's Fiji Airways table (PR #326)."
+        },
+        "canada": {
+          "countries": [
+            "CA"
+          ],
+          "regions": [],
+          "regions_exclude": [],
+          "airports_include": [],
+          "airports_exclude": [],
+          "source": "https://www.finnair.com/us-en/finnair-plus/collect-and-use-avios/use-avios-on-award-flights-with-partners",
+          "note": "Fiji Airways partner zone, copied from the chart's Fiji Airways table (PR #326)."
+        },
+        "dallas": {
+          "countries": [],
+          "regions": [],
+          "regions_exclude": [],
+          "airports_include": [
+            "DAL",
+            "DFW"
+          ],
+          "airports_exclude": [],
+          "source": "https://www.finnair.com/us-en/finnair-plus/collect-and-use-avios/use-avios-on-award-flights-with-partners",
+          "note": "Fiji Airways partner zone, copied from the chart's Fiji Airways table (PR #326)."
+        },
+        "fiji": {
+          "countries": [
+            "FJ"
+          ],
+          "regions": [],
+          "regions_exclude": [],
+          "airports_include": [],
+          "airports_exclude": [],
+          "source": "https://www.finnair.com/us-en/finnair-plus/collect-and-use-avios/use-avios-on-award-flights-with-partners",
+          "note": "Fiji Airways partner zone, copied from the chart's Fiji Airways table (PR #326)."
+        },
+        "lax-sfo-hnl": {
+          "countries": [],
+          "regions": [],
+          "regions_exclude": [],
+          "airports_include": [
+            "HNL",
+            "LAX",
+            "SFO"
+          ],
+          "airports_exclude": [],
+          "source": "https://www.finnair.com/us-en/finnair-plus/collect-and-use-avios/use-avios-on-award-flights-with-partners",
+          "note": "Fiji Airways partner zone, copied from the chart's Fiji Airways table (PR #326)."
+        },
+        "northern-europe": {
+          "countries": [
+            "FI"
+          ],
+          "regions": [],
+          "regions_exclude": [],
+          "airports_include": [
+            "ARN",
+            "BMA",
+            "BOO",
+            "CPH",
+            "GDN",
+            "GOT",
+            "NYO",
+            "OSL",
+            "RIX",
+            "TLL",
+            "TRD",
+            "TRF",
+            "VBY",
+            "VNO",
+            "VST",
+            "WAW",
+            "WMI"
+          ],
+          "airports_exclude": [],
+          "source": "https://www.finnair.com/us-en/finnair-plus/collect-and-use-avios/use-avios-on-award-flights-with-partners",
+          "note": "Fiji Airways partner zone, copied from the chart's Fiji Airways table (PR #326)."
+        },
+        "singapore-hk-japan": {
+          "countries": [
+            "HK",
+            "JP",
+            "SG"
+          ],
+          "regions": [],
+          "regions_exclude": [],
+          "airports_include": [],
+          "airports_exclude": [],
+          "source": "https://www.finnair.com/us-en/finnair-plus/collect-and-use-avios/use-avios-on-award-flights-with-partners",
+          "note": "Fiji Airways partner zone, copied from the chart's Fiji Airways table (PR #326)."
+        }
+      },
+      "iberia": {
+        "canary-islands": {
+          "countries": [],
+          "regions": [
+            "ES-CN"
+          ],
+          "regions_exclude": [],
+          "airports_include": [],
+          "airports_exclude": [],
+          "source": "https://www.finnair.com/us-en/finnair-plus/collect-and-use-avios/use-avios-on-award-flights-with-partners",
+          "note": "Iberia partner zone, copied from the chart's Iberia table (PR #326)."
+        },
+        "central-america-caribbean": {
+          "countries": [
+            "AG",
+            "AI",
+            "AW",
+            "BB",
+            "BL",
+            "BQ",
+            "BS",
+            "BZ",
+            "CR",
+            "CU",
+            "CW",
+            "DM",
+            "DO",
+            "GD",
+            "GP",
+            "GT",
+            "HN",
+            "HT",
+            "JM",
+            "KN",
+            "KY",
+            "LC",
+            "MF",
+            "MQ",
+            "MS",
+            "NI",
+            "PA",
+            "PR",
+            "SV",
+            "SX",
+            "TC",
+            "TT",
+            "VC",
+            "VG",
+            "VI"
+          ],
+          "regions": [],
+          "regions_exclude": [],
+          "airports_include": [],
+          "airports_exclude": [],
+          "source": "https://www.finnair.com/us-en/finnair-plus/collect-and-use-avios/use-avios-on-award-flights-with-partners",
+          "note": "Iberia partner zone, copied from the chart's Iberia table (PR #326)."
+        },
+        "europe": {
+          "countries": [
+            "AD",
+            "AL",
+            "AT",
+            "BA",
+            "BE",
+            "BG",
+            "BY",
+            "CH",
+            "CZ",
+            "DE",
+            "DK",
+            "EE",
+            "FI",
+            "FO",
+            "FR",
+            "GB",
+            "GG",
+            "GI",
+            "GR",
+            "HR",
+            "HU",
+            "IE",
+            "IM",
+            "IS",
+            "IT",
+            "JE",
+            "LI",
+            "LT",
+            "LU",
+            "LV",
+            "MC",
+            "MD",
+            "ME",
+            "MK",
+            "MT",
+            "NL",
+            "NO",
+            "PL",
+            "PT",
+            "RO",
+            "RS",
+            "SE",
+            "SI",
+            "SK",
+            "SM",
+            "UA",
+            "VA"
+          ],
+          "regions": [],
+          "regions_exclude": [],
+          "airports_include": [],
+          "airports_exclude": [],
+          "source": "https://www.finnair.com/us-en/finnair-plus/collect-and-use-avios/use-avios-on-award-flights-with-partners",
+          "note": "Iberia partner zone, copied from the chart's Iberia table (PR #326)."
+        },
+        "north-africa-israel": {
+          "countries": [
+            "DZ",
+            "EG",
+            "IL",
+            "LY",
+            "MA",
+            "TN"
+          ],
+          "regions": [],
+          "regions_exclude": [],
+          "airports_include": [],
+          "airports_exclude": [],
+          "source": "https://www.finnair.com/us-en/finnair-plus/collect-and-use-avios/use-avios-on-award-flights-with-partners",
+          "note": "Iberia partner zone, copied from the chart's Iberia table (PR #326)."
+        },
+        "north-america": {
+          "countries": [
+            "CA",
+            "US"
+          ],
+          "regions": [],
+          "regions_exclude": [],
+          "airports_include": [],
+          "airports_exclude": [],
+          "source": "https://www.finnair.com/us-en/finnair-plus/collect-and-use-avios/use-avios-on-award-flights-with-partners",
+          "note": "Iberia partner zone, copied from the chart's Iberia table (PR #326)."
+        },
+        "south-africa": {
+          "countries": [
+            "ZA"
+          ],
+          "regions": [],
+          "regions_exclude": [],
+          "airports_include": [],
+          "airports_exclude": [],
+          "source": "https://www.finnair.com/us-en/finnair-plus/collect-and-use-avios/use-avios-on-award-flights-with-partners",
+          "note": "Iberia partner zone, copied from the chart's Iberia table (PR #326)."
+        },
+        "south-america": {
+          "countries": [
+            "AR",
+            "BO",
+            "BR",
+            "CL",
+            "CO",
+            "EC",
+            "PE",
+            "PY",
+            "UY",
+            "VE"
+          ],
+          "regions": [],
+          "regions_exclude": [],
+          "airports_include": [],
+          "airports_exclude": [],
+          "source": "https://www.finnair.com/us-en/finnair-plus/collect-and-use-avios/use-avios-on-award-flights-with-partners",
+          "note": "Iberia partner zone, copied from the chart's Iberia table (PR #326)."
+        },
+        "spain": {
+          "countries": [
+            "ES"
+          ],
+          "regions": [],
+          "regions_exclude": [
+            "ES-CN"
+          ],
+          "airports_include": [],
+          "airports_exclude": [],
+          "source": "https://www.finnair.com/us-en/finnair-plus/collect-and-use-avios/use-avios-on-award-flights-with-partners",
+          "note": "Iberia partner zone, copied from the chart's Iberia table (PR #326)."
+        }
+      },
+      "jal": {
+        "australia-nz": {
+          "countries": [
+            "AU",
+            "NZ"
+          ],
+          "regions": [],
+          "regions_exclude": [],
+          "airports_include": [],
+          "airports_exclude": [],
+          "source": "https://www.finnair.com/us-en/finnair-plus/collect-and-use-avios/use-avios-on-award-flights-with-partners",
+          "note": "Japan Airlines partner zone, copied from the chart's Japan Airlines table (PR #326)."
+        },
+        "china-guam": {
+          "countries": [
+            "CN",
+            "GU"
+          ],
+          "regions": [],
+          "regions_exclude": [],
+          "airports_include": [],
+          "airports_exclude": [],
+          "source": "https://www.finnair.com/us-en/finnair-plus/collect-and-use-avios/use-avios-on-award-flights-with-partners",
+          "note": "Japan Airlines partner zone, copied from the chart's Japan Airlines table (PR #326)."
+        },
+        "europe": {
+          "countries": [
+            "AD",
+            "AL",
+            "AT",
+            "BA",
+            "BE",
+            "BG",
+            "BY",
+            "CH",
+            "CZ",
+            "DE",
+            "DK",
+            "EE",
+            "ES",
+            "FI",
+            "FO",
+            "FR",
+            "GB",
+            "GG",
+            "GI",
+            "GR",
+            "HR",
+            "HU",
+            "IE",
+            "IM",
+            "IS",
+            "IT",
+            "JE",
+            "LI",
+            "LT",
+            "LU",
+            "LV",
+            "MC",
+            "MD",
+            "ME",
+            "MK",
+            "MT",
+            "NL",
+            "NO",
+            "PL",
+            "PT",
+            "RO",
+            "RS",
+            "SE",
+            "SI",
+            "SK",
+            "SM",
+            "UA",
+            "VA"
+          ],
+          "regions": [],
+          "regions_exclude": [],
+          "airports_include": [],
+          "airports_exclude": [],
+          "source": "https://www.finnair.com/us-en/finnair-plus/collect-and-use-avios/use-avios-on-award-flights-with-partners",
+          "note": "Japan Airlines partner zone, copied from the chart's Japan Airlines table (PR #326)."
+        },
+        "hawaii-india": {
+          "countries": [
+            "IN"
+          ],
+          "regions": [
+            "US-HI"
+          ],
+          "regions_exclude": [],
+          "airports_include": [],
+          "airports_exclude": [],
+          "source": "https://www.finnair.com/us-en/finnair-plus/collect-and-use-avios/use-avios-on-award-flights-with-partners",
+          "note": "Japan Airlines partner zone, copied from the chart's Japan Airlines table (PR #326)."
+        },
+        "japan": {
+          "countries": [
+            "JP"
+          ],
+          "regions": [],
+          "regions_exclude": [],
+          "airports_include": [],
+          "airports_exclude": [],
+          "source": "https://www.finnair.com/us-en/finnair-plus/collect-and-use-avios/use-avios-on-award-flights-with-partners",
+          "note": "Japan Airlines partner zone, copied from the chart's Japan Airlines table (PR #326)."
+        },
+        "korea": {
+          "countries": [
+            "KR"
+          ],
+          "regions": [],
+          "regions_exclude": [],
+          "airports_include": [],
+          "airports_exclude": [],
+          "source": "https://www.finnair.com/us-en/finnair-plus/collect-and-use-avios/use-avios-on-award-flights-with-partners",
+          "note": "Japan Airlines partner zone, copied from the chart's Japan Airlines table (PR #326)."
+        },
+        "pacific-area": {
+          "countries": [],
+          "regions": [],
+          "regions_exclude": [],
+          "airports_include": [],
+          "airports_exclude": [],
+          "source": "https://www.finnair.com/us-en/finnair-plus/collect-and-use-avios/use-avios-on-award-flights-with-partners",
+          "note": "Japan Airlines partner zone, copied from the chart's Japan Airlines table (PR #326)."
+        },
+        "south-asia": {
+          "countries": [],
+          "regions": [],
+          "regions_exclude": [],
+          "airports_include": [],
+          "airports_exclude": [],
+          "source": "https://www.finnair.com/us-en/finnair-plus/collect-and-use-avios/use-avios-on-award-flights-with-partners",
+          "note": "Japan Airlines partner zone, copied from the chart's Japan Airlines table (PR #326)."
+        },
+        "united-states": {
+          "countries": [
+            "US"
+          ],
+          "regions": [],
+          "regions_exclude": [
+            "US-HI"
+          ],
+          "airports_include": [],
+          "airports_exclude": [],
+          "source": "https://www.finnair.com/us-en/finnair-plus/collect-and-use-avios/use-avios-on-award-flights-with-partners",
+          "note": "Japan Airlines partner zone, copied from the chart's Japan Airlines table (PR #326)."
+        }
+      },
+      "latam": {
+        "central-america": {
+          "countries": [
+            "BZ",
+            "CR",
+            "GT",
+            "HN",
+            "NI",
+            "PA",
+            "SV"
+          ],
+          "regions": [],
+          "regions_exclude": [],
+          "airports_include": [],
+          "airports_exclude": [],
+          "source": "https://www.finnair.com/us-en/finnair-plus/collect-and-use-avios/use-avios-on-award-flights-with-partners",
+          "note": "LATAM partner zone, copied from the chart's LATAM table (PR #326)."
+        },
+        "chile": {
+          "countries": [
+            "CL"
+          ],
+          "regions": [],
+          "regions_exclude": [],
+          "airports_include": [],
+          "airports_exclude": [
+            "IPC"
+          ],
+          "source": "https://www.finnair.com/us-en/finnair-plus/collect-and-use-avios/use-avios-on-award-flights-with-partners",
+          "note": "LATAM partner zone, copied from the chart's LATAM table (PR #326)."
+        },
+        "easter-island": {
+          "countries": [],
+          "regions": [],
+          "regions_exclude": [],
+          "airports_include": [
+            "IPC"
+          ],
+          "airports_exclude": [],
+          "source": "https://www.finnair.com/us-en/finnair-plus/collect-and-use-avios/use-avios-on-award-flights-with-partners",
+          "note": "LATAM partner zone, copied from the chart's LATAM table (PR #326)."
+        },
+        "europe": {
+          "countries": [
+            "AD",
+            "AL",
+            "AT",
+            "BA",
+            "BE",
+            "BG",
+            "BY",
+            "CH",
+            "CZ",
+            "DE",
+            "DK",
+            "EE",
+            "ES",
+            "FI",
+            "FO",
+            "FR",
+            "GB",
+            "GG",
+            "GI",
+            "GR",
+            "HR",
+            "HU",
+            "IE",
+            "IM",
+            "IS",
+            "IT",
+            "JE",
+            "LI",
+            "LT",
+            "LU",
+            "LV",
+            "MC",
+            "MD",
+            "ME",
+            "MK",
+            "MT",
+            "NL",
+            "NO",
+            "PL",
+            "PT",
+            "RO",
+            "RS",
+            "SE",
+            "SI",
+            "SK",
+            "SM",
+            "UA",
+            "VA"
+          ],
+          "regions": [],
+          "regions_exclude": [],
+          "airports_include": [],
+          "airports_exclude": [],
+          "source": "https://www.finnair.com/us-en/finnair-plus/collect-and-use-avios/use-avios-on-award-flights-with-partners",
+          "note": "LATAM partner zone, copied from the chart's LATAM table (PR #326)."
+        },
+        "north-america": {
+          "countries": [
+            "CA",
+            "US"
+          ],
+          "regions": [],
+          "regions_exclude": [],
+          "airports_include": [],
+          "airports_exclude": [],
+          "source": "https://www.finnair.com/us-en/finnair-plus/collect-and-use-avios/use-avios-on-award-flights-with-partners",
+          "note": "LATAM partner zone, copied from the chart's LATAM table (PR #326)."
+        },
+        "peru": {
+          "countries": [
+            "PE"
+          ],
+          "regions": [],
+          "regions_exclude": [],
+          "airports_include": [],
+          "airports_exclude": [],
+          "source": "https://www.finnair.com/us-en/finnair-plus/collect-and-use-avios/use-avios-on-award-flights-with-partners",
+          "note": "LATAM partner zone, copied from the chart's LATAM table (PR #326)."
+        },
+        "south-america": {
+          "countries": [
+            "AR",
+            "BO",
+            "CO",
+            "EC",
+            "PY",
+            "UY",
+            "VE"
+          ],
+          "regions": [],
+          "regions_exclude": [],
+          "airports_include": [],
+          "airports_exclude": [],
+          "source": "https://www.finnair.com/us-en/finnair-plus/collect-and-use-avios/use-avios-on-award-flights-with-partners",
+          "note": "LATAM partner zone, copied from the chart's LATAM table (PR #326)."
+        }
+      },
+      "malaysia": {
+        "australia-me-nz": {
+          "countries": [
+            "AE",
+            "AU",
+            "BH",
+            "IL",
+            "IQ",
+            "IR",
+            "JO",
+            "KW",
+            "LB",
+            "NZ",
+            "OM",
+            "QA",
+            "SA",
+            "SY",
+            "YE"
+          ],
+          "regions": [],
+          "regions_exclude": [],
+          "airports_include": [],
+          "airports_exclude": [],
+          "source": "https://www.finnair.com/us-en/finnair-plus/collect-and-use-avios/use-avios-on-award-flights-with-partners",
+          "note": "Malaysia Airlines partner zone, copied from the chart's Malaysia Airlines table (PR #326)."
+        },
+        "europe": {
+          "countries": [
+            "AD",
+            "AL",
+            "AT",
+            "BA",
+            "BE",
+            "BG",
+            "BY",
+            "CH",
+            "CZ",
+            "DE",
+            "DK",
+            "EE",
+            "ES",
+            "FI",
+            "FO",
+            "FR",
+            "GB",
+            "GG",
+            "GI",
+            "GR",
+            "HR",
+            "HU",
+            "IE",
+            "IM",
+            "IS",
+            "IT",
+            "JE",
+            "LI",
+            "LT",
+            "LU",
+            "LV",
+            "MC",
+            "MD",
+            "ME",
+            "MK",
+            "MT",
+            "NL",
+            "NO",
+            "PL",
+            "PT",
+            "RO",
+            "RS",
+            "SE",
+            "SI",
+            "SK",
+            "SM",
+            "UA",
+            "VA"
+          ],
+          "regions": [],
+          "regions_exclude": [],
+          "airports_include": [],
+          "airports_exclude": [],
+          "source": "https://www.finnair.com/us-en/finnair-plus/collect-and-use-avios/use-avios-on-award-flights-with-partners",
+          "note": "Malaysia Airlines partner zone, copied from the chart's Malaysia Airlines table (PR #326)."
+        },
+        "hk-philippines": {
+          "countries": [
+            "HK",
+            "PH"
+          ],
+          "regions": [],
+          "regions_exclude": [],
+          "airports_include": [],
+          "airports_exclude": [],
+          "source": "https://www.finnair.com/us-en/finnair-plus/collect-and-use-avios/use-avios-on-award-flights-with-partners",
+          "note": "Malaysia Airlines partner zone, copied from the chart's Malaysia Airlines table (PR #326)."
+        },
+        "malaysia": {
+          "countries": [
+            "MY"
+          ],
+          "regions": [],
+          "regions_exclude": [],
+          "airports_include": [],
+          "airports_exclude": [],
+          "source": "https://www.finnair.com/us-en/finnair-plus/collect-and-use-avios/use-avios-on-award-flights-with-partners",
+          "note": "Malaysia Airlines partner zone, copied from the chart's Malaysia Airlines table (PR #326)."
+        },
+        "north-america": {
+          "countries": [
+            "CA",
+            "US"
+          ],
+          "regions": [],
+          "regions_exclude": [],
+          "airports_include": [],
+          "airports_exclude": [],
+          "source": "https://www.finnair.com/us-en/finnair-plus/collect-and-use-avios/use-avios-on-award-flights-with-partners",
+          "note": "Malaysia Airlines partner zone, copied from the chart's Malaysia Airlines table (PR #326)."
+        },
+        "rest-of-asia": {
+          "countries": [
+            "BD",
+            "BT",
+            "CN",
+            "IN",
+            "JP",
+            "KR",
+            "LA",
+            "LK",
+            "MN",
+            "MO",
+            "MV",
+            "NP",
+            "PK",
+            "TL",
+            "TW"
+          ],
+          "regions": [],
+          "regions_exclude": [],
+          "airports_include": [],
+          "airports_exclude": [],
+          "source": "https://www.finnair.com/us-en/finnair-plus/collect-and-use-avios/use-avios-on-award-flights-with-partners",
+          "note": "Malaysia Airlines partner zone, copied from the chart's Malaysia Airlines table (PR #326)."
+        },
+        "singapore": {
+          "countries": [
+            "SG"
+          ],
+          "regions": [],
+          "regions_exclude": [],
+          "airports_include": [],
+          "airports_exclude": [],
+          "source": "https://www.finnair.com/us-en/finnair-plus/collect-and-use-avios/use-avios-on-award-flights-with-partners",
+          "note": "Malaysia Airlines partner zone, copied from the chart's Malaysia Airlines table (PR #326)."
+        },
+        "southeast-asia": {
+          "countries": [
+            "BN",
+            "ID",
+            "KH",
+            "MM",
+            "TH",
+            "VN"
+          ],
+          "regions": [],
+          "regions_exclude": [],
+          "airports_include": [],
+          "airports_exclude": [],
+          "source": "https://www.finnair.com/us-en/finnair-plus/collect-and-use-avios/use-avios-on-award-flights-with-partners",
+          "note": "Malaysia Airlines partner zone, copied from the chart's Malaysia Airlines table (PR #326)."
+        }
+      },
+      "oman-air": {
+        "africa": {
+          "countries": [
+            "AO",
+            "BF",
+            "BI",
+            "BJ",
+            "BW",
+            "CD",
+            "CF",
+            "CG",
+            "CI",
+            "CM",
+            "CV",
+            "DJ",
+            "DZ",
+            "ER",
+            "ET",
+            "GA",
+            "GH",
+            "GM",
+            "GN",
+            "GQ",
+            "GW",
+            "KE",
+            "KM",
+            "LR",
+            "LS",
+            "LY",
+            "MA",
+            "MG",
+            "ML",
+            "MR",
+            "MU",
+            "MW",
+            "MZ",
+            "NA",
+            "NE",
+            "NG",
+            "RE",
+            "RW",
+            "SC",
+            "SD",
+            "SH",
+            "SL",
+            "SN",
+            "SO",
+            "SS",
+            "ST",
+            "SZ",
+            "TD",
+            "TG",
+            "TN",
+            "TZ",
+            "UG",
+            "YT",
+            "ZA",
+            "ZM",
+            "ZW"
+          ],
+          "regions": [],
+          "regions_exclude": [],
+          "airports_include": [],
+          "airports_exclude": [],
+          "source": "https://www.finnair.com/us-en/finnair-plus/collect-and-use-avios/use-avios-on-award-flights-with-partners",
+          "note": "Oman Air partner zone, copied from the chart's Oman Air table (PR #326)."
+        },
+        "east-asia": {
+          "countries": [
+            "CN",
+            "ID",
+            "MY",
+            "PH"
+          ],
+          "regions": [],
+          "regions_exclude": [],
+          "airports_include": [],
+          "airports_exclude": [],
+          "source": "https://www.finnair.com/us-en/finnair-plus/collect-and-use-avios/use-avios-on-award-flights-with-partners",
+          "note": "Oman Air partner zone, copied from the chart's Oman Air table (PR #326)."
+        },
+        "egypt-jordan": {
+          "countries": [
+            "EG",
+            "JO"
+          ],
+          "regions": [],
+          "regions_exclude": [],
+          "airports_include": [],
+          "airports_exclude": [],
+          "source": "https://www.finnair.com/us-en/finnair-plus/collect-and-use-avios/use-avios-on-award-flights-with-partners",
+          "note": "Oman Air partner zone, copied from the chart's Oman Air table (PR #326)."
+        },
+        "gulf": {
+          "countries": [
+            "AE",
+            "BH",
+            "KW",
+            "QA"
+          ],
+          "regions": [],
+          "regions_exclude": [],
+          "airports_include": [],
+          "airports_exclude": [],
+          "source": "https://www.finnair.com/us-en/finnair-plus/collect-and-use-avios/use-avios-on-award-flights-with-partners",
+          "note": "Oman Air partner zone, copied from the chart's Oman Air table (PR #326)."
+        },
+        "northern-europe": {
+          "countries": [
+            "FI"
+          ],
+          "regions": [],
+          "regions_exclude": [],
+          "airports_include": [
+            "ARN",
+            "BMA",
+            "BOO",
+            "CPH",
+            "GDN",
+            "GOT",
+            "KKN",
+            "NYO",
+            "OSL",
+            "RIX",
+            "TLL",
+            "TRD",
+            "TRF",
+            "VBY",
+            "VNO",
+            "VST",
+            "WAW",
+            "WMI"
+          ],
+          "airports_exclude": [],
+          "source": "https://www.finnair.com/us-en/finnair-plus/collect-and-use-avios/use-avios-on-award-flights-with-partners",
+          "note": "Oman Air partner zone, copied from the chart's Oman Air table (PR #326)."
+        },
+        "oman": {
+          "countries": [
+            "OM"
+          ],
+          "regions": [],
+          "regions_exclude": [],
+          "airports_include": [],
+          "airports_exclude": [],
+          "source": "https://www.finnair.com/us-en/finnair-plus/collect-and-use-avios/use-avios-on-award-flights-with-partners",
+          "note": "Oman Air partner zone, copied from the chart's Oman Air table (PR #326)."
+        },
+        "pakistan-saudi-arabia": {
+          "countries": [
+            "PK",
+            "SA"
+          ],
+          "regions": [],
+          "regions_exclude": [],
+          "airports_include": [],
+          "airports_exclude": [],
+          "source": "https://www.finnair.com/us-en/finnair-plus/collect-and-use-avios/use-avios-on-award-flights-with-partners",
+          "note": "Oman Air partner zone, copied from the chart's Oman Air table (PR #326)."
+        },
+        "russia-turkey": {
+          "countries": [
+            "RU",
+            "TR"
+          ],
+          "regions": [],
+          "regions_exclude": [],
+          "airports_include": [],
+          "airports_exclude": [],
+          "source": "https://www.finnair.com/us-en/finnair-plus/collect-and-use-avios/use-avios-on-award-flights-with-partners",
+          "note": "Oman Air partner zone, copied from the chart's Oman Air table (PR #326)."
+        },
+        "south-asia": {
+          "countries": [
+            "BD",
+            "IN",
+            "LK"
+          ],
+          "regions": [],
+          "regions_exclude": [],
+          "airports_include": [],
+          "airports_exclude": [],
+          "source": "https://www.finnair.com/us-en/finnair-plus/collect-and-use-avios/use-avios-on-award-flights-with-partners",
+          "note": "Oman Air partner zone, copied from the chart's Oman Air table (PR #326)."
+        },
+        "thailand": {
+          "countries": [
+            "TH"
+          ],
+          "regions": [],
+          "regions_exclude": [],
+          "airports_include": [],
+          "airports_exclude": [],
+          "source": "https://www.finnair.com/us-en/finnair-plus/collect-and-use-avios/use-avios-on-award-flights-with-partners",
+          "note": "Oman Air partner zone, copied from the chart's Oman Air table (PR #326)."
+        },
+        "western-europe": {
+          "countries": [
+            "AD",
+            "AT",
+            "BE",
+            "CH",
+            "DE",
+            "ES",
+            "FR",
+            "GB",
+            "IE",
+            "IT",
+            "LI",
+            "LU",
+            "MC",
+            "NL",
+            "PT",
+            "SM",
+            "VA"
+          ],
+          "regions": [],
+          "regions_exclude": [],
+          "airports_include": [],
+          "airports_exclude": [],
+          "source": "https://www.finnair.com/us-en/finnair-plus/collect-and-use-avios/use-avios-on-award-flights-with-partners",
+          "note": "Oman Air partner zone, copied from the chart's Oman Air table (PR #326)."
+        }
+      },
+      "qantas": {
+        "africa": {
+          "countries": [
+            "AO",
+            "BF",
+            "BI",
+            "BJ",
+            "BW",
+            "CD",
+            "CF",
+            "CG",
+            "CI",
+            "CM",
+            "CV",
+            "DJ",
+            "DZ",
+            "EG",
+            "ER",
+            "ET",
+            "GA",
+            "GH",
+            "GM",
+            "GN",
+            "GQ",
+            "GW",
+            "KE",
+            "KM",
+            "LR",
+            "LS",
+            "LY",
+            "MA",
+            "MG",
+            "ML",
+            "MR",
+            "MU",
+            "MW",
+            "MZ",
+            "NA",
+            "NE",
+            "NG",
+            "RE",
+            "RW",
+            "SC",
+            "SD",
+            "SH",
+            "SL",
+            "SN",
+            "SO",
+            "SS",
+            "ST",
+            "SZ",
+            "TD",
+            "TG",
+            "TN",
+            "TZ",
+            "UG",
+            "YT",
+            "ZA",
+            "ZM",
+            "ZW"
+          ],
+          "regions": [],
+          "regions_exclude": [],
+          "airports_include": [],
+          "airports_exclude": [],
+          "source": "https://www.finnair.com/us-en/finnair-plus/collect-and-use-avios/use-avios-on-award-flights-with-partners",
+          "note": "Qantas partner zone, copied from the chart's Qantas table (PR #326)."
+        },
+        "asia": {
+          "countries": [
+            "BD",
+            "BN",
+            "BT",
+            "CN",
+            "HK",
+            "ID",
+            "IN",
+            "JP",
+            "KH",
+            "KR",
+            "LA",
+            "LK",
+            "MM",
+            "MN",
+            "MO",
+            "MV",
+            "MY",
+            "NP",
+            "PH",
+            "PK",
+            "SG",
+            "TH",
+            "TL",
+            "TW",
+            "VN"
+          ],
+          "regions": [],
+          "regions_exclude": [],
+          "airports_include": [],
+          "airports_exclude": [],
+          "source": "https://www.finnair.com/us-en/finnair-plus/collect-and-use-avios/use-avios-on-award-flights-with-partners",
+          "note": "Qantas partner zone, copied from the chart's Qantas table (PR #326)."
+        },
+        "australia": {
+          "countries": [
+            "AU"
+          ],
+          "regions": [],
+          "regions_exclude": [],
+          "airports_include": [],
+          "airports_exclude": [],
+          "source": "https://www.finnair.com/us-en/finnair-plus/collect-and-use-avios/use-avios-on-award-flights-with-partners",
+          "note": "Qantas partner zone, copied from the chart's Qantas table (PR #326)."
+        },
+        "europe": {
+          "countries": [
+            "AD",
+            "AL",
+            "AT",
+            "BA",
+            "BE",
+            "BG",
+            "BY",
+            "CH",
+            "CZ",
+            "DE",
+            "DK",
+            "EE",
+            "ES",
+            "FI",
+            "FO",
+            "FR",
+            "GB",
+            "GG",
+            "GI",
+            "GR",
+            "HR",
+            "HU",
+            "IE",
+            "IM",
+            "IS",
+            "IT",
+            "JE",
+            "LI",
+            "LT",
+            "LU",
+            "LV",
+            "MC",
+            "MD",
+            "ME",
+            "MK",
+            "MT",
+            "NL",
+            "NO",
+            "PL",
+            "PT",
+            "RO",
+            "RS",
+            "SE",
+            "SI",
+            "SK",
+            "SM",
+            "UA",
+            "VA"
+          ],
+          "regions": [],
+          "regions_exclude": [],
+          "airports_include": [],
+          "airports_exclude": [],
+          "source": "https://www.finnair.com/us-en/finnair-plus/collect-and-use-avios/use-avios-on-award-flights-with-partners",
+          "note": "Qantas partner zone, copied from the chart's Qantas table (PR #326)."
+        },
+        "new-caledonia-png": {
+          "countries": [
+            "NC",
+            "PG"
+          ],
+          "regions": [],
+          "regions_exclude": [],
+          "airports_include": [],
+          "airports_exclude": [],
+          "source": "https://www.finnair.com/us-en/finnair-plus/collect-and-use-avios/use-avios-on-award-flights-with-partners",
+          "note": "Qantas partner zone, copied from the chart's Qantas table (PR #326)."
+        },
+        "new-zealand": {
+          "countries": [
+            "NZ"
+          ],
+          "regions": [],
+          "regions_exclude": [],
+          "airports_include": [],
+          "airports_exclude": [],
+          "source": "https://www.finnair.com/us-en/finnair-plus/collect-and-use-avios/use-avios-on-award-flights-with-partners",
+          "note": "Qantas partner zone, copied from the chart's Qantas table (PR #326)."
+        },
+        "north-america": {
+          "countries": [
+            "CA",
+            "US"
+          ],
+          "regions": [],
+          "regions_exclude": [
+            "US-HI"
+          ],
+          "airports_include": [],
+          "airports_exclude": [],
+          "source": "https://www.finnair.com/us-en/finnair-plus/collect-and-use-avios/use-avios-on-award-flights-with-partners",
+          "note": "Qantas partner zone, copied from the chart's Qantas table (PR #326)."
+        },
+        "south-america": {
+          "countries": [
+            "AR",
+            "BO",
+            "BR",
+            "CL",
+            "CO",
+            "EC",
+            "PE",
+            "PY",
+            "UY",
+            "VE"
+          ],
+          "regions": [],
+          "regions_exclude": [],
+          "airports_include": [],
+          "airports_exclude": [],
+          "source": "https://www.finnair.com/us-en/finnair-plus/collect-and-use-avios/use-avios-on-award-flights-with-partners",
+          "note": "Qantas partner zone, copied from the chart's Qantas table (PR #326)."
+        },
+        "tahiti": {
+          "countries": [],
+          "regions": [],
+          "regions_exclude": [],
+          "airports_include": [
+            "PPT"
+          ],
+          "airports_exclude": [],
+          "source": "https://www.finnair.com/us-en/finnair-plus/collect-and-use-avios/use-avios-on-award-flights-with-partners",
+          "note": "Qantas partner zone, copied from the chart's Qantas table (PR #326)."
+        }
+      },
+      "qatar": {
+        "africa-south-asia-turkey": {
+          "countries": [
+            "AO",
+            "BD",
+            "BF",
+            "BI",
+            "BJ",
+            "BW",
+            "CD",
+            "CF",
+            "CG",
+            "CI",
+            "CM",
+            "CV",
+            "DJ",
+            "DZ",
+            "EG",
+            "ER",
+            "ET",
+            "GA",
+            "GH",
+            "GM",
+            "GN",
+            "GQ",
+            "GW",
+            "IN",
+            "KE",
+            "KM",
+            "LK",
+            "LR",
+            "LS",
+            "LY",
+            "MA",
+            "MG",
+            "ML",
+            "MR",
+            "MU",
+            "MV",
+            "MW",
+            "MZ",
+            "NA",
+            "NE",
+            "NG",
+            "NP",
+            "RE",
+            "RW",
+            "SC",
+            "SD",
+            "SH",
+            "SL",
+            "SN",
+            "SO",
+            "SS",
+            "ST",
+            "SZ",
+            "TD",
+            "TG",
+            "TN",
+            "TR",
+            "TZ",
+            "UG",
+            "YT",
+            "ZM",
+            "ZW"
+          ],
+          "regions": [],
+          "regions_exclude": [],
+          "airports_include": [],
+          "airports_exclude": [],
+          "source": "https://www.finnair.com/us-en/finnair-plus/collect-and-use-avios/use-avios-on-award-flights-with-partners",
+          "note": "Qatar Airways partner zone, copied from the chart's Qatar Airways table (PR #326)."
+        },
+        "australia-north-america": {
+          "countries": [
+            "AU",
+            "CA",
+            "US"
+          ],
+          "regions": [],
+          "regions_exclude": [],
+          "airports_include": [],
+          "airports_exclude": [],
+          "source": "https://www.finnair.com/us-en/finnair-plus/collect-and-use-avios/use-avios-on-award-flights-with-partners",
+          "note": "Qatar Airways partner zone, copied from the chart's Qatar Airways table (PR #326)."
+        },
+        "bahrain-uae": {
+          "countries": [
+            "AE",
+            "BH"
+          ],
+          "regions": [],
+          "regions_exclude": [],
+          "airports_include": [],
+          "airports_exclude": [],
+          "source": "https://www.finnair.com/us-en/finnair-plus/collect-and-use-avios/use-avios-on-award-flights-with-partners",
+          "note": "Qatar Airways partner zone, copied from the chart's Qatar Airways table (PR #326)."
+        },
+        "europe": {
+          "countries": [
+            "AD",
+            "AL",
+            "AT",
+            "BA",
+            "BE",
+            "BG",
+            "BY",
+            "CH",
+            "CZ",
+            "DE",
+            "DK",
+            "EE",
+            "ES",
+            "FI",
+            "FO",
+            "FR",
+            "GB",
+            "GG",
+            "GI",
+            "GR",
+            "HR",
+            "HU",
+            "IE",
+            "IM",
+            "IS",
+            "IT",
+            "JE",
+            "LI",
+            "LT",
+            "LU",
+            "LV",
+            "MC",
+            "MD",
+            "ME",
+            "MK",
+            "MT",
+            "NL",
+            "NO",
+            "PL",
+            "PT",
+            "RO",
+            "RS",
+            "SE",
+            "SI",
+            "SK",
+            "SM",
+            "UA",
+            "VA"
+          ],
+          "regions": [],
+          "regions_exclude": [],
+          "airports_include": [],
+          "airports_exclude": [],
+          "source": "https://www.finnair.com/us-en/finnair-plus/collect-and-use-avios/use-avios-on-award-flights-with-partners",
+          "note": "Qatar Airways partner zone, copied from the chart's Qatar Airways table (PR #326)."
+        },
+        "kuwait-oman": {
+          "countries": [
+            "KW",
+            "OM"
+          ],
+          "regions": [],
+          "regions_exclude": [],
+          "airports_include": [],
+          "airports_exclude": [],
+          "source": "https://www.finnair.com/us-en/finnair-plus/collect-and-use-avios/use-avios-on-award-flights-with-partners",
+          "note": "Qatar Airways partner zone, copied from the chart's Qatar Airways table (PR #326)."
+        },
+        "middle-east-pakistan": {
+          "countries": [
+            "IQ",
+            "IR",
+            "JO",
+            "LB",
+            "PK",
+            "SA",
+            "YE"
+          ],
+          "regions": [],
+          "regions_exclude": [],
+          "airports_include": [],
+          "airports_exclude": [],
+          "source": "https://www.finnair.com/us-en/finnair-plus/collect-and-use-avios/use-avios-on-award-flights-with-partners",
+          "note": "Qatar Airways partner zone, copied from the chart's Qatar Airways table (PR #326)."
+        },
+        "new-zealand-south-america": {
+          "countries": [
+            "AR",
+            "BO",
+            "BR",
+            "CL",
+            "CO",
+            "EC",
+            "NZ",
+            "PE",
+            "PY",
+            "UY",
+            "VE"
+          ],
+          "regions": [],
+          "regions_exclude": [],
+          "airports_include": [],
+          "airports_exclude": [],
+          "source": "https://www.finnair.com/us-en/finnair-plus/collect-and-use-avios/use-avios-on-award-flights-with-partners",
+          "note": "Qatar Airways partner zone, copied from the chart's Qatar Airways table (PR #326)."
+        },
+        "qatar": {
+          "countries": [
+            "QA"
+          ],
+          "regions": [],
+          "regions_exclude": [],
+          "airports_include": [],
+          "airports_exclude": [],
+          "source": "https://www.finnair.com/us-en/finnair-plus/collect-and-use-avios/use-avios-on-award-flights-with-partners",
+          "note": "Qatar Airways partner zone, copied from the chart's Qatar Airways table (PR #326)."
+        },
+        "rest-of-asia-south-africa": {
+          "countries": [
+            "BN",
+            "BT",
+            "CN",
+            "HK",
+            "ID",
+            "JP",
+            "KG",
+            "KH",
+            "KR",
+            "KZ",
+            "LA",
+            "MM",
+            "MN",
+            "MO",
+            "MY",
+            "PH",
+            "SG",
+            "TH",
+            "TJ",
+            "TL",
+            "TM",
+            "TW",
+            "UZ",
+            "VN",
+            "ZA"
+          ],
+          "regions": [],
+          "regions_exclude": [],
+          "airports_include": [],
+          "airports_exclude": [],
+          "source": "https://www.finnair.com/us-en/finnair-plus/collect-and-use-avios/use-avios-on-award-flights-with-partners",
+          "note": "Qatar Airways partner zone, copied from the chart's Qatar Airways table (PR #326)."
+        }
+      },
+      "royal-air-maroc": {
+        "america": {
+          "countries": [
+            "BR",
+            "CA",
+            "US"
+          ],
+          "regions": [],
+          "regions_exclude": [],
+          "airports_include": [],
+          "airports_exclude": [],
+          "source": "https://www.finnair.com/us-en/finnair-plus/collect-and-use-avios/use-avios-on-award-flights-with-partners",
+          "note": "Royal Air Maroc partner zone, copied from the chart's Royal Air Maroc table (PR #326)."
+        },
+        "central-africa": {
+          "countries": [],
+          "regions": [],
+          "regions_exclude": [],
+          "airports_include": [],
+          "airports_exclude": [],
+          "source": "https://www.finnair.com/us-en/finnair-plus/collect-and-use-avios/use-avios-on-award-flights-with-partners",
+          "note": "Royal Air Maroc partner zone, copied from the chart's Royal Air Maroc table (PR #326)."
+        },
+        "europe": {
+          "countries": [
+            "AD",
+            "AL",
+            "AT",
+            "BA",
+            "BE",
+            "BG",
+            "BY",
+            "CH",
+            "CZ",
+            "DE",
+            "DK",
+            "EE",
+            "FI",
+            "FO",
+            "FR",
+            "GB",
+            "GG",
+            "GI",
+            "GR",
+            "HR",
+            "HU",
+            "IE",
+            "IM",
+            "IS",
+            "IT",
+            "JE",
+            "LI",
+            "LT",
+            "LU",
+            "LV",
+            "MC",
+            "MD",
+            "ME",
+            "MK",
+            "MT",
+            "NL",
+            "NO",
+            "PL",
+            "RO",
+            "RS",
+            "SE",
+            "SI",
+            "SK",
+            "SM",
+            "UA",
+            "VA"
+          ],
+          "regions": [],
+          "regions_exclude": [],
+          "airports_include": [],
+          "airports_exclude": [],
+          "source": "https://www.finnair.com/us-en/finnair-plus/collect-and-use-avios/use-avios-on-award-flights-with-partners",
+          "note": "Royal Air Maroc partner zone, copied from the chart's Royal Air Maroc table (PR #326)."
+        },
+        "iberia-maghreb": {
+          "countries": [
+            "DZ",
+            "ES",
+            "LY",
+            "MR",
+            "PT",
+            "TN"
+          ],
+          "regions": [],
+          "regions_exclude": [],
+          "airports_include": [],
+          "airports_exclude": [],
+          "source": "https://www.finnair.com/us-en/finnair-plus/collect-and-use-avios/use-avios-on-award-flights-with-partners",
+          "note": "Royal Air Maroc partner zone, copied from the chart's Royal Air Maroc table (PR #326)."
+        },
+        "middle-east": {
+          "countries": [
+            "AE",
+            "BH",
+            "IL",
+            "IQ",
+            "IR",
+            "JO",
+            "KW",
+            "LB",
+            "OM",
+            "QA",
+            "SA",
+            "SY",
+            "YE"
+          ],
+          "regions": [],
+          "regions_exclude": [],
+          "airports_include": [],
+          "airports_exclude": [],
+          "source": "https://www.finnair.com/us-en/finnair-plus/collect-and-use-avios/use-avios-on-award-flights-with-partners",
+          "note": "Royal Air Maroc partner zone, copied from the chart's Royal Air Maroc table (PR #326)."
+        },
+        "morocco": {
+          "countries": [
+            "MA"
+          ],
+          "regions": [],
+          "regions_exclude": [],
+          "airports_include": [],
+          "airports_exclude": [],
+          "source": "https://www.finnair.com/us-en/finnair-plus/collect-and-use-avios/use-avios-on-award-flights-with-partners",
+          "note": "Royal Air Maroc partner zone, copied from the chart's Royal Air Maroc table (PR #326)."
+        },
+        "south-africa": {
+          "countries": [
+            "AO",
+            "CF",
+            "CG",
+            "CM",
+            "GA",
+            "GQ",
+            "KE"
+          ],
+          "regions": [],
+          "regions_exclude": [],
+          "airports_include": [],
+          "airports_exclude": [],
+          "source": "https://www.finnair.com/us-en/finnair-plus/collect-and-use-avios/use-avios-on-award-flights-with-partners",
+          "note": "Royal Air Maroc partner zone, copied from the chart's Royal Air Maroc table (PR #326)."
+        }
+      },
+      "royal-jordanian": {
+        "asia": {
+          "countries": [
+            "BD",
+            "BN",
+            "BT",
+            "CN",
+            "HK",
+            "ID",
+            "IN",
+            "JP",
+            "KH",
+            "KR",
+            "LA",
+            "LK",
+            "MM",
+            "MN",
+            "MO",
+            "MV",
+            "MY",
+            "NP",
+            "PH",
+            "PK",
+            "SG",
+            "TH",
+            "TL",
+            "TW",
+            "VN"
+          ],
+          "regions": [],
+          "regions_exclude": [],
+          "airports_include": [],
+          "airports_exclude": [],
+          "source": "https://www.finnair.com/us-en/finnair-plus/collect-and-use-avios/use-avios-on-award-flights-with-partners",
+          "note": "Royal Jordanian partner zone, copied from the chart's Royal Jordanian table (PR #326)."
+        },
+        "europe": {
+          "countries": [
+            "AD",
+            "AL",
+            "AT",
+            "BA",
+            "BE",
+            "BG",
+            "BY",
+            "CH",
+            "CZ",
+            "DE",
+            "DK",
+            "EE",
+            "ES",
+            "FI",
+            "FO",
+            "FR",
+            "GB",
+            "GG",
+            "GI",
+            "GR",
+            "HR",
+            "HU",
+            "IE",
+            "IM",
+            "IS",
+            "IT",
+            "JE",
+            "LI",
+            "LT",
+            "LU",
+            "LV",
+            "MC",
+            "MD",
+            "ME",
+            "MK",
+            "MT",
+            "NL",
+            "NO",
+            "PL",
+            "PT",
+            "RO",
+            "RS",
+            "SE",
+            "SI",
+            "SK",
+            "SM",
+            "UA",
+            "VA"
+          ],
+          "regions": [],
+          "regions_exclude": [],
+          "airports_include": [],
+          "airports_exclude": [],
+          "source": "https://www.finnair.com/us-en/finnair-plus/collect-and-use-avios/use-avios-on-award-flights-with-partners",
+          "note": "Royal Jordanian partner zone, copied from the chart's Royal Jordanian table (PR #326)."
+        },
+        "jordan": {
+          "countries": [
+            "JO"
+          ],
+          "regions": [],
+          "regions_exclude": [],
+          "airports_include": [],
+          "airports_exclude": [],
+          "source": "https://www.finnair.com/us-en/finnair-plus/collect-and-use-avios/use-avios-on-award-flights-with-partners",
+          "note": "Royal Jordanian partner zone, copied from the chart's Royal Jordanian table (PR #326)."
+        },
+        "middle-east": {
+          "countries": [
+            "AE",
+            "BH",
+            "IL",
+            "IQ",
+            "IR",
+            "KW",
+            "LB",
+            "OM",
+            "QA",
+            "SA",
+            "SY",
+            "YE"
+          ],
+          "regions": [],
+          "regions_exclude": [],
+          "airports_include": [],
+          "airports_exclude": [],
+          "source": "https://www.finnair.com/us-en/finnair-plus/collect-and-use-avios/use-avios-on-award-flights-with-partners",
+          "note": "Royal Jordanian partner zone, copied from the chart's Royal Jordanian table (PR #326)."
+        },
+        "north-america": {
+          "countries": [
+            "CA",
+            "US"
+          ],
+          "regions": [],
+          "regions_exclude": [],
+          "airports_include": [],
+          "airports_exclude": [],
+          "source": "https://www.finnair.com/us-en/finnair-plus/collect-and-use-avios/use-avios-on-award-flights-with-partners",
+          "note": "Royal Jordanian partner zone, copied from the chart's Royal Jordanian table (PR #326)."
+        }
+      },
+      "srilankan": {
+        "delhi-southeast-asia": {
+          "countries": [
+            "ID",
+            "MY",
+            "SG",
+            "TH"
+          ],
+          "regions": [],
+          "regions_exclude": [],
+          "airports_include": [
+            "DEL"
+          ],
+          "airports_exclude": [],
+          "source": "https://www.finnair.com/us-en/finnair-plus/collect-and-use-avios/use-avios-on-award-flights-with-partners",
+          "note": "SriLankan Airlines partner zone, copied from the chart's SriLankan Airlines table (PR #326)."
+        },
+        "europe-china-japan": {
+          "countries": [
+            "AD",
+            "AL",
+            "AT",
+            "BA",
+            "BE",
+            "BG",
+            "BY",
+            "CH",
+            "CN",
+            "CZ",
+            "DE",
+            "DK",
+            "EE",
+            "ES",
+            "FI",
+            "FO",
+            "FR",
+            "GB",
+            "GG",
+            "GI",
+            "GR",
+            "HR",
+            "HU",
+            "IE",
+            "IM",
+            "IS",
+            "IT",
+            "JE",
+            "JP",
+            "LI",
+            "LT",
+            "LU",
+            "LV",
+            "MC",
+            "MD",
+            "ME",
+            "MK",
+            "MT",
+            "NL",
+            "NO",
+            "PL",
+            "PT",
+            "RO",
+            "RS",
+            "SE",
+            "SI",
+            "SK",
+            "SM",
+            "UA",
+            "VA"
+          ],
+          "regions": [],
+          "regions_exclude": [],
+          "airports_include": [],
+          "airports_exclude": [],
+          "source": "https://www.finnair.com/us-en/finnair-plus/collect-and-use-avios/use-avios-on-award-flights-with-partners",
+          "note": "SriLankan Airlines partner zone, copied from the chart's SriLankan Airlines table (PR #326)."
+        },
+        "india-maldives": {
+          "countries": [
+            "IN",
+            "MV"
+          ],
+          "regions": [],
+          "regions_exclude": [],
+          "airports_include": [],
+          "airports_exclude": [
+            "DEL"
+          ],
+          "source": "https://www.finnair.com/us-en/finnair-plus/collect-and-use-avios/use-avios-on-award-flights-with-partners",
+          "note": "SriLankan Airlines partner zone, copied from the chart's SriLankan Airlines table (PR #326)."
+        },
+        "middle-east": {
+          "countries": [
+            "AE",
+            "BH",
+            "IL",
+            "IQ",
+            "IR",
+            "JO",
+            "KW",
+            "LB",
+            "OM",
+            "PK",
+            "QA",
+            "SA",
+            "SY",
+            "YE"
+          ],
+          "regions": [],
+          "regions_exclude": [],
+          "airports_include": [],
+          "airports_exclude": [],
+          "source": "https://www.finnair.com/us-en/finnair-plus/collect-and-use-avios/use-avios-on-award-flights-with-partners",
+          "note": "SriLankan Airlines partner zone, copied from the chart's SriLankan Airlines table (PR #326)."
+        },
+        "sri-lanka": {
+          "countries": [
+            "LK"
+          ],
+          "regions": [],
+          "regions_exclude": [],
+          "airports_include": [],
+          "airports_exclude": [],
+          "source": "https://www.finnair.com/us-en/finnair-plus/collect-and-use-avios/use-avios-on-award-flights-with-partners",
+          "note": "SriLankan Airlines partner zone, copied from the chart's SriLankan Airlines table (PR #326)."
+        }
+      }
+    }
   },
   "global/programs/flying-blue": {
     "name": "Flying Blue",
@@ -2946,6 +5516,281 @@
         "airports_exclude": [],
         "source": "https://www.singaporeair.com/content/dam/sia/web-assets/pdfs/ppsclub-krisflyer/krisflyer/progupdates/awardcharts/StarAllianceRound-TripAwardChartupdated1Nov25.pdf",
         "note": "Official list. Congo is read as the Republic of the Congo (CG); the Democratic Republic of the Congo, Kenya and other unlisted countries are left out."
+      }
+    },
+    "zone_maps": {
+      "singapore-airlines": {
+        "zone-1": {
+          "countries": [
+            "SG"
+          ],
+          "regions": [],
+          "regions_exclude": [],
+          "airports_include": [],
+          "airports_exclude": [],
+          "source": "https://www.singaporeair.com/content/dam/sia/web-assets/pdfs/ppsclub-krisflyer/krisflyer/progupdates/awardcharts/Singapore_Airlines_One-Way_AdvantageSaver_Award_Chart_261002.pdf",
+          "note": "Own-flight zone, copied from the chart's own table (PR #321)."
+        },
+        "zone-10": {
+          "countries": [
+            "AE",
+            "AM",
+            "AO",
+            "AZ",
+            "BH",
+            "BI",
+            "BW",
+            "CG",
+            "CI",
+            "CY",
+            "DZ",
+            "EG",
+            "ET",
+            "GE",
+            "GH",
+            "GQ",
+            "IL",
+            "IQ",
+            "IR",
+            "JO",
+            "KW",
+            "LB",
+            "LY",
+            "MA",
+            "MG",
+            "MU",
+            "MW",
+            "MZ",
+            "NA",
+            "NG",
+            "OM",
+            "QA",
+            "SA",
+            "SD",
+            "SN",
+            "SY",
+            "TN",
+            "TR",
+            "TZ",
+            "UG",
+            "YE",
+            "ZA",
+            "ZM",
+            "ZW"
+          ],
+          "regions": [],
+          "regions_exclude": [],
+          "airports_include": [],
+          "airports_exclude": [],
+          "source": "https://www.singaporeair.com/content/dam/sia/web-assets/pdfs/ppsclub-krisflyer/krisflyer/progupdates/awardcharts/Singapore_Airlines_One-Way_AdvantageSaver_Award_Chart_261002.pdf",
+          "note": "Own-flight zone, copied from the chart's own table (PR #321). The own chart names \"Africa, Middle East and Turkey\" but lists no countries, so this is SQ's Star chart Middle East/North Africa plus Central/South Africa lists."
+        },
+        "zone-11": {
+          "countries": [
+            "AL",
+            "AT",
+            "BA",
+            "BE",
+            "BG",
+            "CH",
+            "CZ",
+            "DE",
+            "DK",
+            "EE",
+            "ES",
+            "FI",
+            "FR",
+            "GB",
+            "GR",
+            "HR",
+            "HU",
+            "IE",
+            "IT",
+            "LT",
+            "LU",
+            "LV",
+            "ME",
+            "MK",
+            "MT",
+            "NL",
+            "NO",
+            "PL",
+            "PT",
+            "RO",
+            "RS",
+            "RU",
+            "SE",
+            "SI",
+            "SK",
+            "UA"
+          ],
+          "regions": [],
+          "regions_exclude": [
+            "RU-AMU",
+            "RU-BU",
+            "RU-CHU",
+            "RU-KAM",
+            "RU-KHA",
+            "RU-MAG",
+            "RU-PRI",
+            "RU-SA",
+            "RU-SAK",
+            "RU-YEV",
+            "RU-ZAB"
+          ],
+          "airports_include": [],
+          "airports_exclude": [],
+          "source": "https://www.singaporeair.com/content/dam/sia/web-assets/pdfs/ppsclub-krisflyer/krisflyer/progupdates/awardcharts/Singapore_Airlines_One-Way_AdvantageSaver_Award_Chart_261002.pdf",
+          "note": "Own-flight zone, copied from the chart's own table (PR #321). The own chart names \"Europe\" but lists no countries, so this is SQ's Star chart Europe list, without the Russian Far East."
+        },
+        "zone-12": {
+          "countries": [],
+          "regions": [],
+          "regions_exclude": [],
+          "airports_include": [
+            "LAX",
+            "SEA",
+            "SFO"
+          ],
+          "airports_exclude": [],
+          "source": "https://www.singaporeair.com/content/dam/sia/web-assets/pdfs/ppsclub-krisflyer/krisflyer/progupdates/awardcharts/Singapore_Airlines_One-Way_AdvantageSaver_Award_Chart_261002.pdf",
+          "note": "Own-flight zone, copied from the chart's own table (PR #321)."
+        },
+        "zone-13": {
+          "countries": [],
+          "regions": [],
+          "regions_exclude": [],
+          "airports_include": [
+            "EWR",
+            "JFK",
+            "LGA"
+          ],
+          "airports_exclude": [],
+          "source": "https://www.singaporeair.com/content/dam/sia/web-assets/pdfs/ppsclub-krisflyer/krisflyer/progupdates/awardcharts/Singapore_Airlines_One-Way_AdvantageSaver_Award_Chart_261002.pdf",
+          "note": "Own-flight zone, copied from the chart's own table (PR #321)."
+        },
+        "zone-2": {
+          "countries": [
+            "BN",
+            "ID",
+            "MY"
+          ],
+          "regions": [],
+          "regions_exclude": [],
+          "airports_include": [],
+          "airports_exclude": [],
+          "source": "https://www.singaporeair.com/content/dam/sia/web-assets/pdfs/ppsclub-krisflyer/krisflyer/progupdates/awardcharts/Singapore_Airlines_One-Way_AdvantageSaver_Award_Chart_261002.pdf",
+          "note": "Own-flight zone, copied from the chart's own table (PR #321)."
+        },
+        "zone-3": {
+          "countries": [
+            "KH",
+            "LA",
+            "MM",
+            "PH",
+            "TH",
+            "VN"
+          ],
+          "regions": [],
+          "regions_exclude": [],
+          "airports_include": [],
+          "airports_exclude": [],
+          "source": "https://www.singaporeair.com/content/dam/sia/web-assets/pdfs/ppsclub-krisflyer/krisflyer/progupdates/awardcharts/Singapore_Airlines_One-Way_AdvantageSaver_Award_Chart_261002.pdf",
+          "note": "Own-flight zone, copied from the chart's own table (PR #321)."
+        },
+        "zone-4": {
+          "countries": [
+            "CN",
+            "HK",
+            "TW"
+          ],
+          "regions": [],
+          "regions_exclude": [
+            "CN-BJ",
+            "CN-SH"
+          ],
+          "airports_include": [],
+          "airports_exclude": [
+            "PEK",
+            "PKX",
+            "PVG",
+            "SHA"
+          ],
+          "source": "https://www.singaporeair.com/content/dam/sia/web-assets/pdfs/ppsclub-krisflyer/krisflyer/progupdates/awardcharts/Singapore_Airlines_One-Way_AdvantageSaver_Award_Chart_261002.pdf",
+          "note": "Own-flight zone, copied from the chart's own table (PR #321)."
+        },
+        "zone-5": {
+          "countries": [],
+          "regions": [
+            "CN-BJ",
+            "CN-SH"
+          ],
+          "regions_exclude": [],
+          "airports_include": [
+            "PEK",
+            "PKX",
+            "PVG",
+            "SHA"
+          ],
+          "airports_exclude": [],
+          "source": "https://www.singaporeair.com/content/dam/sia/web-assets/pdfs/ppsclub-krisflyer/krisflyer/progupdates/awardcharts/Singapore_Airlines_One-Way_AdvantageSaver_Award_Chart_261002.pdf",
+          "note": "Own-flight zone, copied from the chart's own table (PR #321)."
+        },
+        "zone-6": {
+          "countries": [
+            "BD",
+            "IN",
+            "LK",
+            "MV"
+          ],
+          "regions": [],
+          "regions_exclude": [],
+          "airports_include": [
+            "KTM"
+          ],
+          "airports_exclude": [],
+          "source": "https://www.singaporeair.com/content/dam/sia/web-assets/pdfs/ppsclub-krisflyer/krisflyer/progupdates/awardcharts/Singapore_Airlines_One-Way_AdvantageSaver_Award_Chart_261002.pdf",
+          "note": "Own-flight zone, copied from the chart's own table (PR #321). \"ZONE 6: South Asia (India, Sri Lanka, Maldives, Kathmandu and Bangladesh)\"; Kathmandu as KTM."
+        },
+        "zone-7": {
+          "countries": [
+            "JP",
+            "KR"
+          ],
+          "regions": [],
+          "regions_exclude": [],
+          "airports_include": [],
+          "airports_exclude": [],
+          "source": "https://www.singaporeair.com/content/dam/sia/web-assets/pdfs/ppsclub-krisflyer/krisflyer/progupdates/awardcharts/Singapore_Airlines_One-Way_AdvantageSaver_Award_Chart_261002.pdf",
+          "note": "Own-flight zone, copied from the chart's own table (PR #321)."
+        },
+        "zone-8": {
+          "countries": [],
+          "regions": [],
+          "regions_exclude": [],
+          "airports_include": [
+            "DRW",
+            "PER"
+          ],
+          "airports_exclude": [],
+          "source": "https://www.singaporeair.com/content/dam/sia/web-assets/pdfs/ppsclub-krisflyer/krisflyer/progupdates/awardcharts/Singapore_Airlines_One-Way_AdvantageSaver_Award_Chart_261002.pdf",
+          "note": "Own-flight zone, copied from the chart's own table (PR #321)."
+        },
+        "zone-9": {
+          "countries": [
+            "AU",
+            "NZ"
+          ],
+          "regions": [],
+          "regions_exclude": [],
+          "airports_include": [],
+          "airports_exclude": [
+            "DRW",
+            "PER"
+          ],
+          "source": "https://www.singaporeair.com/content/dam/sia/web-assets/pdfs/ppsclub-krisflyer/krisflyer/progupdates/awardcharts/Singapore_Airlines_One-Way_AdvantageSaver_Award_Chart_261002.pdf",
+          "note": "Own-flight zone, copied from the chart's own table (PR #321)."
+        }
       }
     }
   },

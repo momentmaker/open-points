@@ -47,7 +47,7 @@ for (const file of readdirSync(dir).filter((f) => f.endsWith(".json")).sort()) {
   const pages = golden.pages.map((p) => ({ url: p.url, kind: p.kind, render: p.render, text: readFileSync(join(dir, p.text_file), "utf-8") }));
   let timeline;
   try {
-    ({ timeline } = await buildChart({ program: golden.program, programName: golden.programName, kind: golden.kind, pages, ask, knownCarriers, airports: airportIndex(dataset), existing: null, skipped: [], today, runs: 2, curatedZones: targets[golden.program]?.zones }));
+    ({ timeline } = await buildChart({ program: golden.program, programName: golden.programName, kind: golden.kind, pages, ask, knownCarriers, airports: airportIndex(dataset), existing: null, skipped: [], today, runs: 2, curatedZones: targets[golden.program]?.zones, curatedZoneMaps: targets[golden.program]?.zone_maps }));
   } catch (error) {
     console.log(`${golden.programName}: ERROR ${error instanceof Error ? error.message : String(error)}`);
     failed += 1;
