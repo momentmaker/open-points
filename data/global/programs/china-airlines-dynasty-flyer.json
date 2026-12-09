@@ -20,6 +20,22 @@
         "quote": "Dynasty Flyer members can now use their miles to redeem JetBlue tickets",
         "type": "primary",
         "url": "https://www.china-airlines.com/nz/en/about-china-airlines/media/news/20260506.html"
+      },
+      {
+        "accessed": "2026-12-08",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "Dynasty Flyer members may redeem reward ticket for flights, including scheduled international and domestic flights operated by JetBlue Airways under the B6 code.",
+        "type": "primary",
+        "url": "https://www.china-airlines.com/us/en/member/miles/redeem/reward-ticket"
+      },
+      {
+        "accessed": "2026-12-08",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "DFP members may redeem ticket awards for flights, including scheduled international and domestic flights under QF code, operated by Qantas Airways or its regional subsidiary airlines.",
+        "type": "primary",
+        "url": "https://www.china-airlines.com/us/en/member/miles/redeem/reward-ticket"
       }
     ],
     "state": {
@@ -28,6 +44,9 @@
         "exclude": null,
         "include": {
           "b6": {
+            "note": null
+          },
+          "qf": {
             "note": null
           }
         }

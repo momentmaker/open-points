@@ -1042,7 +1042,96 @@
         "kind": "blog",
         "render": false
       }
-    ]
+    ],
+    "zones": {
+      "north-america": {
+        "countries": [
+          "CA",
+          "US"
+        ],
+        "regions": [],
+        "regions_exclude": [],
+        "airports_include": [],
+        "airports_exclude": [],
+        "source": "https://www.china-airlines.com/us/en/member/miles/redeem/reward-ticket",
+        "note": "JetBlue reward tickets. Official region list: USA, Canada."
+      },
+      "central-america": {
+        "countries": [
+          "AG",
+          "BB",
+          "BM",
+          "BQ",
+          "BS",
+          "BZ",
+          "CR",
+          "CU",
+          "CW",
+          "DO",
+          "GP",
+          "GT",
+          "HN",
+          "HT",
+          "JM",
+          "KY",
+          "LC",
+          "MQ",
+          "MX",
+          "NI",
+          "PA",
+          "PR",
+          "SV",
+          "SX",
+          "VG",
+          "VI"
+        ],
+        "regions": [],
+        "regions_exclude": [],
+        "airports_include": [],
+        "airports_exclude": [],
+        "source": "https://www.china-airlines.com/us/en/member/miles/redeem/reward-ticket",
+        "note": "JetBlue reward tickets. \"Dominican\" is read as the Dominican Republic and \"Netherlands Antilles\" as Curacao, Sint Maarten and Caribbean Netherlands; Aruba, which left the Netherlands Antilles in 1986, is not listed."
+      },
+      "south-america": {
+        "countries": [
+          "AR",
+          "BO",
+          "BR",
+          "CL",
+          "CO",
+          "EC",
+          "GF",
+          "GY",
+          "PE",
+          "PY",
+          "SR",
+          "UY",
+          "VE"
+        ],
+        "regions": [],
+        "regions_exclude": [],
+        "airports_include": [],
+        "airports_exclude": [],
+        "source": "https://www.china-airlines.com/us/en/member/miles/redeem/reward-ticket",
+        "note": "JetBlue reward tickets."
+      },
+      "europe": {
+        "countries": [
+          "ES",
+          "FR",
+          "GB",
+          "IE",
+          "IT",
+          "NL"
+        ],
+        "regions": [],
+        "regions_exclude": [],
+        "airports_include": [],
+        "airports_exclude": [],
+        "source": "https://www.china-airlines.com/us/en/member/miles/redeem/reward-ticket",
+        "note": "JetBlue reward tickets."
+      }
+    }
   },
   "global/programs/china-eastern-eastern-miles": {
     "name": "Eastern Miles",
@@ -1247,7 +1336,359 @@
         "kind": "blog",
         "render": false
       }
-    ]
+    ],
+    "zones": {
+      "central-south-africa": {
+        "countries": [
+          "AO",
+          "BI",
+          "BW",
+          "CG",
+          "CI",
+          "ET",
+          "GH",
+          "GQ",
+          "KE",
+          "KM",
+          "MG",
+          "MU",
+          "MW",
+          "MZ",
+          "NA",
+          "NG",
+          "SC",
+          "SD",
+          "SN",
+          "ST",
+          "TD",
+          "TZ",
+          "UG",
+          "ZA",
+          "ZM",
+          "ZW"
+        ],
+        "regions": [],
+        "regions_exclude": [],
+        "airports_include": [],
+        "airports_exclude": [],
+        "source": "https://10xtravel.com/eva-air-infinity-mileagelands-award-charts/",
+        "note": "Star Alliance chart. \"Congo\" is read as the Republic of the Congo (CG)."
+      },
+      "central-south-asia": {
+        "countries": [
+          "AF",
+          "BD",
+          "IN",
+          "KG",
+          "KZ",
+          "LK",
+          "MV",
+          "NP",
+          "PK",
+          "TJ",
+          "TM",
+          "UZ"
+        ],
+        "regions": [],
+        "regions_exclude": [],
+        "airports_include": [],
+        "airports_exclude": [],
+        "source": "https://10xtravel.com/eva-air-infinity-mileagelands-award-charts/",
+        "note": "Star Alliance chart."
+      },
+      "china": {
+        "countries": [
+          "CN"
+        ],
+        "regions": [],
+        "regions_exclude": [],
+        "airports_include": [],
+        "airports_exclude": [],
+        "source": "https://10xtravel.com/eva-air-infinity-mileagelands-award-charts/",
+        "note": "Star Alliance chart."
+      },
+      "europe": {
+        "countries": [
+          "AL",
+          "AT",
+          "BA",
+          "BE",
+          "BG",
+          "CH",
+          "CZ",
+          "DE",
+          "DK",
+          "EE",
+          "ES",
+          "FI",
+          "FR",
+          "GB",
+          "GR",
+          "HR",
+          "HU",
+          "IE",
+          "IS",
+          "IT",
+          "LT",
+          "LU",
+          "LV",
+          "ME",
+          "MK",
+          "MT",
+          "NL",
+          "NO",
+          "PL",
+          "PT",
+          "RO",
+          "RS",
+          "RU",
+          "SE",
+          "SI",
+          "SK",
+          "TR",
+          "UA"
+        ],
+        "regions": [],
+        "regions_exclude": [
+          "ES-CN",
+          "RU-AMU",
+          "RU-BU",
+          "RU-CHU",
+          "RU-KAM",
+          "RU-KHA",
+          "RU-MAG",
+          "RU-PRI",
+          "RU-SA",
+          "RU-SAK",
+          "RU-YEV",
+          "RU-ZAB"
+        ],
+        "airports_include": [],
+        "airports_exclude": [],
+        "source": "https://10xtravel.com/eva-air-infinity-mileagelands-award-charts/",
+        "note": "Star Alliance chart. Russia excludes the Russian Far East (North Asia); Spain excludes the Canary Islands (North Africa)."
+      },
+      "hawaii-central-america": {
+        "countries": [
+          "AG",
+          "AI",
+          "AW",
+          "BB",
+          "BL",
+          "BM",
+          "BQ",
+          "BS",
+          "BZ",
+          "CR",
+          "CU",
+          "CW",
+          "DM",
+          "DO",
+          "GD",
+          "GP",
+          "GT",
+          "HN",
+          "HT",
+          "JM",
+          "KN",
+          "KY",
+          "LC",
+          "MF",
+          "MQ",
+          "MS",
+          "MX",
+          "NI",
+          "PA",
+          "PR",
+          "SV",
+          "SX",
+          "TC",
+          "TT",
+          "VC",
+          "VG",
+          "VI"
+        ],
+        "regions": [
+          "US-HI"
+        ],
+        "regions_exclude": [],
+        "airports_include": [],
+        "airports_exclude": [],
+        "source": "https://10xtravel.com/eva-air-infinity-mileagelands-award-charts/",
+        "note": "Star Alliance chart. \"Caribbean\" is listed as its island countries and territories; Hawaii is US-HI."
+      },
+      "hong-kong-macau": {
+        "countries": [
+          "HK",
+          "MO"
+        ],
+        "regions": [],
+        "regions_exclude": [],
+        "airports_include": [],
+        "airports_exclude": [],
+        "source": "https://10xtravel.com/eva-air-infinity-mileagelands-award-charts/",
+        "note": "Star Alliance chart."
+      },
+      "middle-east": {
+        "countries": [
+          "AE",
+          "AM",
+          "AZ",
+          "BH",
+          "CY",
+          "EG",
+          "GE",
+          "IL",
+          "IQ",
+          "IR",
+          "JO",
+          "KW",
+          "LB",
+          "OM",
+          "QA",
+          "SA",
+          "SY",
+          "YE"
+        ],
+        "regions": [],
+        "regions_exclude": [],
+        "airports_include": [],
+        "airports_exclude": [],
+        "source": "https://10xtravel.com/eva-air-infinity-mileagelands-award-charts/",
+        "note": "Star Alliance chart."
+      },
+      "north-africa": {
+        "countries": [
+          "DZ",
+          "LY",
+          "MA",
+          "TN"
+        ],
+        "regions": [
+          "ES-CN"
+        ],
+        "regions_exclude": [],
+        "airports_include": [],
+        "airports_exclude": [],
+        "source": "https://10xtravel.com/eva-air-infinity-mileagelands-award-charts/",
+        "note": "Star Alliance chart. Canary Islands is ES-CN."
+      },
+      "north-america": {
+        "countries": [
+          "CA",
+          "US"
+        ],
+        "regions": [],
+        "regions_exclude": [
+          "US-HI"
+        ],
+        "airports_include": [],
+        "airports_exclude": [],
+        "source": "https://10xtravel.com/eva-air-infinity-mileagelands-award-charts/",
+        "note": "Star Alliance chart. U.S. excluding Hawaii."
+      },
+      "north-asia": {
+        "countries": [
+          "FM",
+          "GU",
+          "JP",
+          "KR",
+          "MH",
+          "MN",
+          "MP",
+          "PW"
+        ],
+        "regions": [
+          "RU-AMU",
+          "RU-BU",
+          "RU-CHU",
+          "RU-KAM",
+          "RU-KHA",
+          "RU-MAG",
+          "RU-PRI",
+          "RU-SA",
+          "RU-SAK",
+          "RU-YEV",
+          "RU-ZAB"
+        ],
+        "regions_exclude": [],
+        "airports_include": [],
+        "airports_exclude": [],
+        "source": "https://10xtravel.com/eva-air-infinity-mileagelands-award-charts/",
+        "note": "Star Alliance chart. Saipan is MP; Russian Far East is the federal subjects of the Far Eastern Federal District."
+      },
+      "south-america": {
+        "countries": [
+          "AR",
+          "BO",
+          "BR",
+          "CL",
+          "CO",
+          "EC",
+          "PE",
+          "PY",
+          "UY",
+          "VE"
+        ],
+        "regions": [],
+        "regions_exclude": [],
+        "airports_include": [],
+        "airports_exclude": [],
+        "source": "https://10xtravel.com/eva-air-infinity-mileagelands-award-charts/",
+        "note": "Star Alliance chart."
+      },
+      "south-east-asia": {
+        "countries": [
+          "BN",
+          "ID",
+          "KH",
+          "LA",
+          "MM",
+          "MY",
+          "PH",
+          "SG",
+          "TH",
+          "VN"
+        ],
+        "regions": [],
+        "regions_exclude": [],
+        "airports_include": [],
+        "airports_exclude": [],
+        "source": "https://10xtravel.com/eva-air-infinity-mileagelands-award-charts/",
+        "note": "Star Alliance chart."
+      },
+      "south-west-pacific": {
+        "countries": [
+          "AU",
+          "CK",
+          "FJ",
+          "NF",
+          "NU",
+          "NZ",
+          "PF",
+          "TO",
+          "VU",
+          "WS"
+        ],
+        "regions": [],
+        "regions_exclude": [],
+        "airports_include": [],
+        "airports_exclude": [],
+        "source": "https://10xtravel.com/eva-air-infinity-mileagelands-award-charts/",
+        "note": "Star Alliance chart. Tahiti is French Polynesia (PF)."
+      },
+      "taiwan": {
+        "countries": [
+          "TW"
+        ],
+        "regions": [],
+        "regions_exclude": [],
+        "airports_include": [],
+        "airports_exclude": [],
+        "source": "https://10xtravel.com/eva-air-infinity-mileagelands-award-charts/",
+        "note": "Star Alliance chart."
+      }
+    }
   },
   "global/programs/finnair-plus": {
     "name": "Finnair Plus",
