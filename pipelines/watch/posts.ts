@@ -7,11 +7,11 @@ import { checkLead } from "../leads/check.js";
 import { leadsMarkdown } from "../leads/report.js";
 import { leadsSchema, type ConfirmedLead, type Lead } from "../leads/types.js";
 import { capTitle, checkPage, currentTimeline, type PageDeps } from "./check.js";
-import type { Classification, FeedClassifier, FeedItem, FeedSource, Tracked } from "./feeds.js";
-import { newItems, parseFeed } from "./feeds.js";
+import type { Classification, FeedClassifier, FeedItem, FeedSource, SkipKind, Tracked } from "./feeds.js";
+import { newItems, parseFeed, titleSkip } from "./feeds.js";
 import { LEAD_LABEL, upsertIssue, WATCH_LABEL } from "./forge.js";
 import { askStructured } from "./model.js";
-import { pruneSeen, type WatchConfig } from "./status.js";
+import { pruneSeen, type SkippedPost, type StatusData, type WatchConfig } from "./status.js";
 import type { WatchTarget } from "./targets.js";
 
 export interface PostLeadExtractor {
@@ -61,9 +61,17 @@ async function issueFor(item: FeedItem, verdict: Classification, deps: PostDeps,
   return "issue";
 }
 
-export async function handlePost(item: FeedItem, verdict: Classification, deps: PostDeps): Promise<"ignored" | "pr" | "issue"> {
+async function recheckPages(cardIds: string[], deps: PostDeps): Promise<void> {
+  for (const target of deps.targets.filter((t) => cardIds.includes(t.id))) await checkPage(target, deps.page);
+}
+
+export async function handlePost(item: FeedItem, verdict: Classification, deps: PostDeps): Promise<"ignored" | "skipped" | "pr" | "issue"> {
   if (!verdict.in_scope) return "ignored";
   const cardIds = verdict.card_ids.filter((id) => deps.targets.some((t) => t.kind === "card" && t.id === id));
+  if (verdict.skip !== "none") {
+    if (verdict.skip === "offer-ending") await recheckPages(cardIds, deps);
+    return "skipped";
+  }
   if (verdict.kind !== "card-change" || cardIds.length === 0) {
     const tracked = verdict.card_ids.some((id) => deps.targets.some((t) => t.id === id));
     return verdict.kind === "new-card" || tracked ? issueFor(item, verdict, deps, []) : "ignored";
@@ -103,6 +111,11 @@ export async function handlePost(item: FeedItem, verdict: Classification, deps: 
   return opened || details.length === 0 ? "pr" : "issue";
 }
 
+function recordSkip(status: StatusData, item: FeedItem, skip: SkipKind, by: SkippedPost["by"], today: string, log: (line: string) => void): void {
+  status.feedsSkipped[item.guid] = { seen: today, title: item.title, link: item.link, skip, by };
+  log(`${"skipped".padEnd(8)} ${item.title} (${skip}, from the ${by})`);
+}
+
 export async function runFeeds(
   feeds: FeedSource[],
   deps: PostDeps & { fetchFeed(url: string): Promise<string | null>; classifier: FeedClassifier; tracked: Tracked[] },
@@ -131,10 +144,17 @@ export async function runFeeds(
         baselined++;
         continue;
       }
+      const ruled = titleSkip(item);
+      if (ruled) {
+        recordSkip(status, item, ruled, "title", today, log);
+        status.feedsSeen[item.guid] = today;
+        continue;
+      }
       try {
         const verdict = await deps.classifier.classify(item, deps.tracked);
         const result = await handlePost(item, verdict, deps);
-        log(`${result.padEnd(8)} ${item.title}`);
+        if (result === "skipped" && verdict.skip !== "none") recordSkip(status, item, verdict.skip, "classifier", today, log);
+        else log(`${result.padEnd(8)} ${item.title}`);
         status.feedsSeen[item.guid] = today;
       } catch (error) {
         if (error instanceof BudgetExceededError) {

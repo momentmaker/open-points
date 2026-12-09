@@ -62,6 +62,7 @@ Each run writes its actions and costs to `$GITHUB_STEP_SUMMARY`.
 | `last-verified.json` | card id → date of last successful verification |
 | `pages.json` | URL → normalized hash, date of last successful check, date of last change, date of last Wayback save, consecutive failures |
 | `feeds-seen.json` | post GUID → date first seen; entries older than 90 days are dropped |
+| `feeds-skipped.json` | post GUID → date, title, link, skip kind and what decided it (`title` or `classifier`) for every post skipped as noise (§3.6); dropped with `feeds-seen.json` |
 | `spend.json` | `YYYY-MM` → model spend in USD |
 
 **R2 bucket** (private): the latest normalized text of each watched URL, keyed by the SHA-256 of the URL. Raw fetched content is never committed (parent spec §5.1).
@@ -104,15 +105,29 @@ After each page run, every card whose `last_verified` is more than 14 days old g
 
 1. **Feeds.** `watch/feeds.json` lists the RSS feeds: Doctor of Credit, One Mile at a Time and Frequent Miler. Prince of Travel (Canada) was removed when v1 narrowed to the US on 2026-12-03.
 2. **New posts only.** Fetch each feed politely; skip posts already in `feeds-seen.json`.
-3. **Classify.** The small model gets the title, the summary and the list of tracked cards and programs. It returns `in_scope`, a `kind` (`card-change`, `new-card`, `transfer-bonus`, `transfer-partner`, `devaluation`, `other`) and the ids of the tracked cards it mentions.
-4. **A post about a tracked card:**
+3. **Skip noise by title.** A title tagged as a rumor (`[Rumor]`, `Rumor:`) or a weekly roundup (`Last Chance Deals`, "week in review", "weekly roundup", "best posts last week") is skipped before any model call. These rules cover only titles that can't announce a change.
+4. **Classify.** The small model gets the title, the summary and the list of tracked cards and programs, with programs whose award chart is `pricing: dynamic` marked "awards priced dynamically". It returns `in_scope`, a `kind` (`card-change`, `new-card`, `transfer-bonus`, `transfer-partner`, `devaluation`, `other`), the ids of the tracked cards it mentions, and `skip`: `none`, or why the post brings no new public data:
+
+   | `skip` | For |
+   |---|---|
+   | `rumor` | rumors, leaks and speculation |
+   | `targeted-offer` | targeted, NLL, upgrade, retention or referral-only offers |
+   | `roundup` | deal and best-of roundups |
+   | `dynamic-pricing` | award price moves on a program marked as priced dynamically |
+   | `program-promo` | loyalty program promotions and rules that aren't card terms (join bonuses, promo codes, Companion Pass deadlines) |
+   | `offer-ending` | "Last Call" or "ending soon" reminders with no new value |
+
+   A post announcing a new or changed public offer, fee, earn rate, transfer partner or bonus, or published chart is always `none`, and so is any post the model is unsure about: a missed change costs more than an extra issue. A skipped post opens nothing. An `offer-ending` post still re-checks the card's pages (§3.4), so an offer we haven't recorded still becomes a PR. Every skipped post is logged with its kind and recorded in `feeds-skipped.json`.
+
+   The rules were drawn from 12 lead issues triaged on 2026-12-09, where only one (#220) was new data; the 12 are the test fixtures.
+5. **A post about a tracked card:**
    1. Run the page check (§3.4) on that card's pages first. A blog post often means the issuer page just changed, and the page is the primary source.
    2. Fetch the post (after a `robots.txt` check) and extract leads from it with the existing lead schema, with the post as `source_url`.
    3. Run the leads through `checkLead` and `applyLeads` against the card's timeline. That timeline includes any change the page check just found, so a post's date can narrow the watcher's window from "last check to today" to the day of the post.
    4. If anything applies, add it to the card's `watch/<card-id>` draft PR. Otherwise open an issue listing the leads and why each was not applied.
 
    The merge rule from the leads design still holds: leads never change a card's current terms, so a post alone never changes them. Current terms change only through the page check.
-5. **Anything else in scope** (a new card, a transfer bonus, a transfer partner change, a devaluation, a future-dated announcement) opens an issue labeled `lead` with the summary and link.
+6. **Anything else in scope** (a new card, a transfer bonus, a transfer partner change, a devaluation, a future-dated announcement) opens an issue labeled `lead` with the summary and link.
 
 ### 3.7 Change feeds
 
@@ -145,7 +160,7 @@ The output depends only on the data, so the workflow commits only when the conte
 - **Normalizer:** saved page fixtures; dates, tracking parameters and listed promo blocks do not change the hash; a fee change does.
 - **Page check:** one test per path: unchanged, cosmetic, substantive with a difference (PR with the right window and sources), substantive without one (verified), program page (issue), fetch error (failure issue, not verified), three successes close the failure issue, first run (baseline plus extraction), budget cap reached (verification recorded, no model calls, one issue).
 - **Freshness:** a card older than 14 days opens an issue; verification closes it; a second stale run updates rather than duplicates.
-- **Feeds:** seen posts are skipped; out-of-scope posts do nothing; a tracked-card post runs the page check, then becomes a PR when a lead applies or an issue when none does; new-card and transfer-bonus posts become `lead` issues.
+- **Feeds:** seen posts are skipped; out-of-scope posts do nothing; of the 12 triaged lead posts, only the public offers open issues, rumor and roundup titles never reach the model, and every skipped post is logged and recorded; a tracked-card post runs the page check, then becomes a PR when a lead applies or an issue when none does; new-card and transfer-bonus posts become `lead` issues.
 - **Duplicates:** a second change to a card with an open watcher PR updates that PR.
 - **Change feeds:** golden files for both formats; unverified events are marked; output is stable when the data is unchanged.
 - **Access check:** a one-off workflow run that renders every watched page from Actions and reports which hosts fail.

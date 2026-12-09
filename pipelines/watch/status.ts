@@ -2,6 +2,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { formatJson } from "../../src/canonical.js";
 import type { Run } from "../backfill/pr.js";
+import type { SkipKind } from "./feeds.js";
 
 export interface PageStatus {
   hash: string | null;
@@ -13,10 +14,19 @@ export interface PageStatus {
   pendingRemovals?: string[];
 }
 
+export interface SkippedPost {
+  seen: string;
+  title: string;
+  link: string;
+  skip: SkipKind;
+  by: "title" | "classifier";
+}
+
 export interface StatusData {
   lastVerified: Record<string, string>;
   pages: Record<string, PageStatus>;
   feedsSeen: Record<string, string>;
+  feedsSkipped: Record<string, SkippedPost>;
   spend: Record<string, number>;
 }
 
@@ -33,11 +43,11 @@ export interface StatusStore {
   save(data: StatusData, message: string): Promise<void>;
 }
 
-const FILES = { lastVerified: "last-verified.json", pages: "pages.json", feedsSeen: "feeds-seen.json", spend: "spend.json" } as const;
+const FILES = { lastVerified: "last-verified.json", pages: "pages.json", feedsSeen: "feeds-seen.json", feedsSkipped: "feeds-skipped.json", spend: "spend.json" } as const;
 const DAY_MS = 86_400_000;
 
 export function emptyStatus(): StatusData {
-  return { lastVerified: {}, pages: {}, feedsSeen: {}, spend: {} };
+  return { lastVerified: {}, pages: {}, feedsSeen: {}, feedsSkipped: {}, spend: {} };
 }
 
 export function pageStatus(status: StatusData, url: string): PageStatus {
@@ -61,6 +71,9 @@ export function monthlyRoom(status: StatusData, capUsd: number, today: string): 
 export function pruneSeen(status: StatusData, today: string, days: number): void {
   for (const [guid, seen] of Object.entries(status.feedsSeen)) {
     if (daysBetween(seen, today) > days) delete status.feedsSeen[guid];
+  }
+  for (const [guid, post] of Object.entries(status.feedsSkipped)) {
+    if (daysBetween(post.seen, today) > days) delete status.feedsSkipped[guid];
   }
 }
 
