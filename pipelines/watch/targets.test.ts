@@ -1,9 +1,9 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { loadWatchTargets, watchTargets } from "./targets.js";
+import { loadWatchTargets, watchTargets, type HostsConfig } from "./targets.js";
 
 function card(id: string, official: string, terms: string | null, program = "us/programs/amex-mr") {
   return {
@@ -180,4 +180,33 @@ test("the pages of a chart whose data file is missing are kept, not watched", ()
   assert.equal(load.complete, true);
   assert.deepEqual([...load.keep], ["https://later.example/chart"]);
   assert.ok(!load.targets.some((t) => t.url === "https://later.example/chart"));
+});
+
+const PROGRAM_HOST_SKIP = { host: "global.americanexpress.com", reason: "the host resets every non-browser connection", since: "2026-12-09" };
+
+test("a page on a host in the skip list is not watched, and is listed with the reason", () => {
+  const load = loadWatchTargets(fixtureRoot(), { render: [], skip: [PROGRAM_HOST_SKIP] });
+  assert.deepEqual(load.targets.map((t) => t.url), ["https://www.americanexpress.com/gold/", "https://www.americanexpress.com/gold-terms/"]);
+  assert.deepEqual(load.skipped.map((s) => [s.target.id, s.target.url, s.skip.reason]), [["us/programs/amex-mr", "https://global.americanexpress.com/rewards", "the host resets every non-browser connection"]]);
+});
+
+test("a page named by URL in the skip list is not watched; the host's other pages are", () => {
+  const skip = [{ url: "https://www.americanexpress.com/gold-terms/", reason: "the terms page is a blank form", since: "2026-12-09" }];
+  const load = loadWatchTargets(fixtureRoot(), { render: [], skip });
+  assert.deepEqual(load.targets.map((t) => t.url), ["https://www.americanexpress.com/gold/", "https://global.americanexpress.com/rewards"]);
+  assert.deepEqual(load.skipped.map((s) => s.target.url), ["https://www.americanexpress.com/gold-terms/"]);
+});
+
+test("a skip entry without a host or a URL, or without a reason, is refused", () => {
+  assert.throws(() => loadWatchTargets(fixtureRoot(), { render: [], skip: [{ reason: "blocked", since: "2026-12-09" }] }), /skip entry needs a host or a url/);
+  assert.throws(() => loadWatchTargets(fixtureRoot(), { render: [], skip: [{ host: "www.americanexpress.com", reason: "", since: "2026-12-09" }] }), /www\.americanexpress\.com.*reason/);
+});
+
+test("the repo's skip list stops watching united.com and thankyou.com but keeps the programs' links", () => {
+  const root = join(import.meta.dirname, "../..");
+  const hosts = JSON.parse(readFileSync(join(root, "watch/hosts.json"), "utf-8")) as HostsConfig;
+  const load = loadWatchTargets(root, hosts);
+  const hostsOf = (urls: string[]) => urls.map((u) => new URL(u).host);
+  assert.ok(!hostsOf(load.targets.map((t) => t.url)).some((h) => h === "www.united.com" || h === "www.thankyou.com"));
+  assert.deepEqual(load.skipped.map((s) => s.target.id).sort(), ["global/programs/united-mileageplus", "us/programs/citi-thankyou"]);
 });

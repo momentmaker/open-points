@@ -4,7 +4,7 @@ import { join } from "node:path";
 import { promisify } from "node:util";
 import { buildReport, formatReport, parseRuns, readStatusBranch, type RunSummary } from "../pipelines/watch/report.js";
 import type { WatchConfig } from "../pipelines/watch/status.js";
-import { watchTargets, type HostsConfig } from "../pipelines/watch/targets.js";
+import { loadWatchTargets, type HostsConfig } from "../pipelines/watch/targets.js";
 
 const WORKFLOWS = ["watch-pages.yml", "watch-feeds.yml"];
 const RUNS_PER_WORKFLOW = 14;
@@ -34,9 +34,11 @@ try {
   runsError = message(error);
 }
 
+const { targets, skipped } = loadWatchTargets(root, readJson<HostsConfig>("watch/hosts.json"));
 const report = buildReport({
   today: new Date().toISOString().slice(0, 10),
-  targets: watchTargets(root, readJson<HostsConfig>("watch/hosts.json")),
+  targets,
+  skipped,
   status,
   config: readJson<WatchConfig>("watch/config.json"),
   runs,

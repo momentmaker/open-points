@@ -13,12 +13,26 @@ export interface WatchTarget {
   secondary?: boolean;
 }
 
+export interface SkipEntry {
+  host?: string;
+  url?: string;
+  reason: string;
+  since: string;
+}
+
 export interface HostsConfig {
   render: string[];
+  skip?: SkipEntry[];
+}
+
+export interface SkippedTarget {
+  target: WatchTarget;
+  skip: SkipEntry;
 }
 
 export interface TargetLoad {
   targets: WatchTarget[];
+  skipped: SkippedTarget[];
   complete: boolean;
   keep: Set<string>;
 }
@@ -102,11 +116,25 @@ function chartTargets(root: string, hosts: HostsConfig): ChartLoad {
   return { charts, complete, keep };
 }
 
+function checkedSkips(skips: SkipEntry[]): SkipEntry[] {
+  for (const entry of skips) {
+    if (!entry.host && !entry.url) throw new Error(`watch/hosts.json: a skip entry needs a host or a url: ${JSON.stringify(entry)}`);
+    if (!entry.reason?.trim() || !entry.since) throw new Error(`watch/hosts.json: the skip entry for ${entry.host ?? entry.url} needs a reason and a since date`);
+  }
+  return skips;
+}
+
+function skipFor(url: string, skips: SkipEntry[]): SkipEntry | undefined {
+  const host = new URL(url).host;
+  return skips.find((entry) => entry.url === url || entry.host === host);
+}
+
 export function watchTargets(root: string, hosts: HostsConfig): WatchTarget[] {
   return loadWatchTargets(root, hosts).targets;
 }
 
 export function loadWatchTargets(root: string, hosts: HostsConfig): TargetLoad {
+  const skips = checkedSkips(hosts.skip ?? []);
   const cards: WatchTarget[] = [];
   const programs: WatchTarget[] = [];
   for (const path of jsonFiles(join(root, "data"))) {
@@ -130,5 +158,12 @@ export function loadWatchTargets(root: string, hosts: HostsConfig): TargetLoad {
   }
   const earnedInto = new Set(cards.map((c) => c.program));
   const { charts, complete, keep } = chartTargets(root, hosts);
-  return { targets: [...cards, ...programs.filter((p) => earnedInto.has(p.id)), ...charts], complete, keep: new Set(keep) };
+  const targets: WatchTarget[] = [];
+  const skipped: SkippedTarget[] = [];
+  for (const target of [...cards, ...programs.filter((p) => earnedInto.has(p.id)), ...charts]) {
+    const skip = skipFor(target.url, skips);
+    if (skip) skipped.push({ target, skip });
+    else targets.push(target);
+  }
+  return { targets, skipped, complete, keep: new Set(keep) };
 }

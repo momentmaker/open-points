@@ -20,7 +20,7 @@ import { GhForge, MemoryForge, type Forge } from "../pipelines/watch/forge.js";
 import { LivePageReader } from "../pipelines/watch/live.js";
 import type { NormalizeRules } from "../pipelines/watch/normalize.js";
 import { DiskStatusStore, GitStatusStore, monthlyRoom, recordSpend, type StatusData, type StatusStore, type WatchConfig } from "../pipelines/watch/status.js";
-import { loadWatchTargets, type HostsConfig, type WatchTarget } from "../pipelines/watch/targets.js";
+import { loadWatchTargets, type HostsConfig, type SkippedTarget, type WatchTarget } from "../pipelines/watch/targets.js";
 import { ClaudeTriage } from "../pipelines/watch/triage.js";
 import { savePage } from "../pipelines/watch/wayback-save.js";
 
@@ -38,6 +38,7 @@ export interface WatchContext {
   fetcher: PoliteFetcher;
   deps: PageDeps;
   targets: WatchTarget[];
+  skipped: SkippedTarget[];
   lines: string[];
   readJson<T>(path: string): T;
   log(line: string): void;
@@ -84,7 +85,7 @@ export async function openWatch(opts: { runBudgetUsd: (config: WatchConfig) => n
     log,
   };
   await dropUnwatched(load, deps);
-  return { root, today, dryRun, config, status, statusStore, budget, client, forge, renderer, fetcher, deps, targets, lines, readJson, log };
+  return { root, today, dryRun, config, status, statusStore, budget, client, forge, renderer, fetcher, deps, targets, skipped: load.skipped, lines, readJson, log };
 }
 
 export async function closeWatch(ctx: WatchContext, message: string): Promise<void> {

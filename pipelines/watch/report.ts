@@ -1,6 +1,6 @@
 import type { Run } from "../backfill/pr.js";
 import { daysBetween, STATUS_FILES, statusFrom, type StatusData, type WatchConfig } from "./status.js";
-import type { WatchTarget } from "./targets.js";
+import type { SkippedTarget, WatchTarget } from "./targets.js";
 
 export interface RunSummary {
   workflow: string;
@@ -13,6 +13,7 @@ export interface RunSummary {
 export interface ReportInput {
   today: string;
   targets: WatchTarget[];
+  skipped: SkippedTarget[];
   status: StatusData;
   config: WatchConfig;
   runs: RunSummary[];
@@ -33,6 +34,13 @@ export interface FailingPage {
   watched: boolean;
 }
 
+export interface NotWatched {
+  id: string;
+  url: string;
+  reason: string;
+  since: string;
+}
+
 export interface Report {
   today: string;
   staleDays: number;
@@ -40,6 +48,7 @@ export interface Report {
   stale: Verified[];
   never: Verified[];
   failing: FailingPage[];
+  notWatched: NotWatched[];
   unchecked: number;
   runs: RunSummary[];
   runsError?: string;
@@ -68,8 +77,9 @@ const oldestFirst = (a: Verified, b: Verified): number => (b.ageDays ?? Infinity
 export function buildReport(input: ReportInput): Report {
   const verified = lastVerified(input).sort(oldestFirst);
   const idOf = new Map(input.targets.map((t) => [t.url, t.id]));
+  const skippedUrls = new Set(input.skipped.map((s) => s.target.url));
   const failing = Object.entries(input.status.pages)
-    .filter(([, page]) => page.failing)
+    .filter(([url, page]) => page.failing && !skippedUrls.has(url))
     .map(([url, page]) => ({ url, id: idOf.get(url) ?? null, lastOk: page.checked, watched: idOf.has(url) }))
     .sort((a, b) => (a.lastOk ?? "").localeCompare(b.lastOk ?? "") || a.url.localeCompare(b.url));
   const month = input.today.slice(0, 7);
@@ -80,6 +90,7 @@ export function buildReport(input: ReportInput): Report {
     stale: verified.filter((v) => v.ageDays !== null && v.ageDays > input.config.stale_days),
     never: verified.filter((v) => v.last === null),
     failing,
+    notWatched: input.skipped.map(({ target, skip }) => ({ id: target.id, url: target.url, reason: skip.reason, since: skip.since })),
     unchecked: new Set(input.targets.map((t) => t.url).filter((url) => !input.status.pages[url])).size,
     runs: input.runs,
     ...(input.runsError ? { runsError: input.runsError } : {}),
@@ -133,6 +144,7 @@ export function formatReport(report: Report): string {
     ...section(`Stale (not verified for more than ${report.staleDays} days)`, report.stale.map((v) => `  ${age(v)}  ${v.id}`)),
     ...section("Never verified", report.never.map((v) => `  ${v.id}`)),
     ...section("Failing pages", report.failing.map(failingLine)),
+    ...section("Not watched", report.notWatched.map((n) => `  ${n.id}  ${n.url}: not watched: ${n.reason} (since ${n.since})`)),
     `Watched pages not checked yet: ${report.unchecked}`,
     "",
     "Recent runs",
