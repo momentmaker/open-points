@@ -1,0 +1,194 @@
+{
+  "$schema": "https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0/schema/v0/card.schema.json",
+  "id": "us/cards/citi/aadvantage-globe",
+  "events": [],
+  "initial": {
+    "effective": "2025-10-21",
+    "sources": [
+      {
+        "accessed": "2026-12-09",
+        "archive_url": "https://web.archive.org/web/20251021084616/https://www.citi.com/credit-cards/citi-aadvantage-globe-mastercard",
+        "kind": "official-page",
+        "quote": "Citi® / AAdvantage® Globe™ Mastercard®",
+        "type": "primary",
+        "url": "https://www.citi.com/credit-cards/citi-aadvantage-globe-mastercard"
+      },
+      {
+        "accessed": "2026-12-09",
+        "archive_url": "https://web.archive.org/web/20251021084616/https://www.citi.com/credit-cards/citi-aadvantage-globe-mastercard",
+        "kind": "official-page",
+        "quote": "No foreign transaction fees",
+        "type": "primary",
+        "url": "https://www.citi.com/credit-cards/citi-aadvantage-globe-mastercard"
+      },
+      {
+        "accessed": "2026-12-09",
+        "archive_url": "https://web.archive.org/web/20251021084616/https://www.citi.com/credit-cards/citi-aadvantage-globe-mastercard",
+        "kind": "official-page",
+        "quote": "Earn 2 AAdvantage ® miles for every $1 spent at restaurants, including takeout and delivery",
+        "type": "primary",
+        "url": "https://www.citi.com/credit-cards/citi-aadvantage-globe-mastercard"
+      },
+      {
+        "accessed": "2026-12-09",
+        "archive_url": "https://web.archive.org/web/20251021084616/https://www.citi.com/credit-cards/citi-aadvantage-globe-mastercard",
+        "kind": "official-page",
+        "quote": "Earn 3 AAdvantage ® miles for every $1 spent on eligible American Airlines purchases",
+        "type": "primary",
+        "url": "https://www.citi.com/credit-cards/citi-aadvantage-globe-mastercard"
+      },
+      {
+        "accessed": "2026-12-09",
+        "archive_url": "https://web.archive.org/web/20251021084616/https://www.citi.com/credit-cards/citi-aadvantage-globe-mastercard",
+        "kind": "official-page",
+        "quote": "Earn 6 AAdvantage ® miles for every $1 spent on eligible AAdvantage Hotels ™ bookings",
+        "type": "primary",
+        "url": "https://www.citi.com/credit-cards/citi-aadvantage-globe-mastercard"
+      },
+      {
+        "accessed": "2026-12-09",
+        "archive_url": "https://web.archive.org/web/20251021084616/https://www.citi.com/credit-cards/citi-aadvantage-globe-mastercard",
+        "kind": "official-page",
+        "quote": "Earn 1 AAdvantage ® mile for every $1 spent on all other purchases",
+        "type": "primary",
+        "url": "https://www.citi.com/credit-cards/citi-aadvantage-globe-mastercard"
+      },
+      {
+        "accessed": "2026-12-09",
+        "archive_url": "https://web.archive.org/web/20251021084616/https://www.citi.com/credit-cards/citi-aadvantage-globe-mastercard",
+        "kind": "official-page",
+        "quote": "Earn 2 AAdvantage ® miles for every $1 spent on eligible Rides and Rails ™ purchases, including taxis, rideshares and public transit",
+        "type": "primary",
+        "url": "https://www.citi.com/credit-cards/citi-aadvantage-globe-mastercard"
+      },
+      {
+        "accessed": "2026-12-09",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "The annual fee for this credit card is $350.",
+        "type": "primary",
+        "url": "https://creditcards.aa.com/credit-cards/citi-globe-card-american-airlines-direct/"
+      },
+      {
+        "accessed": "2026-12-09",
+        "archive_url": null,
+        "kind": "press-release",
+        "quote": "Annual fee: $350.",
+        "type": "primary",
+        "url": "https://news.aa.com/news/news-details/2025/American-and-Citi-launch-Globe-Mastercard-AADV-10/"
+      }
+    ],
+    "state": {
+      "annual_fee": {
+        "amount": 35000,
+        "currency": "USD",
+        "first_year_waived": false,
+        "tax_included": null,
+        "waiver_condition": null
+      },
+      "benefits": null,
+      "business": "none",
+      "card_type": null,
+      "credits": null,
+      "earn": {
+        "dining": {
+          "auto_top_category": false,
+          "cap": null,
+          "cap_group": null,
+          "category": "dining",
+          "channel": "any",
+          "label": "2 AAdvantage miles per $1 at restaurants, including takeout and delivery",
+          "min_transaction": null,
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 2,
+          "rotating": false,
+          "rounding": null
+        },
+        "flights": {
+          "auto_top_category": false,
+          "cap": null,
+          "cap_group": null,
+          "category": "flights",
+          "channel": "direct",
+          "label": "3 AAdvantage miles per $1 on eligible American Airlines purchases",
+          "min_transaction": null,
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 3,
+          "rotating": false,
+          "rounding": null
+        },
+        "hotels-portal": {
+          "auto_top_category": false,
+          "cap": null,
+          "cap_group": null,
+          "category": "hotels",
+          "channel": "portal",
+          "label": "6 AAdvantage miles per $1 on eligible AAdvantage Hotels bookings",
+          "min_transaction": null,
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 6,
+          "rotating": false,
+          "rounding": null
+        },
+        "other": {
+          "auto_top_category": false,
+          "cap": null,
+          "cap_group": null,
+          "category": "other",
+          "channel": "any",
+          "label": "1 AAdvantage mile per $1 on all other purchases",
+          "min_transaction": null,
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 1,
+          "rotating": false,
+          "rounding": null
+        },
+        "transit": {
+          "auto_top_category": false,
+          "cap": null,
+          "cap_group": null,
+          "category": "transit",
+          "channel": "any",
+          "label": "2 AAdvantage miles per $1 on eligible Rides and Rails purchases, including taxis, rideshares and public transit",
+          "min_transaction": null,
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 2,
+          "rotating": false,
+          "rounding": null
+        }
+      },
+      "family": "aadvantage",
+      "fx_fee_bps": 0,
+      "issuer": "us/issuers/citi",
+      "links": {
+        "official": "https://www.citi.com/credit-cards/citi-aadvantage-globe-mastercard",
+        "terms": null
+      },
+      "name": {
+        "en": "Citi / AAdvantage Globe Mastercard"
+      },
+      "network": "mastercard",
+      "offers": null,
+      "predecessor": null,
+      "program": "global/programs/aadvantage",
+      "requires_local_credit_history": null,
+      "segment": "personal",
+      "status": "active"
+    }
+  }
+}
