@@ -1,7 +1,79 @@
 {
   "$schema": "https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0/schema/v0/card.schema.json",
   "id": "us/cards/cardless/tap-miles-and-go",
-  "events": [],
+  "events": [
+    {
+      "announced": null,
+      "audience": "all",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 60000,
+                    "program": "global/programs/tap-miles-and-go",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 250000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 40000,
+                    "program": "global/programs/tap-miles-and-go",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 250000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": "2023-12-01",
+      "key": "2023-12-offers-public",
+      "note": "The launch bonus of 60,000 miles (40,000 plus 20,000 for a limited time) ran through the end of November 2023, per Doctor of Credit; the 2024-02-24 snapshot of the card page shows 40,000.",
+      "sources": [
+        {
+          "accessed": "2026-12-09",
+          "archive_url": "https://web.archive.org/web/20240224135345/https://www.cardless.com/cards/tap-air-portugal",
+          "kind": "official-page",
+          "quote": "Earn 40,000 Bonus Miles Apply now → $79 annual fee † * After spending $2,500 in the first 90 days.",
+          "type": "primary",
+          "url": "https://www.cardless.com/cards/tap-air-portugal"
+        },
+        {
+          "accessed": "2026-12-09",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://www.doctorofcredit.com/cardless-launches-tap-milesgo-american-express-card-60k-sign-up-bonus/"
+        }
+      ]
+    }
+  ],
   "initial": {
     "effective": "2023-10-16",
     "sources": [
@@ -31,14 +103,6 @@
       },
       {
         "accessed": "2026-12-09",
-        "archive_url": "https://web.archive.org/web/20240224135345/https://www.cardless.com/cards/tap-air-portugal",
-        "kind": "official-page",
-        "quote": "Earn 40,000 Bonus Miles Apply now → $79 annual fee † * After spending $2,500 in the first 90 days.",
-        "type": "primary",
-        "url": "https://www.cardless.com/cards/tap-air-portugal"
-      },
-      {
-        "accessed": "2026-12-09",
         "archive_url": "https://web.archive.org/web/20231016132327/https://www.cardless.com/cards/tap-air-portugal",
         "kind": "official-page",
         "quote": "2 x On hotels, car rentals & rideshare",
@@ -60,6 +124,14 @@
         "quote": "1 x On all other purchases",
         "type": "primary",
         "url": "https://www.cardless.com/cards/tap-air-portugal"
+      },
+      {
+        "accessed": "2026-12-09",
+        "archive_url": null,
+        "kind": "blog",
+        "quote": null,
+        "type": "secondary",
+        "url": "https://www.doctorofcredit.com/cardless-launches-tap-milesgo-american-express-card-60k-sign-up-bonus/"
       }
     ],
     "state": {
@@ -159,7 +231,7 @@
               "months": 3,
               "rewards": [
                 {
-                  "points": 40000,
+                  "points": 60000,
                   "program": "global/programs/tap-miles-and-go",
                   "type": "points"
                 }
