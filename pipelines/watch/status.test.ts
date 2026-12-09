@@ -27,14 +27,22 @@ test("seen posts older than the limit are dropped", () => {
   assert.deepEqual(Object.keys(status.feedsSeen), ["recent"]);
 });
 
+test("skipped posts older than the limit are dropped with the seen ones", () => {
+  const status = emptyStatus();
+  const post = { title: "t", link: "https://blog.test/t", published: null, skip: "rumor" as const, by: "title" as const };
+  status.feedsSkipped = { old: { ...post, seen: "2026-08-01" }, recent: { ...post, seen: "2026-11-20" } };
+  pruneSeen(status, "2026-12-01", 90);
+  assert.deepEqual(Object.keys(status.feedsSkipped), ["recent"]);
+});
+
 test("a page's status starts blank", () => {
   assert.deepEqual(pageStatus(emptyStatus(), "https://x"), { hash: null, checked: null, changed: null, saved: null, failing: false, okStreak: 0 });
 });
 
-test("status is read from the four files, and a missing file reads as empty", () => {
+test("status is read from its files, and a missing file reads as empty", () => {
   const files: Record<string, string> = { "last-verified.json": '{"us/cards/amex/gold":"2026-12-07"}', "spend.json": '{"2026-12":6.72}' };
   const status = statusFrom((file) => files[file] ?? null);
-  assert.deepEqual(STATUS_FILES, ["last-verified.json", "pages.json", "feeds-seen.json", "spend.json"]);
+  assert.deepEqual(STATUS_FILES, ["last-verified.json", "pages.json", "feeds-seen.json", "feeds-skipped.json", "spend.json"]);
   assert.deepEqual(status, { ...emptyStatus(), lastVerified: { "us/cards/amex/gold": "2026-12-07" }, spend: { "2026-12": 6.72 } });
 });
 
@@ -59,7 +67,7 @@ test("the git store checks out the status branch, writes the four files and push
   await store.save(emptyStatus(), "watch: pages 2026-12-01");
   assert.equal(calls[0], "git fetch origin status");
   assert.ok(calls.some((c) => c.startsWith(`git worktree add -B status ${dir} origin/status`)));
-  assert.ok(calls.includes(`git -C ${dir} add last-verified.json pages.json feeds-seen.json spend.json`));
+  assert.ok(calls.includes(`git -C ${dir} add last-verified.json pages.json feeds-seen.json feeds-skipped.json spend.json`));
   assert.ok(calls.includes(`git -C ${dir} commit -m watch: pages 2026-12-01`));
   assert.ok(calls.includes(`git -C ${dir} push origin status`));
 });

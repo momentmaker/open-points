@@ -6,12 +6,13 @@ import { applyLeads } from "../leads/apply.js";
 import { checkLead } from "../leads/check.js";
 import { leadsMarkdown } from "../leads/report.js";
 import { leadsSchema, type ConfirmedLead, type Lead } from "../leads/types.js";
+import { replay } from "../../src/replay.js";
 import { capTitle, checkPage, currentTimeline, type PageDeps } from "./check.js";
-import type { Classification, FeedClassifier, FeedItem, FeedSource, Tracked } from "./feeds.js";
-import { newItems, parseFeed } from "./feeds.js";
+import type { Classification, FeedClassifier, FeedItem, FeedSource, SkipKind, Tracked } from "./feeds.js";
+import { dollarAmounts, newItems, offerAmounts, parseFeed, titleSkip } from "./feeds.js";
 import { LEAD_LABEL, upsertIssue, WATCH_LABEL } from "./forge.js";
 import { askStructured } from "./model.js";
-import { pruneSeen, type WatchConfig } from "./status.js";
+import { pruneSeen, type SkippedPost, type StatusData, type WatchConfig } from "./status.js";
 import type { WatchTarget } from "./targets.js";
 
 export interface PostLeadExtractor {
@@ -62,9 +63,49 @@ async function issueFor(item: FeedItem, verdict: Classification, deps: PostDeps,
   return "issue";
 }
 
-export async function handlePost(item: FeedItem, verdict: Classification, deps: PostDeps): Promise<"ignored" | "pr" | "issue"> {
+type OfferState = {
+  annual_fee?: { amount?: number } | null;
+  offers?: { public?: { tiers?: { spend?: { amount?: number }; rewards?: { points?: number }[] }[] } | null } | null;
+};
+
+interface RecordedOffer {
+  points: Set<number>;
+  dollars: Set<number>;
+}
+
+async function recordedOffer(cardIds: string[], deps: PostDeps): Promise<RecordedOffer> {
+  const recorded: RecordedOffer = { points: new Set(), dollars: new Set() };
+  for (const id of cardIds) {
+    const target = deps.targets.find((t) => t.id === id) as WatchTarget;
+    const state = replay(await currentTimeline(target, deps.page), "new").state as OfferState;
+    if (typeof state.annual_fee?.amount === "number") recorded.dollars.add(state.annual_fee.amount / 100);
+    for (const tier of state.offers?.public?.tiers ?? []) {
+      if (typeof tier.spend?.amount === "number") recorded.dollars.add(tier.spend.amount / 100);
+      for (const reward of tier.rewards ?? []) if (typeof reward.points === "number") recorded.points.add(reward.points);
+    }
+  }
+  return recorded;
+}
+
+async function offerIsRecorded(item: FeedItem, cardIds: string[], deps: PostDeps): Promise<boolean> {
+  const named = offerAmounts(`${item.title}\n${item.summary}`);
+  if (named.length === 0 || cardIds.length === 0) return false;
+  const recorded = await recordedOffer(cardIds, deps);
+  const dollars = dollarAmounts(`${item.title}\n${item.summary}`);
+  return named.every((points) => recorded.points.has(points)) && dollars.every((amount) => recorded.dollars.has(amount));
+}
+
+async function skipHonored(item: FeedItem, verdict: Classification, cardIds: string[], deps: PostDeps): Promise<boolean> {
+  if (verdict.skip === "none" || verdict.kind !== "other") return false;
+  const named = deps.targets.filter((t) => (t.kind === "card" || t.kind === "program") && verdict.card_ids.includes(t.id));
+  for (const target of named) await checkPage(target, deps.page);
+  return verdict.skip !== "offer-ending" || offerIsRecorded(item, cardIds, deps);
+}
+
+export async function handlePost(item: FeedItem, verdict: Classification, deps: PostDeps): Promise<"ignored" | "skipped" | "pr" | "issue"> {
   if (!verdict.in_scope) return "ignored";
   const cardIds = verdict.card_ids.filter((id) => deps.targets.some((t) => t.kind === "card" && t.id === id));
+  if (await skipHonored(item, verdict, cardIds, deps)) return "skipped";
   if (verdict.kind !== "card-change" || cardIds.length === 0) {
     const tracked = verdict.card_ids.some((id) => deps.tracked.some((t) => t.id === id));
     return verdict.kind === "new-card" || tracked ? issueFor(item, verdict, deps, []) : "ignored";
@@ -104,6 +145,11 @@ export async function handlePost(item: FeedItem, verdict: Classification, deps: 
   return opened || details.length === 0 ? "pr" : "issue";
 }
 
+function recordSkip(status: StatusData, item: FeedItem, skip: SkipKind, by: SkippedPost["by"], today: string, log: (line: string) => void): void {
+  status.feedsSkipped[item.guid] = { seen: today, title: item.title, link: item.link, published: item.published, skip, by };
+  log(`${"skipped".padEnd(8)} ${item.title} (${skip}, from the ${by})`);
+}
+
 export async function runFeeds(
   feeds: FeedSource[],
   deps: PostDeps & { fetchFeed(url: string): Promise<string | null>; classifier: FeedClassifier },
@@ -132,11 +178,20 @@ export async function runFeeds(
         baselined++;
         continue;
       }
+      const ruled = titleSkip(item);
+      if (ruled) {
+        recordSkip(status, item, ruled, "title", today, log);
+        continue;
+      }
       try {
         const verdict = await deps.classifier.classify(item, deps.tracked);
         const result = await handlePost(item, verdict, deps);
-        log(`${result.padEnd(8)} ${item.title}`);
-        status.feedsSeen[item.guid] = today;
+        if (result === "skipped" && verdict.skip !== "none") {
+          recordSkip(status, item, verdict.skip, "classifier", today, log);
+        } else {
+          log(`${result.padEnd(8)} ${item.title}`);
+          status.feedsSeen[item.guid] = today;
+        }
       } catch (error) {
         if (error instanceof BudgetExceededError) {
           await upsertIssue(forge, capTitle(today.slice(0, 7)), `${today}: the model budget ran out while reading feeds; unread posts will be read next run.`);
