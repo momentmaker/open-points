@@ -1,0 +1,511 @@
+{
+  "$schema": "https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0/schema/v0/card.schema.json",
+  "id": "us/cards/barclays/jetblue-plus",
+  "events": [
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 40000,
+                    "program": "global/programs/jetblue-trueblue",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 100000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 70000,
+                    "program": "global/programs/jetblue-trueblue",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 100000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2021-10-14",
+        "not_before": "2021-08-12"
+      },
+      "key": "2021-10-offers-public",
+      "note": "First shown in the Wayback snapshot of 20211014012713; the snapshot of 20210812092954 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-09",
+          "archive_url": "https://web.archive.org/web/20211014012713/https://cards.barclaycardus.com/banking/cards/jetblue-plus-card/",
+          "kind": "official-page",
+          "quote": "Limited-Time Offer: Earn 70,000 bonus points after spending $1,000 on purchases and paying the annual fee in full, both within the first 90 days",
+          "type": "primary",
+          "url": "https://cards.barclaycardus.com/banking/cards/jetblue-plus-card/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 70000,
+                    "program": "global/programs/jetblue-trueblue",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 100000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 50000,
+                    "program": "global/programs/jetblue-trueblue",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 100000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2022-06-23",
+        "not_before": "2022-01-04"
+      },
+      "key": "2022-06-offers-public",
+      "note": "First shown in the Wayback snapshot of 20220623015951; the snapshot of 20220104011648 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-09",
+          "archive_url": "https://web.archive.org/web/20220623015951/https://cards.barclaycardus.com/banking/cards/jetblue-plus-card/",
+          "kind": "official-page",
+          "quote": "Earn 50,000 bonus points after spending $1,000 on purchases and paying the annual fee in full, both within the first 90 days",
+          "type": "primary",
+          "url": "https://cards.barclaycardus.com/banking/cards/jetblue-plus-card/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 50000,
+                    "program": "global/programs/jetblue-trueblue",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 100000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 60000,
+                    "program": "global/programs/jetblue-trueblue",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 100000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2025-07-20",
+        "not_before": "2025-01-01"
+      },
+      "key": "2025-07-offers-public",
+      "note": "First shown in the Wayback snapshot of 20250720083956; the snapshot of 20250101060018 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-09",
+          "archive_url": "https://web.archive.org/web/20250720083956/https://cards.barclaycardus.com/banking/cards/jetblue-plus-card/",
+          "kind": "official-page",
+          "quote": "Earn 60,000 bonus points after spending $1,000 on purchases and paying the annual fee in full, both within the first 90 days",
+          "type": "primary",
+          "url": "https://cards.barclaycardus.com/banking/cards/jetblue-plus-card/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 60000,
+                    "program": "global/programs/jetblue-trueblue",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 100000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 70000,
+                    "program": "global/programs/jetblue-trueblue",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 100000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2026-10-20",
+        "not_before": "2025-11-24"
+      },
+      "key": "2026-10-offers-public",
+      "note": "First shown in the Wayback snapshot of 20261020100856; the snapshot of 20251124215602 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-09",
+          "archive_url": "https://web.archive.org/web/20261020100856/https://cards.barclaycardus.com/banking/cards/jetblue-plus-card/",
+          "kind": "official-page",
+          "quote": "Earn 70,000 bonus points after spending $1,000 on purchases and paying the annual fee in full, both within the first 90 days",
+          "type": "primary",
+          "url": "https://cards.barclaycardus.com/banking/cards/jetblue-plus-card/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 70000,
+                    "program": "global/programs/jetblue-trueblue",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 100000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 60000,
+                    "program": "global/programs/jetblue-trueblue",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 100000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": "2026-12-09",
+      "key": "2026-12-offers-public",
+      "note": "Current-state correction from the issuer page read on 2026-12-09.",
+      "sources": [
+        {
+          "accessed": "2026-12-09",
+          "archive_url": null,
+          "kind": "official-page",
+          "quote": "Earn 60,000 bonus points after spending $1,000 on purchases and paying the annual fee in full, both within the first 90 days.",
+          "type": "primary",
+          "url": "https://cards.barclaycardus.com/banking/cards/jetblue-plus-card/"
+        }
+      ]
+    }
+  ],
+  "initial": {
+    "effective": "2019-08-23",
+    "sources": [
+      {
+        "accessed": "2026-12-09",
+        "archive_url": "https://web.archive.org/web/20190823010436/https://cards.barclaycardus.com/banking/cards/jetblue-plus-card/",
+        "kind": "official-page",
+        "quote": "The JetBlue Plus World Elite Mastercard (JetBlue Plus Card) is issued by Barclays Bank Delaware",
+        "type": "primary",
+        "url": "https://cards.barclaycardus.com/banking/cards/jetblue-plus-card/"
+      },
+      {
+        "accessed": "2026-12-09",
+        "archive_url": "https://web.archive.org/web/20190823010436/https://cards.barclaycardus.com/banking/cards/jetblue-plus-card/",
+        "kind": "official-page",
+        "quote": "There is a $99 annual fee for the JetBlue Plus Card.",
+        "type": "primary",
+        "url": "https://cards.barclaycardus.com/banking/cards/jetblue-plus-card/"
+      },
+      {
+        "accessed": "2026-12-09",
+        "archive_url": "https://web.archive.org/web/20190823010436/https://cards.barclaycardus.com/banking/cards/jetblue-plus-card/",
+        "kind": "official-page",
+        "quote": "Foreign transaction fee: 0%.",
+        "type": "primary",
+        "url": "https://cards.barclaycardus.com/banking/cards/jetblue-plus-card/"
+      },
+      {
+        "accessed": "2026-12-09",
+        "archive_url": "https://web.archive.org/web/20190823010436/https://cards.barclaycardus.com/banking/cards/jetblue-plus-card/",
+        "kind": "official-page",
+        "quote": "40,000 bonus points after spending $1,000 on purchase in the first 90 days and paying the annual fee",
+        "type": "primary",
+        "url": "https://cards.barclaycardus.com/banking/cards/jetblue-plus-card/"
+      },
+      {
+        "accessed": "2026-12-09",
+        "archive_url": "https://web.archive.org/web/20190823010436/https://cards.barclaycardus.com/banking/cards/jetblue-plus-card/",
+        "kind": "official-page",
+        "quote": "2X points at restaurants and grocery stores",
+        "type": "primary",
+        "url": "https://cards.barclaycardus.com/banking/cards/jetblue-plus-card/"
+      },
+      {
+        "accessed": "2026-12-09",
+        "archive_url": "https://web.archive.org/web/20190823010436/https://cards.barclaycardus.com/banking/cards/jetblue-plus-card/",
+        "kind": "official-page",
+        "quote": "6X points on JetBlue purchases",
+        "type": "primary",
+        "url": "https://cards.barclaycardus.com/banking/cards/jetblue-plus-card/"
+      },
+      {
+        "accessed": "2026-12-09",
+        "archive_url": "https://web.archive.org/web/20190823010436/https://cards.barclaycardus.com/banking/cards/jetblue-plus-card/",
+        "kind": "official-page",
+        "quote": "1X points on all other purchases",
+        "type": "primary",
+        "url": "https://cards.barclaycardus.com/banking/cards/jetblue-plus-card/"
+      }
+    ],
+    "state": {
+      "annual_fee": {
+        "amount": 9900,
+        "currency": "USD",
+        "first_year_waived": false,
+        "tax_included": null,
+        "waiver_condition": null
+      },
+      "benefits": null,
+      "business": "none",
+      "card_type": null,
+      "credits": null,
+      "earn": {
+        "dining": {
+          "auto_top_category": false,
+          "cap": null,
+          "cap_group": null,
+          "category": "dining",
+          "channel": "any",
+          "label": "2X points at restaurants and grocery stores",
+          "min_transaction": null,
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 2,
+          "rotating": false,
+          "rounding": null
+        },
+        "flights": {
+          "auto_top_category": false,
+          "cap": null,
+          "cap_group": null,
+          "category": "flights",
+          "channel": "direct",
+          "label": "6X points on JetBlue purchases",
+          "min_transaction": null,
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 6,
+          "rotating": false,
+          "rounding": null
+        },
+        "groceries": {
+          "auto_top_category": false,
+          "cap": null,
+          "cap_group": null,
+          "category": "groceries",
+          "channel": "any",
+          "label": "2X points at restaurants and grocery stores",
+          "min_transaction": null,
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 2,
+          "rotating": false,
+          "rounding": null
+        },
+        "other": {
+          "auto_top_category": false,
+          "cap": null,
+          "cap_group": null,
+          "category": "other",
+          "channel": "any",
+          "label": "1X points on all other purchases",
+          "min_transaction": null,
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 1,
+          "rotating": false,
+          "rounding": null
+        }
+      },
+      "family": "jetblue",
+      "fx_fee_bps": 0,
+      "issuer": "us/issuers/barclays",
+      "links": {
+        "official": "https://cards.barclaycardus.com/banking/cards/jetblue-plus-card/",
+        "terms": null
+      },
+      "name": {
+        "en": "JetBlue Plus Card"
+      },
+      "network": "mastercard",
+      "offers": {
+        "public": {
+          "eligibility_text": null,
+          "tiers": [
+            {
+              "months": 3,
+              "rewards": [
+                {
+                  "points": 40000,
+                  "program": "global/programs/jetblue-trueblue",
+                  "type": "points"
+                }
+              ],
+              "spend": {
+                "amount": 100000,
+                "currency": "USD"
+              }
+            }
+          ],
+          "via": null
+        }
+      },
+      "predecessor": null,
+      "program": "global/programs/jetblue-trueblue",
+      "requires_local_credit_history": null,
+      "segment": "personal",
+      "status": "active"
+    }
+  }
+}
