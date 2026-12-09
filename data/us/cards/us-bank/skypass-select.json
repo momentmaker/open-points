@@ -1,0 +1,416 @@
+{
+  "$schema": "https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0/schema/v0/card.schema.json",
+  "id": "us/cards/us-bank/skypass-select",
+  "events": [
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 15000,
+                    "program": "global/programs/korean-air-skypass",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 150000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 30000,
+                    "program": "global/programs/korean-air-skypass",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 300000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2019-07-17",
+        "not_before": "2018-10-05"
+      },
+      "key": "2019-07-offers-public",
+      "note": "First shown in the Wayback snapshot of 20190717123116; the snapshot of 20181005081131 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-09",
+          "archive_url": "https://web.archive.org/web/20190717123116/https://www.skypassvisa.com/credit/visaSelectCard.do",
+          "kind": "official-page",
+          "quote": "30,000 Bonus Miles after you spend $3,000 within first 90 days",
+          "type": "primary",
+          "url": "https://www.skypassvisa.com/credit/visaSelectCard.do"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "op": "add",
+          "path": "/earn/dining",
+          "to": {
+            "auto_top_category": false,
+            "cap": null,
+            "cap_group": null,
+            "category": "dining",
+            "channel": "any",
+            "label": "2X miles on dining, including takeout and restaurant delivery",
+            "min_transaction": null,
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 2,
+            "rotating": false,
+            "rounding": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2023-09-26",
+        "not_before": "2023-06-10"
+      },
+      "key": "2023-09-earn-dining",
+      "note": "First shown in the Wayback snapshot of 20230926011922; the snapshot of 20230610132303 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-09",
+          "archive_url": "https://web.archive.org/web/20230926011922/https://www.skypassvisa.com/credit/visaSelectCard.do",
+          "kind": "official-page",
+          "quote": "Earn 2 miles for every $1 in eligible net purchases made at airlines, hotels, car rental companies, restaurants",
+          "type": "primary",
+          "url": "https://www.skypassvisa.com/credit/visaSelectCard.do"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "auto_top_category": false,
+            "cap": null,
+            "cap_group": null,
+            "category": "flights",
+            "channel": "any",
+            "label": "2 Miles for every net eligible $1 you spend on Korean Air ticket purchases",
+            "min_transaction": null,
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 2,
+            "rotating": false,
+            "rounding": null
+          },
+          "op": "set",
+          "path": "/earn/flights",
+          "to": {
+            "auto_top_category": false,
+            "cap": null,
+            "cap_group": null,
+            "category": "flights",
+            "channel": "any",
+            "label": "3X miles on Korean Air ticket purchases",
+            "min_transaction": null,
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 3,
+            "rotating": false,
+            "rounding": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2023-09-26",
+        "not_before": "2023-06-10"
+      },
+      "key": "2023-09-earn-flights",
+      "note": "First shown in the Wayback snapshot of 20230926011922; the snapshot of 20230610132303 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-09",
+          "archive_url": "https://web.archive.org/web/20230926011922/https://www.skypassvisa.com/credit/visaSelectCard.do",
+          "kind": "official-page",
+          "quote": "Earn 3X miles on Korean Air ticket purchases",
+          "type": "primary",
+          "url": "https://www.skypassvisa.com/credit/visaSelectCard.do"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 30000,
+                    "program": "global/programs/korean-air-skypass",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 300000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 60000,
+                    "program": "global/programs/korean-air-skypass",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 500000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2023-09-26",
+        "not_before": "2023-06-10"
+      },
+      "key": "2023-09-offers-public",
+      "note": "First shown in the Wayback snapshot of 20230926011922; the snapshot of 20230610132303 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-09",
+          "archive_url": "https://web.archive.org/web/20230926011922/https://www.skypassvisa.com/credit/visaSelectCard.do",
+          "kind": "official-page",
+          "quote": "Earn 60,000 Bonus Miles when you spend $5,000 in eligible purchases within the first 90 days.",
+          "type": "primary",
+          "url": "https://www.skypassvisa.com/credit/visaSelectCard.do"
+        }
+      ]
+    }
+  ],
+  "initial": {
+    "effective": "2018-09-02",
+    "sources": [
+      {
+        "accessed": "2026-12-09",
+        "archive_url": "https://web.archive.org/web/20180902004532/http://www.skypassvisa.com:80/credit/visaSelectCard.do",
+        "kind": "official-page",
+        "quote": "SKYPASS Select Visa Signature ® Card",
+        "type": "primary",
+        "url": "http://www.skypassvisa.com:80/credit/visaSelectCard.do"
+      },
+      {
+        "accessed": "2026-12-09",
+        "archive_url": "https://web.archive.org/web/20180902004532/http://www.skypassvisa.com:80/credit/visaSelectCard.do",
+        "kind": "official-page",
+        "quote": "Annual fee: $450",
+        "type": "primary",
+        "url": "http://www.skypassvisa.com:80/credit/visaSelectCard.do"
+      },
+      {
+        "accessed": "2026-12-09",
+        "archive_url": "https://web.archive.org/web/20180902004532/http://www.skypassvisa.com:80/credit/visaSelectCard.do",
+        "kind": "official-page",
+        "quote": "No foreign transaction fees",
+        "type": "primary",
+        "url": "http://www.skypassvisa.com:80/credit/visaSelectCard.do"
+      },
+      {
+        "accessed": "2026-12-09",
+        "archive_url": "https://web.archive.org/web/20180902004532/http://www.skypassvisa.com:80/credit/visaSelectCard.do",
+        "kind": "official-page",
+        "quote": "15,000 Bonus Miles after you spend $1,500 within first 90 days",
+        "type": "primary",
+        "url": "http://www.skypassvisa.com:80/credit/visaSelectCard.do"
+      },
+      {
+        "accessed": "2026-12-09",
+        "archive_url": "https://web.archive.org/web/20180902004532/http://www.skypassvisa.com:80/credit/visaSelectCard.do",
+        "kind": "official-page",
+        "quote": "2 Miles for every net eligible $1 you spend on Airline Ticket, Car Rental and Hotels",
+        "type": "primary",
+        "url": "http://www.skypassvisa.com:80/credit/visaSelectCard.do"
+      },
+      {
+        "accessed": "2026-12-09",
+        "archive_url": "https://web.archive.org/web/20180902004532/http://www.skypassvisa.com:80/credit/visaSelectCard.do",
+        "kind": "official-page",
+        "quote": "2 Miles for every net eligible $1 you spend on Korean Air ticket purchases",
+        "type": "primary",
+        "url": "http://www.skypassvisa.com:80/credit/visaSelectCard.do"
+      },
+      {
+        "accessed": "2026-12-09",
+        "archive_url": "https://web.archive.org/web/20180902004532/http://www.skypassvisa.com:80/credit/visaSelectCard.do",
+        "kind": "official-page",
+        "quote": "1 Miles for every $1 you spend on all other eligible net purchases",
+        "type": "primary",
+        "url": "http://www.skypassvisa.com:80/credit/visaSelectCard.do"
+      }
+    ],
+    "state": {
+      "annual_fee": {
+        "amount": 45000,
+        "currency": "USD",
+        "first_year_waived": false,
+        "tax_included": null,
+        "waiver_condition": null
+      },
+      "benefits": null,
+      "business": "none",
+      "card_type": null,
+      "credits": null,
+      "earn": {
+        "car-rentals": {
+          "auto_top_category": false,
+          "cap": null,
+          "cap_group": null,
+          "category": "car-rentals",
+          "channel": "direct",
+          "label": "2 Miles for every net eligible $1 you spend on Car Rental",
+          "min_transaction": null,
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 2,
+          "rotating": false,
+          "rounding": null
+        },
+        "flights": {
+          "auto_top_category": false,
+          "cap": null,
+          "cap_group": null,
+          "category": "flights",
+          "channel": "any",
+          "label": "2 Miles for every net eligible $1 you spend on Korean Air ticket purchases",
+          "min_transaction": null,
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 2,
+          "rotating": false,
+          "rounding": null
+        },
+        "hotels": {
+          "auto_top_category": false,
+          "cap": null,
+          "cap_group": null,
+          "category": "hotels",
+          "channel": "direct",
+          "label": "2 Miles for every net eligible $1 you spend on Hotels",
+          "min_transaction": null,
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 2,
+          "rotating": false,
+          "rounding": null
+        },
+        "other": {
+          "auto_top_category": false,
+          "cap": null,
+          "cap_group": null,
+          "category": "other",
+          "channel": "any",
+          "label": "1 Miles for every $1 you spend on all other eligible net purchases",
+          "min_transaction": null,
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 1,
+          "rotating": false,
+          "rounding": null
+        }
+      },
+      "family": "skypass",
+      "fx_fee_bps": 0,
+      "issuer": "us/issuers/us-bank",
+      "links": {
+        "official": "https://www.skypassvisa.com/credit/visaSelectCard.do",
+        "terms": null
+      },
+      "name": {
+        "en": "SKYPASS Select Visa Signature Card"
+      },
+      "network": "visa",
+      "offers": {
+        "public": {
+          "eligibility_text": null,
+          "tiers": [
+            {
+              "months": 3,
+              "rewards": [
+                {
+                  "points": 15000,
+                  "program": "global/programs/korean-air-skypass",
+                  "type": "points"
+                }
+              ],
+              "spend": {
+                "amount": 150000,
+                "currency": "USD"
+              }
+            }
+          ],
+          "via": null
+        }
+      },
+      "predecessor": null,
+      "program": "global/programs/korean-air-skypass",
+      "requires_local_credit_history": null,
+      "segment": "personal",
+      "status": "active"
+    }
+  }
+}
