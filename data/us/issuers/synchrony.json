@@ -1,0 +1,27 @@
+{
+  "$schema": "https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0/schema/v0/issuer.schema.json",
+  "id": "us/issuers/synchrony",
+  "events": [],
+  "initial": {
+    "effective": "2026-12-08",
+    "sources": [
+      {
+        "accessed": "2026-12-08",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "This card is issued by Synchrony Bank pursuant to a license by Mastercard International Incorporated.",
+        "type": "primary",
+        "url": "https://www.synchrony.com/partner/virgin-red-rewards-card"
+      }
+    ],
+    "state": {
+      "links": {
+        "official": "https://www.synchrony.com"
+      },
+      "name": {
+        "en": "Synchrony"
+      },
+      "parent": "none"
+    }
+  }
+}

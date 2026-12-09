@@ -12,6 +12,14 @@
         "quote": "Lufthansa",
         "type": "primary",
         "url": "https://www.aircanada.com/content/aircanada/ca/en/aco/home/book/routes-and-partners/star-alliance-and-other-airline-partners/star-alliance.html/"
+      },
+      {
+        "accessed": "2026-12-08",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "Redeem for flight tickets from the entire Lufthansa Group and Star Alliance network.",
+        "type": "primary",
+        "url": "https://cards.barclaycardus.com/banking/cards/lufthansa-miles-more-world-elite-mastercard/"
       }
     ],
     "state": {
@@ -19,7 +27,7 @@
       "name": {
         "en": "Lufthansa"
       },
-      "program": null
+      "program": "global/programs/miles-and-more"
     }
   }
 }

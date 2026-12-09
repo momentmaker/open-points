@@ -1,0 +1,27 @@
+{
+  "$schema": "https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0/schema/v0/issuer.schema.json",
+  "id": "us/issuers/fnbo",
+  "events": [],
+  "initial": {
+    "effective": "2026-12-08",
+    "sources": [
+      {
+        "accessed": "2026-12-08",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "Cards are issued by FNBO (First National Bank of Omaha)",
+        "type": "primary",
+        "url": "https://www.fnbo.com/insights/newsroom/2026/fnbo-and-etihad-launch-new-etihad-guest-visa-signature-credit-cards"
+      }
+    ],
+    "state": {
+      "links": {
+        "official": "https://www.fnbo.com"
+      },
+      "name": {
+        "en": "FNBO"
+      },
+      "parent": "none"
+    }
+  }
+}

@@ -1,5 +1,6 @@
 import { execFile } from "node:child_process";
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { promisify } from "node:util";
 import { formatJson } from "../src/canonical.js";
@@ -8,6 +9,7 @@ import { assembleTimeline, checkTimeline, orderWindows, windowStart, type Backfi
 import { bisect, changeWindow, observedWindow } from "../pipelines/backfill/bisect.js";
 import { classify, detectChanges } from "../pipelines/backfill/changes.js";
 import { evidenceMarkdown } from "../pipelines/backfill/evidence.js";
+import { liveBlock } from "../pipelines/backfill/live.js";
 import { SnapshotObserver, type Observation } from "../pipelines/backfill/observe.js";
 import { ensureCleanBase, openPullRequest, type Run } from "../pipelines/backfill/pr.js";
 import { choiceFlag, numberFlag } from "../pipelines/cli/args.js";
@@ -16,9 +18,11 @@ import { Budget, BudgetExceededError } from "../pipelines/extract/budget.js";
 import { makeExtractor, VIA } from "../pipelines/extract/choose.js";
 import { DiskCache } from "../pipelines/fetch/cache.js";
 import { DiskHostClock, PoliteFetcher } from "../pipelines/fetch/http.js";
+import { RobotsGate } from "../pipelines/leads/robots.js";
 import { RawPageSource, RenderedPageSource } from "../pipelines/backfill/pages.js";
 import { PlaywrightRenderer } from "../pipelines/render/playwright.js";
 import { PacedRenderer } from "../pipelines/render/render.js";
+import { LivePageReader } from "../pipelines/watch/live.js";
 import { looksBlank } from "../pipelines/text/text.js";
 import { listSnapshotsForUrls, quarterlySample, snapshotDate } from "../pipelines/wayback/wayback.js";
 
@@ -63,6 +67,9 @@ const renderer = chrome
   ? new PacedRenderer({ inner: chrome, cache: new DiskCache(join(cacheDir, "render")), hostClock: new DiskHostClock(join(cacheDir, "hosts")) })
   : null;
 const pages = renderer ? new RenderedPageSource(renderer) : new RawPageSource(fetcher);
+const liveFetcher = new PoliteFetcher({ cache: new DiskCache(mkdtempSync(join(tmpdir(), "backfill-live-"))), hostClock: new DiskHostClock(join(cacheDir, "hosts")) });
+const notRendered = { renderUrl: async (): Promise<string> => { throw new Error("this target is not rendered"); } };
+const live = new LivePageReader(liveFetcher, chrome ?? notRendered, new RobotsGate(liveFetcher));
 const observer = new SnapshotObserver({
   pages,
   extractor,
@@ -84,6 +91,9 @@ function recordCost(): void {
 }
 
 try {
+  const blocked = await liveBlock(live, id, target.urls, target.render === true);
+  if (blocked) throw new BackfillStop(blocked);
+
   const all = await listSnapshotsForUrls(fetcher, target.urls, today.replace(/-/g, ""));
   const sample = quarterlySample(all);
   console.log(`${id}: ${all.length} snapshots across ${target.urls.length} URL(s); reading ${sample.length} quarterly samples`);
