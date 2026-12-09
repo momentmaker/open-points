@@ -20,6 +20,62 @@
         "quote": null,
         "type": "secondary",
         "url": "https://helloaxel.com/en/airlines/china-airlines"
+      },
+      {
+        "accessed": "2026-12-08",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "Dynasty Flyer members may redeem reward ticket for flights, including scheduled international and domestic flights operated by JetBlue Airways under the B6 code.",
+        "type": "primary",
+        "url": "https://www.china-airlines.com/us/en/member/miles/redeem/reward-ticket"
+      },
+      {
+        "accessed": "2026-12-08",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "USA, Canada",
+        "type": "primary",
+        "url": "https://www.china-airlines.com/us/en/member/miles/redeem/reward-ticket"
+      },
+      {
+        "accessed": "2026-12-08",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "Mexico, Cuba, Panama, Nicaragua, Belize, Guatemala, Salvador, Honduras, Bahamas, Dominican, Puerto Rico, Jamaica, Bermuda, Haiti, Cayman Islands, Costa Rica",
+        "type": "primary",
+        "url": "https://www.china-airlines.com/us/en/member/miles/redeem/reward-ticket"
+      },
+      {
+        "accessed": "2026-12-08",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "Antigua And Barbuda, Barbados, Martinique, Virgin Islands (British), Virgin Islands (U.S.) , Saint Lucia, Netherlands Antilles, Guadeloupe",
+        "type": "primary",
+        "url": "https://www.china-airlines.com/us/en/member/miles/redeem/reward-ticket"
+      },
+      {
+        "accessed": "2026-12-08",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "Venezuela, Colombia, Guyana, Suriname, Ecuador, French Guiana, Peru, Bolivia, Brazil, Chile, Paraguay, Uruguay, Argentina",
+        "type": "primary",
+        "url": "https://www.china-airlines.com/us/en/member/miles/redeem/reward-ticket"
+      },
+      {
+        "accessed": "2026-12-08",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "United Kingdom, France, Netherlands, Italy, Spain, Ireland Republic",
+        "type": "primary",
+        "url": "https://www.china-airlines.com/us/en/member/miles/redeem/reward-ticket"
+      },
+      {
+        "accessed": "2026-12-08",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "One-way reward ticket level will be calculated half of round-trip reward ticket redemption level.",
+        "type": "primary",
+        "url": "https://www.china-airlines.com/us/en/member/miles/redeem/reward-ticket"
       }
     ],
     "state": {
@@ -33,7 +89,7 @@
         "open_jaw": null,
         "stopovers": null
       },
-      "one_way": null,
+      "one_way": "half-round-trip",
       "pricing": "chart",
       "program": "global/programs/china-airlines-dynasty-flyer",
       "seasons": null,
@@ -53,49 +109,49 @@
               "distance": null,
               "from": "central-america",
               "prices": {
-                "business": null,
+                "business": 65000,
                 "economy": 40000,
                 "first": null,
                 "premium": null
               },
               "symmetric": true,
-              "to": "us"
+              "to": "north-america"
             },
             {
               "distance": null,
               "from": "europe",
               "prices": {
-                "business": null,
+                "business": 90000,
                 "economy": 70000,
                 "first": null,
                 "premium": null
               },
               "symmetric": true,
-              "to": "us"
+              "to": "north-america"
             },
             {
               "distance": null,
-              "from": "south-america",
+              "from": "north-america",
               "prices": {
-                "business": null,
-                "economy": 50000,
-                "first": null,
-                "premium": null
-              },
-              "symmetric": true,
-              "to": "us"
-            },
-            {
-              "distance": null,
-              "from": "us",
-              "prices": {
-                "business": null,
+                "business": 60000,
                 "economy": 35000,
                 "first": null,
                 "premium": null
               },
               "symmetric": true,
-              "to": "us"
+              "to": "north-america"
+            },
+            {
+              "distance": null,
+              "from": "south-america",
+              "prices": {
+                "business": 70000,
+                "economy": 50000,
+                "first": null,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": "north-america"
             }
           ],
           "season": null,
@@ -109,29 +165,78 @@
         "central-america": {
           "airports_exclude": [],
           "airports_include": [],
-          "countries": [],
+          "countries": [
+            "AG",
+            "BB",
+            "BM",
+            "BQ",
+            "BS",
+            "BZ",
+            "CR",
+            "CU",
+            "CW",
+            "DO",
+            "GP",
+            "GT",
+            "HN",
+            "HT",
+            "JM",
+            "KY",
+            "LC",
+            "MQ",
+            "MX",
+            "NI",
+            "PA",
+            "PR",
+            "SV",
+            "SX",
+            "VG",
+            "VI"
+          ],
           "regions": [],
           "regions_exclude": []
         },
         "europe": {
           "airports_exclude": [],
           "airports_include": [],
-          "countries": [],
+          "countries": [
+            "ES",
+            "FR",
+            "GB",
+            "IE",
+            "IT",
+            "NL"
+          ],
+          "regions": [],
+          "regions_exclude": []
+        },
+        "north-america": {
+          "airports_exclude": [],
+          "airports_include": [],
+          "countries": [
+            "CA",
+            "US"
+          ],
           "regions": [],
           "regions_exclude": []
         },
         "south-america": {
           "airports_exclude": [],
           "airports_include": [],
-          "countries": [],
-          "regions": [],
-          "regions_exclude": []
-        },
-        "us": {
-          "airports_exclude": [],
-          "airports_include": [],
           "countries": [
-            "US"
+            "AR",
+            "BO",
+            "BR",
+            "CL",
+            "CO",
+            "EC",
+            "GF",
+            "GY",
+            "PE",
+            "PY",
+            "SR",
+            "UY",
+            "VE"
           ],
           "regions": [],
           "regions_exclude": []
