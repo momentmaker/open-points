@@ -44,12 +44,30 @@
         "quote": null,
         "type": "secondary",
         "url": "https://onemileatatime.com/guides/redeem-qatar-airways-avios/"
+      },
+      {
+        "accessed": "2026-12-08",
+        "archive_url": null,
+        "kind": "blog",
+        "quote": null,
+        "type": "secondary",
+        "url": "https://www.frequentflyer.co.za/blog/qatar-avios-award-chart"
+      },
+      {
+        "accessed": "2026-12-08",
+        "archive_url": null,
+        "kind": "blog",
+        "quote": null,
+        "type": "secondary",
+        "url": "https://awardtravelfinder.com/qatar-avios-guides"
       }
     ],
     "state": {
       "distance_basis": "trip",
       "dynamic": null,
-      "dynamic_carriers": [],
+      "dynamic_carriers": [
+        "global/carriers/qr"
+      ],
       "notes": {
         "mixed_cabin": "When cabins are combined on one ticket, each cabin is priced separately and then one final price is quoted.",
         "open_jaw": "Open-jaw trips are permitted on partner awards.",
