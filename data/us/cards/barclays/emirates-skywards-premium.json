@@ -1,0 +1,498 @@
+{
+  "$schema": "https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0/schema/v0/card.schema.json",
+  "id": "us/cards/barclays/emirates-skywards-premium",
+  "events": [
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 60000,
+                    "program": "global/programs/emirates-skywards",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 300000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 40000,
+                    "program": "global/programs/emirates-skywards",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 300000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2022-05-24",
+        "not_before": "2022-01-27"
+      },
+      "key": "2022-05-offers-public",
+      "note": "First shown in the Wayback snapshot of 20220524123410; the snapshot of 20220127090443 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-09",
+          "archive_url": "https://web.archive.org/web/20220524123410/https://cards.barclaycardus.com/banking/cards/emirates-skywards-premium-world-elite-mastercard/",
+          "kind": "official-page",
+          "quote": "Earn 40,000 bonus Skywards Miles after spending $3,000 on purchases in the first 90 days.",
+          "type": "primary",
+          "url": "https://cards.barclaycardus.com/banking/cards/emirates-skywards-premium-world-elite-mastercard/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 40000,
+                    "program": "global/programs/emirates-skywards",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 300000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 60000,
+                    "program": "global/programs/emirates-skywards",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 300000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2022-11-02",
+        "not_before": "2022-08-18"
+      },
+      "key": "2022-11-offers-public",
+      "note": "First shown in the Wayback snapshot of 20221102071157; the snapshot of 20220818051152 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-09",
+          "archive_url": "https://web.archive.org/web/20221102071157/https://cards.barclaycardus.com/banking/cards/emirates-skywards-premium-world-elite-mastercard/",
+          "kind": "official-page",
+          "quote": "Earn 60,000 bonus Skywards Miles after spending $3,000 on purchases in the first 90 days.",
+          "type": "primary",
+          "url": "https://cards.barclaycardus.com/banking/cards/emirates-skywards-premium-world-elite-mastercard/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 60000,
+                    "program": "global/programs/emirates-skywards",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 300000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 40000,
+                    "program": "global/programs/emirates-skywards",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 300000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2023-05-19",
+        "not_before": "2023-01-28"
+      },
+      "key": "2023-05-offers-public",
+      "note": "First shown in the Wayback snapshot of 20230519025911; the snapshot of 20230128142558 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-09",
+          "archive_url": "https://web.archive.org/web/20230519025911/https://cards.barclaycardus.com/banking/cards/emirates-skywards-premium-world-elite-mastercard/",
+          "kind": "official-page",
+          "quote": "Earn 40,000 bonus Skywards Miles after spending $3,000 on purchases in the first 90 days.",
+          "type": "primary",
+          "url": "https://cards.barclaycardus.com/banking/cards/emirates-skywards-premium-world-elite-mastercard/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 40000,
+                    "program": "global/programs/emirates-skywards",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 300000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 50000,
+                    "program": "global/programs/emirates-skywards",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 300000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2025-04-25",
+        "not_before": "2024-12-28"
+      },
+      "key": "2025-04-offers-public",
+      "note": "First shown in the Wayback snapshot of 20250425224429; the snapshot of 20241228221705 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-09",
+          "archive_url": "https://web.archive.org/web/20250425224429/https://cards.barclaycardus.com/banking/cards/emirates-skywards-premium-world-elite-mastercard/",
+          "kind": "official-page",
+          "quote": "earn 50,000 bonus Skywards Miles after spending $3,000 on purchases in the first 90 days.",
+          "type": "primary",
+          "url": "https://cards.barclaycardus.com/banking/cards/emirates-skywards-premium-world-elite-mastercard/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 50000,
+                    "program": "global/programs/emirates-skywards",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 300000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 70000,
+                    "program": "global/programs/emirates-skywards",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 300000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2026-08-18",
+        "not_before": "2025-11-14"
+      },
+      "key": "2026-08-offers-public",
+      "note": "First shown in the Wayback snapshot of 20260818055259; the snapshot of 20251114121933 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-09",
+          "archive_url": "https://web.archive.org/web/20260818055259/https://cards.barclaycardus.com/banking/cards/emirates-skywards-premium-world-elite-mastercard/",
+          "kind": "official-page",
+          "quote": "earn 70,000 bonus Skywards Miles after spending $3,000 on purchases in the first 90 days.",
+          "type": "primary",
+          "url": "https://cards.barclaycardus.com/banking/cards/emirates-skywards-premium-world-elite-mastercard/"
+        }
+      ]
+    }
+  ],
+  "initial": {
+    "effective": "2021-02-27",
+    "sources": [
+      {
+        "accessed": "2026-12-09",
+        "archive_url": "https://web.archive.org/web/20210227185623/https://cards.barclaycardus.com/banking/cards/emirates-skywards-premium-world-elite-mastercard/",
+        "kind": "official-page",
+        "quote": "Emirates Skywards Premium World Elite Mastercard ®",
+        "type": "primary",
+        "url": "https://cards.barclaycardus.com/banking/cards/emirates-skywards-premium-world-elite-mastercard/"
+      },
+      {
+        "accessed": "2026-12-09",
+        "archive_url": "https://web.archive.org/web/20210227185623/https://cards.barclaycardus.com/banking/cards/emirates-skywards-premium-world-elite-mastercard/",
+        "kind": "official-page",
+        "quote": "Annual Fee is $499.",
+        "type": "primary",
+        "url": "https://cards.barclaycardus.com/banking/cards/emirates-skywards-premium-world-elite-mastercard/"
+      },
+      {
+        "accessed": "2026-12-09",
+        "archive_url": "https://web.archive.org/web/20210227185623/https://cards.barclaycardus.com/banking/cards/emirates-skywards-premium-world-elite-mastercard/",
+        "kind": "official-page",
+        "quote": "Foreign transaction fee: 0%.",
+        "type": "primary",
+        "url": "https://cards.barclaycardus.com/banking/cards/emirates-skywards-premium-world-elite-mastercard/"
+      },
+      {
+        "accessed": "2026-12-09",
+        "archive_url": "https://web.archive.org/web/20210802223627/https://cards.barclaycardus.com/banking/cards/emirates-skywards-premium-world-elite-mastercard/",
+        "kind": "official-page",
+        "quote": "Earn 60,000 bonus Skywards Miles after spending $3,000 on purchases in the first 90 days.",
+        "type": "primary",
+        "url": "https://cards.barclaycardus.com/banking/cards/emirates-skywards-premium-world-elite-mastercard/"
+      },
+      {
+        "accessed": "2026-12-09",
+        "archive_url": "https://web.archive.org/web/20210227185623/https://cards.barclaycardus.com/banking/cards/emirates-skywards-premium-world-elite-mastercard/",
+        "kind": "official-page",
+        "quote": "Earn 3 Skywards Miles on eligible Emirates purchases",
+        "type": "primary",
+        "url": "https://cards.barclaycardus.com/banking/cards/emirates-skywards-premium-world-elite-mastercard/"
+      },
+      {
+        "accessed": "2026-12-09",
+        "archive_url": "https://web.archive.org/web/20210227185623/https://cards.barclaycardus.com/banking/cards/emirates-skywards-premium-world-elite-mastercard/",
+        "kind": "official-page",
+        "quote": "Earn 1 Skywards Mile on all other purchases",
+        "type": "primary",
+        "url": "https://cards.barclaycardus.com/banking/cards/emirates-skywards-premium-world-elite-mastercard/"
+      },
+      {
+        "accessed": "2026-12-09",
+        "archive_url": "https://web.archive.org/web/20210227185623/https://cards.barclaycardus.com/banking/cards/emirates-skywards-premium-world-elite-mastercard/",
+        "kind": "official-page",
+        "quote": "Earn 2 Skywards Miles on eligible travel purchases",
+        "type": "primary",
+        "url": "https://cards.barclaycardus.com/banking/cards/emirates-skywards-premium-world-elite-mastercard/"
+      }
+    ],
+    "state": {
+      "annual_fee": {
+        "amount": 49900,
+        "currency": "USD",
+        "first_year_waived": false,
+        "tax_included": null,
+        "waiver_condition": null
+      },
+      "benefits": null,
+      "business": "none",
+      "card_type": null,
+      "credits": null,
+      "earn": {
+        "flights": {
+          "auto_top_category": false,
+          "cap": null,
+          "cap_group": null,
+          "category": "flights",
+          "channel": "direct",
+          "label": "Earn 3 Skywards Miles on eligible Emirates purchases",
+          "min_transaction": null,
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 3,
+          "rotating": false,
+          "rounding": null
+        },
+        "other": {
+          "auto_top_category": false,
+          "cap": null,
+          "cap_group": null,
+          "category": "other",
+          "channel": "any",
+          "label": "Earn 1 Skywards Mile on all other purchases",
+          "min_transaction": null,
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 1,
+          "rotating": false,
+          "rounding": null
+        },
+        "travel": {
+          "auto_top_category": false,
+          "cap": null,
+          "cap_group": null,
+          "category": "travel",
+          "channel": "any",
+          "label": "Earn 2 Skywards Miles on eligible travel purchases",
+          "min_transaction": null,
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 2,
+          "rotating": false,
+          "rounding": null
+        }
+      },
+      "family": "emirates",
+      "fx_fee_bps": 0,
+      "issuer": "us/issuers/barclays",
+      "links": {
+        "official": "https://cards.barclaycardus.com/banking/cards/emirates-skywards-premium-world-elite-mastercard/",
+        "terms": null
+      },
+      "name": {
+        "en": "Emirates Skywards Premium World Elite Mastercard"
+      },
+      "network": "mastercard",
+      "offers": {
+        "public": {
+          "eligibility_text": null,
+          "tiers": [
+            {
+              "months": 3,
+              "rewards": [
+                {
+                  "points": 60000,
+                  "program": "global/programs/emirates-skywards",
+                  "type": "points"
+                }
+              ],
+              "spend": {
+                "amount": 300000,
+                "currency": "USD"
+              }
+            }
+          ],
+          "via": null
+        }
+      },
+      "predecessor": null,
+      "program": "global/programs/emirates-skywards",
+      "requires_local_credit_history": null,
+      "segment": "personal",
+      "status": "active"
+    }
+  }
+}
