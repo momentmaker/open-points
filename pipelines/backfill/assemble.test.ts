@@ -216,12 +216,21 @@ test("only an earn rate's points and spend can change from the live page", () =>
   assert.deepEqual(change.to, { ...capped, points: 4, per: { amount: 200, currency: "USD" } });
 });
 
-test("only an offer's points, spend and months can change from the live page", () => {
-  const archived = [obs("20140301000000", { "/offers/public": offer(50000) }), obs("20140901000000", { "/offers/public": offer(50000) })];
-  const withoutCeiling = offer(50000);
-  delete (withoutCeiling.tiers[0] as { up_to?: true }).up_to;
-  assert.deepEqual(compare(archived, live({ "/offers/public": withoutCeiling })), []);
-  assert.deepEqual(compare(archived, live({ "/offers/public": offer(80000, 400000, 6) }))[0].to, offer(80000, 400000, 6));
+test("only an offer's points, spend, months and ceiling can change from the live page", () => {
+  const flat = (points: number) => {
+    const o = offer(points);
+    delete (o.tiers[0] as { up_to?: true }).up_to;
+    return o;
+  };
+  const ceiling = [obs("20140301000000", { "/offers/public": offer(100000) }), obs("20140901000000", { "/offers/public": offer(100000) })];
+  assert.deepEqual(compare(ceiling, live({ "/offers/public": offer(100000) })), []);
+  assert.deepEqual(compare(ceiling, live({ "/offers/public": offer(80000, 400000, 6) }))[0].to, offer(80000, 400000, 6));
+  assert.deepEqual(compare(ceiling, live({ "/offers/public": flat(80000) }))[0].to, flat(80000));
+  const fixed = [obs("20140301000000", { "/offers/public": flat(60000) }), obs("20140901000000", { "/offers/public": flat(60000) })];
+  assert.deepEqual(compare(fixed, live({ "/offers/public": offer(175000) }))[0].to, offer(175000));
+  const kept = { ...flat(60000), eligibility_text: "Not for current cardmembers" };
+  const withText = [obs("20140301000000", { "/offers/public": kept }), obs("20140901000000", { "/offers/public": kept })];
+  assert.deepEqual(compare(withText, live({ "/offers/public": flat(60000) })), []);
 });
 
 test("an event from the live page cites the live page, not an archive, and passes the dataset's checks", () => {

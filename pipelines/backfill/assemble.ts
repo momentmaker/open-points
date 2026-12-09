@@ -80,12 +80,16 @@ function withCoreOf(path: string, archived: unknown, live: unknown): unknown {
   if (!fits) return undefined;
   return {
     ...a,
-    tiers: tiers.map((t, i) => ({
-      ...t,
-      spend: liveTiers[i].spend,
-      months: liveTiers[i].months,
-      rewards: t.rewards.map((r, j) => ({ ...r, points: liveTiers[i].rewards[j].points })),
-    })),
+    tiers: tiers.map((t, i) => {
+      const { up_to: _archivedCeiling, ...rest } = t;
+      return {
+        ...rest,
+        spend: liveTiers[i].spend,
+        months: liveTiers[i].months,
+        ...(liveTiers[i].up_to ? { up_to: true } : {}),
+        rewards: t.rewards.map((r, j) => ({ ...r, points: liveTiers[i].rewards[j].points })),
+      };
+    }),
   };
 }
 
