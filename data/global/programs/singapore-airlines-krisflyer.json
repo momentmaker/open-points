@@ -12,13 +12,31 @@
         "quote": "Transfer rates vary between Capital One airline partners, but most offer a 1:1 conversion ratio:",
         "type": "primary",
         "url": "https://www.capitalone.com/learn-grow/money-management/venture-miles-transfer-partnerships/"
+      },
+      {
+        "accessed": "2026-12-08",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "These include Garuda Indonesia, Malaysia Airlines, Virgin Australia and Juneyao Airlines.",
+        "type": "primary",
+        "url": "https://www.singaporeair.com/en_UK/us/ppsclub-krisflyer/use-miles/redeem-miles/award-tickets-on-partner-airlines/"
       }
     ],
     "state": {
       "bookable": {
         "default": "alliance",
         "exclude": null,
-        "include": null
+        "include": {
+          "ga": {
+            "note": null
+          },
+          "mh": {
+            "note": null
+          },
+          "va": {
+            "note": null
+          }
+        }
       },
       "links": {
         "official": null

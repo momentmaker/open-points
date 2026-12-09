@@ -12,13 +12,21 @@
         "quote": "Thai Airways Royal Orchid Plus 3:1",
         "type": "primary",
         "url": "https://www.marriott.com/loyalty/redeem/travel/points-to-miles.mi"
+      },
+      {
+        "accessed": "2026-12-08",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "Redeem miles for award tickets and fly with THAI or other Star Alliance airlines.",
+        "type": "primary",
+        "url": "https://www.thaiairways.com/en/royal_orchid_plus/redeem/partner_airlines.page"
       }
     ],
     "state": {
       "bookable": {
         "default": "alliance",
         "exclude": null,
-        "include": null
+        "include": {}
       },
       "links": {
         "official": null

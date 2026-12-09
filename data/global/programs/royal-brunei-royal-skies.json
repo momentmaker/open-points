@@ -12,13 +12,21 @@
         "quote": null,
         "type": "secondary",
         "url": "https://upgradedpoints.com/travel/hotels/world-of-hyatt-transfer-partners/"
+      },
+      {
+        "accessed": "2026-12-08",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "As a Royal Skies member, you can redeem your Royal Skies Miles for a one way or return ticket to any of Royal Brunei’s wonderful destinations.",
+        "type": "primary",
+        "url": "https://www.flyroyalbrunei.com/brunei/en/royal-skies/using-miles/flight-reward/"
       }
     ],
     "state": {
       "bookable": {
         "default": "alliance",
         "exclude": null,
-        "include": null
+        "include": {}
       },
       "links": {
         "official": null

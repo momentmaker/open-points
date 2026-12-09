@@ -12,13 +12,47 @@
         "quote": null,
         "type": "primary",
         "url": "https://www.united.com/en/us/fly/mileageplus.html"
+      },
+      {
+        "accessed": "2026-12-08",
+        "archive_url": null,
+        "kind": "blog",
+        "quote": null,
+        "type": "secondary",
+        "url": "https://www.nerdwallet.com/travel/learn/complete-guide-redeeming-united-mileageplus-miles"
+      },
+      {
+        "accessed": "2026-12-08",
+        "archive_url": null,
+        "kind": "blog",
+        "quote": null,
+        "type": "secondary",
+        "url": "https://www.nerdwallet.com/travel/learn/the-guide-to-united-airlines-partners-earning-and-redeeming-miles"
+      },
+      {
+        "accessed": "2026-12-08",
+        "archive_url": null,
+        "kind": "blog",
+        "quote": null,
+        "type": "secondary",
+        "url": "https://thepointsguy.com/loyalty-programs/know-united-mileageplus"
       }
     ],
     "state": {
       "bookable": {
         "default": "alliance",
         "exclude": null,
-        "include": null
+        "include": {
+          "b6": {
+            "note": null
+          },
+          "ei": {
+            "note": null
+          },
+          "va": {
+            "note": null
+          }
+        }
       },
       "links": {
         "official": "https://www.united.com/en/us/fly/mileageplus.html"

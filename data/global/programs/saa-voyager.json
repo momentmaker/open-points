@@ -12,13 +12,55 @@
         "quote": null,
         "type": "secondary",
         "url": "https://upgradedpoints.com/travel/hotels/ihg-rewards-transfer-partners/"
+      },
+      {
+        "accessed": "2026-12-08",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "Spending miles on Emirates",
+        "type": "primary",
+        "url": "https://voyager.flysaa.com/non-star-partner-award"
+      },
+      {
+        "accessed": "2026-12-08",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "Spending miles on Virgin Atlantic",
+        "type": "primary",
+        "url": "https://voyager.flysaa.com/non-star-partner-award"
+      },
+      {
+        "accessed": "2026-12-08",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "Spending miles on Virgin Australia",
+        "type": "primary",
+        "url": "https://voyager.flysaa.com/non-star-partner-award"
+      },
+      {
+        "accessed": "2026-12-08",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "Spending miles on GOL",
+        "type": "primary",
+        "url": "https://voyager.flysaa.com/non-star-partner-award"
       }
     ],
     "state": {
       "bookable": {
         "default": "alliance",
         "exclude": null,
-        "include": null
+        "include": {
+          "ek": {
+            "note": null
+          },
+          "va": {
+            "note": null
+          },
+          "vs": {
+            "note": null
+          }
+        }
       },
       "links": {
         "official": null
