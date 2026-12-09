@@ -2,15 +2,27 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <title>open-points changes</title>
   <id>https://github.com/momentmaker/open-points/feeds/changes</id>
-  <updated>2027-01-05T00:00:00Z</updated>
+  <updated>2027-04-07T00:00:00Z</updated>
   <link rel="alternate" href="https://github.com/momentmaker/open-points"/>
   <link rel="self" href="https://raw.githubusercontent.com/momentmaker/open-points/main/feeds/changes.atom"/>
   <author><name>open-points</name></author>
+  <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/global/programs/qantas-frequent-flyer#2027-04-air-new-zealand-ends</id>
+    <title>Qantas Frequent Flyer: /bookable/include changed</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/global/programs/qantas-frequent-flyer.json"/>
+    <updated>2027-04-07T00:00:00Z</updated>
+  </entry>
   <entry>
     <id>https://github.com/momentmaker/open-points/feeds/changes/global/award-charts/cathay-asia-miles#2027-01-partner-awards</id>
     <title>global/award-charts/cathay-asia-miles: /tables changed [unverified]</title>
     <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/global/award-charts/cathay-asia-miles.json"/>
     <updated>2027-01-05T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/global/alliances/star-alliance#2026-12-asiana-exit</id>
+    <title>Star Alliance: /members changed [unverified]</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/global/alliances/star-alliance.json"/>
+    <updated>2026-12-16T00:00:00Z</updated>
   </entry>
   <entry>
     <id>https://github.com/momentmaker/open-points/feeds/changes/global/award-charts/air-china-phoenixmiles#chart-2026-12-08</id>
@@ -1193,17 +1205,5 @@
     <title>Southwest Rapid Rewards® Plus Credit Card: earn rate on transit: removed (was 2x) (new applicants)</title>
     <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/southwest-plus.json"/>
     <updated>2025-07-29T00:00:00Z</updated>
-  </entry>
-  <entry>
-    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/amex/marriott-brilliant#2025-07-offers-public</id>
-    <title>Marriott Bonvoy Brilliant® American Express® Card: public welcome offer: 95,000 points after $6,000 in 6 months → 100,000 points after $6,000 in 6 months (new applicants)</title>
-    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/marriott-brilliant.json"/>
-    <updated>2025-07-25T00:00:00Z</updated>
-  </entry>
-  <entry>
-    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/southwest-premier#2025-07-earn-car-rentals</id>
-    <title>Southwest Rapid Rewards® Premier Credit Card: earn rate on car-rentals: removed (was 2x) (new applicants)</title>
-    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/southwest-premier.json"/>
-    <updated>2025-07-25T00:00:00Z</updated>
   </entry>
 </feed>

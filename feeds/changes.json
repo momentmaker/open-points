@@ -5,11 +5,31 @@
   "feed_url": "https://raw.githubusercontent.com/momentmaker/open-points/main/feeds/changes.json",
   "items": [
     {
+      "id": "global/programs/qantas-frequent-flyer#2027-04-air-new-zealand-ends",
+      "title": "Qantas Frequent Flyer: /bookable/include changed",
+      "content_text": "Qantas Frequent Flyer: /bookable/include changed",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/global/programs/qantas-frequent-flyer.json",
+      "date_published": "2027-04-07T00:00:00Z",
+      "_open_points": {
+        "verified": true
+      }
+    },
+    {
       "id": "global/award-charts/cathay-asia-miles#2027-01-partner-awards",
       "title": "global/award-charts/cathay-asia-miles: /tables changed",
       "content_text": "global/award-charts/cathay-asia-miles: /tables changed (unverified: secondary sources only)",
       "url": "https://github.com/momentmaker/open-points/blob/main/data/global/award-charts/cathay-asia-miles.json",
       "date_published": "2027-01-05T00:00:00Z",
+      "_open_points": {
+        "verified": false
+      }
+    },
+    {
+      "id": "global/alliances/star-alliance#2026-12-asiana-exit",
+      "title": "Star Alliance: /members changed",
+      "content_text": "Star Alliance: /members changed (unverified: secondary sources only)",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/global/alliances/star-alliance.json",
+      "date_published": "2026-12-16T00:00:00Z",
       "_open_points": {
         "verified": false
       }
@@ -1980,26 +2000,6 @@
       "content_text": "Southwest Rapid Rewards® Plus Credit Card: earn rate on transit: removed (was 2x) (new applicants)",
       "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/southwest-plus.json",
       "date_published": "2025-07-29T00:00:00Z",
-      "_open_points": {
-        "verified": true
-      }
-    },
-    {
-      "id": "us/cards/amex/marriott-brilliant#2025-07-offers-public",
-      "title": "Marriott Bonvoy Brilliant® American Express® Card: public welcome offer: 95,000 points after $6,000 in 6 months → 100,000 points after $6,000 in 6 months (new applicants)",
-      "content_text": "Marriott Bonvoy Brilliant® American Express® Card: public welcome offer: 95,000 points after $6,000 in 6 months → 100,000 points after $6,000 in 6 months (new applicants)",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/marriott-brilliant.json",
-      "date_published": "2025-07-25T00:00:00Z",
-      "_open_points": {
-        "verified": true
-      }
-    },
-    {
-      "id": "us/cards/chase/southwest-premier#2025-07-earn-car-rentals",
-      "title": "Southwest Rapid Rewards® Premier Credit Card: earn rate on car-rentals: removed (was 2x) (new applicants)",
-      "content_text": "Southwest Rapid Rewards® Premier Credit Card: earn rate on car-rentals: removed (was 2x) (new applicants)",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/southwest-premier.json",
-      "date_published": "2025-07-25T00:00:00Z",
       "_open_points": {
         "verified": true
       }
