@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { CARD, CARD2, PROGRAM } from "./fixtures.js";
-import { buildReport, formatReport, parseRuns, type ReportInput } from "./report.js";
+import { buildReport, formatReport, parseRuns, readStatusBranch, type ReportInput } from "./report.js";
 import { emptyStatus, type WatchConfig } from "./status.js";
 
 const CONFIG: WatchConfig = { monthly_cap_usd: 50, pages_run_usd: 10, feeds_run_usd: 3, stale_days: 14, feeds_seen_days: 90 };
@@ -99,4 +99,38 @@ test("a section with nothing to report says so, and missing run data is explaine
   assert.match(text, /Stale \(not verified for more than 14 days\): none/);
   assert.match(text, /Failing pages: none/);
   assert.match(text, /Runs could not be listed: gh: not logged in/);
+});
+
+test("the status branch is fetched and read with git show, a missing file reading as empty", async () => {
+  const calls: string[] = [];
+  const run = async (command: string, args: string[]) => {
+    calls.push(`${command} ${args.join(" ")}`);
+    if (args[0] === "show" && args[1] === "origin/status:spend.json") return '{"2026-12":6.72}';
+    if (args[0] === "show") throw new Error("fatal: path 'pages.json' does not exist in 'origin/status'");
+    return "";
+  };
+  const read = await readStatusBranch(run);
+  assert.equal(calls[0], "git fetch origin status");
+  assert.ok("status" in read && read.status.spend["2026-12"] === 6.72);
+});
+
+test("a failed fetch falls back to the local copy of the status branch, with a warning", async () => {
+  const run = async (_command: string, args: string[]) => {
+    if (args[0] === "fetch") throw new Error("Could not resolve host: github.com");
+    return args[0] === "show" ? "{}" : "";
+  };
+  const read = await readStatusBranch(run);
+  assert.ok("status" in read);
+  assert.match(read.warning ?? "", /reads the local origin\/status: Could not resolve host/);
+});
+
+test("with no fetch and no local status branch, the status is reported unavailable instead of thrown", async () => {
+  const run = async (_command: string, args: string[]) => {
+    if (args[0] === "fetch") throw new Error("Could not resolve host: github.com");
+    if (args[0] === "rev-parse") throw new Error("");
+    return "";
+  };
+  const read = await readStatusBranch(run);
+  assert.ok("unavailable" in read);
+  assert.match(read.unavailable, /status branch is unavailable/);
 });

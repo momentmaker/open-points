@@ -2,13 +2,12 @@ import { execFile } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { promisify } from "node:util";
-import { buildReport, formatReport, parseRuns, type RunSummary } from "../pipelines/watch/report.js";
-import { STATUS_FILES, statusFrom, type WatchConfig } from "../pipelines/watch/status.js";
+import { buildReport, formatReport, parseRuns, readStatusBranch, type RunSummary } from "../pipelines/watch/report.js";
+import type { WatchConfig } from "../pipelines/watch/status.js";
 import { watchTargets, type HostsConfig } from "../pipelines/watch/targets.js";
 
 const WORKFLOWS = ["watch-pages.yml", "watch-feeds.yml"];
 const RUNS_PER_WORKFLOW = 14;
-const STATUS_REF = "origin/status";
 
 const root = join(import.meta.dirname, "..");
 const exec = promisify(execFile);
@@ -16,28 +15,13 @@ const run = async (command: string, args: string[]): Promise<string> => (await e
 const readJson = <T>(path: string): T => JSON.parse(readFileSync(join(root, path), "utf-8")) as T;
 const message = (error: unknown): string => (error instanceof Error ? error.message : String(error)).trim();
 
-try {
-  await run("git", ["fetch", "origin", "status"]);
-} catch (error) {
-  console.warn(`Could not fetch the status branch, so this reads the local ${STATUS_REF}: ${message(error)}\n`);
+const read = await readStatusBranch(run);
+if (read.warning) console.warn(`${read.warning}\n`);
+if ("unavailable" in read) {
+  console.log(read.unavailable);
+  process.exit(0);
 }
-try {
-  await run("git", ["rev-parse", "--verify", "--quiet", STATUS_REF]);
-} catch {
-  throw new Error(`There is no ${STATUS_REF} to read; the watcher has not saved a status yet, or the fetch failed.`);
-}
-
-async function showStatusFile(file: string): Promise<[string, string | null]> {
-  try {
-    return [file, await run("git", ["show", `${STATUS_REF}:${file}`])];
-  } catch (error) {
-    if (/does not exist|exists on disk, but not in/.test(message(error))) return [file, null];
-    throw error;
-  }
-}
-
-const files = new Map(await Promise.all(STATUS_FILES.map(showStatusFile)));
-const status = statusFrom((file) => files.get(file) ?? null);
+const { status } = read;
 
 let runs: RunSummary[] = [];
 let runsError: string | undefined;

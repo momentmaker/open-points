@@ -1,4 +1,5 @@
-import { daysBetween, type StatusData, type WatchConfig } from "./status.js";
+import type { Run } from "../backfill/pr.js";
+import { daysBetween, STATUS_FILES, statusFrom, type StatusData, type WatchConfig } from "./status.js";
 import type { WatchTarget } from "./targets.js";
 
 export interface RunSummary {
@@ -139,4 +140,36 @@ export function formatReport(report: Report): string {
     "",
     `Spend, ${spend.month}: $${spend.usd.toFixed(2)} of $${spend.capUsd.toFixed(2)} (${percent}%)`,
   ].join("\n");
+}
+
+const STATUS_REF = "origin/status";
+const MISSING_FILE = /does not exist|exists on disk, but not in/;
+
+export type StatusRead = { status: StatusData; warning?: string } | { unavailable: string; warning?: string };
+
+const message = (error: unknown): string => (error instanceof Error ? error.message : String(error)).trim();
+
+export async function readStatusBranch(run: Run): Promise<StatusRead> {
+  let warning: string | undefined;
+  try {
+    await run("git", ["fetch", "origin", "status"]);
+  } catch (error) {
+    warning = `Could not fetch the status branch, so this reads the local ${STATUS_REF}: ${message(error)}`;
+  }
+  const extra = warning ? { warning } : {};
+  try {
+    await run("git", ["rev-parse", "--verify", "--quiet", STATUS_REF]);
+  } catch {
+    return { unavailable: `The status branch is unavailable: there is no ${STATUS_REF} here, so the watcher has not saved a status yet or it could not be fetched.`, ...extra };
+  }
+  const files = new Map<string, string | null>();
+  for (const file of STATUS_FILES) {
+    try {
+      files.set(file, await run("git", ["show", `${STATUS_REF}:${file}`]));
+    } catch (error) {
+      if (!MISSING_FILE.test(message(error))) throw error;
+      files.set(file, null);
+    }
+  }
+  return { status: statusFrom((file) => files.get(file) ?? null), ...extra };
 }
