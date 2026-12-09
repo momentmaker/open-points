@@ -40,6 +40,14 @@
       {
         "accessed": "2026-12-08",
         "archive_url": null,
+        "kind": "official-page",
+        "quote": "Applies to awards wholly on Alaska Airlines or Hawaiian Airlines.",
+        "type": "primary",
+        "url": "https://www.alaskaair.com/atmosrewards/content/use-points/award-charts"
+      },
+      {
+        "accessed": "2026-12-08",
+        "archive_url": null,
         "kind": "blog",
         "quote": null,
         "type": "secondary",
@@ -98,7 +106,12 @@
       },
       "tables": [
         {
-          "carriers": "own",
+          "carriers": {
+            "carriers": [
+              "global/carriers/as",
+              "global/carriers/ha"
+            ]
+          },
           "rows": [
             {
               "distance": {
@@ -174,6 +187,117 @@
               },
               "symmetric": true,
               "to": null
+            }
+          ],
+          "season": null,
+          "trip": "one-way",
+          "within": {
+            "airports": [],
+            "countries": [
+              "CA",
+              "MX",
+              "US"
+            ],
+            "regions": []
+          }
+        },
+        {
+          "carriers": {
+            "carriers": [
+              "global/carriers/as",
+              "global/carriers/ha"
+            ]
+          },
+          "rows": [
+            {
+              "distance": {
+                "max": null,
+                "min": 0
+              },
+              "from": "americas",
+              "prices": {
+                "business": null,
+                "economy": null,
+                "first": null,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": "americas"
+            },
+            {
+              "distance": {
+                "max": null,
+                "min": 0
+              },
+              "from": "americas",
+              "prices": {
+                "business": null,
+                "economy": null,
+                "first": null,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": "asia-pacific"
+            },
+            {
+              "distance": {
+                "max": null,
+                "min": 0
+              },
+              "from": "americas",
+              "prices": {
+                "business": null,
+                "economy": null,
+                "first": null,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": "europe-middle-east-africa"
+            },
+            {
+              "distance": {
+                "max": null,
+                "min": 0
+              },
+              "from": "asia-pacific",
+              "prices": {
+                "business": null,
+                "economy": null,
+                "first": null,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": "asia-pacific"
+            },
+            {
+              "distance": {
+                "max": null,
+                "min": 0
+              },
+              "from": "asia-pacific",
+              "prices": {
+                "business": null,
+                "economy": null,
+                "first": null,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": "europe-middle-east-africa"
+            },
+            {
+              "distance": {
+                "max": null,
+                "min": 0
+              },
+              "from": "europe-middle-east-africa",
+              "prices": {
+                "business": null,
+                "economy": null,
+                "first": null,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": "europe-middle-east-africa"
             }
           ],
           "season": null,
