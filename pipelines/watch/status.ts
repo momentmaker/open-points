@@ -64,13 +64,22 @@ export function pruneSeen(status: StatusData, today: string, days: number): void
   }
 }
 
-function readDir(dir: string): StatusData {
+export const STATUS_FILES: string[] = Object.values(FILES);
+
+export function statusFrom(read: (file: string) => string | null): StatusData {
   const data = emptyStatus();
   for (const [field, file] of Object.entries(FILES) as [keyof StatusData, string][]) {
-    const path = join(dir, file);
-    if (existsSync(path)) Object.assign(data[field], JSON.parse(readFileSync(path, "utf-8")));
+    const text = read(file);
+    if (text !== null) Object.assign(data[field], JSON.parse(text));
   }
   return data;
+}
+
+function readDir(dir: string): StatusData {
+  return statusFrom((file) => {
+    const path = join(dir, file);
+    return existsSync(path) ? readFileSync(path, "utf-8") : null;
+  });
 }
 
 function writeDir(dir: string, data: StatusData): void {
@@ -128,7 +137,7 @@ export class GitStatusStore implements StatusStore {
 
   async save(data: StatusData, message: string): Promise<void> {
     writeDir(this.dir, data);
-    await this.run("git", ["-C", this.dir, "add", ...Object.values(FILES)]);
+    await this.run("git", ["-C", this.dir, "add", ...STATUS_FILES]);
     if ((await this.run("git", ["-C", this.dir, "status", "--porcelain"])).trim() === "") return;
     await this.run("git", ["-C", this.dir, "commit", "-m", message]);
     await this.run("git", ["-C", this.dir, "push", "origin", this.branch]);
