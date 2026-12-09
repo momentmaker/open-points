@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { createSchemaValidator } from "../../src/schema.js";
-import { assembleTimeline, baseState, checkTimeline, eventKey, orderWindows, shortQuote, type BackfillTarget, type DatedChange } from "./assemble.js";
+import { assembleTimeline, baseState, checkTimeline, eventKey, finalEarnQuotes, orderWindows, shortQuote, type BackfillTarget, type DatedChange } from "./assemble.js";
 import { fee, obs, rate, snap } from "./fixtures.js";
 
 const ID = "us/cards/chase/sapphire-reserve";
@@ -136,4 +136,14 @@ test("a target without card_type starts with card_type unknown", () => {
 
 test("a target's card_type is kept", () => {
   assert.equal(baseState({ card: "X", urls: ["https://x"], static: { name: { en: "X" }, card_type: "charge" } }).card_type, "charge");
+});
+
+test("each earn rate of the final state keeps the quote it was last read with", () => {
+  const dropOther: DatedChange = { ...TRAVEL_ADD, path: "/earn/dining", op: "remove", from: rate("dining", 3), to: undefined, quote: null };
+  const quotes = finalEarnQuotes(OBSERVATIONS, [TRAVEL_ADD]);
+  assert.deepEqual([...quotes], [
+    ["/earn/dining", "quote for /earn/dining"],
+    ["/earn/travel", "3X on travel"],
+  ]);
+  assert.deepEqual([...finalEarnQuotes(OBSERVATIONS, [dropOther])], []);
 });

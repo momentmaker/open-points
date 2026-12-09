@@ -73,6 +73,30 @@ function source(snapshot: Snapshot, quote: string | null, accessed: string): Sou
   };
 }
 
+const EARN = "/earn/";
+
+function firstEarn(observations: Observation[]): { path: string; value: unknown; index: number }[] {
+  const paths = [...new Set(observations.flatMap((o) => [...o.values.keys()]))].filter((p) => p.startsWith(EARN)).sort();
+  return paths.flatMap((path) => {
+    const first = firstEstablished(observations, path);
+    return first?.present ? [{ path, value: first.value, index: first.index }] : [];
+  });
+}
+
+export function finalEarnQuotes(observations: Observation[], changes: DatedChange[]): Map<string, string | null> {
+  const quotes = new Map(firstEarn(observations).map(({ path, index }) => [path, observations[index].quotes.get(path) ?? null]));
+  for (const change of byWindow(changes)) {
+    if (!change.path.startsWith(EARN)) continue;
+    if (change.op === "remove") quotes.delete(change.path);
+    else quotes.set(change.path, change.quote);
+  }
+  return quotes;
+}
+
+function byWindow(changes: DatedChange[]): DatedChange[] {
+  return [...changes].sort((a, b) => windowStart(a.window).localeCompare(windowStart(b.window)) || a.path.localeCompare(b.path));
+}
+
 function initial(target: BackfillTarget, observations: Observation[], accessed: string): Timeline["initial"] {
   const state = baseState(target);
   const sources = new Map<string, Source>();
@@ -88,13 +112,10 @@ function initial(target: BackfillTarget, observations: Observation[], accessed: 
     cite(observations[first.index], path);
   }
   if (observations.some((o) => o.earnKnown)) {
-    const earnPaths = [...new Set(observations.flatMap((o) => [...o.values.keys()]))].filter((p) => p.startsWith("/earn/")).sort();
     const earn: Record<string, unknown> = {};
-    for (const path of earnPaths) {
-      const first = firstEstablished(observations, path);
-      if (!first?.present) continue;
-      earn[path.slice("/earn/".length)] = first.value;
-      cite(observations[first.index], path);
+    for (const { path, value, index } of firstEarn(observations)) {
+      earn[path.slice(EARN.length)] = value;
+      cite(observations[index], path);
     }
     state.earn = earn;
   }
@@ -117,10 +138,7 @@ export function assembleTimeline(
 ): Timeline {
   if (observations.length === 0) throw new Error(`No readable snapshots for ${id}`);
   const used = new Set<string>();
-  const ordered = [...changes].sort(
-    (a, b) => windowStart(a.window).localeCompare(windowStart(b.window)) || a.path.localeCompare(b.path),
-  );
-  const events: TimelineEvent[] = ordered.map((c) => ({
+  const events: TimelineEvent[] = byWindow(changes).map((c) => ({
     key: eventKey(c.window, c.path, used),
     announced: null,
     effective: c.window,

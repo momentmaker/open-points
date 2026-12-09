@@ -46,3 +46,25 @@ test("a window longer than a year is flagged for the reviewer", () => {
   const narrow = evidenceMarkdown(TIMELINE, [CHANGE], { snapshots: 1, spentUsd: 0 });
   assert.doesNotMatch(narrow, /wide:/);
 });
+
+const UP_TO = new Map([
+  ["/earn/hotels", "Earn up to 26 points total per $1 spent at IHG Hotels & Resorts"],
+  ["/earn/dining", "5X points on dining"],
+  ["/earn/flights", "Earn UP TO 5X miles, including 2X as a 25K member"],
+]);
+
+test("every final earn rate quoted with 'up to' is listed to check by hand", () => {
+  const md = evidenceMarkdown(TIMELINE, [CHANGE], { snapshots: 1, spentUsd: 0 }, UP_TO);
+  const section = md.split("## Check by hand")[1] ?? "";
+  assert.match(section, /`\/earn\/hotels`: Earn up to 26 points total/);
+  assert.match(section, /`\/earn\/flights`: Earn UP TO 5X miles/);
+  assert.doesNotMatch(section, /dining/);
+});
+
+test("the check by hand list is there even when nothing changed", () => {
+  assert.match(evidenceMarkdown(TIMELINE, [], { snapshots: 1, spentUsd: 0 }, UP_TO), /## Check by hand/);
+});
+
+test("no rate quoted with 'up to' means no check by hand list", () => {
+  assert.doesNotMatch(evidenceMarkdown(TIMELINE, [CHANGE], { snapshots: 1, spentUsd: 0 }, new Map([["/earn/dining", "5X points on dining"]])), /Check by hand/);
+});

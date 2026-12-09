@@ -5,7 +5,7 @@ import { dirname, join } from "node:path";
 import { promisify } from "node:util";
 import { formatJson } from "../src/canonical.js";
 import { createSchemaValidator } from "../src/schema.js";
-import { assembleTimeline, checkTimeline, orderWindows, windowStart, type BackfillTarget, type DatedChange } from "../pipelines/backfill/assemble.js";
+import { assembleTimeline, checkTimeline, finalEarnQuotes, orderWindows, windowStart, type BackfillTarget, type DatedChange } from "../pipelines/backfill/assemble.js";
 import { bisect, changeWindow, observedWindow } from "../pipelines/backfill/bisect.js";
 import { classify, detectChanges } from "../pipelines/backfill/changes.js";
 import { evidenceMarkdown } from "../pipelines/backfill/evidence.js";
@@ -179,7 +179,7 @@ try {
   mkdirSync(dirname(join(root, file)), { recursive: true });
   writeFileSync(join(root, file), formatJson(timeline));
   const bodyFile = join(outDir, `${slug}.md`);
-  writeFileSync(bodyFile, evidenceMarkdown(timeline, ordered, { snapshots: observations.length, spentUsd: budget.spent }));
+  writeFileSync(bodyFile, evidenceMarkdown(timeline, ordered, { snapshots: observations.length, spentUsd: budget.spent }, finalEarnQuotes(observations, ordered)));
   console.log(`Wrote ${file} with ${timeline.events.length} event(s). Evidence: .cache/backfill/${slug}.md. Spent $${budget.spent.toFixed(2)}.`);
   if (!dryRun) console.log(`Opened ${await openPullRequest(run, { id, file, bodyFile })}`);
 } catch (error) {

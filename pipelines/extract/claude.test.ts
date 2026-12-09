@@ -138,6 +138,9 @@ test("the prompt tells the model to flag bonuses stated as a ceiling", () => {
   assert.match(SYSTEM_PROMPT, /If the page states the bonus as a ceiling \('as high as', 'up to'\), set up_to true\./);
 });
 
-test("the prompt says the earn rate is the total when the page also gives a breakdown", () => {
-  assert.match(SYSTEM_PROMPT, /If the page gives a total rate and a breakdown of it \(e\.g\. '10x total miles: 4 miles from the card plus 6 from the program'\), the earn rate is the total\./);
+test("the prompt asks for the card's own rate, not a total that adds the program's points", () => {
+  assert.match(SYSTEM_PROMPT, /An earn rate is what the card itself pays\./);
+  assert.match(SYSTEM_PROMPT, /'up to 26 points total'/);
+  assert.match(SYSTEM_PROMPT, /use the card's own portion if the page states it \('10x total miles: 4 miles from the card plus 6 from the program' is points 4\); otherwise leave that rate out\./);
+  assert.doesNotMatch(SYSTEM_PROMPT, /the earn rate is the total/);
 });

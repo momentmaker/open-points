@@ -21,7 +21,27 @@ function windowText(c: DatedChange): string {
   return `${c.window.not_before} → ${c.window.not_after}${flag}`;
 }
 
-export function evidenceMarkdown(timeline: Timeline, changes: DatedChange[], stats: { snapshots: number; spentUsd: number }): string {
+const UP_TO = /up to/i;
+
+function checkByHand(earnQuotes: Map<string, string | null>): string[] {
+  const rates = [...earnQuotes].filter((entry): entry is [string, string] => entry[1] !== null && UP_TO.test(entry[1]));
+  if (rates.length === 0) return [];
+  return [
+    "",
+    "## Check by hand",
+    "",
+    "These earn rates are quoted with \"up to\", which often means a total that adds the program's member, status or promotional points. Keep only what the card itself pays.",
+    "",
+    ...rates.map(([path, quote]) => `- \`${path}\`: ${cell(quote)}`),
+  ];
+}
+
+export function evidenceMarkdown(
+  timeline: Timeline,
+  changes: DatedChange[],
+  stats: { snapshots: number; spentUsd: number },
+  earnQuotes: Map<string, string | null> = new Map(),
+): string {
   const lines = [
     `Backfill of \`${timeline.id}\` from ${stats.snapshots} readable Wayback snapshots (extraction cost $${stats.spentUsd.toFixed(2)}).`,
     "",
@@ -29,7 +49,7 @@ export function evidenceMarkdown(timeline: Timeline, changes: DatedChange[], sta
     "",
   ];
   if (changes.length === 0) {
-    lines.push("No changes found.");
+    lines.push("No changes found.", ...checkByHand(earnQuotes));
     return `${lines.join("\n")}\n`;
   }
   lines.push("| Path | Change | Window | Before | After | Quote |", "|---|---|---|---|---|---|");
@@ -48,6 +68,7 @@ export function evidenceMarkdown(timeline: Timeline, changes: DatedChange[], sta
   lines.push(
     "",
     "Every event is for new applicants and comes from the card's own page. Check each row against its two snapshots before merging.",
+    ...checkByHand(earnQuotes),
   );
   return `${lines.join("\n")}\n`;
 }
