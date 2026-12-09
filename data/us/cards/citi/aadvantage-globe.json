@@ -60,10 +60,32 @@
         "quote": "Earn 2 AAdvantage ® miles for every $1 spent on eligible Rides and Rails ™ purchases, including taxis, rideshares and public transit",
         "type": "primary",
         "url": "https://www.citi.com/credit-cards/citi-aadvantage-globe-mastercard"
+      },
+      {
+        "accessed": "2026-12-09",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "The annual fee for this credit card is $350.",
+        "type": "primary",
+        "url": "https://creditcards.aa.com/credit-cards/citi-globe-card-american-airlines-direct/"
+      },
+      {
+        "accessed": "2026-12-09",
+        "archive_url": null,
+        "kind": "press-release",
+        "quote": "Annual fee: $350.",
+        "type": "primary",
+        "url": "https://news.aa.com/news/news-details/2025/American-and-Citi-launch-Globe-Mastercard-AADV-10/"
       }
     ],
     "state": {
-      "annual_fee": null,
+      "annual_fee": {
+        "amount": 35000,
+        "currency": "USD",
+        "first_year_waived": false,
+        "tax_included": null,
+        "waiver_condition": null
+      },
       "benefits": null,
       "business": "none",
       "card_type": null,
