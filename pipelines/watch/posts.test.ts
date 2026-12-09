@@ -15,7 +15,9 @@ const LEAD: Lead = { path: "/annual_fee", audience: "new", date: "2026-12-03", f
 
 function postDeps(over: Partial<PostDeps> = {}) {
   const page = deps();
-  const d: PostDeps = { page, targets: [CARD], readPost: async () => POST_TEXT, leads: { extract: async () => [LEAD] }, program: () => "us/programs/amex-mr", ...over };
+  const targets = over.targets ?? [CARD];
+  const tracked = targets.map((t) => ({ id: t.id, name: t.name }));
+  const d: PostDeps = { page, targets, tracked, readPost: async () => POST_TEXT, leads: { extract: async () => [LEAD] }, program: () => "us/programs/amex-mr", ...over };
   return { d, page };
 }
 
@@ -82,6 +84,12 @@ test("a transfer-bonus post naming a tracked program opens a lead issue", async 
   assert.equal(page.forge.issues.length, 1);
 });
 
+test("a post naming a tracked program whose page isn't watched still opens a lead issue", async () => {
+  const { d, page } = postDeps({ targets: [CARD], tracked: [{ id: CARD.id, name: CARD.name }, { id: MR.id, name: MR.name }] });
+  assert.equal(await handlePost(POST, { in_scope: true, kind: "devaluation", card_ids: [MR.id] }, d), "issue");
+  assert.equal(page.forge.issues.length, 1);
+});
+
 test("a blog summary naming a user is shown in a fenced block", async () => {
   const { d, page } = postDeps();
   await handlePost({ ...POST, summary: "thanks @someone ```evil``` ok" }, { in_scope: true, kind: "new-card", card_ids: [] }, d);
@@ -132,7 +140,7 @@ const seenGuids = (page: { status: { feedsSeen: Record<string, string> } }) => O
 function feedDeps(classifier: ScriptedClassifier, fetchFeed: (url: string) => Promise<string | null>) {
   const { d, page } = postDeps();
   page.status.feedsSeen = { seed: "2026-12-01" };
-  return { page, d: { ...d, classifier, tracked: [{ id: CARD.id, name: CARD.name }], fetchFeed } };
+  return { page, d: { ...d, classifier, fetchFeed } };
 }
 
 test("posts are marked seen only after they are handled, and a budget stop leaves the rest unseen", async () => {

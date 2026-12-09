@@ -1,3 +1,15 @@
 {
-  "render": ["www.americanexpress.com", "www.capitalone.com"]
+  "render": ["www.americanexpress.com", "www.capitalone.com"],
+  "skip": [
+    {
+      "host": "www.united.com",
+      "reason": "united.com resets every non-browser connection, robots.txt included, so its robots rules can't be read (#218)",
+      "since": "2026-12-09"
+    },
+    {
+      "host": "www.thankyou.com",
+      "reason": "thankyou.com serves a blank self-submitting form to plain fetches and its robots.txt returns HTTP 500 (#219)",
+      "since": "2026-12-09"
+    }
+  ]
 }

@@ -256,19 +256,25 @@ export async function dropUnwatched(load: TargetLoad, deps: Pick<PageDeps, "stat
     return [];
   }
   const watched = new Set([...load.targets.map((t) => t.url), ...load.keep]);
+  const skips = new Map(load.skipped.map(({ target, skip }) => [target.url, skip]));
   const dropped: string[] = [];
   for (const url of Object.keys(deps.status.pages).filter((u) => !watched.has(u))) {
+    const skip = skips.get(url);
+    const why = skip ? `not watched: ${skip.reason}` : "no longer watched";
     if (deps.status.pages[url].failing) {
+      const comment = skip
+        ? `This page is no longer checked: ${skip.reason} (watch/hosts.json, since ${skip.since}).`
+        : "The data no longer links this page, so the watcher stopped checking it.";
       try {
-        await closeIssueTitled(deps.forge, failureTitle(url), "The data no longer links this page, so the watcher stopped checking it.");
+        await closeIssueTitled(deps.forge, failureTitle(url), comment);
       } catch (error) {
-        deps.log(`${url}: no longer watched, but its failure issue could not be closed: ${(error as Error).message}`);
+        deps.log(`${url}: ${why}, but its failure issue could not be closed: ${(error as Error).message}`);
         continue;
       }
     }
     delete deps.status.pages[url];
     dropped.push(url);
-    deps.log(`${"dropped".padEnd(14)} ${url} (no longer watched)`);
+    deps.log(`${"dropped".padEnd(14)} ${url} (${why})`);
   }
   return dropped;
 }

@@ -7,7 +7,7 @@ import { emptyStatus, type WatchConfig } from "./status.js";
 const CONFIG: WatchConfig = { monthly_cap_usd: 50, pages_run_usd: 10, feeds_run_usd: 3, stale_days: 14, feeds_seen_days: 90 };
 
 function input(over: Partial<ReportInput> = {}): ReportInput {
-  return { today: "2026-12-30", targets: [CARD, CARD2, PROGRAM], status: emptyStatus(), config: CONFIG, runs: [], ...over };
+  return { today: "2026-12-30", targets: [CARD, CARD2, PROGRAM], skipped: [], status: emptyStatus(), config: CONFIG, runs: [], ...over };
 }
 
 test("each card's age comes from last-verified and each program's from its page's last check", () => {
@@ -58,6 +58,22 @@ test("spend is this month's total against the monthly cap", () => {
   const status = emptyStatus();
   status.spend = { "2026-11": 20, "2026-12": 6.72 };
   assert.deepEqual(buildReport(input({ status })).spend, { month: "2026-12", usd: 6.72, capUsd: 50 });
+});
+
+const SKIPPED_PROGRAM = { target: PROGRAM, skip: { host: "global.americanexpress.com", reason: "the host resets every non-browser connection", since: "2026-12-09" } };
+
+test("a page the skip list names is not watched: not stale, not never verified, not failing", () => {
+  const status = emptyStatus();
+  status.pages[PROGRAM.url] = { hash: null, checked: "2026-11-01", changed: null, saved: null, failing: true, okStreak: 0 };
+  const report = buildReport(input({ targets: [CARD, CARD2], skipped: [SKIPPED_PROGRAM], status }));
+  assert.ok(!report.verified.some((v) => v.id === PROGRAM.id));
+  assert.deepEqual(report.failing, []);
+  assert.deepEqual(report.notWatched, [{ id: PROGRAM.id, url: PROGRAM.url, reason: "the host resets every non-browser connection", since: "2026-12-09" }]);
+});
+
+test("the printed report shows each skipped page as not watched with its reason", () => {
+  const text = formatReport(buildReport(input({ targets: [CARD, CARD2], skipped: [SKIPPED_PROGRAM] })));
+  assert.match(text, /Not watched: 1\n {2}us\/programs\/amex-mr {2}https:\/\/global\.americanexpress\.com\/rewards: not watched: the host resets every non-browser connection \(since 2026-12-09\)/);
 });
 
 test("gh run list output becomes run summaries, newest first", () => {

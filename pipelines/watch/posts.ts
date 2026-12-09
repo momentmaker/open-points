@@ -21,6 +21,7 @@ export interface PostLeadExtractor {
 export interface PostDeps {
   page: PageDeps;
   targets: WatchTarget[];
+  tracked: Tracked[];
   readPost(url: string): Promise<string | null>;
   leads: PostLeadExtractor;
   program: (id: string) => string;
@@ -65,7 +66,7 @@ export async function handlePost(item: FeedItem, verdict: Classification, deps: 
   if (!verdict.in_scope) return "ignored";
   const cardIds = verdict.card_ids.filter((id) => deps.targets.some((t) => t.kind === "card" && t.id === id));
   if (verdict.kind !== "card-change" || cardIds.length === 0) {
-    const tracked = verdict.card_ids.some((id) => deps.targets.some((t) => t.id === id));
+    const tracked = verdict.card_ids.some((id) => deps.tracked.some((t) => t.id === id));
     return verdict.kind === "new-card" || tracked ? issueFor(item, verdict, deps, []) : "ignored";
   }
   const text = await deps.readPost(item.link);
@@ -105,7 +106,7 @@ export async function handlePost(item: FeedItem, verdict: Classification, deps: 
 
 export async function runFeeds(
   feeds: FeedSource[],
-  deps: PostDeps & { fetchFeed(url: string): Promise<string | null>; classifier: FeedClassifier; tracked: Tracked[] },
+  deps: PostDeps & { fetchFeed(url: string): Promise<string | null>; classifier: FeedClassifier },
   config: WatchConfig,
 ): Promise<void> {
   const { status, today, forge, log } = deps.page;

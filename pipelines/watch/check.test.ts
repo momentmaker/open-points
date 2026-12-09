@@ -10,7 +10,7 @@ import { minimalPdf } from "../charts/fixtures.js";
 import { blobKey } from "./blob.js";
 import { checkPage, dropUnwatched, runPages, type PageDeps } from "./check.js";
 import { upsertIssue } from "./forge.js";
-import { loadWatchTargets, type WatchTarget } from "./targets.js";
+import { loadWatchTargets, type SkippedTarget, type WatchTarget } from "./targets.js";
 import { CARD, CARD2, deps, earnRate, extraction, OLD_PAGE, NEW_PAGE, PROGRAM, RULES, seen, TIMELINE_WITH_EARN } from "./fixtures.js";
 import { LivePageReader, type LiveRead } from "./live.js";
 import { hashText, normalizePage } from "./normalize.js";
@@ -132,7 +132,7 @@ test("three successful checks in a row close the failure issue", async () => {
   assert.equal(d.forge.issues[0].open, false);
 });
 
-const loaded = (targets: WatchTarget[]) => ({ targets, complete: true, keep: new Set<string>() });
+const loaded = (targets: WatchTarget[], skipped: SkippedTarget[] = []) => ({ targets, skipped, complete: true, keep: new Set<string>() });
 
 function chartsRoot(targetsJson: string): string {
   const root = mkdtempSync(join(tmpdir(), "drop-"));
@@ -178,6 +178,15 @@ test("a dropped page's open failure issue is closed", async () => {
   await dropUnwatched(loaded([CARD]), d);
   assert.equal(d.forge.issues[0].open, false);
   assert.match(d.forge.issues[0].comments.at(-1) ?? "", /no longer links/);
+});
+
+test("a page the skip list names is dropped, and its failure issue is closed with the reason", async () => {
+  const d = deps({ page: { ok: false, reason: "blank page" } });
+  await checkPage(CARD2, d);
+  const skip = { host: "www.americanexpress.com", reason: "the host serves a blank form to plain fetches", since: "2026-12-09" };
+  assert.deepEqual(await dropUnwatched(loaded([CARD], [{ target: CARD2, skip }]), d), [CARD2.url]);
+  assert.equal(d.forge.issues[0].open, false);
+  assert.match(d.forge.issues[0].comments.at(-1) ?? "", /no longer checked: the host serves a blank form to plain fetches \(watch\/hosts\.json, since 2026-12-09\)/);
 });
 
 test("a dropped page whose failure issue can't be closed stays, to be closed next run", async () => {
