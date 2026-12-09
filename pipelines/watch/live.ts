@@ -34,6 +34,11 @@ export class LivePageReader implements LivePages {
 
   async read(target: WatchTarget): Promise<LiveRead> {
     if (isPdfUrl(target.url)) return this.readPdf(target.url);
+    try {
+      if (!(await this.robots.allowed(target.url))) return { ok: false, reason: `robots.txt disallows ${target.url}` };
+    } catch (error) {
+      return { ok: false, reason: `fetch failed: ${(error as Error).message}` };
+    }
     let html: string;
     if (target.render) {
       try {

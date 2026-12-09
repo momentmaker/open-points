@@ -89,3 +89,31 @@ test("a file that is not a PDF is a failed read", async () => {
   const read = await new LivePageReader(pdf, noRender, allowAll).read(PDF_CHART);
   assert.equal(!read.ok && read.reason.startsWith("PDF could not be read:"), true);
 });
+
+const disallowAll = (asked: string[] = []): Robots => ({ allowed: async (url) => (asked.push(url), false) });
+const neverFetched: PageFetcher = { get: async (): Promise<CachedResponse> => { throw new Error("a disallowed page must not be fetched"); }, getBytes: noBytes };
+
+test("an HTML page that robots.txt disallows is not fetched and is a failed read", async () => {
+  const asked: string[] = [];
+  const read = await new LivePageReader(neverFetched, renderer(LONG), disallowAll(asked)).read(target(false));
+  assert.deepEqual(read, { ok: false, reason: `robots.txt disallows ${target(false).url}` });
+  assert.deepEqual(asked, [target(false).url]);
+});
+
+test("a rendered page that robots.txt disallows is not rendered and is a failed read", async () => {
+  const read = await new LivePageReader(fetcher(200, LONG), noRender, disallowAll()).read(target(true));
+  assert.deepEqual(read, { ok: false, reason: `robots.txt disallows ${target(true).url}` });
+});
+
+test("an allowed HTML page is checked against robots.txt and then fetched", async () => {
+  const asked: string[] = [];
+  const robots: Robots = { allowed: async (url) => (asked.push(url), true) };
+  const read = await new LivePageReader(fetcher(200, LONG), renderer(""), robots).read(target(false));
+  assert.equal(read.ok, true);
+  assert.deepEqual(asked, [target(false).url]);
+});
+
+test("a robots.txt lookup failure is a failed read", async () => {
+  const robots: Robots = { allowed: async () => { throw new Error("fetch failed"); } };
+  assert.deepEqual(await new LivePageReader(fetcher(200, LONG), renderer(""), robots).read(target(false)), { ok: false, reason: "fetch failed: fetch failed" });
+});
