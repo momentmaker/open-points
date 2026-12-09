@@ -1,0 +1,512 @@
+{
+  "$schema": "https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0/schema/v0/card.schema.json",
+  "id": "us/cards/barclays/jetblue-business",
+  "events": [
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 60000,
+                    "program": "global/programs/jetblue-trueblue",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 100000,
+                  "currency": "USD"
+                },
+                "up_to": true
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 12,
+                "rewards": [
+                  {
+                    "points": 70000,
+                    "program": "global/programs/jetblue-trueblue",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 600000,
+                  "currency": "USD"
+                },
+                "up_to": true
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2021-10-15",
+        "not_before": "2021-08-13"
+      },
+      "key": "2021-10-offers-public",
+      "note": "First shown in the Wayback snapshot of 20211015202745; the snapshot of 20210813113025 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-09",
+          "archive_url": "https://web.archive.org/web/20211015202745/https://cards.barclaycardus.com/banking/cards/jetblue-business-card/",
+          "kind": "official-page",
+          "quote": "Earn up to 70,000 bonus points -- Earn 50,000 bonus points after spending $1,000 on purchases within the first 90 days, and earn 20,000 bonus points after spending $6,000 on purchases within the",
+          "type": "primary",
+          "url": "https://cards.barclaycardus.com/banking/cards/jetblue-business-card/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 12,
+                "rewards": [
+                  {
+                    "points": 70000,
+                    "program": "global/programs/jetblue-trueblue",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 600000,
+                  "currency": "USD"
+                },
+                "up_to": true
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 80000,
+                    "program": "global/programs/jetblue-trueblue",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 200000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2022-05-05",
+        "not_before": "2022-01-28"
+      },
+      "key": "2022-05-offers-public",
+      "note": "First shown in the Wayback snapshot of 20220505234257; the snapshot of 20220128125833 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-09",
+          "archive_url": "https://web.archive.org/web/20220505234257/https://cards.barclaycardus.com/banking/cards/jetblue-business-card/",
+          "kind": "official-page",
+          "quote": "Earn 80,000 bonus points and a $99 statement credit after spending $2,000 on purchases in the first 90 days.",
+          "type": "primary",
+          "url": "https://cards.barclaycardus.com/banking/cards/jetblue-business-card/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 80000,
+                    "program": "global/programs/jetblue-trueblue",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 200000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 60000,
+                    "program": "global/programs/jetblue-trueblue",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 400000,
+                  "currency": "USD"
+                },
+                "up_to": true
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2024-01-06",
+        "not_before": "2023-01-07"
+      },
+      "key": "2024-01-offers-public",
+      "note": "First shown in the Wayback snapshot of 20240106214133; the snapshot of 20230107235807 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-09",
+          "archive_url": "https://web.archive.org/web/20240106214133/https://cards.barclaycardus.com/banking/cards/jetblue-business-card/",
+          "kind": "official-page",
+          "quote": "Earn up to 60,000 bonus points. Earn 50,000 bonus points after spending $4,000 on purchases in the first 90 days.",
+          "type": "primary",
+          "url": "https://cards.barclaycardus.com/banking/cards/jetblue-business-card/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 60000,
+                    "program": "global/programs/jetblue-trueblue",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 400000,
+                  "currency": "USD"
+                },
+                "up_to": true
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 50000,
+                    "program": "global/programs/jetblue-trueblue",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 200000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2025-04-25",
+        "not_before": "2025-01-29"
+      },
+      "key": "2025-04-offers-public",
+      "note": "First shown in the Wayback snapshot of 20250425214045; the snapshot of 20250129233419 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-09",
+          "archive_url": "https://web.archive.org/web/20250425214045/https://cards.barclaycardus.com/banking/cards/jetblue-business-card/",
+          "kind": "official-page",
+          "quote": "Earn 50,000 bonus points after spending $2,000 on purchases and paying the annual fee in full, both within the first 90 days.",
+          "type": "primary",
+          "url": "https://cards.barclaycardus.com/banking/cards/jetblue-business-card/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 50000,
+                    "program": "global/programs/jetblue-trueblue",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 200000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 50000,
+                    "program": "global/programs/jetblue-trueblue",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 400000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2026-08-18",
+        "not_before": "2025-07-31"
+      },
+      "key": "2026-08-offers-public",
+      "note": "First shown in the Wayback snapshot of 20260818055407; the snapshot of 20250731171302 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-09",
+          "archive_url": "https://web.archive.org/web/20260818055407/https://cards.barclaycardus.com/banking/cards/jetblue-business-card/",
+          "kind": "official-page",
+          "quote": "Earn 50,000 bonus points after spending $4,000 on purchases and paying the annual fee in full, both within the first 90 days.",
+          "type": "primary",
+          "url": "https://cards.barclaycardus.com/banking/cards/jetblue-business-card/"
+        }
+      ]
+    }
+  ],
+  "initial": {
+    "effective": "2019-08-23",
+    "sources": [
+      {
+        "accessed": "2026-12-09",
+        "archive_url": "https://web.archive.org/web/20190823000545/https://cards.barclaycardus.com/banking/cards/jetblue-business-card/",
+        "kind": "official-page",
+        "quote": "The JetBlue Business Mastercard (JetBlue Business Card) is issued by Barclays Bank Delaware (Barclays) pursuant to a license from Mastercard International Incorporated.",
+        "type": "primary",
+        "url": "https://cards.barclaycardus.com/banking/cards/jetblue-business-card/"
+      },
+      {
+        "accessed": "2026-12-09",
+        "archive_url": "https://web.archive.org/web/20190823000545/https://cards.barclaycardus.com/banking/cards/jetblue-business-card/",
+        "kind": "official-page",
+        "quote": "There is a $99 annual fee for the JetBlue Business Card.",
+        "type": "primary",
+        "url": "https://cards.barclaycardus.com/banking/cards/jetblue-business-card/"
+      },
+      {
+        "accessed": "2026-12-09",
+        "archive_url": "https://web.archive.org/web/20190823000545/https://cards.barclaycardus.com/banking/cards/jetblue-business-card/",
+        "kind": "official-page",
+        "quote": "No foreign transaction fees",
+        "type": "primary",
+        "url": "https://cards.barclaycardus.com/banking/cards/jetblue-business-card/"
+      },
+      {
+        "accessed": "2026-12-09",
+        "archive_url": "https://web.archive.org/web/20191009162938/https://cards.barclaycardus.com/banking/cards/jetblue-business-card/",
+        "kind": "official-page",
+        "quote": "Limited Time Offer: Earn up to 60,000 bonus points by earning 50,000 points after spending $1,000 on purchases in the first 90 days",
+        "type": "primary",
+        "url": "https://cards.barclaycardus.com/banking/cards/jetblue-business-card/"
+      },
+      {
+        "accessed": "2026-12-09",
+        "archive_url": "https://web.archive.org/web/20190823000545/https://cards.barclaycardus.com/banking/cards/jetblue-business-card/",
+        "kind": "official-page",
+        "quote": "2X points at restaurants and office supply stores and 1X points on all other purchases.",
+        "type": "primary",
+        "url": "https://cards.barclaycardus.com/banking/cards/jetblue-business-card/"
+      },
+      {
+        "accessed": "2026-12-09",
+        "archive_url": "https://web.archive.org/web/20190823000545/https://cards.barclaycardus.com/banking/cards/jetblue-business-card/",
+        "kind": "official-page",
+        "quote": "6X points on JetBlue purchases.",
+        "type": "primary",
+        "url": "https://cards.barclaycardus.com/banking/cards/jetblue-business-card/"
+      }
+    ],
+    "state": {
+      "annual_fee": {
+        "amount": 9900,
+        "currency": "USD",
+        "first_year_waived": false,
+        "tax_included": null,
+        "waiver_condition": null
+      },
+      "benefits": null,
+      "business": null,
+      "card_type": null,
+      "credits": null,
+      "earn": {
+        "dining": {
+          "auto_top_category": false,
+          "cap": null,
+          "cap_group": null,
+          "category": "dining",
+          "channel": "any",
+          "label": "2X points at restaurants",
+          "min_transaction": null,
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 2,
+          "rotating": false,
+          "rounding": null
+        },
+        "flights": {
+          "auto_top_category": false,
+          "cap": null,
+          "cap_group": null,
+          "category": "flights",
+          "channel": "direct",
+          "label": "6X points on JetBlue purchases",
+          "min_transaction": null,
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 6,
+          "rotating": false,
+          "rounding": null
+        },
+        "office-supplies": {
+          "auto_top_category": false,
+          "cap": null,
+          "cap_group": null,
+          "category": "office-supplies",
+          "channel": "any",
+          "label": "2X points at office supply stores",
+          "min_transaction": null,
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 2,
+          "rotating": false,
+          "rounding": null
+        },
+        "other": {
+          "auto_top_category": false,
+          "cap": null,
+          "cap_group": null,
+          "category": "other",
+          "channel": "any",
+          "label": "1X points on all other purchases",
+          "min_transaction": null,
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 1,
+          "rotating": false,
+          "rounding": null
+        }
+      },
+      "family": "jetblue",
+      "fx_fee_bps": 0,
+      "issuer": "us/issuers/barclays",
+      "links": {
+        "official": "https://cards.barclaycardus.com/banking/cards/jetblue-business-card/",
+        "terms": null
+      },
+      "name": {
+        "en": "JetBlue Business Card"
+      },
+      "network": "mastercard",
+      "offers": {
+        "public": {
+          "eligibility_text": null,
+          "tiers": [
+            {
+              "months": 3,
+              "rewards": [
+                {
+                  "points": 60000,
+                  "program": "global/programs/jetblue-trueblue",
+                  "type": "points"
+                }
+              ],
+              "spend": {
+                "amount": 100000,
+                "currency": "USD"
+              },
+              "up_to": true
+            }
+          ],
+          "via": null
+        }
+      },
+      "predecessor": null,
+      "program": "global/programs/jetblue-trueblue",
+      "requires_local_credit_history": null,
+      "segment": "business",
+      "status": "active"
+    }
+  }
+}
