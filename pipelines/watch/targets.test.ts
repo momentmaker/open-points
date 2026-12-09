@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { watchTargets } from "./targets.js";
+import { loadWatchTargets, watchTargets } from "./targets.js";
 
 function card(id: string, official: string, terms: string | null, program = "us/programs/amex-mr") {
   return {
@@ -156,4 +156,28 @@ test("a chart whose only official page is a PDF watches the PDF and no blog page
   }));
   const charts = watchTargets(root, { render: [] }).filter((t) => t.kind === "chart");
   assert.deepEqual(charts.map((t) => t.url), ["https://www.aircanada.com/chart.pdf"]);
+});
+
+test("a target load is complete when every chart entry could be read", () => {
+  const load = loadWatchTargets(chartRoot(JSON.stringify({ "global/programs/aeroplan": GOOD_ENTRY })), { render: [] });
+  assert.equal(load.complete, true);
+});
+
+test("a malformed targets file makes the target load incomplete", (t) => {
+  t.mock.method(console, "warn", () => {});
+  assert.equal(loadWatchTargets(chartRoot("{ not json"), { render: [] }).complete, false);
+});
+
+test("a chart entry without pages makes the target load incomplete", (t) => {
+  t.mock.method(console, "warn", () => {});
+  const root = chartRoot(JSON.stringify({ "global/programs/nopages": { name: "No pages" }, "global/programs/aeroplan": GOOD_ENTRY }));
+  assert.equal(loadWatchTargets(root, { render: [] }).complete, false);
+});
+
+test("the pages of a chart whose data file is missing are kept, not watched", () => {
+  const root = chartRoot(JSON.stringify({ "global/programs/no-chart-yet": { name: "Later", pages: [{ url: "https://later.example/chart", kind: "official-page", render: false }] } }));
+  const load = loadWatchTargets(root, { render: [] });
+  assert.equal(load.complete, true);
+  assert.deepEqual([...load.keep], ["https://later.example/chart"]);
+  assert.ok(!load.targets.some((t) => t.url === "https://later.example/chart"));
 });

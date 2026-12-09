@@ -14,7 +14,7 @@ import { closeIssueTitled, upsertIssue, type Forge } from "./forge.js";
 import type { LivePages } from "./live.js";
 import { diffExcerpt, hashText, lineDiff, normalizePage, type LineDiff, type NormalizeRules } from "./normalize.js";
 import { daysBetween, pageStatus, type StatusData, type WatchConfig } from "./status.js";
-import type { WatchTarget } from "./targets.js";
+import type { TargetLoad, WatchTarget } from "./targets.js";
 import type { Triage } from "./triage.js";
 
 export interface PageDeps {
@@ -250,8 +250,12 @@ export async function checkPage(target: WatchTarget, deps: PageDeps): Promise<Pa
   }
 }
 
-export async function dropUnwatched(targets: WatchTarget[], deps: Pick<PageDeps, "status" | "forge" | "log">): Promise<string[]> {
-  const watched = new Set(targets.map((t) => t.url));
+export async function dropUnwatched(load: TargetLoad, deps: Pick<PageDeps, "status" | "forge" | "log">): Promise<string[]> {
+  if (!load.complete) {
+    deps.log("Not dropping unwatched pages: the chart targets did not load completely.");
+    return [];
+  }
+  const watched = new Set([...load.targets.map((t) => t.url), ...load.keep]);
   const dropped: string[] = [];
   for (const url of Object.keys(deps.status.pages).filter((u) => !watched.has(u))) {
     if (deps.status.pages[url].failing) {

@@ -20,7 +20,7 @@ import { GhForge, MemoryForge, type Forge } from "../pipelines/watch/forge.js";
 import { LivePageReader } from "../pipelines/watch/live.js";
 import type { NormalizeRules } from "../pipelines/watch/normalize.js";
 import { DiskStatusStore, GitStatusStore, monthlyRoom, recordSpend, type StatusData, type StatusStore, type WatchConfig } from "../pipelines/watch/status.js";
-import { watchTargets, type HostsConfig, type WatchTarget } from "../pipelines/watch/targets.js";
+import { loadWatchTargets, type HostsConfig, type WatchTarget } from "../pipelines/watch/targets.js";
 import { ClaudeTriage } from "../pipelines/watch/triage.js";
 import { savePage } from "../pipelines/watch/wayback-save.js";
 
@@ -63,8 +63,8 @@ export async function openWatch(opts: { runBudgetUsd: (config: WatchConfig) => n
   const forge: Forge = dryRun ? new MemoryForge() : new GhForge(run);
   const renderer = new PlaywrightRenderer();
   const fetcher = new PoliteFetcher({ cache: new DiskCache(mkdtempSync(join(tmpdir(), "watch-fetch-"))) });
-  const allTargets = watchTargets(root, readJson<HostsConfig>("watch/hosts.json"));
-  const targets = allTargets.filter((t) => !opts.onlyCard || t.id === opts.onlyCard);
+  const load = loadWatchTargets(root, readJson<HostsConfig>("watch/hosts.json"));
+  const targets = load.targets.filter((t) => !opts.onlyCard || t.id === opts.onlyCard);
   if (targets.length === 0) throw new Error(opts.onlyCard ? `No watched pages for ${opts.onlyCard}` : "No watched pages");
   const { dataset } = loadDataset(join(root, "data"));
   const deps: PageDeps = {
@@ -83,7 +83,7 @@ export async function openWatch(opts: { runBudgetUsd: (config: WatchConfig) => n
     rulesFor: (id) => rulesGoverning(dataset, id),
     log,
   };
-  await dropUnwatched(allTargets, deps);
+  await dropUnwatched(load, deps);
   return { root, today, dryRun, config, status, statusStore, budget, client, forge, renderer, fetcher, deps, targets, lines, readJson, log };
 }
 
