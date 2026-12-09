@@ -1,0 +1,25 @@
+{
+  "$schema": "https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0/schema/v0/carrier.schema.json",
+  "id": "global/carriers/fy",
+  "events": [],
+  "initial": {
+    "effective": "2026-12-09",
+    "sources": [
+      {
+        "accessed": "2026-12-09",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "Use your Enrich Points to redeem Firefly tickets online, anytime anywhere.",
+        "type": "primary",
+        "url": "https://www.fireflyz.com.my/sg/en/enrich-with-firefly.html"
+      }
+    ],
+    "state": {
+      "iata": "FY",
+      "name": {
+        "en": "Firefly"
+      },
+      "program": null
+    }
+  }
+}

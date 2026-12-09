@@ -1,0 +1,33 @@
+{
+  "$schema": "https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0/schema/v0/carrier.schema.json",
+  "id": "global/carriers/4z",
+  "events": [],
+  "initial": {
+    "effective": "2026-12-09",
+    "sources": [
+      {
+        "accessed": "2026-12-09",
+        "archive_url": null,
+        "kind": "blog",
+        "quote": null,
+        "type": "secondary",
+        "url": "https://onemileatatime.com/news/redeem-qatar-airways-avios-airlink/"
+      },
+      {
+        "accessed": "2026-12-09",
+        "archive_url": null,
+        "kind": "blog",
+        "quote": null,
+        "type": "secondary",
+        "url": "https://upgradedpoints.com/news/redeem-avios-airlink-africa/"
+      }
+    ],
+    "state": {
+      "iata": "4Z",
+      "name": {
+        "en": "Airlink"
+      },
+      "program": null
+    }
+  }
+}

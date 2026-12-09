@@ -20,6 +20,22 @@
         "quote": null,
         "type": "secondary",
         "url": "https://awardwallet.com/airlines/american-aadvantage/american-airlines-partners/"
+      },
+      {
+        "accessed": "2026-12-09",
+        "archive_url": null,
+        "kind": "blog",
+        "quote": null,
+        "type": "secondary",
+        "url": "https://frequentmiler.com/american-airlines-aadvantage-complete-guide/"
+      },
+      {
+        "accessed": "2026-12-09",
+        "archive_url": null,
+        "kind": "blog",
+        "quote": null,
+        "type": "secondary",
+        "url": "https://awardwallet.com/blog/american-airlines-partners/"
       }
     ],
     "state": {
@@ -34,6 +50,12 @@
             "note": null
           },
           "ey": {
+            "note": null
+          },
+          "g3": {
+            "note": null
+          },
+          "tn": {
             "note": null
           }
         }

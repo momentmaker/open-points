@@ -20,6 +20,14 @@
         "quote": null,
         "type": "secondary",
         "url": "https://www.australianfrequentflyer.com.au/overview-malaysia-airlines-enrich-redemptions/"
+      },
+      {
+        "accessed": "2026-12-09",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "Use your Enrich Points to redeem Firefly tickets online, anytime anywhere.",
+        "type": "primary",
+        "url": "https://www.fireflyz.com.my/sg/en/enrich-with-firefly.html"
       }
     ],
     "state": {
@@ -34,6 +42,9 @@
             "note": null
           },
           "ey": {
+            "note": null
+          },
+          "fy": {
             "note": null
           },
           "kl": {
