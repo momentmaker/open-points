@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { mkdtempSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { DiskStatusStore, emptyStatus, GitStatusStore, monthlyRoom, pageStatus, pruneSeen, recordSpend } from "./status.js";
+import { DiskStatusStore, emptyStatus, GitStatusStore, monthlyRoom, pageStatus, pruneSeen, recordSpend, STATUS_FILES, statusFrom } from "./status.js";
 
 test("spend is recorded per month and the room left is the cap minus it", () => {
   const status = emptyStatus();
@@ -29,6 +29,13 @@ test("seen posts older than the limit are dropped", () => {
 
 test("a page's status starts blank", () => {
   assert.deepEqual(pageStatus(emptyStatus(), "https://x"), { hash: null, checked: null, changed: null, saved: null, failing: false, okStreak: 0 });
+});
+
+test("status is read from the four files, and a missing file reads as empty", () => {
+  const files: Record<string, string> = { "last-verified.json": '{"us/cards/amex/gold":"2026-12-07"}', "spend.json": '{"2026-12":6.72}' };
+  const status = statusFrom((file) => files[file] ?? null);
+  assert.deepEqual(STATUS_FILES, ["last-verified.json", "pages.json", "feeds-seen.json", "spend.json"]);
+  assert.deepEqual(status, { ...emptyStatus(), lastVerified: { "us/cards/amex/gold": "2026-12-07" }, spend: { "2026-12": 6.72 } });
 });
 
 test("the disk store round-trips status", async () => {

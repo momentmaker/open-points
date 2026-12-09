@@ -138,6 +138,8 @@ The output depends only on the data, so the workflow commits only when the conte
 
 `npm run watch:pages -- [--card <id>] [--dry-run]` and `npm run watch:feeds -- [--dry-run]` run the same code locally. `--dry-run` uses a disk blob store and prints the PRs and issues it would open instead of creating them.
 
+`npm run watch:report` prints the health check in one place: each card's and program's last verified age, anything past `stale_days`, failing pages, the recent `watch-pages` and `watch-feeds` runs, and this month's spend against the cap. It reads the `status` branch and `gh run list`, makes no model calls and always exits 0.
+
 ## 4. Testing
 
 - **Normalizer:** saved page fixtures; dates, tracking parameters and listed promo blocks do not change the hash; a fee change does.

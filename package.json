@@ -28,7 +28,8 @@
     "watch:access": "tsx scripts/watch-access.ts",
     "watch:feeds": "tsx scripts/watch-feeds.ts",
     "watch:pages": "tsx scripts/watch-pages.ts",
-    "build:feeds": "tsx scripts/build-feeds.ts"
+    "build:feeds": "tsx scripts/build-feeds.ts",
+    "watch:report": "tsx scripts/watch-report.ts"
   },
   "devDependencies": {
     "@anthropic-ai/sdk": "^1.14.0",
