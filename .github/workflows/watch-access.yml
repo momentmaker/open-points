@@ -1,9 +1,11 @@
+# One-off access diagnostic, run by hand from the Actions tab. It reads every watched page once
+# from a GitHub runner (npm run watch:access) to show whether the issuers' sites answer Actions IP
+# ranges, which decided against a Cloudflare Browser Rendering fallback on 2026-12-02. Nothing
+# scheduled depends on it; rerun it after adding a host to watch/hosts.json or when many pages fail.
 name: Watch access check
 
 on:
   workflow_dispatch:
-  push:
-    branches: [watch-access-check]
 
 permissions:
   contents: read
