@@ -10,13 +10,13 @@ import { airportIndex } from "../src/geo.js";
 import type { Timeline } from "../src/replay.js";
 import { ensureCleanBase, openPullRequest, type Run } from "../pipelines/backfill/pr.js";
 import { ApiAsk, SessionAsk, type StructuredAsk } from "../pipelines/charts/ask.js";
-import { fetchBytes } from "../pipelines/charts/pdf.js";
 import { buildChart, type SkippedPage } from "../pipelines/charts/run.js";
-import { findChartSources, loadTargets, parseChartArgs, readSource, saveTargets } from "../pipelines/charts/sources.js";
+import { findChartSources, loadTargets, parseChartArgs, readSource, RobotsSkip, saveTargets } from "../pipelines/charts/sources.js";
 import { formatCost, recordRun } from "../pipelines/cost/cost.js";
 import { Budget } from "../pipelines/extract/budget.js";
 import { DiskCache } from "../pipelines/fetch/cache.js";
 import { PoliteFetcher } from "../pipelines/fetch/http.js";
+import { RobotsGate } from "../pipelines/leads/robots.js";
 import { restoreTree, validateWrites, validationSummary } from "../pipelines/partners/steps.js";
 import { PlaywrightRenderer } from "../pipelines/render/playwright.js";
 
@@ -43,6 +43,7 @@ const targetsFile = join(root, "pipelines/charts/targets.json");
 const targets = loadTargets(targetsFile);
 const fetcher = new PoliteFetcher({ cache: new DiskCache(mkdtempSync(join(tmpdir(), "charts-"))) });
 const renderer = new PlaywrightRenderer();
+const robots = new RobotsGate(fetcher);
 
 try {
   let found = false;
@@ -57,10 +58,10 @@ try {
   const skipped: SkippedPage[] = [];
   for (const page of targets[program].pages) {
     try {
-      read.push({ ...page, text: await readSource(page, { fetcher, renderer, fetchBytes }) });
+      read.push({ ...page, text: await readSource(page, { fetcher, renderer, robots }) });
     } catch (error) {
       const reason = error instanceof Error ? error.message : String(error);
-      skipped.push({ url: page.url, reason });
+      skipped.push({ url: page.url, reason, ...(error instanceof RobotsSkip ? { robots: true } : {}) });
       console.log(`Skipped ${page.url}: ${reason}`);
     }
   }

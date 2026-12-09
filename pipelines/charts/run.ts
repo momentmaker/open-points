@@ -14,6 +14,7 @@ import { awardMarkdown, hotelMarkdown } from "./report.js";
 export interface SkippedPage {
   url: string;
   reason: string;
+  robots?: boolean;
 }
 
 function notices(input: { existing: Timeline | null; skipped: SkippedPage[]; today: string }, pricing: string, dates: { effective: string | null; effective_future: string | null }, dynamicCarriers: string[] = []): string[] {
@@ -24,7 +25,7 @@ function notices(input: { existing: Timeline | null; skipped: SkippedPage[]; tod
   }
   if (dates.effective_future !== null && isValidFullDate(dates.effective_future) && dates.effective_future > input.today) lines.push(`A page announces a new chart from ${dates.effective_future}; rerun on or after that date`);
   if (dates.effective !== null && isValidFullDate(dates.effective) && dates.effective > input.today) lines.push(`The page's effective date ${dates.effective} is in the future; the record is dated today`);
-  return [...lines, ...input.skipped.map((page) => `${page.url} could not be read: ${page.reason}`)];
+  return [...lines, ...input.skipped.map((page) => (page.robots ? `${page.url} skipped: ${page.reason}` : `${page.url} could not be read: ${page.reason}`))];
 }
 
 const zoneSetsOf = (state: AwardChartState): ZoneSet[] => zoneSets(state.zones, state.tables ?? []);

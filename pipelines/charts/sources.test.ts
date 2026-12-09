@@ -4,7 +4,7 @@ import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import type { AskRequest, StructuredAsk } from "./ask.js";
-import { findChartSources, loadTargets, parseChartArgs, readSource, saveTargets } from "./sources.js";
+import { findChartSources, loadTargets, parseChartArgs, readSource, RobotsSkip, saveTargets } from "./sources.js";
 
 const scripted = (output: unknown): StructuredAsk & { seen: AskRequest<unknown>[] } => {
   const seen: AskRequest<unknown>[] = [];
@@ -39,16 +39,54 @@ test("targets round-trip through disk with sorted keys", () => {
   assert.deepEqual(Object.keys(loadTargets(file)), ["global/programs/a", "global/programs/b"]);
 });
 
-test("PDF links are read as PDFs; other pages through the fetcher", async () => {
+const readDeps = (opts: { allowed?: (url: string) => boolean; robotsError?: boolean; pdfStatus?: number } = {}) => {
   const calls: string[] = [];
   const deps = {
-    fetcher: { get: async (url: string) => (calls.push(`get ${url}`), { status: 200, body: "<p>Business 75,000</p>", url, fetchedAt: "x" }) },
+    fetcher: {
+      get: async (url: string) => (calls.push(`get ${url}`), { status: 200, body: "<p>Business 75,000</p>", url, fetchedAt: "x" }),
+      getBytes: async (url: string) => (calls.push(`pdf ${url}`), { status: opts.pdfStatus ?? 404, bytes: new Uint8Array() }),
+    },
     renderer: { renderUrl: async (url: string) => (calls.push(`render ${url}`), "<p>rendered</p>") },
-    fetchBytes: async (url: string) => (calls.push(`pdf ${url}`), { status: 404, bytes: new Uint8Array() }),
+    robots: {
+      allowed: async (url: string) => {
+        calls.push(`robots ${url}`);
+        if (opts.robotsError) throw new Error("timeout");
+        return (opts.allowed ?? (() => true))(url);
+      },
+    },
   };
-  assert.match(await readSource({ url: "https://a.example/chart", kind: "blog", render: false }, deps as never), /Business 75,000/);
-  await assert.rejects(readSource({ url: "https://a.example/chart.pdf", kind: "official-page", render: false }, deps as never), /HTTP 404/);
-  assert.deepEqual(calls, ["get https://a.example/chart", "pdf https://a.example/chart.pdf"]);
+  return { calls, deps };
+};
+
+const page = (url: string, render = false) => ({ url, kind: "blog" as const, render });
+
+test("PDF links are read as PDFs through the polite fetcher; other pages through the fetcher", async () => {
+  const { calls, deps } = readDeps();
+  assert.match(await readSource(page("https://a.example/chart"), deps as never), /Business 75,000/);
+  await assert.rejects(readSource(page("https://a.example/chart.pdf"), deps as never), /HTTP 404/);
+  assert.deepEqual(calls, ["robots https://a.example/chart", "get https://a.example/chart", "robots https://a.example/chart.pdf", "pdf https://a.example/chart.pdf"]);
+});
+
+test("a rendered page is checked against robots.txt before it is rendered", async () => {
+  const { calls, deps } = readDeps();
+  await readSource(page("https://a.example/chart", true), deps as never);
+  assert.deepEqual(calls, ["robots https://a.example/chart", "render https://a.example/chart"]);
+});
+
+test("a page robots.txt disallows is never fetched or rendered", async () => {
+  for (const target of [page("https://a.example/chart"), page("https://a.example/chart", true), page("https://a.example/chart.pdf")]) {
+    const { calls, deps } = readDeps({ allowed: () => false });
+    await assert.rejects(readSource(target, deps as never), (error) => error instanceof RobotsSkip && error.message === "robots.txt disallows it");
+    assert.deepEqual(calls, [`robots ${target.url}`]);
+  }
+});
+
+test("a robots.txt lookup failure skips the page without fetching it", async () => {
+  for (const target of [page("https://a.example/chart"), page("https://a.example/chart.pdf")]) {
+    const { calls, deps } = readDeps({ robotsError: true });
+    await assert.rejects(readSource(target, deps as never), (error) => error instanceof RobotsSkip && /robots\.txt could not be checked: timeout/.test(error.message));
+    assert.deepEqual(calls, [`robots ${target.url}`]);
+  }
 });
 
 test("the program id is found with or without --via", () => {
