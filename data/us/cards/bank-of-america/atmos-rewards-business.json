@@ -1,0 +1,194 @@
+{
+  "$schema": "https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0/schema/v0/card.schema.json",
+  "id": "us/cards/bank-of-america/atmos-rewards-business",
+  "events": [],
+  "initial": {
+    "effective": "2026-12-09",
+    "sources": [
+      {
+        "accessed": "2026-12-09",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "Annual fee: $195",
+        "type": "primary",
+        "url": "https://www.atmosrewards.com/SummitCard"
+      },
+      {
+        "accessed": "2026-12-09",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "With no foreign transaction fees",
+        "type": "primary",
+        "url": "https://www.atmosrewards.com/SummitCard"
+      },
+      {
+        "accessed": "2026-12-09",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "Earn 3 points for every $1 spent on eligible Alaska Airlines and Hawaiian Airlines purchases.",
+        "type": "primary",
+        "url": "https://www.atmosrewards.com/SummitCard"
+      },
+      {
+        "accessed": "2026-12-09",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "Earn 2 points for every $1 spent on eligible dining purchases.",
+        "type": "primary",
+        "url": "https://www.atmosrewards.com/SummitCard"
+      },
+      {
+        "accessed": "2026-12-09",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "Earn 1 point for every $1 spent on all other purchases.",
+        "type": "primary",
+        "url": "https://www.atmosrewards.com/SummitCard"
+      },
+      {
+        "accessed": "2026-12-09",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "90,000 Bonus Points ... after spending $6,000 or more on purchases within the first 90 days of account opening.",
+        "type": "primary",
+        "url": "https://www.atmosrewards.com/SummitCard"
+      },
+      {
+        "accessed": "2026-12-09",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "Receive four Alaska Lounge passes every calendar year (one per quarter), valid for your entire travel day.",
+        "type": "primary",
+        "url": "https://www.atmosrewards.com/SummitCard"
+      },
+      {
+        "accessed": "2026-12-09",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "Earn one status point for every $3 spent on purchases.",
+        "type": "primary",
+        "url": "https://www.atmosrewards.com/SummitCard"
+      },
+      {
+        "accessed": "2026-12-09",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "Earn a 10,000 Status Points Award and a 50% Global Flight Discount Code after you spend $100,000 on purchases",
+        "type": "primary",
+        "url": "https://www.atmosrewards.com/SummitCard"
+      }
+    ],
+    "state": {
+      "annual_fee": {
+        "amount": 19500,
+        "currency": "USD",
+        "first_year_waived": false,
+        "tax_included": null,
+        "waiver_condition": null
+      },
+      "benefits": {
+        "lounge-passes": {
+          "detail": "Four Alaska Lounge passes every calendar year (one per quarter).",
+          "kind": "lounge",
+          "label": "Alaska Lounge passes"
+        },
+        "status-points": {
+          "detail": "One status point for every $3 spent on purchases.",
+          "kind": "status",
+          "label": "Status points"
+        }
+      },
+      "business": null,
+      "card_type": "credit",
+      "credits": null,
+      "earn": {
+        "alaska-hawaiian": {
+          "auto_top_category": false,
+          "cap": null,
+          "cap_group": null,
+          "category": "flights",
+          "channel": "direct",
+          "label": "3 points for every $1 spent on eligible Alaska Airlines and Hawaiian Airlines purchases",
+          "min_transaction": null,
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 3,
+          "rotating": false,
+          "rounding": null
+        },
+        "dining": {
+          "auto_top_category": false,
+          "cap": null,
+          "cap_group": null,
+          "category": "dining",
+          "channel": "any",
+          "label": "2 points for every $1 spent on eligible dining purchases",
+          "min_transaction": null,
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 2,
+          "rotating": false,
+          "rounding": null
+        },
+        "other": {
+          "auto_top_category": false,
+          "cap": null,
+          "cap_group": null,
+          "category": "other",
+          "channel": "any",
+          "label": "1 point for every $1 spent on all other purchases",
+          "min_transaction": null,
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 1,
+          "rotating": false,
+          "rounding": null
+        }
+      },
+      "family": "atmos",
+      "fx_fee_bps": 0,
+      "issuer": "us/issuers/bank-of-america",
+      "links": {
+        "official": "https://business.bankofamerica.com/en/credit-cards/atmos-rewards",
+        "terms": null
+      },
+      "name": {
+        "en": "Atmos Rewards Visa Signature Business Card"
+      },
+      "network": "visa",
+      "offers": {
+        "public": {
+          "eligibility_text": null,
+          "tiers": [
+            {
+              "months": 3,
+              "rewards": [
+                {
+                  "points": 90000,
+                  "program": "global/programs/atmos-rewards",
+                  "type": "points"
+                }
+              ],
+              "spend": {
+                "amount": 600000,
+                "currency": "USD"
+              }
+            }
+          ],
+          "via": null
+        }
+      },
+      "predecessor": null,
+      "program": "global/programs/atmos-rewards",
+      "requires_local_credit_history": null,
+      "segment": "business",
+      "status": "active"
+    }
+  }
+}

@@ -1,0 +1,250 @@
+{
+  "$schema": "https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0/schema/v0/card.schema.json",
+  "id": "us/cards/bank-of-america/atmos-rewards-summit",
+  "events": [],
+  "initial": {
+    "effective": "2026-12-09",
+    "sources": [
+      {
+        "accessed": "2026-12-09",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "Annual fee: $395",
+        "type": "primary",
+        "url": "https://www.atmosrewards.com/SummitCard"
+      },
+      {
+        "accessed": "2026-12-09",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "With no foreign transaction fees",
+        "type": "primary",
+        "url": "https://www.atmosrewards.com/SummitCard"
+      },
+      {
+        "accessed": "2026-12-09",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "3 points per $1 spent on eligible dining, foreign transaction, Alaska Airlines and Hawaiian Airlines purchases. 1 point per $1 spent on all other purchases.",
+        "type": "primary",
+        "url": "https://www.atmosrewards.com/SummitCard"
+      },
+      {
+        "accessed": "2026-12-09",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "Earn 80,000 bonus points and a 25,000-point Global Companion Award ... after spending $4,000 or more on purchases within the first 90 days of account opening.",
+        "type": "primary",
+        "url": "https://www.atmosrewards.com/SummitCard"
+      },
+      {
+        "accessed": "2026-12-09",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "25,000-point Global Companion Award: Earned after qualifying purchases on a new account and annually after each card anniversary.",
+        "type": "primary",
+        "url": "https://www.atmosrewards.com/SummitCard"
+      },
+      {
+        "accessed": "2026-12-09",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "8 Alaska Lounge passes (a $500+ value) and 8 Wi-Fi passes (a $60+ value) every year (2 per calendar quarter).",
+        "type": "primary",
+        "url": "https://www.atmosrewards.com/SummitCard"
+      },
+      {
+        "accessed": "2026-12-09",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "A free checked bag and preferred boarding for you and up to six guests on the same reservation when you pay for your flight with your card",
+        "type": "primary",
+        "url": "https://www.atmosrewards.com/SummitCard"
+      },
+      {
+        "accessed": "2026-12-09",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "Fastest path to status with 1 status point per $2 spent on purchases, and beginning with your first card anniversary, 10,000 status points awarded annually.",
+        "type": "primary",
+        "url": "https://www.atmosrewards.com/SummitCard"
+      },
+      {
+        "accessed": "2026-12-09",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "Up to a $120 Airport Security Statement Credit every four years in connection with the TSA PreCheck® or Global Entry trusted traveler programs",
+        "type": "primary",
+        "url": "https://www.atmosrewards.com/SummitCard"
+      },
+      {
+        "accessed": "2026-12-09",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "Travel delay protection — receive a $50 voucher for a same-day cancellation or delays of 2+ hours good for a meal or drink on us at the airport.",
+        "type": "primary",
+        "url": "https://www.atmosrewards.com/SummitCard"
+      }
+    ],
+    "state": {
+      "annual_fee": {
+        "amount": 39500,
+        "currency": "USD",
+        "first_year_waived": false,
+        "tax_included": null,
+        "waiver_condition": null
+      },
+      "benefits": {
+        "free-checked-bag": {
+          "detail": "Free checked bag and preferred boarding for the cardholder and up to six guests on the same reservation when the flight is paid for with the card.",
+          "kind": "free-bag",
+          "label": "Free checked bag"
+        },
+        "global-companion-award": {
+          "detail": "25,000-point Global Companion Award earned after qualifying purchases on a new account and annually after each card anniversary.",
+          "kind": "companion-certificate",
+          "label": "Global Companion Award"
+        },
+        "lounge-passes": {
+          "detail": "8 Alaska Lounge passes per year (2 per calendar quarter), plus 8 Wi-Fi passes.",
+          "kind": "lounge",
+          "label": "Alaska Lounge passes"
+        },
+        "status-points": {
+          "detail": "1 status point per $2 spent on purchases, plus 10,000 status points each year beginning with the first card anniversary.",
+          "kind": "status",
+          "label": "Status points"
+        },
+        "travel-delay": {
+          "detail": "$50 voucher for a same-day cancellation or a delay of 2+ hours on Alaska Airlines flights.",
+          "kind": "other",
+          "label": "Travel delay voucher"
+        }
+      },
+      "business": "none",
+      "card_type": "credit",
+      "credits": {
+        "trusted-traveler": {
+          "amount": {
+            "amount": 12000,
+            "currency": "USD"
+          },
+          "enrollment_required": false,
+          "every_years": 4,
+          "frequency": "every-n-years",
+          "label": "TSA PreCheck or Global Entry statement credit",
+          "merchants": null,
+          "reset": "cardmember"
+        }
+      },
+      "earn": {
+        "alaska-hawaiian": {
+          "auto_top_category": false,
+          "cap": null,
+          "cap_group": null,
+          "category": "flights",
+          "channel": "direct",
+          "label": "3 points per $1 spent on eligible Alaska Airlines and Hawaiian Airlines purchases",
+          "min_transaction": null,
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 3,
+          "rotating": false,
+          "rounding": null
+        },
+        "dining": {
+          "auto_top_category": false,
+          "cap": null,
+          "cap_group": null,
+          "category": "dining",
+          "channel": "any",
+          "label": "3 points per $1 spent on eligible dining purchases",
+          "min_transaction": null,
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 3,
+          "rotating": false,
+          "rounding": null
+        },
+        "foreign": {
+          "auto_top_category": false,
+          "cap": null,
+          "cap_group": null,
+          "category": "other",
+          "channel": "any",
+          "label": "3 points per $1 spent on eligible foreign transaction purchases",
+          "min_transaction": null,
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 3,
+          "rotating": false,
+          "rounding": null
+        },
+        "other": {
+          "auto_top_category": false,
+          "cap": null,
+          "cap_group": null,
+          "category": "other",
+          "channel": "any",
+          "label": "1 point per $1 spent on all other purchases",
+          "min_transaction": null,
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 1,
+          "rotating": false,
+          "rounding": null
+        }
+      },
+      "family": "atmos",
+      "fx_fee_bps": 0,
+      "issuer": "us/issuers/bank-of-america",
+      "links": {
+        "official": "https://www.bankofamerica.com/credit-cards/products/alaska-airlines-infinite-credit-card/",
+        "terms": null
+      },
+      "name": {
+        "en": "Atmos Rewards Summit Visa Infinite Credit Card"
+      },
+      "network": "visa",
+      "offers": {
+        "public": {
+          "eligibility_text": null,
+          "tiers": [
+            {
+              "months": 3,
+              "rewards": [
+                {
+                  "points": 80000,
+                  "program": "global/programs/atmos-rewards",
+                  "type": "points"
+                },
+                {
+                  "label": "25,000-point Global Companion Award",
+                  "type": "certificate"
+                }
+              ],
+              "spend": {
+                "amount": 400000,
+                "currency": "USD"
+              }
+            }
+          ],
+          "via": null
+        }
+      },
+      "predecessor": null,
+      "program": "global/programs/atmos-rewards",
+      "requires_local_credit_history": null,
+      "segment": "personal",
+      "status": "active"
+    }
+  }
+}
