@@ -1,0 +1,183 @@
+{
+  "$schema": "https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0/schema/v0/card.schema.json",
+  "id": "us/cards/citi/aadvantage-platinum-select",
+  "events": [],
+  "initial": {
+    "effective": "2021-04-05",
+    "sources": [
+      {
+        "accessed": "2026-12-09",
+        "archive_url": "https://web.archive.org/web/20210405233850/https://www.citi.com/credit-cards/citi-aadvantage-platinum-elite-credit-card",
+        "kind": "official-page",
+        "quote": "Citi ® / AAdvantage ® Platinum Select ® World Elite Mastercard ®",
+        "type": "primary",
+        "url": "https://www.citi.com/credit-cards/citi-aadvantage-platinum-elite-credit-card"
+      },
+      {
+        "accessed": "2026-12-09",
+        "archive_url": "https://web.archive.org/web/20210405233850/https://www.citi.com/credit-cards/citi-aadvantage-platinum-elite-credit-card",
+        "kind": "official-page",
+        "quote": "the $99 annual fee is waived for the first 12 months",
+        "type": "primary",
+        "url": "https://www.citi.com/credit-cards/citi-aadvantage-platinum-elite-credit-card"
+      },
+      {
+        "accessed": "2026-12-09",
+        "archive_url": "https://web.archive.org/web/20210405233850/https://www.citi.com/credit-cards/citi-aadvantage-platinum-elite-credit-card",
+        "kind": "official-page",
+        "quote": "No Foreign Transaction Fees",
+        "type": "primary",
+        "url": "https://www.citi.com/credit-cards/citi-aadvantage-platinum-elite-credit-card"
+      },
+      {
+        "accessed": "2026-12-09",
+        "archive_url": "https://web.archive.org/web/20260126004124/https://www.citi.com/credit-cards/citi-aadvantage-platinum-select-world-elite-mastercard",
+        "kind": "official-page",
+        "quote": "Earn 80,000 AAdvantage ® bonus miles after $ 3,500 in purchases in the first 4 months",
+        "type": "primary",
+        "url": "https://www.citi.com/credit-cards/citi-aadvantage-platinum-select-world-elite-mastercard"
+      },
+      {
+        "accessed": "2026-12-09",
+        "archive_url": "https://web.archive.org/web/20210405233850/https://www.citi.com/credit-cards/citi-aadvantage-platinum-elite-credit-card",
+        "kind": "official-page",
+        "quote": "Earn 2 AAdvantage ® miles for every $1 spent at restaurants and gas stations.",
+        "type": "primary",
+        "url": "https://www.citi.com/credit-cards/citi-aadvantage-platinum-elite-credit-card"
+      },
+      {
+        "accessed": "2026-12-09",
+        "archive_url": "https://web.archive.org/web/20210405233850/https://www.citi.com/credit-cards/citi-aadvantage-platinum-elite-credit-card",
+        "kind": "official-page",
+        "quote": "Earn 2 AAdvantage ® miles for every $1 spent on eligible American Airlines purchases.",
+        "type": "primary",
+        "url": "https://www.citi.com/credit-cards/citi-aadvantage-platinum-elite-credit-card"
+      },
+      {
+        "accessed": "2026-12-09",
+        "archive_url": "https://web.archive.org/web/20210405233850/https://www.citi.com/credit-cards/citi-aadvantage-platinum-elite-credit-card",
+        "kind": "official-page",
+        "quote": "Earn 1 AAdvantage ® mile for every $1 spent on all other purchases.",
+        "type": "primary",
+        "url": "https://www.citi.com/credit-cards/citi-aadvantage-platinum-elite-credit-card"
+      }
+    ],
+    "state": {
+      "annual_fee": {
+        "amount": 9900,
+        "currency": "USD",
+        "first_year_waived": true,
+        "tax_included": null,
+        "waiver_condition": null
+      },
+      "benefits": null,
+      "business": "none",
+      "card_type": null,
+      "credits": null,
+      "earn": {
+        "dining": {
+          "auto_top_category": false,
+          "cap": null,
+          "cap_group": null,
+          "category": "dining",
+          "channel": "any",
+          "label": "2 Times AAdvantage Miles at Restaurants",
+          "min_transaction": null,
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 2,
+          "rotating": false,
+          "rounding": null
+        },
+        "flights": {
+          "auto_top_category": false,
+          "cap": null,
+          "cap_group": null,
+          "category": "flights",
+          "channel": "direct",
+          "label": "2 Times AAdvantage Miles on eligible American Airlines Purchases",
+          "min_transaction": null,
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 2,
+          "rotating": false,
+          "rounding": null
+        },
+        "gas": {
+          "auto_top_category": false,
+          "cap": null,
+          "cap_group": null,
+          "category": "gas",
+          "channel": "any",
+          "label": "2 Times AAdvantage Miles at Gas Stations",
+          "min_transaction": null,
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 2,
+          "rotating": false,
+          "rounding": null
+        },
+        "other": {
+          "auto_top_category": false,
+          "cap": null,
+          "cap_group": null,
+          "category": "other",
+          "channel": "any",
+          "label": "One time AAdvantage Mile on All Other Purchases",
+          "min_transaction": null,
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 1,
+          "rotating": false,
+          "rounding": null
+        }
+      },
+      "family": "aadvantage",
+      "fx_fee_bps": 0,
+      "issuer": "us/issuers/citi",
+      "links": {
+        "official": "https://www.citi.com/credit-cards/citi-aadvantage-platinum-select-world-elite-mastercard",
+        "terms": null
+      },
+      "name": {
+        "en": "Citi / AAdvantage Platinum Select World Elite Mastercard"
+      },
+      "network": "mastercard",
+      "offers": {
+        "public": {
+          "eligibility_text": null,
+          "tiers": [
+            {
+              "months": 4,
+              "rewards": [
+                {
+                  "points": 80000,
+                  "program": "global/programs/aadvantage",
+                  "type": "points"
+                }
+              ],
+              "spend": {
+                "amount": 350000,
+                "currency": "USD"
+              }
+            }
+          ],
+          "via": null
+        }
+      },
+      "predecessor": null,
+      "program": "global/programs/aadvantage",
+      "requires_local_credit_history": null,
+      "segment": "personal",
+      "status": "active"
+    }
+  }
+}
