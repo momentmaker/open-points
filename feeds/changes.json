@@ -246,8 +246,8 @@
     },
     {
       "id": "us/cards/chase/ihg-business#2026-12-offers-public",
-      "title": "IHG One Rewards Business Credit Card: public welcome offer: 190,000 points after $5,000 in 3 months → 150,000 points after $4,000 in 3 months (new applicants)",
-      "content_text": "IHG One Rewards Business Credit Card: public welcome offer: 190,000 points after $5,000 in 3 months → 150,000 points after $4,000 in 3 months (new applicants)",
+      "title": "IHG One Rewards Premier Business Credit Card: public welcome offer: 190,000 points after $5,000 in 3 months → 150,000 points after $4,000 in 3 months (new applicants)",
+      "content_text": "IHG One Rewards Premier Business Credit Card: public welcome offer: 190,000 points after $5,000 in 3 months → 150,000 points after $4,000 in 3 months (new applicants)",
       "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/ihg-business.json",
       "date_published": "2026-12-07T00:00:00Z",
       "_open_points": {
@@ -256,8 +256,8 @@
     },
     {
       "id": "us/cards/chase/ihg-one-rewards#2026-12-offers-public",
-      "title": "IHG One Rewards Credit Card: public welcome offer: 125,000 points after $2,000 in 3 months → 80,000 points after $2,000 in 3 months (new applicants)",
-      "content_text": "IHG One Rewards Credit Card: public welcome offer: 125,000 points after $2,000 in 3 months → 80,000 points after $2,000 in 3 months (new applicants)",
+      "title": "IHG One Rewards Traveler Credit Card: public welcome offer: 125,000 points after $2,000 in 3 months → 80,000 points after $2,000 in 3 months (new applicants)",
+      "content_text": "IHG One Rewards Traveler Credit Card: public welcome offer: 125,000 points after $2,000 in 3 months → 80,000 points after $2,000 in 3 months (new applicants)",
       "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/ihg-one-rewards.json",
       "date_published": "2026-12-07T00:00:00Z",
       "_open_points": {
@@ -356,8 +356,8 @@
     },
     {
       "id": "us/cards/chase/ihg-business#2026-12-business-terms",
-      "title": "IHG One Rewards Business Credit Card: /business changed",
-      "content_text": "IHG One Rewards Business Credit Card: /business changed",
+      "title": "IHG One Rewards Premier Business Credit Card: /business changed",
+      "content_text": "IHG One Rewards Premier Business Credit Card: /business changed",
       "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/ihg-business.json",
       "date_published": "2026-12-06T00:00:00Z",
       "_open_points": {
@@ -686,8 +686,8 @@
     },
     {
       "id": "us/cards/chase/ihg-business#2026-10-earn-travel",
-      "title": "IHG One Rewards Business Credit Card: earn rate on travel: removed (was 5x) (new applicants)",
-      "content_text": "IHG One Rewards Business Credit Card: earn rate on travel: removed (was 5x) (new applicants)",
+      "title": "IHG One Rewards Premier Business Credit Card: earn rate on travel: removed (was 5x) (new applicants)",
+      "content_text": "IHG One Rewards Premier Business Credit Card: earn rate on travel: removed (was 5x) (new applicants)",
       "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/ihg-business.json",
       "date_published": "2026-10-04T00:00:00Z",
       "_open_points": {
@@ -696,8 +696,8 @@
     },
     {
       "id": "us/cards/chase/ihg-one-rewards#2026-10-earn-internet-cable-phone",
-      "title": "IHG One Rewards Credit Card: earn rate on internet-cable-phone: removed (was 3x) (new applicants)",
-      "content_text": "IHG One Rewards Credit Card: earn rate on internet-cable-phone: removed (was 3x) (new applicants)",
+      "title": "IHG One Rewards Traveler Credit Card: earn rate on internet-cable-phone: removed (was 3x) (new applicants)",
+      "content_text": "IHG One Rewards Traveler Credit Card: earn rate on internet-cable-phone: removed (was 3x) (new applicants)",
       "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/ihg-one-rewards.json",
       "date_published": "2026-10-04T00:00:00Z",
       "_open_points": {
@@ -706,8 +706,8 @@
     },
     {
       "id": "us/cards/chase/ihg-one-rewards#2026-10-earn-streaming",
-      "title": "IHG One Rewards Credit Card: earn rate on streaming: removed (was 3x) (new applicants)",
-      "content_text": "IHG One Rewards Credit Card: earn rate on streaming: removed (was 3x) (new applicants)",
+      "title": "IHG One Rewards Traveler Credit Card: earn rate on streaming: removed (was 3x) (new applicants)",
+      "content_text": "IHG One Rewards Traveler Credit Card: earn rate on streaming: removed (was 3x) (new applicants)",
       "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/ihg-one-rewards.json",
       "date_published": "2026-10-04T00:00:00Z",
       "_open_points": {
@@ -726,8 +726,8 @@
     },
     {
       "id": "us/cards/chase/ihg-business#2026-10-annual-fee",
-      "title": "IHG One Rewards Business Credit Card: annual fee: $99 → $200 (new applicants)",
-      "content_text": "IHG One Rewards Business Credit Card: annual fee: $99 → $200 (new applicants)",
+      "title": "IHG One Rewards Premier Business Credit Card: annual fee: $99 → $200 (new applicants)",
+      "content_text": "IHG One Rewards Premier Business Credit Card: annual fee: $99 → $200 (new applicants)",
       "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/ihg-business.json",
       "date_published": "2026-10-01T00:00:00Z",
       "_open_points": {
@@ -736,8 +736,8 @@
     },
     {
       "id": "us/cards/chase/ihg-business#2026-10-earn-car-rentals",
-      "title": "IHG One Rewards Business Credit Card: earn rate on car-rentals: new, 5x (new applicants)",
-      "content_text": "IHG One Rewards Business Credit Card: earn rate on car-rentals: new, 5x (new applicants)",
+      "title": "IHG One Rewards Premier Business Credit Card: earn rate on car-rentals: new, 5x (new applicants)",
+      "content_text": "IHG One Rewards Premier Business Credit Card: earn rate on car-rentals: new, 5x (new applicants)",
       "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/ihg-business.json",
       "date_published": "2026-10-01T00:00:00Z",
       "_open_points": {
@@ -746,8 +746,18 @@
     },
     {
       "id": "us/cards/chase/ihg-business#2026-10-earn-flights",
-      "title": "IHG One Rewards Business Credit Card: earn rate on flights: new, 5x (new applicants)",
-      "content_text": "IHG One Rewards Business Credit Card: earn rate on flights: new, 5x (new applicants)",
+      "title": "IHG One Rewards Premier Business Credit Card: earn rate on flights: new, 5x (new applicants)",
+      "content_text": "IHG One Rewards Premier Business Credit Card: earn rate on flights: new, 5x (new applicants)",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/ihg-business.json",
+      "date_published": "2026-10-01T00:00:00Z",
+      "_open_points": {
+        "verified": true
+      }
+    },
+    {
+      "id": "us/cards/chase/ihg-business#2026-10-name",
+      "title": "IHG One Rewards Premier Business Credit Card: /name/en changed",
+      "content_text": "IHG One Rewards Premier Business Credit Card: /name/en changed",
       "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/ihg-business.json",
       "date_published": "2026-10-01T00:00:00Z",
       "_open_points": {
@@ -756,8 +766,8 @@
     },
     {
       "id": "us/cards/chase/ihg-business#2026-10-offers-public",
-      "title": "IHG One Rewards Business Credit Card: public welcome offer: 200,000 points after $9,000 in 6 months → 190,000 points after $5,000 in 3 months (new applicants)",
-      "content_text": "IHG One Rewards Business Credit Card: public welcome offer: 200,000 points after $9,000 in 6 months → 190,000 points after $5,000 in 3 months (new applicants)",
+      "title": "IHG One Rewards Premier Business Credit Card: public welcome offer: 200,000 points after $9,000 in 6 months → 190,000 points after $5,000 in 3 months (new applicants)",
+      "content_text": "IHG One Rewards Premier Business Credit Card: public welcome offer: 200,000 points after $9,000 in 6 months → 190,000 points after $5,000 in 3 months (new applicants)",
       "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/ihg-business.json",
       "date_published": "2026-10-01T00:00:00Z",
       "_open_points": {
@@ -766,8 +776,18 @@
     },
     {
       "id": "us/cards/chase/ihg-one-rewards#2026-10-earn-groceries",
-      "title": "IHG One Rewards Credit Card: earn rate on groceries: new, 3x (new applicants)",
-      "content_text": "IHG One Rewards Credit Card: earn rate on groceries: new, 3x (new applicants)",
+      "title": "IHG One Rewards Traveler Credit Card: earn rate on groceries: new, 3x (new applicants)",
+      "content_text": "IHG One Rewards Traveler Credit Card: earn rate on groceries: new, 3x (new applicants)",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/ihg-one-rewards.json",
+      "date_published": "2026-10-01T00:00:00Z",
+      "_open_points": {
+        "verified": true
+      }
+    },
+    {
+      "id": "us/cards/chase/ihg-one-rewards#2026-10-name",
+      "title": "IHG One Rewards Traveler Credit Card: /name/en changed",
+      "content_text": "IHG One Rewards Traveler Credit Card: /name/en changed",
       "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/ihg-one-rewards.json",
       "date_published": "2026-10-01T00:00:00Z",
       "_open_points": {
@@ -776,8 +796,8 @@
     },
     {
       "id": "us/cards/chase/ihg-one-rewards#2026-10-offers-public",
-      "title": "IHG One Rewards Credit Card: public welcome offer: 80,000 points after $2,000 in 3 months → 125,000 points after $2,000 in 3 months (new applicants)",
-      "content_text": "IHG One Rewards Credit Card: public welcome offer: 80,000 points after $2,000 in 3 months → 125,000 points after $2,000 in 3 months (new applicants)",
+      "title": "IHG One Rewards Traveler Credit Card: public welcome offer: 80,000 points after $2,000 in 3 months → 125,000 points after $2,000 in 3 months (new applicants)",
+      "content_text": "IHG One Rewards Traveler Credit Card: public welcome offer: 80,000 points after $2,000 in 3 months → 125,000 points after $2,000 in 3 months (new applicants)",
       "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/ihg-one-rewards.json",
       "date_published": "2026-10-01T00:00:00Z",
       "_open_points": {
@@ -966,8 +986,8 @@
     },
     {
       "id": "us/cards/chase/ihg-business#2026-08-earn-advertising",
-      "title": "IHG One Rewards Business Credit Card: earn rate on advertising: new, 5x (new applicants)",
-      "content_text": "IHG One Rewards Business Credit Card: earn rate on advertising: new, 5x (new applicants)",
+      "title": "IHG One Rewards Premier Business Credit Card: earn rate on advertising: new, 5x (new applicants)",
+      "content_text": "IHG One Rewards Premier Business Credit Card: earn rate on advertising: new, 5x (new applicants)",
       "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/ihg-business.json",
       "date_published": "2026-08-25T00:00:00Z",
       "_open_points": {
@@ -1978,26 +1998,6 @@
       "id": "us/cards/chase/southwest-plus#2025-07-earn-internet-cable-phone",
       "title": "Southwest Rapid Rewards® Plus Credit Card: earn rate on internet-cable-phone: removed (was 2x) (new applicants)",
       "content_text": "Southwest Rapid Rewards® Plus Credit Card: earn rate on internet-cable-phone: removed (was 2x) (new applicants)",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/southwest-plus.json",
-      "date_published": "2025-07-29T00:00:00Z",
-      "_open_points": {
-        "verified": true
-      }
-    },
-    {
-      "id": "us/cards/chase/southwest-plus#2025-07-earn-streaming",
-      "title": "Southwest Rapid Rewards® Plus Credit Card: earn rate on streaming: removed (was 2x) (new applicants)",
-      "content_text": "Southwest Rapid Rewards® Plus Credit Card: earn rate on streaming: removed (was 2x) (new applicants)",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/southwest-plus.json",
-      "date_published": "2025-07-29T00:00:00Z",
-      "_open_points": {
-        "verified": true
-      }
-    },
-    {
-      "id": "us/cards/chase/southwest-plus#2025-07-earn-transit",
-      "title": "Southwest Rapid Rewards® Plus Credit Card: earn rate on transit: removed (was 2x) (new applicants)",
-      "content_text": "Southwest Rapid Rewards® Plus Credit Card: earn rate on transit: removed (was 2x) (new applicants)",
       "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/southwest-plus.json",
       "date_published": "2025-07-29T00:00:00Z",
       "_open_points": {
