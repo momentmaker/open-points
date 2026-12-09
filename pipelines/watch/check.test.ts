@@ -88,10 +88,12 @@ const previously = async (d: ReturnType<typeof deps>, url: string, text: string)
 
 test("a PDF chart page is read through pdfText and its change opens the chart issue", async () => {
   const PDF_CHART: WatchTarget = { kind: "chart", id: "global/award-charts/air-china-phoenixmiles", file: "data/global/award-charts/air-china-phoenixmiles.json", name: "PhoenixMiles award chart", url: "https://www.airchina.com.cn/chart.pdf", render: false, program: null };
-  const noHtml = { get: async () => { throw new Error("a PDF must not go through the HTML fetcher"); } };
+  const pdfOnly = {
+    get: async () => { throw new Error("a PDF must not go through the HTML fetch"); },
+    getBytes: async () => ({ status: 200, bytes: minimalPdf("Business 75,000 miles one way.\n".repeat(15)) }),
+  };
   const noRender = { renderUrl: async (): Promise<string> => { throw new Error("a PDF must not be rendered"); } };
-  const pdf = async () => ({ status: 200, bytes: minimalPdf("Business 75,000 miles one way.\n".repeat(15)) });
-  const d = deps({ pages: new LivePageReader(noHtml, noRender, pdf), readMain: chartTimeline(PDF_CHART.id) });
+  const d = deps({ pages: new LivePageReader(pdfOnly, noRender, { allowed: async () => true }), readMain: chartTimeline(PDF_CHART.id) });
   await previously(d, PDF_CHART.url, "Business 70,000 miles one way.");
   assert.equal(await checkPage(PDF_CHART, d), "program-change");
   assert.equal(d.forge.issues[0].title, "Award chart page changed: global/award-charts/air-china-phoenixmiles (https://www.airchina.com.cn/chart.pdf)");

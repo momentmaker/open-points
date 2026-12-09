@@ -5,7 +5,7 @@ import type { CachedResponse, DiskCache } from "./cache.js";
 export type FetchLike = (
   url: string,
   init: { headers: Record<string, string> },
-) => Promise<{ status: number; text(): Promise<string> }>;
+) => Promise<{ status: number; text(): Promise<string>; arrayBuffer(): Promise<ArrayBuffer> }>;
 
 export interface Fetcher {
   get(url: string): Promise<CachedResponse>;
@@ -83,6 +83,23 @@ export class PoliteFetcher implements Fetcher {
   async get(url: string): Promise<CachedResponse> {
     const cached = this.opts.cache.get(url);
     if (cached) return cached;
+    const response = await this.request(url);
+    const entry: CachedResponse = {
+      url,
+      status: response.status,
+      fetchedAt: new Date(this.now()).toISOString(),
+      body: await response.text(),
+    };
+    if (DEFINITIVE_STATUSES.has(response.status)) this.opts.cache.set(entry);
+    return entry;
+  }
+
+  async getBytes(url: string): Promise<{ status: number; bytes: Uint8Array }> {
+    const response = await this.request(url);
+    return { status: response.status, bytes: new Uint8Array(await response.arrayBuffer()) };
+  }
+
+  private async request(url: string): Promise<Awaited<ReturnType<FetchLike>>> {
     const host = new URL(url).host;
     for (let attempt = 0; ; attempt += 1) {
       await this.waitForTurn(host);
@@ -99,14 +116,7 @@ export class PoliteFetcher implements Fetcher {
         await this.backOff(attempt);
         continue;
       }
-      const entry: CachedResponse = {
-        url,
-        status: response.status,
-        fetchedAt: new Date(this.now()).toISOString(),
-        body: await response.text(),
-      };
-      if (DEFINITIVE_STATUSES.has(response.status)) this.opts.cache.set(entry);
-      return entry;
+      return response;
     }
   }
 

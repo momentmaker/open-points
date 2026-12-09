@@ -1,4 +1,4 @@
-import { fetchBytes, isPdfUrl, pdfText, type BytesFetch } from "../charts/pdf.js";
+import { isPdfUrl, pdfText } from "../charts/pdf.js";
 import type { Fetcher } from "../fetch/http.js";
 import { htmlToText, looksBlank } from "../text/text.js";
 import { stripChrome } from "./normalize.js";
@@ -17,11 +17,19 @@ export function looksChallenged(text: string): boolean {
   return text.length < CHALLENGE_MAX_CHARS && CHALLENGE.test(text);
 }
 
+export interface PageFetcher extends Fetcher {
+  getBytes(url: string): Promise<{ status: number; bytes: Uint8Array }>;
+}
+
+export interface Robots {
+  allowed(url: string): Promise<boolean>;
+}
+
 export class LivePageReader implements LivePages {
   constructor(
-    private readonly fetcher: Fetcher,
+    private readonly fetcher: PageFetcher,
     private readonly renderer: { renderUrl(url: string): Promise<string> },
-    private readonly fetchPdf: BytesFetch = fetchBytes,
+    private readonly robots: Robots,
   ) {}
 
   async read(target: WatchTarget): Promise<LiveRead> {
@@ -46,9 +54,10 @@ export class LivePageReader implements LivePages {
   }
 
   private async readPdf(url: string): Promise<LiveRead> {
-    let response: Awaited<ReturnType<BytesFetch>>;
+    let response: Awaited<ReturnType<PageFetcher["getBytes"]>>;
     try {
-      response = await this.fetchPdf(url);
+      if (!(await this.robots.allowed(url))) return { ok: false, reason: "robots.txt disallows fetching this PDF" };
+      response = await this.fetcher.getBytes(url);
     } catch (error) {
       return { ok: false, reason: `fetch failed: ${(error as Error).message}` };
     }
