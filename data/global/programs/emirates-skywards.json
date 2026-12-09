@@ -12,13 +12,40 @@
         "quote": "Other airline partners offer a 2:1.5 conversion ratio:",
         "type": "primary",
         "url": "https://www.capitalone.com/learn-grow/money-management/venture-miles-transfer-partnerships/"
+      },
+      {
+        "accessed": "2026-12-08",
+        "archive_url": null,
+        "kind": "blog",
+        "quote": null,
+        "type": "secondary",
+        "url": "https://www.headforpoints.com/2025/01/20/use-emirates-skywards-miles-on-airline-partners/"
       }
     ],
     "state": {
       "bookable": {
         "default": "alliance",
         "exclude": null,
-        "include": null
+        "include": {
+          "ac": {
+            "note": null
+          },
+          "jl": {
+            "note": null
+          },
+          "ke": {
+            "note": null
+          },
+          "mh": {
+            "note": null
+          },
+          "qf": {
+            "note": null
+          },
+          "ua": {
+            "note": null
+          }
+        }
       },
       "links": {
         "official": null

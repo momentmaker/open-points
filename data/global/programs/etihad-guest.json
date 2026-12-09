@@ -12,13 +12,82 @@
         "quote": "Transfer rates vary between Capital One airline partners, but most offer a 1:1 conversion ratio:",
         "type": "primary",
         "url": "https://www.capitalone.com/learn-grow/money-management/venture-miles-transfer-partnerships/"
+      },
+      {
+        "accessed": "2026-12-08",
+        "archive_url": null,
+        "kind": "blog",
+        "quote": null,
+        "type": "secondary",
+        "url": "https://upgradedpoints.com/airline-loyalty-programs/etihad-guest-loyalty-program"
       }
     ],
     "state": {
       "bookable": {
         "default": "alliance",
         "exclude": null,
-        "include": null
+        "include": {
+          "aa": {
+            "note": null
+          },
+          "ac": {
+            "note": null
+          },
+          "af": {
+            "note": null
+          },
+          "at": {
+            "note": null
+          },
+          "b6": {
+            "note": null
+          },
+          "ga": {
+            "note": null
+          },
+          "gf": {
+            "note": null
+          },
+          "hu": {
+            "note": null
+          },
+          "kl": {
+            "note": null
+          },
+          "mh": {
+            "note": null
+          },
+          "mu": {
+            "note": null
+          },
+          "nh": {
+            "note": null
+          },
+          "nz": {
+            "note": null
+          },
+          "sk": {
+            "note": null
+          },
+          "sn": {
+            "note": null
+          },
+          "sv": {
+            "note": null
+          },
+          "tp": {
+            "note": null
+          },
+          "ul": {
+            "note": null
+          },
+          "ux": {
+            "note": null
+          },
+          "wy": {
+            "note": null
+          }
+        }
       },
       "links": {
         "official": null

@@ -12,13 +12,21 @@
         "quote": null,
         "type": "secondary",
         "url": "https://awardwallet.com/credit-cards/chase-ultimate-rewards/chase-transfer-partners/"
+      },
+      {
+        "accessed": "2026-12-08",
+        "archive_url": null,
+        "kind": "blog",
+        "quote": null,
+        "type": "secondary",
+        "url": "https://www.crazy4points.com/programs/southwest"
       }
     ],
     "state": {
       "bookable": {
         "default": "alliance",
         "exclude": null,
-        "include": null
+        "include": {}
       },
       "links": {
         "official": null

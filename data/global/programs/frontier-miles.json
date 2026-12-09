@@ -12,13 +12,21 @@
         "quote": "FRONTIER Miles 3:1",
         "type": "primary",
         "url": "https://www.marriott.com/loyalty/redeem/travel/points-to-miles.mi"
+      },
+      {
+        "accessed": "2026-12-08",
+        "archive_url": null,
+        "kind": "blog",
+        "quote": null,
+        "type": "secondary",
+        "url": "https://wallethub.com/answers/rp/frontier-partner-airlines-1000762-2140898413/"
       }
     ],
     "state": {
       "bookable": {
         "default": "alliance",
         "exclude": null,
-        "include": null
+        "include": {}
       },
       "links": {
         "official": null

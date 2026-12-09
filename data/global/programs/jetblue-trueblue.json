@@ -12,13 +12,47 @@
         "quote": "JetBlue offers a 5:3 conversion ratio.",
         "type": "primary",
         "url": "https://www.capitalone.com/learn-grow/money-management/venture-miles-transfer-partnerships/"
+      },
+      {
+        "accessed": "2026-12-08",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "TrueBlue members can redeem Trueblue points from the U.S. to Abu Dhabi, and beyond.",
+        "type": "primary",
+        "url": "https://www.jetblue.com/trueblue/partners"
+      },
+      {
+        "accessed": "2026-12-08",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "TrueBlue members can redeem TrueBlue points on all eligible flights operated by Qatar Airways.",
+        "type": "primary",
+        "url": "https://www.jetblue.com/trueblue/partners"
+      },
+      {
+        "accessed": "2026-12-08",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "TrueBlue members can redeem TrueBlue points on all qualifying China Airlines-operated flights.",
+        "type": "primary",
+        "url": "https://www.jetblue.com/trueblue/partners"
       }
     ],
     "state": {
       "bookable": {
         "default": "alliance",
         "exclude": null,
-        "include": null
+        "include": {
+          "ci": {
+            "note": null
+          },
+          "ey": {
+            "note": null
+          },
+          "qr": {
+            "note": null
+          }
+        }
       },
       "links": {
         "official": null
