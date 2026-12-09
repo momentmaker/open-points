@@ -41,29 +41,7 @@
             "rotating": false,
             "rounding": null
           }
-        }
-      ],
-      "effective": {
-        "not_after": "2026-09-02",
-        "not_before": "2026-08-11"
-      },
-      "key": "2026-09-earn-car-rentals-portal",
-      "note": "First shown in the Wayback snapshot of 20260902022026; the snapshot of 20260814062538 still showed the previous value.",
-      "sources": [
-        {
-          "accessed": "2026-12-09",
-          "archive_url": "https://web.archive.org/web/20260902022026/https://www.citi.com/credit-cards/citi-aadvantage-executive-world-legend-mastercard",
-          "kind": "official-page",
-          "quote": "Earn 12 AAdvantage ® miles for every $1 spent on eligible AAdvantage Hotels ® bookings and eligible AAdvantage Cars ® bookings",
-          "type": "primary",
-          "url": "https://www.citi.com/credit-cards/citi-aadvantage-executive-world-legend-mastercard"
-        }
-      ]
-    },
-    {
-      "announced": null,
-      "audience": "new",
-      "changes": [
+        },
         {
           "from": {
             "auto_top_category": false,
@@ -105,7 +83,7 @@
         "not_after": "2026-09-02",
         "not_before": "2026-08-11"
       },
-      "key": "2026-09-earn-hotels-portal",
+      "key": "2026-09-earn-hotels-cars-portal",
       "note": "First shown in the Wayback snapshot of 20260902022026; the snapshot of 20260814062538 still showed the previous value.",
       "sources": [
         {
@@ -115,6 +93,78 @@
           "quote": "Earn 12 AAdvantage ® miles for every $1 spent on eligible AAdvantage Hotels ® bookings and eligible AAdvantage Cars ® bookings",
           "type": "primary",
           "url": "https://www.citi.com/credit-cards/citi-aadvantage-executive-world-legend-mastercard"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "all",
+      "changes": [
+        {
+          "from": null,
+          "op": "set",
+          "path": "/annual_fee",
+          "to": {
+            "amount": 69500,
+            "currency": "USD",
+            "first_year_waived": false,
+            "tax_included": null,
+            "waiver_condition": null
+          }
+        },
+        {
+          "from": {
+            "en": "Citi / AAdvantage Executive World Elite Mastercard"
+          },
+          "op": "set",
+          "path": "/name",
+          "to": {
+            "en": "Citi / AAdvantage Executive World Legend Mastercard"
+          }
+        },
+        {
+          "from": {
+            "official": "https://www.citi.com/credit-cards/citi-aadvantage-executive-world-elite-mastercard",
+            "terms": null
+          },
+          "op": "set",
+          "path": "/links",
+          "to": {
+            "official": "https://www.citi.com/credit-cards/citi-aadvantage-executive-world-legend-mastercard",
+            "terms": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2026-09-02",
+        "not_before": "2026-08-11"
+      },
+      "key": "2026-09-world-legend-rename",
+      "note": "Same window as the earn change. The annual fee in the February 2026 World Elite state is unknown (the page renders it blank), so it starts null; $695 is stated legibly by creditcards.aa.com and cited by The Points Guy (page dated 2026-11-16). The exact start date of $695 is not verified.",
+      "sources": [
+        {
+          "accessed": "2026-12-09",
+          "archive_url": null,
+          "kind": "official-page",
+          "quote": "Citi® / AAdvantage® Executive World Legend Mastercard®",
+          "type": "primary",
+          "url": "https://www.citi.com/credit-cards/citi-aadvantage-executive-world-legend-mastercard"
+        },
+        {
+          "accessed": "2026-12-09",
+          "archive_url": null,
+          "kind": "official-page",
+          "quote": "The annual fee for this credit card is $695.",
+          "type": "primary",
+          "url": "https://creditcards.aa.com/credit-cards/citi-executive-card-american-airlines-direct/"
+        },
+        {
+          "accessed": "2026-12-09",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://thepointsguy.com/credit-cards/aadvantage-citi-best-welcome-offers/"
         }
       ]
     }
@@ -239,11 +289,11 @@
       "fx_fee_bps": 0,
       "issuer": "us/issuers/citi",
       "links": {
-        "official": "https://www.citi.com/credit-cards/citi-aadvantage-executive-world-legend-mastercard",
+        "official": "https://www.citi.com/credit-cards/citi-aadvantage-executive-world-elite-mastercard",
         "terms": null
       },
       "name": {
-        "en": "Citi / AAdvantage Executive World Legend Mastercard"
+        "en": "Citi / AAdvantage Executive World Elite Mastercard"
       },
       "network": "mastercard",
       "offers": null,
