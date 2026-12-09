@@ -133,3 +133,30 @@ test("an earn rate that moves to the travel portal is a change", () => {
 test("a channel flip doesn't hide a change in points", () => {
   assert.equal(sameIgnoringWording({ ...rate("hotels", 10), channel: "any" }, { ...rate("hotels", 12), channel: "direct" }), false);
 });
+
+const T6 = [...T, "20200401000000"];
+const series = (readings: Record<string, unknown>[]) => readings.map((values, i) => obs(T6[i], { "/earn/other": rate("other", 1), ...values }));
+
+test("an earn rate that goes missing and comes back unchanged was misread, not removed and re-added", () => {
+  const dining = rate("dining", 3);
+  const reworded = { ...dining, label: "3x points at restaurants" };
+  const readings = series([{ "/earn/dining": dining }, { "/earn/dining": dining }, {}, {}, { "/earn/dining": reworded }, { "/earn/dining": reworded }]);
+  assert.deepEqual(detectChanges(readings), []);
+});
+
+test("an earn rate that goes missing for good is still a removal", () => {
+  const dining = rate("dining", 3);
+  const readings = series([{ "/earn/dining": dining }, { "/earn/dining": dining }, {}, {}]);
+  assert.deepEqual(detectChanges(readings).map((c) => [c.path, c.op, c.before, c.after]), [["/earn/dining", "remove", 1, 2]]);
+});
+
+test("an earn rate that comes back paying something else is a removal and an add", () => {
+  const readings = series([{ "/earn/dining": rate("dining", 3) }, { "/earn/dining": rate("dining", 3) }, {}, {}, { "/earn/dining": rate("dining", 4) }, { "/earn/dining": rate("dining", 4) }]);
+  assert.deepEqual(
+    detectChanges(readings).map((c) => [c.path, c.op, c.before, c.after]),
+    [
+      ["/earn/dining", "remove", 1, 2],
+      ["/earn/dining", "add", 3, 4],
+    ],
+  );
+});

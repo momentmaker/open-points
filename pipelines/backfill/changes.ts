@@ -80,6 +80,12 @@ function toChange(path: string, old: Reading, next: Reading): DetectedChange {
   return { ...base, op: "set", from: old.value, to: next.value };
 }
 
+function comesBack(series: Reading[], absentAt: number, value: unknown): boolean {
+  if (series[absentAt].value !== ABSENT) return false;
+  const reappears = series.slice(absentAt + 1).find((r) => r.value !== ABSENT);
+  return reappears !== undefined && same(reappears.value, value);
+}
+
 export function detectChanges(observations: Observation[]): DetectedChange[] {
   const paths = [...new Set(observations.flatMap((o) => [...o.values.keys()]))].sort();
   const changes: DetectedChange[] = [];
@@ -94,7 +100,7 @@ export function detectChanges(observations: Observation[]): DetectedChange[] {
         continue;
       }
       const lasting = i === series.length - 1 || same(series[i + 1].value, next.value);
-      if (!lasting) continue;
+      if (!lasting || comesBack(series, i, current.value)) continue;
       changes.push(toChange(path, current, next));
       current = next;
     }
