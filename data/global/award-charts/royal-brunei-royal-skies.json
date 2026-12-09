@@ -6,15 +6,23 @@
     "effective": "2026-12-07",
     "sources": [
       {
-        "accessed": "2026-12-07",
+        "accessed": "2026-12-08",
         "archive_url": null,
         "kind": "official-page",
-        "quote": "Reward flights starts from 8,000 Royal Skies miles plus taxes and other charges.",
+        "quote": "Show me where I can fly to?",
+        "type": "primary",
+        "url": "https://www.flyroyalbrunei.com/brunei/en/royal-skies/mileage-calculator/show-me-where-i-can-fly-to/"
+      },
+      {
+        "accessed": "2026-12-08",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "As a Royal Skies member, you can redeem your Royal Skies Miles for a one way or return ticket to any of Royal Brunei’s wonderful destinations.",
         "type": "primary",
         "url": "https://www.flyroyalbrunei.com/brunei/en/royal-skies/using-miles/flight-reward/"
       },
       {
-        "accessed": "2026-12-07",
+        "accessed": "2026-12-08",
         "archive_url": null,
         "kind": "blog",
         "quote": null,
@@ -23,7 +31,7 @@
       }
     ],
     "state": {
-      "distance_basis": null,
+      "distance_basis": "trip",
       "dynamic": null,
       "dynamic_carriers": [],
       "notes": {
@@ -32,18 +40,3519 @@
         "stopovers": "One or two stopovers are allowed on multi-sector awards, and a stopover means at least 24 hours in the city (per blog)."
       },
       "one_way": "allowed",
-      "pricing": "unknown",
+      "pricing": "chart",
       "program": "global/programs/royal-brunei-royal-skies",
       "seasons": null,
       "surcharges": {
         "by_carrier": {},
         "default": null
       },
-      "tables": null,
+      "tables": [
+        {
+          "carriers": "own",
+          "rows": [
+            {
+              "distance": null,
+              "from": "kota-kinabalu",
+              "prices": {
+                "business": 32500,
+                "economy": 14300,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "bangkok"
+            },
+            {
+              "distance": null,
+              "from": "kota-kinabalu",
+              "prices": {
+                "business": 13000,
+                "economy": null,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "bandar-seri-begawan"
+            },
+            {
+              "distance": null,
+              "from": "kota-kinabalu",
+              "prices": {
+                "business": 26000,
+                "economy": 10400,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "jakarta"
+            },
+            {
+              "distance": null,
+              "from": "kota-kinabalu",
+              "prices": {
+                "business": 58500,
+                "economy": 32500,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "dubai"
+            },
+            {
+              "distance": null,
+              "from": "kota-kinabalu",
+              "prices": {
+                "business": 39000,
+                "economy": 19500,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "hong-kong"
+            },
+            {
+              "distance": null,
+              "from": "kota-kinabalu",
+              "prices": {
+                "business": 45500,
+                "economy": 19500,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "seoul"
+            },
+            {
+              "distance": null,
+              "from": "kota-kinabalu",
+              "prices": {
+                "business": 32500,
+                "economy": 9100,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "kuala-lumpur"
+            },
+            {
+              "distance": null,
+              "from": "kota-kinabalu",
+              "prices": {
+                "business": 113800,
+                "economy": 50700,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "london"
+            },
+            {
+              "distance": null,
+              "from": "kota-kinabalu",
+              "prices": {
+                "business": 78000,
+                "economy": 32500,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": false,
+              "to": "melbourne"
+            },
+            {
+              "distance": null,
+              "from": "kota-kinabalu",
+              "prices": {
+                "business": 26000,
+                "economy": 11100,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "manila"
+            },
+            {
+              "distance": null,
+              "from": "kota-kinabalu",
+              "prices": {
+                "business": 45500,
+                "economy": 19500,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "tokyo-narita"
+            },
+            {
+              "distance": null,
+              "from": "kota-kinabalu",
+              "prices": {
+                "business": 45500,
+                "economy": 19500,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "beijing"
+            },
+            {
+              "distance": null,
+              "from": "kota-kinabalu",
+              "prices": {
+                "business": 26000,
+                "economy": 9100,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "ho-chi-minh-city"
+            },
+            {
+              "distance": null,
+              "from": "kota-kinabalu",
+              "prices": {
+                "business": 45500,
+                "economy": 11700,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "singapore"
+            },
+            {
+              "distance": null,
+              "from": "kota-kinabalu",
+              "prices": {
+                "business": 26000,
+                "economy": 13000,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "surabaya"
+            },
+            {
+              "distance": null,
+              "from": "kota-kinabalu",
+              "prices": {
+                "business": 39000,
+                "economy": 19500,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "taipei"
+            },
+            {
+              "distance": null,
+              "from": "bangkok",
+              "prices": {
+                "business": 32500,
+                "economy": 14300,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "bandar-seri-begawan"
+            },
+            {
+              "distance": null,
+              "from": "bangkok",
+              "prices": {
+                "business": 33800,
+                "economy": 18200,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "jakarta"
+            },
+            {
+              "distance": null,
+              "from": "bangkok",
+              "prices": {
+                "business": 58500,
+                "economy": 32500,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "dubai"
+            },
+            {
+              "distance": null,
+              "from": "bangkok",
+              "prices": {
+                "business": 39000,
+                "economy": 19500,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "hong-kong"
+            },
+            {
+              "distance": null,
+              "from": "bangkok",
+              "prices": {
+                "business": 45500,
+                "economy": 20800,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "seoul"
+            },
+            {
+              "distance": null,
+              "from": "bangkok",
+              "prices": {
+                "business": 32500,
+                "economy": 14300,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "kuching"
+            },
+            {
+              "distance": null,
+              "from": "bangkok",
+              "prices": {
+                "business": 113800,
+                "economy": 50700,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "london"
+            },
+            {
+              "distance": null,
+              "from": "bangkok",
+              "prices": {
+                "business": 78000,
+                "economy": 39000,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "melbourne"
+            },
+            {
+              "distance": null,
+              "from": "bangkok",
+              "prices": {
+                "business": 32500,
+                "economy": 16900,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "manila"
+            },
+            {
+              "distance": null,
+              "from": "bangkok",
+              "prices": {
+                "business": 45500,
+                "economy": 20800,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "tokyo-narita"
+            },
+            {
+              "distance": null,
+              "from": "bangkok",
+              "prices": {
+                "business": 45500,
+                "economy": 20800,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": false,
+              "to": "beijing"
+            },
+            {
+              "distance": null,
+              "from": "bangkok",
+              "prices": {
+                "business": 29300,
+                "economy": 18200,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "surabaya"
+            },
+            {
+              "distance": null,
+              "from": "bangkok",
+              "prices": {
+                "business": 39000,
+                "economy": 19500,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "taipei"
+            },
+            {
+              "distance": null,
+              "from": "balikpapan",
+              "prices": {
+                "business": 14300,
+                "economy": null,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "bandar-seri-begawan"
+            },
+            {
+              "distance": null,
+              "from": "bandar-seri-begawan",
+              "prices": {
+                "business": 26000,
+                "economy": 10400,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "jakarta"
+            },
+            {
+              "distance": null,
+              "from": "bandar-seri-begawan",
+              "prices": {
+                "business": 58500,
+                "economy": 32500,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "dubai"
+            },
+            {
+              "distance": null,
+              "from": "bandar-seri-begawan",
+              "prices": {
+                "business": 39000,
+                "economy": 19500,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "hong-kong"
+            },
+            {
+              "distance": null,
+              "from": "bandar-seri-begawan",
+              "prices": {
+                "business": 45500,
+                "economy": 19500,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "seoul"
+            },
+            {
+              "distance": null,
+              "from": "bandar-seri-begawan",
+              "prices": {
+                "business": 84500,
+                "economy": 39000,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "jeddah"
+            },
+            {
+              "distance": null,
+              "from": "bandar-seri-begawan",
+              "prices": {
+                "business": 14300,
+                "economy": null,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "kuching"
+            },
+            {
+              "distance": null,
+              "from": "bandar-seri-begawan",
+              "prices": {
+                "business": 32500,
+                "economy": 9100,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "kuala-lumpur"
+            },
+            {
+              "distance": null,
+              "from": "bandar-seri-begawan",
+              "prices": {
+                "business": 113800,
+                "economy": 50700,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "london"
+            },
+            {
+              "distance": null,
+              "from": "bandar-seri-begawan",
+              "prices": {
+                "business": 45500,
+                "economy": 19500,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "chennai"
+            },
+            {
+              "distance": null,
+              "from": "bandar-seri-begawan",
+              "prices": {
+                "business": 78000,
+                "economy": 32500,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "melbourne"
+            },
+            {
+              "distance": null,
+              "from": "bandar-seri-begawan",
+              "prices": {
+                "business": 26000,
+                "economy": 11100,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "manila"
+            },
+            {
+              "distance": null,
+              "from": "bandar-seri-begawan",
+              "prices": {
+                "business": 45500,
+                "economy": 19500,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "tokyo-narita"
+            },
+            {
+              "distance": null,
+              "from": "bandar-seri-begawan",
+              "prices": {
+                "business": 45500,
+                "economy": 19500,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "beijing"
+            },
+            {
+              "distance": null,
+              "from": "bandar-seri-begawan",
+              "prices": {
+                "business": 26000,
+                "economy": 9100,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "ho-chi-minh-city"
+            },
+            {
+              "distance": null,
+              "from": "bandar-seri-begawan",
+              "prices": {
+                "business": 45500,
+                "economy": 11700,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "singapore"
+            },
+            {
+              "distance": null,
+              "from": "bandar-seri-begawan",
+              "prices": {
+                "business": 26000,
+                "economy": 13000,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "surabaya"
+            },
+            {
+              "distance": null,
+              "from": "bandar-seri-begawan",
+              "prices": {
+                "business": 39000,
+                "economy": 19500,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "taipei"
+            },
+            {
+              "distance": null,
+              "from": "jakarta",
+              "prices": {
+                "business": 68300,
+                "economy": 32500,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "dubai"
+            },
+            {
+              "distance": null,
+              "from": "jakarta",
+              "prices": {
+                "business": 39000,
+                "economy": 19500,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "hong-kong"
+            },
+            {
+              "distance": null,
+              "from": "jakarta",
+              "prices": {
+                "business": 42300,
+                "economy": 19500,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "seoul"
+            },
+            {
+              "distance": null,
+              "from": "jakarta",
+              "prices": {
+                "business": 26000,
+                "economy": 10400,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "kuching"
+            },
+            {
+              "distance": null,
+              "from": "jakarta",
+              "prices": {
+                "business": 113800,
+                "economy": 50700,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "london"
+            },
+            {
+              "distance": null,
+              "from": "jakarta",
+              "prices": {
+                "business": 78000,
+                "economy": 39000,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "melbourne"
+            },
+            {
+              "distance": null,
+              "from": "jakarta",
+              "prices": {
+                "business": 32500,
+                "economy": 15600,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "manila"
+            },
+            {
+              "distance": null,
+              "from": "jakarta",
+              "prices": {
+                "business": 42300,
+                "economy": 19500,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "tokyo-narita"
+            },
+            {
+              "distance": null,
+              "from": "jakarta",
+              "prices": {
+                "business": 42300,
+                "economy": 19500,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "beijing"
+            },
+            {
+              "distance": null,
+              "from": "jakarta",
+              "prices": {
+                "business": 32500,
+                "economy": 16900,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "ho-chi-minh-city"
+            },
+            {
+              "distance": null,
+              "from": "jakarta",
+              "prices": {
+                "business": 39000,
+                "economy": 19500,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "taipei"
+            },
+            {
+              "distance": null,
+              "from": "dubai",
+              "prices": {
+                "business": 68300,
+                "economy": 32500,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "hong-kong"
+            },
+            {
+              "distance": null,
+              "from": "dubai",
+              "prices": {
+                "business": 74800,
+                "economy": 39000,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "seoul"
+            },
+            {
+              "distance": null,
+              "from": "dubai",
+              "prices": {
+                "business": 58500,
+                "economy": 32500,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "kuching"
+            },
+            {
+              "distance": null,
+              "from": "dubai",
+              "prices": {
+                "business": 68300,
+                "economy": 32500,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "kuala-lumpur"
+            },
+            {
+              "distance": null,
+              "from": "dubai",
+              "prices": {
+                "business": 58500,
+                "economy": 29250,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "london"
+            },
+            {
+              "distance": null,
+              "from": "dubai",
+              "prices": {
+                "business": 104000,
+                "economy": 45500,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "melbourne"
+            },
+            {
+              "distance": null,
+              "from": "dubai",
+              "prices": {
+                "business": 68300,
+                "economy": 32500,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "manila"
+            },
+            {
+              "distance": null,
+              "from": "dubai",
+              "prices": {
+                "business": 74800,
+                "economy": 39000,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "tokyo-narita"
+            },
+            {
+              "distance": null,
+              "from": "dubai",
+              "prices": {
+                "business": 74800,
+                "economy": 39000,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "beijing"
+            },
+            {
+              "distance": null,
+              "from": "dubai",
+              "prices": {
+                "business": 68300,
+                "economy": 32500,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "ho-chi-minh-city"
+            },
+            {
+              "distance": null,
+              "from": "dubai",
+              "prices": {
+                "business": 68300,
+                "economy": 32500,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "singapore"
+            },
+            {
+              "distance": null,
+              "from": "dubai",
+              "prices": {
+                "business": 68300,
+                "economy": 32500,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "surabaya"
+            },
+            {
+              "distance": null,
+              "from": "dubai",
+              "prices": {
+                "business": 68300,
+                "economy": 32500,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "taipei"
+            },
+            {
+              "distance": null,
+              "from": "hong-kong",
+              "prices": {
+                "business": 39000,
+                "economy": 19500,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "kuching"
+            },
+            {
+              "distance": null,
+              "from": "hong-kong",
+              "prices": {
+                "business": 39000,
+                "economy": 19500,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "kuala-lumpur"
+            },
+            {
+              "distance": null,
+              "from": "hong-kong",
+              "prices": {
+                "business": 113800,
+                "economy": 50700,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "london"
+            },
+            {
+              "distance": null,
+              "from": "hong-kong",
+              "prices": {
+                "business": 78000,
+                "economy": 39000,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "melbourne"
+            },
+            {
+              "distance": null,
+              "from": "hong-kong",
+              "prices": {
+                "business": 58500,
+                "economy": 19500,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": false,
+              "to": "singapore"
+            },
+            {
+              "distance": null,
+              "from": "hong-kong",
+              "prices": {
+                "business": 42300,
+                "economy": 19500,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": false,
+              "to": "surabaya"
+            },
+            {
+              "distance": null,
+              "from": "seoul",
+              "prices": {
+                "business": 45500,
+                "economy": 19500,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "kuching"
+            },
+            {
+              "distance": null,
+              "from": "seoul",
+              "prices": {
+                "business": 42300,
+                "economy": 19500,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "kuala-lumpur"
+            },
+            {
+              "distance": null,
+              "from": "seoul",
+              "prices": {
+                "business": 117000,
+                "economy": 52000,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "london"
+            },
+            {
+              "distance": null,
+              "from": "seoul",
+              "prices": {
+                "business": 84500,
+                "economy": 45500,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "melbourne"
+            },
+            {
+              "distance": null,
+              "from": "seoul",
+              "prices": {
+                "business": 32500,
+                "economy": 19500,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "manila"
+            },
+            {
+              "distance": null,
+              "from": "seoul",
+              "prices": {
+                "business": 33800,
+                "economy": 19500,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "ho-chi-minh-city"
+            },
+            {
+              "distance": null,
+              "from": "seoul",
+              "prices": {
+                "business": 42300,
+                "economy": 20800,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "singapore"
+            },
+            {
+              "distance": null,
+              "from": "seoul",
+              "prices": {
+                "business": 42300,
+                "economy": 19500,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "surabaya"
+            },
+            {
+              "distance": null,
+              "from": "kuching",
+              "prices": {
+                "business": 32500,
+                "economy": 9100,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "kuala-lumpur"
+            },
+            {
+              "distance": null,
+              "from": "kuching",
+              "prices": {
+                "business": 113800,
+                "economy": 50700,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "london"
+            },
+            {
+              "distance": null,
+              "from": "kuching",
+              "prices": {
+                "business": 78000,
+                "economy": 32500,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "melbourne"
+            },
+            {
+              "distance": null,
+              "from": "kuching",
+              "prices": {
+                "business": 26000,
+                "economy": 11100,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "manila"
+            },
+            {
+              "distance": null,
+              "from": "kuching",
+              "prices": {
+                "business": 45500,
+                "economy": 19500,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "tokyo-narita"
+            },
+            {
+              "distance": null,
+              "from": "kuching",
+              "prices": {
+                "business": 45500,
+                "economy": 19500,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "beijing"
+            },
+            {
+              "distance": null,
+              "from": "kuching",
+              "prices": {
+                "business": 26000,
+                "economy": 9100,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "ho-chi-minh-city"
+            },
+            {
+              "distance": null,
+              "from": "kuching",
+              "prices": {
+                "business": 45500,
+                "economy": 11700,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "singapore"
+            },
+            {
+              "distance": null,
+              "from": "kuching",
+              "prices": {
+                "business": 26000,
+                "economy": 13000,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "surabaya"
+            },
+            {
+              "distance": null,
+              "from": "kuching",
+              "prices": {
+                "business": 39000,
+                "economy": 19500,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "taipei"
+            },
+            {
+              "distance": null,
+              "from": "kuala-lumpur",
+              "prices": {
+                "business": 113800,
+                "economy": 50700,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "london"
+            },
+            {
+              "distance": null,
+              "from": "kuala-lumpur",
+              "prices": {
+                "business": 78000,
+                "economy": 39000,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "melbourne"
+            },
+            {
+              "distance": null,
+              "from": "kuala-lumpur",
+              "prices": {
+                "business": 32500,
+                "economy": 15600,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "manila"
+            },
+            {
+              "distance": null,
+              "from": "kuala-lumpur",
+              "prices": {
+                "business": 42300,
+                "economy": 19500,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "tokyo-narita"
+            },
+            {
+              "distance": null,
+              "from": "kuala-lumpur",
+              "prices": {
+                "business": 42300,
+                "economy": 19500,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "beijing"
+            },
+            {
+              "distance": null,
+              "from": "kuala-lumpur",
+              "prices": {
+                "business": 27300,
+                "economy": 15600,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "surabaya"
+            },
+            {
+              "distance": null,
+              "from": "kuala-lumpur",
+              "prices": {
+                "business": 39000,
+                "economy": 19500,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "taipei"
+            },
+            {
+              "distance": null,
+              "from": "london",
+              "prices": {
+                "business": 156000,
+                "economy": 71500,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "melbourne"
+            },
+            {
+              "distance": null,
+              "from": "london",
+              "prices": {
+                "business": 113800,
+                "economy": 50700,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "manila"
+            },
+            {
+              "distance": null,
+              "from": "london",
+              "prices": {
+                "business": 117000,
+                "economy": 52000,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "tokyo-narita"
+            },
+            {
+              "distance": null,
+              "from": "london",
+              "prices": {
+                "business": 117000,
+                "economy": 52000,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "beijing"
+            },
+            {
+              "distance": null,
+              "from": "london",
+              "prices": {
+                "business": 113800,
+                "economy": 50700,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "ho-chi-minh-city"
+            },
+            {
+              "distance": null,
+              "from": "london",
+              "prices": {
+                "business": 113800,
+                "economy": 50700,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "singapore"
+            },
+            {
+              "distance": null,
+              "from": "london",
+              "prices": {
+                "business": 113800,
+                "economy": 50700,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "surabaya"
+            },
+            {
+              "distance": null,
+              "from": "london",
+              "prices": {
+                "business": 113800,
+                "economy": 50700,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "taipei"
+            },
+            {
+              "distance": null,
+              "from": "melbourne",
+              "prices": {
+                "business": 78000,
+                "economy": 32500,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": false,
+              "to": "kota-kinabalu"
+            },
+            {
+              "distance": null,
+              "from": "melbourne",
+              "prices": {
+                "business": 78000,
+                "economy": 39000,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "manila"
+            },
+            {
+              "distance": null,
+              "from": "melbourne",
+              "prices": {
+                "business": 84500,
+                "economy": 45500,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "tokyo-narita"
+            },
+            {
+              "distance": null,
+              "from": "melbourne",
+              "prices": {
+                "business": 84500,
+                "economy": 45500,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "beijing"
+            },
+            {
+              "distance": null,
+              "from": "melbourne",
+              "prices": {
+                "business": 71500,
+                "economy": 39000,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "ho-chi-minh-city"
+            },
+            {
+              "distance": null,
+              "from": "melbourne",
+              "prices": {
+                "business": 78000,
+                "economy": 39000,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "singapore"
+            },
+            {
+              "distance": null,
+              "from": "melbourne",
+              "prices": {
+                "business": 78000,
+                "economy": 39000,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "surabaya"
+            },
+            {
+              "distance": null,
+              "from": "melbourne",
+              "prices": {
+                "business": 78000,
+                "economy": 39000,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "taipei"
+            },
+            {
+              "distance": null,
+              "from": "manila",
+              "prices": {
+                "business": 32500,
+                "economy": 19500,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "tokyo-narita"
+            },
+            {
+              "distance": null,
+              "from": "manila",
+              "prices": {
+                "business": 32500,
+                "economy": 19500,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "beijing"
+            },
+            {
+              "distance": null,
+              "from": "manila",
+              "prices": {
+                "business": 32500,
+                "economy": 13000,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "ho-chi-minh-city"
+            },
+            {
+              "distance": null,
+              "from": "manila",
+              "prices": {
+                "business": 33800,
+                "economy": 15600,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": false,
+              "to": "singapore"
+            },
+            {
+              "distance": null,
+              "from": "manila",
+              "prices": {
+                "business": 29300,
+                "economy": 15600,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "surabaya"
+            },
+            {
+              "distance": null,
+              "from": "tokyo-narita",
+              "prices": {
+                "business": 33800,
+                "economy": 19500,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "ho-chi-minh-city"
+            },
+            {
+              "distance": null,
+              "from": "tokyo-narita",
+              "prices": {
+                "business": 42300,
+                "economy": 20800,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "singapore"
+            },
+            {
+              "distance": null,
+              "from": "tokyo-narita",
+              "prices": {
+                "business": 42300,
+                "economy": 19500,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "surabaya"
+            },
+            {
+              "distance": null,
+              "from": "beijing",
+              "prices": {
+                "business": 42300,
+                "economy": 20800,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": false,
+              "to": "bangkok"
+            },
+            {
+              "distance": null,
+              "from": "beijing",
+              "prices": {
+                "business": 33800,
+                "economy": 19500,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "ho-chi-minh-city"
+            },
+            {
+              "distance": null,
+              "from": "beijing",
+              "prices": {
+                "business": 42300,
+                "economy": 20800,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "singapore"
+            },
+            {
+              "distance": null,
+              "from": "beijing",
+              "prices": {
+                "business": 42300,
+                "economy": 19500,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "surabaya"
+            },
+            {
+              "distance": null,
+              "from": "ho-chi-minh-city",
+              "prices": {
+                "business": 29300,
+                "economy": 16900,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "surabaya"
+            },
+            {
+              "distance": null,
+              "from": "singapore",
+              "prices": {
+                "business": 39000,
+                "economy": 19500,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": false,
+              "to": "hong-kong"
+            },
+            {
+              "distance": null,
+              "from": "singapore",
+              "prices": {
+                "business": 32500,
+                "economy": 15600,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": false,
+              "to": "manila"
+            },
+            {
+              "distance": null,
+              "from": "singapore",
+              "prices": {
+                "business": 29300,
+                "economy": 15600,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "surabaya"
+            },
+            {
+              "distance": null,
+              "from": "singapore",
+              "prices": {
+                "business": 58500,
+                "economy": 19500,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "taipei"
+            },
+            {
+              "distance": null,
+              "from": "surabaya",
+              "prices": {
+                "business": 39000,
+                "economy": 19500,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": false,
+              "to": "hong-kong"
+            },
+            {
+              "distance": null,
+              "from": "surabaya",
+              "prices": {
+                "business": 42300,
+                "economy": 19500,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "taipei"
+            }
+          ],
+          "season": null,
+          "tier": {
+            "name": "Award Saver",
+            "rank": 1
+          },
+          "trip": "one-way"
+        },
+        {
+          "carriers": "own",
+          "rows": [
+            {
+              "distance": null,
+              "from": "kota-kinabalu",
+              "prices": {
+                "business": 58500,
+                "economy": 22800,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "bangkok"
+            },
+            {
+              "distance": null,
+              "from": "kota-kinabalu",
+              "prices": {
+                "business": 19500,
+                "economy": 8500,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "bandar-seri-begawan"
+            },
+            {
+              "distance": null,
+              "from": "kota-kinabalu",
+              "prices": {
+                "business": 48800,
+                "economy": 22100,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "jakarta"
+            },
+            {
+              "distance": null,
+              "from": "kota-kinabalu",
+              "prices": {
+                "business": 117000,
+                "economy": 55300,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "dubai"
+            },
+            {
+              "distance": null,
+              "from": "kota-kinabalu",
+              "prices": {
+                "business": 78000,
+                "economy": 29900,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "hong-kong"
+            },
+            {
+              "distance": null,
+              "from": "kota-kinabalu",
+              "prices": {
+                "business": 68300,
+                "economy": 29300,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "seoul"
+            },
+            {
+              "distance": null,
+              "from": "kota-kinabalu",
+              "prices": {
+                "business": 65000,
+                "economy": 14300,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "kuala-lumpur"
+            },
+            {
+              "distance": null,
+              "from": "kota-kinabalu",
+              "prices": {
+                "business": 162500,
+                "economy": 81300,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "london"
+            },
+            {
+              "distance": null,
+              "from": "kota-kinabalu",
+              "prices": {
+                "business": 123500,
+                "economy": 52000,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": false,
+              "to": "melbourne"
+            },
+            {
+              "distance": null,
+              "from": "kota-kinabalu",
+              "prices": {
+                "business": 52000,
+                "economy": 16900,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "manila"
+            },
+            {
+              "distance": null,
+              "from": "kota-kinabalu",
+              "prices": {
+                "business": 68300,
+                "economy": 29300,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "tokyo-narita"
+            },
+            {
+              "distance": null,
+              "from": "kota-kinabalu",
+              "prices": {
+                "business": 68300,
+                "economy": 29300,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "beijing"
+            },
+            {
+              "distance": null,
+              "from": "kota-kinabalu",
+              "prices": {
+                "business": 52000,
+                "economy": 14300,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "ho-chi-minh-city"
+            },
+            {
+              "distance": null,
+              "from": "kota-kinabalu",
+              "prices": {
+                "business": 65000,
+                "economy": 20800,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "singapore"
+            },
+            {
+              "distance": null,
+              "from": "kota-kinabalu",
+              "prices": {
+                "business": 48800,
+                "economy": 23400,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "surabaya"
+            },
+            {
+              "distance": null,
+              "from": "kota-kinabalu",
+              "prices": {
+                "business": 78000,
+                "economy": 29900,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "taipei"
+            },
+            {
+              "distance": null,
+              "from": "bangkok",
+              "prices": {
+                "business": 58500,
+                "economy": 22800,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "bandar-seri-begawan"
+            },
+            {
+              "distance": null,
+              "from": "bangkok",
+              "prices": {
+                "business": 52000,
+                "economy": 27300,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "jakarta"
+            },
+            {
+              "distance": null,
+              "from": "bangkok",
+              "prices": {
+                "business": 117000,
+                "economy": 52000,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "dubai"
+            },
+            {
+              "distance": null,
+              "from": "bangkok",
+              "prices": {
+                "business": 78000,
+                "economy": 29900,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "hong-kong"
+            },
+            {
+              "distance": null,
+              "from": "bangkok",
+              "prices": {
+                "business": 68300,
+                "economy": 31200,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "seoul"
+            },
+            {
+              "distance": null,
+              "from": "bangkok",
+              "prices": {
+                "business": 58500,
+                "economy": 22800,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "kuching"
+            },
+            {
+              "distance": null,
+              "from": "bangkok",
+              "prices": {
+                "business": 162500,
+                "economy": 81300,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "london"
+            },
+            {
+              "distance": null,
+              "from": "bangkok",
+              "prices": {
+                "business": 123500,
+                "economy": 58500,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "melbourne"
+            },
+            {
+              "distance": null,
+              "from": "bangkok",
+              "prices": {
+                "business": 52000,
+                "economy": 25400,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "manila"
+            },
+            {
+              "distance": null,
+              "from": "bangkok",
+              "prices": {
+                "business": 68300,
+                "economy": 31200,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "tokyo-narita"
+            },
+            {
+              "distance": null,
+              "from": "bangkok",
+              "prices": {
+                "business": 68300,
+                "economy": 31200,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": false,
+              "to": "beijing"
+            },
+            {
+              "distance": null,
+              "from": "bangkok",
+              "prices": {
+                "business": 48800,
+                "economy": 27300,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "surabaya"
+            },
+            {
+              "distance": null,
+              "from": "bangkok",
+              "prices": {
+                "business": 78000,
+                "economy": 29900,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "taipei"
+            },
+            {
+              "distance": null,
+              "from": "balikpapan",
+              "prices": {
+                "business": 20800,
+                "economy": 9800,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "bandar-seri-begawan"
+            },
+            {
+              "distance": null,
+              "from": "bandar-seri-begawan",
+              "prices": {
+                "business": 48800,
+                "economy": 22100,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "jakarta"
+            },
+            {
+              "distance": null,
+              "from": "bandar-seri-begawan",
+              "prices": {
+                "business": 117000,
+                "economy": 55300,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "dubai"
+            },
+            {
+              "distance": null,
+              "from": "bandar-seri-begawan",
+              "prices": {
+                "business": 78000,
+                "economy": 29900,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "hong-kong"
+            },
+            {
+              "distance": null,
+              "from": "bandar-seri-begawan",
+              "prices": {
+                "business": 68300,
+                "economy": 29300,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "seoul"
+            },
+            {
+              "distance": null,
+              "from": "bandar-seri-begawan",
+              "prices": {
+                "business": 130000,
+                "economy": 65000,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "jeddah"
+            },
+            {
+              "distance": null,
+              "from": "bandar-seri-begawan",
+              "prices": {
+                "business": 20800,
+                "economy": 9800,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "kuching"
+            },
+            {
+              "distance": null,
+              "from": "bandar-seri-begawan",
+              "prices": {
+                "business": 65000,
+                "economy": 14300,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "kuala-lumpur"
+            },
+            {
+              "distance": null,
+              "from": "bandar-seri-begawan",
+              "prices": {
+                "business": 162500,
+                "economy": 81300,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "london"
+            },
+            {
+              "distance": null,
+              "from": "bandar-seri-begawan",
+              "prices": {
+                "business": 68300,
+                "economy": 29300,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "chennai"
+            },
+            {
+              "distance": null,
+              "from": "bandar-seri-begawan",
+              "prices": {
+                "business": 123500,
+                "economy": 55300,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "melbourne"
+            },
+            {
+              "distance": null,
+              "from": "bandar-seri-begawan",
+              "prices": {
+                "business": 52000,
+                "economy": 16900,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "manila"
+            },
+            {
+              "distance": null,
+              "from": "bandar-seri-begawan",
+              "prices": {
+                "business": 68300,
+                "economy": 29300,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "tokyo-narita"
+            },
+            {
+              "distance": null,
+              "from": "bandar-seri-begawan",
+              "prices": {
+                "business": 68300,
+                "economy": 29300,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "beijing"
+            },
+            {
+              "distance": null,
+              "from": "bandar-seri-begawan",
+              "prices": {
+                "business": 52000,
+                "economy": 14300,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "ho-chi-minh-city"
+            },
+            {
+              "distance": null,
+              "from": "bandar-seri-begawan",
+              "prices": {
+                "business": 65000,
+                "economy": 20800,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "singapore"
+            },
+            {
+              "distance": null,
+              "from": "bandar-seri-begawan",
+              "prices": {
+                "business": 48800,
+                "economy": 23400,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "surabaya"
+            },
+            {
+              "distance": null,
+              "from": "bandar-seri-begawan",
+              "prices": {
+                "business": 78000,
+                "economy": 29900,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "taipei"
+            },
+            {
+              "distance": null,
+              "from": "jakarta",
+              "prices": {
+                "business": 117000,
+                "economy": 52000,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "dubai"
+            },
+            {
+              "distance": null,
+              "from": "jakarta",
+              "prices": {
+                "business": 78000,
+                "economy": 29900,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "hong-kong"
+            },
+            {
+              "distance": null,
+              "from": "jakarta",
+              "prices": {
+                "business": 68300,
+                "economy": 29300,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "seoul"
+            },
+            {
+              "distance": null,
+              "from": "jakarta",
+              "prices": {
+                "business": 48800,
+                "economy": 22100,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "kuching"
+            },
+            {
+              "distance": null,
+              "from": "jakarta",
+              "prices": {
+                "business": 162500,
+                "economy": 81300,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "london"
+            },
+            {
+              "distance": null,
+              "from": "jakarta",
+              "prices": {
+                "business": 130000,
+                "economy": 58500,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "melbourne"
+            },
+            {
+              "distance": null,
+              "from": "jakarta",
+              "prices": {
+                "business": 52000,
+                "economy": 23400,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "manila"
+            },
+            {
+              "distance": null,
+              "from": "jakarta",
+              "prices": {
+                "business": 68300,
+                "economy": 29300,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "tokyo-narita"
+            },
+            {
+              "distance": null,
+              "from": "jakarta",
+              "prices": {
+                "business": 68300,
+                "economy": 29300,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "beijing"
+            },
+            {
+              "distance": null,
+              "from": "jakarta",
+              "prices": {
+                "business": 52000,
+                "economy": 25400,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "ho-chi-minh-city"
+            },
+            {
+              "distance": null,
+              "from": "jakarta",
+              "prices": {
+                "business": 78000,
+                "economy": 29900,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "taipei"
+            },
+            {
+              "distance": null,
+              "from": "dubai",
+              "prices": {
+                "business": 130000,
+                "economy": 52000,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "hong-kong"
+            },
+            {
+              "distance": null,
+              "from": "dubai",
+              "prices": {
+                "business": 117000,
+                "economy": 58500,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "seoul"
+            },
+            {
+              "distance": null,
+              "from": "dubai",
+              "prices": {
+                "business": 117000,
+                "economy": 55300,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "kuching"
+            },
+            {
+              "distance": null,
+              "from": "dubai",
+              "prices": {
+                "business": 117000,
+                "economy": 52000,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "kuala-lumpur"
+            },
+            {
+              "distance": null,
+              "from": "dubai",
+              "prices": {
+                "business": 78000,
+                "economy": 48750,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "london"
+            },
+            {
+              "distance": null,
+              "from": "dubai",
+              "prices": {
+                "business": 156000,
+                "economy": 65000,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "melbourne"
+            },
+            {
+              "distance": null,
+              "from": "dubai",
+              "prices": {
+                "business": 117000,
+                "economy": 52000,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "manila"
+            },
+            {
+              "distance": null,
+              "from": "dubai",
+              "prices": {
+                "business": 117000,
+                "economy": 58500,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "tokyo-narita"
+            },
+            {
+              "distance": null,
+              "from": "dubai",
+              "prices": {
+                "business": 117000,
+                "economy": 58500,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "beijing"
+            },
+            {
+              "distance": null,
+              "from": "dubai",
+              "prices": {
+                "business": 117000,
+                "economy": 52000,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "ho-chi-minh-city"
+            },
+            {
+              "distance": null,
+              "from": "dubai",
+              "prices": {
+                "business": 130000,
+                "economy": 52000,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "singapore"
+            },
+            {
+              "distance": null,
+              "from": "dubai",
+              "prices": {
+                "business": 117000,
+                "economy": 52000,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "surabaya"
+            },
+            {
+              "distance": null,
+              "from": "dubai",
+              "prices": {
+                "business": 130000,
+                "economy": 52000,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "taipei"
+            },
+            {
+              "distance": null,
+              "from": "hong-kong",
+              "prices": {
+                "business": 78000,
+                "economy": 29900,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "kuching"
+            },
+            {
+              "distance": null,
+              "from": "hong-kong",
+              "prices": {
+                "business": 78000,
+                "economy": 29900,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "kuala-lumpur"
+            },
+            {
+              "distance": null,
+              "from": "hong-kong",
+              "prices": {
+                "business": 162500,
+                "economy": 81300,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "london"
+            },
+            {
+              "distance": null,
+              "from": "hong-kong",
+              "prices": {
+                "business": 130000,
+                "economy": 58500,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "melbourne"
+            },
+            {
+              "distance": null,
+              "from": "hong-kong",
+              "prices": {
+                "business": 78000,
+                "economy": 29300,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": false,
+              "to": "singapore"
+            },
+            {
+              "distance": null,
+              "from": "hong-kong",
+              "prices": {
+                "business": 65000,
+                "economy": 29300,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": false,
+              "to": "surabaya"
+            },
+            {
+              "distance": null,
+              "from": "seoul",
+              "prices": {
+                "business": 68300,
+                "economy": 29300,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "kuching"
+            },
+            {
+              "distance": null,
+              "from": "seoul",
+              "prices": {
+                "business": 68300,
+                "economy": 29300,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "kuala-lumpur"
+            },
+            {
+              "distance": null,
+              "from": "seoul",
+              "prices": {
+                "business": 182000,
+                "economy": 91000,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "london"
+            },
+            {
+              "distance": null,
+              "from": "seoul",
+              "prices": {
+                "business": 136500,
+                "economy": 65000,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "melbourne"
+            },
+            {
+              "distance": null,
+              "from": "seoul",
+              "prices": {
+                "business": 52000,
+                "economy": 29300,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "manila"
+            },
+            {
+              "distance": null,
+              "from": "seoul",
+              "prices": {
+                "business": 52000,
+                "economy": 29300,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "ho-chi-minh-city"
+            },
+            {
+              "distance": null,
+              "from": "seoul",
+              "prices": {
+                "business": 68300,
+                "economy": 31200,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "singapore"
+            },
+            {
+              "distance": null,
+              "from": "seoul",
+              "prices": {
+                "business": 68300,
+                "economy": 29300,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "surabaya"
+            },
+            {
+              "distance": null,
+              "from": "kuching",
+              "prices": {
+                "business": 65000,
+                "economy": 14300,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "kuala-lumpur"
+            },
+            {
+              "distance": null,
+              "from": "kuching",
+              "prices": {
+                "business": 162500,
+                "economy": 81300,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "london"
+            },
+            {
+              "distance": null,
+              "from": "kuching",
+              "prices": {
+                "business": 123500,
+                "economy": 55300,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "melbourne"
+            },
+            {
+              "distance": null,
+              "from": "kuching",
+              "prices": {
+                "business": 52000,
+                "economy": 16900,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "manila"
+            },
+            {
+              "distance": null,
+              "from": "kuching",
+              "prices": {
+                "business": 68300,
+                "economy": 29300,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "tokyo-narita"
+            },
+            {
+              "distance": null,
+              "from": "kuching",
+              "prices": {
+                "business": 68300,
+                "economy": 29300,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "beijing"
+            },
+            {
+              "distance": null,
+              "from": "kuching",
+              "prices": {
+                "business": 52000,
+                "economy": 14300,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "ho-chi-minh-city"
+            },
+            {
+              "distance": null,
+              "from": "kuching",
+              "prices": {
+                "business": 65000,
+                "economy": 20800,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "singapore"
+            },
+            {
+              "distance": null,
+              "from": "kuching",
+              "prices": {
+                "business": 48800,
+                "economy": 23400,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "surabaya"
+            },
+            {
+              "distance": null,
+              "from": "kuching",
+              "prices": {
+                "business": 78000,
+                "economy": 29900,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "taipei"
+            },
+            {
+              "distance": null,
+              "from": "kuala-lumpur",
+              "prices": {
+                "business": 162500,
+                "economy": 81300,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "london"
+            },
+            {
+              "distance": null,
+              "from": "kuala-lumpur",
+              "prices": {
+                "business": 130000,
+                "economy": 58500,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "melbourne"
+            },
+            {
+              "distance": null,
+              "from": "kuala-lumpur",
+              "prices": {
+                "business": 65000,
+                "economy": 23400,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "manila"
+            },
+            {
+              "distance": null,
+              "from": "kuala-lumpur",
+              "prices": {
+                "business": 68300,
+                "economy": 29300,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "tokyo-narita"
+            },
+            {
+              "distance": null,
+              "from": "kuala-lumpur",
+              "prices": {
+                "business": 68300,
+                "economy": 29300,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "beijing"
+            },
+            {
+              "distance": null,
+              "from": "kuala-lumpur",
+              "prices": {
+                "business": 48800,
+                "economy": 23400,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "surabaya"
+            },
+            {
+              "distance": null,
+              "from": "kuala-lumpur",
+              "prices": {
+                "business": 78000,
+                "economy": 29900,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "taipei"
+            },
+            {
+              "distance": null,
+              "from": "london",
+              "prices": {
+                "business": 208000,
+                "economy": 104000,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "melbourne"
+            },
+            {
+              "distance": null,
+              "from": "london",
+              "prices": {
+                "business": 162500,
+                "economy": 81300,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "manila"
+            },
+            {
+              "distance": null,
+              "from": "london",
+              "prices": {
+                "business": 182000,
+                "economy": 91000,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "tokyo-narita"
+            },
+            {
+              "distance": null,
+              "from": "london",
+              "prices": {
+                "business": 182000,
+                "economy": 91000,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "beijing"
+            },
+            {
+              "distance": null,
+              "from": "london",
+              "prices": {
+                "business": 162500,
+                "economy": 81300,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "ho-chi-minh-city"
+            },
+            {
+              "distance": null,
+              "from": "london",
+              "prices": {
+                "business": 162500,
+                "economy": 81300,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "singapore"
+            },
+            {
+              "distance": null,
+              "from": "london",
+              "prices": {
+                "business": 162500,
+                "economy": 81300,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "surabaya"
+            },
+            {
+              "distance": null,
+              "from": "london",
+              "prices": {
+                "business": 162500,
+                "economy": 81300,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "taipei"
+            },
+            {
+              "distance": null,
+              "from": "melbourne",
+              "prices": {
+                "business": 123500,
+                "economy": 55300,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": false,
+              "to": "kota-kinabalu"
+            },
+            {
+              "distance": null,
+              "from": "melbourne",
+              "prices": {
+                "business": 130000,
+                "economy": 58500,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "manila"
+            },
+            {
+              "distance": null,
+              "from": "melbourne",
+              "prices": {
+                "business": 136500,
+                "economy": 65000,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "tokyo-narita"
+            },
+            {
+              "distance": null,
+              "from": "melbourne",
+              "prices": {
+                "business": 136500,
+                "economy": 65000,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "beijing"
+            },
+            {
+              "distance": null,
+              "from": "melbourne",
+              "prices": {
+                "business": 117000,
+                "economy": 58500,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "ho-chi-minh-city"
+            },
+            {
+              "distance": null,
+              "from": "melbourne",
+              "prices": {
+                "business": 130000,
+                "economy": 58500,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "singapore"
+            },
+            {
+              "distance": null,
+              "from": "melbourne",
+              "prices": {
+                "business": 130000,
+                "economy": 58500,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "surabaya"
+            },
+            {
+              "distance": null,
+              "from": "melbourne",
+              "prices": {
+                "business": 130000,
+                "economy": 58500,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "taipei"
+            },
+            {
+              "distance": null,
+              "from": "manila",
+              "prices": {
+                "business": 52000,
+                "economy": 29300,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "tokyo-narita"
+            },
+            {
+              "distance": null,
+              "from": "manila",
+              "prices": {
+                "business": 52000,
+                "economy": 29300,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "beijing"
+            },
+            {
+              "distance": null,
+              "from": "manila",
+              "prices": {
+                "business": 52000,
+                "economy": 19500,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "ho-chi-minh-city"
+            },
+            {
+              "distance": null,
+              "from": "manila",
+              "prices": {
+                "business": 52000,
+                "economy": 23400,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": false,
+              "to": "singapore"
+            },
+            {
+              "distance": null,
+              "from": "manila",
+              "prices": {
+                "business": 48800,
+                "economy": 23400,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "surabaya"
+            },
+            {
+              "distance": null,
+              "from": "tokyo-narita",
+              "prices": {
+                "business": 52000,
+                "economy": 29300,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "ho-chi-minh-city"
+            },
+            {
+              "distance": null,
+              "from": "tokyo-narita",
+              "prices": {
+                "business": 68300,
+                "economy": 31200,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "singapore"
+            },
+            {
+              "distance": null,
+              "from": "tokyo-narita",
+              "prices": {
+                "business": 68300,
+                "economy": 29300,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "surabaya"
+            },
+            {
+              "distance": null,
+              "from": "beijing",
+              "prices": {
+                "business": 68300,
+                "economy": 31200,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": false,
+              "to": "bangkok"
+            },
+            {
+              "distance": null,
+              "from": "beijing",
+              "prices": {
+                "business": 52000,
+                "economy": 29300,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "ho-chi-minh-city"
+            },
+            {
+              "distance": null,
+              "from": "beijing",
+              "prices": {
+                "business": 68300,
+                "economy": 31200,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "singapore"
+            },
+            {
+              "distance": null,
+              "from": "beijing",
+              "prices": {
+                "business": 68300,
+                "economy": 29300,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "surabaya"
+            },
+            {
+              "distance": null,
+              "from": "ho-chi-minh-city",
+              "prices": {
+                "business": 48800,
+                "economy": 23400,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "surabaya"
+            },
+            {
+              "distance": null,
+              "from": "singapore",
+              "prices": {
+                "business": 78000,
+                "economy": 29300,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": false,
+              "to": "hong-kong"
+            },
+            {
+              "distance": null,
+              "from": "singapore",
+              "prices": {
+                "business": 52000,
+                "economy": 23400,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": false,
+              "to": "manila"
+            },
+            {
+              "distance": null,
+              "from": "singapore",
+              "prices": {
+                "business": 52000,
+                "economy": 23400,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "surabaya"
+            },
+            {
+              "distance": null,
+              "from": "singapore",
+              "prices": {
+                "business": 78000,
+                "economy": 29300,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "taipei"
+            },
+            {
+              "distance": null,
+              "from": "surabaya",
+              "prices": {
+                "business": 65000,
+                "economy": 29300,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": false,
+              "to": "hong-kong"
+            },
+            {
+              "distance": null,
+              "from": "surabaya",
+              "prices": {
+                "business": 65000,
+                "economy": 29300,
+                "first": "none",
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "taipei"
+            }
+          ],
+          "season": null,
+          "tier": {
+            "name": "Award Standard",
+            "rank": 2
+          },
+          "trip": "one-way"
+        }
+      ],
       "unit": {
         "kind": "points"
       },
-      "zones": null
+      "zones": {
+        "balikpapan": {
+          "airports_exclude": [],
+          "airports_include": [
+            "BPN"
+          ],
+          "countries": [],
+          "regions": [],
+          "regions_exclude": []
+        },
+        "bandar-seri-begawan": {
+          "airports_exclude": [],
+          "airports_include": [
+            "BWN"
+          ],
+          "countries": [],
+          "regions": [],
+          "regions_exclude": []
+        },
+        "bangkok": {
+          "airports_exclude": [],
+          "airports_include": [
+            "BKK"
+          ],
+          "countries": [],
+          "regions": [],
+          "regions_exclude": []
+        },
+        "beijing": {
+          "airports_exclude": [],
+          "airports_include": [
+            "PKX"
+          ],
+          "countries": [],
+          "regions": [],
+          "regions_exclude": []
+        },
+        "chennai": {
+          "airports_exclude": [],
+          "airports_include": [
+            "MAA"
+          ],
+          "countries": [],
+          "regions": [],
+          "regions_exclude": []
+        },
+        "dubai": {
+          "airports_exclude": [],
+          "airports_include": [
+            "DXB"
+          ],
+          "countries": [],
+          "regions": [],
+          "regions_exclude": []
+        },
+        "ho-chi-minh-city": {
+          "airports_exclude": [],
+          "airports_include": [
+            "SGN"
+          ],
+          "countries": [],
+          "regions": [],
+          "regions_exclude": []
+        },
+        "hong-kong": {
+          "airports_exclude": [],
+          "airports_include": [
+            "HKG"
+          ],
+          "countries": [],
+          "regions": [],
+          "regions_exclude": []
+        },
+        "jakarta": {
+          "airports_exclude": [],
+          "airports_include": [
+            "CGK"
+          ],
+          "countries": [],
+          "regions": [],
+          "regions_exclude": []
+        },
+        "jeddah": {
+          "airports_exclude": [],
+          "airports_include": [
+            "JED"
+          ],
+          "countries": [],
+          "regions": [],
+          "regions_exclude": []
+        },
+        "kota-kinabalu": {
+          "airports_exclude": [],
+          "airports_include": [
+            "BKI"
+          ],
+          "countries": [],
+          "regions": [],
+          "regions_exclude": []
+        },
+        "kuala-lumpur": {
+          "airports_exclude": [],
+          "airports_include": [
+            "KUL"
+          ],
+          "countries": [],
+          "regions": [],
+          "regions_exclude": []
+        },
+        "kuching": {
+          "airports_exclude": [],
+          "airports_include": [
+            "KCH"
+          ],
+          "countries": [],
+          "regions": [],
+          "regions_exclude": []
+        },
+        "london": {
+          "airports_exclude": [],
+          "airports_include": [
+            "LHR"
+          ],
+          "countries": [],
+          "regions": [],
+          "regions_exclude": []
+        },
+        "manila": {
+          "airports_exclude": [],
+          "airports_include": [
+            "MNL"
+          ],
+          "countries": [],
+          "regions": [],
+          "regions_exclude": []
+        },
+        "melbourne": {
+          "airports_exclude": [],
+          "airports_include": [
+            "MEL"
+          ],
+          "countries": [],
+          "regions": [],
+          "regions_exclude": []
+        },
+        "seoul": {
+          "airports_exclude": [],
+          "airports_include": [
+            "ICN"
+          ],
+          "countries": [],
+          "regions": [],
+          "regions_exclude": []
+        },
+        "singapore": {
+          "airports_exclude": [],
+          "airports_include": [
+            "SIN"
+          ],
+          "countries": [],
+          "regions": [],
+          "regions_exclude": []
+        },
+        "surabaya": {
+          "airports_exclude": [],
+          "airports_include": [
+            "SUB"
+          ],
+          "countries": [],
+          "regions": [],
+          "regions_exclude": []
+        },
+        "taipei": {
+          "airports_exclude": [],
+          "airports_include": [
+            "TPE"
+          ],
+          "countries": [],
+          "regions": [],
+          "regions_exclude": []
+        },
+        "tokyo-narita": {
+          "airports_exclude": [],
+          "airports_include": [
+            "NRT"
+          ],
+          "countries": [],
+          "regions": [],
+          "regions_exclude": []
+        }
+      }
     }
   }
 }
