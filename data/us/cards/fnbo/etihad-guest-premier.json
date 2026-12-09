@@ -1,0 +1,279 @@
+{
+  "$schema": "https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0/schema/v0/card.schema.json",
+  "id": "us/cards/fnbo/etihad-guest-premier",
+  "events": [],
+  "initial": {
+    "effective": "2026-11-20",
+    "sources": [
+      {
+        "accessed": "2026-12-08",
+        "archive_url": null,
+        "kind": "press-release",
+        "quote": "with a $499 annual fee",
+        "type": "primary",
+        "url": "https://www.fnbo.com/insights/newsroom/2026/fnbo-and-etihad-launch-new-etihad-guest-visa-signature-credit-cards"
+      },
+      {
+        "accessed": "2026-12-08",
+        "archive_url": null,
+        "kind": "press-release",
+        "quote": "5 Etihad Guest Miles per $1 spent on all Etihad purchases",
+        "type": "primary",
+        "url": "https://www.fnbo.com/insights/newsroom/2026/fnbo-and-etihad-launch-new-etihad-guest-visa-signature-credit-cards"
+      },
+      {
+        "accessed": "2026-12-08",
+        "archive_url": null,
+        "kind": "press-release",
+        "quote": "3 Etihad Guest Miles per $1 spent with Etihad partner airlines",
+        "type": "primary",
+        "url": "https://www.fnbo.com/insights/newsroom/2026/fnbo-and-etihad-launch-new-etihad-guest-visa-signature-credit-cards"
+      },
+      {
+        "accessed": "2026-12-08",
+        "archive_url": null,
+        "kind": "press-release",
+        "quote": "2 Etihad Guest Miles per $1 spent on non-U.S. purchases",
+        "type": "primary",
+        "url": "https://www.fnbo.com/insights/newsroom/2026/fnbo-and-etihad-launch-new-etihad-guest-visa-signature-credit-cards"
+      },
+      {
+        "accessed": "2026-12-08",
+        "archive_url": null,
+        "kind": "press-release",
+        "quote": "1 Etihad Guest Mile per $1 spent on all other U.S. purchases",
+        "type": "primary",
+        "url": "https://www.fnbo.com/insights/newsroom/2026/fnbo-and-etihad-launch-new-etihad-guest-visa-signature-credit-cards"
+      },
+      {
+        "accessed": "2026-12-08",
+        "archive_url": null,
+        "kind": "press-release",
+        "quote": "No foreign transaction fees",
+        "type": "primary",
+        "url": "https://www.fnbo.com/insights/newsroom/2026/fnbo-and-etihad-launch-new-etihad-guest-visa-signature-credit-cards"
+      },
+      {
+        "accessed": "2026-12-08",
+        "archive_url": null,
+        "kind": "press-release",
+        "quote": "Earn up to 60,000 welcome Etihad Guest Miles, including 20,000 miles after the first purchase and an additional 40,000 miles after spending $7,000 within the first three billing cycles",
+        "type": "primary",
+        "url": "https://www.fnbo.com/insights/newsroom/2026/fnbo-and-etihad-launch-new-etihad-guest-visa-signature-credit-cards"
+      },
+      {
+        "accessed": "2026-12-08",
+        "archive_url": null,
+        "kind": "press-release",
+        "quote": "You can only earn welcome Etihad Guest Miles once per lifetime per card type.",
+        "type": "primary",
+        "url": "https://www.fnbo.com/insights/newsroom/2026/fnbo-and-etihad-launch-new-etihad-guest-visa-signature-credit-cards"
+      },
+      {
+        "accessed": "2026-12-08",
+        "archive_url": null,
+        "kind": "press-release",
+        "quote": "Silver Tier (upon card approval)/Gold Tier (earned with 1st Etihad purchase within 90 days from account opening)",
+        "type": "primary",
+        "url": "https://www.fnbo.com/insights/newsroom/2026/fnbo-and-etihad-launch-new-etihad-guest-visa-signature-credit-cards"
+      },
+      {
+        "accessed": "2026-12-08",
+        "archive_url": null,
+        "kind": "press-release",
+        "quote": "Wi-Fi: 3,000 Etihad Guest Miles at first Etihad purchase and then at cardholder anniversary ongoing",
+        "type": "primary",
+        "url": "https://www.fnbo.com/insights/newsroom/2026/fnbo-and-etihad-launch-new-etihad-guest-visa-signature-credit-cards"
+      },
+      {
+        "accessed": "2026-12-08",
+        "archive_url": null,
+        "kind": "press-release",
+        "quote": "Lost/Stolen Luggage Insurance (up to $3,000) and Travel Accident Insurance (up to $500,000)",
+        "type": "primary",
+        "url": "https://www.fnbo.com/insights/newsroom/2026/fnbo-and-etihad-launch-new-etihad-guest-visa-signature-credit-cards"
+      },
+      {
+        "accessed": "2026-12-08",
+        "archive_url": null,
+        "kind": "press-release",
+        "quote": "Priority Pass Digital Membership",
+        "type": "primary",
+        "url": "https://www.fnbo.com/insights/newsroom/2026/fnbo-and-etihad-launch-new-etihad-guest-visa-signature-credit-cards"
+      },
+      {
+        "accessed": "2026-12-08",
+        "archive_url": null,
+        "kind": "press-release",
+        "quote": "Global Entry/TSA PreCheck Statement Credit",
+        "type": "primary",
+        "url": "https://www.fnbo.com/insights/newsroom/2026/fnbo-and-etihad-launch-new-etihad-guest-visa-signature-credit-cards"
+      },
+      {
+        "accessed": "2026-12-08",
+        "archive_url": null,
+        "kind": "press-release",
+        "quote": "Visa Signature",
+        "type": "primary",
+        "url": "https://www.fnbo.com/insights/newsroom/2026/fnbo-and-etihad-launch-new-etihad-guest-visa-signature-credit-cards"
+      },
+      {
+        "accessed": "2026-12-08",
+        "archive_url": null,
+        "kind": "press-release",
+        "quote": "two new credit cards",
+        "type": "primary",
+        "url": "https://www.fnbo.com/insights/newsroom/2026/fnbo-and-etihad-launch-new-etihad-guest-visa-signature-credit-cards"
+      }
+    ],
+    "state": {
+      "annual_fee": {
+        "amount": 49900,
+        "currency": "USD",
+        "first_year_waived": false,
+        "tax_included": null,
+        "waiver_condition": null
+      },
+      "benefits": {
+        "global-entry": {
+          "detail": "Statement credit; amount not stated in the press release.",
+          "kind": "other",
+          "label": "Global Entry/TSA PreCheck Statement Credit"
+        },
+        "priority-pass": {
+          "detail": "Priority Pass digital membership; lounge access terms not stated in the press release.",
+          "kind": "lounge",
+          "label": "Priority Pass Digital Membership"
+        },
+        "tier-fast-track": {
+          "detail": "Silver Tier upon card approval; Gold Tier earned with first Etihad purchase within 90 days of account opening (once per lifetime per cardmember per eligible card type). Tier retention (up to Gold): spend $40,000 annually on the card, or $8,000 on Etihad purchases.",
+          "kind": "status",
+          "label": "Tier Fast Track"
+        },
+        "tier-miles": {
+          "detail": "1 Tier Mile per $1 spent on all purchases, uncapped.",
+          "kind": "status",
+          "label": "Tier Miles"
+        },
+        "travel-protections": {
+          "detail": "Lost/Stolen Luggage Insurance (up to $3,000) and Travel Accident Insurance (up to $500,000).",
+          "kind": "insurance",
+          "label": "Travel Protections"
+        },
+        "wifi-miles": {
+          "detail": "3,000 Etihad Guest Miles at first Etihad purchase and then at each cardholder anniversary.",
+          "kind": "other",
+          "label": "Wi-Fi"
+        }
+      },
+      "business": "none",
+      "card_type": "credit",
+      "credits": null,
+      "earn": {
+        "etihad": {
+          "auto_top_category": false,
+          "cap": null,
+          "cap_group": null,
+          "category": "flights",
+          "channel": "direct",
+          "label": "5 Etihad Guest Miles per $1 spent on all Etihad purchases",
+          "min_transaction": null,
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 5,
+          "rotating": false,
+          "rounding": null
+        },
+        "non-us": {
+          "auto_top_category": false,
+          "cap": null,
+          "cap_group": null,
+          "category": "other",
+          "channel": "any",
+          "label": "2 Etihad Guest Miles per $1 spent on non-U.S. purchases",
+          "min_transaction": null,
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 2,
+          "rotating": false,
+          "rounding": null
+        },
+        "other": {
+          "auto_top_category": false,
+          "cap": null,
+          "cap_group": null,
+          "category": "other",
+          "channel": "any",
+          "label": "1 Etihad Guest Mile per $1 spent on all other U.S. purchases",
+          "min_transaction": null,
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 1,
+          "rotating": false,
+          "rounding": null
+        },
+        "partner-airlines": {
+          "auto_top_category": false,
+          "cap": null,
+          "cap_group": null,
+          "category": "flights",
+          "channel": "direct",
+          "label": "3 Etihad Guest Miles per $1 spent with Etihad partner airlines",
+          "min_transaction": null,
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 3,
+          "rotating": false,
+          "rounding": null
+        }
+      },
+      "family": null,
+      "fx_fee_bps": 0,
+      "issuer": "us/issuers/fnbo",
+      "links": {
+        "official": "https://www.etihad.com/en-us/etihadguest/our-partners/financial/uscard",
+        "terms": null
+      },
+      "name": {
+        "en": "Etihad Guest Premier Visa Signature Card"
+      },
+      "network": "visa",
+      "offers": {
+        "public": {
+          "eligibility_text": "You can only earn welcome Etihad Guest Miles once per lifetime per card type.",
+          "tiers": [
+            {
+              "months": 3,
+              "rewards": [
+                {
+                  "points": 60000,
+                  "program": "global/programs/etihad-guest",
+                  "type": "points"
+                }
+              ],
+              "spend": {
+                "amount": 700000,
+                "currency": "USD"
+              },
+              "up_to": true
+            }
+          ],
+          "via": null
+        }
+      },
+      "predecessor": null,
+      "program": "global/programs/etihad-guest",
+      "requires_local_credit_history": null,
+      "segment": "personal",
+      "status": "active"
+    }
+  }
+}
