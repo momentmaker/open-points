@@ -1,0 +1,670 @@
+{
+  "$schema": "https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0/schema/v0/card.schema.json",
+  "id": "us/cards/barclays/frontier",
+  "events": [
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 40000,
+                    "program": "global/programs/frontier-miles",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 50000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 50000,
+                    "program": "global/programs/frontier-miles",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 50000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2021-02-13",
+        "not_before": "2021-01-21"
+      },
+      "key": "2021-02-offers-public",
+      "note": "First shown in the Wayback snapshot of 20210213103712; the snapshot of 20210121163736 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-09",
+          "archive_url": "https://web.archive.org/web/20210213103712/https://cards.barclaycardus.com/banking/cards/frontier-airlines-world-mastercard/",
+          "kind": "official-page",
+          "quote": "Earn 50,000 bonus miles after spending $500 on purchases in the first 90 days and paying the annual fee.",
+          "type": "primary",
+          "url": "https://cards.barclaycardus.com/banking/cards/frontier-airlines-world-mastercard/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "amount": 7900,
+            "currency": "USD",
+            "first_year_waived": false,
+            "tax_included": null,
+            "waiver_condition": null
+          },
+          "op": "set",
+          "path": "/annual_fee",
+          "to": {
+            "amount": 8900,
+            "currency": "USD",
+            "first_year_waived": false,
+            "tax_included": null,
+            "waiver_condition": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2021-12-04",
+        "not_before": "2021-12-01"
+      },
+      "key": "2021-12-annual-fee",
+      "note": "First shown in the Wayback snapshot of 20211204195315; the snapshot of 20211201053005 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-09",
+          "archive_url": "https://web.archive.org/web/20211204195315/https://cards.barclaycardus.com/banking/cards/frontier-airlines-world-mastercard/",
+          "kind": "official-page",
+          "quote": "Annual fee is $89.",
+          "type": "primary",
+          "url": "https://cards.barclaycardus.com/banking/cards/frontier-airlines-world-mastercard/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 50000,
+                    "program": "global/programs/frontier-miles",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 50000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 50000,
+                    "program": "global/programs/frontier-miles",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 100000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2024-09-16",
+        "not_before": "2024-03-11"
+      },
+      "key": "2024-09-offers-public",
+      "note": "First shown in the Wayback snapshot of 20240916080818; the snapshot of 20240311181401 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-09",
+          "archive_url": "https://web.archive.org/web/20240916080818/https://cards.barclaycardus.com/banking/cards/frontier-airlines-world-mastercard/",
+          "kind": "official-page",
+          "quote": "Earn 50,000 Travel Miles after spending $1,000 on purchases within 90 days of account opening.",
+          "type": "primary",
+          "url": "https://cards.barclaycardus.com/banking/cards/frontier-airlines-world-mastercard/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "amount": 8900,
+            "currency": "USD",
+            "first_year_waived": false,
+            "tax_included": null,
+            "waiver_condition": null
+          },
+          "op": "set",
+          "path": "/annual_fee",
+          "to": {
+            "amount": 9900,
+            "currency": "USD",
+            "first_year_waived": true,
+            "tax_included": null,
+            "waiver_condition": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2024-09-16",
+        "not_before": "2024-06-21"
+      },
+      "key": "2024-09-annual-fee",
+      "note": "First shown in the Wayback snapshot of 20240916080818; the snapshot of 20240621000145 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-09",
+          "archive_url": "https://web.archive.org/web/20240916080818/https://cards.barclaycardus.com/banking/cards/frontier-airlines-world-mastercard/",
+          "kind": "official-page",
+          "quote": "$0 intro annual fee for the first year, then $99",
+          "type": "primary",
+          "url": "https://cards.barclaycardus.com/banking/cards/frontier-airlines-world-mastercard/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 50000,
+                    "program": "global/programs/frontier-miles",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 100000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 6,
+                "rewards": [
+                  {
+                    "points": 60000,
+                    "program": "global/programs/frontier-miles",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 200000,
+                  "currency": "USD"
+                },
+                "up_to": true
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2025-04-07",
+        "not_before": "2024-10-06"
+      },
+      "key": "2025-04-offers-public",
+      "note": "First shown in the Wayback snapshot of 20250407171038; the snapshot of 20241006081052 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-09",
+          "archive_url": "https://web.archive.org/web/20250407171038/https://cards.barclaycardus.com/banking/cards/frontier-airlines-world-mastercard/",
+          "kind": "official-page",
+          "quote": "Earn up to 60,000 Travel Miles Earn 40,000 Travel Miles after spending $500 on purchases and paying the annual fee in full, both within the first 90 days of account opening. Earn 20,000 Travel Miles",
+          "type": "primary",
+          "url": "https://cards.barclaycardus.com/banking/cards/frontier-airlines-world-mastercard/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "amount": 9900,
+            "currency": "USD",
+            "first_year_waived": true,
+            "tax_included": null,
+            "waiver_condition": null
+          },
+          "op": "set",
+          "path": "/annual_fee",
+          "to": {
+            "amount": 9900,
+            "currency": "USD",
+            "first_year_waived": false,
+            "tax_included": null,
+            "waiver_condition": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2024-11-09",
+        "not_before": "2024-10-13"
+      },
+      "key": "2024-11-annual-fee",
+      "note": "First shown in the Wayback snapshot of 20241109152143; the snapshot of 20241013175147 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-09",
+          "archive_url": "https://web.archive.org/web/20241109152143/https://cards.barclaycardus.com/banking/cards/frontier-airlines-world-mastercard/",
+          "kind": "official-page",
+          "quote": "Annual fee is $99.",
+          "type": "primary",
+          "url": "https://cards.barclaycardus.com/banking/cards/frontier-airlines-world-mastercard/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "auto_top_category": false,
+            "cap": null,
+            "cap_group": null,
+            "category": "flights",
+            "channel": "direct",
+            "label": "5x miles on purchases at flyfrontier.com",
+            "min_transaction": null,
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 5,
+            "rotating": false,
+            "rounding": null
+          },
+          "op": "set",
+          "path": "/earn/flights",
+          "to": {
+            "auto_top_category": false,
+            "cap": null,
+            "cap_group": null,
+            "category": "flights",
+            "channel": "direct",
+            "label": "Earn up to 15x Miles on eligible purchases at flyfrontier.com",
+            "min_transaction": null,
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 15,
+            "rotating": false,
+            "rounding": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2025-08-28",
+        "not_before": "2025-07-31"
+      },
+      "key": "2025-08-earn-flights",
+      "note": "First shown in the Wayback snapshot of 20250828002154; the snapshot of 20250731171650 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-09",
+          "archive_url": "https://web.archive.org/web/20250828002154/https://cards.barclaycardus.com/banking/cards/frontier-airlines-world-mastercard/",
+          "kind": "official-page",
+          "quote": "Earn up to 15x miles on eligible purchases at flyfrontier.com.",
+          "type": "primary",
+          "url": "https://cards.barclaycardus.com/banking/cards/frontier-airlines-world-mastercard/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 6,
+                "rewards": [
+                  {
+                    "points": 60000,
+                    "program": "global/programs/frontier-miles",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 200000,
+                  "currency": "USD"
+                },
+                "up_to": true
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 50000,
+                    "program": "global/programs/frontier-miles",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 50000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2025-08-28",
+        "not_before": "2025-07-31"
+      },
+      "key": "2025-08-offers-public",
+      "note": "First shown in the Wayback snapshot of 20250828002154; the snapshot of 20250731171650 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-09",
+          "archive_url": "https://web.archive.org/web/20250828002154/https://cards.barclaycardus.com/banking/cards/frontier-airlines-world-mastercard/",
+          "kind": "official-page",
+          "quote": "Earn 50,000 Travel Miles After spending $500 on purchases and paying the annual fee in full, both within the first 90 days of account opening.",
+          "type": "primary",
+          "url": "https://cards.barclaycardus.com/banking/cards/frontier-airlines-world-mastercard/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "auto_top_category": false,
+            "cap": null,
+            "cap_group": null,
+            "category": "flights",
+            "channel": "direct",
+            "label": "Earn up to 15x Miles on eligible purchases at flyfrontier.com",
+            "min_transaction": null,
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 15,
+            "rotating": false,
+            "rounding": null
+          },
+          "op": "set",
+          "path": "/earn/flights",
+          "to": {
+            "auto_top_category": false,
+            "cap": null,
+            "cap_group": null,
+            "category": "flights",
+            "channel": "direct",
+            "label": "Earn up to 17x Miles on eligible Frontier purchases",
+            "min_transaction": null,
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 17,
+            "rotating": false,
+            "rounding": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2026-10-27",
+        "not_before": "2026-08-18"
+      },
+      "key": "2026-10-earn-flights",
+      "note": "First shown in the Wayback snapshot of 20261027105411; the snapshot of 20260818055344 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-09",
+          "archive_url": "https://web.archive.org/web/20261027105411/https://cards.barclaycardus.com/banking/cards/frontier-airlines-world-mastercard/",
+          "kind": "official-page",
+          "quote": "Earn up to 17x Miles on eligible Frontier purchases.",
+          "type": "primary",
+          "url": "https://cards.barclaycardus.com/banking/cards/frontier-airlines-world-mastercard/"
+        }
+      ]
+    }
+  ],
+  "initial": {
+    "effective": "2019-04-11",
+    "sources": [
+      {
+        "accessed": "2026-12-09",
+        "archive_url": "https://web.archive.org/web/20190411170149/https://cards.barclaycardus.com/banking/cards/frontier-airlines-world-mastercard/",
+        "kind": "official-page",
+        "quote": "The Frontier Airlines Mastercard is issued by Barclays Bank Delaware (Barclays) pursuant to a license by Mastercard International Incorporated.",
+        "type": "primary",
+        "url": "https://cards.barclaycardus.com/banking/cards/frontier-airlines-world-mastercard/"
+      },
+      {
+        "accessed": "2026-12-09",
+        "archive_url": "https://web.archive.org/web/20190411170149/https://cards.barclaycardus.com/banking/cards/frontier-airlines-world-mastercard/",
+        "kind": "official-page",
+        "quote": "Annual Fee : $79.",
+        "type": "primary",
+        "url": "https://cards.barclaycardus.com/banking/cards/frontier-airlines-world-mastercard/"
+      },
+      {
+        "accessed": "2026-12-09",
+        "archive_url": "https://web.archive.org/web/20190411170149/https://cards.barclaycardus.com/banking/cards/frontier-airlines-world-mastercard/",
+        "kind": "official-page",
+        "quote": "Foreign transaction fee: 0%.",
+        "type": "primary",
+        "url": "https://cards.barclaycardus.com/banking/cards/frontier-airlines-world-mastercard/"
+      },
+      {
+        "accessed": "2026-12-09",
+        "archive_url": "https://web.archive.org/web/20190411170149/https://cards.barclaycardus.com/banking/cards/frontier-airlines-world-mastercard/",
+        "kind": "official-page",
+        "quote": "Earn 40,000 bonus miles after spending $500 on purchases in the first 90 days and paying the annual fee",
+        "type": "primary",
+        "url": "https://cards.barclaycardus.com/banking/cards/frontier-airlines-world-mastercard/"
+      },
+      {
+        "accessed": "2026-12-09",
+        "archive_url": "https://web.archive.org/web/20190411170149/https://cards.barclaycardus.com/banking/cards/frontier-airlines-world-mastercard/",
+        "kind": "official-page",
+        "quote": "Earn 3x miles on restaurant purchases",
+        "type": "primary",
+        "url": "https://cards.barclaycardus.com/banking/cards/frontier-airlines-world-mastercard/"
+      },
+      {
+        "accessed": "2026-12-09",
+        "archive_url": "https://web.archive.org/web/20190411170149/https://cards.barclaycardus.com/banking/cards/frontier-airlines-world-mastercard/",
+        "kind": "official-page",
+        "quote": "Earn 5x miles on purchases at flyfrontier.com",
+        "type": "primary",
+        "url": "https://cards.barclaycardus.com/banking/cards/frontier-airlines-world-mastercard/"
+      },
+      {
+        "accessed": "2026-12-09",
+        "archive_url": "https://web.archive.org/web/20190411170149/https://cards.barclaycardus.com/banking/cards/frontier-airlines-world-mastercard/",
+        "kind": "official-page",
+        "quote": "1x miles on all other purchases",
+        "type": "primary",
+        "url": "https://cards.barclaycardus.com/banking/cards/frontier-airlines-world-mastercard/"
+      }
+    ],
+    "state": {
+      "annual_fee": {
+        "amount": 7900,
+        "currency": "USD",
+        "first_year_waived": false,
+        "tax_included": null,
+        "waiver_condition": null
+      },
+      "benefits": null,
+      "business": "none",
+      "card_type": null,
+      "credits": null,
+      "earn": {
+        "dining": {
+          "auto_top_category": false,
+          "cap": null,
+          "cap_group": null,
+          "category": "dining",
+          "channel": "any",
+          "label": "3x miles on restaurant purchases",
+          "min_transaction": null,
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 3,
+          "rotating": false,
+          "rounding": null
+        },
+        "flights": {
+          "auto_top_category": false,
+          "cap": null,
+          "cap_group": null,
+          "category": "flights",
+          "channel": "direct",
+          "label": "5x miles on purchases at flyfrontier.com",
+          "min_transaction": null,
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 5,
+          "rotating": false,
+          "rounding": null
+        },
+        "other": {
+          "auto_top_category": false,
+          "cap": null,
+          "cap_group": null,
+          "category": "other",
+          "channel": "any",
+          "label": "1x miles on all other purchases",
+          "min_transaction": null,
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 1,
+          "rotating": false,
+          "rounding": null
+        }
+      },
+      "family": "frontier",
+      "fx_fee_bps": 0,
+      "issuer": "us/issuers/barclays",
+      "links": {
+        "official": "https://cards.barclaycardus.com/banking/cards/frontier-airlines-world-mastercard/",
+        "terms": null
+      },
+      "name": {
+        "en": "Frontier Airlines World Mastercard"
+      },
+      "network": "mastercard",
+      "offers": {
+        "public": {
+          "eligibility_text": null,
+          "tiers": [
+            {
+              "months": 3,
+              "rewards": [
+                {
+                  "points": 40000,
+                  "program": "global/programs/frontier-miles",
+                  "type": "points"
+                }
+              ],
+              "spend": {
+                "amount": 50000,
+                "currency": "USD"
+              }
+            }
+          ],
+          "via": null
+        }
+      },
+      "predecessor": null,
+      "program": "global/programs/frontier-miles",
+      "requires_local_credit_history": null,
+      "segment": "personal",
+      "status": "active"
+    }
+  }
+}
