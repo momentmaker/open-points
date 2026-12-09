@@ -1,0 +1,186 @@
+{
+  "$schema": "https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0/schema/v0/card.schema.json",
+  "id": "us/cards/synchrony/virgin-red",
+  "events": [],
+  "initial": {
+    "effective": "2025-07-01",
+    "sources": [
+      {
+        "accessed": "2026-12-09",
+        "archive_url": "https://web.archive.org/web/20250701183039/https://www.synchrony.com/partner/virgin-red-rewards-card",
+        "kind": "official-page",
+        "quote": "The Virgin Red Rewards Mastercard is only available to Virgin Red members",
+        "type": "primary",
+        "url": "https://www.synchrony.com/partner/virgin-red-rewards-card"
+      },
+      {
+        "accessed": "2026-12-09",
+        "archive_url": "https://web.archive.org/web/20250701183039/https://www.synchrony.com/partner/virgin-red-rewards-card",
+        "kind": "official-page",
+        "quote": "The annual fee is $99.",
+        "type": "primary",
+        "url": "https://www.synchrony.com/partner/virgin-red-rewards-card"
+      },
+      {
+        "accessed": "2026-12-09",
+        "archive_url": "https://web.archive.org/web/20250701183039/https://www.synchrony.com/partner/virgin-red-rewards-card",
+        "kind": "official-page",
+        "quote": "You’re free to spend when you travel with no foreign transaction fees.",
+        "type": "primary",
+        "url": "https://www.synchrony.com/partner/virgin-red-rewards-card"
+      },
+      {
+        "accessed": "2026-12-09",
+        "archive_url": "https://web.archive.org/web/20250701183039/https://www.synchrony.com/partner/virgin-red-rewards-card",
+        "kind": "official-page",
+        "quote": "Earn 2 Virgin Points for every $1 you spend at grocery stores, on dining out, on select streaming services and when charging your EV.",
+        "type": "primary",
+        "url": "https://www.synchrony.com/partner/virgin-red-rewards-card"
+      },
+      {
+        "accessed": "2026-12-09",
+        "archive_url": "https://web.archive.org/web/20250701183039/https://www.synchrony.com/partner/virgin-red-rewards-card",
+        "kind": "official-page",
+        "quote": "Earn 3 Virgin Points for every $1 you spend with Virgin Atlantic, Virgin Hotels and Virgin Voyages.",
+        "type": "primary",
+        "url": "https://www.synchrony.com/partner/virgin-red-rewards-card"
+      },
+      {
+        "accessed": "2026-12-09",
+        "archive_url": "https://web.archive.org/web/20250701183039/https://www.synchrony.com/partner/virgin-red-rewards-card",
+        "kind": "official-page",
+        "quote": "Earn 1 Virgin Point for every $1 you spend on everything else, anywhere Mastercard is accepted.",
+        "type": "primary",
+        "url": "https://www.synchrony.com/partner/virgin-red-rewards-card"
+      }
+    ],
+    "state": {
+      "annual_fee": {
+        "amount": 9900,
+        "currency": "USD",
+        "first_year_waived": false,
+        "tax_included": null,
+        "waiver_condition": null
+      },
+      "benefits": null,
+      "business": "none",
+      "card_type": null,
+      "credits": null,
+      "earn": {
+        "dining": {
+          "auto_top_category": false,
+          "cap": null,
+          "cap_group": null,
+          "category": "dining",
+          "channel": "any",
+          "label": "2 Virgin Points per $1 on dining out",
+          "min_transaction": null,
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 2,
+          "rotating": false,
+          "rounding": null
+        },
+        "flights": {
+          "auto_top_category": false,
+          "cap": null,
+          "cap_group": null,
+          "category": "flights",
+          "channel": "direct",
+          "label": "3 Virgin Points per $1 with Virgin Atlantic",
+          "min_transaction": null,
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 3,
+          "rotating": false,
+          "rounding": null
+        },
+        "groceries": {
+          "auto_top_category": false,
+          "cap": null,
+          "cap_group": null,
+          "category": "groceries",
+          "channel": "any",
+          "label": "2 Virgin Points per $1 at grocery stores",
+          "min_transaction": null,
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 2,
+          "rotating": false,
+          "rounding": null
+        },
+        "hotels": {
+          "auto_top_category": false,
+          "cap": null,
+          "cap_group": null,
+          "category": "hotels",
+          "channel": "direct",
+          "label": "3 Virgin Points per $1 with Virgin Hotels",
+          "min_transaction": null,
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 3,
+          "rotating": false,
+          "rounding": null
+        },
+        "other": {
+          "auto_top_category": false,
+          "cap": null,
+          "cap_group": null,
+          "category": "other",
+          "channel": "any",
+          "label": "1 Virgin Point per $1 on everything else",
+          "min_transaction": null,
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 1,
+          "rotating": false,
+          "rounding": null
+        },
+        "streaming": {
+          "auto_top_category": false,
+          "cap": null,
+          "cap_group": null,
+          "category": "streaming",
+          "channel": "any",
+          "label": "2 Virgin Points per $1 on select streaming services",
+          "min_transaction": null,
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 2,
+          "rotating": false,
+          "rounding": null
+        }
+      },
+      "family": "virgin-red",
+      "fx_fee_bps": 0,
+      "issuer": "us/issuers/synchrony",
+      "links": {
+        "official": "https://www.synchrony.com/partner/virgin-red-rewards-card",
+        "terms": null
+      },
+      "name": {
+        "en": "Virgin Red Rewards Mastercard"
+      },
+      "network": "mastercard",
+      "offers": null,
+      "predecessor": null,
+      "program": "global/programs/virgin-red",
+      "requires_local_credit_history": null,
+      "segment": "personal",
+      "status": "active"
+    }
+  }
+}
