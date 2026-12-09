@@ -14,6 +14,7 @@ const ABSENT = Symbol("absent");
 
 interface Reading {
   index: number;
+  date: string;
   value: unknown;
 }
 
@@ -47,11 +48,12 @@ function readingOf(observation: Observation, path: string): unknown {
 }
 
 function counts(observation: Observation, path: string): boolean {
+  if (observation.unknown.has(path)) return false;
   return isEarn(path) ? observation.earnKnown : observation.values.has(path);
 }
 
 function readings(observations: Observation[], path: string): Reading[] {
-  return observations.flatMap((o, index) => (counts(o, path) ? [{ index, value: readingOf(o, path) }] : []));
+  return observations.flatMap((o, index) => (counts(o, path) ? [{ index, date: o.date, value: readingOf(o, path) }] : []));
 }
 
 function establishedAt(series: Reading[]): number {
@@ -73,11 +75,38 @@ export function firstEstablished(observations: Observation[], path: string): Est
   return { index: reading.index, value: present ? reading.value : undefined, present };
 }
 
+export function finalReading(
+  observations: Observation[],
+  changes: DetectedChange[],
+  path: string,
+): { index: number; value: unknown } | undefined {
+  const established = firstEstablished(observations, path);
+  if (!established) return undefined;
+  let value: unknown = established.present ? established.value : ABSENT;
+  for (const change of changes) {
+    if (change.path === path) value = change.op === "remove" ? ABSENT : change.to;
+  }
+  if (value === ABSENT) return undefined;
+  return { index: readings(observations, path).at(-1)?.index ?? established.index, value };
+}
+
 function toChange(path: string, old: Reading, next: Reading): DetectedChange {
   const base = { path, before: old.index, after: next.index };
   if (old.value === ABSENT) return { ...base, op: "add", to: next.value };
   if (next.value === ABSENT) return { ...base, op: "remove", from: old.value };
   return { ...base, op: "set", from: old.value, to: next.value };
+}
+
+const MISREAD_GAP_DAYS = 730;
+
+function daysBetween(from: string, to: string): number {
+  return (Date.parse(to) - Date.parse(from)) / 86_400_000;
+}
+
+function comesBack(series: Reading[], absentAt: number, lastSeen: Reading): boolean {
+  if (series[absentAt].value !== ABSENT) return false;
+  const reappears = series.slice(absentAt + 1).find((r) => r.value !== ABSENT);
+  return reappears !== undefined && same(reappears.value, lastSeen.value) && daysBetween(lastSeen.date, reappears.date) <= MISREAD_GAP_DAYS;
 }
 
 export function detectChanges(observations: Observation[]): DetectedChange[] {
@@ -90,11 +119,11 @@ export function detectChanges(observations: Observation[]): DetectedChange[] {
     for (let i = start + 1; i < series.length; i += 1) {
       const next = series[i];
       if (same(next.value, current.value)) {
-        current = { index: next.index, value: current.value };
+        current = { ...next, value: current.value };
         continue;
       }
       const lasting = i === series.length - 1 || same(series[i + 1].value, next.value);
-      if (!lasting) continue;
+      if (!lasting || comesBack(series, i, current)) continue;
       changes.push(toChange(path, current, next));
       current = next;
     }

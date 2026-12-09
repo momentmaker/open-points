@@ -125,3 +125,57 @@ test("a rate-limited snapshot read stops the observer instead of skipping", asyn
   });
   await assert.rejects(observer.observe(snap("20200114181737")), RateLimitedError);
 });
+
+const LIVE_URL = "https://card.test/page";
+const LIVE_TEXT = "Chase Sapphire Reserve card terms. ".repeat(20);
+
+function liveObserver(extract: Extractor["extract"], messages: string[] = []) {
+  return new SnapshotObserver({
+    pages: { read: async () => Promise.reject(new Error("the live reading must not read an archived page")) },
+    extractor: { extract },
+    cardName: "Chase Sapphire Reserve",
+    program: "us/programs/chase-ur",
+    categories: ["dining"],
+    log: (m) => messages.push(m),
+  });
+}
+
+test("the live page is read like a snapshot and dated today", async () => {
+  const contexts: unknown[] = [];
+  const observer = liveObserver(async (_text, ctx) => {
+    contexts.push(ctx);
+    return { extracted: sampleExtraction(), dropped: [], rejected: [], fromCache: false };
+  });
+  const o = await observer.observeLive(LIVE_URL, LIVE_TEXT, "2026-12-09");
+  assert.deepEqual([o?.date, o?.dataFrom, o?.dataUntil], ["2026-12-09", "2026-12-09", "2026-12-09"]);
+  assert.equal(o?.snapshot.original, LIVE_URL);
+  assert.equal((o?.values.get("/annual_fee") as { amount: number }).amount, 55000);
+  assert.equal(o?.quotes.get("/earn/dining"), "3X points on dining");
+  assert.deepEqual(contexts, [{ cardName: "Chase Sapphire Reserve", pageUrl: LIVE_URL, snapshotDate: "2026-12-09", categories: ["dining"] }]);
+});
+
+test("a live page that isn't about the card, or can't be extracted, is left out and logged", async () => {
+  const messages: string[] = [];
+  const notCard = liveObserver(async () => ({ extracted: { ...sampleExtraction(), is_card_page: false }, dropped: [], rejected: [], fromCache: false }), messages);
+  assert.equal(await notCard.observeLive(LIVE_URL, LIVE_TEXT, "2026-12-09"), null);
+  const failing = liveObserver(async () => Promise.reject(new Error("Extraction refused")), messages);
+  assert.equal(await failing.observeLive(LIVE_URL, LIVE_TEXT, "2026-12-09"), null);
+  assert.deepEqual(messages, [
+    `skip live page ${LIVE_URL}: not a page about this card`,
+    `skip live page ${LIVE_URL}: extraction failed (Extraction refused)`,
+  ]);
+});
+
+test("a spent budget during the live reading still stops the run", async () => {
+  const observer = liveObserver(async () => Promise.reject(new BudgetExceededError("cap")));
+  await assert.rejects(observer.observeLive(LIVE_URL, LIVE_TEXT, "2026-12-09"), BudgetExceededError);
+});
+
+test("a rate given only as a total with the program's points is unknown on that page, not a value", async () => {
+  const extraction = sampleExtraction();
+  extraction.earn = [extraction.earn[0], { ...extraction.earn[0], category: "travel", points: 26, includes_program_points: true, quote: "up to 26 points total" }];
+  const o = await harness(CARD_PAGE, extraction).observer.observe(snap("20200114181737"));
+  assert.equal(o?.values.has("/earn/travel"), false);
+  assert.equal(o?.quotes.has("/earn/travel"), false);
+  assert.deepEqual([...(o?.unknown ?? [])], ["/earn/travel"]);
+});

@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { earnKey, flattenFacts, toCardFacts } from "./facts.js";
+import { earnKey, flattenFacts, programTotalKeys, toCardFacts } from "./facts.js";
 import { sampleExtraction } from "./fixtures.js";
 
 const PROGRAM = "us/programs/chase-ur";
@@ -91,6 +91,21 @@ test("a points program written where a currency belongs falls back to the market
   assert.equal(toCardFacts(extraction, PROGRAM, "JPY").earn?.dining.per.currency, "JPY");
 });
 
+test("a three-letter program code that isn't a real currency falls back to the market's currency", () => {
+  const extraction = sampleExtraction();
+  extraction.earn = [{ ...extraction.earn[0], currency: "IHG" }];
+  extraction.annual_fee.value = { amount_minor: 9900, currency: "IHG", first_year_waived: false };
+  const facts = toCardFacts(extraction, PROGRAM);
+  assert.equal(facts.earn?.dining.per.currency, "USD");
+  assert.equal(facts.annual_fee?.currency, "USD");
+});
+
+test("a real currency the page states is kept", () => {
+  const extraction = sampleExtraction();
+  extraction.annual_fee.value = { amount_minor: 11000, currency: "JPY", first_year_waived: false };
+  assert.equal(toCardFacts(extraction, PROGRAM).annual_fee?.currency, "JPY");
+});
+
 const CAP = { amount_minor: 2500000, period: "year" as const };
 
 test("a minimum purchase is carried into the rate", () => {
@@ -146,4 +161,20 @@ test("an offer stated as a ceiling carries up_to", () => {
 
 test("an offer not stated as a ceiling leaves up_to out", () => {
   assert.equal("up_to" in (toCardFacts(sampleExtraction(), PROGRAM).offers?.public.tiers[0] ?? {}), false);
+});
+
+test("a rate given only as a total with the program's points is not recorded, and its key is unknown", () => {
+  const extraction = sampleExtraction();
+  const hotels = { ...extraction.earn[0], category: "hotels", points: 26, includes_program_points: true, quote: "Earn up to 26 points total" };
+  extraction.earn = [extraction.earn[0], hotels];
+  assert.deepEqual(Object.keys(toCardFacts(extraction, PROGRAM).earn ?? {}), ["dining"]);
+  assert.deepEqual([...programTotalKeys(extraction)], ["hotels"]);
+});
+
+test("a key the page also gives as the card's own rate is not unknown", () => {
+  const extraction = sampleExtraction();
+  const own = { ...extraction.earn[0], category: "hotels", points: 10 };
+  extraction.earn = [{ ...own, points: 26, includes_program_points: true }, own];
+  assert.equal(toCardFacts(extraction, PROGRAM).earn?.hotels.points, 10);
+  assert.deepEqual([...programTotalKeys(extraction)], []);
 });

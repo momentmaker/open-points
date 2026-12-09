@@ -46,3 +46,37 @@ test("a window longer than a year is flagged for the reviewer", () => {
   const narrow = evidenceMarkdown(TIMELINE, [CHANGE], { snapshots: 1, spentUsd: 0 });
   assert.doesNotMatch(narrow, /wide:/);
 });
+
+const UP_TO = new Map([
+  ["/earn/hotels", "Earn up to 26 points total per $1 spent at IHG Hotels & Resorts"],
+  ["/earn/dining", "5X points on dining"],
+  ["/earn/flights", "Earn UP TO 5X miles, including 2X as a 25K member"],
+]);
+
+test("every final earn rate quoted with 'up to' is listed to check by hand", () => {
+  const md = evidenceMarkdown(TIMELINE, [CHANGE], { snapshots: 1, spentUsd: 0 }, UP_TO);
+  const section = md.split("## Check by hand")[1] ?? "";
+  assert.match(section, /`\/earn\/hotels`: Earn up to 26 points total/);
+  assert.match(section, /`\/earn\/flights`: Earn UP TO 5X miles/);
+  assert.doesNotMatch(section, /dining/);
+});
+
+test("the check by hand list is there even when nothing changed", () => {
+  assert.match(evidenceMarkdown(TIMELINE, [], { snapshots: 1, spentUsd: 0 }, UP_TO), /## Check by hand/);
+});
+
+test("no rate quoted with 'up to' means no check by hand list", () => {
+  assert.doesNotMatch(evidenceMarkdown(TIMELINE, [CHANGE], { snapshots: 1, spentUsd: 0 }, new Map([["/earn/dining", "5X points on dining"]])), /Check by hand/);
+});
+
+test("a change first seen on the live page links the live page, not an archive", () => {
+  const live: DatedChange = { ...CHANGE, window: { not_before: "2025-08-20", not_after: "2026-12-09" }, firstNew: snap("20261209000000", "https://card.test/live"), live: true };
+  const row = evidenceMarkdown(TIMELINE, [live], { snapshots: 1, spentUsd: 0 }).split("\n").find((l) => l.startsWith("| `/annual_fee`"));
+  assert.match(row ?? "", /\| \[live page, 2026-12-09\]\(https:\/\/card\.test\/live\) \|/);
+  assert.doesNotMatch(row ?? "", /web\.archive\.org\/web\/20261209000000/);
+});
+
+test("the evidence says whether the live page was the final reading", () => {
+  assert.match(evidenceMarkdown(TIMELINE, [], { snapshots: 3, spentUsd: 0, livePage: "https://card.test/live" }), /The final reading is the live page https:\/\/card\.test\/live\./);
+  assert.match(evidenceMarkdown(TIMELINE, [], { snapshots: 3, spentUsd: 0, livePage: null }), /The live page gave no reading, so the newest values come from the archive; check them against the live page\./);
+});

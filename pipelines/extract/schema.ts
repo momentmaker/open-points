@@ -47,6 +47,10 @@ export function extractedCardSchema(categories: [string, ...string[]]) {
           .string()
           .nullable()
           .describe("Give rates that share one spending cap any matching short label, e.g. 'bonus-2x'; null when the rate has its own cap or none"),
+        includes_program_points: z
+          .boolean()
+          .optional()
+          .describe("True when the rate is a total that adds the loyalty program's member, status or promotional points and the page doesn't state the card's own portion"),
         quote: z.string(),
       }),
     ),

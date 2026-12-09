@@ -1,7 +1,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { createSchemaValidator } from "../../src/schema.js";
-import { assembleTimeline, baseState, checkTimeline, eventKey, orderWindows, shortQuote, type BackfillTarget, type DatedChange } from "./assemble.js";
+import { assembleTimeline, baseState, checkTimeline, eventKey, finalEarnQuotes, liveChanges, orderWindows, shortQuote, type BackfillTarget, type DatedChange } from "./assemble.js";
+import { detectChanges } from "./changes.js";
 import { fee, obs, rate, snap } from "./fixtures.js";
 
 const ID = "us/cards/chase/sapphire-reserve";
@@ -136,4 +137,123 @@ test("a target without card_type starts with card_type unknown", () => {
 
 test("a target's card_type is kept", () => {
   assert.equal(baseState({ card: "X", urls: ["https://x"], static: { name: { en: "X" }, card_type: "charge" } }).card_type, "charge");
+});
+
+test("each earn rate of the final state keeps the quote it was last read with", () => {
+  const dropOther: DatedChange = { ...TRAVEL_ADD, path: "/earn/dining", op: "remove", from: rate("dining", 3), to: undefined, quote: null };
+  const quotes = finalEarnQuotes(OBSERVATIONS, [TRAVEL_ADD]);
+  assert.deepEqual([...quotes], [
+    ["/earn/dining", "quote for /earn/dining"],
+    ["/earn/travel", "3X on travel"],
+  ]);
+  assert.deepEqual([...finalEarnQuotes(OBSERVATIONS, [dropOther])], []);
+});
+
+const TODAY = "2026-12-09";
+const LIVE_PAGE = "https://card.test/page";
+const live = (values: Record<string, unknown>) => obs("20261209000000", values);
+const compare = (archived: ReturnType<typeof obs>[], now: ReturnType<typeof obs>) => liveChanges(archived, detectChanges(archived), now);
+const offer = (points: number, spend = 300000, months = 3) => ({
+  tiers: [{ spend: { amount: spend, currency: "USD" }, months, up_to: true, rewards: [{ type: "points", points, program: "us/programs/chase-ur" }] }],
+  eligibility_text: null,
+  via: null,
+});
+
+test("a fee the live page shows differently is a change from the archived value, dated from its last reading to today", () => {
+  const archived = [{ ...obs("20140301000000", { "/annual_fee": fee(9500) }), dataFrom: "2014-02-20" }];
+  const [change, ...rest] = compare(archived, live({ "/annual_fee": fee(12900) }));
+  assert.deepEqual(rest, []);
+  assert.deepEqual([change.path, change.op, change.from, change.to], ["/annual_fee", "set", fee(9500), fee(12900)]);
+  assert.deepEqual(change.window, { not_before: "2014-02-20", not_after: TODAY });
+  assert.equal(change.lastOld, archived[0].snapshot);
+  assert.equal(change.quote, "quote for /annual_fee");
+  assert.equal(change.live, true);
+  const timeline = assembleTimeline(ID, TARGET, archived, [change], TODAY);
+  assert.equal((timeline.initial.state as { annual_fee: { amount: number } }).annual_fee.amount, 9500);
+  assert.equal(timeline.initial.effective, "2014-03-01");
+});
+
+test("the live page is compared with the archive's final value, after the archived changes", () => {
+  const archived = OBSERVATIONS;
+  assert.deepEqual(compare(archived, live({ "/annual_fee": fee(55000) })), []);
+  assert.deepEqual(compare(archived, live({ "/annual_fee": fee(69500) })).map((c) => [c.from, c.to]), [[fee(55000), fee(69500)]]);
+});
+
+test("a field only the live page shows, or one the live page lacks, is left alone", () => {
+  const archived = [obs("20140301000000", { "/annual_fee": fee(9500), "/earn/dining": rate("dining", 3) }), obs("20140901000000", { "/annual_fee": fee(9500), "/earn/dining": rate("dining", 3) })];
+  assert.deepEqual(compare(archived, live({ "/offers/public": offer(80000), "/earn/travel": rate("travel", 2), "/fx_fee_bps": 300 })), []);
+  const timeline = assembleTimeline(ID, TARGET, archived, [], TODAY);
+  assert.equal((timeline.initial.state as { offers: unknown }).offers, null);
+});
+
+test("a rate the live page files under another key changes nothing", () => {
+  const archived = [obs("20140301000000", { "/earn/hotels": rate("hotels", 10) }), obs("20140901000000", { "/earn/hotels": rate("hotels", 10) })];
+  assert.deepEqual(compare(archived, live({ "/earn/hotels-portal": { ...rate("hotels", 10), channel: "portal" } })), []);
+});
+
+test("a rate the archive last read as removed isn't brought back by the live page", () => {
+  const archived = [
+    obs("20140301000000", { "/earn/hotels": rate("hotels", 10), "/earn/other": rate("other", 1) }),
+    obs("20140901000000", { "/earn/hotels": rate("hotels", 10), "/earn/other": rate("other", 1) }),
+    obs("20150301000000", { "/earn/other": rate("other", 1) }),
+    obs("20150901000000", { "/earn/other": rate("other", 1) }),
+  ];
+  assert.deepEqual(compare(archived, live({ "/earn/hotels": rate("hotels", 12) })), []);
+});
+
+test("only the fee amount can change from the live page", () => {
+  const waived = { ...fee(9500), first_year_waived: true };
+  const archived = [obs("20140301000000", { "/annual_fee": waived }), obs("20140901000000", { "/annual_fee": waived })];
+  assert.deepEqual(compare(archived, live({ "/annual_fee": fee(9500) })), []);
+  assert.deepEqual(compare(archived, live({ "/annual_fee": fee(12900) }))[0].to, { ...waived, amount: 12900 });
+});
+
+test("only an earn rate's points and spend can change from the live page", () => {
+  const capped = { ...rate("dining", 3), label: "3X at restaurants", cap: { amount: { amount: 150000, currency: "USD" }, period: "quarter" } };
+  const archived = [obs("20140301000000", { "/earn/dining": capped }), obs("20140901000000", { "/earn/dining": capped })];
+  assert.deepEqual(compare(archived, live({ "/earn/dining": { ...rate("dining", 3), channel: "direct" } })), []);
+  const [change] = compare(archived, live({ "/earn/dining": { ...rate("dining", 4), per: { amount: 200, currency: "USD" } } }));
+  assert.deepEqual(change.to, { ...capped, points: 4, per: { amount: 200, currency: "USD" } });
+});
+
+test("only an offer's points, spend, months and ceiling can change from the live page", () => {
+  const flat = (points: number) => {
+    const o = offer(points);
+    delete (o.tiers[0] as { up_to?: true }).up_to;
+    return o;
+  };
+  const ceiling = [obs("20140301000000", { "/offers/public": offer(100000) }), obs("20140901000000", { "/offers/public": offer(100000) })];
+  assert.deepEqual(compare(ceiling, live({ "/offers/public": offer(100000) })), []);
+  assert.deepEqual(compare(ceiling, live({ "/offers/public": offer(80000, 400000, 6) }))[0].to, offer(80000, 400000, 6));
+  assert.deepEqual(compare(ceiling, live({ "/offers/public": flat(80000) }))[0].to, flat(80000));
+  const fixed = [obs("20140301000000", { "/offers/public": flat(60000) }), obs("20140901000000", { "/offers/public": flat(60000) })];
+  assert.deepEqual(compare(fixed, live({ "/offers/public": offer(175000) }))[0].to, offer(175000));
+  const kept = { ...flat(60000), eligibility_text: "Not for current cardmembers" };
+  const withText = [obs("20140301000000", { "/offers/public": kept }), obs("20140901000000", { "/offers/public": kept })];
+  assert.deepEqual(compare(withText, live({ "/offers/public": flat(60000) })), []);
+});
+
+test("an event from the live page cites the live page, not an archive, and passes the dataset's checks", () => {
+  const [change] = compare(OBSERVATIONS, live({ "/annual_fee": fee(79500) }));
+  const timeline = assembleTimeline(ID, TARGET, OBSERVATIONS, [FEE_CHANGE, change], TODAY);
+  const event = timeline.events.find((e) => e.key === "2026-12-annual-fee");
+  assert.deepEqual(event?.sources, [
+    { url: LIVE_PAGE, archive_url: null, type: "primary", kind: "official-page", accessed: TODAY, quote: "quote for /annual_fee" },
+  ]);
+  assert.equal(event?.note, `First seen on the live page on ${TODAY}; the snapshot of 20200301000000 still showed the previous value.`);
+  assert.deepEqual(checkTimeline(createSchemaValidator(), timeline), []);
+});
+
+test("each final earn rate is quoted from its newest reading, the live page's when it changed the rate", () => {
+  const quoted = (timestamp: string, quote: string) => {
+    const o = obs(timestamp, { "/earn/hotels": rate("hotels", 26), "/earn/dining": rate("dining", 3) });
+    o.quotes.set("/earn/hotels", quote);
+    return o;
+  };
+  const archived = [quoted("20160101000000", "Earn 26 points total per $1 at IHG"), quoted("20250101000000", "Earn up to 26 points total per $1 at IHG")];
+  assert.equal(finalEarnQuotes(archived, []).get("/earn/hotels"), "Earn up to 26 points total per $1 at IHG");
+  const now = live({ "/earn/dining": rate("dining", 4) });
+  now.quotes.set("/earn/dining", "Earn up to 4X on dining");
+  const changes = liveChanges(archived, detectChanges(archived), now);
+  assert.equal(finalEarnQuotes(archived, changes).get("/earn/dining"), "Earn up to 4X on dining");
 });

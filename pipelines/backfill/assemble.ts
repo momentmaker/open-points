@@ -1,9 +1,10 @@
 import type { DateSpec } from "../../src/dates.js";
-import type { Change } from "../../src/pointer.js";
+import { deepEqual, type Change } from "../../src/pointer.js";
 import { findOverlaps, replaySteps, type Source, type Timeline, type TimelineEvent } from "../../src/replay.js";
 import type { SchemaValidator } from "../../src/schema.js";
-import { archiveUrl, type Snapshot } from "../wayback/wayback.js";
-import { firstEstablished, type DetectedChange } from "./changes.js";
+import { archiveUrl, snapshotDate, type Snapshot } from "../wayback/wayback.js";
+import { observedWindow } from "./bisect.js";
+import { finalReading, firstEstablished, type DetectedChange } from "./changes.js";
 import type { Observation } from "./observe.js";
 
 export const CARD_SCHEMA = "https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0/schema/v0/card.schema.json";
@@ -21,8 +22,10 @@ export interface DatedChange extends DetectedChange {
   lastOld: Snapshot;
   firstNew: Snapshot;
   quote: string | null;
+  live?: true;
 }
 
+const EARN = "/earn/";
 const TRACKED_PATHS = ["/network", "/annual_fee", "/fx_fee_bps", "/offers/public"];
 
 export function baseState(target: BackfillTarget): Record<string, unknown> {
@@ -62,15 +65,98 @@ export function eventKey(window: DateSpec, path: string, used: Set<string>): str
   return key;
 }
 
-function source(snapshot: Snapshot, quote: string | null, accessed: string): Source {
+type Fields = Record<string, unknown>;
+type Tier = Fields & { rewards: Fields[] };
+
+function withCoreOf(path: string, archived: unknown, live: unknown): unknown {
+  const a = archived as Fields;
+  const l = live as Fields;
+  if (path === "/annual_fee") return { ...a, amount: l.amount };
+  if (path.startsWith(EARN)) return { ...a, points: l.points, per: l.per };
+  if (path !== "/offers/public") return undefined;
+  const tiers = a.tiers as Tier[];
+  const liveTiers = l.tiers as Tier[];
+  const fits = tiers.length === liveTiers.length && tiers.every((t, i) => t.rewards.length === liveTiers[i].rewards.length);
+  if (!fits) return undefined;
+  return {
+    ...a,
+    tiers: tiers.map((t, i) => {
+      const { up_to: _archivedCeiling, ...rest } = t;
+      return {
+        ...rest,
+        spend: liveTiers[i].spend,
+        months: liveTiers[i].months,
+        ...(liveTiers[i].up_to ? { up_to: true } : {}),
+        rewards: t.rewards.map((r, j) => ({ ...r, points: liveTiers[i].rewards[j].points })),
+      };
+    }),
+  };
+}
+
+// The live page's text is read differently from the archived snapshots and
+// has no later reading to confirm it, so it may only correct the numbers of
+// a value the archive established: never add, remove or reword anything.
+export function liveChanges(observations: Observation[], changes: DetectedChange[], live: Observation): DatedChange[] {
+  return [...live.values].flatMap(([path, liveValue]) => {
+    const final = finalReading(observations, changes, path);
+    if (!final) return [];
+    const to = withCoreOf(path, final.value, liveValue);
+    if (to === undefined || deepEqual(to, final.value)) return [];
+    const lastArchived = observations[final.index];
+    return [
+      {
+        path,
+        op: "set" as const,
+        from: final.value,
+        to,
+        before: final.index,
+        after: observations.length,
+        window: observedWindow(lastArchived, live),
+        lastOld: lastArchived.snapshot,
+        firstNew: live.snapshot,
+        quote: live.quotes.get(path) ?? null,
+        live: true as const,
+      },
+    ];
+  });
+}
+
+function source(snapshot: Snapshot, quote: string | null, accessed: string, live = false): Source {
   return {
     url: snapshot.original,
-    archive_url: archiveUrl(snapshot),
+    archive_url: live ? null : archiveUrl(snapshot),
     type: "primary",
     kind: "official-page",
     accessed,
     quote: quote ? shortQuote(quote) : null,
   };
+}
+
+function firstEarn(observations: Observation[]): { path: string; value: unknown; index: number }[] {
+  const paths = [...new Set(observations.flatMap((o) => [...o.values.keys()]))].filter((p) => p.startsWith(EARN)).sort();
+  return paths.flatMap((path) => {
+    const first = firstEstablished(observations, path);
+    return first?.present ? [{ path, value: first.value, index: first.index }] : [];
+  });
+}
+
+export function finalEarnQuotes(observations: Observation[], changes: DatedChange[]): Map<string, string | null> {
+  const paths = new Set(firstEarn(observations).map(({ path }) => path));
+  for (const change of byWindow(changes)) {
+    if (!change.path.startsWith(EARN)) continue;
+    if (change.op === "remove") paths.delete(change.path);
+    else paths.add(change.path);
+  }
+  const readings = [
+    ...observations.map((o) => ({ date: o.date, quotes: o.quotes })),
+    ...changes.map((c) => ({ date: snapshotDate(c.firstNew), quotes: new Map(c.quote === null ? [] : [[c.path, c.quote]]) })),
+  ].sort((a, b) => a.date.localeCompare(b.date));
+  const newest = (path: string): string | null => readings.filter((r) => r.quotes.has(path)).at(-1)?.quotes.get(path) ?? null;
+  return new Map([...paths].sort().map((path) => [path, newest(path)]));
+}
+
+function byWindow(changes: DatedChange[]): DatedChange[] {
+  return [...changes].sort((a, b) => windowStart(a.window).localeCompare(windowStart(b.window)) || a.path.localeCompare(b.path));
 }
 
 function initial(target: BackfillTarget, observations: Observation[], accessed: string): Timeline["initial"] {
@@ -88,13 +174,10 @@ function initial(target: BackfillTarget, observations: Observation[], accessed: 
     cite(observations[first.index], path);
   }
   if (observations.some((o) => o.earnKnown)) {
-    const earnPaths = [...new Set(observations.flatMap((o) => [...o.values.keys()]))].filter((p) => p.startsWith("/earn/")).sort();
     const earn: Record<string, unknown> = {};
-    for (const path of earnPaths) {
-      const first = firstEstablished(observations, path);
-      if (!first?.present) continue;
-      earn[path.slice("/earn/".length)] = first.value;
-      cite(observations[first.index], path);
+    for (const { path, value, index } of firstEarn(observations)) {
+      earn[path.slice(EARN.length)] = value;
+      cite(observations[index], path);
     }
     state.earn = earn;
   }
@@ -117,17 +200,16 @@ export function assembleTimeline(
 ): Timeline {
   if (observations.length === 0) throw new Error(`No readable snapshots for ${id}`);
   const used = new Set<string>();
-  const ordered = [...changes].sort(
-    (a, b) => windowStart(a.window).localeCompare(windowStart(b.window)) || a.path.localeCompare(b.path),
-  );
-  const events: TimelineEvent[] = ordered.map((c) => ({
+  const events: TimelineEvent[] = byWindow(changes).map((c) => ({
     key: eventKey(c.window, c.path, used),
     announced: null,
     effective: c.window,
     audience: "new",
     changes: [operation(c)],
-    sources: [source(c.firstNew, c.quote, accessed)],
-    note: `First shown in the Wayback snapshot of ${c.firstNew.timestamp}; the snapshot of ${c.lastOld.timestamp} still showed the previous value.`,
+    sources: [source(c.firstNew, c.quote, accessed, c.live)],
+    note: c.live
+      ? `First seen on the live page on ${accessed}; the snapshot of ${c.lastOld.timestamp} still showed the previous value.`
+      : `First shown in the Wayback snapshot of ${c.firstNew.timestamp}; the snapshot of ${c.lastOld.timestamp} still showed the previous value.`,
   }));
   return { $schema: CARD_SCHEMA, id, initial: initial(target, observations, accessed), events };
 }

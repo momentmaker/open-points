@@ -5,7 +5,7 @@ import { checkTimeline } from "../backfill/assemble.js";
 import { factQuotes, trackedValues, type Extractor } from "../backfill/observe.js";
 import { branchFor } from "../backfill/pr.js";
 import { BudgetExceededError } from "../extract/budget.js";
-import { toCardFacts } from "../extract/facts.js";
+import { programTotalKeys, toCardFacts } from "../extract/facts.js";
 import { describeValue } from "../leads/questions.js";
 import type { Change } from "../../src/pointer.js";
 import { blobKey, type BlobStore } from "./blob.js";
@@ -117,8 +117,10 @@ async function compareWithData(
   const page = pageStatus(deps.status, target.url);
   const confirmed = new Set(page.pendingRemovals ?? []);
   const seenMissing: string[] = [];
+  const unknown = new Set([...programTotalKeys(extracted)].map((key) => `/earn/${key}`));
   const changes = diffState(state, trackedValues(facts), facts.earn !== undefined).filter((change) => {
     if (change.op !== "remove" || !change.path.startsWith("/earn/")) return true;
+    if (unknown.has(change.path)) return false;
     seenMissing.push(change.path);
     return confirmed.has(change.path);
   });

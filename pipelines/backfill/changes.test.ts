@@ -133,3 +133,68 @@ test("an earn rate that moves to the travel portal is a change", () => {
 test("a channel flip doesn't hide a change in points", () => {
   assert.equal(sameIgnoringWording({ ...rate("hotels", 10), channel: "any" }, { ...rate("hotels", 12), channel: "direct" }), false);
 });
+
+const T6 = [...T, "20200401000000"];
+const series = (readings: Record<string, unknown>[]) => readings.map((values, i) => obs(T6[i], { "/earn/other": rate("other", 1), ...values }));
+
+test("an earn rate that goes missing and comes back unchanged was misread, not removed and re-added", () => {
+  const dining = rate("dining", 3);
+  const reworded = { ...dining, label: "3x points at restaurants" };
+  const readings = series([{ "/earn/dining": dining }, { "/earn/dining": dining }, {}, {}, { "/earn/dining": reworded }, { "/earn/dining": reworded }]);
+  assert.deepEqual(detectChanges(readings), []);
+});
+
+test("an earn rate that goes missing for good is still a removal", () => {
+  const dining = rate("dining", 3);
+  const readings = series([{ "/earn/dining": dining }, { "/earn/dining": dining }, {}, {}]);
+  assert.deepEqual(detectChanges(readings).map((c) => [c.path, c.op, c.before, c.after]), [["/earn/dining", "remove", 1, 2]]);
+});
+
+test("an earn rate that comes back paying something else is a removal and an add", () => {
+  const readings = series([{ "/earn/dining": rate("dining", 3) }, { "/earn/dining": rate("dining", 3) }, {}, {}, { "/earn/dining": rate("dining", 4) }, { "/earn/dining": rate("dining", 4) }]);
+  assert.deepEqual(
+    detectChanges(readings).map((c) => [c.path, c.op, c.before, c.after]),
+    [
+      ["/earn/dining", "remove", 1, 2],
+      ["/earn/dining", "add", 3, 4],
+    ],
+  );
+});
+
+const dinedAt = (dates: [string, boolean][]) =>
+  dates.map(([timestamp, has]) => obs(timestamp, { "/earn/other": rate("other", 1), ...(has ? { "/earn/dining": rate("dining", 3) } : {}) }));
+
+test("an earn rate back unchanged within two years of its last reading was misread", () => {
+  const readings = dinedAt([["20150101000000", true], ["20150401000000", true], ["20151001000000", false], ["20160101000000", false], ["20170301000000", true], ["20170601000000", true]]);
+  assert.deepEqual(detectChanges(readings), []);
+});
+
+test("an earn rate back unchanged more than two years after its last reading was removed and re-added", () => {
+  const readings = dinedAt([["20150101000000", true], ["20150401000000", true], ["20160101000000", false], ["20190101000000", false], ["20240101000000", true], ["20240401000000", true]]);
+  assert.deepEqual(
+    detectChanges(readings).map((c) => [c.path, c.op, c.before, c.after]),
+    [
+      ["/earn/dining", "remove", 1, 2],
+      ["/earn/dining", "add", 3, 4],
+    ],
+  );
+});
+
+test("an earn rate read as a total with the program's points is unknown, not removed", () => {
+  const hotels = { "/earn/hotels": rate("hotels", 10), "/earn/other": rate("other", 1) };
+  const totalOnly = (timestamp: string) => obs(timestamp, { "/earn/other": rate("other", 1) }, true, ["/earn/hotels"]);
+  assert.deepEqual(detectChanges([obs(T[0], hotels), obs(T[1], hotels), totalOnly(T[2]), totalOnly(T[3])]), []);
+  const change = { path: "/earn/hotels", op: "remove" as const, from: rate("hotels", 10), before: 0, after: 1 };
+  assert.equal(classify(totalOnly(T[2]), change), "unknown");
+});
+
+test("a gap is measured from the last reading that showed the rate, so sparse snapshots can't hide a long one", () => {
+  const readings = dinedAt([["20150101000000", true], ["20150401000000", true], ["20170901000000", false], ["20180101000000", false], ["20180601000000", true], ["20180901000000", true]]);
+  assert.deepEqual(
+    detectChanges(readings).map((c) => [c.path, c.op]),
+    [
+      ["/earn/dining", "remove"],
+      ["/earn/dining", "add"],
+    ],
+  );
+});

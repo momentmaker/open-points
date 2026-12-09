@@ -5,11 +5,11 @@ import { dirname, join } from "node:path";
 import { promisify } from "node:util";
 import { formatJson } from "../src/canonical.js";
 import { createSchemaValidator } from "../src/schema.js";
-import { assembleTimeline, checkTimeline, orderWindows, windowStart, type BackfillTarget, type DatedChange } from "../pipelines/backfill/assemble.js";
+import { assembleTimeline, checkTimeline, finalEarnQuotes, liveChanges, orderWindows, windowStart, type BackfillTarget, type DatedChange } from "../pipelines/backfill/assemble.js";
 import { bisect, changeWindow, observedWindow } from "../pipelines/backfill/bisect.js";
 import { classify, detectChanges } from "../pipelines/backfill/changes.js";
 import { evidenceMarkdown } from "../pipelines/backfill/evidence.js";
-import { liveBlock, PacedLiveRenderer } from "../pipelines/backfill/live.js";
+import { liveUrlFor, PacedLiveRenderer, readLive } from "../pipelines/backfill/live.js";
 import { SnapshotObserver, type Observation } from "../pipelines/backfill/observe.js";
 import { ensureCleanBase, openPullRequest, type Run } from "../pipelines/backfill/pr.js";
 import { choiceFlag, numberFlag } from "../pipelines/cli/args.js";
@@ -102,8 +102,8 @@ function recordCost(): void {
 }
 
 try {
-  const blocked = await liveBlock(live, id, target.urls, target.render === true);
-  if (blocked) throw new BackfillStop(blocked);
+  const livePages = await readLive(live, id, target.urls, target.render === true);
+  if (!livePages.ok) throw new BackfillStop(livePages.message);
 
   const all = await listSnapshotsForUrls(fetcher, target.urls, today.replace(/-/g, ""));
   const sample = quarterlySample(all);
@@ -127,7 +127,10 @@ try {
         `${toRender} of ${sample.length} samples still need rendering: about ${toRender} minutes at one render a minute, plus up to 4 renders per change found.`,
       );
     }
-    const counts = { sampleReads: sample.length, storedReads: stored, maxProbesPerChange: 4 };
+    const liveUrl = target.urls[target.urls.length - 1];
+    const liveCtx = { cardName: target.card, pageUrl: liveUrl, snapshotDate: today, categories };
+    if (extractor.isStored(livePages.texts.get(liveUrl) ?? "", liveCtx)) stored += 1;
+    const counts = { sampleReads: sample.length + 1, storedReads: stored, maxProbesPerChange: 4 };
     console.log(
       via === "session"
         ? sessionEstimateText(counts)
@@ -142,9 +145,16 @@ try {
     const observation = await observer.observe(snapshot);
     if (observation) observations.push(observation);
   }
+  if (observations.length === 0) {
+    throw new BackfillStop("No readable snapshots: every sampled page was blank, unreadable or not about this card.");
+  }
+  const liveUrl = liveUrlFor(target.urls, observations);
+  const liveReading = await observer.observeLive(liveUrl, livePages.texts.get(liveUrl) ?? "", today);
+  if (!liveReading) console.log(`  ${id}: no live reading from ${liveUrl}; the newest values come from the archive`);
 
+  const detected = detectChanges(observations);
   const dated: DatedChange[] = [];
-  for (const change of detectChanges(observations)) {
+  for (const change of detected) {
     const narrowed = await bisect({
       all,
       lastOld: observations[change.before].snapshot,
@@ -161,12 +171,10 @@ try {
       quote: after?.quotes.get(change.path) ?? null,
     });
   }
+  if (liveReading) dated.push(...liveChanges(observations, detected, liveReading));
   const ordered = orderWindows(dated, observations[0]?.date);
   ordered.sort((a, b) => windowStart(a.window).localeCompare(windowStart(b.window)) || a.path.localeCompare(b.path));
 
-  if (observations.length === 0) {
-    throw new BackfillStop("No readable snapshots: every sampled page was blank, unreadable or not about this card.");
-  }
   const timeline = assembleTimeline(id, target, observations, ordered, today);
   mkdirSync(outDir, { recursive: true });
   const issues = checkTimeline(createSchemaValidator(), timeline);
@@ -179,7 +187,7 @@ try {
   mkdirSync(dirname(join(root, file)), { recursive: true });
   writeFileSync(join(root, file), formatJson(timeline));
   const bodyFile = join(outDir, `${slug}.md`);
-  writeFileSync(bodyFile, evidenceMarkdown(timeline, ordered, { snapshots: observations.length, spentUsd: budget.spent }));
+  writeFileSync(bodyFile, evidenceMarkdown(timeline, ordered, { snapshots: observations.length, spentUsd: budget.spent, livePage: liveReading ? liveUrl : null }, finalEarnQuotes(observations, ordered)));
   console.log(`Wrote ${file} with ${timeline.events.length} event(s). Evidence: .cache/backfill/${slug}.md. Spent $${budget.spent.toFixed(2)}.`);
   if (!dryRun) console.log(`Opened ${await openPullRequest(run, { id, file, bodyFile })}`);
 } catch (error) {
