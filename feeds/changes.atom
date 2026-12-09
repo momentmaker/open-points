@@ -1027,18 +1027,6 @@
     <updated>2026-01-14T00:00:00Z</updated>
   </entry>
   <entry>
-    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/ihg-premier#2026-01-earn-hotels</id>
-    <title>IHG One Rewards Premier Credit Card: earn rate on hotels terms changed (new applicants)</title>
-    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/ihg-premier.json"/>
-    <updated>2026-01-14T00:00:00Z</updated>
-  </entry>
-  <entry>
-    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/ihg-premier#2026-01-earn-other</id>
-    <title>IHG One Rewards Premier Credit Card: earn rate on other terms changed (new applicants)</title>
-    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/ihg-premier.json"/>
-    <updated>2026-01-14T00:00:00Z</updated>
-  </entry>
-  <entry>
     <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/ihg-premier#2026-01-earn-travel</id>
     <title>IHG One Rewards Premier Credit Card: earn rate on travel terms changed (new applicants)</title>
     <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/ihg-premier.json"/>
@@ -1147,32 +1135,8 @@
     <updated>2025-10-10T00:00:00Z</updated>
   </entry>
   <entry>
-    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/ihg-premier#2025-10-earn-dining</id>
-    <title>IHG One Rewards Premier Credit Card: earn rate on dining terms changed (new applicants)</title>
-    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/ihg-premier.json"/>
-    <updated>2025-10-04T00:00:00Z</updated>
-  </entry>
-  <entry>
-    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/ihg-premier#2025-10-earn-gas</id>
-    <title>IHG One Rewards Premier Credit Card: earn rate on gas terms changed (new applicants)</title>
-    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/ihg-premier.json"/>
-    <updated>2025-10-04T00:00:00Z</updated>
-  </entry>
-  <entry>
     <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/ihg-premier#2025-10-earn-hotels</id>
     <title>IHG One Rewards Premier Credit Card: earn rate on hotels terms changed (new applicants)</title>
-    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/ihg-premier.json"/>
-    <updated>2025-10-04T00:00:00Z</updated>
-  </entry>
-  <entry>
-    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/ihg-premier#2025-10-earn-other</id>
-    <title>IHG One Rewards Premier Credit Card: earn rate on other terms changed (new applicants)</title>
-    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/ihg-premier.json"/>
-    <updated>2025-10-04T00:00:00Z</updated>
-  </entry>
-  <entry>
-    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/ihg-premier#2025-10-earn-travel</id>
-    <title>IHG One Rewards Premier Credit Card: earn rate on travel terms changed (new applicants)</title>
     <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/ihg-premier.json"/>
     <updated>2025-10-04T00:00:00Z</updated>
   </entry>
@@ -1205,5 +1169,41 @@
     <title>Marriott Bonvoy Boundless® Credit Card: public welcome offer: 100,000 points after $3,000 in 3 months → 125,000 points after $3,000 in 3 months (new applicants)</title>
     <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/marriott-boundless.json"/>
     <updated>2025-09-25T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/amex/business-platinum#2025-09-earn-construction-hardware</id>
+    <title>The Business Platinum Card from American Express: earn rate on construction-hardware: new, 2x [unverified]</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/business-platinum.json"/>
+    <updated>2025-09-18T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/amex/business-platinum#2025-09-earn-electronics</id>
+    <title>The Business Platinum Card from American Express: earn rate on electronics: new, 2x [unverified]</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/business-platinum.json"/>
+    <updated>2025-09-18T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/amex/business-platinum#2025-09-earn-large-purchases</id>
+    <title>The Business Platinum Card from American Express: earn rate on large-purchases: new, 2x [unverified]</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/business-platinum.json"/>
+    <updated>2025-09-18T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/amex/business-platinum#2025-09-earn-shipping</id>
+    <title>The Business Platinum Card from American Express: earn rate on shipping: new, 2x [unverified]</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/business-platinum.json"/>
+    <updated>2025-09-18T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/amex/business-platinum#2025-09-earn-software-cloud</id>
+    <title>The Business Platinum Card from American Express: earn rate on software-cloud: new, 2x [unverified]</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/business-platinum.json"/>
+    <updated>2025-09-18T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/amex/platinum#2025-11-annual-fee</id>
+    <title>The Platinum Card from American Express: annual fee: $695 → $895 (new applicants)</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/platinum.json"/>
+    <updated>2025-09-18T00:00:00Z</updated>
   </entry>
 </feed>
