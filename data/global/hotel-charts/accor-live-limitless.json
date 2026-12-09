@@ -24,12 +24,15 @@
     ],
     "state": {
       "categories": null,
-      "dynamic": null,
+      "dynamic": {
+        "cap": null,
+        "floor": null
+      },
       "notes": {
         "free_night": null,
-        "other": "There is no award chart; Reward Points are a fixed-value discount on the stay (2,000 points = EUR 40 off when booking online; at the hotel the minimum is 1,000 points = EUR 20 off), with up to 1,000,000 points per stay, and IntercityHotel, Steigenberger, MAXX, Jaz in the City and Zleep hotels don't accept points."
+        "other": "There is no award chart: Reward Points are a fixed-value discount on the cash price (1,000 points = EUR 20 off, 2,000 points = EUR 40 off, then multiples of 2,000, so 50 points per euro), so a night's cost in points follows its cash rate; up to 1,000,000 points per stay, taxes may not be payable with points, and IntercityHotel, Steigenberger, MAXX, Jaz in the City and Zleep hotels don't accept points."
       },
-      "pricing": "unknown",
+      "pricing": "dynamic",
       "program": "global/programs/accor-live-limitless"
     }
   }
