@@ -9,7 +9,7 @@ import { leadsSchema, type ConfirmedLead, type Lead } from "../leads/types.js";
 import { replay } from "../../src/replay.js";
 import { capTitle, checkPage, currentTimeline, type PageDeps } from "./check.js";
 import type { Classification, FeedClassifier, FeedItem, FeedSource, SkipKind, Tracked } from "./feeds.js";
-import { newItems, offerAmounts, parseFeed, titleSkip } from "./feeds.js";
+import { dollarAmounts, newItems, offerAmounts, parseFeed, titleSkip } from "./feeds.js";
 import { LEAD_LABEL, upsertIssue, WATCH_LABEL } from "./forge.js";
 import { askStructured } from "./model.js";
 import { pruneSeen, type SkippedPost, type StatusData, type WatchConfig } from "./status.js";
@@ -63,25 +63,36 @@ async function issueFor(item: FeedItem, verdict: Classification, deps: PostDeps,
   return "issue";
 }
 
-type OfferState = { offers?: { public?: { tiers?: { rewards?: { points?: number }[] }[] } | null } | null };
+type OfferState = {
+  annual_fee?: { amount?: number } | null;
+  offers?: { public?: { tiers?: { spend?: { amount?: number }; rewards?: { points?: number }[] }[] } | null } | null;
+};
 
-async function recordedOfferPoints(cardIds: string[], deps: PostDeps): Promise<Set<number>> {
-  const points = new Set<number>();
+interface RecordedOffer {
+  points: Set<number>;
+  dollars: Set<number>;
+}
+
+async function recordedOffer(cardIds: string[], deps: PostDeps): Promise<RecordedOffer> {
+  const recorded: RecordedOffer = { points: new Set(), dollars: new Set() };
   for (const id of cardIds) {
     const target = deps.targets.find((t) => t.id === id) as WatchTarget;
     const state = replay(await currentTimeline(target, deps.page), "new").state as OfferState;
+    if (typeof state.annual_fee?.amount === "number") recorded.dollars.add(state.annual_fee.amount / 100);
     for (const tier of state.offers?.public?.tiers ?? []) {
-      for (const reward of tier.rewards ?? []) if (typeof reward.points === "number") points.add(reward.points);
+      if (typeof tier.spend?.amount === "number") recorded.dollars.add(tier.spend.amount / 100);
+      for (const reward of tier.rewards ?? []) if (typeof reward.points === "number") recorded.points.add(reward.points);
     }
   }
-  return points;
+  return recorded;
 }
 
 async function offerIsRecorded(item: FeedItem, cardIds: string[], deps: PostDeps): Promise<boolean> {
   const named = offerAmounts(`${item.title}\n${item.summary}`);
   if (named.length === 0 || cardIds.length === 0) return false;
-  const recorded = await recordedOfferPoints(cardIds, deps);
-  return named.every((points) => recorded.has(points));
+  const recorded = await recordedOffer(cardIds, deps);
+  const dollars = dollarAmounts(`${item.title}\n${item.summary}`);
+  return named.every((points) => recorded.points.has(points)) && dollars.every((amount) => recorded.dollars.has(amount));
 }
 
 async function skipHonored(item: FeedItem, verdict: Classification, cardIds: string[], deps: PostDeps): Promise<boolean> {

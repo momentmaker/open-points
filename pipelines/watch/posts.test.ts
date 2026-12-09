@@ -331,6 +331,24 @@ test("an offer-ending post naming an offer we haven't recorded opens a lead issu
   assert.equal(page.forge.issues[0].title, "Lead: Amex Gold: Increased 80K welcome offer (Last Call)");
 });
 
+test("an offer-ending post with the recorded points but a different spend opens a lead issue", async () => {
+  const { d, page } = postDeps();
+  page.readMain = recordedOffers(80_000);
+  await seen(page, OLD_PAGE, "2026-11-30");
+  page.pages = { read: async () => ({ ok: true, text: OLD_PAGE }) };
+  const item = { ...POST, title: "Amex Gold: 80K welcome offer (Last Call)", summary: "80,000 points after you spend $6,000 in 6 months" };
+  assert.equal(await handlePost(item, noise("offer-ending"), d), "issue");
+});
+
+test("an offer-ending post naming a dollar amount we don't hold, such as a new credit, opens a lead issue", async () => {
+  const { d, page } = postDeps();
+  page.readMain = recordedOffers(80_000);
+  await seen(page, OLD_PAGE, "2026-11-30");
+  page.pages = { read: async () => ({ ok: true, text: OLD_PAGE }) };
+  const item = { ...POST, title: "Amex Gold: 80K + $300 dining credit (Last Call)", summary: "80,000 points after you spend $1,000" };
+  assert.equal(await handlePost(item, noise("offer-ending"), d), "issue");
+});
+
 test("an offer-ending post that names no amount opens a lead issue", async () => {
   const { d, page } = postDeps();
   page.readMain = recordedOffers(80_000);

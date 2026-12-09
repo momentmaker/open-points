@@ -105,6 +105,12 @@ export function offerAmounts(text: string): number[] {
   return [...new Set([...written, ...thousands])];
 }
 
+export function dollarAmounts(text: string): number[] {
+  const thousands = [...text.matchAll(/\$(\d+(?:\.\d+)?)\s?K\b/gi)].map((m) => Math.round(Number(m[1]) * 1000));
+  const plain = [...text.matchAll(/\$(\d{1,3}(?:,\d{3})+|\d+)(?![\d,]|\.\d|\s?K\b)/gi)].map((m) => Number(m[1].replaceAll(",", "")));
+  return [...new Set([...plain, ...thousands])];
+}
+
 function skippedUnchanged(item: FeedItem, status: StatusData): boolean {
   const skipped = status.feedsSkipped[item.guid];
   return skipped !== undefined && skipped.title === item.title && skipped.published === item.published;

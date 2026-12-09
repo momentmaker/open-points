@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { emptyStatus } from "./status.js";
 import type { Dataset, Entity } from "../../src/dataset.js";
-import { CLASSIFY_SYSTEM_PROMPT, classifyMessage, dynamicallyPriced, newItems, offerAmounts, parseFeed, SKIP_KINDS, titleSkip, type FeedItem } from "./feeds.js";
+import { CLASSIFY_SYSTEM_PROMPT, classifyMessage, dynamicallyPriced, newItems, dollarAmounts, offerAmounts, parseFeed, SKIP_KINDS, titleSkip, type FeedItem } from "./feeds.js";
 
 const RSS = `<?xml version="1.0"?><rss version="2.0"><channel><title>DoC</title>
 <item><title>Amex Gold Annual Fee Going To $350</title><link>https://www.doctorofcredit.com/amex-gold-350/</link>
@@ -109,4 +109,9 @@ test("a skipped post stays out of the new posts until its title or date changes"
   assert.ok(!newItems([item], status).includes(item));
   assert.equal(newItems([{ ...item, title: "Amex Gold Annual Fee Now $350" }], status).length, 1);
   assert.equal(newItems([{ ...item, published: "2026-12-08" }], status).length, 1);
+});
+
+test("dollar amounts are read as plain dollars, written out or in thousands", () => {
+  assert.deepEqual(dollarAmounts("spend $4,000 in 3 months, $95 annual fee, a $300 credit and $1.5K more").sort((a, b) => a - b), [95, 300, 1500, 4000]);
+  assert.deepEqual(dollarAmounts("80,000 points or 80K"), []);
 });
