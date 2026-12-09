@@ -14,6 +14,7 @@ const ABSENT = Symbol("absent");
 
 interface Reading {
   index: number;
+  date: string;
   value: unknown;
 }
 
@@ -53,7 +54,7 @@ function counts(observation: Observation, path: string): boolean {
 }
 
 function readings(observations: Observation[], path: string): Reading[] {
-  return observations.flatMap((o, index) => (counts(o, path) ? [{ index, value: readingOf(o, path) }] : []));
+  return observations.flatMap((o, index) => (counts(o, path) ? [{ index, date: o.date, value: readingOf(o, path) }] : []));
 }
 
 function establishedAt(series: Reading[]): number {
@@ -82,10 +83,17 @@ function toChange(path: string, old: Reading, next: Reading): DetectedChange {
   return { ...base, op: "set", from: old.value, to: next.value };
 }
 
+const MISREAD_GAP_DAYS = 730;
+
+function daysBetween(from: string, to: string): number {
+  return (Date.parse(to) - Date.parse(from)) / 86_400_000;
+}
+
 function comesBack(series: Reading[], absentAt: number, value: unknown): boolean {
-  if (series[absentAt].value !== ABSENT) return false;
+  const absent = series[absentAt];
+  if (absent.value !== ABSENT) return false;
   const reappears = series.slice(absentAt + 1).find((r) => r.value !== ABSENT);
-  return reappears !== undefined && same(reappears.value, value);
+  return reappears !== undefined && same(reappears.value, value) && daysBetween(absent.date, reappears.date) <= MISREAD_GAP_DAYS;
 }
 
 export function detectChanges(observations: Observation[]): DetectedChange[] {
@@ -98,7 +106,7 @@ export function detectChanges(observations: Observation[]): DetectedChange[] {
     for (let i = start + 1; i < series.length; i += 1) {
       const next = series[i];
       if (same(next.value, current.value)) {
-        current = { index: next.index, value: current.value };
+        current = { ...next, value: current.value };
         continue;
       }
       const lasting = i === series.length - 1 || same(series[i + 1].value, next.value);

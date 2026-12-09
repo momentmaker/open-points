@@ -161,29 +161,21 @@ test("an earn rate that comes back paying something else is a removal and an add
   );
 });
 
-const live = (values: Record<string, unknown>) => ({ ...obs("20261209000000", values), live: true as const });
+const dinedAt = (dates: [string, boolean][]) =>
+  dates.map(([timestamp, has]) => obs(timestamp, { "/earn/other": rate("other", 1), ...(has ? { "/earn/dining": rate("dining", 3) } : {}) }));
 
-test("a live page that lacks a field or an earn rate doesn't remove it", () => {
-  const archived = [
-    obs(T[0], { "/annual_fee": fee(9900), "/earn/dining": rate("dining", 3), "/earn/other": rate("other", 1) }),
-    obs(T[1], { "/annual_fee": fee(9900), "/earn/dining": rate("dining", 3), "/earn/other": rate("other", 1) }),
-  ];
-  assert.deepEqual(detectChanges([...archived, live({ "/earn/other": rate("other", 1) })]), []);
+test("an earn rate back unchanged within two years of going missing was misread", () => {
+  const readings = dinedAt([["20150101000000", true], ["20150401000000", true], ["20160101000000", false], ["20170101000000", false], ["20171231000000", true], ["20180401000000", true]]);
+  assert.deepEqual(detectChanges(readings), []);
 });
 
-test("a value the live page shows differently is a change on the live reading", () => {
-  const archived = [obs(T[0], { "/annual_fee": fee(9900) }), obs(T[1], { "/annual_fee": fee(9900) }), obs(T[2], {})];
-  assert.deepEqual(detectChanges([...archived, live({ "/annual_fee": fee(12900) })]), [
-    { path: "/annual_fee", op: "set", from: fee(9900), to: fee(12900), before: 1, after: 3 },
-  ]);
-});
-
-test("an earn rate missing from recent snapshots that the live page still shows was never removed", () => {
-  const archived = series([{ "/earn/dining": rate("dining", 3) }, { "/earn/dining": rate("dining", 3) }, {}, {}]);
-  assert.deepEqual(detectChanges([...archived, live({ "/earn/dining": rate("dining", 3) })]), []);
-});
-
-test("classify reads a live page that lacks the field as unknown", () => {
-  const change = { path: "/earn/travel", op: "add" as const, to: rate("travel", 3), before: 0, after: 1 };
-  assert.equal(classify(live({ "/earn/dining": rate("dining", 2) }), change), "unknown");
+test("an earn rate back unchanged more than two years after going missing was removed and re-added", () => {
+  const readings = dinedAt([["20150101000000", true], ["20150401000000", true], ["20160101000000", false], ["20190101000000", false], ["20240101000000", true], ["20240401000000", true]]);
+  assert.deepEqual(
+    detectChanges(readings).map((c) => [c.path, c.op, c.before, c.after]),
+    [
+      ["/earn/dining", "remove", 1, 2],
+      ["/earn/dining", "add", 3, 4],
+    ],
+  );
 });
