@@ -12,13 +12,28 @@
         "quote": "Transfer rates vary between Capital One airline partners, but most offer a 1:1 conversion ratio:",
         "type": "primary",
         "url": "https://www.capitalone.com/learn-grow/money-management/venture-miles-transfer-partnerships/"
+      },
+      {
+        "accessed": "2026-12-08",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "Air China, Alaska Airlines, American Airlines, British Airways, Fiji Airways, Finnair, Iberia, Japan Airlines, LATAM, Malaysia Airlines, Qantas, Qatar Airways",
+        "type": "primary",
+        "url": "https://www.cathaypacific.com/cx/en_US/faqs/cathay-membership-programme/asia-miles/spend-miles-when-you-fly/how-can-i-redeem-a-ticket-online.html"
       }
     ],
     "state": {
       "bookable": {
         "default": "alliance",
         "exclude": null,
-        "include": null
+        "include": {
+          "ca": {
+            "note": null
+          },
+          "la": {
+            "note": null
+          }
+        }
       },
       "links": {
         "official": null

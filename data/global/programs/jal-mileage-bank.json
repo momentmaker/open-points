@@ -12,13 +12,37 @@
         "quote": "Other airline partners offer a 2:1.5 conversion ratio:",
         "type": "primary",
         "url": "https://www.capitalone.com/learn-grow/money-management/venture-miles-transfer-partnerships/"
+      },
+      {
+        "accessed": "2026-12-08",
+        "archive_url": null,
+        "kind": "blog",
+        "quote": null,
+        "type": "secondary",
+        "url": "https://upgradedpoints.com/travel/airlines/how-to-redeem-japan-airlines-bank-miles/"
       }
     ],
     "state": {
       "bookable": {
         "default": "alliance",
         "exclude": null,
-        "include": null
+        "include": {
+          "af": {
+            "note": null
+          },
+          "ek": {
+            "note": null
+          },
+          "ga": {
+            "note": null
+          },
+          "la": {
+            "note": null
+          },
+          "mu": {
+            "note": null
+          }
+        }
       },
       "links": {
         "official": null

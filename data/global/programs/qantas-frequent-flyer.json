@@ -1,7 +1,74 @@
 {
   "$schema": "https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0/schema/v0/program.schema.json",
   "id": "global/programs/qantas-frequent-flyer",
-  "events": [],
+  "events": [
+    {
+      "announced": null,
+      "audience": "all",
+      "changes": [
+        {
+          "from": {
+            "af": {
+              "note": null
+            },
+            "ci": {
+              "note": null
+            },
+            "ek": {
+              "note": null
+            },
+            "kl": {
+              "note": null
+            },
+            "la": {
+              "note": null
+            },
+            "mu": {
+              "note": null
+            },
+            "nz": {
+              "note": null
+            }
+          },
+          "op": "set",
+          "path": "/bookable/include",
+          "to": {
+            "af": {
+              "note": null
+            },
+            "ci": {
+              "note": null
+            },
+            "ek": {
+              "note": null
+            },
+            "kl": {
+              "note": null
+            },
+            "la": {
+              "note": null
+            },
+            "mu": {
+              "note": null
+            }
+          }
+        }
+      ],
+      "effective": "2027-04-07",
+      "key": "2027-04-air-new-zealand-ends",
+      "note": null,
+      "sources": [
+        {
+          "accessed": "2026-12-08",
+          "archive_url": null,
+          "kind": "official-page",
+          "quote": "Our partnership with Air New Zealand ends on 7 April 2027.",
+          "type": "primary",
+          "url": "https://www.qantas.com/en-au/where-we-fly/partner-airlines/air-new-zealand"
+        }
+      ]
+    }
+  ],
   "initial": {
     "effective": "2026-12-03",
     "sources": [
@@ -12,13 +79,91 @@
         "quote": "Transfer rates vary between Capital One airline partners, but most offer a 1:1 conversion ratio:",
         "type": "primary",
         "url": "https://www.capitalone.com/learn-grow/money-management/venture-miles-transfer-partnerships/"
+      },
+      {
+        "accessed": "2026-12-08",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "You can use your Qantas Points to book Classic Flight Rewards on eligible flights with an Air France (AF) flight number.",
+        "type": "primary",
+        "url": "https://www.qantas.com/en-au/where-we-fly/partner-airlines/air-france"
+      },
+      {
+        "accessed": "2026-12-08",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "You can use your Qantas Points to book Classic Flight Rewards on eligible flights with an Air New Zealand (NZ) flight number.",
+        "type": "primary",
+        "url": "https://www.qantas.com/en-au/where-we-fly/partner-airlines/air-new-zealand"
+      },
+      {
+        "accessed": "2026-12-08",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "You can use your Qantas Points to book Classic Flight Rewards on eligible flights with a China Airlines (CI) flight number.",
+        "type": "primary",
+        "url": "https://www.qantas.com/en-au/where-we-fly/partner-airlines/china-airlines"
+      },
+      {
+        "accessed": "2026-12-08",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "You can use your Qantas Points to book Classic Flight Rewards on eligible flights with a China Eastern (MU) flight number.",
+        "type": "primary",
+        "url": "https://www.qantas.com/en-au/where-we-fly/partner-airlines/china-eastern"
+      },
+      {
+        "accessed": "2026-12-08",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "You can use your Qantas Points to book Classic Flight Rewards on eligible flights with an Emirates (EK) flight number.",
+        "type": "primary",
+        "url": "https://www.qantas.com/en-au/where-we-fly/partner-airlines/emirates"
+      },
+      {
+        "accessed": "2026-12-08",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "You can use your Qantas Points to book Classic Flight Rewards on eligible flights with a KLM (KL) flight number.",
+        "type": "primary",
+        "url": "https://www.qantas.com/en-au/where-we-fly/partner-airlines/klm-airlines"
+      },
+      {
+        "accessed": "2026-12-08",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "You can use your Qantas Points to book Classic Flight Rewards on eligible flights with a LATAM (LA) flight number.",
+        "type": "primary",
+        "url": "https://www.qantas.com/en-au/where-we-fly/partner-airlines/latam-airlines"
       }
     ],
     "state": {
       "bookable": {
         "default": "alliance",
         "exclude": null,
-        "include": null
+        "include": {
+          "af": {
+            "note": null
+          },
+          "ci": {
+            "note": null
+          },
+          "ek": {
+            "note": null
+          },
+          "kl": {
+            "note": null
+          },
+          "la": {
+            "note": null
+          },
+          "mu": {
+            "note": null
+          },
+          "nz": {
+            "note": null
+          }
+        }
       },
       "links": {
         "official": null
