@@ -382,6 +382,89 @@
           "url": "https://thepointsguy.com/news/hilton-honors-card-2023-changes"
         }
       ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 6,
+                "rewards": [
+                  {
+                    "points": 130000,
+                    "program": "global/programs/hilton-honors",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 300000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 6,
+                "rewards": [
+                  {
+                    "points": 130000,
+                    "program": "global/programs/hilton-honors",
+                    "type": "points"
+                  },
+                  {
+                    "label": "Free Night Reward",
+                    "type": "certificate"
+                  }
+                ],
+                "spend": {
+                  "amount": 300000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": "2026-09-10",
+      "key": "2026-09-offers-public",
+      "note": "Start date from Doctor of Credit (posted 2026-09-10) and One Mile at a Time (September 2026); the offer confirmed on Amex's page on 2026-12-09. Amex's page says the offer ends 1/13/2027.",
+      "sources": [
+        {
+          "accessed": "2026-12-09",
+          "archive_url": null,
+          "kind": "official-page",
+          "quote": "Earn 130,000 Hilton Honors Bonus Points + A Free Night Reward after you spend $3,000 in purchases on the Hilton Honors American Express Surpass ® Card in the first 6 months",
+          "type": "primary",
+          "url": "https://www.americanexpress.com/us/credit-cards/card/hilton-honors-surpass/"
+        },
+        {
+          "accessed": "2026-12-09",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://www.doctorofcredit.com/american-express-hilton-increased-credit-card-signup-bonuses-up-to-200000-points/"
+        },
+        {
+          "accessed": "2026-12-09",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://onemileatatime.com/reviews/credit-cards/american-express/hilton-amex-card-bonus/"
+        }
+      ]
     }
   ],
   "initial": {

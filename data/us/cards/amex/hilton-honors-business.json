@@ -229,6 +229,10 @@
                       "points": 150000,
                       "program": "global/programs/hilton-honors",
                       "type": "points"
+                    },
+                    {
+                      "label": "Free Night Reward",
+                      "type": "certificate"
                     }
                   ],
                   "spend": {
@@ -242,12 +246,9 @@
           }
         }
       ],
-      "effective": {
-        "not_after": "2026-12-07",
-        "not_before": "2025-01-24"
-      },
+      "effective": "2026-09-10",
       "key": "2026-12-offers",
-      "note": "Seen by the watcher's first check on 2026-12-07; our data's last recorded date before that was 2025-01-24.",
+      "note": "The watcher saw it on 2026-12-07; Doctor of Credit (posted 2026-09-10) and One Mile at a Time (September 2026) date the start. Amex's page says the offer ends 1/13/2027.",
       "sources": [
         {
           "accessed": "2026-12-07",
@@ -256,6 +257,22 @@
           "quote": "Earn 150,000 Hilton Honors Bonus Points and a Free Night Reward",
           "type": "primary",
           "url": "https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/hilton-honors/"
+        },
+        {
+          "accessed": "2026-12-09",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://www.doctorofcredit.com/american-express-hilton-increased-credit-card-signup-bonuses-up-to-200000-points/"
+        },
+        {
+          "accessed": "2026-12-09",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://onemileatatime.com/reviews/credit-cards/american-express/hilton-amex-card-bonus/"
         }
       ]
     },
