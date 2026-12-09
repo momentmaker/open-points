@@ -179,3 +179,11 @@ test("an earn rate back unchanged more than two years after going missing was re
     ],
   );
 });
+
+test("an earn rate read as a total with the program's points is unknown, not removed", () => {
+  const hotels = { "/earn/hotels": rate("hotels", 10), "/earn/other": rate("other", 1) };
+  const totalOnly = (timestamp: string) => obs(timestamp, { "/earn/other": rate("other", 1) }, true, ["/earn/hotels"]);
+  assert.deepEqual(detectChanges([obs(T[0], hotels), obs(T[1], hotels), totalOnly(T[2]), totalOnly(T[3])]), []);
+  const change = { path: "/earn/hotels", op: "remove" as const, from: rate("hotels", 10), before: 0, after: 1 };
+  assert.equal(classify(totalOnly(T[2]), change), "unknown");
+});

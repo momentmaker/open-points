@@ -9,6 +9,7 @@ export function obs(
   timestamp: string,
   values: Record<string, unknown>,
   earnKnown = Object.keys(values).some((path) => path.startsWith("/earn/")),
+  unknown: string[] = [],
 ): Observation {
   return {
     snapshot: snap(timestamp),
@@ -17,6 +18,7 @@ export function obs(
     dataUntil: `${timestamp.slice(0, 4)}-${timestamp.slice(4, 6)}-${timestamp.slice(6, 8)}`,
     values: new Map(Object.entries(values)),
     earnKnown,
+    unknown: new Set(unknown),
     quotes: new Map(Object.keys(values).map((path) => [path, `quote for ${path}`])),
   };
 }

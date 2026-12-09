@@ -37,14 +37,25 @@ export function earnKey(category: string, channel: string, minTransactionMinor?:
   return channel === "portal" ? `${key}-portal` : key;
 }
 
-function capGroupOf(rate: ExtractedCard["earn"][number]): string | null {
+function capGroupOf(rate: ExtractedRate): string | null {
   const label = rate.cap_group?.trim().toLowerCase() ?? "";
   if (label === "" || label === "none" || !rate.cap) return null;
   return `cap-${rate.cap.amount_minor}-${rate.cap.period}`;
 }
 
-export function isTrackedRate(rate: { category: string; rotating: boolean }): boolean {
-  return !rate.rotating || rate.category === "rotating";
+type ExtractedRate = ExtractedCard["earn"][number];
+
+const isCardRate = (rate: { category: string; rotating: boolean }): boolean => !rate.rotating || rate.category === "rotating";
+
+export function isTrackedRate(rate: { category: string; rotating: boolean; includes_program_points?: boolean }): boolean {
+  return isCardRate(rate) && !rate.includes_program_points;
+}
+
+const keyOf = (rate: ExtractedRate): string => earnKey(rate.category, rate.channel, rate.min_transaction_minor);
+
+export function programTotalKeys(e: ExtractedCard): Set<string> {
+  const recorded = new Set(e.earn.filter(isTrackedRate).map(keyOf));
+  return new Set(e.earn.filter((rate) => isCardRate(rate) && rate.includes_program_points).map(keyOf).filter((key) => !recorded.has(key)));
 }
 
 const ISO_CURRENCIES = new Set(Intl.supportedValuesOf("currency"));
@@ -68,7 +79,7 @@ export function toCardFacts(e: ExtractedCard, programId: string, marketCurrency 
   if (rates.length > 0) {
     const earn: Record<string, EarnState> = {};
     for (const rate of rates) {
-      const key = earnKey(rate.category, rate.channel, rate.min_transaction_minor);
+      const key = keyOf(rate);
       if (key in earn) continue;
       earn[key] = {
         label: rate.label,

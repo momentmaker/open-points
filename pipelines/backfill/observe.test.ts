@@ -171,3 +171,12 @@ test("a spent budget during the live reading still stops the run", async () => {
   const observer = liveObserver(async () => Promise.reject(new BudgetExceededError("cap")));
   await assert.rejects(observer.observeLive(LIVE_URL, LIVE_TEXT, "2026-12-09"), BudgetExceededError);
 });
+
+test("a rate given only as a total with the program's points is unknown on that page, not a value", async () => {
+  const extraction = sampleExtraction();
+  extraction.earn = [extraction.earn[0], { ...extraction.earn[0], category: "travel", points: 26, includes_program_points: true, quote: "up to 26 points total" }];
+  const o = await harness(CARD_PAGE, extraction).observer.observe(snap("20200114181737"));
+  assert.equal(o?.values.has("/earn/travel"), false);
+  assert.equal(o?.quotes.has("/earn/travel"), false);
+  assert.deepEqual([...(o?.unknown ?? [])], ["/earn/travel"]);
+});

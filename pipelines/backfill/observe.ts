@@ -1,6 +1,6 @@
 import { BudgetExceededError } from "../extract/budget.js";
 import type { ExtractionContext, ExtractionResult } from "../extract/claude.js";
-import { earnKey, isTrackedRate, toCardFacts, type CardFacts } from "../extract/facts.js";
+import { earnKey, isTrackedRate, programTotalKeys, toCardFacts, type CardFacts } from "../extract/facts.js";
 import type { ExtractedCard } from "../extract/schema.js";
 import type { PageSource } from "./pages.js";
 import { looksBlank } from "../text/text.js";
@@ -15,6 +15,7 @@ export interface Observation {
   dataUntil: string;
   values: TrackedValues;
   earnKnown: boolean;
+  unknown: Set<string>;
   quotes: Map<string, string>;
   live?: true;
 }
@@ -122,6 +123,7 @@ export class SnapshotObserver {
       dataUntil: date,
       values: trackedValues(facts),
       earnKnown: facts.earn !== undefined,
+      unknown: new Set([...programTotalKeys(extracted)].map((key) => `/earn/${key}`)),
       quotes: factQuotes(extracted),
     };
   }

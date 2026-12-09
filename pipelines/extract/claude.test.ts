@@ -1,8 +1,9 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { Budget, BudgetExceededError } from "./budget.js";
-import { ClaudeExtractor, EXTRACTION_MODEL, SYSTEM_PROMPT, type ExtractionContext, type ParseClient } from "./claude.js";
 import { sampleExtraction } from "./fixtures.js";
+import { extractedCardSchema } from "./schema.js";
+import { ClaudeExtractor, EXTRACTION_MODEL, SYSTEM_PROMPT, type ExtractionContext, type ParseClient } from "./claude.js";
 import { MemoryExtractionStore } from "./store.js";
 
 const CTX: ExtractionContext = {
@@ -138,9 +139,15 @@ test("the prompt tells the model to flag bonuses stated as a ceiling", () => {
   assert.match(SYSTEM_PROMPT, /If the page states the bonus as a ceiling \('as high as', 'up to'\), set up_to true\./);
 });
 
-test("the prompt asks for the card's own rate, not a total that adds the program's points", () => {
+test("the prompt asks for the card's own rate, and flags a rate given only as a total with the program's points", () => {
   assert.match(SYSTEM_PROMPT, /An earn rate is what the card itself pays\./);
   assert.match(SYSTEM_PROMPT, /'up to 26 points total'/);
-  assert.match(SYSTEM_PROMPT, /use the card's own portion if the page states it \('10x total miles: 4 miles from the card plus 6 from the program' is points 4\); otherwise leave that rate out\./);
-  assert.doesNotMatch(SYSTEM_PROMPT, /the earn rate is the total/);
+  assert.match(SYSTEM_PROMPT, /use the card's own portion if the page states it \('10x total miles: 4 miles from the card plus 6 from the program' is points 4, includes_program_points false\)\./);
+  assert.match(SYSTEM_PROMPT, /If the page gives only the total, record the total and set includes_program_points true\./);
+  assert.doesNotMatch(SYSTEM_PROMPT, /leave that rate out|the earn rate is the total/);
+});
+
+test("the schema lets an earn rate say it includes the program's points", () => {
+  const earn = extractedCardSchema(["hotels"]).shape.earn.element;
+  assert.equal(earn.parse({ ...sampleExtraction().earn[0], category: "hotels", includes_program_points: true }).includes_program_points, true);
 });

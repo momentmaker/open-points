@@ -50,6 +50,7 @@ function readingOf(observation: Observation, path: string): unknown {
 // Nothing comes after the live reading to confirm an absence, so a value it
 // doesn't yield is unknown rather than removed.
 function counts(observation: Observation, path: string): boolean {
+  if (observation.unknown.has(path)) return false;
   return isEarn(path) && !observation.live ? observation.earnKnown : observation.values.has(path);
 }
 

@@ -57,7 +57,7 @@ export const TIMELINE_WITH_EARN: Timeline = {
   initial: { ...TIMELINE.initial, state: { ...GOLD_STATE(), earn: { dining: earnState("dining", 4), other: earnState("other", 1) } } },
 };
 
-export function extraction(amount: number | null, isCard = true, earn: ReturnType<typeof earnRate>[] = []): ExtractionResult {
+export function extraction(amount: number | null, isCard = true, earn: (ReturnType<typeof earnRate> & { includes_program_points?: boolean })[] = []): ExtractionResult {
   const field = (value: unknown, quote: string | null) => ({ value, quote });
   const annualFee = amount === null ? null : { amount_minor: amount, currency: "USD", first_year_waived: false };
   return {

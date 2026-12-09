@@ -205,7 +205,7 @@ test("a card not verified for more than 14 days gets a stale issue, closed once 
   assert.equal(d.forge.issues.find((i) => i.title === "Stale: us/cards/amex/gold")?.open, false);
 });
 
-const earnDeps = (earn: ReturnType<typeof earnRate>[], fee = 32500) => deps({ readMain: () => formatJson(TIMELINE_WITH_EARN), extracted: extraction(fee, true, earn) });
+const earnDeps = (earn: Parameters<typeof extraction>[2], fee = 32500) => deps({ readMain: () => formatJson(TIMELINE_WITH_EARN), extracted: extraction(fee, true, earn) });
 const withoutDining = [earnRate("other", 1)];
 const withDining = [earnRate("dining", 4), earnRate("other", 1)];
 const nextWeek = (d: ReturnType<typeof deps>, over: object) => ({ ...d, today: "2026-12-14", triage: new ScriptedTriage([{ verdict: "substantive", reason: "earn section changed" }]), ...over });
@@ -219,6 +219,13 @@ test("an earn rate missing once is held back, not removed", async () => {
   assert.deepEqual(d.status.pages[CARD.url].pendingRemovals, ["/earn/dining"]);
   assert.equal(d.status.pages[CARD.url].hash, before);
   assert.equal(d.status.lastVerified[CARD.id], "2026-12-07");
+});
+
+test("an earn rate the page gives only as a total with the program's points is unknown, not held back for removal", async () => {
+  const d = earnDeps([{ ...earnRate("dining", 9), includes_program_points: true }, earnRate("other", 1)]);
+  await seen(d, OLD_PAGE);
+  assert.equal(await checkPage(CARD, d), "verified");
+  assert.equal(d.status.pages[CARD.url].pendingRemovals, undefined);
 });
 
 test("an earn rate missing on two checks in a row is removed in a PR", async () => {
