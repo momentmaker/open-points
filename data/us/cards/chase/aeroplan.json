@@ -1,0 +1,888 @@
+{
+  "$schema": "https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0/schema/v0/card.schema.json",
+  "id": "us/cards/chase/aeroplan",
+  "events": [
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 100000,
+                    "program": "global/programs/aeroplan",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 400000,
+                  "currency": "USD"
+                },
+                "up_to": true
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 70000,
+                    "program": "global/programs/aeroplan",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 300000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2022-08-19",
+        "not_before": "2022-04-21"
+      },
+      "key": "2022-08-offers-public",
+      "note": "First shown in the Wayback snapshot of 20220819161805; the snapshot of 20220421133208 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-09",
+          "archive_url": "https://web.archive.org/web/20220819161805/https://creditcards.chase.com/travel-credit-cards/aircanada/aeroplan",
+          "kind": "official-page",
+          "quote": "Earn 70,000 points after you spend $3,000 on purchases in the first 3 months your account is open.",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/travel-credit-cards/aircanada/aeroplan"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 70000,
+                    "program": "global/programs/aeroplan",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 300000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 75000,
+                    "program": "global/programs/aeroplan",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 400000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2023-11-30",
+        "not_before": "2022-10-08"
+      },
+      "key": "2023-11-offers-public",
+      "note": "First shown in the Wayback snapshot of 20231130230604; the snapshot of 20221008160028 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-09",
+          "archive_url": "https://web.archive.org/web/20231130230604/https://creditcards.chase.com/travel-credit-cards/aircanada/aeroplan",
+          "kind": "official-page",
+          "quote": "Earn 75,000 points after you spend $4,000 on purchases in the first 3 months your account is open.",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/travel-credit-cards/aircanada/aeroplan"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 75000,
+                    "program": "global/programs/aeroplan",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 400000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 70000,
+                    "program": "global/programs/aeroplan",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 300000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2024-05-25",
+        "not_before": "2024-01-15"
+      },
+      "key": "2024-05-offers-public",
+      "note": "First shown in the Wayback snapshot of 20240525193141; the snapshot of 20240115041614 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-09",
+          "archive_url": "https://web.archive.org/web/20240525193141/https://creditcards.chase.com/travel-credit-cards/aircanada/aeroplan",
+          "kind": "official-page",
+          "quote": "Earn 70,000 bonus points after you spend $3,000 on purchases in the first 3 months your account is open.",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/travel-credit-cards/aircanada/aeroplan"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 70000,
+                    "program": "global/programs/aeroplan",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 300000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 75000,
+                    "program": "global/programs/aeroplan",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 400000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2024-11-08",
+        "not_before": "2024-09-06"
+      },
+      "key": "2024-11-offers-public",
+      "note": "First shown in the Wayback snapshot of 20241108225248; the snapshot of 20240906175554 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-09",
+          "archive_url": "https://web.archive.org/web/20241108225248/https://creditcards.chase.com/travel-credit-cards/aircanada/aeroplan",
+          "kind": "official-page",
+          "quote": "Earn 75,000 bonus points after you spend $4,000 on purchases in the first 3 months your account is open.",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/travel-credit-cards/aircanada/aeroplan"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 75000,
+                    "program": "global/programs/aeroplan",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 400000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 60000,
+                    "program": "global/programs/aeroplan",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 300000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2026-02-08",
+        "not_before": "2025-09-15"
+      },
+      "key": "2026-02-offers-public",
+      "note": "First shown in the Wayback snapshot of 20260208175651; the snapshot of 20250915151407 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-09",
+          "archive_url": "https://web.archive.org/web/20260208175651/https://creditcards.chase.com/travel-credit-cards/aircanada/aeroplan",
+          "kind": "official-page",
+          "quote": "Earn 60,000 bonus points after spending $3,000 on purchases in the first 3 months your account is open.",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/travel-credit-cards/aircanada/aeroplan"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "amount": 9500,
+            "currency": "USD",
+            "first_year_waived": false,
+            "tax_included": null,
+            "waiver_condition": null
+          },
+          "op": "set",
+          "path": "/annual_fee",
+          "to": {
+            "amount": 19500,
+            "currency": "USD",
+            "first_year_waived": false,
+            "tax_included": null,
+            "waiver_condition": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2026-10-11",
+        "not_before": "2026-09-07"
+      },
+      "key": "2026-10-annual-fee",
+      "note": "First shown in the Wayback snapshot of 20261011095125; the snapshot of 20260907151648 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-09",
+          "archive_url": "https://web.archive.org/web/20261011095125/https://creditcards.chase.com/travel-credit-cards/aircanada/aeroplan",
+          "kind": "official-page",
+          "quote": "$195 †",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/travel-credit-cards/aircanada/aeroplan"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "auto_top_category": false,
+            "cap": null,
+            "cap_group": null,
+            "category": "dining",
+            "channel": "any",
+            "label": "3x points for each dollar spent on dining at restaurants including takeout and eligible delivery services",
+            "min_transaction": null,
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 3,
+            "rotating": false,
+            "rounding": null
+          },
+          "op": "set",
+          "path": "/earn/dining",
+          "to": {
+            "auto_top_category": false,
+            "cap": null,
+            "cap_group": null,
+            "category": "dining",
+            "channel": "any",
+            "label": "2X points per $1 spent on dining, including takeout and eligible delivery services",
+            "min_transaction": null,
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 2,
+            "rotating": false,
+            "rounding": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2026-10-11",
+        "not_before": "2026-09-07"
+      },
+      "key": "2026-10-earn-dining",
+      "note": "First shown in the Wayback snapshot of 20261011095125; the snapshot of 20260907151648 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-09",
+          "archive_url": "https://web.archive.org/web/20261011095125/https://creditcards.chase.com/travel-credit-cards/aircanada/aeroplan",
+          "kind": "official-page",
+          "quote": "2X points per $1 spent on dining, including takeout and eligible delivery services.",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/travel-credit-cards/aircanada/aeroplan"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "auto_top_category": false,
+            "cap": null,
+            "cap_group": null,
+            "category": "flights",
+            "channel": "direct",
+            "label": "3x points for each dollar spent with Air Canada directly",
+            "min_transaction": null,
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 3,
+            "rotating": false,
+            "rounding": null
+          },
+          "op": "set",
+          "path": "/earn/flights",
+          "to": {
+            "auto_top_category": false,
+            "cap": null,
+            "cap_group": null,
+            "category": "flights",
+            "channel": "direct",
+            "label": "Up to 5x total points per $1 spent on Air Canada purchases",
+            "min_transaction": null,
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 5,
+            "rotating": false,
+            "rounding": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2026-10-11",
+        "not_before": "2026-09-07"
+      },
+      "key": "2026-10-earn-flights",
+      "note": "First shown in the Wayback snapshot of 20261011095125; the snapshot of 20260907151648 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-09",
+          "archive_url": "https://web.archive.org/web/20261011095125/https://creditcards.chase.com/travel-credit-cards/aircanada/aeroplan",
+          "kind": "official-page",
+          "quote": "Up to 5x total points per $1 spent on Air Canada purchases",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/travel-credit-cards/aircanada/aeroplan"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "op": "add",
+          "path": "/earn/gas",
+          "to": {
+            "auto_top_category": false,
+            "cap": null,
+            "cap_group": null,
+            "category": "gas",
+            "channel": "any",
+            "label": "2X points per $1 spent at gas stations",
+            "min_transaction": null,
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 2,
+            "rotating": false,
+            "rounding": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2026-10-11",
+        "not_before": "2026-09-07"
+      },
+      "key": "2026-10-earn-gas",
+      "note": "First shown in the Wayback snapshot of 20261011095125; the snapshot of 20260907151648 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-09",
+          "archive_url": "https://web.archive.org/web/20261011095125/https://creditcards.chase.com/travel-credit-cards/aircanada/aeroplan",
+          "kind": "official-page",
+          "quote": "2X points per $1 spent at gas stations.",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/travel-credit-cards/aircanada/aeroplan"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "auto_top_category": false,
+            "cap": null,
+            "cap_group": null,
+            "category": "groceries",
+            "channel": "any",
+            "label": "3x points for each dollar spent on grocery stores",
+            "min_transaction": null,
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 3,
+            "rotating": false,
+            "rounding": null
+          },
+          "op": "set",
+          "path": "/earn/groceries",
+          "to": {
+            "auto_top_category": false,
+            "cap": null,
+            "cap_group": null,
+            "category": "groceries",
+            "channel": "any",
+            "label": "2X points per $1 spent at grocery stores",
+            "min_transaction": null,
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 2,
+            "rotating": false,
+            "rounding": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2026-10-11",
+        "not_before": "2026-09-07"
+      },
+      "key": "2026-10-earn-groceries",
+      "note": "First shown in the Wayback snapshot of 20261011095125; the snapshot of 20260907151648 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-09",
+          "archive_url": "https://web.archive.org/web/20261011095125/https://creditcards.chase.com/travel-credit-cards/aircanada/aeroplan",
+          "kind": "official-page",
+          "quote": "2X points per $1 spent at grocery stores.",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/travel-credit-cards/aircanada/aeroplan"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "op": "add",
+          "path": "/earn/travel",
+          "to": {
+            "auto_top_category": false,
+            "cap": null,
+            "cap_group": null,
+            "category": "travel",
+            "channel": "any",
+            "label": "3X points per $1 spent on travel purchases",
+            "min_transaction": null,
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 3,
+            "rotating": false,
+            "rounding": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2026-10-11",
+        "not_before": "2026-09-07"
+      },
+      "key": "2026-10-earn-travel",
+      "note": "First shown in the Wayback snapshot of 20261011095125; the snapshot of 20260907151648 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-09",
+          "archive_url": "https://web.archive.org/web/20261011095125/https://creditcards.chase.com/travel-credit-cards/aircanada/aeroplan",
+          "kind": "official-page",
+          "quote": "3X points per $1 spent on travel purchases.",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/travel-credit-cards/aircanada/aeroplan"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 60000,
+                    "program": "global/programs/aeroplan",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 300000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 75000,
+                    "program": "global/programs/aeroplan",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 400000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2026-10-11",
+        "not_before": "2026-09-07"
+      },
+      "key": "2026-10-offers-public",
+      "note": "First shown in the Wayback snapshot of 20261011095125; the snapshot of 20260907151648 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-09",
+          "archive_url": "https://web.archive.org/web/20261011095125/https://creditcards.chase.com/travel-credit-cards/aircanada/aeroplan",
+          "kind": "official-page",
+          "quote": "Earn 75,000 bonus points after you spend $4,000 on purchases in the first 3 months your account is open.",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/travel-credit-cards/aircanada/aeroplan"
+        }
+      ]
+    }
+  ],
+  "initial": {
+    "effective": "2022-01-02",
+    "sources": [
+      {
+        "accessed": "2026-12-09",
+        "archive_url": "https://web.archive.org/web/20220102191222/https://creditcards.chase.com/travel-credit-cards/aircanada/aeroplan",
+        "kind": "official-page",
+        "quote": "Cardmembers are responsible for the cost of any goods or services purchased through World Mastercard Concierge.",
+        "type": "primary",
+        "url": "https://creditcards.chase.com/travel-credit-cards/aircanada/aeroplan"
+      },
+      {
+        "accessed": "2026-12-09",
+        "archive_url": "https://web.archive.org/web/20220102191222/https://creditcards.chase.com/travel-credit-cards/aircanada/aeroplan",
+        "kind": "official-page",
+        "quote": "$95",
+        "type": "primary",
+        "url": "https://creditcards.chase.com/travel-credit-cards/aircanada/aeroplan"
+      },
+      {
+        "accessed": "2026-12-09",
+        "archive_url": "https://web.archive.org/web/20220102191222/https://creditcards.chase.com/travel-credit-cards/aircanada/aeroplan",
+        "kind": "official-page",
+        "quote": "No foreign transaction fees",
+        "type": "primary",
+        "url": "https://creditcards.chase.com/travel-credit-cards/aircanada/aeroplan"
+      },
+      {
+        "accessed": "2026-12-09",
+        "archive_url": "https://web.archive.org/web/20220102191222/https://creditcards.chase.com/travel-credit-cards/aircanada/aeroplan",
+        "kind": "official-page",
+        "quote": "Earn two Welcome Flight Rewards — worth up to 100,000 point value. Earn 2 Flight Reward Certificates (up to 50,000 points each) after you spend $4,000 in the first 3 months from account opening.",
+        "type": "primary",
+        "url": "https://creditcards.chase.com/travel-credit-cards/aircanada/aeroplan"
+      },
+      {
+        "accessed": "2026-12-09",
+        "archive_url": "https://web.archive.org/web/20220102191222/https://creditcards.chase.com/travel-credit-cards/aircanada/aeroplan",
+        "kind": "official-page",
+        "quote": "3x points for each dollar spent on dining at restaurants including takeout and eligible delivery services.",
+        "type": "primary",
+        "url": "https://creditcards.chase.com/travel-credit-cards/aircanada/aeroplan"
+      },
+      {
+        "accessed": "2026-12-09",
+        "archive_url": "https://web.archive.org/web/20220102191222/https://creditcards.chase.com/travel-credit-cards/aircanada/aeroplan",
+        "kind": "official-page",
+        "quote": "3x points for each dollar spent with Air Canada directly.",
+        "type": "primary",
+        "url": "https://creditcards.chase.com/travel-credit-cards/aircanada/aeroplan"
+      },
+      {
+        "accessed": "2026-12-09",
+        "archive_url": "https://web.archive.org/web/20220102191222/https://creditcards.chase.com/travel-credit-cards/aircanada/aeroplan",
+        "kind": "official-page",
+        "quote": "3x points for each dollar spent on grocery stores.",
+        "type": "primary",
+        "url": "https://creditcards.chase.com/travel-credit-cards/aircanada/aeroplan"
+      },
+      {
+        "accessed": "2026-12-09",
+        "archive_url": "https://web.archive.org/web/20220102191222/https://creditcards.chase.com/travel-credit-cards/aircanada/aeroplan",
+        "kind": "official-page",
+        "quote": "1x points for each dollar spent on all other purchases.",
+        "type": "primary",
+        "url": "https://creditcards.chase.com/travel-credit-cards/aircanada/aeroplan"
+      }
+    ],
+    "state": {
+      "annual_fee": {
+        "amount": 9500,
+        "currency": "USD",
+        "first_year_waived": false,
+        "tax_included": null,
+        "waiver_condition": null
+      },
+      "benefits": null,
+      "business": "none",
+      "card_type": null,
+      "credits": null,
+      "earn": {
+        "dining": {
+          "auto_top_category": false,
+          "cap": null,
+          "cap_group": null,
+          "category": "dining",
+          "channel": "any",
+          "label": "3x points for each dollar spent on dining at restaurants including takeout and eligible delivery services",
+          "min_transaction": null,
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 3,
+          "rotating": false,
+          "rounding": null
+        },
+        "flights": {
+          "auto_top_category": false,
+          "cap": null,
+          "cap_group": null,
+          "category": "flights",
+          "channel": "direct",
+          "label": "3x points for each dollar spent with Air Canada directly",
+          "min_transaction": null,
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 3,
+          "rotating": false,
+          "rounding": null
+        },
+        "groceries": {
+          "auto_top_category": false,
+          "cap": null,
+          "cap_group": null,
+          "category": "groceries",
+          "channel": "any",
+          "label": "3x points for each dollar spent on grocery stores",
+          "min_transaction": null,
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 3,
+          "rotating": false,
+          "rounding": null
+        },
+        "other": {
+          "auto_top_category": false,
+          "cap": null,
+          "cap_group": null,
+          "category": "other",
+          "channel": "any",
+          "label": "1x points for each dollar spent on all other purchases",
+          "min_transaction": null,
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 1,
+          "rotating": false,
+          "rounding": null
+        }
+      },
+      "family": "aeroplan",
+      "fx_fee_bps": 0,
+      "issuer": "us/issuers/chase",
+      "links": {
+        "official": "https://creditcards.chase.com/travel-credit-cards/aircanada/aeroplan",
+        "terms": null
+      },
+      "name": {
+        "en": "Chase Air Canada Aeroplan Card"
+      },
+      "network": "mastercard",
+      "offers": {
+        "public": {
+          "eligibility_text": null,
+          "tiers": [
+            {
+              "months": 3,
+              "rewards": [
+                {
+                  "points": 100000,
+                  "program": "global/programs/aeroplan",
+                  "type": "points"
+                }
+              ],
+              "spend": {
+                "amount": 400000,
+                "currency": "USD"
+              },
+              "up_to": true
+            }
+          ],
+          "via": null
+        }
+      },
+      "predecessor": null,
+      "program": "global/programs/aeroplan",
+      "requires_local_credit_history": null,
+      "segment": "personal",
+      "status": "active"
+    }
+  }
+}
