@@ -12,13 +12,77 @@
         "quote": "Virgin Points are the currency of our loyalty programme.",
         "type": "primary",
         "url": "https://www.virginatlantic.com/en-US/flying-club"
+      },
+      {
+        "accessed": "2026-12-08",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "Beyond SkyTeam, we’ve teamed up with additional airline partners, giving you even more ways to earn and spend Virgin Points.",
+        "type": "primary",
+        "url": "https://www.virginatlantic.com/flying-club/airline-partners"
+      },
+      {
+        "accessed": "2026-12-08",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "To spend Virgin Points on All Nippon Airways, get in touch with our Flying Club team who will be able to help book your trip.",
+        "type": "primary",
+        "url": "https://www.virginatlantic.com/flying-club/airline-partners/all-nippon-airways"
+      },
+      {
+        "accessed": "2026-12-08",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "To spend Virgin Points on Air New Zealand, get in touch with our Flying Club team who will be able to help book your trip.",
+        "type": "primary",
+        "url": "https://www.virginatlantic.com/flying-club/airline-partners/air-new-zealand"
+      },
+      {
+        "accessed": "2026-12-08",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "To spend Virgin Points on LATAM Airlines flights, book direct with Virgin Atlantic.",
+        "type": "primary",
+        "url": "https://www.virginatlantic.com/flying-club/airline-partners/latam-airlines"
+      },
+      {
+        "accessed": "2026-12-08",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "To spend Virgin Points on South African Airways, get in touch with our Flying Club team",
+        "type": "primary",
+        "url": "https://www.virginatlantic.com/flying-club/airline-partners/south-african-airways"
+      },
+      {
+        "accessed": "2026-12-08",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "To spend Virgin Points on Virgin Australia, get in touch with our Flying Club team who will be able to help book your trip.",
+        "type": "primary",
+        "url": "https://www.virginatlantic.com/flying-club/airline-partners/virgin-australia"
       }
     ],
     "state": {
       "bookable": {
         "default": "alliance",
         "exclude": null,
-        "include": null
+        "include": {
+          "la": {
+            "note": "Bookable on virginatlantic.com; only LATAM-operated flights."
+          },
+          "nh": {
+            "note": "Booked through the Flying Club team; only flights this airline operates."
+          },
+          "nz": {
+            "note": "Booked through the Flying Club team; only flights this airline operates."
+          },
+          "sa": {
+            "note": "Booked through the Flying Club team; only flights this airline operates."
+          },
+          "va": {
+            "note": "Booked through the Flying Club team; only flights this airline operates."
+          }
+        }
       },
       "links": {
         "official": "https://www.virginatlantic.com/en-US/flying-club"
