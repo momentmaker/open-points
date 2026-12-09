@@ -1,7 +1,54 @@
 {
   "$schema": "https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0/schema/v0/card.schema.json",
   "id": "us/cards/synchrony/virgin-red",
-  "events": [],
+  "events": [
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": null,
+          "op": "set",
+          "path": "/offers",
+          "to": {
+            "public": {
+              "eligibility_text": null,
+              "tiers": [
+                {
+                  "months": 3,
+                  "rewards": [
+                    {
+                      "points": 60000,
+                      "program": "global/programs/virgin-red",
+                      "type": "points"
+                    }
+                  ],
+                  "spend": {
+                    "amount": 400000,
+                    "currency": "USD"
+                  }
+                }
+              ],
+              "via": null
+            }
+          }
+        }
+      ],
+      "effective": "2026-12-09",
+      "key": "2026-12-offers",
+      "note": "Live issuer page checked 2026-12-09, after a 75,000-point offer for accounts opened 2026-12-01 to 2026-12-07 ended; the standard offer is shown again.",
+      "sources": [
+        {
+          "accessed": "2026-12-09",
+          "archive_url": null,
+          "kind": "official-page",
+          "quote": "60,000 Virgin Points Boarding Bonus Spend $4,000 on your card in the first 90 days to earn it.",
+          "type": "primary",
+          "url": "https://www.virgin.com/en-us/virgin-red/rewards-credit-card"
+        }
+      ]
+    }
+  ],
   "initial": {
     "effective": "2025-07-01",
     "sources": [
