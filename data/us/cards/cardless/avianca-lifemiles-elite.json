@@ -1,0 +1,197 @@
+{
+  "$schema": "https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0/schema/v0/card.schema.json",
+  "id": "us/cards/cardless/avianca-lifemiles-elite",
+  "events": [],
+  "initial": {
+    "effective": "2024-05-21",
+    "sources": [
+      {
+        "accessed": "2026-12-09",
+        "archive_url": "https://web.archive.org/web/20240521130108/https://www.cardless.com/cards/avianca/lifemiles-elite",
+        "kind": "official-page",
+        "quote": "Use your avianca lifemiles card with the safety and security of American Express.",
+        "type": "primary",
+        "url": "https://www.cardless.com/cards/avianca/lifemiles-elite"
+      },
+      {
+        "accessed": "2026-12-09",
+        "archive_url": "https://web.archive.org/web/20240521130108/https://www.cardless.com/cards/avianca/lifemiles-elite",
+        "kind": "official-page",
+        "quote": "$ 249 annual fee",
+        "type": "primary",
+        "url": "https://www.cardless.com/cards/avianca/lifemiles-elite"
+      },
+      {
+        "accessed": "2026-12-09",
+        "archive_url": "https://web.archive.org/web/20240521130108/https://www.cardless.com/cards/avianca/lifemiles-elite",
+        "kind": "official-page",
+        "quote": "No foreign transaction fee",
+        "type": "primary",
+        "url": "https://www.cardless.com/cards/avianca/lifemiles-elite"
+      },
+      {
+        "accessed": "2026-12-09",
+        "archive_url": "https://web.archive.org/web/20240521130108/https://www.cardless.com/cards/avianca/lifemiles-elite",
+        "kind": "official-page",
+        "quote": "Earn up to 100,000 lifemiles 60,000 miles after spending $4,500 in the first 90 days plus an additional 40,000 miles after spending $25,000 in the 365 days*",
+        "type": "primary",
+        "url": "https://www.cardless.com/cards/avianca/lifemiles-elite"
+      },
+      {
+        "accessed": "2026-12-09",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "3 x → 6 x On all avianca airlines and lifemiles purchases*",
+        "type": "primary",
+        "url": "https://www.cardless.com/cards/avianca/lifemiles-elite"
+      },
+      {
+        "accessed": "2026-12-09",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "2 x → 4 x On travel and restaurants*",
+        "type": "primary",
+        "url": "https://www.cardless.com/cards/avianca/lifemiles-elite"
+      },
+      {
+        "accessed": "2026-12-09",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "1 x → 2 x Everything else*",
+        "type": "primary",
+        "url": "https://www.cardless.com/cards/avianca/lifemiles-elite"
+      }
+    ],
+    "state": {
+      "annual_fee": {
+        "amount": 24900,
+        "currency": "USD",
+        "first_year_waived": false,
+        "tax_included": null,
+        "waiver_condition": null
+      },
+      "benefits": null,
+      "business": "none",
+      "card_type": null,
+      "credits": null,
+      "earn": {
+        "dining": {
+          "auto_top_category": false,
+          "cap": null,
+          "cap_group": null,
+          "category": "dining",
+          "channel": "any",
+          "label": "On travel and restaurants",
+          "min_transaction": null,
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 2,
+          "rotating": false,
+          "rounding": null
+        },
+        "flights": {
+          "auto_top_category": false,
+          "cap": null,
+          "cap_group": null,
+          "category": "flights",
+          "channel": "any",
+          "label": "On all avianca airlines and lifemiles purchases",
+          "min_transaction": null,
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 3,
+          "rotating": false,
+          "rounding": null
+        },
+        "other": {
+          "auto_top_category": false,
+          "cap": null,
+          "cap_group": null,
+          "category": "other",
+          "channel": "any",
+          "label": "Everything else",
+          "min_transaction": null,
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 1,
+          "rotating": false,
+          "rounding": null
+        },
+        "travel": {
+          "auto_top_category": false,
+          "cap": null,
+          "cap_group": null,
+          "category": "travel",
+          "channel": "any",
+          "label": "On travel and restaurants",
+          "min_transaction": null,
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 2,
+          "rotating": false,
+          "rounding": null
+        }
+      },
+      "family": "avianca-lifemiles",
+      "fx_fee_bps": 0,
+      "issuer": "us/issuers/first-electronic-bank",
+      "links": {
+        "official": "https://www.cardless.com/cards/avianca/lifemiles-elite",
+        "terms": null
+      },
+      "name": {
+        "en": "avianca lifemiles American Express Elite Card"
+      },
+      "network": "amex",
+      "offers": {
+        "public": {
+          "eligibility_text": null,
+          "tiers": [
+            {
+              "months": 3,
+              "rewards": [
+                {
+                  "points": 60000,
+                  "program": "global/programs/avianca-lifemiles",
+                  "type": "points"
+                }
+              ],
+              "spend": {
+                "amount": 450000,
+                "currency": "USD"
+              }
+            },
+            {
+              "months": 12,
+              "rewards": [
+                {
+                  "points": 40000,
+                  "program": "global/programs/avianca-lifemiles",
+                  "type": "points"
+                }
+              ],
+              "spend": {
+                "amount": 2500000,
+                "currency": "USD"
+              }
+            }
+          ],
+          "via": null
+        }
+      },
+      "predecessor": null,
+      "program": "global/programs/avianca-lifemiles",
+      "requires_local_credit_history": null,
+      "segment": "personal",
+      "status": "active"
+    }
+  }
+}
