@@ -5,7 +5,7 @@ import { dirname, join } from "node:path";
 import { promisify } from "node:util";
 import { formatJson } from "../src/canonical.js";
 import { createSchemaValidator } from "../src/schema.js";
-import { assembleTimeline, checkTimeline, finalEarnQuotes, liveChange, orderWindows, windowStart, type BackfillTarget, type DatedChange } from "../pipelines/backfill/assemble.js";
+import { assembleTimeline, checkTimeline, finalEarnQuotes, liveChanges, orderWindows, windowStart, type BackfillTarget, type DatedChange } from "../pipelines/backfill/assemble.js";
 import { bisect, changeWindow, observedWindow } from "../pipelines/backfill/bisect.js";
 import { classify, detectChanges } from "../pipelines/backfill/changes.js";
 import { evidenceMarkdown } from "../pipelines/backfill/evidence.js";
@@ -148,18 +148,13 @@ try {
   if (observations.length === 0) {
     throw new BackfillStop("No readable snapshots: every sampled page was blank, unreadable or not about this card.");
   }
-  const archivedReadings = observations.length;
   const liveUrl = liveUrlFor(target.urls, observations);
   const liveReading = await observer.observeLive(liveUrl, livePages.texts.get(liveUrl) ?? "", today);
-  if (liveReading) observations.push(liveReading);
-  else console.log(`  ${id}: no live reading from ${liveUrl}; the newest values come from the archive`);
+  if (!liveReading) console.log(`  ${id}: no live reading from ${liveUrl}; the newest values come from the archive`);
 
+  const detected = detectChanges(observations);
   const dated: DatedChange[] = [];
-  for (const change of detectChanges(observations)) {
-    if (observations[change.after].live) {
-      dated.push(liveChange(change, observations[change.before], observations[change.after]));
-      continue;
-    }
+  for (const change of detected) {
     const narrowed = await bisect({
       all,
       lastOld: observations[change.before].snapshot,
@@ -176,6 +171,7 @@ try {
       quote: after?.quotes.get(change.path) ?? null,
     });
   }
+  if (liveReading) dated.push(...liveChanges(observations, detected, liveReading));
   const ordered = orderWindows(dated, observations[0]?.date);
   ordered.sort((a, b) => windowStart(a.window).localeCompare(windowStart(b.window)) || a.path.localeCompare(b.path));
 
@@ -191,7 +187,7 @@ try {
   mkdirSync(dirname(join(root, file)), { recursive: true });
   writeFileSync(join(root, file), formatJson(timeline));
   const bodyFile = join(outDir, `${slug}.md`);
-  writeFileSync(bodyFile, evidenceMarkdown(timeline, ordered, { snapshots: archivedReadings, spentUsd: budget.spent, livePage: liveReading ? liveUrl : null }, finalEarnQuotes(observations, ordered)));
+  writeFileSync(bodyFile, evidenceMarkdown(timeline, ordered, { snapshots: observations.length, spentUsd: budget.spent, livePage: liveReading ? liveUrl : null }, finalEarnQuotes(observations, ordered)));
   console.log(`Wrote ${file} with ${timeline.events.length} event(s). Evidence: .cache/backfill/${slug}.md. Spent $${budget.spent.toFixed(2)}.`);
   if (!dryRun) console.log(`Opened ${await openPullRequest(run, { id, file, bodyFile })}`);
 } catch (error) {

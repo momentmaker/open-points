@@ -1,10 +1,10 @@
 import type { DateSpec } from "../../src/dates.js";
-import type { Change } from "../../src/pointer.js";
+import { deepEqual, type Change } from "../../src/pointer.js";
 import { findOverlaps, replaySteps, type Source, type Timeline, type TimelineEvent } from "../../src/replay.js";
 import type { SchemaValidator } from "../../src/schema.js";
 import { archiveUrl, type Snapshot } from "../wayback/wayback.js";
 import { observedWindow } from "./bisect.js";
-import { firstEstablished, type DetectedChange } from "./changes.js";
+import { finalReading, firstEstablished, type DetectedChange } from "./changes.js";
 import type { Observation } from "./observe.js";
 
 export const CARD_SCHEMA = "https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0/schema/v0/card.schema.json";
@@ -25,6 +25,7 @@ export interface DatedChange extends DetectedChange {
   live?: true;
 }
 
+const EARN = "/earn/";
 const TRACKED_PATHS = ["/network", "/annual_fee", "/fx_fee_bps", "/offers/public"];
 
 export function baseState(target: BackfillTarget): Record<string, unknown> {
@@ -64,15 +65,56 @@ export function eventKey(window: DateSpec, path: string, used: Set<string>): str
   return key;
 }
 
-export function liveChange(change: DetectedChange, lastArchived: Observation, live: Observation): DatedChange {
+type Fields = Record<string, unknown>;
+type Tier = Fields & { rewards: Fields[] };
+
+function withCoreOf(path: string, archived: unknown, live: unknown): unknown {
+  const a = archived as Fields;
+  const l = live as Fields;
+  if (path === "/annual_fee") return { ...a, amount: l.amount };
+  if (path.startsWith(EARN)) return { ...a, points: l.points, per: l.per };
+  if (path !== "/offers/public") return undefined;
+  const tiers = a.tiers as Tier[];
+  const liveTiers = l.tiers as Tier[];
+  const fits = tiers.length === liveTiers.length && tiers.every((t, i) => t.rewards.length === liveTiers[i].rewards.length);
+  if (!fits) return undefined;
   return {
-    ...change,
-    window: observedWindow(lastArchived, live),
-    lastOld: lastArchived.snapshot,
-    firstNew: live.snapshot,
-    quote: live.quotes.get(change.path) ?? null,
-    live: true,
+    ...a,
+    tiers: tiers.map((t, i) => ({
+      ...t,
+      spend: liveTiers[i].spend,
+      months: liveTiers[i].months,
+      rewards: t.rewards.map((r, j) => ({ ...r, points: liveTiers[i].rewards[j].points })),
+    })),
   };
+}
+
+// The live page's text is read differently from the archived snapshots and
+// has no later reading to confirm it, so it may only correct the numbers of
+// a value the archive established: never add, remove or reword anything.
+export function liveChanges(observations: Observation[], changes: DetectedChange[], live: Observation): DatedChange[] {
+  return [...live.values].flatMap(([path, liveValue]) => {
+    const final = finalReading(observations, changes, path);
+    if (!final) return [];
+    const to = withCoreOf(path, final.value, liveValue);
+    if (to === undefined || deepEqual(to, final.value)) return [];
+    const lastArchived = observations[final.index];
+    return [
+      {
+        path,
+        op: "set" as const,
+        from: final.value,
+        to,
+        before: final.index,
+        after: observations.length,
+        window: observedWindow(lastArchived, live),
+        lastOld: lastArchived.snapshot,
+        firstNew: live.snapshot,
+        quote: live.quotes.get(path) ?? null,
+        live: true as const,
+      },
+    ];
+  });
 }
 
 function source(snapshot: Snapshot, quote: string | null, accessed: string, live = false): Source {
@@ -85,8 +127,6 @@ function source(snapshot: Snapshot, quote: string | null, accessed: string, live
     quote: quote ? shortQuote(quote) : null,
   };
 }
-
-const EARN = "/earn/";
 
 function firstEarn(observations: Observation[]): { path: string; value: unknown; index: number }[] {
   const paths = [...new Set(observations.flatMap((o) => [...o.values.keys()]))].filter((p) => p.startsWith(EARN)).sort();
@@ -114,8 +154,8 @@ function initial(target: BackfillTarget, observations: Observation[], accessed: 
   const state = baseState(target);
   const sources = new Map<string, Source>();
   const cite = (o: Observation, path: string) => {
-    const s = source(o.snapshot, o.quotes.get(path) ?? null, accessed, o.live);
-    sources.set(`${s.archive_url ?? s.url} ${s.quote}`, s);
+    const s = source(o.snapshot, o.quotes.get(path) ?? null, accessed);
+    sources.set(`${s.archive_url} ${s.quote}`, s);
   };
   for (const path of TRACKED_PATHS) {
     const first = firstEstablished(observations, path);

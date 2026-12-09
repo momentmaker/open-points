@@ -17,7 +17,6 @@ export interface Observation {
   earnKnown: boolean;
   unknown: Set<string>;
   quotes: Map<string, string>;
-  live?: true;
 }
 
 export interface Extractor {
@@ -73,8 +72,7 @@ export class SnapshotObserver {
 
   async observeLive(url: string, text: string, today: string): Promise<Observation | null> {
     const snapshot: Snapshot = { timestamp: `${today.replace(/-/g, "")}000000`, original: url, digest: "live" };
-    const observation = await this.fromText(text, snapshot, `live page ${url}`);
-    return observation && { ...observation, live: true };
+    return this.fromText(text, snapshot, `live page ${url}`);
   }
 
   private async read(snapshot: Snapshot): Promise<Observation | null> {

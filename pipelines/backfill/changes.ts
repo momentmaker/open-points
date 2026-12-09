@@ -47,11 +47,9 @@ function readingOf(observation: Observation, path: string): unknown {
   return observation.values.has(path) ? observation.values.get(path) : ABSENT;
 }
 
-// Nothing comes after the live reading to confirm an absence, so a value it
-// doesn't yield is unknown rather than removed.
 function counts(observation: Observation, path: string): boolean {
   if (observation.unknown.has(path)) return false;
-  return isEarn(path) && !observation.live ? observation.earnKnown : observation.values.has(path);
+  return isEarn(path) ? observation.earnKnown : observation.values.has(path);
 }
 
 function readings(observations: Observation[], path: string): Reading[] {
@@ -75,6 +73,21 @@ export function firstEstablished(observations: Observation[], path: string): Est
   const reading = series[establishedAt(series)];
   const present = reading.value !== ABSENT;
   return { index: reading.index, value: present ? reading.value : undefined, present };
+}
+
+export function finalReading(
+  observations: Observation[],
+  changes: DetectedChange[],
+  path: string,
+): { index: number; value: unknown } | undefined {
+  const established = firstEstablished(observations, path);
+  if (!established) return undefined;
+  let value: unknown = established.present ? established.value : ABSENT;
+  for (const change of changes) {
+    if (change.path === path) value = change.op === "remove" ? ABSENT : change.to;
+  }
+  if (value === ABSENT) return undefined;
+  return { index: readings(observations, path).at(-1)?.index ?? established.index, value };
 }
 
 function toChange(path: string, old: Reading, next: Reading): DetectedChange {

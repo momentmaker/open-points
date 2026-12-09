@@ -147,7 +147,6 @@ test("the live page is read like a snapshot and dated today", async () => {
     return { extracted: sampleExtraction(), dropped: [], rejected: [], fromCache: false };
   });
   const o = await observer.observeLive(LIVE_URL, LIVE_TEXT, "2026-12-09");
-  assert.equal(o?.live, true);
   assert.deepEqual([o?.date, o?.dataFrom, o?.dataUntil], ["2026-12-09", "2026-12-09", "2026-12-09"]);
   assert.equal(o?.snapshot.original, LIVE_URL);
   assert.equal((o?.values.get("/annual_fee") as { amount: number }).amount, 55000);
