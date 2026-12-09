@@ -245,19 +245,18 @@
             "eligibility_text": null,
             "tiers": [
               {
-                "months": 6,
+                "months": 3,
                 "rewards": [
                   {
-                    "points": 60000,
+                    "points": 40000,
                     "program": "global/programs/frontier-miles",
                     "type": "points"
                   }
                 ],
                 "spend": {
-                  "amount": 200000,
+                  "amount": 50000,
                   "currency": "USD"
-                },
-                "up_to": true
+                }
               }
             ],
             "via": null
@@ -388,19 +387,18 @@
             "eligibility_text": null,
             "tiers": [
               {
-                "months": 6,
+                "months": 3,
                 "rewards": [
                   {
-                    "points": 60000,
+                    "points": 40000,
                     "program": "global/programs/frontier-miles",
                     "type": "points"
                   }
                 ],
                 "spend": {
-                  "amount": 200000,
+                  "amount": 50000,
                   "currency": "USD"
-                },
-                "up_to": true
+                }
               }
             ],
             "via": null
