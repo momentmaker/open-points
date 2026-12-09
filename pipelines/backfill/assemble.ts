@@ -2,7 +2,7 @@ import type { DateSpec } from "../../src/dates.js";
 import { deepEqual, type Change } from "../../src/pointer.js";
 import { findOverlaps, replaySteps, type Source, type Timeline, type TimelineEvent } from "../../src/replay.js";
 import type { SchemaValidator } from "../../src/schema.js";
-import { archiveUrl, type Snapshot } from "../wayback/wayback.js";
+import { archiveUrl, snapshotDate, type Snapshot } from "../wayback/wayback.js";
 import { observedWindow } from "./bisect.js";
 import { finalReading, firstEstablished, type DetectedChange } from "./changes.js";
 import type { Observation } from "./observe.js";
@@ -137,13 +137,18 @@ function firstEarn(observations: Observation[]): { path: string; value: unknown;
 }
 
 export function finalEarnQuotes(observations: Observation[], changes: DatedChange[]): Map<string, string | null> {
-  const quotes = new Map(firstEarn(observations).map(({ path, index }) => [path, observations[index].quotes.get(path) ?? null]));
+  const paths = new Set(firstEarn(observations).map(({ path }) => path));
   for (const change of byWindow(changes)) {
     if (!change.path.startsWith(EARN)) continue;
-    if (change.op === "remove") quotes.delete(change.path);
-    else quotes.set(change.path, change.quote);
+    if (change.op === "remove") paths.delete(change.path);
+    else paths.add(change.path);
   }
-  return quotes;
+  const readings = [
+    ...observations.map((o) => ({ date: o.date, quotes: o.quotes })),
+    ...changes.map((c) => ({ date: snapshotDate(c.firstNew), quotes: new Map(c.quote === null ? [] : [[c.path, c.quote]]) })),
+  ].sort((a, b) => a.date.localeCompare(b.date));
+  const newest = (path: string): string | null => readings.filter((r) => r.quotes.has(path)).at(-1)?.quotes.get(path) ?? null;
+  return new Map([...paths].sort().map((path) => [path, newest(path)]));
 }
 
 function byWindow(changes: DatedChange[]): DatedChange[] {

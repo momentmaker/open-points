@@ -234,3 +234,17 @@ test("an event from the live page cites the live page, not an archive, and passe
   assert.equal(event?.note, `First seen on the live page on ${TODAY}; the snapshot of 20200301000000 still showed the previous value.`);
   assert.deepEqual(checkTimeline(createSchemaValidator(), timeline), []);
 });
+
+test("each final earn rate is quoted from its newest reading, the live page's when it changed the rate", () => {
+  const quoted = (timestamp: string, quote: string) => {
+    const o = obs(timestamp, { "/earn/hotels": rate("hotels", 26), "/earn/dining": rate("dining", 3) });
+    o.quotes.set("/earn/hotels", quote);
+    return o;
+  };
+  const archived = [quoted("20160101000000", "Earn 26 points total per $1 at IHG"), quoted("20250101000000", "Earn up to 26 points total per $1 at IHG")];
+  assert.equal(finalEarnQuotes(archived, []).get("/earn/hotels"), "Earn up to 26 points total per $1 at IHG");
+  const now = live({ "/earn/dining": rate("dining", 4) });
+  now.quotes.set("/earn/dining", "Earn up to 4X on dining");
+  const changes = liveChanges(archived, detectChanges(archived), now);
+  assert.equal(finalEarnQuotes(archived, changes).get("/earn/dining"), "Earn up to 4X on dining");
+});
