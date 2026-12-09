@@ -29,3 +29,42 @@ test("a disallowed path is refused", async () => {
   const gate = new RobotsGate({ get: async (url: string) => ({ url, status: 200, fetchedAt: "", body: ROBOTS }) });
   assert.equal(await gate.allowed("https://blog.test/private/x"), false);
 });
+
+const OURS = [
+  "User-agent: *",
+  "Disallow: /private/",
+  "",
+  "User-agent: Open-Points-Backfill",
+  "Disallow: /cards/",
+].join("\n");
+
+test("a group naming our crawler replaces the rules for every agent", () => {
+  const rules = parseRobots(OURS);
+  assert.equal(isAllowed(rules, "/cards/sapphire"), false);
+  assert.equal(isAllowed(rules, "/private/notes"), true);
+});
+
+test("groups naming our crawler are combined", () => {
+  const rules = parseRobots([OURS, "", "User-agent: open-points-backfill", "Disallow: /offers/"].join("\n"));
+  assert.equal(isAllowed(rules, "/cards/sapphire"), false);
+  assert.equal(isAllowed(rules, "/offers/today"), false);
+  assert.equal(isAllowed(rules, "/private/notes"), true);
+});
+
+test("a group for another crawler doesn't apply to us", () => {
+  const rules = parseRobots(["User-agent: open-points-other", "Disallow: /", "", "User-agent: *", "Disallow: /private/"].join("\n"));
+  assert.equal(isAllowed(rules, "/cards/sapphire"), true);
+  assert.equal(isAllowed(rules, "/private/notes"), false);
+});
+
+test("a robots.txt that fails with a server error or can't be fetched allows nothing", async () => {
+  const failing = new RobotsGate({ get: async (url: string) => ({ url, status: 503, fetchedAt: "", body: "" }) });
+  assert.equal(await failing.allowed("https://blog.test/a"), false);
+  const unreachable = new RobotsGate({ get: async () => { throw new Error("connection reset"); } });
+  assert.equal(await unreachable.allowed("https://blog.test/a"), false);
+});
+
+test("a robots.txt that is forbidden or missing allows everything", async () => {
+  const gate = new RobotsGate({ get: async (url: string) => ({ url, status: 403, fetchedAt: "", body: "" }) });
+  assert.equal(await gate.allowed("https://blog.test/a"), true);
+});
