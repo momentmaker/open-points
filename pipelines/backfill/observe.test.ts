@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { BudgetExceededError } from "../extract/budget.js";
 import { sampleExtraction } from "../extract/fixtures.js";
 import type { ExtractedCard } from "../extract/schema.js";
+import { RateLimitedError } from "../fetch/http.js";
 import { snap } from "./fixtures.js";
 import { factQuotes, SnapshotObserver, type Extractor } from "./observe.js";
 import { RawPageSource } from "./pages.js";
@@ -112,4 +113,15 @@ test("an observation carries the dates of the data behind it", async () => {
   assert.deepEqual([o?.date, o?.dataFrom, o?.dataUntil], ["2021-04-11", "2021-04-11", "2021-08-27"]);
   const raw = await harness(CARD_PAGE).observer.observe(snap("20200114181737"));
   assert.deepEqual([raw?.dataFrom, raw?.dataUntil], ["2020-01-14", "2020-01-14"]);
+});
+
+test("a rate-limited snapshot read stops the observer instead of skipping", async () => {
+  const observer = new SnapshotObserver({
+    pages: new RawPageSource({ get: async (url) => ({ url, status: 429, fetchedAt: "", body: "" }) }),
+    extractor: { extract: async () => Promise.reject(new Error("must not extract")) },
+    cardName: "Chase Sapphire Reserve",
+    program: "us/programs/chase-ur",
+    categories: ["dining"],
+  });
+  await assert.rejects(observer.observe(snap("20200114181737")), RateLimitedError);
 });

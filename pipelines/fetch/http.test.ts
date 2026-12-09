@@ -6,7 +6,7 @@ import { join } from "node:path";
 import { DiskCache } from "./cache.js";
 import { DiskHostClock, MemoryHostClock, PoliteFetcher, USER_AGENT, type FetchLike } from "./http.js";
 
-function harness(statuses: number[], minIntervalMs = 2000, maxRetries = 3) {
+function harness(statuses: number[], minIntervalMs = 2000, maxRetries = 3, retryAfter?: string, hostClock?: MemoryHostClock) {
   let clock = 0;
   const sleeps: number[] = [];
   const calls: { url: string; headers: Record<string, string> }[] = [];
@@ -15,7 +15,8 @@ function harness(statuses: number[], minIntervalMs = 2000, maxRetries = 3) {
     calls.push({ url, headers: init.headers });
     const status = queue.shift() ?? 200;
     const body = `body ${status} for ${url}`;
-    return { status, text: async () => body, arrayBuffer: async () => new TextEncoder().encode(body).buffer as ArrayBuffer };
+    const headers = { get: (name: string) => (retryAfter && name.toLowerCase() === "retry-after" && status !== 200 ? retryAfter : null) };
+    return { status, headers, text: async () => body, arrayBuffer: async () => new TextEncoder().encode(body).buffer as ArrayBuffer };
   };
   const cache = new DiskCache(mkdtempSync(join(tmpdir(), "op-cache-")));
   const fetcher = new PoliteFetcher({
@@ -23,13 +24,14 @@ function harness(statuses: number[], minIntervalMs = 2000, maxRetries = 3) {
     fetch,
     minIntervalMs,
     maxRetries,
+    hostClock,
     now: () => clock,
     sleep: async (ms) => {
       sleeps.push(ms);
       clock += ms;
     },
   });
-  return { fetcher, cache, sleeps, calls };
+  return { fetcher, cache, sleeps, calls, time: () => clock };
 }
 
 test("a cached URL is returned without a network request", async () => {
@@ -192,4 +194,35 @@ test("concurrent requests to one host are spaced one after another", async () =>
   const fetcher = clockedFetcher(new MemoryHostClock(), time, sleeps);
   await Promise.all(["1", "2", "3"].map((n) => fetcher.get(`https://a.test/${n}`)));
   assert.deepEqual(sleeps, [2000, 2000]);
+});
+
+test("a 429 with Retry-After seconds waits that long instead of the backoff", async () => {
+  const { fetcher, sleeps } = harness([429, 200], 2000, 3, "90");
+  assert.equal((await fetcher.get("https://a.test/x")).status, 200);
+  assert.deepEqual(sleeps, [90_000]);
+});
+
+test("a 503 with a Retry-After HTTP date waits until that date", async () => {
+  const { fetcher, sleeps } = harness([503, 200], 2000, 3, "Thu, 01 Jan 1970 00:02:00 GMT");
+  await fetcher.get("https://a.test/x");
+  assert.deepEqual(sleeps, [120_000]);
+});
+
+test("a Retry-After beyond the cap is cut to fifteen minutes", async () => {
+  const { fetcher, sleeps } = harness([429, 200], 2000, 3, "86400");
+  await fetcher.get("https://a.test/x");
+  assert.deepEqual(sleeps, [15 * 60_000]);
+});
+
+test("an unreadable Retry-After falls back to the backoff", async () => {
+  const { fetcher, sleeps } = harness([429, 200], 2000, 3, "soon");
+  await fetcher.get("https://a.test/x");
+  assert.deepEqual(sleeps, [4000]);
+});
+
+test("a Retry-After on the final 429 still holds back later requests to that host", async () => {
+  const { fetcher, sleeps } = harness([429, 200], 2000, 0, "60");
+  assert.equal((await fetcher.get("https://a.test/x")).status, 429);
+  await fetcher.get("https://a.test/y");
+  assert.deepEqual(sleeps, [60_000]);
 });

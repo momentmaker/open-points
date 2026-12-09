@@ -1,5 +1,5 @@
 import { BudgetExceededError } from "../extract/budget.js";
-import type { Fetcher } from "../fetch/http.js";
+import { RateLimitedError, type Fetcher } from "../fetch/http.js";
 import type { Renderer } from "../render/render.js";
 import { htmlToText } from "../text/text.js";
 import { snapshotDate, snapshotUrl, type Snapshot } from "../wayback/wayback.js";
@@ -16,7 +16,9 @@ export class RawPageSource implements PageSource {
   constructor(private readonly fetcher: Fetcher) {}
 
   async read(snapshot: Snapshot): Promise<PageRead> {
-    const response = await this.fetcher.get(snapshotUrl(snapshot));
+    const url = snapshotUrl(snapshot);
+    const response = await this.fetcher.get(url);
+    if (response.status === 429) throw new RateLimitedError(url);
     return response.status === 200 ? { ok: true, text: htmlToText(response.body) } : { ok: false, reason: `status ${response.status}` };
   }
 }

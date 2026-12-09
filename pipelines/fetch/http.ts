@@ -5,7 +5,7 @@ import type { CachedResponse, DiskCache } from "./cache.js";
 export type FetchLike = (
   url: string,
   init: { headers: Record<string, string> },
-) => Promise<{ status: number; text(): Promise<string>; arrayBuffer(): Promise<ArrayBuffer> }>;
+) => Promise<{ status: number; headers?: { get(name: string): string | null }; text(): Promise<string>; arrayBuffer(): Promise<ArrayBuffer> }>;
 
 export interface Fetcher {
   get(url: string): Promise<CachedResponse>;
@@ -13,6 +13,21 @@ export interface Fetcher {
 
 export const USER_AGENT = "open-points-backfill/0 (+https://github.com/momentmaker/open-points)";
 const DEFINITIVE_STATUSES = new Set([200, 404, 410]);
+const MAX_RETRY_AFTER_MS = 15 * 60_000;
+
+export class RateLimitedError extends Error {
+  constructor(readonly url: string) {
+    super(`archive is rate-limiting (HTTP 429); retry later (${url})`);
+  }
+}
+
+export function retryAfterMs(header: string | null | undefined, now: number): number | undefined {
+  const value = header?.trim();
+  if (!value) return undefined;
+  const ms = /^\d+$/.test(value) ? Number(value) * 1000 : Date.parse(value) - now;
+  if (Number.isNaN(ms)) return undefined;
+  return Math.min(Math.max(ms, 0), MAX_RETRY_AFTER_MS);
+}
 
 export interface HostClock {
   last(host: string): number | undefined;
@@ -112,8 +127,10 @@ export class PoliteFetcher implements Fetcher {
         continue;
       }
       const retryable = response.status === 429 || response.status >= 500;
+      const requested = response.status === 429 || response.status === 503 ? retryAfterMs(response.headers?.get("retry-after"), this.now()) : undefined;
+      if (requested !== undefined) this.hostClock.mark(host, this.now() + requested - this.minIntervalMs);
       if (retryable && attempt < this.maxRetries) {
-        await this.backOff(attempt);
+        if (requested === undefined) await this.backOff(attempt);
         continue;
       }
       return response;

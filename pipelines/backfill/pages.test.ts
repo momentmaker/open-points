@@ -2,6 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { snap } from "./fixtures.js";
 import { ArchiveBlockedError } from "../render/render.js";
+import { RateLimitedError } from "../fetch/http.js";
 import { RawPageSource, RenderedPageSource } from "./pages.js";
 
 test("a raw page that isn't a 200 is skipped with its status", async () => {
@@ -45,4 +46,9 @@ test("a render that fails is a skipped page, but an archive block still stops th
   assert.match(read.ok ? "" : read.reason, /render failed: page.goto: net::ERR_TIMED_OUT/);
   const blocked = new RenderedPageSource({ render: async () => Promise.reject(new ArchiveBlockedError("refused twice")) });
   await assert.rejects(blocked.read(snap("20231001025500")), ArchiveBlockedError);
+});
+
+test("a raw page answered with 429 stops the run instead of being skipped", async () => {
+  const pages = new RawPageSource({ get: async (url) => ({ url, status: 429, fetchedAt: "", body: "" }) });
+  await assert.rejects(pages.read(snap("20231001025500")), RateLimitedError);
 });
