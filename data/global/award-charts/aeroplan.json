@@ -6,6 +6,54 @@
     "effective": "2026-06-01",
     "sources": [
       {
+        "accessed": "2026-12-08",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "Note: North America includes: Canada, United States, Mexico and the Caribbean.",
+        "type": "primary",
+        "url": "https://www.aircanada.com/in/en/aco/home/aeroplan/news/2026-an-update-on-the-aeroplan-flight-reward-chart.html"
+      },
+      {
+        "accessed": "2026-12-08",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "Atlantic includes: Europe, Africa, Middle East and India.",
+        "type": "primary",
+        "url": "https://www.aircanada.com/in/en/aco/home/aeroplan/news/2026-an-update-on-the-aeroplan-flight-reward-chart.html"
+      },
+      {
+        "accessed": "2026-12-08",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "Pacific includes: Asia, Australia, and New Zealand.",
+        "type": "primary",
+        "url": "https://www.aircanada.com/in/en/aco/home/aeroplan/news/2026-an-update-on-the-aeroplan-flight-reward-chart.html"
+      },
+      {
+        "accessed": "2026-12-08",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "These changes will apply to redemption tickets booked or reissued on or after June 1, 2026.",
+        "type": "primary",
+        "url": "https://www.aircanada.com/in/en/aco/home/aeroplan/news/2026-an-update-on-the-aeroplan-flight-reward-chart.html"
+      },
+      {
+        "accessed": "2026-12-08",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "Points required for flight rewards are based on the actual distance flown between origin and destination.",
+        "type": "primary",
+        "url": "https://www.aircanada.com/content/dam/aircanada/loyalty-content/documents/flight-rewards-chart-june2026-en.pdf"
+      },
+      {
+        "accessed": "2026-12-08",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "Select Partners include United Airlines, Emirates, Flydubai, Etihad Airways, Canadian North, Calm Air, Bearskin Airlines and Provincial Airlines Ltd (PAL).",
+        "type": "primary",
+        "url": "https://www.aircanada.com/content/dam/aircanada/loyalty-content/documents/flight-rewards-chart-june2026-en.pdf"
+      },
+      {
         "accessed": "2026-12-07",
         "archive_url": null,
         "kind": "blog",
@@ -20,6 +68,22 @@
         "quote": null,
         "type": "secondary",
         "url": "https://princeoftravel.com/news/aeroplan-flight-reward-chart-june-2026/"
+      },
+      {
+        "accessed": "2026-12-08",
+        "archive_url": null,
+        "kind": "blog",
+        "quote": null,
+        "type": "secondary",
+        "url": "https://princeoftravel.com/guides/aeroplan-flight-reward-chart/"
+      },
+      {
+        "accessed": "2026-12-08",
+        "archive_url": null,
+        "kind": "blog",
+        "quote": null,
+        "type": "secondary",
+        "url": "https://10xtravel.com/air-canada-aeroplan-complete-guide/"
       }
     ],
     "state": {
@@ -377,6 +441,201 @@
               },
               "symmetric": true,
               "to": "pacific"
+            },
+            {
+              "distance": {
+                "max": 501,
+                "min": 0
+              },
+              "from": "north-america",
+              "prices": {
+                "business": 15000,
+                "economy": 6000,
+                "first": null,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": "north-america"
+            },
+            {
+              "distance": {
+                "max": 1501,
+                "min": 501
+              },
+              "from": "north-america",
+              "prices": {
+                "business": 20000,
+                "economy": 10000,
+                "first": null,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": "north-america"
+            },
+            {
+              "distance": {
+                "max": 2751,
+                "min": 1501
+              },
+              "from": "north-america",
+              "prices": {
+                "business": 25000,
+                "economy": 12500,
+                "first": null,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": "north-america"
+            },
+            {
+              "distance": {
+                "max": null,
+                "min": 2751
+              },
+              "from": "north-america",
+              "prices": {
+                "business": 35000,
+                "economy": 22500,
+                "first": null,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": "north-america"
+            },
+            {
+              "distance": {
+                "max": 2501,
+                "min": 0
+              },
+              "from": "north-america",
+              "prices": {
+                "business": 40000,
+                "economy": 20000,
+                "first": 60000,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": "south-america"
+            },
+            {
+              "distance": {
+                "max": 4501,
+                "min": 2501
+              },
+              "from": "north-america",
+              "prices": {
+                "business": 50000,
+                "economy": 30000,
+                "first": 80000,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": "south-america"
+            },
+            {
+              "distance": {
+                "max": null,
+                "min": 4501
+              },
+              "from": "north-america",
+              "prices": {
+                "business": 60000,
+                "economy": 40000,
+                "first": 100000,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": "south-america"
+            },
+            {
+              "distance": {
+                "max": 1601,
+                "min": 0
+              },
+              "from": "south-america",
+              "prices": {
+                "business": 20000,
+                "economy": 10000,
+                "first": 30000,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": "south-america"
+            },
+            {
+              "distance": {
+                "max": null,
+                "min": 1601
+              },
+              "from": "south-america",
+              "prices": {
+                "business": 35000,
+                "economy": 20000,
+                "first": 50000,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": "south-america"
+            },
+            {
+              "distance": {
+                "max": 7001,
+                "min": 0
+              },
+              "from": "atlantic",
+              "prices": {
+                "business": 80000,
+                "economy": 45000,
+                "first": 100000,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": "south-america"
+            },
+            {
+              "distance": {
+                "max": null,
+                "min": 7001
+              },
+              "from": "atlantic",
+              "prices": {
+                "business": 100000,
+                "economy": 60000,
+                "first": 130000,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": "south-america"
+            },
+            {
+              "distance": {
+                "max": 11001,
+                "min": 0
+              },
+              "from": "pacific",
+              "prices": {
+                "business": 90000,
+                "economy": 60000,
+                "first": 130000,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": "south-america"
+            },
+            {
+              "distance": {
+                "max": null,
+                "min": 11001
+              },
+              "from": "pacific",
+              "prices": {
+                "business": 140000,
+                "economy": 80000,
+                "first": 200000,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": "south-america"
             }
           ],
           "season": null,
@@ -391,7 +650,146 @@
           "airports_exclude": [],
           "airports_include": [],
           "countries": [
-            "IN"
+            "AD",
+            "AE",
+            "AF",
+            "AL",
+            "AM",
+            "AO",
+            "AT",
+            "AZ",
+            "BA",
+            "BD",
+            "BE",
+            "BF",
+            "BG",
+            "BH",
+            "BI",
+            "BJ",
+            "BT",
+            "BW",
+            "BY",
+            "CD",
+            "CF",
+            "CG",
+            "CH",
+            "CI",
+            "CM",
+            "CV",
+            "CY",
+            "CZ",
+            "DE",
+            "DJ",
+            "DK",
+            "DZ",
+            "EE",
+            "EG",
+            "EH",
+            "ER",
+            "ES",
+            "ET",
+            "FI",
+            "FO",
+            "FR",
+            "GA",
+            "GB",
+            "GE",
+            "GG",
+            "GH",
+            "GI",
+            "GL",
+            "GM",
+            "GN",
+            "GQ",
+            "GR",
+            "GW",
+            "HR",
+            "HU",
+            "IE",
+            "IL",
+            "IM",
+            "IN",
+            "IQ",
+            "IR",
+            "IS",
+            "IT",
+            "JE",
+            "JO",
+            "KE",
+            "KG",
+            "KM",
+            "KW",
+            "KZ",
+            "LB",
+            "LI",
+            "LK",
+            "LR",
+            "LS",
+            "LT",
+            "LU",
+            "LV",
+            "LY",
+            "MA",
+            "MC",
+            "MD",
+            "ME",
+            "MG",
+            "MK",
+            "ML",
+            "MR",
+            "MT",
+            "MU",
+            "MV",
+            "MW",
+            "MZ",
+            "NA",
+            "NE",
+            "NG",
+            "NL",
+            "NO",
+            "NP",
+            "OM",
+            "PK",
+            "PL",
+            "PS",
+            "PT",
+            "QA",
+            "RE",
+            "RO",
+            "RS",
+            "RW",
+            "SA",
+            "SC",
+            "SD",
+            "SE",
+            "SH",
+            "SI",
+            "SK",
+            "SL",
+            "SM",
+            "SN",
+            "SO",
+            "SS",
+            "ST",
+            "SY",
+            "SZ",
+            "TD",
+            "TG",
+            "TJ",
+            "TM",
+            "TN",
+            "TR",
+            "TZ",
+            "UA",
+            "UG",
+            "UZ",
+            "VA",
+            "XK",
+            "YE",
+            "YT",
+            "ZA",
+            "ZM",
+            "ZW"
           ],
           "regions": [],
           "regions_exclude": []
@@ -400,37 +798,120 @@
           "airports_exclude": [],
           "airports_include": [],
           "countries": [
+            "AG",
+            "AI",
+            "BB",
+            "BL",
+            "BM",
+            "BS",
+            "BZ",
             "CA",
+            "CR",
+            "CU",
+            "DM",
+            "DO",
+            "GD",
+            "GP",
+            "GT",
+            "HN",
+            "HT",
+            "JM",
+            "KN",
+            "KY",
+            "LC",
+            "MF",
+            "MQ",
+            "MS",
             "MX",
-            "US"
+            "NI",
+            "PA",
+            "PM",
+            "PR",
+            "SV",
+            "SX",
+            "TC",
+            "TT",
+            "US",
+            "VC",
+            "VG",
+            "VI"
           ],
           "regions": [],
-          "regions_exclude": [
-            "US-HI"
-          ]
+          "regions_exclude": []
         },
         "pacific": {
           "airports_exclude": [],
           "airports_include": [],
           "countries": [
+            "AS",
             "AU",
+            "BN",
+            "CC",
+            "CK",
+            "CN",
+            "CX",
+            "FJ",
+            "FM",
+            "GU",
             "HK",
+            "ID",
             "JP",
+            "KH",
+            "KI",
+            "KP",
             "KR",
+            "LA",
+            "MH",
+            "MM",
+            "MN",
+            "MO",
+            "MP",
+            "MY",
+            "NC",
+            "NF",
+            "NR",
+            "NU",
             "NZ",
+            "PF",
+            "PG",
+            "PH",
+            "PN",
+            "PW",
+            "SB",
             "SG",
             "TH",
-            "TW"
+            "TK",
+            "TL",
+            "TO",
+            "TV",
+            "TW",
+            "VN",
+            "VU",
+            "WF",
+            "WS"
           ],
-          "regions": [
-            "US-HI"
-          ],
+          "regions": [],
           "regions_exclude": []
         },
         "south-america": {
           "airports_exclude": [],
           "airports_include": [],
-          "countries": [],
+          "countries": [
+            "AR",
+            "BO",
+            "BR",
+            "CL",
+            "CO",
+            "EC",
+            "FK",
+            "GF",
+            "GY",
+            "PE",
+            "PY",
+            "SR",
+            "UY",
+            "VE"
+          ],
           "regions": [],
           "regions_exclude": []
         }

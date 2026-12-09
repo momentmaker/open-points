@@ -12,13 +12,28 @@
         "quote": null,
         "type": "primary",
         "url": "https://www.aircanada.com/aeroplan"
+      },
+      {
+        "accessed": "2026-12-08",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "Select Partners include United Airlines, Emirates, Flydubai, Etihad Airways, Canadian North, Calm Air, Bearskin Airlines and Provincial Airlines Ltd (PAL).",
+        "type": "primary",
+        "url": "https://www.aircanada.com/content/dam/aircanada/loyalty-content/documents/flight-rewards-chart-june2026-en.pdf"
       }
     ],
     "state": {
       "bookable": {
         "default": "alliance",
         "exclude": null,
-        "include": null
+        "include": {
+          "ek": {
+            "note": "Emirates is an Aeroplan Select Partner, priced dynamically."
+          },
+          "ey": {
+            "note": "Etihad Airways is an Aeroplan Select Partner, priced dynamically."
+          }
+        }
       },
       "links": {
         "official": "https://www.aircanada.com/aeroplan"
