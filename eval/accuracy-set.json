@@ -1,5 +1,5 @@
 {
-  "provenance": "Expected values were read from each snapshot's text by Claude (2026-11-30), not by a person. A human review is pending; until then, treat a failed gate as a prompt to check the case as well as the extractor.",
+  "provenance": "Expected values were read from each snapshot's text by Claude (2026-11-30). On 2026-12-09 an independent agent re-read all 26 pages without the expected values in view: 314 of 318 agreed. Fixed: amex-platinum-2025-10's 'AS HIGH AS 175,000 ... after you spend $8,000 ... within the first 6 months' offer, recorded as the prompt says for 'as high as' offers. Kept: venture-2019-07's network stays null (the page only says 'Visa is a registered trademark'), and amex-platinum-2021-07 leaves out the 10x first-6-months introductory dining rate, which isn't a standing earn rate. No person has checked the set.",
   "cases": [
     {
       "id": "csr-2020-01",
@@ -494,9 +494,9 @@
         "earn.flights": 5,
         "earn.hotels-portal": 5,
         "earn.other": 1,
-        "offer.public.points": null,
-        "offer.public.spend": null,
-        "offer.public.months": null
+        "offer.public.points": 175000,
+        "offer.public.spend": 800000,
+        "offer.public.months": 6
       }
     },
     {
