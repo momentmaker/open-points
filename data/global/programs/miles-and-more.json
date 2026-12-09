@@ -12,13 +12,41 @@
         "quote": "Redeem for flight tickets from the entire Lufthansa Group and Star Alliance network.",
         "type": "primary",
         "url": "https://cards.barclaycardus.com/banking/cards/lufthansa-miles-more-world-elite-mastercard/"
+      },
+      {
+        "accessed": "2026-12-09",
+        "archive_url": null,
+        "kind": "blog",
+        "quote": null,
+        "type": "secondary",
+        "url": "https://upgradedpoints.com/travel/airlines/best-ways-to-redeem-lufthansa-miles/"
+      },
+      {
+        "accessed": "2026-12-09",
+        "archive_url": null,
+        "kind": "blog",
+        "quote": null,
+        "type": "secondary",
+        "url": "https://www.point.me/insights/the-complete-guide-to-lufthansa-miles-more/"
+      },
+      {
+        "accessed": "2026-12-09",
+        "archive_url": null,
+        "kind": "blog",
+        "quote": null,
+        "type": "secondary",
+        "url": "https://travel-dealz.com/blog/miles-and-more-finding-availability/"
       }
     ],
     "state": {
       "bookable": {
         "default": "alliance",
         "exclude": null,
-        "include": null
+        "include": {
+          "la": {
+            "note": null
+          }
+        }
       },
       "links": {
         "official": null
