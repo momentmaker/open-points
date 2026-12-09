@@ -50,6 +50,7 @@
       "tables": [
         {
           "carriers": "own",
+          "connections_change_price": true,
           "rows": [
             {
               "distance": null,
@@ -201,6 +202,7 @@
         },
         {
           "carriers": "own",
+          "connections_change_price": true,
           "rows": [
             {
               "distance": {

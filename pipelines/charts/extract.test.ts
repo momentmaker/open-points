@@ -1127,3 +1127,32 @@ test("an any-to-any row with no band in a general table is left without a band",
   const { state } = toAwardState(x, "global/programs/xa-miles", KNOWN);
   assert.equal(state.tables?.[0].rows[0].distance, null);
 });
+
+test("the prompt asks for connections_change_price when connections or stopovers change a table's price", () => {
+  assert.ok(AWARD_SYSTEM_PROMPT.includes("Set connections_change_price on a table when the page says its awards must be nonstop, or that a connection or stopover changes the price (for example a domestic connection counted as a separate award)."));
+});
+
+test("conversion writes connections_change_price only when it is true", () => {
+  const x = extraction({ surcharges_by_carrier: [] });
+  x.tables = [{ ...x.tables[0], carriers: "own", connections_change_price: true }, { ...x.tables[0], connections_change_price: false }];
+  const { state } = toAwardState(x, "global/programs/xa-miles", KNOWN);
+  assert.deepEqual(state.tables?.map((t) => [t.carriers, "connections_change_price" in t ? t.connections_change_price : "absent"]), [["own", true], ["partners", "absent"]]);
+  assert.deepEqual(createSchemaValidator().validateState("award-chart", state), []);
+});
+
+test("tables merged from parts keep connections_change_price when any part sets it", () => {
+  const x = extraction({ surcharges_by_carrier: [] });
+  x.tables.push({ ...x.tables[0], connections_change_price: true, rows: [{ ...x.tables[0].rows[0], from: "Asia 1", to: "Asia 1" }] });
+  const { state } = toAwardState(x, "global/programs/xa-miles", KNOWN);
+  assert.equal(state.tables?.length, 1);
+  assert.equal(state.tables?.[0].connections_change_price, true);
+});
+
+test("the two-run comparison flags a table only one run says connections change the price of", () => {
+  const first = toAwardState(extraction(), "global/programs/aeroplan", KNOWN).state;
+  const x = extraction();
+  x.tables[0].connections_change_price = true;
+  const second = toAwardState(x, "global/programs/aeroplan", KNOWN).state;
+  assert.deepEqual(compareAwardRuns(second, second), []);
+  assert.match(compareAwardRuns(first, second).join("\n"), /connections change price/);
+});

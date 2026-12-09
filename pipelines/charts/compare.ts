@@ -22,7 +22,7 @@ function tableCells(tables: Table[] | null, cells: Cells): void {
     return;
   }
   for (const table of tables) {
-    const base = `tables[${carriersLabel(table)}, ${table.trip}, ${table.season ?? "all seasons"}${table.distance_basis ? `, ${table.distance_basis}` : ""}${table.zones ? ", own zones" : ""}${table.within === undefined ? "" : `, within ${areaLabel(table.within)}`}${table.tier ? `, ${table.tier.name}` : ""}]`;
+    const base = `tables[${carriersLabel(table)}, ${table.trip}, ${table.season ?? "all seasons"}${table.distance_basis ? `, ${table.distance_basis}` : ""}${table.zones ? ", own zones" : ""}${table.within === undefined ? "" : `, within ${areaLabel(table.within)}`}${table.tier ? `, ${table.tier.name}` : ""}${table.connections_change_price ? ", connections change price" : ""}]`;
     const seen = new Set<string>();
     for (const row of table.rows) {
       let rowKey = `${base}.${row.from ?? "any"}>${row.to ?? "any"} ${bandLabel(row)}`;

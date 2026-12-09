@@ -144,6 +144,7 @@
         },
         {
           "carriers": "own",
+          "connections_change_price": true,
           "rows": [
             {
               "distance": {
@@ -809,6 +810,7 @@
               "global/carriers/ua"
             ]
           },
+          "connections_change_price": true,
           "rows": [
             {
               "distance": {
@@ -970,6 +972,7 @@
               "global/carriers/vs"
             ]
           },
+          "connections_change_price": true,
           "rows": [
             {
               "distance": {
@@ -1131,6 +1134,7 @@
               "global/carriers/sq"
             ]
           },
+          "connections_change_price": true,
           "rows": [
             {
               "distance": {
@@ -1322,6 +1326,7 @@
               "global/carriers/qr"
             ]
           },
+          "connections_change_price": true,
           "rows": [
             {
               "distance": {
@@ -1513,6 +1518,7 @@
               "global/carriers/nh"
             ]
           },
+          "connections_change_price": true,
           "rows": [
             {
               "distance": {
@@ -1706,6 +1712,7 @@
               "global/carriers/sa"
             ]
           },
+          "connections_change_price": true,
           "rows": [
             {
               "distance": {

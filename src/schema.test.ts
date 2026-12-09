@@ -321,6 +321,17 @@ test("a table may carry a price tier with a name and a rank of 1 or more", () =>
   }
 });
 
+test("a table may say connections change its price, only as true", () => {
+  const schemas = createSchemaValidator();
+  const flagged = (value: unknown) => {
+    const state = awardChartState();
+    (state.tables as any)[0].connections_change_price = value;
+    return schemas.validateState("award-chart", state);
+  };
+  assert.deepEqual(flagged(true), []);
+  for (const value of [false, null, "true"]) assert.notDeepEqual(flagged(value), [], JSON.stringify(value));
+});
+
 test("a zone may be a catch-all with an except list of countries and no members", () => {
   const schemas = createSchemaValidator();
   const withRest = (zone: unknown) => schemas.validateState("award-chart", awardChartState({ zones: { ...awardChartState().zones, elsewhere: zone } }));
