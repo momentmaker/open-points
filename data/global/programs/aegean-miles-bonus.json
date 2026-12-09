@@ -12,13 +12,41 @@
         "quote": "AEGEAN Miles+Bonus 3:1",
         "type": "primary",
         "url": "https://www.marriott.com/loyalty/redeem/travel/points-to-miles.mi"
+      },
+      {
+        "accessed": "2026-12-08",
+        "archive_url": null,
+        "kind": "blog",
+        "quote": null,
+        "type": "secondary",
+        "url": "https://www.australianfrequentflyer.com.au/aegean-trick-cheap-emirates-business-class/"
+      },
+      {
+        "accessed": "2026-12-08",
+        "archive_url": null,
+        "kind": "blog",
+        "quote": null,
+        "type": "secondary",
+        "url": "https://www.antaeustravel.com/aegean-and-emirates-strengthen-their-partnership-new-opportunities-for-travelers/"
+      },
+      {
+        "accessed": "2026-12-08",
+        "archive_url": null,
+        "kind": "blog",
+        "quote": null,
+        "type": "secondary",
+        "url": "https://www.travelandtourworld.com/news/article/emirates-skywards-and-aegean-milesbonus-enhance-loyalty-partnership/"
       }
     ],
     "state": {
       "bookable": {
         "default": "alliance",
         "exclude": null,
-        "include": null
+        "include": {
+          "ek": {
+            "note": null
+          }
+        }
       },
       "links": {
         "official": null
