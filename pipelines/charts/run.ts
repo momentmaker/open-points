@@ -4,10 +4,10 @@ import { canonicalize } from "../../src/canonical.js";
 import { isValidFullDate } from "../../src/dates.js";
 import { replay, type Timeline } from "../../src/replay.js";
 import type { StructuredAsk } from "./ask.js";
-import { alignZones, compareAwardRuns, compareHotelRuns, curatedZoneHome, MEMBER_LISTS, unionConnectionFlags, unionZones } from "./compare.js";
+import { alignZones, compareAwardRuns, compareHotelRuns, curatedZoneHome, MEMBER_LISTS, unionConnectionFlags, unionZones, type CuratedSlugs } from "./compare.js";
 import { chartSources, checkAwardPrices, checkDisagreements, checkHotelPrices, checkZones, type UnfoundPrice } from "./check.js";
-import { describeUnit, extractAward, extractHotel, resolveUnit, tableLabel, toAwardState, toHotelState, type AwardExtraction, type ReadPage } from "./extract.js";
-import type { CuratedZone } from "./sources.js";
+import { describeUnit, extractAward, extractHotel, inZoneMap, resolveUnit, tableLabel, toAwardState, toHotelState, type AwardExtraction, type ReadPage, type ZoneMapCurator } from "./extract.js";
+import type { CuratedZone, CuratedZones } from "./sources.js";
 import { chartTimeline } from "./records.js";
 import { awardMarkdown, hotelMarkdown } from "./report.js";
 
@@ -120,7 +120,17 @@ function curatedLists(zone: CuratedZone): ListedZone {
   return Object.fromEntries(MEMBER_LISTS.map((list) => [list, [...new Set(zone[list].map((code) => code.trim().toUpperCase()))].sort()])) as unknown as ListedZone;
 }
 
-function applyCuratedZones(state: AwardChartState, curated: Record<string, CuratedZone>, airports?: Map<string, Airport>): { state: AwardChartState; notices: string[] } {
+function curatedZoneNotices(slug: string, where: string, zone: CuratedZone, lists: ListedZone, airports: Map<string, Airport> | undefined): string[] {
+  const notices: string[] = [];
+  if (airports && airports.size > 0) {
+    const unknown = [...new Set([...lists.airports_include, ...lists.airports_exclude])].filter((code) => !airports.has(code));
+    if (unknown.length > 0) notices.push(`Curated zone ${slug}${where} names unknown airport(s) ${unknown.join(", ")}`);
+  }
+  notices.push(`Zone ${slug}${where} uses curated members from ${zone.source}${zone.note ? `: ${zone.note}` : ""}`);
+  return notices;
+}
+
+function applyCuratedZones(state: AwardChartState, curated: CuratedZones, airports?: Map<string, Airport>): { state: AwardChartState; notices: string[] } {
   const chartZones = state.zones === null ? null : { ...state.zones };
   const tableSets = zoneSets(null, state.tables ?? []).map((set) => new Set(Object.keys(set.zones)));
   const notices: string[] = [];
@@ -136,13 +146,31 @@ function applyCuratedZones(state: AwardChartState, curated: Record<string, Curat
     }
     const lists = curatedLists(zone);
     chartZones![slug] = lists;
-    if (airports && airports.size > 0) {
-      const unknown = [...new Set([...lists.airports_include, ...lists.airports_exclude])].filter((code) => !airports.has(code));
-      if (unknown.length > 0) notices.push(`Curated zone ${slug} names unknown airport(s) ${unknown.join(", ")}`);
-    }
-    notices.push(`Zone ${slug} uses curated members from ${zone.source}${zone.note ? `: ${zone.note}` : ""}`);
+    notices.push(...curatedZoneNotices(slug, "", zone, lists, airports));
   }
   return { state: { ...state, zones: chartZones }, notices };
+}
+
+// A table's zones are built from its zone map during conversion, where the map's name is still known,
+// so a curated map replaces zones there, as applyCuratedZones does for the chart's zones afterwards.
+function zoneMapCuration(curatedMaps: Record<string, CuratedZones>, airports?: Map<string, Airport>): { curate: ZoneMapCurator; notices: () => string[] } {
+  const found = new Set<string>();
+  const applied: string[] = [];
+  const curate: ZoneMapCurator = (map, zones) => {
+    if (!Object.hasOwn(curatedMaps, map)) return;
+    found.add(map);
+    for (const [slug, zone] of Object.entries(curatedMaps[map])) {
+      if (!zones.has(slug)) {
+        applied.push(`Curated zone ${slug} is not in zone map ${map}; ignored`);
+        continue;
+      }
+      const lists = curatedLists(zone);
+      zones.set(slug, lists);
+      applied.push(...curatedZoneNotices(slug, inZoneMap(map), zone, lists, airports));
+    }
+  };
+  const notices = (): string[] => [...applied, ...Object.keys(curatedMaps).filter((map) => !found.has(map)).map((map) => `Curated zone map ${map} not found in this run`)];
+  return { curate, notices };
 }
 
 export async function buildChart(input: {
@@ -157,7 +185,8 @@ export async function buildChart(input: {
   skipped: SkippedPage[];
   today: string;
   runs?: number;
-  curatedZones?: Record<string, CuratedZone>;
+  curatedZones?: CuratedZones;
+  curatedZoneMaps?: Record<string, CuratedZones>;
 }): Promise<{ timeline: Timeline | null; markdown: string }> {
   const runs = input.runs ?? 1;
   const texts = input.pages.map((p) => p.text);
@@ -170,9 +199,9 @@ export async function buildChart(input: {
     requireUnit(raw);
     const priced = checkAwardPrices(raw, texts);
     const firstZoned = checkZones(priced.extraction, texts);
-    const convert = (extraction: AwardExtraction, unfound: UnfoundPrice[]) => {
+    const convert = (extraction: AwardExtraction, unfound: UnfoundPrice[], curate?: ZoneMapCurator) => {
       try {
-        return toAwardState(extraction, input.program, input.knownCarriers, input.airports, unfound);
+        return toAwardState(extraction, input.program, input.knownCarriers, input.airports, unfound, curate);
       } catch (error) {
         throw new Error(`${input.programName}: ${(error as Error).message}`);
       }
@@ -187,7 +216,8 @@ export async function buildChart(input: {
       const priced2 = checkAwardPrices(raw2, texts);
       const zoned2 = checkZones(priced2.extraction, texts);
       const { aligned, notices: alignNotices } = alignZones(firstZoned.extraction, zoned2.extraction);
-      const union = unionZones(firstZoned.extraction, aligned, new Set(Object.keys(input.curatedZones ?? {})), input.airports);
+      const curatedSlugs: CuratedSlugs = new Map([[null, new Set(Object.keys(input.curatedZones ?? {}))], ...Object.entries(input.curatedZoneMaps ?? {}).map(([map, zones]) => [map, new Set(Object.keys(zones))] as const)]);
+      const union = unionZones(firstZoned.extraction, aligned, curatedSlugs, input.airports);
       const rechecked = checkZones(union.extraction, texts);
       zoned = { ...rechecked, removed: [...firstZoned.removed, ...rechecked.removed] };
       const state2 = convert(aligned, priced2.unfound).state;
@@ -195,7 +225,8 @@ export async function buildChart(input: {
       dynamicFromRun2 = state2.dynamic_carriers;
       run2State = state2;
     }
-    const converted = convert(zoned.extraction, priced.unfound);
+    const mapCuration = zoneMapCuration(input.curatedZoneMaps ?? {}, input.airports);
+    const converted = convert(zoned.extraction, priced.unfound, mapCuration.curate);
     const onlyRun2 = dynamicFromRun2.filter((id) => !converted.state.dynamic_carriers.includes(id));
     converted.state = { ...converted.state, dynamic_carriers: [...new Set([...converted.state.dynamic_carriers, ...dynamicFromRun2])].sort() };
     const connections = run2State === null ? { state: converted.state, flagged: [] } : unionConnectionFlags(converted.state, run2State);
@@ -211,7 +242,7 @@ export async function buildChart(input: {
     const curated = applyCuratedZones(converted.state, input.curatedZones ?? {}, input.airports);
     const guarded = dropCatchAllBesideEmptyZone(curated.state, input.programName);
     const state = guarded.state;
-    runNotices = [...runNotices, ...curated.notices, ...guarded.notices, ...emptyZoneNotices(state), ...basisOverrideNotices(state), ...sameCountryNotices(state), ...staleSeasonNotices(state, input.today), ...wrappingSeasonNotices(state), ...(usesKilometers(zoned.extraction) ? ["Distance bands converted from kilometers to miles"] : [])];
+    runNotices = [...runNotices, ...curated.notices, ...mapCuration.notices(), ...guarded.notices, ...emptyZoneNotices(state), ...basisOverrideNotices(state), ...sameCountryNotices(state), ...staleSeasonNotices(state, input.today), ...wrappingSeasonNotices(state), ...(usesKilometers(zoned.extraction) ? ["Distance bands converted from kilometers to miles"] : [])];
     if (state.pricing === "chart" && (state.tables ?? []).length === 0) throw new Error(`${input.programName}: no usable prices found on the pages`);
     const used = [...zoned.extraction.tables.flatMap((t) => t.rows.map((r) => r.page)), ...zoned.extraction.quotes.map((q) => q.page)];
     const sources = chartSources(used, zoned.extraction.quotes, input.pages, input.today);

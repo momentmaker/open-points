@@ -16,7 +16,9 @@ export interface CuratedZone {
   note: string | null;
 }
 
-export type Targets = Record<string, { name: string; pages: ChartPage[]; zones?: Record<string, CuratedZone> }>;
+export type CuratedZones = Record<string, CuratedZone>;
+
+export type Targets = Record<string, { name: string; pages: ChartPage[]; zones?: CuratedZones; zone_maps?: Record<string, CuratedZones> }>;
 
 const curatedZoneSchema = z.strictObject({
   countries: z.array(z.string()).default([]),
@@ -30,19 +32,32 @@ const curatedZoneSchema = z.strictObject({
 
 const ZONE_SLUG = /^[a-z0-9][a-z0-9-]*$/;
 
-function checkCuratedZones(program: string, entry: Targets[string]): void {
-  if (entry.zones === undefined) return;
-  for (const [slug, zone] of Object.entries(entry.zones)) {
-    if (!ZONE_SLUG.test(slug)) throw new Error(`targets.json: ${program} curated zone key "${slug}" is not a slug (lower-case letters, digits and hyphens)`);
+function checkCuratedZones(where: string, zones: CuratedZones): void {
+  for (const [slug, zone] of Object.entries(zones)) {
+    if (!ZONE_SLUG.test(slug)) throw new Error(`targets.json: ${where} curated zone key "${slug}" is not a slug (lower-case letters, digits and hyphens)`);
     const parsed = curatedZoneSchema.safeParse(zone);
-    if (!parsed.success) throw new Error(`targets.json: ${program} curated zone "${slug}" is malformed: ${parsed.error.issues.map((i) => `${i.path.join(".") || "zone"} ${i.message}`).join("; ")}`);
-    entry.zones[slug] = parsed.data;
+    if (!parsed.success) throw new Error(`targets.json: ${where} curated zone "${slug}" is malformed: ${parsed.error.issues.map((i) => `${i.path.join(".") || "zone"} ${i.message}`).join("; ")}`);
+    zones[slug] = parsed.data;
+  }
+}
+
+const isPlainObject = (value: unknown): value is Record<string, unknown> => typeof value === "object" && value !== null && !Array.isArray(value);
+
+function checkCuratedZoneMaps(program: string, maps: Record<string, CuratedZones>): void {
+  for (const [name, zones] of Object.entries(maps)) {
+    const where = `${program} zone map "${name}"`;
+    if (!ZONE_SLUG.test(name)) throw new Error(`targets.json: ${where} is not a slug (lower-case letters, digits and hyphens), so no run's zone map name could match it`);
+    if (!isPlainObject(zones)) throw new Error(`targets.json: ${where} must be an object of curated zones keyed by slug`);
+    checkCuratedZones(where, zones);
   }
 }
 
 export function loadTargets(file: string): Targets {
   const targets = JSON.parse(readFileSync(file, "utf-8")) as Targets;
-  for (const [program, entry] of Object.entries(targets)) checkCuratedZones(program, entry);
+  for (const [program, entry] of Object.entries(targets)) {
+    if (entry.zones !== undefined) checkCuratedZones(program, entry.zones);
+    if (entry.zone_maps !== undefined) checkCuratedZoneMaps(program, entry.zone_maps);
+  }
   return targets;
 }
 

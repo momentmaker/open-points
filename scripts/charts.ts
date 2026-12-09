@@ -70,7 +70,7 @@ try {
   const path = join(dataDir, `${id}.json`);
   const existing = existsSync(path) ? (JSON.parse(readFileSync(path, "utf-8")) as Timeline) : null;
   const knownCarriers = new Set([...dataset.entities.values()].filter((e) => e.kind === "carrier").map((e) => e.id));
-  const { timeline, markdown } = await buildChart({ program, programName, kind, pages: read, ask, knownCarriers, airports: airportIndex(dataset), existing, skipped, today, runs: 2, curatedZones: targets[program].zones });
+  const { timeline, markdown } = await buildChart({ program, programName, kind, pages: read, ask, knownCarriers, airports: airportIndex(dataset), existing, skipped, today, runs: 2, curatedZones: targets[program].zones, curatedZoneMaps: targets[program].zone_maps });
   console.log(markdown);
   if (!timeline) {
     console.log("Chart unchanged; no PR.");

@@ -180,7 +180,8 @@ export function alignZones(first: AwardExtraction, second: AwardExtraction): { a
   return { aligned, notices };
 }
 
-// Curated zones apply to the chart's zones only: a partner's map that shares a slug is a different zone.
+// Curated chart zones apply to the chart's zones only: a partner's map that shares a slug is a different
+// zone, curated under its map's name instead.
 export function curatedZoneHome(slug: string, chart: Set<string>, tableSets: Set<string>[]): "chart" | "table-only" | "none" {
   if (chart.has(slug)) return "chart";
   return tableSets.some((zones) => zones.has(slug)) ? "table-only" : "none";
@@ -208,11 +209,14 @@ function exceptZoneOnlyInRun2(zones: ExtractedZone[], key: string, theirs: Extra
   return `run 2 also found zone ${key}${where}; not added${because}`;
 }
 
-export function unionZones(first: AwardExtraction, second: AwardExtraction, replaced: Set<string> = new Set(), airports?: Map<string, Airport>): { extraction: AwardExtraction; notices: string[] } {
+// Curated zone slugs by zone map name, null for the chart's zones.
+export type CuratedSlugs = Map<string | null, Set<string>>;
+
+export function unionZones(first: AwardExtraction, second: AwardExtraction, replaced: CuratedSlugs = new Map(), airports?: Map<string, Airport>): { extraction: AwardExtraction; notices: string[] } {
   const extraction = structuredClone(first);
   const notices: string[] = [];
   const sets = extractedZoneSets(extraction);
-  const curatedHere = (key: string, set: ExtractedZoneSet): boolean => set.map === null && replaced.has(key);
+  const curatedHere = (key: string, set: ExtractedZoneSet): boolean => replaced.get(mapKey(set.map))?.has(key) === true;
   for (const set of sets) {
     const mapName = mapKey(set.map);
     const where = inZoneMap(mapName);

@@ -127,3 +127,30 @@ test("a curated zone with an unknown key throws naming the program, zone and key
 test("a curated zone key that is not a slug throws naming the program and key", () => {
   assert.throws(() => loadTargets(targetsWith({ "Asia 1": { countries: ["JP"], source: "https://a.example/zones" } })), /global\/programs\/a.*"Asia 1"/);
 });
+
+const targetsWithMaps = (zoneMaps: unknown) => {
+  const file = join(mkdtempSync(join(tmpdir(), "targets-")), "targets.json");
+  writeFileSync(file, JSON.stringify({ "global/programs/a": { name: "A", pages: [], zone_maps: zoneMaps } }));
+  return file;
+};
+
+test("a curated zone map loads with missing lists defaulted to empty", () => {
+  const loaded = loadTargets(targetsWithMaps({ oneworld: { london: { airports_include: ["LHR"], source: "https://a.example/zones" } } }));
+  assert.deepEqual(loaded["global/programs/a"].zone_maps?.oneworld.london, { countries: [], regions: [], regions_exclude: [], airports_include: ["LHR"], airports_exclude: [], source: "https://a.example/zones", note: null });
+});
+
+test("a malformed zone in a curated zone map throws naming the program, map and zone", () => {
+  assert.throws(() => loadTargets(targetsWithMaps({ oneworld: { london: { airports_include: ["LHR"] } } })), /global\/programs\/a.*zone map "oneworld".*"london".*source/);
+});
+
+test("a curated zone map name that is not a slug throws naming the program and name", () => {
+  assert.throws(() => loadTargets(targetsWithMaps({ Oneworld: { london: { airports_include: ["LHR"], source: "https://a.example/zones" } } })), /global\/programs\/a.*zone map "Oneworld".*slug/);
+});
+
+test("a zone key in a curated zone map that is not a slug throws naming the program, map and key", () => {
+  assert.throws(() => loadTargets(targetsWithMaps({ oneworld: { London: { airports_include: ["LHR"], source: "https://a.example/zones" } } })), /global\/programs\/a.*zone map "oneworld".*"London".*slug/);
+});
+
+test("a curated zone map that is not an object of zones throws naming the program and map", () => {
+  assert.throws(() => loadTargets(targetsWithMaps({ oneworld: ["london"] })), /global\/programs\/a.*zone map "oneworld"/);
+});
