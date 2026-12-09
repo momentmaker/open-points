@@ -14,7 +14,7 @@ import { closeIssueTitled, upsertIssue, type Forge } from "./forge.js";
 import type { LivePages } from "./live.js";
 import { diffExcerpt, hashText, lineDiff, normalizePage, type LineDiff, type NormalizeRules } from "./normalize.js";
 import { daysBetween, pageStatus, type StatusData, type WatchConfig } from "./status.js";
-import type { WatchTarget } from "./targets.js";
+import type { TargetLoad, WatchTarget } from "./targets.js";
 import type { Triage } from "./triage.js";
 
 export interface PageDeps {
@@ -248,6 +248,29 @@ export async function checkPage(target: WatchTarget, deps: PageDeps): Promise<Pa
     }
     return markFailed(target, deps, (error as Error).message);
   }
+}
+
+export async function dropUnwatched(load: TargetLoad, deps: Pick<PageDeps, "status" | "forge" | "log">): Promise<string[]> {
+  if (!load.complete) {
+    deps.log("Not dropping unwatched pages: the chart targets did not load completely.");
+    return [];
+  }
+  const watched = new Set([...load.targets.map((t) => t.url), ...load.keep]);
+  const dropped: string[] = [];
+  for (const url of Object.keys(deps.status.pages).filter((u) => !watched.has(u))) {
+    if (deps.status.pages[url].failing) {
+      try {
+        await closeIssueTitled(deps.forge, failureTitle(url), "The data no longer links this page, so the watcher stopped checking it.");
+      } catch (error) {
+        deps.log(`${url}: no longer watched, but its failure issue could not be closed: ${(error as Error).message}`);
+        continue;
+      }
+    }
+    delete deps.status.pages[url];
+    dropped.push(url);
+    deps.log(`${"dropped".padEnd(14)} ${url} (no longer watched)`);
+  }
+  return dropped;
 }
 
 export async function runPages(targets: WatchTarget[], deps: PageDeps, config: WatchConfig, budgetSpent: () => number): Promise<Map<string, PageOutcome>> {
