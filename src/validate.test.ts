@@ -49,6 +49,12 @@ test("integrity problems are included", () => {
   assert.match(messages(world), /no such issuer/);
 });
 
+test("a US card's money in a currency other than USD is reported", () => {
+  const world = smallWorld();
+  tl(world, CARD).initial.state.annual_fee.currency = "IHG";
+  assert.match(messages(world), /annual_fee currency "IHG" is not USD/);
+});
+
 test("a schema-invalid file is reported without crashing later checks", () => {
   const world = smallWorld();
   tl(world, CARD).initial.state.earn = "oops";

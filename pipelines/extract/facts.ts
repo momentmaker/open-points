@@ -47,10 +47,10 @@ export function isTrackedRate(rate: { category: string; rotating: boolean }): bo
   return !rate.rotating || rate.category === "rotating";
 }
 
-const ISO_CURRENCY = /^[A-Z]{3}$/;
+const ISO_CURRENCIES = new Set(Intl.supportedValuesOf("currency"));
 
 export function toCardFacts(e: ExtractedCard, programId: string, marketCurrency = "USD"): CardFacts {
-  const money = (currency: string): string => (ISO_CURRENCY.test(currency) ? currency : marketCurrency);
+  const money = (currency: string): string => (ISO_CURRENCIES.has(currency) ? currency : marketCurrency);
   const facts: CardFacts = {};
   if (e.name.value !== null) facts.name = { en: e.name.value };
   if (e.network.value !== null) facts.network = e.network.value;

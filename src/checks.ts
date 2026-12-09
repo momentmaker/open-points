@@ -220,6 +220,31 @@ export function checkMoneyCents(dataset: Dataset): Issue[] {
   return [...issues.values()];
 }
 
+const US_CARDS = "us/cards/";
+const US_CURRENCY = "USD";
+
+function moneyCurrencies(value: unknown, path: string[] = []): { path: string; currency: string }[] {
+  if (value === null || typeof value !== "object") return [];
+  const record = value as Record<string, unknown>;
+  const own = "amount" in record && typeof record.currency === "string" ? [{ path: path.join("."), currency: record.currency }] : [];
+  return [...own, ...Object.entries(record).flatMap(([key, child]) => moneyCurrencies(child, [...path, key]))];
+}
+
+export function checkUsCardCurrency(dataset: Dataset): Issue[] {
+  const issues = new Map<string, Issue>();
+  for (const entity of dataset.entities.values()) {
+    if (entity.kind !== "card" || !entity.id.startsWith(US_CARDS)) continue;
+    for (const state of statesOf(entity)) {
+      for (const { path, currency } of moneyCurrencies(state)) {
+        if (currency === US_CURRENCY) continue;
+        const message = `${entity.id}: ${path} currency "${currency}" is not ${US_CURRENCY}`;
+        issues.set(message, { file: entity.file, message });
+      }
+    }
+  }
+  return [...issues.values()];
+}
+
 function reachesAirline(start: string, edges: Map<string, Set<string>>, airline: Set<string>): boolean {
   const seen = new Set([start]);
   const queue = [start];

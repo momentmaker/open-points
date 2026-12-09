@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { checkIdentity, checkMoneyCents, checkReferences, checkRuleCards, checkScope } from "./checks.js";
+import { checkIdentity, checkMoneyCents, checkUsCardCurrency, checkReferences, checkRuleCards, checkScope } from "./checks.js";
 import { loadDataset } from "./dataset.js";
 import { airlineProgramState, cardState, event, issuerState, ruleState, smallWorld, timeline, tl, writeData } from "./test-fixtures.js";
 
@@ -190,4 +190,32 @@ test("money in a later event's replaced values is checked too, once", () => {
     event("bump", "2024-01-01", [{ op: "set", path: "/offers/online", from: offerWith(400000).online, to: offerWith(7000).online }]),
   ]);
   assert.equal(messages(checkMoneyCents(load(world))), `${CARD}: offer spend 7000 cents ($70) looks like dollars, not cents`);
+});
+
+test("a US card's money in a currency other than USD is reported with its path", () => {
+  const world = smallWorld();
+  const state = cardState();
+  state.earn.dining.per.currency = "IHG";
+  world[CARD] = timeline("card", CARD, state);
+  assert.equal(messages(checkUsCardCurrency(load(world))), `${CARD}: earn.dining.per currency "IHG" is not USD`);
+});
+
+test("non-USD money in an event, a cap, a minimum purchase, an offer or a credit is reported once each", () => {
+  const world = smallWorld();
+  const capped = { ...cardState().earn.dining, cap: { amount: { amount: 150000, currency: "EUR" }, period: "quarter" }, min_transaction: { amount: 500, currency: "GBP" } };
+  world[CARD] = timeline("card", CARD, cardState(), [
+    event("earn", "2024-01-01", [{ op: "set", path: "/earn/dining", from: cardState().earn.dining, to: capped }]),
+    event("offer", "2024-02-01", [{ op: "set", path: "/offers", from: null, to: { public: { tiers: [{ spend: { amount: 400000, currency: "PTS" }, months: 3, rewards: [] }], eligibility_text: null, via: null } } }]),
+    event("credit", "2024-03-01", [{ op: "set", path: "/credits", from: null, to: { travel: { type: "statement-credit", amount: { amount: 30000, currency: "CAD" } } } }]),
+  ]);
+  assert.deepEqual(checkUsCardCurrency(load(world)).map((i) => i.message).sort(), [
+    `${CARD}: credits.travel.amount currency "CAD" is not USD`,
+    `${CARD}: earn.dining.cap.amount currency "EUR" is not USD`,
+    `${CARD}: earn.dining.min_transaction currency "GBP" is not USD`,
+    `${CARD}: offers.public.tiers.0.spend currency "PTS" is not USD`,
+  ]);
+});
+
+test("US cards in USD pass the currency check", () => {
+  assert.deepEqual(checkUsCardCurrency(load(smallWorld())), []);
 });

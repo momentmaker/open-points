@@ -91,6 +91,21 @@ test("a points program written where a currency belongs falls back to the market
   assert.equal(toCardFacts(extraction, PROGRAM, "JPY").earn?.dining.per.currency, "JPY");
 });
 
+test("a three-letter program code that isn't a real currency falls back to the market's currency", () => {
+  const extraction = sampleExtraction();
+  extraction.earn = [{ ...extraction.earn[0], currency: "IHG" }];
+  extraction.annual_fee.value = { amount_minor: 9900, currency: "IHG", first_year_waived: false };
+  const facts = toCardFacts(extraction, PROGRAM);
+  assert.equal(facts.earn?.dining.per.currency, "USD");
+  assert.equal(facts.annual_fee?.currency, "USD");
+});
+
+test("a real currency the page states is kept", () => {
+  const extraction = sampleExtraction();
+  extraction.annual_fee.value = { amount_minor: 11000, currency: "JPY", first_year_waived: false };
+  assert.equal(toCardFacts(extraction, PROGRAM).annual_fee?.currency, "JPY");
+});
+
 const CAP = { amount_minor: 2500000, period: "year" as const };
 
 test("a minimum purchase is carried into the rate", () => {
