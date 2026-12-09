@@ -226,3 +226,25 @@ test("a Retry-After on the final 429 still holds back later requests to that hos
   await fetcher.get("https://a.test/y");
   assert.deepEqual(sleeps, [60_000]);
 });
+
+test("a host with its own interval is spaced by that interval, other hosts by the default", async () => {
+  let clock = 0;
+  const sleeps: number[] = [];
+  const fetch: FetchLike = async () => ({ status: 200, text: async () => "", arrayBuffer: async () => new ArrayBuffer(0) });
+  const fetcher = new PoliteFetcher({
+    cache: new DiskCache(mkdtempSync(join(tmpdir(), "op-cache-"))),
+    fetch,
+    minIntervalMs: 2000,
+    hostIntervalMs: { "slow.test": 15_000 },
+    now: () => clock,
+    sleep: async (ms) => {
+      sleeps.push(ms);
+      clock += ms;
+    },
+  });
+  await fetcher.get("https://slow.test/a");
+  await fetcher.get("https://slow.test/b");
+  await fetcher.get("https://fast.test/a");
+  await fetcher.get("https://fast.test/b");
+  assert.deepEqual(sleeps, [15_000, 2000]);
+});

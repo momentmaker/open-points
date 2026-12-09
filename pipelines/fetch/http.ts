@@ -68,6 +68,7 @@ export interface PoliteFetcherOptions {
   cache: DiskCache;
   fetch?: FetchLike;
   minIntervalMs?: number;
+  hostIntervalMs?: Record<string, number>;
   maxRetries?: number;
   connectionBackoffMs?: number;
   hostClock?: HostClock;
@@ -80,6 +81,7 @@ export class PoliteFetcher implements Fetcher {
   private queue: Promise<void> = Promise.resolve();
   private readonly fetchFn: FetchLike;
   private readonly minIntervalMs: number;
+  private readonly hostIntervalMs: Record<string, number>;
   private readonly maxRetries: number;
   private readonly connectionBackoffMs: number;
   private readonly sleep: (ms: number) => Promise<void>;
@@ -88,6 +90,7 @@ export class PoliteFetcher implements Fetcher {
   constructor(private readonly opts: PoliteFetcherOptions) {
     this.fetchFn = opts.fetch ?? ((url, init) => fetch(url, init));
     this.minIntervalMs = opts.minIntervalMs ?? 5000;
+    this.hostIntervalMs = opts.hostIntervalMs ?? {};
     this.maxRetries = opts.maxRetries ?? 3;
     this.connectionBackoffMs = opts.connectionBackoffMs ?? 60_000;
     this.hostClock = opts.hostClock ?? new MemoryHostClock();
@@ -128,24 +131,28 @@ export class PoliteFetcher implements Fetcher {
       }
       const retryable = response.status === 429 || response.status >= 500;
       const requested = response.status === 429 || response.status === 503 ? retryAfterMs(response.headers?.get("retry-after"), this.now()) : undefined;
-      if (requested !== undefined) this.hostClock.mark(host, this.now() + requested - this.minIntervalMs);
+      if (requested !== undefined) this.hostClock.mark(host, this.now() + requested - this.intervalFor(host));
       if (retryable && attempt < this.maxRetries) {
-        if (requested === undefined) await this.backOff(attempt);
+        if (requested === undefined) await this.backOff(host, attempt);
         continue;
       }
       return response;
     }
   }
 
-  private backOff(attempt: number): Promise<void> {
-    return this.sleep(this.minIntervalMs * 2 ** (attempt + 1));
+  private intervalFor(host: string): number {
+    return this.hostIntervalMs[host] ?? this.minIntervalMs;
+  }
+
+  private backOff(host: string, attempt: number): Promise<void> {
+    return this.sleep(this.intervalFor(host) * 2 ** (attempt + 1));
   }
 
   private waitForTurn(host: string): Promise<void> {
     const turn = this.queue.then(async () => {
       const last = this.hostClock.last(host);
       if (last !== undefined) {
-        const wait = last + this.minIntervalMs - this.now();
+        const wait = last + this.intervalFor(host) - this.now();
         if (wait > 0) await this.sleep(wait);
       }
       this.hostClock.mark(host, this.now());
