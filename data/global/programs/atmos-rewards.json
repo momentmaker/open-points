@@ -12,13 +12,55 @@
         "quote": "Atmos™ Rewards 3:1",
         "type": "primary",
         "url": "https://www.marriott.com/loyalty/redeem/travel/points-to-miles.mi"
+      },
+      {
+        "accessed": "2026-12-08",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "Our global partners",
+        "type": "primary",
+        "url": "https://www.alaskaair.com/atmosrewards/content/partners/airlines"
+      },
+      {
+        "accessed": "2026-12-08",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "Book award travel on Aer Lingus through us.",
+        "type": "primary",
+        "url": "https://www.alaskaair.com/atmosrewards/content/partners/airlines/aer-lingus"
+      },
+      {
+        "accessed": "2026-12-08",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "Book award travel on Hainan Airlines through us.",
+        "type": "primary",
+        "url": "https://www.alaskaair.com/atmosrewards/content/partners/airlines/hainan-airlines"
+      },
+      {
+        "accessed": "2026-12-08",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "Book award travel on Korean Air through us.",
+        "type": "primary",
+        "url": "https://www.alaskaair.com/atmosrewards/content/partners/airlines/korean-air"
       }
     ],
     "state": {
       "bookable": {
         "default": "alliance",
         "exclude": null,
-        "include": null
+        "include": {
+          "ei": {
+            "note": null
+          },
+          "hu": {
+            "note": null
+          },
+          "ke": {
+            "note": null
+          }
+        }
       },
       "links": {
         "official": null
