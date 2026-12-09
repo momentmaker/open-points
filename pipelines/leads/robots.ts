@@ -60,12 +60,23 @@ export function isAllowed(rules: RobotsRules, path: string): boolean {
 }
 
 const ALLOW_ALL: RobotsRules = { allow: [], disallow: [] };
-const DISALLOW_ALL: RobotsRules = { allow: [], disallow: ["/"] };
 
-// RFC 9309 §2.3.1: a missing or forbidden robots.txt allows everything; a server error or an unreachable host allows nothing.
+export class RobotsUnavailableError extends Error {
+  constructor(detail: string) {
+    super(`robots.txt unavailable (${detail})`);
+  }
+}
+
+// RFC 9309 §2.3.1: a missing or forbidden robots.txt allows everything; a rate-limited, failing or
+// unreachable one allows nothing, so the gate refuses with a reason instead of answering.
 function rulesFor(response: { status: number; body: string }): RobotsRules {
   if (response.status === 200) return parseRobots(response.body);
-  return response.status >= 500 ? DISALLOW_ALL : ALLOW_ALL;
+  if (response.status === 429 || response.status >= 500) throw new RobotsUnavailableError(`HTTP ${response.status}`);
+  return ALLOW_ALL;
+}
+
+function unreachable(error: unknown): never {
+  throw new RobotsUnavailableError(error instanceof Error ? error.message : String(error));
 }
 
 export class RobotsGate {
@@ -78,7 +89,7 @@ export class RobotsGate {
     if (!this.rules.has(origin)) {
       this.rules.set(
         origin,
-        this.fetcher.get(`${origin}/robots.txt`).then(rulesFor, () => DISALLOW_ALL),
+        this.fetcher.get(`${origin}/robots.txt`).then(rulesFor, unreachable),
       );
     }
     return isAllowed(await (this.rules.get(origin) as Promise<RobotsRules>), `${pathname}${search}`);

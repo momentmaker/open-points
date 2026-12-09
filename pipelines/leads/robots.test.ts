@@ -57,11 +57,13 @@ test("a group for another crawler doesn't apply to us", () => {
   assert.equal(isAllowed(rules, "/private/notes"), false);
 });
 
-test("a robots.txt that fails with a server error or can't be fetched allows nothing", async () => {
-  const failing = new RobotsGate({ get: async (url: string) => ({ url, status: 503, fetchedAt: "", body: "" }) });
-  assert.equal(await failing.allowed("https://blog.test/a"), false);
+test("a robots.txt that is rate-limited, fails with a server error or can't be fetched stops the crawl with a reason", async () => {
+  for (const status of [429, 503]) {
+    const gate = new RobotsGate({ get: async (url: string) => ({ url, status, fetchedAt: "", body: "" }) });
+    await assert.rejects(gate.allowed("https://blog.test/a"), new RegExp(`robots.txt unavailable \\(HTTP ${status}\\)`));
+  }
   const unreachable = new RobotsGate({ get: async () => { throw new Error("connection reset"); } });
-  assert.equal(await unreachable.allowed("https://blog.test/a"), false);
+  await assert.rejects(unreachable.allowed("https://blog.test/a"), /robots.txt unavailable \(connection reset\)/);
 });
 
 test("a robots.txt that is forbidden or missing allows everything", async () => {
