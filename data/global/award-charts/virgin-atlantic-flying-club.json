@@ -120,6 +120,22 @@
       {
         "accessed": "2026-12-08",
         "archive_url": null,
+        "kind": "official-page",
+        "quote": "Within Intl. points in the Caribbean area / Between UK and Intl. points in the Caribbean area / Between UK and Maldives",
+        "type": "primary",
+        "url": "https://www.virginatlantic.com/flying-club/airline-partners/air-france"
+      },
+      {
+        "accessed": "2026-12-08",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "if a journey requires a connecting flight or stopover to reach the destination, Virgin Points are charged for each sector.",
+        "type": "primary",
+        "url": "https://www.virginatlantic.com/policies/virgin-atlantic-flying-club-terms-and-conditions-effective-from-30th-october-2024"
+      },
+      {
+        "accessed": "2026-12-08",
+        "archive_url": null,
         "kind": "blog",
         "quote": null,
         "type": "secondary",
@@ -157,6 +173,78 @@
       "pricing": "chart",
       "program": "global/programs/virgin-atlantic-flying-club",
       "seasons": {
+        "caribbean-maldives-peak": [
+          {
+            "end": "2026-03-01",
+            "start": "2025-12-06"
+          },
+          {
+            "end": "2026-04-12",
+            "start": "2026-03-20"
+          },
+          {
+            "end": "2026-05-31",
+            "start": "2026-05-22"
+          },
+          {
+            "end": "2026-09-01",
+            "start": "2026-07-18"
+          },
+          {
+            "end": "2026-11-03",
+            "start": "2026-10-23"
+          },
+          {
+            "end": "2027-03-01",
+            "start": "2026-12-01"
+          },
+          {
+            "end": "2027-04-13",
+            "start": "2027-03-18"
+          },
+          {
+            "end": "2027-06-07",
+            "start": "2027-05-27"
+          },
+          {
+            "end": "2027-09-01",
+            "start": "2027-07-17"
+          }
+        ],
+        "caribbean-maldives-standard": [
+          {
+            "end": "2026-03-19",
+            "start": "2026-03-02"
+          },
+          {
+            "end": "2026-05-21",
+            "start": "2026-04-13"
+          },
+          {
+            "end": "2026-07-17",
+            "start": "2026-06-01"
+          },
+          {
+            "end": "2026-10-22",
+            "start": "2026-09-02"
+          },
+          {
+            "end": "2026-11-30",
+            "start": "2026-11-04"
+          },
+          {
+            "end": "2027-03-17",
+            "start": "2027-03-02"
+          },
+          {
+            "end": "2027-05-26",
+            "start": "2027-04-14"
+          },
+          {
+            "end": "2027-07-16",
+            "start": "2027-06-08"
+          }
+        ],
         "peak": [
           {
             "end": "2026-01-04",
@@ -234,6 +322,7 @@
               "global/carriers/nh"
             ]
           },
+          "distance_basis": "segment",
           "rows": [
             {
               "distance": null,
@@ -329,6 +418,7 @@
               "global/carriers/dl"
             ]
           },
+          "distance_basis": "segment",
           "rows": [
             {
               "distance": null,
@@ -511,6 +601,7 @@
               "global/carriers/dl"
             ]
           },
+          "distance_basis": "segment",
           "rows": [
             {
               "distance": null,
@@ -834,6 +925,36 @@
                 "max": null,
                 "min": 1750
               },
+              "from": "zone-1",
+              "prices": {
+                "business": 61000,
+                "economy": 15000,
+                "first": null,
+                "premium": 30000
+              },
+              "symmetric": true,
+              "to": "zone-5-maldives"
+            },
+            {
+              "distance": {
+                "max": null,
+                "min": 1750
+              },
+              "from": "zone-1",
+              "prices": {
+                "business": 48500,
+                "economy": 12000,
+                "first": null,
+                "premium": 24000
+              },
+              "symmetric": true,
+              "to": "zone-6-caribbean"
+            },
+            {
+              "distance": {
+                "max": null,
+                "min": 1750
+              },
               "from": "zone-2",
               "prices": {
                 "business": 65000,
@@ -954,6 +1075,51 @@
                 "max": null,
                 "min": 1750
               },
+              "from": "zone-2",
+              "prices": {
+                "business": 30000,
+                "economy": 9000,
+                "first": null,
+                "premium": 18600
+              },
+              "symmetric": true,
+              "to": "zone-1-uk"
+            },
+            {
+              "distance": {
+                "max": null,
+                "min": 1750
+              },
+              "from": "zone-2",
+              "prices": {
+                "business": 78000,
+                "economy": 23000,
+                "first": null,
+                "premium": 46000
+              },
+              "symmetric": true,
+              "to": "zone-5-maldives"
+            },
+            {
+              "distance": {
+                "max": null,
+                "min": 1750
+              },
+              "from": "zone-2",
+              "prices": {
+                "business": 66500,
+                "economy": 20000,
+                "first": null,
+                "premium": 40000
+              },
+              "symmetric": true,
+              "to": "zone-6-caribbean"
+            },
+            {
+              "distance": {
+                "max": null,
+                "min": 1750
+              },
               "from": "zone-3",
               "prices": {
                 "business": 98000,
@@ -1059,6 +1225,51 @@
                 "max": null,
                 "min": 1750
               },
+              "from": "zone-3",
+              "prices": {
+                "business": 50000,
+                "economy": 12000,
+                "first": null,
+                "premium": 24000
+              },
+              "symmetric": true,
+              "to": "zone-1-uk"
+            },
+            {
+              "distance": {
+                "max": null,
+                "min": 1750
+              },
+              "from": "zone-3",
+              "prices": {
+                "business": 50500,
+                "economy": 11500,
+                "first": null,
+                "premium": 25000
+              },
+              "symmetric": true,
+              "to": "zone-5-maldives"
+            },
+            {
+              "distance": {
+                "max": null,
+                "min": 1750
+              },
+              "from": "zone-3",
+              "prices": {
+                "business": 97500,
+                "economy": 25000,
+                "first": null,
+                "premium": 50000
+              },
+              "symmetric": true,
+              "to": "zone-6-caribbean"
+            },
+            {
+              "distance": {
+                "max": null,
+                "min": 1750
+              },
               "from": "zone-4",
               "prices": {
                 "business": 121500,
@@ -1149,6 +1360,51 @@
                 "max": null,
                 "min": 1750
               },
+              "from": "zone-4",
+              "prices": {
+                "business": 48500,
+                "economy": 12000,
+                "first": null,
+                "premium": 24000
+              },
+              "symmetric": true,
+              "to": "zone-1-uk"
+            },
+            {
+              "distance": {
+                "max": null,
+                "min": 1750
+              },
+              "from": "zone-4",
+              "prices": {
+                "business": 121500,
+                "economy": 34000,
+                "first": null,
+                "premium": 57000
+              },
+              "symmetric": true,
+              "to": "zone-5-maldives"
+            },
+            {
+              "distance": {
+                "max": null,
+                "min": 1750
+              },
+              "from": "zone-4",
+              "prices": {
+                "business": 98500,
+                "economy": 24500,
+                "first": null,
+                "premium": 49000
+              },
+              "symmetric": true,
+              "to": "zone-6-caribbean"
+            },
+            {
+              "distance": {
+                "max": null,
+                "min": 1750
+              },
               "from": "zone-5",
               "prices": {
                 "business": 110000,
@@ -1224,6 +1480,36 @@
                 "max": null,
                 "min": 1750
               },
+              "from": "zone-5",
+              "prices": {
+                "business": 61000,
+                "economy": 15000,
+                "first": null,
+                "premium": 30000
+              },
+              "symmetric": true,
+              "to": "zone-1-uk"
+            },
+            {
+              "distance": {
+                "max": null,
+                "min": 1750
+              },
+              "from": "zone-5",
+              "prices": {
+                "business": 110000,
+                "economy": 28000,
+                "first": null,
+                "premium": 56000
+              },
+              "symmetric": true,
+              "to": "zone-6-caribbean"
+            },
+            {
+              "distance": {
+                "max": null,
+                "min": 1750
+              },
               "from": "zone-6",
               "prices": {
                 "business": 60000,
@@ -1284,6 +1570,36 @@
                 "max": null,
                 "min": 1750
               },
+              "from": "zone-6",
+              "prices": {
+                "business": 48500,
+                "economy": 12000,
+                "first": null,
+                "premium": 24000
+              },
+              "symmetric": true,
+              "to": "zone-1-uk"
+            },
+            {
+              "distance": {
+                "max": null,
+                "min": 1750
+              },
+              "from": "zone-6",
+              "prices": {
+                "business": 110000,
+                "economy": 28000,
+                "first": null,
+                "premium": 56000
+              },
+              "symmetric": true,
+              "to": "zone-5-maldives"
+            },
+            {
+              "distance": {
+                "max": null,
+                "min": 1750
+              },
               "from": "zone-7",
               "prices": {
                 "business": 156000,
@@ -1329,6 +1645,51 @@
                 "max": null,
                 "min": 1750
               },
+              "from": "zone-7",
+              "prices": {
+                "business": 77500,
+                "economy": 15000,
+                "first": null,
+                "premium": 39000
+              },
+              "symmetric": true,
+              "to": "zone-1-uk"
+            },
+            {
+              "distance": {
+                "max": null,
+                "min": 1750
+              },
+              "from": "zone-7",
+              "prices": {
+                "business": 122500,
+                "economy": 31000,
+                "first": null,
+                "premium": 62000
+              },
+              "symmetric": true,
+              "to": "zone-5-maldives"
+            },
+            {
+              "distance": {
+                "max": null,
+                "min": 1750
+              },
+              "from": "zone-7",
+              "prices": {
+                "business": 60000,
+                "economy": 14000,
+                "first": null,
+                "premium": 28000
+              },
+              "symmetric": true,
+              "to": "zone-6-caribbean"
+            },
+            {
+              "distance": {
+                "max": null,
+                "min": 1750
+              },
               "from": "zone-8",
               "prices": {
                 "business": 236000,
@@ -1359,6 +1720,51 @@
                 "max": null,
                 "min": 1750
               },
+              "from": "zone-8",
+              "prices": {
+                "business": 87500,
+                "economy": 17000,
+                "first": null,
+                "premium": 34000
+              },
+              "symmetric": true,
+              "to": "zone-1-uk"
+            },
+            {
+              "distance": {
+                "max": null,
+                "min": 1750
+              },
+              "from": "zone-8",
+              "prices": {
+                "business": 135000,
+                "economy": 34500,
+                "first": null,
+                "premium": 69000
+              },
+              "symmetric": true,
+              "to": "zone-5-maldives"
+            },
+            {
+              "distance": {
+                "max": null,
+                "min": 1750
+              },
+              "from": "zone-8",
+              "prices": {
+                "business": 116000,
+                "economy": 32500,
+                "first": null,
+                "premium": 54000
+              },
+              "symmetric": true,
+              "to": "zone-6-caribbean"
+            },
+            {
+              "distance": {
+                "max": null,
+                "min": 1750
+              },
               "from": "zone-9",
               "prices": {
                 "business": 94500,
@@ -1368,6 +1774,111 @@
               },
               "symmetric": true,
               "to": "zone-10"
+            },
+            {
+              "distance": {
+                "max": null,
+                "min": 1750
+              },
+              "from": "zone-9",
+              "prices": {
+                "business": 112000,
+                "economy": 21000,
+                "first": null,
+                "premium": 42000
+              },
+              "symmetric": true,
+              "to": "zone-1-uk"
+            },
+            {
+              "distance": {
+                "max": null,
+                "min": 1750
+              },
+              "from": "zone-9",
+              "prices": {
+                "business": 64000,
+                "economy": 14500,
+                "first": null,
+                "premium": 29500
+              },
+              "symmetric": true,
+              "to": "zone-5-maldives"
+            },
+            {
+              "distance": {
+                "max": null,
+                "min": 1750
+              },
+              "from": "zone-9",
+              "prices": {
+                "business": 135000,
+                "economy": 34500,
+                "first": null,
+                "premium": 69000
+              },
+              "symmetric": true,
+              "to": "zone-6-caribbean"
+            },
+            {
+              "distance": {
+                "max": null,
+                "min": 1750
+              },
+              "from": "zone-10",
+              "prices": {
+                "business": 188500,
+                "economy": 31000,
+                "first": null,
+                "premium": 62000
+              },
+              "symmetric": true,
+              "to": "zone-1-uk"
+            },
+            {
+              "distance": {
+                "max": null,
+                "min": 1750
+              },
+              "from": "zone-10",
+              "prices": {
+                "business": 160500,
+                "economy": 44000,
+                "first": null,
+                "premium": 75000
+              },
+              "symmetric": true,
+              "to": "zone-5-maldives"
+            },
+            {
+              "distance": {
+                "max": null,
+                "min": 1750
+              },
+              "from": "zone-10",
+              "prices": {
+                "business": null,
+                "economy": 44000,
+                "first": null,
+                "premium": 88000
+              },
+              "symmetric": true,
+              "to": "zone-6-caribbean"
+            },
+            {
+              "distance": {
+                "max": null,
+                "min": 1750
+              },
+              "from": "zone-5-maldives",
+              "prices": {
+                "business": 110000,
+                "economy": 28000,
+                "first": null,
+                "premium": 56000
+              },
+              "symmetric": true,
+              "to": "zone-6-caribbean"
             }
           ],
           "season": "standard",
@@ -1385,7 +1896,6 @@
                 "ES",
                 "FI",
                 "FR",
-                "GB",
                 "IE",
                 "IT",
                 "LU",
@@ -1400,6 +1910,15 @@
                 "ES-CN",
                 "PT-30"
               ]
+            },
+            "zone-1-uk": {
+              "airports_exclude": [],
+              "airports_include": [],
+              "countries": [
+                "GB"
+              ],
+              "regions": [],
+              "regions_exclude": []
             },
             "zone-10": {
               "airports_exclude": [],
@@ -1542,7 +2061,6 @@
                 "LK",
                 "MG",
                 "MU",
-                "MV",
                 "MZ",
                 "NA",
                 "NP",
@@ -1556,30 +2074,19 @@
               "regions": [],
               "regions_exclude": []
             },
-            "zone-6": {
+            "zone-5-maldives": {
               "airports_exclude": [],
               "airports_include": [],
               "countries": [
-                "AG",
-                "BB",
-                "BM",
-                "BS",
-                "CU",
-                "DO",
-                "GD",
-                "GF",
-                "GP",
-                "HT",
-                "JM",
-                "KY",
-                "MQ",
-                "PR",
-                "SX",
-                "TC",
-                "TT",
-                "VG",
-                "VI"
+                "MV"
               ],
+              "regions": [],
+              "regions_exclude": []
+            },
+            "zone-6": {
+              "airports_exclude": [],
+              "airports_include": [],
+              "countries": [],
               "regions": [
                 "CA-NB",
                 "CA-NL",
@@ -1615,6 +2122,33 @@
                 "US-WI",
                 "US-WV"
               ],
+              "regions_exclude": []
+            },
+            "zone-6-caribbean": {
+              "airports_exclude": [],
+              "airports_include": [],
+              "countries": [
+                "AG",
+                "BB",
+                "BM",
+                "BS",
+                "CU",
+                "DO",
+                "GD",
+                "GF",
+                "GP",
+                "HT",
+                "JM",
+                "KY",
+                "MQ",
+                "PR",
+                "SX",
+                "TC",
+                "TT",
+                "VG",
+                "VI"
+              ],
+              "regions": [],
               "regions_exclude": []
             },
             "zone-7": {
@@ -1856,6 +2390,36 @@
                 "max": null,
                 "min": 1750
               },
+              "from": "zone-1",
+              "prices": {
+                "business": 71000,
+                "economy": 25000,
+                "first": null,
+                "premium": 40000
+              },
+              "symmetric": true,
+              "to": "zone-5-maldives"
+            },
+            {
+              "distance": {
+                "max": null,
+                "min": 1750
+              },
+              "from": "zone-1",
+              "prices": {
+                "business": 58500,
+                "economy": 22000,
+                "first": null,
+                "premium": 34000
+              },
+              "symmetric": true,
+              "to": "zone-6-caribbean"
+            },
+            {
+              "distance": {
+                "max": null,
+                "min": 1750
+              },
               "from": "zone-2",
               "prices": {
                 "business": 75000,
@@ -1976,6 +2540,51 @@
                 "max": null,
                 "min": 1750
               },
+              "from": "zone-2",
+              "prices": {
+                "business": 40000,
+                "economy": 19000,
+                "first": null,
+                "premium": 28600
+              },
+              "symmetric": true,
+              "to": "zone-1-uk"
+            },
+            {
+              "distance": {
+                "max": null,
+                "min": 1750
+              },
+              "from": "zone-2",
+              "prices": {
+                "business": 88000,
+                "economy": 33000,
+                "first": null,
+                "premium": 56000
+              },
+              "symmetric": true,
+              "to": "zone-5-maldives"
+            },
+            {
+              "distance": {
+                "max": null,
+                "min": 1750
+              },
+              "from": "zone-2",
+              "prices": {
+                "business": 76500,
+                "economy": 30000,
+                "first": null,
+                "premium": 50000
+              },
+              "symmetric": true,
+              "to": "zone-6-caribbean"
+            },
+            {
+              "distance": {
+                "max": null,
+                "min": 1750
+              },
               "from": "zone-3",
               "prices": {
                 "business": 108000,
@@ -2081,6 +2690,51 @@
                 "max": null,
                 "min": 1750
               },
+              "from": "zone-3",
+              "prices": {
+                "business": 60000,
+                "economy": 22000,
+                "first": null,
+                "premium": 34000
+              },
+              "symmetric": true,
+              "to": "zone-1-uk"
+            },
+            {
+              "distance": {
+                "max": null,
+                "min": 1750
+              },
+              "from": "zone-3",
+              "prices": {
+                "business": 60500,
+                "economy": 21500,
+                "first": null,
+                "premium": 35000
+              },
+              "symmetric": true,
+              "to": "zone-5-maldives"
+            },
+            {
+              "distance": {
+                "max": null,
+                "min": 1750
+              },
+              "from": "zone-3",
+              "prices": {
+                "business": 107500,
+                "economy": 35000,
+                "first": null,
+                "premium": 60000
+              },
+              "symmetric": true,
+              "to": "zone-6-caribbean"
+            },
+            {
+              "distance": {
+                "max": null,
+                "min": 1750
+              },
               "from": "zone-4",
               "prices": {
                 "business": 131500,
@@ -2171,6 +2825,51 @@
                 "max": null,
                 "min": 1750
               },
+              "from": "zone-4",
+              "prices": {
+                "business": 58500,
+                "economy": 22000,
+                "first": null,
+                "premium": 34000
+              },
+              "symmetric": true,
+              "to": "zone-1-uk"
+            },
+            {
+              "distance": {
+                "max": null,
+                "min": 1750
+              },
+              "from": "zone-4",
+              "prices": {
+                "business": 131500,
+                "economy": 44000,
+                "first": null,
+                "premium": 67000
+              },
+              "symmetric": true,
+              "to": "zone-5-maldives"
+            },
+            {
+              "distance": {
+                "max": null,
+                "min": 1750
+              },
+              "from": "zone-4",
+              "prices": {
+                "business": 108500,
+                "economy": 34500,
+                "first": null,
+                "premium": 59000
+              },
+              "symmetric": true,
+              "to": "zone-6-caribbean"
+            },
+            {
+              "distance": {
+                "max": null,
+                "min": 1750
+              },
               "from": "zone-5",
               "prices": {
                 "business": 120000,
@@ -2246,6 +2945,36 @@
                 "max": null,
                 "min": 1750
               },
+              "from": "zone-5",
+              "prices": {
+                "business": 71000,
+                "economy": 25000,
+                "first": null,
+                "premium": 40000
+              },
+              "symmetric": true,
+              "to": "zone-1-uk"
+            },
+            {
+              "distance": {
+                "max": null,
+                "min": 1750
+              },
+              "from": "zone-5",
+              "prices": {
+                "business": 120000,
+                "economy": 38000,
+                "first": null,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": "zone-6-caribbean"
+            },
+            {
+              "distance": {
+                "max": null,
+                "min": 1750
+              },
               "from": "zone-6",
               "prices": {
                 "business": 70000,
@@ -2306,6 +3035,36 @@
                 "max": null,
                 "min": 1750
               },
+              "from": "zone-6",
+              "prices": {
+                "business": 58500,
+                "economy": 22000,
+                "first": null,
+                "premium": 34000
+              },
+              "symmetric": true,
+              "to": "zone-1-uk"
+            },
+            {
+              "distance": {
+                "max": null,
+                "min": 1750
+              },
+              "from": "zone-6",
+              "prices": {
+                "business": 120000,
+                "economy": 38000,
+                "first": null,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": "zone-5-maldives"
+            },
+            {
+              "distance": {
+                "max": null,
+                "min": 1750
+              },
               "from": "zone-7",
               "prices": {
                 "business": 166000,
@@ -2351,6 +3110,51 @@
                 "max": null,
                 "min": 1750
               },
+              "from": "zone-7",
+              "prices": {
+                "business": 87500,
+                "economy": 25000,
+                "first": null,
+                "premium": 49000
+              },
+              "symmetric": true,
+              "to": "zone-1-uk"
+            },
+            {
+              "distance": {
+                "max": null,
+                "min": 1750
+              },
+              "from": "zone-7",
+              "prices": {
+                "business": 132500,
+                "economy": 41000,
+                "first": null,
+                "premium": 72000
+              },
+              "symmetric": true,
+              "to": "zone-5-maldives"
+            },
+            {
+              "distance": {
+                "max": null,
+                "min": 1750
+              },
+              "from": "zone-7",
+              "prices": {
+                "business": 70000,
+                "economy": 24000,
+                "first": null,
+                "premium": 38000
+              },
+              "symmetric": true,
+              "to": "zone-6-caribbean"
+            },
+            {
+              "distance": {
+                "max": null,
+                "min": 1750
+              },
               "from": "zone-8",
               "prices": {
                 "business": 246000,
@@ -2381,6 +3185,51 @@
                 "max": null,
                 "min": 1750
               },
+              "from": "zone-8",
+              "prices": {
+                "business": 97500,
+                "economy": 27000,
+                "first": null,
+                "premium": 44000
+              },
+              "symmetric": true,
+              "to": "zone-1-uk"
+            },
+            {
+              "distance": {
+                "max": null,
+                "min": 1750
+              },
+              "from": "zone-8",
+              "prices": {
+                "business": 145000,
+                "economy": 44500,
+                "first": null,
+                "premium": 79000
+              },
+              "symmetric": true,
+              "to": "zone-5-maldives"
+            },
+            {
+              "distance": {
+                "max": null,
+                "min": 1750
+              },
+              "from": "zone-8",
+              "prices": {
+                "business": 126000,
+                "economy": 42500,
+                "first": null,
+                "premium": 64000
+              },
+              "symmetric": true,
+              "to": "zone-6-caribbean"
+            },
+            {
+              "distance": {
+                "max": null,
+                "min": 1750
+              },
               "from": "zone-9",
               "prices": {
                 "business": 104500,
@@ -2390,6 +3239,111 @@
               },
               "symmetric": true,
               "to": "zone-10"
+            },
+            {
+              "distance": {
+                "max": null,
+                "min": 1750
+              },
+              "from": "zone-9",
+              "prices": {
+                "business": 122000,
+                "economy": 31000,
+                "first": null,
+                "premium": 52000
+              },
+              "symmetric": true,
+              "to": "zone-1-uk"
+            },
+            {
+              "distance": {
+                "max": null,
+                "min": 1750
+              },
+              "from": "zone-9",
+              "prices": {
+                "business": 74000,
+                "economy": 24500,
+                "first": null,
+                "premium": 39500
+              },
+              "symmetric": true,
+              "to": "zone-5-maldives"
+            },
+            {
+              "distance": {
+                "max": null,
+                "min": 1750
+              },
+              "from": "zone-9",
+              "prices": {
+                "business": 145000,
+                "economy": 44500,
+                "first": null,
+                "premium": 79000
+              },
+              "symmetric": true,
+              "to": "zone-6-caribbean"
+            },
+            {
+              "distance": {
+                "max": null,
+                "min": 1750
+              },
+              "from": "zone-10",
+              "prices": {
+                "business": 198500,
+                "economy": 41000,
+                "first": null,
+                "premium": 72000
+              },
+              "symmetric": true,
+              "to": "zone-1-uk"
+            },
+            {
+              "distance": {
+                "max": null,
+                "min": 1750
+              },
+              "from": "zone-10",
+              "prices": {
+                "business": 170500,
+                "economy": 54000,
+                "first": null,
+                "premium": 85000
+              },
+              "symmetric": true,
+              "to": "zone-5-maldives"
+            },
+            {
+              "distance": {
+                "max": null,
+                "min": 1750
+              },
+              "from": "zone-10",
+              "prices": {
+                "business": 182500,
+                "economy": 54000,
+                "first": null,
+                "premium": 98000
+              },
+              "symmetric": true,
+              "to": "zone-6-caribbean"
+            },
+            {
+              "distance": {
+                "max": null,
+                "min": 1750
+              },
+              "from": "zone-5-maldives",
+              "prices": {
+                "business": 120000,
+                "economy": 38000,
+                "first": null,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": "zone-6-caribbean"
             }
           ],
           "season": "peak",
@@ -2407,7 +3361,6 @@
                 "ES",
                 "FI",
                 "FR",
-                "GB",
                 "IE",
                 "IT",
                 "LU",
@@ -2422,6 +3375,15 @@
                 "ES-CN",
                 "PT-30"
               ]
+            },
+            "zone-1-uk": {
+              "airports_exclude": [],
+              "airports_include": [],
+              "countries": [
+                "GB"
+              ],
+              "regions": [],
+              "regions_exclude": []
             },
             "zone-10": {
               "airports_exclude": [],
@@ -2564,7 +3526,6 @@
                 "LK",
                 "MG",
                 "MU",
-                "MV",
                 "MZ",
                 "NA",
                 "NP",
@@ -2578,30 +3539,19 @@
               "regions": [],
               "regions_exclude": []
             },
-            "zone-6": {
+            "zone-5-maldives": {
               "airports_exclude": [],
               "airports_include": [],
               "countries": [
-                "AG",
-                "BB",
-                "BM",
-                "BS",
-                "CU",
-                "DO",
-                "GD",
-                "GF",
-                "GP",
-                "HT",
-                "JM",
-                "KY",
-                "MQ",
-                "PR",
-                "SX",
-                "TC",
-                "TT",
-                "VG",
-                "VI"
+                "MV"
               ],
+              "regions": [],
+              "regions_exclude": []
+            },
+            "zone-6": {
+              "airports_exclude": [],
+              "airports_include": [],
+              "countries": [],
               "regions": [
                 "CA-NB",
                 "CA-NL",
@@ -2637,6 +3587,33 @@
                 "US-WI",
                 "US-WV"
               ],
+              "regions_exclude": []
+            },
+            "zone-6-caribbean": {
+              "airports_exclude": [],
+              "airports_include": [],
+              "countries": [
+                "AG",
+                "BB",
+                "BM",
+                "BS",
+                "CU",
+                "DO",
+                "GD",
+                "GF",
+                "GP",
+                "HT",
+                "JM",
+                "KY",
+                "MQ",
+                "PR",
+                "SX",
+                "TC",
+                "TT",
+                "VG",
+                "VI"
+              ],
+              "regions": [],
               "regions_exclude": []
             },
             "zone-7": {
@@ -2734,9 +3711,232 @@
         {
           "carriers": {
             "carriers": [
+              "global/carriers/af"
+            ]
+          },
+          "rows": [
+            {
+              "distance": {
+                "max": null,
+                "min": 1750
+              },
+              "from": "uk",
+              "prices": {
+                "business": 48500,
+                "economy": 12000,
+                "first": null,
+                "premium": 24000
+              },
+              "symmetric": true,
+              "to": "caribbean"
+            },
+            {
+              "distance": {
+                "max": null,
+                "min": 1750
+              },
+              "from": "uk",
+              "prices": {
+                "business": 61000,
+                "economy": 15000,
+                "first": null,
+                "premium": 30000
+              },
+              "symmetric": true,
+              "to": "maldives"
+            }
+          ],
+          "season": "caribbean-maldives-standard",
+          "trip": "one-way",
+          "within": {
+            "airports": [],
+            "countries": [
+              "AG",
+              "BB",
+              "BS",
+              "CU",
+              "DO",
+              "GB",
+              "GD",
+              "GP",
+              "HT",
+              "JM",
+              "KY",
+              "MQ",
+              "MV",
+              "PR",
+              "SX",
+              "TC",
+              "TT",
+              "VG",
+              "VI"
+            ],
+            "regions": []
+          },
+          "zones": {
+            "caribbean": {
+              "airports_exclude": [],
+              "airports_include": [],
+              "countries": [
+                "AG",
+                "BB",
+                "BS",
+                "CU",
+                "DO",
+                "GD",
+                "GP",
+                "HT",
+                "JM",
+                "KY",
+                "MQ",
+                "PR",
+                "SX",
+                "TC",
+                "TT",
+                "VG",
+                "VI"
+              ],
+              "regions": [],
+              "regions_exclude": []
+            },
+            "maldives": {
+              "airports_exclude": [],
+              "airports_include": [],
+              "countries": [
+                "MV"
+              ],
+              "regions": [],
+              "regions_exclude": []
+            },
+            "uk": {
+              "airports_exclude": [],
+              "airports_include": [],
+              "countries": [
+                "GB"
+              ],
+              "regions": [],
+              "regions_exclude": []
+            }
+          }
+        },
+        {
+          "carriers": {
+            "carriers": [
+              "global/carriers/af"
+            ]
+          },
+          "rows": [
+            {
+              "distance": {
+                "max": null,
+                "min": 1750
+              },
+              "from": "uk",
+              "prices": {
+                "business": 58500,
+                "economy": 22000,
+                "first": null,
+                "premium": 34000
+              },
+              "symmetric": true,
+              "to": "caribbean"
+            },
+            {
+              "distance": {
+                "max": null,
+                "min": 1750
+              },
+              "from": "uk",
+              "prices": {
+                "business": 71000,
+                "economy": 25000,
+                "first": null,
+                "premium": 40000
+              },
+              "symmetric": true,
+              "to": "maldives"
+            }
+          ],
+          "season": "caribbean-maldives-peak",
+          "trip": "one-way",
+          "within": {
+            "airports": [],
+            "countries": [
+              "AG",
+              "BB",
+              "BS",
+              "CU",
+              "DO",
+              "GB",
+              "GD",
+              "GP",
+              "HT",
+              "JM",
+              "KY",
+              "MQ",
+              "MV",
+              "PR",
+              "SX",
+              "TC",
+              "TT",
+              "VG",
+              "VI"
+            ],
+            "regions": []
+          },
+          "zones": {
+            "caribbean": {
+              "airports_exclude": [],
+              "airports_include": [],
+              "countries": [
+                "AG",
+                "BB",
+                "BS",
+                "CU",
+                "DO",
+                "GD",
+                "GP",
+                "HT",
+                "JM",
+                "KY",
+                "MQ",
+                "PR",
+                "SX",
+                "TC",
+                "TT",
+                "VG",
+                "VI"
+              ],
+              "regions": [],
+              "regions_exclude": []
+            },
+            "maldives": {
+              "airports_exclude": [],
+              "airports_include": [],
+              "countries": [
+                "MV"
+              ],
+              "regions": [],
+              "regions_exclude": []
+            },
+            "uk": {
+              "airports_exclude": [],
+              "airports_include": [],
+              "countries": [
+                "GB"
+              ],
+              "regions": [],
+              "regions_exclude": []
+            }
+          }
+        },
+        {
+          "carriers": {
+            "carriers": [
               "global/carriers/ke"
             ]
           },
+          "distance_basis": "segment",
           "rows": [
             {
               "distance": {
