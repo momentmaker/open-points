@@ -302,6 +302,10 @@
                     "points": 70000,
                     "program": "global/programs/hilton-honors",
                     "type": "points"
+                  },
+                  {
+                    "label": "Free Night Reward",
+                    "type": "certificate"
                   }
                 ],
                 "spend": {
@@ -316,7 +320,7 @@
       ],
       "effective": "2026-09-10",
       "key": "2026-09-offers-public",
-      "note": "From a lead; no primary source confirms it yet.",
+      "note": "Start date from Doctor of Credit (posted 2026-09-10) and US Credit Card Guide; the offer, Free Night Reward included, confirmed on Amex's page on 2026-12-09. Amex's page says the offer ends 1/13/2027.",
       "sources": [
         {
           "accessed": "2026-12-04",
@@ -325,6 +329,30 @@
           "quote": null,
           "type": "secondary",
           "url": "https://www.uscreditcardguide.com/amex-hilton-credit-card/"
+        },
+        {
+          "accessed": "2026-12-09",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://www.doctorofcredit.com/american-express-hilton-increased-credit-card-signup-bonuses-up-to-200000-points/"
+        },
+        {
+          "accessed": "2026-12-09",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://onemileatatime.com/reviews/credit-cards/american-express/hilton-amex-card-bonus/"
+        },
+        {
+          "accessed": "2026-12-09",
+          "archive_url": null,
+          "kind": "official-page",
+          "quote": "Earn 70,000 Hilton Honors Bonus Points + A Free Night Reward after you spend $2,000 in purchases on the Hilton Honors American Express Card in the first 6 months",
+          "type": "primary",
+          "url": "https://www.americanexpress.com/us/credit-cards/card/hilton-honors/"
         }
       ]
     }
