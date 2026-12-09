@@ -6,7 +6,23 @@
     "effective": "2026-12-07",
     "sources": [
       {
-        "accessed": "2026-12-07",
+        "accessed": "2026-12-08",
+        "archive_url": null,
+        "kind": "blog",
+        "quote": null,
+        "type": "secondary",
+        "url": "https://upgradedpoints.com/news/avianca-lifemiles-devaluation-2026/"
+      },
+      {
+        "accessed": "2026-12-08",
+        "archive_url": null,
+        "kind": "blog",
+        "quote": null,
+        "type": "secondary",
+        "url": "https://awardwallet.com/news/avianca-lifemiles/award-devaluation-2026/"
+      },
+      {
+        "accessed": "2026-12-08",
         "archive_url": null,
         "kind": "blog",
         "quote": null,
@@ -14,33 +30,36 @@
         "url": "https://frequentmiler.com/avianca-sucks-some-of-the-life-out-of-lifemiles/"
       },
       {
-        "accessed": "2026-12-07",
+        "accessed": "2026-12-08",
         "archive_url": null,
         "kind": "blog",
         "quote": null,
         "type": "secondary",
-        "url": "https://upgradedpoints.com/news/lifemiles-award-chart-changes/"
+        "url": "https://thriftytraveler.com/news/points/avianca-lifemiles-devaluation-2026/"
       },
       {
-        "accessed": "2026-12-07",
+        "accessed": "2026-12-08",
         "archive_url": null,
         "kind": "blog",
         "quote": null,
         "type": "secondary",
-        "url": "https://frequentmiler.com/lifemiles-has-increased-some-award-costs-reduced-others-45k-business-class-to-uk-ireland/"
+        "url": "https://thriftytraveler.com/news/airlines/lifemiles-drops-biz-class-rates/"
       }
     ],
     "state": {
       "distance_basis": null,
-      "dynamic": null,
+      "dynamic": {
+        "cap": null,
+        "floor": null
+      },
       "dynamic_carriers": [],
       "notes": {
-        "mixed_cabin": "A blog says LifeMiles no longer prices mixed-cabin awards proportionally, so an economy segment barely lowers the price, and sometimes raises it.",
+        "mixed_cabin": "Frequent Miler (May 2026) says LifeMiles no longer prices mixed-cabin awards proportionally, so an economy segment barely lowers the price, and sometimes raises it.",
         "open_jaw": null,
         "stopovers": null
       },
       "one_way": "allowed",
-      "pricing": "unknown",
+      "pricing": "dynamic",
       "program": "global/programs/avianca-lifemiles",
       "seasons": null,
       "surcharges": {
