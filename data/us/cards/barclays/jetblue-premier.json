@@ -1,0 +1,313 @@
+{
+  "$schema": "https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0/schema/v0/card.schema.json",
+  "id": "us/cards/barclays/jetblue-premier",
+  "events": [
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 70000,
+                    "program": "global/programs/jetblue-trueblue",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 500000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 90000,
+                    "program": "global/programs/jetblue-trueblue",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 500000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2026-09-08",
+        "not_before": "2025-04-25"
+      },
+      "key": "2026-09-offers-public",
+      "note": "First shown in the Wayback snapshot of 20260908130355; the snapshot of 20250425214005 still showed the previous value.",
+      "sources": [
+        {
+          "accessed": "2026-12-09",
+          "archive_url": "https://web.archive.org/web/20260908130355/https://cards.barclaycardus.com/banking/cards/jetblue-premier-card/",
+          "kind": "official-page",
+          "quote": "Earn 90,000 bonus points after spending $5,000 on purchases and paying the annual fee in full, both within the first 90 days",
+          "type": "primary",
+          "url": "https://cards.barclaycardus.com/banking/cards/jetblue-premier-card/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 90000,
+                    "program": "global/programs/jetblue-trueblue",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 500000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 80000,
+                    "program": "global/programs/jetblue-trueblue",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 500000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": "2026-12-09",
+      "key": "2026-12-offers-public",
+      "note": "Current-state correction from the issuer page read on 2026-12-09.",
+      "sources": [
+        {
+          "accessed": "2026-12-09",
+          "archive_url": null,
+          "kind": "official-page",
+          "quote": "Earn 80,000 bonus points after spending $5,000 on purchases and paying the annual fee in full, both within the first 90 days",
+          "type": "primary",
+          "url": "https://cards.barclaycardus.com/banking/cards/jetblue-premier-card/"
+        }
+      ]
+    }
+  ],
+  "initial": {
+    "effective": "2025-01-29",
+    "sources": [
+      {
+        "accessed": "2026-12-09",
+        "archive_url": "https://web.archive.org/web/20250129202313/https://cards.barclaycardus.com/banking/cards/jetblue-premier-card/",
+        "kind": "official-page",
+        "quote": "The JetBlue Premier World Elite Mastercard (JetBlue Premier Card) is issued by Barclays Bank Delaware",
+        "type": "primary",
+        "url": "https://cards.barclaycardus.com/banking/cards/jetblue-premier-card/"
+      },
+      {
+        "accessed": "2026-12-09",
+        "archive_url": "https://web.archive.org/web/20250129202313/https://cards.barclaycardus.com/banking/cards/jetblue-premier-card/",
+        "kind": "official-page",
+        "quote": "Annual Fee is $499 ($150 for each authorized user.)",
+        "type": "primary",
+        "url": "https://cards.barclaycardus.com/banking/cards/jetblue-premier-card/"
+      },
+      {
+        "accessed": "2026-12-09",
+        "archive_url": "https://web.archive.org/web/20250129202313/https://cards.barclaycardus.com/banking/cards/jetblue-premier-card/",
+        "kind": "official-page",
+        "quote": "Foreign transaction fee: $0.",
+        "type": "primary",
+        "url": "https://cards.barclaycardus.com/banking/cards/jetblue-premier-card/"
+      },
+      {
+        "accessed": "2026-12-09",
+        "archive_url": "https://web.archive.org/web/20250129202313/https://cards.barclaycardus.com/banking/cards/jetblue-premier-card/",
+        "kind": "official-page",
+        "quote": "Earn 70,000 bonus points + 5 tiles after spending $5,000 on purchases and paying the annual fee in full, both within the first 90 days",
+        "type": "primary",
+        "url": "https://cards.barclaycardus.com/banking/cards/jetblue-premier-card/"
+      },
+      {
+        "accessed": "2026-12-09",
+        "archive_url": "https://web.archive.org/web/20250129202313/https://cards.barclaycardus.com/banking/cards/jetblue-premier-card/",
+        "kind": "official-page",
+        "quote": "2X points at restaurants and eligible grocery stores",
+        "type": "primary",
+        "url": "https://cards.barclaycardus.com/banking/cards/jetblue-premier-card/"
+      },
+      {
+        "accessed": "2026-12-09",
+        "archive_url": "https://web.archive.org/web/20250129202313/https://cards.barclaycardus.com/banking/cards/jetblue-premier-card/",
+        "kind": "official-page",
+        "quote": "6X points on eligible JetBlue and Paisly purchases",
+        "type": "primary",
+        "url": "https://cards.barclaycardus.com/banking/cards/jetblue-premier-card/"
+      },
+      {
+        "accessed": "2026-12-09",
+        "archive_url": "https://web.archive.org/web/20250129202313/https://cards.barclaycardus.com/banking/cards/jetblue-premier-card/",
+        "kind": "official-page",
+        "quote": "1X points on all other purchases",
+        "type": "primary",
+        "url": "https://cards.barclaycardus.com/banking/cards/jetblue-premier-card/"
+      }
+    ],
+    "state": {
+      "annual_fee": {
+        "amount": 49900,
+        "currency": "USD",
+        "first_year_waived": false,
+        "tax_included": null,
+        "waiver_condition": null
+      },
+      "benefits": null,
+      "business": "none",
+      "card_type": null,
+      "credits": null,
+      "earn": {
+        "dining": {
+          "auto_top_category": false,
+          "cap": null,
+          "cap_group": null,
+          "category": "dining",
+          "channel": "any",
+          "label": "2X points at restaurants",
+          "min_transaction": null,
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 2,
+          "rotating": false,
+          "rounding": null
+        },
+        "flights": {
+          "auto_top_category": false,
+          "cap": null,
+          "cap_group": null,
+          "category": "flights",
+          "channel": "direct",
+          "label": "6X points on eligible JetBlue and Paisly purchases",
+          "min_transaction": null,
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 6,
+          "rotating": false,
+          "rounding": null
+        },
+        "groceries": {
+          "auto_top_category": false,
+          "cap": null,
+          "cap_group": null,
+          "category": "groceries",
+          "channel": "any",
+          "label": "2X points at eligible grocery stores",
+          "min_transaction": null,
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 2,
+          "rotating": false,
+          "rounding": null
+        },
+        "other": {
+          "auto_top_category": false,
+          "cap": null,
+          "cap_group": null,
+          "category": "other",
+          "channel": "any",
+          "label": "1X points on all other purchases",
+          "min_transaction": null,
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 1,
+          "rotating": false,
+          "rounding": null
+        }
+      },
+      "family": "jetblue",
+      "fx_fee_bps": 0,
+      "issuer": "us/issuers/barclays",
+      "links": {
+        "official": "https://cards.barclaycardus.com/banking/cards/jetblue-premier-card/",
+        "terms": null
+      },
+      "name": {
+        "en": "JetBlue Premier Card"
+      },
+      "network": "mastercard",
+      "offers": {
+        "public": {
+          "eligibility_text": null,
+          "tiers": [
+            {
+              "months": 3,
+              "rewards": [
+                {
+                  "points": 70000,
+                  "program": "global/programs/jetblue-trueblue",
+                  "type": "points"
+                }
+              ],
+              "spend": {
+                "amount": 500000,
+                "currency": "USD"
+              }
+            }
+          ],
+          "via": null
+        }
+      },
+      "predecessor": null,
+      "program": "global/programs/jetblue-trueblue",
+      "requires_local_credit_history": null,
+      "segment": "personal",
+      "status": "active"
+    }
+  }
+}
