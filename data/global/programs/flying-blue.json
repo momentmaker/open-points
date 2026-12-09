@@ -12,13 +12,40 @@
         "quote": "Transfer rates vary between Capital One airline partners, but most offer a 1:1 conversion ratio:",
         "type": "primary",
         "url": "https://www.capitalone.com/learn-grow/money-management/venture-miles-transfer-partnerships/"
+      },
+      {
+        "accessed": "2026-12-08",
+        "archive_url": null,
+        "kind": "blog",
+        "quote": null,
+        "type": "secondary",
+        "url": "https://awardwallet.com/airlines/flying-blue/"
       }
     ],
     "state": {
       "bookable": {
         "default": "alliance",
         "exclude": null,
-        "include": null
+        "include": {
+          "cm": {
+            "note": null
+          },
+          "ey": {
+            "note": null
+          },
+          "jl": {
+            "note": null
+          },
+          "mh": {
+            "note": null
+          },
+          "qf": {
+            "note": null
+          },
+          "wy": {
+            "note": null
+          }
+        }
       },
       "links": {
         "official": null
