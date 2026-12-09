@@ -39,25 +39,25 @@
       },
       {
         "accessed": "2026-12-09",
-        "archive_url": "https://web.archive.org/web/20240521130108/https://www.cardless.com/cards/avianca/lifemiles-elite",
+        "archive_url": null,
         "kind": "official-page",
-        "quote": "4 x On travel and restaurants*",
+        "quote": "3 x → 6 x On all avianca airlines and lifemiles purchases*",
         "type": "primary",
         "url": "https://www.cardless.com/cards/avianca/lifemiles-elite"
       },
       {
         "accessed": "2026-12-09",
-        "archive_url": "https://web.archive.org/web/20240521130108/https://www.cardless.com/cards/avianca/lifemiles-elite",
+        "archive_url": null,
         "kind": "official-page",
-        "quote": "6 x On all avianca airlines and lifemiles purchases*",
+        "quote": "2 x → 4 x On travel and restaurants*",
         "type": "primary",
         "url": "https://www.cardless.com/cards/avianca/lifemiles-elite"
       },
       {
         "accessed": "2026-12-09",
-        "archive_url": "https://web.archive.org/web/20240521130108/https://www.cardless.com/cards/avianca/lifemiles-elite",
+        "archive_url": null,
         "kind": "official-page",
-        "quote": "2 x Everything else*",
+        "quote": "1 x → 2 x Everything else*",
         "type": "primary",
         "url": "https://www.cardless.com/cards/avianca/lifemiles-elite"
       }
@@ -87,7 +87,7 @@
             "amount": 100,
             "currency": "USD"
           },
-          "points": 4,
+          "points": 2,
           "rotating": false,
           "rounding": null
         },
@@ -103,7 +103,7 @@
             "amount": 100,
             "currency": "USD"
           },
-          "points": 6,
+          "points": 3,
           "rotating": false,
           "rounding": null
         },
@@ -119,7 +119,7 @@
             "amount": 100,
             "currency": "USD"
           },
-          "points": 2,
+          "points": 1,
           "rotating": false,
           "rounding": null
         },
@@ -135,7 +135,7 @@
             "amount": 100,
             "currency": "USD"
           },
-          "points": 4,
+          "points": 2,
           "rotating": false,
           "rounding": null
         }
@@ -156,10 +156,24 @@
           "eligibility_text": null,
           "tiers": [
             {
+              "months": 3,
+              "rewards": [
+                {
+                  "points": 60000,
+                  "program": "global/programs/avianca-lifemiles",
+                  "type": "points"
+                }
+              ],
+              "spend": {
+                "amount": 450000,
+                "currency": "USD"
+              }
+            },
+            {
               "months": 12,
               "rewards": [
                 {
-                  "points": 100000,
+                  "points": 40000,
                   "program": "global/programs/avianca-lifemiles",
                   "type": "points"
                 }
@@ -167,8 +181,7 @@
               "spend": {
                 "amount": 2500000,
                 "currency": "USD"
-              },
-              "up_to": true
+              }
             }
           ],
           "via": null
