@@ -164,12 +164,12 @@ test("an earn rate that comes back paying something else is a removal and an add
 const dinedAt = (dates: [string, boolean][]) =>
   dates.map(([timestamp, has]) => obs(timestamp, { "/earn/other": rate("other", 1), ...(has ? { "/earn/dining": rate("dining", 3) } : {}) }));
 
-test("an earn rate back unchanged within two years of going missing was misread", () => {
-  const readings = dinedAt([["20150101000000", true], ["20150401000000", true], ["20160101000000", false], ["20170101000000", false], ["20171231000000", true], ["20180401000000", true]]);
+test("an earn rate back unchanged within two years of its last reading was misread", () => {
+  const readings = dinedAt([["20150101000000", true], ["20150401000000", true], ["20151001000000", false], ["20160101000000", false], ["20170301000000", true], ["20170601000000", true]]);
   assert.deepEqual(detectChanges(readings), []);
 });
 
-test("an earn rate back unchanged more than two years after going missing was removed and re-added", () => {
+test("an earn rate back unchanged more than two years after its last reading was removed and re-added", () => {
   const readings = dinedAt([["20150101000000", true], ["20150401000000", true], ["20160101000000", false], ["20190101000000", false], ["20240101000000", true], ["20240401000000", true]]);
   assert.deepEqual(
     detectChanges(readings).map((c) => [c.path, c.op, c.before, c.after]),
@@ -186,4 +186,15 @@ test("an earn rate read as a total with the program's points is unknown, not rem
   assert.deepEqual(detectChanges([obs(T[0], hotels), obs(T[1], hotels), totalOnly(T[2]), totalOnly(T[3])]), []);
   const change = { path: "/earn/hotels", op: "remove" as const, from: rate("hotels", 10), before: 0, after: 1 };
   assert.equal(classify(totalOnly(T[2]), change), "unknown");
+});
+
+test("a gap is measured from the last reading that showed the rate, so sparse snapshots can't hide a long one", () => {
+  const readings = dinedAt([["20150101000000", true], ["20150401000000", true], ["20170901000000", false], ["20180101000000", false], ["20180601000000", true], ["20180901000000", true]]);
+  assert.deepEqual(
+    detectChanges(readings).map((c) => [c.path, c.op]),
+    [
+      ["/earn/dining", "remove"],
+      ["/earn/dining", "add"],
+    ],
+  );
 });

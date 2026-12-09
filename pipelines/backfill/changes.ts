@@ -103,11 +103,10 @@ function daysBetween(from: string, to: string): number {
   return (Date.parse(to) - Date.parse(from)) / 86_400_000;
 }
 
-function comesBack(series: Reading[], absentAt: number, value: unknown): boolean {
-  const absent = series[absentAt];
-  if (absent.value !== ABSENT) return false;
+function comesBack(series: Reading[], absentAt: number, lastSeen: Reading): boolean {
+  if (series[absentAt].value !== ABSENT) return false;
   const reappears = series.slice(absentAt + 1).find((r) => r.value !== ABSENT);
-  return reappears !== undefined && same(reappears.value, value) && daysBetween(absent.date, reappears.date) <= MISREAD_GAP_DAYS;
+  return reappears !== undefined && same(reappears.value, lastSeen.value) && daysBetween(lastSeen.date, reappears.date) <= MISREAD_GAP_DAYS;
 }
 
 export function detectChanges(observations: Observation[]): DetectedChange[] {
@@ -124,7 +123,7 @@ export function detectChanges(observations: Observation[]): DetectedChange[] {
         continue;
       }
       const lasting = i === series.length - 1 || same(series[i + 1].value, next.value);
-      if (!lasting || comesBack(series, i, current.value)) continue;
+      if (!lasting || comesBack(series, i, current)) continue;
       changes.push(toChange(path, current, next));
       current = next;
     }
