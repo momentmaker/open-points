@@ -12,13 +12,31 @@
         "quote": "Hainan Airlines Fortune Wings Club 3:1",
         "type": "primary",
         "url": "https://www.marriott.com/loyalty/redeem/travel/points-to-miles.mi"
+      },
+      {
+        "accessed": "2026-12-08",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "Alaska Airlines, Virgin Australia and Etihad Airways",
+        "type": "primary",
+        "url": "https://ffp.hnair.com/FFPClub/en/jpjh/cjwt/index.html"
       }
     ],
     "state": {
       "bookable": {
         "default": "alliance",
         "exclude": null,
-        "include": null
+        "include": {
+          "as": {
+            "note": null
+          },
+          "ey": {
+            "note": null
+          },
+          "va": {
+            "note": null
+          }
+        }
       },
       "links": {
         "official": null
