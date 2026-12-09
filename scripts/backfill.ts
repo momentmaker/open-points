@@ -9,7 +9,7 @@ import { assembleTimeline, checkTimeline, orderWindows, windowStart, type Backfi
 import { bisect, changeWindow, observedWindow } from "../pipelines/backfill/bisect.js";
 import { classify, detectChanges } from "../pipelines/backfill/changes.js";
 import { evidenceMarkdown } from "../pipelines/backfill/evidence.js";
-import { liveBlock } from "../pipelines/backfill/live.js";
+import { liveBlock, PacedLiveRenderer } from "../pipelines/backfill/live.js";
 import { SnapshotObserver, type Observation } from "../pipelines/backfill/observe.js";
 import { ensureCleanBase, openPullRequest, type Run } from "../pipelines/backfill/pr.js";
 import { choiceFlag, numberFlag } from "../pipelines/cli/args.js";
@@ -69,7 +69,8 @@ const renderer = chrome
 const pages = renderer ? new RenderedPageSource(renderer) : new RawPageSource(fetcher);
 const liveFetcher = new PoliteFetcher({ cache: new DiskCache(mkdtempSync(join(tmpdir(), "backfill-live-"))), hostClock: new DiskHostClock(join(cacheDir, "hosts")) });
 const notRendered = { renderUrl: async (): Promise<string> => { throw new Error("this target is not rendered"); } };
-const live = new LivePageReader(liveFetcher, chrome ?? notRendered, new RobotsGate(liveFetcher));
+const liveRenderer = chrome ? new PacedLiveRenderer({ inner: chrome, hostClock: new DiskHostClock(join(cacheDir, "hosts")) }) : notRendered;
+const live = new LivePageReader(liveFetcher, liveRenderer, new RobotsGate(liveFetcher));
 const observer = new SnapshotObserver({
   pages,
   extractor,

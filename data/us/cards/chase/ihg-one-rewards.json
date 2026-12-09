@@ -347,7 +347,7 @@
       ]
     },
     {
-      "announced": null,
+      "announced": "2026-10-01",
       "audience": "all",
       "changes": [
         {
@@ -361,6 +361,14 @@
       "key": "2026-10-name",
       "note": null,
       "sources": [
+        {
+          "accessed": "2026-12-08",
+          "archive_url": null,
+          "kind": "press-release",
+          "quote": "WILMINGTON, DE & ATLANTA, October 1, 2026 – Today, Chase and IHG® Hotels & Resorts announced enhanced IHG One Rewards Credit Cards",
+          "type": "primary",
+          "url": "https://media.chase.com/news/ihg-premier-select-card-portfolio-updates"
+        },
         {
           "accessed": "2026-12-08",
           "archive_url": null,
