@@ -1730,12 +1730,21 @@
         ],
         "regions": [],
         "regions_exclude": [],
+        "airports_include": [],
+        "airports_exclude": [],
+        "source": "https://www.travelcodex.com/wp-content/uploads/2018/01/membership_guide_eng-1.pdf",
+        "note": "Korean Air's Asia 3 (Southwest Asia) list, less Afghanistan. Tashkent has its own zone."
+      },
+      "tashkent": {
+        "countries": [],
+        "regions": [],
+        "regions_exclude": [],
         "airports_include": [
           "TAS"
         ],
         "airports_exclude": [],
         "source": "https://www.travelcodex.com/wp-content/uploads/2018/01/membership_guide_eng-1.pdf",
-        "note": "Korean Air's Asia 3 (Southwest Asia) list, less Afghanistan, plus Tashkent, which its own chart prices with Southwest Asia."
+        "note": "Tashkent: priced with Southwest Asia on Korean Air's own chart ('Southwest Asia/Tashkent'), but Uzbekistan is in Asia 2 (SE/NE Asia/East Russia) on the SkyTeam chart."
       }
     }
   },

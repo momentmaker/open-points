@@ -714,6 +714,7 @@
               "regions": [],
               "regions_exclude": [
                 "US-CT",
+                "US-DC",
                 "US-DE",
                 "US-FL",
                 "US-GA",
@@ -725,9 +726,12 @@
                 "US-NH",
                 "US-NJ",
                 "US-NY",
+                "US-PA",
                 "US-RI",
                 "US-SC",
-                "US-VA"
+                "US-VA",
+                "US-VT",
+                "US-WV"
               ]
             },
             "northern-europe": {
@@ -2710,7 +2714,6 @@
               "countries": [
                 "AR",
                 "BO",
-                "BR",
                 "CO",
                 "EC",
                 "PY",
