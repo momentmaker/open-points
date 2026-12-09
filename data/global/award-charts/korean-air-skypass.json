@@ -28,6 +28,22 @@
         "quote": null,
         "type": "secondary",
         "url": "https://awardlocker.com/blog/korean-air-skypass-guide"
+      },
+      {
+        "accessed": "2026-12-08",
+        "archive_url": null,
+        "kind": "blog",
+        "quote": null,
+        "type": "secondary",
+        "url": "https://www.travelcodex.com/wp-content/uploads/2018/01/membership_guide_eng-1.pdf"
+      },
+      {
+        "accessed": "2026-12-08",
+        "archive_url": null,
+        "kind": "blog",
+        "quote": null,
+        "type": "secondary",
+        "url": "https://travelisfree.com/korean-air-miles/"
       }
     ],
     "state": {
@@ -299,6 +315,18 @@
             },
             {
               "distance": null,
+              "from": "china-northeast-asia",
+              "prices": {
+                "business": 90000,
+                "economy": 60000,
+                "first": 115000,
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "tashkent"
+            },
+            {
+              "distance": null,
               "from": "europe",
               "prices": {
                 "business": 45000,
@@ -383,6 +411,18 @@
             },
             {
               "distance": null,
+              "from": "europe",
+              "prices": {
+                "business": 170000,
+                "economy": 95000,
+                "first": 210000,
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "tashkent"
+            },
+            {
+              "distance": null,
               "from": "japan",
               "prices": {
                 "business": 45000,
@@ -452,6 +492,18 @@
               },
               "symmetric": true,
               "to": "southwest-asia"
+            },
+            {
+              "distance": null,
+              "from": "japan",
+              "prices": {
+                "business": 90000,
+                "economy": 60000,
+                "first": 115000,
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "tashkent"
             },
             {
               "distance": null,
@@ -527,6 +579,18 @@
             },
             {
               "distance": null,
+              "from": "korea",
+              "prices": {
+                "business": 90000,
+                "economy": 50000,
+                "first": 115000,
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "tashkent"
+            },
+            {
+              "distance": null,
               "from": "middle-east",
               "prices": {
                 "business": 195000,
@@ -563,6 +627,18 @@
             },
             {
               "distance": null,
+              "from": "middle-east",
+              "prices": {
+                "business": 170000,
+                "economy": 95000,
+                "first": 210000,
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "tashkent"
+            },
+            {
+              "distance": null,
               "from": "north-america",
               "prices": {
                 "business": 195000,
@@ -599,6 +675,18 @@
             },
             {
               "distance": null,
+              "from": "north-america",
+              "prices": {
+                "business": 170000,
+                "economy": 95000,
+                "first": 210000,
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "tashkent"
+            },
+            {
+              "distance": null,
               "from": "oceania",
               "prices": {
                 "business": 150000,
@@ -620,6 +708,18 @@
               },
               "symmetric": true,
               "to": "southwest-asia"
+            },
+            {
+              "distance": null,
+              "from": "oceania",
+              "prices": {
+                "business": 170000,
+                "economy": 95000,
+                "first": 210000,
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "tashkent"
             },
             {
               "distance": null,
@@ -632,6 +732,18 @@
               },
               "symmetric": false,
               "to": "southwest-asia"
+            },
+            {
+              "distance": null,
+              "from": "southeast-asia-guam",
+              "prices": {
+                "business": 125000,
+                "economy": 70000,
+                "first": 160000,
+                "premium": "none"
+              },
+              "symmetric": false,
+              "to": "tashkent"
             },
             {
               "distance": null,
@@ -656,6 +768,42 @@
               },
               "symmetric": true,
               "to": "southwest-asia"
+            },
+            {
+              "distance": null,
+              "from": "southwest-asia",
+              "prices": {
+                "business": 45000,
+                "economy": 25000,
+                "first": 60000,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": "tashkent"
+            },
+            {
+              "distance": null,
+              "from": "tashkent",
+              "prices": {
+                "business": 120000,
+                "economy": 70000,
+                "first": 160000,
+                "premium": "none"
+              },
+              "symmetric": false,
+              "to": "southeast-asia-guam"
+            },
+            {
+              "distance": null,
+              "from": "tashkent",
+              "prices": {
+                "business": 45000,
+                "economy": 25000,
+                "first": 60000,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": "tashkent"
             }
           ],
           "season": "off-peak",
@@ -774,6 +922,18 @@
             },
             {
               "distance": null,
+              "from": "china-northeast-asia",
+              "prices": {
+                "business": 135000,
+                "economy": 90000,
+                "first": 175000,
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "tashkent"
+            },
+            {
+              "distance": null,
               "from": "europe",
               "prices": {
                 "business": 67500,
@@ -858,6 +1018,18 @@
             },
             {
               "distance": null,
+              "from": "europe",
+              "prices": {
+                "business": 255000,
+                "economy": 140000,
+                "first": 315000,
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "tashkent"
+            },
+            {
+              "distance": null,
               "from": "japan",
               "prices": {
                 "business": 65000,
@@ -927,6 +1099,18 @@
               },
               "symmetric": true,
               "to": "southwest-asia"
+            },
+            {
+              "distance": null,
+              "from": "japan",
+              "prices": {
+                "business": 135000,
+                "economy": 90000,
+                "first": 175000,
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "tashkent"
             },
             {
               "distance": null,
@@ -1002,6 +1186,18 @@
             },
             {
               "distance": null,
+              "from": "korea",
+              "prices": {
+                "business": 135000,
+                "economy": 75000,
+                "first": 175000,
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "tashkent"
+            },
+            {
+              "distance": null,
               "from": "middle-east",
               "prices": {
                 "business": 290000,
@@ -1038,6 +1234,18 @@
             },
             {
               "distance": null,
+              "from": "middle-east",
+              "prices": {
+                "business": 255000,
+                "economy": 140000,
+                "first": 315000,
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "tashkent"
+            },
+            {
+              "distance": null,
               "from": "north-america",
               "prices": {
                 "business": 290000,
@@ -1074,6 +1282,18 @@
             },
             {
               "distance": null,
+              "from": "north-america",
+              "prices": {
+                "business": 255000,
+                "economy": 140000,
+                "first": 315000,
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "tashkent"
+            },
+            {
+              "distance": null,
               "from": "oceania",
               "prices": {
                 "business": 225000,
@@ -1095,6 +1315,18 @@
               },
               "symmetric": true,
               "to": "southwest-asia"
+            },
+            {
+              "distance": null,
+              "from": "oceania",
+              "prices": {
+                "business": 255000,
+                "economy": 140000,
+                "first": 315000,
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "tashkent"
             },
             {
               "distance": null,
@@ -1110,6 +1342,18 @@
             },
             {
               "distance": null,
+              "from": "southeast-asia-guam",
+              "prices": {
+                "business": 185000,
+                "economy": 105000,
+                "first": 240000,
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "tashkent"
+            },
+            {
+              "distance": null,
               "from": "southwest-asia",
               "prices": {
                 "business": 67500,
@@ -1119,6 +1363,30 @@
               },
               "symmetric": true,
               "to": "southwest-asia"
+            },
+            {
+              "distance": null,
+              "from": "southwest-asia",
+              "prices": {
+                "business": 67500,
+                "economy": 37500,
+                "first": 90000,
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "tashkent"
+            },
+            {
+              "distance": null,
+              "from": "tashkent",
+              "prices": {
+                "business": 67500,
+                "economy": 37500,
+                "first": 90000,
+                "premium": "none"
+              },
+              "symmetric": true,
+              "to": "tashkent"
             }
           ],
           "season": "peak",
@@ -1282,6 +1550,18 @@
               },
               "symmetric": true,
               "to": "southwest-asia"
+            },
+            {
+              "distance": null,
+              "from": "north-america",
+              "prices": {
+                "business": 155000,
+                "economy": 90000,
+                "first": 200000,
+                "premium": null
+              },
+              "symmetric": true,
+              "to": "tashkent"
             }
           ],
           "season": null,
@@ -1296,7 +1576,57 @@
           "airports_exclude": [],
           "airports_include": [],
           "countries": [
-            "ZA"
+            "AO",
+            "BF",
+            "BI",
+            "BJ",
+            "BW",
+            "CD",
+            "CF",
+            "CG",
+            "CI",
+            "CM",
+            "CV",
+            "DJ",
+            "ER",
+            "ET",
+            "GA",
+            "GH",
+            "GM",
+            "GN",
+            "GQ",
+            "GW",
+            "KE",
+            "KM",
+            "LR",
+            "LS",
+            "LY",
+            "MG",
+            "ML",
+            "MR",
+            "MU",
+            "MW",
+            "MZ",
+            "NA",
+            "NE",
+            "NG",
+            "RE",
+            "RW",
+            "SC",
+            "SH",
+            "SL",
+            "SN",
+            "SO",
+            "ST",
+            "SZ",
+            "TD",
+            "TG",
+            "TZ",
+            "UG",
+            "YT",
+            "ZA",
+            "ZM",
+            "ZW"
           ],
           "regions": [],
           "regions_exclude": []
@@ -1304,7 +1634,42 @@
         "central-america": {
           "airports_exclude": [],
           "airports_include": [],
-          "countries": [],
+          "countries": [
+            "AG",
+            "AI",
+            "AW",
+            "BB",
+            "BM",
+            "BQ",
+            "BS",
+            "BZ",
+            "CR",
+            "CU",
+            "CW",
+            "DM",
+            "DO",
+            "GD",
+            "GF",
+            "GP",
+            "GT",
+            "GY",
+            "HN",
+            "HT",
+            "JM",
+            "KN",
+            "KY",
+            "LC",
+            "MQ",
+            "MS",
+            "NI",
+            "SR",
+            "SV",
+            "SX",
+            "TC",
+            "TT",
+            "VC",
+            "VG"
+          ],
           "regions": [],
           "regions_exclude": []
         },
@@ -1313,7 +1678,10 @@
           "airports_include": [],
           "countries": [
             "CN",
-            "HK"
+            "HK",
+            "MN",
+            "MO",
+            "TW"
           ],
           "regions": [],
           "regions_exclude": []
@@ -1322,15 +1690,109 @@
           "airports_exclude": [],
           "airports_include": [],
           "countries": [],
-          "regions": [],
+          "regions": [
+            "RU-AMU",
+            "RU-BU",
+            "RU-CHU",
+            "RU-KAM",
+            "RU-KHA",
+            "RU-MAG",
+            "RU-PRI",
+            "RU-SA",
+            "RU-SAK",
+            "RU-YEV",
+            "RU-ZAB"
+          ],
           "regions_exclude": []
         },
         "europe": {
           "airports_exclude": [],
           "airports_include": [],
-          "countries": [],
+          "countries": [
+            "AD",
+            "AL",
+            "AM",
+            "AT",
+            "AZ",
+            "BA",
+            "BE",
+            "BG",
+            "BY",
+            "CH",
+            "CY",
+            "CZ",
+            "DE",
+            "DK",
+            "DZ",
+            "EE",
+            "ES",
+            "FI",
+            "FO",
+            "FR",
+            "GB",
+            "GE",
+            "GI",
+            "GR",
+            "HR",
+            "HU",
+            "IE",
+            "IS",
+            "IT",
+            "LI",
+            "LT",
+            "LU",
+            "LV",
+            "MA",
+            "MC",
+            "MD",
+            "ME",
+            "MK",
+            "MT",
+            "NL",
+            "NO",
+            "PL",
+            "PT",
+            "RO",
+            "RS",
+            "RU",
+            "SE",
+            "SI",
+            "SK",
+            "SM",
+            "TN",
+            "TR",
+            "UA"
+          ],
           "regions": [],
-          "regions_exclude": []
+          "regions_exclude": [
+            "RU-AL",
+            "RU-ALT",
+            "RU-AMU",
+            "RU-BU",
+            "RU-CHE",
+            "RU-CHU",
+            "RU-IRK",
+            "RU-KAM",
+            "RU-KEM",
+            "RU-KGN",
+            "RU-KHA",
+            "RU-KHM",
+            "RU-KK",
+            "RU-KYA",
+            "RU-MAG",
+            "RU-NVS",
+            "RU-OMS",
+            "RU-PRI",
+            "RU-SA",
+            "RU-SAK",
+            "RU-SVE",
+            "RU-TOM",
+            "RU-TY",
+            "RU-TYU",
+            "RU-YAN",
+            "RU-YEV",
+            "RU-ZAB"
+          ]
         },
         "japan": {
           "airports_exclude": [],
@@ -1353,7 +1815,23 @@
         "middle-east": {
           "airports_exclude": [],
           "airports_include": [],
-          "countries": [],
+          "countries": [
+            "AE",
+            "BH",
+            "EG",
+            "IL",
+            "IQ",
+            "IR",
+            "JO",
+            "KW",
+            "LB",
+            "OM",
+            "QA",
+            "SA",
+            "SD",
+            "SY",
+            "YE"
+          ],
           "regions": [],
           "regions_exclude": []
         },
@@ -1361,7 +1839,12 @@
           "airports_exclude": [],
           "airports_include": [],
           "countries": [
-            "US"
+            "CA",
+            "MX",
+            "PM",
+            "PR",
+            "US",
+            "VI"
           ],
           "regions": [],
           "regions_exclude": []
@@ -1370,7 +1853,25 @@
           "airports_exclude": [],
           "airports_include": [],
           "countries": [
-            "AU"
+            "AS",
+            "AU",
+            "CC",
+            "CK",
+            "CX",
+            "FJ",
+            "KI",
+            "NC",
+            "NF",
+            "NR",
+            "NU",
+            "NZ",
+            "PG",
+            "SB",
+            "TO",
+            "TV",
+            "VU",
+            "WF",
+            "WS"
           ],
           "regions": [],
           "regions_exclude": []
@@ -1379,7 +1880,18 @@
           "airports_exclude": [],
           "airports_include": [],
           "countries": [
-            "AR"
+            "AR",
+            "BO",
+            "BR",
+            "CL",
+            "CO",
+            "EC",
+            "FK",
+            "PA",
+            "PE",
+            "PY",
+            "UY",
+            "VE"
           ],
           "regions": [],
           "regions_exclude": []
@@ -1388,12 +1900,42 @@
           "airports_exclude": [],
           "airports_include": [],
           "countries": [
-            "GU"
+            "BN",
+            "FM",
+            "GU",
+            "ID",
+            "KH",
+            "LA",
+            "MH",
+            "MM",
+            "MP",
+            "MY",
+            "PH",
+            "PW",
+            "SG",
+            "TH",
+            "TL",
+            "VN"
           ],
           "regions": [],
           "regions_exclude": []
         },
         "southwest-asia": {
+          "airports_exclude": [],
+          "airports_include": [],
+          "countries": [
+            "BD",
+            "BT",
+            "IN",
+            "LK",
+            "MV",
+            "NP",
+            "PK"
+          ],
+          "regions": [],
+          "regions_exclude": []
+        },
+        "tashkent": {
           "airports_exclude": [],
           "airports_include": [
             "TAS"
