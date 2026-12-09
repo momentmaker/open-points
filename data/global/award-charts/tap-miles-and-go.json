@@ -17,17 +17,57 @@
         "accessed": "2026-12-08",
         "archive_url": null,
         "kind": "official-page",
-        "quote": "Find out the values for booking one way Award Tickets",
+        "quote": "Whenever a segment is booked in Business, the Business miles value is applied to the entire trip;",
         "type": "primary",
-        "url": "https://publish-p133109-e1368204.adobeaemcloud.com/content/dam/tap/media/global/PDFs/TAP%20Miles%26Go/utilizar-milhas/Comprar%20bilhete/TAP/2026/Table-Award-Ticket-Values-EN-v2.pdf"
+        "url": "https://www.flytap.com/en-us/miles-and-go/use-miles/buy-ticket"
       },
       {
         "accessed": "2026-12-08",
         "archive_url": null,
-        "kind": "official-page",
-        "quote": "The new values contained in this file will enter into force for issuances after May 4, 2026.",
-        "type": "primary",
-        "url": "https://publish-p133109-e1368204.adobeaemcloud.com/content/dam/tap/media/global/PDFs/TAP%20Miles%26Go/utilizar-milhas/Comprar%20bilhete/Star%20Alliance/2026/en-tabela-star-alliance-mai2026.pdf"
+        "kind": "blog",
+        "quote": null,
+        "type": "secondary",
+        "url": "https://passageirodeprimeira.com/tap-reajuste-tabela-fixa/"
+      },
+      {
+        "accessed": "2026-12-08",
+        "archive_url": null,
+        "kind": "blog",
+        "quote": null,
+        "type": "secondary",
+        "url": "https://buscamilhas.com/blog/passagem-aereas-com-milhas/tabela-fixa-tap/"
+      },
+      {
+        "accessed": "2026-12-08",
+        "archive_url": null,
+        "kind": "blog",
+        "quote": null,
+        "type": "secondary",
+        "url": "https://www.cartoesdecredito.me/milhas/tap-milesgo-reajusta-tabela-e-encarece-resgates-com-milhas/"
+      },
+      {
+        "accessed": "2026-12-08",
+        "archive_url": null,
+        "kind": "blog",
+        "quote": null,
+        "type": "secondary",
+        "url": "https://travelwith.cc/news/2026-05-04-tap-milesgo-repriced-every-india-award-the-gulf-left-asia"
+      },
+      {
+        "accessed": "2026-12-08",
+        "archive_url": null,
+        "kind": "blog",
+        "quote": null,
+        "type": "secondary",
+        "url": "https://flightflyer.com/airlines/tap-air-portugal"
+      },
+      {
+        "accessed": "2026-12-08",
+        "archive_url": null,
+        "kind": "blog",
+        "quote": null,
+        "type": "secondary",
+        "url": "https://www.credito.net.br/reajuste-tap-milesgo-nova-tabela-entra-em-vigor-domingo/"
       },
       {
         "accessed": "2026-12-08",
@@ -36,22 +76,6 @@
         "quote": null,
         "type": "secondary",
         "url": "https://awardhack.com/award-programs/tap-miles-and-go"
-      },
-      {
-        "accessed": "2026-12-08",
-        "archive_url": null,
-        "kind": "official-page",
-        "quote": "when flights involving more than two geographic regions are selected, the number of miles required is calculated on a flight-by-flight basis",
-        "type": "primary",
-        "url": "https://publish-p133109-e1368204.adobeaemcloud.com/content/dam/tap/media/global/PDFs/TAP%20Miles%26Go/utilizar-milhas/Comprar%20bilhete/Star%20Alliance/2026/en-tabela-star-alliance-mai2026.pdf"
-      },
-      {
-        "accessed": "2026-12-08",
-        "archive_url": null,
-        "kind": "official-page",
-        "quote": "Os valores novos que constam neste ficheiro entram em vigor para novas emissões a partir de 4 de maio de 2026, às 00h00 de Portugal Continental.",
-        "type": "primary",
-        "url": "https://publish-p133109-e1368204.adobeaemcloud.com/content/dam/tap/media/global/PDFs/TAP%20Miles%26Go/utilizar-milhas/Comprar%20bilhete/Star%20Alliance/2026/pt-tabela-star-alliance-mai2026.pdf"
       },
       {
         "accessed": "2026-12-08",
@@ -121,14 +145,26 @@
             },
             {
               "distance": null,
-              "from": "asia",
+              "from": "central-south-america",
               "prices": {
                 "business": 300000,
                 "economy": 210000,
                 "first": 400000,
                 "premium": null
               },
-              "symmetric": true,
+              "symmetric": false,
+              "to": "asia"
+            },
+            {
+              "distance": null,
+              "from": "asia",
+              "prices": {
+                "business": 300000,
+                "economy": 210000,
+                "first": null,
+                "premium": null
+              },
+              "symmetric": false,
               "to": "central-south-america"
             },
             {
@@ -157,14 +193,26 @@
             },
             {
               "distance": null,
-              "from": "asia",
+              "from": "north-america-caribbean",
               "prices": {
                 "business": 125000,
                 "economy": 80000,
                 "first": 175000,
                 "premium": null
               },
-              "symmetric": true,
+              "symmetric": false,
+              "to": "asia"
+            },
+            {
+              "distance": null,
+              "from": "asia",
+              "prices": {
+                "business": 125000,
+                "economy": 80000,
+                "first": null,
+                "premium": null
+              },
+              "symmetric": false,
               "to": "north-america-caribbean"
             },
             {
