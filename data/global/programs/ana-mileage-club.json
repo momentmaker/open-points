@@ -12,13 +12,58 @@
         "quote": null,
         "type": "primary",
         "url": "https://www.ana.co.jp/en/us/amc/"
+      },
+      {
+        "accessed": "2026-12-08",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "Etihad Airways (EY)",
+        "type": "primary",
+        "url": "https://www.ana.co.jp/en/us/amc/partner-flight-awards/"
+      },
+      {
+        "accessed": "2026-12-08",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "Virgin Atlantic (VS)",
+        "type": "primary",
+        "url": "https://www.ana.co.jp/en/us/amc/partner-flight-awards/"
+      },
+      {
+        "accessed": "2026-12-08",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "Vietnam Airlines (VN)",
+        "type": "primary",
+        "url": "https://www.ana.co.jp/en/us/amc/partner-flight-awards/"
+      },
+      {
+        "accessed": "2026-12-08",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "Virgin Australia (VA)",
+        "type": "primary",
+        "url": "https://www.ana.co.jp/en/us/amc/partner-flight-awards/"
       }
     ],
     "state": {
       "bookable": {
         "default": "alliance",
         "exclude": null,
-        "include": null
+        "include": {
+          "ey": {
+            "note": null
+          },
+          "va": {
+            "note": null
+          },
+          "vn": {
+            "note": null
+          },
+          "vs": {
+            "note": null
+          }
+        }
       },
       "links": {
         "official": "https://www.ana.co.jp/en/us/amc/"
