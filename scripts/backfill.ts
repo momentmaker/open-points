@@ -17,7 +17,7 @@ import { averageCallUsd, estimateText, formatCost, readCostLog, recordRun, sessi
 import { Budget, BudgetExceededError } from "../pipelines/extract/budget.js";
 import { makeExtractor, VIA } from "../pipelines/extract/choose.js";
 import { DiskCache } from "../pipelines/fetch/cache.js";
-import { DiskHostClock, PoliteFetcher } from "../pipelines/fetch/http.js";
+import { DiskHostClock, PoliteFetcher, RateLimitedError } from "../pipelines/fetch/http.js";
 import { RobotsGate } from "../pipelines/leads/robots.js";
 import { RawPageSource, RenderedPageSource } from "../pipelines/backfill/pages.js";
 import { PlaywrightRenderer } from "../pipelines/render/playwright.js";
@@ -83,6 +83,8 @@ const today = new Date().toISOString().slice(0, 10);
 const slug = id.replace(/\//g, "-");
 const outDir = join(cacheDir, "backfill");
 const costLog = join(cacheDir, "costs.jsonl");
+
+const RATE_LIMITED_EXIT_CODE = 75;
 
 class BackfillStop extends Error {}
 
@@ -176,6 +178,9 @@ try {
   if (error instanceof BudgetExceededError) {
     console.error(`${error.message}. Nothing was written. Extractions so far are stored, so a rerun with a higher --max-usd resumes where this one stopped.`);
     process.exitCode = 1;
+  } else if (error instanceof RateLimitedError) {
+    console.error(`${error.message}. Nothing was written. Fetched pages are cached, so a rerun resumes where this one stopped.`);
+    process.exitCode = RATE_LIMITED_EXIT_CODE;
   } else if (error instanceof BackfillStop) {
     console.error(error.message);
     process.exitCode = 1;
