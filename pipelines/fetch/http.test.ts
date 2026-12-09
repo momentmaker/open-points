@@ -14,7 +14,8 @@ function harness(statuses: number[], minIntervalMs = 2000, maxRetries = 3) {
   const fetch: FetchLike = async (url, init) => {
     calls.push({ url, headers: init.headers });
     const status = queue.shift() ?? 200;
-    return { status, text: async () => `body ${status} for ${url}` };
+    const body = `body ${status} for ${url}`;
+    return { status, text: async () => body, arrayBuffer: async () => new TextEncoder().encode(body).buffer as ArrayBuffer };
   };
   const cache = new DiskCache(mkdtempSync(join(tmpdir(), "op-cache-")));
   const fetcher = new PoliteFetcher({
@@ -57,6 +58,22 @@ test("requests to the same host wait the minimum interval", async () => {
   assert.deepEqual(sleeps, [2000]);
 });
 
+test("bytes are fetched with the user agent, after the host's minimum interval, and not cached", async () => {
+  const { fetcher, sleeps, calls, cache } = harness([200, 200]);
+  await fetcher.get("https://a.test/page");
+  const response = await fetcher.getBytes("https://a.test/chart.pdf");
+  assert.deepEqual({ status: response.status, text: new TextDecoder().decode(response.bytes) }, { status: 200, text: "body 200 for https://a.test/chart.pdf" });
+  assert.equal(calls[1].headers["user-agent"], USER_AGENT);
+  assert.deepEqual(sleeps, [2000]);
+  assert.equal(cache.get("https://a.test/chart.pdf"), null);
+});
+
+test("a bytes request that gets a 503 is retried with backoff", async () => {
+  const { fetcher, calls } = harness([503, 200]);
+  assert.equal((await fetcher.getBytes("https://a.test/chart.pdf")).status, 200);
+  assert.equal(calls.length, 2);
+});
+
 test("requests to different hosts are not delayed", async () => {
   const { fetcher, sleeps } = harness([200, 200]);
   await fetcher.get("https://a.test/1");
@@ -92,7 +109,7 @@ function flakyHarness(failures: number, maxRetries = 3) {
   const fetch: FetchLike = async () => {
     calls += 1;
     if (calls <= failures) throw new TypeError("fetch failed");
-    return { status: 200, text: async () => "ok" };
+    return { status: 200, text: async () => "ok", arrayBuffer: async () => new ArrayBuffer(0) };
   };
   const cache = new DiskCache(mkdtempSync(join(tmpdir(), "op-cache-")));
   const fetcher = new PoliteFetcher({
@@ -127,7 +144,7 @@ test("the default spacing between requests to one host is five seconds", async (
   const sleeps: number[] = [];
   const fetcher = new PoliteFetcher({
     cache: new DiskCache(mkdtempSync(join(tmpdir(), "op-cache-"))),
-    fetch: async () => ({ status: 200, text: async () => "ok" }),
+    fetch: async () => ({ status: 200, text: async () => "ok", arrayBuffer: async () => new ArrayBuffer(0) }),
     now: () => clock,
     sleep: async (ms) => {
       sleeps.push(ms);
@@ -142,7 +159,7 @@ test("the default spacing between requests to one host is five seconds", async (
 function clockedFetcher(hostClock: MemoryHostClock | DiskHostClock, time: { now: number }, sleeps: number[]) {
   return new PoliteFetcher({
     cache: new DiskCache(mkdtempSync(join(tmpdir(), "op-cache-"))),
-    fetch: async () => ({ status: 200, text: async () => "ok" }),
+    fetch: async () => ({ status: 200, text: async () => "ok", arrayBuffer: async () => new ArrayBuffer(0) }),
     minIntervalMs: 2000,
     hostClock,
     now: () => time.now,

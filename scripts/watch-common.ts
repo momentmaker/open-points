@@ -12,6 +12,7 @@ import { Budget } from "../pipelines/extract/budget.js";
 import { ClaudeExtractor } from "../pipelines/extract/claude.js";
 import { DiskCache } from "../pipelines/fetch/cache.js";
 import { PoliteFetcher } from "../pipelines/fetch/http.js";
+import { RobotsGate } from "../pipelines/leads/robots.js";
 import { PlaywrightRenderer } from "../pipelines/render/playwright.js";
 import { DiskBlobStore, R2BlobStore, r2ConfigFromEnv } from "../pipelines/watch/blob.js";
 import type { PageDeps } from "../pipelines/watch/check.js";
@@ -66,7 +67,7 @@ export async function openWatch(opts: { runBudgetUsd: (config: WatchConfig) => n
   if (targets.length === 0) throw new Error(opts.onlyCard ? `No watched pages for ${opts.onlyCard}` : "No watched pages");
   const { dataset } = loadDataset(join(root, "data"));
   const deps: PageDeps = {
-    pages: new LivePageReader(fetcher, renderer),
+    pages: new LivePageReader(fetcher, renderer, new RobotsGate(fetcher)),
     blobs: dryRun ? new DiskBlobStore(join(root, ".cache/watch/blobs")) : new R2BlobStore(r2ConfigFromEnv()),
     triage: new ClaudeTriage(client, budget),
     extractor: new ClaudeExtractor(client, budget),

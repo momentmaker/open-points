@@ -1,3 +1,4 @@
+import { isPdfUrl, pdfText } from "../charts/pdf.js";
 import type { Fetcher } from "../fetch/http.js";
 import { htmlToText, looksBlank } from "../text/text.js";
 import { stripChrome } from "./normalize.js";
@@ -16,13 +17,23 @@ export function looksChallenged(text: string): boolean {
   return text.length < CHALLENGE_MAX_CHARS && CHALLENGE.test(text);
 }
 
+export interface PageFetcher extends Fetcher {
+  getBytes(url: string): Promise<{ status: number; bytes: Uint8Array }>;
+}
+
+export interface Robots {
+  allowed(url: string): Promise<boolean>;
+}
+
 export class LivePageReader implements LivePages {
   constructor(
-    private readonly fetcher: Fetcher,
+    private readonly fetcher: PageFetcher,
     private readonly renderer: { renderUrl(url: string): Promise<string> },
+    private readonly robots: Robots,
   ) {}
 
   async read(target: WatchTarget): Promise<LiveRead> {
+    if (isPdfUrl(target.url)) return this.readPdf(target.url);
     let html: string;
     if (target.render) {
       try {
@@ -39,9 +50,28 @@ export class LivePageReader implements LivePages {
         return { ok: false, reason: `fetch failed: ${(error as Error).message}` };
       }
     }
-    const text = htmlToText(stripChrome(html));
-    if (looksChallenged(text)) return { ok: false, reason: "blocked: the site served a bot challenge" };
-    if (looksBlank(text)) return { ok: false, reason: "blank page" };
-    return { ok: true, text };
+    return checked(htmlToText(stripChrome(html)));
   }
+
+  private async readPdf(url: string): Promise<LiveRead> {
+    let response: Awaited<ReturnType<PageFetcher["getBytes"]>>;
+    try {
+      if (!(await this.robots.allowed(url))) return { ok: false, reason: "robots.txt disallows fetching this PDF" };
+      response = await this.fetcher.getBytes(url);
+    } catch (error) {
+      return { ok: false, reason: `fetch failed: ${(error as Error).message}` };
+    }
+    if (response.status !== 200) return { ok: false, reason: `status ${response.status}` };
+    try {
+      return checked(await pdfText(response.bytes));
+    } catch (error) {
+      return { ok: false, reason: `PDF could not be read: ${(error as Error).message}` };
+    }
+  }
+}
+
+function checked(text: string): LiveRead {
+  if (looksChallenged(text)) return { ok: false, reason: "blocked: the site served a bot challenge" };
+  if (looksBlank(text)) return { ok: false, reason: "blank page" };
+  return { ok: true, text };
 }

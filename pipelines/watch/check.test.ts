@@ -3,11 +3,12 @@ import assert from "node:assert/strict";
 import type { Timeline } from "../../src/replay.js";
 import { BudgetExceededError } from "../extract/budget.js";
 import { formatJson } from "../../src/canonical.js";
+import { minimalPdf } from "../charts/fixtures.js";
 import { blobKey } from "./blob.js";
 import type { WatchTarget } from "./targets.js";
 import { checkPage, runPages } from "./check.js";
 import { CARD, deps, earnRate, extraction, OLD_PAGE, NEW_PAGE, PROGRAM, RULES, seen, TIMELINE_WITH_EARN } from "./fixtures.js";
-import type { LiveRead } from "./live.js";
+import { LivePageReader, type LiveRead } from "./live.js";
 import { hashText, normalizePage } from "./normalize.js";
 import { ScriptedTriage } from "./triage.js";
 
@@ -76,6 +77,36 @@ test("a chart page change opens a chart issue, not a PR", async () => {
   assert.equal(await checkPage(CHART, d), "program-change");
   assert.equal(d.forge.issues[0].title, "Award chart page changed: global/award-charts/aeroplan (https://www.aircanada.com/chart)");
   assert.equal(d.forge.prs.size, 0);
+  assert.doesNotMatch(d.forge.issues[0].body, /secondary/);
+});
+
+const chartTimeline = (id: string) => () => JSON.stringify({ $schema: "x", id, initial: { effective: "2026-12-08", state: {}, sources: [] }, events: [] });
+const previously = async (d: ReturnType<typeof deps>, url: string, text: string) => {
+  await d.blobs.put(blobKey(url), text);
+  d.status.pages[url] = { hash: "old", checked: "2026-11-30", changed: null, saved: null, failing: false, okStreak: 0 };
+};
+
+test("a PDF chart page is read through pdfText and its change opens the chart issue", async () => {
+  const PDF_CHART: WatchTarget = { kind: "chart", id: "global/award-charts/air-china-phoenixmiles", file: "data/global/award-charts/air-china-phoenixmiles.json", name: "PhoenixMiles award chart", url: "https://www.airchina.com.cn/chart.pdf", render: false, program: null };
+  const pdfOnly = {
+    get: async () => { throw new Error("a PDF must not go through the HTML fetch"); },
+    getBytes: async () => ({ status: 200, bytes: minimalPdf("Business 75,000 miles one way.\n".repeat(15)) }),
+  };
+  const noRender = { renderUrl: async (): Promise<string> => { throw new Error("a PDF must not be rendered"); } };
+  const d = deps({ pages: new LivePageReader(pdfOnly, noRender, { allowed: async () => true }), readMain: chartTimeline(PDF_CHART.id) });
+  await previously(d, PDF_CHART.url, "Business 70,000 miles one way.");
+  assert.equal(await checkPage(PDF_CHART, d), "program-change");
+  assert.equal(d.forge.issues[0].title, "Award chart page changed: global/award-charts/air-china-phoenixmiles (https://www.airchina.com.cn/chart.pdf)");
+  assert.match(d.forge.issues[0].body, /\+ Business 75,000 miles one way\./);
+});
+
+test("a blog chart page change opens the chart issue marking the source as secondary", async () => {
+  const BLOG_CHART: WatchTarget = { kind: "chart", id: "global/award-charts/aadvantage", file: "data/global/award-charts/aadvantage.json", name: "AAdvantage award chart", url: "https://awardwallet.example/aa-award-chart/", render: false, program: null, secondary: true };
+  const d = deps({ readMain: chartTimeline(BLOG_CHART.id) });
+  await previously(d, BLOG_CHART.url, "old chart");
+  assert.equal(await checkPage(BLOG_CHART, d), "program-change");
+  assert.equal(d.forge.issues[0].title, "Award chart page changed: global/award-charts/aadvantage (https://awardwallet.example/aa-award-chart/)");
+  assert.match(d.forge.issues[0].body, /blog source \(secondary\)/);
 });
 
 test("a failed read opens a failure issue and does not verify the card", async () => {

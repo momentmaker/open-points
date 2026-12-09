@@ -44,6 +44,8 @@ export const capTitle = (month: string): string => `Model budget reached for ${m
 export const programTitle = (id: string): string => `Program page changed: ${id}`;
 export const chartTitle = (id: string, url: string): string => `Award chart page changed: ${id} (${url})`;
 
+const SECONDARY_NOTE = "This page is a blog source (secondary), watched because the program has no official chart page we can read. Check the program's own site before changing the chart.";
+
 class PageProblem extends Error {}
 
 export async function currentTimeline(target: WatchTarget, deps: Pick<PageDeps, "forge" | "readMain">): Promise<Timeline> {
@@ -229,7 +231,7 @@ export async function checkPage(target: WatchTarget, deps: PageDeps): Promise<Pa
       outcome = "cosmetic";
     } else if (target.kind !== "card") {
       delete page.pendingRemovals;
-      await upsertIssue(deps.forge, target.kind === "chart" ? chartTitle(target.id, target.url) : programTitle(target.id), [`${deps.today}: ${verdict.reason}`, "", "```diff", diffExcerpt(diff), "```"].join("\n"));
+      await upsertIssue(deps.forge, target.kind === "chart" ? chartTitle(target.id, target.url) : programTitle(target.id), [`${deps.today}: ${verdict.reason}`, ...(target.secondary ? [SECONDARY_NOTE] : []), "", "```diff", diffExcerpt(diff), "```"].join("\n"));
       outcome = "program-change";
     } else {
       ({ outcome, removalsPending } = await compareWithData(target, read.text, deps, { reason: verdict.reason, diff, archiveUrl, lastChecked }));
