@@ -23,10 +23,19 @@
             "la": {
               "note": null
             },
+            "ly": {
+              "note": null
+            },
             "mu": {
               "note": null
             },
             "nz": {
+              "note": null
+            },
+            "pg": {
+              "note": null
+            },
+            "ws": {
               "note": null
             }
           },
@@ -48,7 +57,16 @@
             "la": {
               "note": null
             },
+            "ly": {
+              "note": null
+            },
             "mu": {
+              "note": null
+            },
+            "pg": {
+              "note": null
+            },
+            "ws": {
               "note": null
             }
           }
@@ -135,6 +153,30 @@
         "quote": "You can use your Qantas Points to book Classic Flight Rewards on eligible flights with a LATAM (LA) flight number.",
         "type": "primary",
         "url": "https://www.qantas.com/en-au/where-we-fly/partner-airlines/latam-airlines"
+      },
+      {
+        "accessed": "2026-12-09",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "You can use your Qantas Points to book Classic Flight Rewards on eligible flights with a Bangkok (PG) flight number.",
+        "type": "primary",
+        "url": "https://www.qantas.com/en-au/where-we-fly/partner-airlines/bangkok-airways"
+      },
+      {
+        "accessed": "2026-12-09",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "You can use your Qantas Points to book Classic Flight Rewards on eligible flights with an EL AL (LY) flight number.",
+        "type": "primary",
+        "url": "https://www.qantas.com/en-au/where-we-fly/partner-airlines/el-al-israel-airlines"
+      },
+      {
+        "accessed": "2026-12-09",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "You can use your Qantas Points to book Classic Flight Rewards on eligible flights with a WestJet (WS) flight number.",
+        "type": "primary",
+        "url": "https://www.qantas.com/en-au/where-we-fly/partner-airlines/westjet-airlines"
       }
     ],
     "state": {
@@ -157,10 +199,19 @@
           "la": {
             "note": null
           },
+          "ly": {
+            "note": null
+          },
           "mu": {
             "note": null
           },
           "nz": {
+            "note": null
+          },
+          "pg": {
+            "note": null
+          },
+          "ws": {
             "note": null
           }
         }

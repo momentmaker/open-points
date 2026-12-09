@@ -1,0 +1,25 @@
+{
+  "$schema": "https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0/schema/v0/carrier.schema.json",
+  "id": "global/carriers/ly",
+  "events": [],
+  "initial": {
+    "effective": "2026-12-09",
+    "sources": [
+      {
+        "accessed": "2026-12-09",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "You can use your Qantas Points to book Classic Flight Rewards on eligible flights with an EL AL (LY) flight number.",
+        "type": "primary",
+        "url": "https://www.qantas.com/en-au/where-we-fly/partner-airlines/el-al-israel-airlines"
+      }
+    ],
+    "state": {
+      "iata": "LY",
+      "name": {
+        "en": "EL AL"
+      },
+      "program": null
+    }
+  }
+}

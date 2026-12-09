@@ -1,0 +1,33 @@
+{
+  "$schema": "https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0/schema/v0/carrier.schema.json",
+  "id": "global/carriers/fy",
+  "events": [],
+  "initial": {
+    "effective": "2026-12-09",
+    "sources": [
+      {
+        "accessed": "2026-12-09",
+        "archive_url": null,
+        "kind": "blog",
+        "quote": null,
+        "type": "secondary",
+        "url": "https://www.australianfrequentflyer.com.au/overview-malaysia-airlines-enrich-redemptions/"
+      },
+      {
+        "accessed": "2026-12-09",
+        "archive_url": null,
+        "kind": "blog",
+        "quote": null,
+        "type": "secondary",
+        "url": "https://thepointsguy.com/guide/redeem-malaysia-enrich-points"
+      }
+    ],
+    "state": {
+      "iata": "FY",
+      "name": {
+        "en": "Firefly"
+      },
+      "program": null
+    }
+  }
+}

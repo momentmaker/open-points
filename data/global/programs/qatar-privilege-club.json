@@ -20,6 +20,14 @@
         "quote": null,
         "type": "secondary",
         "url": "https://www.headforpoints.com/2026/05/20/which-36-airlines-can-you-book-with-avios-points/"
+      },
+      {
+        "accessed": "2026-12-09",
+        "archive_url": null,
+        "kind": "blog",
+        "quote": null,
+        "type": "secondary",
+        "url": "https://www.australianfrequentflyer.com.au/use-qatar-airways-avios/"
       }
     ],
     "state": {
@@ -27,6 +35,9 @@
         "default": "alliance",
         "exclude": null,
         "include": {
+          "4z": {
+            "note": null
+          },
           "b6": {
             "note": null
           },
@@ -42,7 +53,16 @@
           "mf": {
             "note": null
           },
+          "pg": {
+            "note": null
+          },
+          "pr": {
+            "note": null
+          },
           "va": {
+            "note": null
+          },
+          "wb": {
             "note": null
           }
         }

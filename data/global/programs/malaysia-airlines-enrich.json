@@ -20,6 +20,14 @@
         "quote": null,
         "type": "secondary",
         "url": "https://www.australianfrequentflyer.com.au/overview-malaysia-airlines-enrich-redemptions/"
+      },
+      {
+        "accessed": "2026-12-09",
+        "archive_url": null,
+        "kind": "blog",
+        "quote": null,
+        "type": "secondary",
+        "url": "https://thepointsguy.com/guide/redeem-malaysia-enrich-points"
       }
     ],
     "state": {
@@ -34,6 +42,9 @@
             "note": null
           },
           "ey": {
+            "note": null
+          },
+          "fy": {
             "note": null
           },
           "kl": {
