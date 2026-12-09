@@ -35,6 +35,16 @@
       }
     },
     {
+      "id": "us/cards/citi/aadvantage-business#2026-offer-75k",
+      "title": "Citi / AAdvantage Business World Elite Mastercard: /offers changed",
+      "content_text": "Citi / AAdvantage Business World Elite Mastercard: /offers changed",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/citi/aadvantage-business.json",
+      "date_published": "2026-12-09T00:00:00Z",
+      "_open_points": {
+        "verified": true
+      }
+    },
+    {
       "id": "global/award-charts/air-china-phoenixmiles#chart-2026-12-08",
       "title": "global/award-charts/air-china-phoenixmiles: /notes changed",
       "content_text": "global/award-charts/air-china-phoenixmiles: /notes changed",
@@ -985,6 +995,26 @@
       }
     },
     {
+      "id": "us/cards/citi/aadvantage-executive#2026-09-earn-hotels-cars-portal",
+      "title": "Citi / AAdvantage Executive World Elite Mastercard: earn rate on car-rentals booked through the issuer's travel site: 10x → 12x (new applicants)",
+      "content_text": "Citi / AAdvantage Executive World Elite Mastercard: earn rate on car-rentals booked through the issuer's travel site: 10x → 12x (new applicants)",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/citi/aadvantage-executive.json",
+      "date_published": "2026-09-02T00:00:00Z",
+      "_open_points": {
+        "verified": true
+      }
+    },
+    {
+      "id": "us/cards/citi/aadvantage-executive#2026-09-world-legend-rename",
+      "title": "Citi / AAdvantage Executive World Elite Mastercard: annual fee: nothing → $695",
+      "content_text": "Citi / AAdvantage Executive World Elite Mastercard: annual fee: nothing → $695",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/citi/aadvantage-executive.json",
+      "date_published": "2026-09-02T00:00:00Z",
+      "_open_points": {
+        "verified": true
+      }
+    },
+    {
       "id": "us/cards/chase/ihg-business#2026-08-earn-advertising",
       "title": "IHG One Rewards Premier Business Credit Card: earn rate on advertising: new, 5x (new applicants)",
       "content_text": "IHG One Rewards Premier Business Credit Card: earn rate on advertising: new, 5x (new applicants)",
@@ -1380,6 +1410,16 @@
       "content_text": "United Quest℠ Card: public welcome offer: 70,000 points after $4,000 in 3 months → 80,000 points after $4,000 in 3 months (new applicants)",
       "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/united-quest.json",
       "date_published": "2026-01-29T00:00:00Z",
+      "_open_points": {
+        "verified": true
+      }
+    },
+    {
+      "id": "us/cards/citi/aadvantage-platinum-select#2026-offer-80k",
+      "title": "Citi / AAdvantage Platinum Select World Elite Mastercard: /offers changed",
+      "content_text": "Citi / AAdvantage Platinum Select World Elite Mastercard: /offers changed",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/citi/aadvantage-platinum-select.json",
+      "date_published": "2026-01-26T00:00:00Z",
       "_open_points": {
         "verified": true
       }
@@ -1958,46 +1998,6 @@
       "id": "us/cards/chase/southwest-plus#2025-07-earn-car-rentals",
       "title": "Southwest Rapid Rewards® Plus Credit Card: earn rate on car-rentals: removed (was 2x) (new applicants)",
       "content_text": "Southwest Rapid Rewards® Plus Credit Card: earn rate on car-rentals: removed (was 2x) (new applicants)",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/southwest-plus.json",
-      "date_published": "2025-07-29T00:00:00Z",
-      "_open_points": {
-        "verified": true
-      }
-    },
-    {
-      "id": "us/cards/chase/southwest-plus#2025-07-earn-gas",
-      "title": "Southwest Rapid Rewards® Plus Credit Card: earn rate on gas: new, 2x (new applicants)",
-      "content_text": "Southwest Rapid Rewards® Plus Credit Card: earn rate on gas: new, 2x (new applicants)",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/southwest-plus.json",
-      "date_published": "2025-07-29T00:00:00Z",
-      "_open_points": {
-        "verified": true
-      }
-    },
-    {
-      "id": "us/cards/chase/southwest-plus#2025-07-earn-groceries",
-      "title": "Southwest Rapid Rewards® Plus Credit Card: earn rate on groceries: new, 2x (new applicants)",
-      "content_text": "Southwest Rapid Rewards® Plus Credit Card: earn rate on groceries: new, 2x (new applicants)",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/southwest-plus.json",
-      "date_published": "2025-07-29T00:00:00Z",
-      "_open_points": {
-        "verified": true
-      }
-    },
-    {
-      "id": "us/cards/chase/southwest-plus#2025-07-earn-hotels",
-      "title": "Southwest Rapid Rewards® Plus Credit Card: earn rate on hotels: removed (was 2x) (new applicants)",
-      "content_text": "Southwest Rapid Rewards® Plus Credit Card: earn rate on hotels: removed (was 2x) (new applicants)",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/southwest-plus.json",
-      "date_published": "2025-07-29T00:00:00Z",
-      "_open_points": {
-        "verified": true
-      }
-    },
-    {
-      "id": "us/cards/chase/southwest-plus#2025-07-earn-internet-cable-phone",
-      "title": "Southwest Rapid Rewards® Plus Credit Card: earn rate on internet-cable-phone: removed (was 2x) (new applicants)",
-      "content_text": "Southwest Rapid Rewards® Plus Credit Card: earn rate on internet-cable-phone: removed (was 2x) (new applicants)",
       "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/southwest-plus.json",
       "date_published": "2025-07-29T00:00:00Z",
       "_open_points": {

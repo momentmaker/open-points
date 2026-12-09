@@ -25,6 +25,12 @@
     <updated>2026-12-16T00:00:00Z</updated>
   </entry>
   <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/citi/aadvantage-business#2026-offer-75k</id>
+    <title>Citi / AAdvantage Business World Elite Mastercard: /offers changed</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/citi/aadvantage-business.json"/>
+    <updated>2026-12-09T00:00:00Z</updated>
+  </entry>
+  <entry>
     <id>https://github.com/momentmaker/open-points/feeds/changes/global/award-charts/air-china-phoenixmiles#chart-2026-12-08</id>
     <title>global/award-charts/air-china-phoenixmiles: /notes changed</title>
     <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/global/award-charts/air-china-phoenixmiles.json"/>
@@ -595,6 +601,18 @@
     <updated>2026-09-03T00:00:00Z</updated>
   </entry>
   <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/citi/aadvantage-executive#2026-09-earn-hotels-cars-portal</id>
+    <title>Citi / AAdvantage Executive World Elite Mastercard: earn rate on car-rentals booked through the issuer's travel site: 10x → 12x (new applicants)</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/citi/aadvantage-executive.json"/>
+    <updated>2026-09-02T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/citi/aadvantage-executive#2026-09-world-legend-rename</id>
+    <title>Citi / AAdvantage Executive World Elite Mastercard: annual fee: nothing → $695</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/citi/aadvantage-executive.json"/>
+    <updated>2026-09-02T00:00:00Z</updated>
+  </entry>
+  <entry>
     <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/ihg-business#2026-08-earn-advertising</id>
     <title>IHG One Rewards Premier Business Credit Card: earn rate on advertising: new, 5x (new applicants)</title>
     <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/ihg-business.json"/>
@@ -833,6 +851,12 @@
     <title>United Quest℠ Card: public welcome offer: 70,000 points after $4,000 in 3 months → 80,000 points after $4,000 in 3 months (new applicants)</title>
     <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/united-quest.json"/>
     <updated>2026-01-29T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/citi/aadvantage-platinum-select#2026-offer-80k</id>
+    <title>Citi / AAdvantage Platinum Select World Elite Mastercard: /offers changed</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/citi/aadvantage-platinum-select.json"/>
+    <updated>2026-01-26T00:00:00Z</updated>
   </entry>
   <entry>
     <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/aer-lingus#2026-01-offers-public</id>
@@ -1179,30 +1203,6 @@
   <entry>
     <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/southwest-plus#2025-07-earn-car-rentals</id>
     <title>Southwest Rapid Rewards® Plus Credit Card: earn rate on car-rentals: removed (was 2x) (new applicants)</title>
-    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/southwest-plus.json"/>
-    <updated>2025-07-29T00:00:00Z</updated>
-  </entry>
-  <entry>
-    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/southwest-plus#2025-07-earn-gas</id>
-    <title>Southwest Rapid Rewards® Plus Credit Card: earn rate on gas: new, 2x (new applicants)</title>
-    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/southwest-plus.json"/>
-    <updated>2025-07-29T00:00:00Z</updated>
-  </entry>
-  <entry>
-    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/southwest-plus#2025-07-earn-groceries</id>
-    <title>Southwest Rapid Rewards® Plus Credit Card: earn rate on groceries: new, 2x (new applicants)</title>
-    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/southwest-plus.json"/>
-    <updated>2025-07-29T00:00:00Z</updated>
-  </entry>
-  <entry>
-    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/southwest-plus#2025-07-earn-hotels</id>
-    <title>Southwest Rapid Rewards® Plus Credit Card: earn rate on hotels: removed (was 2x) (new applicants)</title>
-    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/southwest-plus.json"/>
-    <updated>2025-07-29T00:00:00Z</updated>
-  </entry>
-  <entry>
-    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/southwest-plus#2025-07-earn-internet-cable-phone</id>
-    <title>Southwest Rapid Rewards® Plus Credit Card: earn rate on internet-cable-phone: removed (was 2x) (new applicants)</title>
     <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/southwest-plus.json"/>
     <updated>2025-07-29T00:00:00Z</updated>
   </entry>
