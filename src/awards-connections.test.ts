@@ -4,7 +4,7 @@ import { join } from "node:path";
 import { awardPrice, type AwardQuote, type AwardRequest } from "./awards.js";
 import { carrier, datasetWith, setChart, XA } from "./award-fixtures.js";
 import { loadDataset } from "./dataset.js";
-import { awardChartState } from "./test-fixtures.js";
+import { awardChartState, tieredChartState } from "./test-fixtures.js";
 
 const asOf = "2026-12-07";
 const partnerTrip: AwardRequest = { program: XA, from: "SFO", to: "HND", cabin: "business", carrier: carrier("xb") };
@@ -60,4 +60,21 @@ test("Velocity long-haul with a domestic connection is unknown, since the connec
 test("a Velocity domestic flight is still priced from the Australia table", () => {
   const quote = shippedQuote({ program: VELOCITY, carrier: "global/carriers/va", from: "SYD", to: "MEL", cabin: "business" });
   assert.equal(quote.status === "priced" && quote.points, 15500, JSON.stringify(quote));
+});
+
+test("an empty via list counts as no connections", () => {
+  assert.equal(quoteFor(flaggedChart(0), { ...partnerTrip, via: [] }).status, "priced");
+});
+
+test("a flagged price tier makes a connecting quote unknown, naming the tier", () => {
+  const state = tieredChartState();
+  (state.tables as any)[1].connections_change_price = true;
+  const quote = quoteFor(state, withConnection);
+  assert.equal(quote.status === "unknown" && quote.reason, "no-row", JSON.stringify(quote));
+  assert.match(quote.status === "unknown" ? quote.detail : "", /^this chart's partner Promotion Award Ticket tier table prices a trip with connections differently/);
+});
+
+test("a Velocity domestic connection inside Australia is still priced from the Australia table", () => {
+  const quote = shippedQuote({ program: VELOCITY, carrier: "global/carriers/va", from: "SYD", via: ["MEL"], to: "PER", cabin: "business" });
+  assert.equal(quote.status, "priced", JSON.stringify(quote));
 });

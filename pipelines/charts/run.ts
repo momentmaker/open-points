@@ -4,7 +4,7 @@ import { canonicalize } from "../../src/canonical.js";
 import { isValidFullDate } from "../../src/dates.js";
 import { replay, type Timeline } from "../../src/replay.js";
 import type { StructuredAsk } from "./ask.js";
-import { alignZones, compareAwardRuns, compareHotelRuns, curatedZoneHome, MEMBER_LISTS, unionZones } from "./compare.js";
+import { alignZones, compareAwardRuns, compareHotelRuns, curatedZoneHome, MEMBER_LISTS, unionConnectionFlags, unionZones } from "./compare.js";
 import { chartSources, checkAwardPrices, checkDisagreements, checkHotelPrices, checkZones, type UnfoundPrice } from "./check.js";
 import { describeUnit, extractAward, extractHotel, resolveUnit, tableLabel, toAwardState, toHotelState, type AwardExtraction, type ReadPage } from "./extract.js";
 import type { CuratedZone } from "./sources.js";
@@ -179,6 +179,7 @@ export async function buildChart(input: {
     let zoned = firstZoned;
     let runNotices: string[] = [];
     let dynamicFromRun2: string[] = [];
+    let run2State: AwardChartState | null = null;
     if (runs >= 2) {
       const raw2 = await extractAward(input.ask, input.programName, input.today, input.pages);
       requireUnit(raw2);
@@ -191,11 +192,20 @@ export async function buildChart(input: {
       const state2 = convert(aligned, priced2.unfound).state;
       runNotices = [...alignNotices, ...union.notices, ...compareAwardRuns(convert(firstZoned.extraction, priced.unfound).state, state2)];
       dynamicFromRun2 = state2.dynamic_carriers;
+      run2State = state2;
     }
     const converted = convert(zoned.extraction, priced.unfound);
     const onlyRun2 = dynamicFromRun2.filter((id) => !converted.state.dynamic_carriers.includes(id));
     converted.state = { ...converted.state, dynamic_carriers: [...new Set([...converted.state.dynamic_carriers, ...dynamicFromRun2])].sort() };
-    runNotices = [...converted.carved, ...zoned.notices, ...runNotices, ...onlyRun2.map((id) => `Run 2 also marks ${id} as priced dynamically; treated as dynamic`)];
+    const connections = run2State === null ? { state: converted.state, flagged: [] } : unionConnectionFlags(converted.state, run2State);
+    converted.state = connections.state;
+    runNotices = [
+      ...converted.carved,
+      ...zoned.notices,
+      ...runNotices,
+      ...onlyRun2.map((id) => `Run 2 also marks ${id} as priced dynamically; treated as dynamic`),
+      ...connections.flagged.map((t) => `Run 2 also says connections change the price of table ${tableLabel(t)}; treated as such`),
+    ];
     const { dropped } = converted;
     const curated = applyCuratedZones(converted.state, input.curatedZones ?? {}, input.airports);
     const guarded = dropCatchAllBesideEmptyZone(curated.state, input.programName);

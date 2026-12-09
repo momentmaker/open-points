@@ -71,6 +71,21 @@ function disagreementNotice(diffs: string[]): string[] {
 export const compareAwardRuns = (first: AwardChartState, second: AwardChartState): string[] => disagreementNotice(differences(awardCells(first), awardCells(second)));
 export const compareHotelRuns = (first: HotelChartState, second: HotelChartState): string[] => disagreementNotice(differences(hotelCells(first), hotelCells(second)));
 
+// The chart keeps run 1's tables, so a connections flag only run 2 sets would be lost and a
+// connecting trip under-quoted; the flag fails toward unknown, as dynamic carriers do.
+export function unionConnectionFlags(first: AwardChartState, second: AwardChartState): { state: AwardChartState; flagged: Table[] } {
+  const sameTrips = (state: AwardChartState, t: Table): string => JSON.stringify([t.carriers, t.trip, t.season, t.distance_basis ?? state.distance_basis, t.within ?? null, t.tier ?? null]);
+  const flaggedInSecond = new Set((second.tables ?? []).filter((t) => t.connections_change_price).map((t) => sameTrips(second, t)));
+  const flagged: Table[] = [];
+  const tables = first.tables?.map((t) => {
+    if (t.connections_change_price || !flaggedInSecond.has(sameTrips(first, t))) return t;
+    const table: Table = { ...t, connections_change_price: true };
+    flagged.push(table);
+    return table;
+  });
+  return { state: tables === undefined ? first : { ...first, tables }, flagged };
+}
+
 const MATCH_THRESHOLD = 0.5;
 
 type ExtractedZone = AwardExtraction["zones"][number];

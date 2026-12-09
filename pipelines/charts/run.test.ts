@@ -291,6 +291,19 @@ test("no unknown-airport line without an airports table", async () => {
   assert.doesNotMatch(markdown, /unknown airport/);
 });
 
+test("a table only run 2 says connections change the price of is written with the flag and listed", async () => {
+  const second = extraction();
+  second.tables[0].connections_change_price = true;
+  const { timeline: written, markdown } = await twoRuns(extraction(), second);
+  assert.equal((written?.initial.state as any).tables[0].connections_change_price, true);
+  assert.match(markdown, /- Run 2 also says connections change the price of table partners one-way regular; treated as such\n/);
+});
+
+test("a table neither run flags stays without connections_change_price", async () => {
+  const { timeline: written } = await twoRuns(extraction(), extraction());
+  assert.equal("connections_change_price" in (written?.initial.state as any).tables[0], false);
+});
+
 test("a carrier only run 2 marks dynamic is written as dynamic and flagged", async () => {
   const { timeline: written, markdown } = await twoRuns(extraction(), extraction({ dynamic_carrier_codes: ["LH"] }));
   assert.deepEqual((written?.initial.state as any).dynamic_carriers, ["global/carriers/lh"]);
