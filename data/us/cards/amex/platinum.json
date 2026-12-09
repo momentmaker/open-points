@@ -286,7 +286,7 @@
       ]
     },
     {
-      "announced": null,
+      "announced": "2021-07-01",
       "audience": "existing",
       "changes": [
         {
@@ -310,8 +310,16 @@
       ],
       "effective": "2022-01-01",
       "key": "2022-01-annual-fee-existing",
-      "note": "From a lead; no primary source confirms it yet.",
+      "note": null,
       "sources": [
+        {
+          "accessed": "2026-12-09",
+          "archive_url": "https://web.archive.org/web/20210701131408/https://about.americanexpress.com/all-news/news-details/2021/American-Express-Enhances-the-U.S.-Platinum-Card-with-New-Suite-of-Travel-and-Everyday-Benefits/default.aspx",
+          "kind": "press-release",
+          "quote": "For Platinum Card Members who opened accounts prior to July 1, 2021, the new annual fee will take effect on those Card Members’ annual renewal dates on or after January 1, 2022.",
+          "type": "primary",
+          "url": "https://about.americanexpress.com/all-news/news-details/2021/American-Express-Enhances-the-U.S.-Platinum-Card-with-New-Suite-of-Travel-and-Everyday-Benefits/default.aspx"
+        },
         {
           "accessed": "2026-12-02",
           "archive_url": null,
@@ -608,7 +616,7 @@
       ]
     },
     {
-      "announced": null,
+      "announced": "2025-09-18",
       "audience": "existing",
       "changes": [
         {
@@ -632,8 +640,16 @@
       ],
       "effective": "2026-01-02",
       "key": "2026-01-annual-fee-existing",
-      "note": "From a lead; no primary source confirms it yet.",
+      "note": "Applies to Card Members who opened accounts before September 18, 2025.",
       "sources": [
+        {
+          "accessed": "2026-12-09",
+          "archive_url": null,
+          "kind": "press-release",
+          "quote": "the new annual fee will go into effect at their next renewal date on or after December 2, 2025 (U.S. Business Platinum) or January 2, 2026 (U.S. Consumer Platinum).",
+          "type": "primary",
+          "url": "https://www.americanexpress.com/en-us/newsroom/articles/products-and-services/there-s-nothing-like-platinum---american-express-unveils-updated.html"
+        },
         {
           "accessed": "2026-12-02",
           "archive_url": null,
