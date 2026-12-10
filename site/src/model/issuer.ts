@@ -52,11 +52,18 @@ function summarize(dataset: Dataset, v: Draft, today: string): string {
   return `${v.name} issues ${cardsClause(v.cards.length, v.closed.length)}. ${programs}`;
 }
 
+export function issuerBasics(dataset: Dataset, id: string, today: string): EntityBasics | null {
+  const basics = entityBasics(dataset, id, today);
+  if (!basics) return null;
+  const newestCardChange = entityChanges(dataset, basics, today)[0]?.end;
+  return newestCardChange && newestCardChange > basics.lastChanged ? { ...basics, lastChanged: newestCardChange } : basics;
+}
+
 export function issuerView(dataset: Dataset, id: string, today: string, rows: CardsIndexRow[] = cardsIndex(dataset, today)): IssuerView | null {
   const entity = entityOf(dataset, id, id);
   if (entity.kind !== "issuer") throw new Error(`"${id}" is a ${entity.kind}, not an issuer`);
   const state = stateOf(entity, { asOf: today }) as IssuerState | null;
-  const basics = entityBasics(dataset, id, today);
+  const basics = issuerBasics(dataset, id, today);
   if (!state || !basics) return null;
 
   const ours = rows.filter((r) => r.issuerId === id);
