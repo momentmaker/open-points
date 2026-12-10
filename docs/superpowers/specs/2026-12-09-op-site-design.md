@@ -81,7 +81,7 @@ For each card with a current public offer, compare its points with the history o
 - **Highest recorded:** at or above every earlier recorded offer.
 - **Above usual / below usual:** compared with the most common offer value over the card's history (ties go to the more recent).
 - **No badge** when the card has fewer than two recorded offers.
-- **Usual, not highest** when every compared offer is the same amount: there's no record to be at (owner decision, 2026-12-09).
+- **Usual, not highest** when every compared offer is the same amount: there's no record to be at (review ruling, 2026-12-09).
 
 The badge always names its basis ("highest of 9 offers recorded since 2019").
 
