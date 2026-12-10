@@ -1,0 +1,28 @@
+---
+interface Props {
+  label?: string;
+}
+
+const { label } = Astro.props;
+const hasMeta = Astro.slots.has("meta");
+---
+
+<div class="panel">
+  {(label || hasMeta) && (
+    <div class="head label">
+      {label && <span>{label}</span>}
+      <slot name="meta" />
+    </div>
+  )}
+  <slot />
+</div>
+
+<style>
+  .head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: var(--s2);
+    margin-bottom: var(--s2);
+  }
+</style>

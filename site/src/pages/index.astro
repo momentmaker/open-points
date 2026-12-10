@@ -1,6 +1,11 @@
 ---
+import Base from "../layouts/Base.astro";
 import { siteData } from "../lib/data";
+
 const { dataset } = siteData();
 const cards = [...dataset.entities.values()].filter((e) => e.kind === "card").length;
 ---
-<p>{cards} cards</p>
+
+<Base title="open-points" description={`An open dataset of ${cards} travel credit cards, with the dated history of every change.`} path="/">
+  <p>{cards} cards</p>
+</Base>
