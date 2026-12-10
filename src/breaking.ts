@@ -440,15 +440,22 @@ class SchemaWalk {
     const b = (before.node as Record<string, unknown>)[keyword] ?? {};
     const a = (after.node as Record<string, unknown>)[keyword] ?? {};
     if (!isRecord(b) || !isRecord(a)) return this.breaking(at, `unclassified change to ${keyword}`);
-    const required = (after.node as Record<string, unknown>).required;
     for (const name of sortedUnion(Object.keys(b), Object.keys(a))) {
       const memberAt = `${at}/${escapeSegment(name)}`;
       if (!Object.hasOwn(a, name)) this.breaking(memberAt, `${noun} removed`);
-      else if (!Object.hasOwn(b, name)) {
-        if (noun === "definition") this.addition(memberAt, "new definition");
-        else if (!(Array.isArray(required) && required.includes(name))) this.addition(memberAt, "new optional property");
-      } else this.compare(this.child(before, b[name]), this.child(after, a[name]), memberAt);
+      else if (Object.hasOwn(b, name)) this.compare(this.child(before, b[name]), this.child(after, a[name]), memberAt);
+      else if (noun === "definition") this.addition(memberAt, "new definition");
+      else this.newProperty(name, before, after, memberAt);
     }
+  }
+
+  private newProperty(name: string, before: Side, after: Side, at: string) {
+    const requiredIn = (side: Side) => {
+      const required = (side.node as Record<string, unknown>).required;
+      return Array.isArray(required) && required.includes(name);
+    };
+    if (!requiredIn(after)) this.addition(at, "new optional property");
+    else if (requiredIn(before)) this.breaking(at, "schema added to a property that was already required");
   }
 
   private compareAlternatives(before: Side, after: Side, keyword: string, at: string) {

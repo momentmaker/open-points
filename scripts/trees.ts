@@ -12,6 +12,15 @@ function git(cwd: string, args: string[]): string {
   return execFileSync("git", args, { cwd, encoding: "utf-8", maxBuffer: 256 * 1024 * 1024 });
 }
 
+export function refExists(cwd: string, ref: string): boolean {
+  try {
+    execFileSync("git", ["rev-parse", "--verify", "--quiet", `${ref}^{commit}`], { cwd, stdio: "ignore" });
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 export function latestTag(cwd: string): string | null {
   const tags = git(cwd, ["tag", "--list", "v*", "--sort=-v:refname"]).split("\n");
   return tags.find((tag) => RELEASE_TAG.test(tag)) ?? null;

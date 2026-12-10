@@ -168,6 +168,16 @@ test("a new required property is breaking", () => {
   assert.equal(report.minimum, "minor");
 });
 
+test("a schema given to a property that was already required is breaking", () => {
+  const requireNote = (t: Tree & { schemas: Record<string, Json> }) => (t.schemas[STATE].$defs.money.required = ["amount", "note"]);
+  const after = changed((t) => {
+    requireNote(t);
+    t.schemas[STATE].$defs.money.properties.note = { type: "string" };
+  });
+  const report = compareTrees(changed(requireNote), after, "0.1.0");
+  assertChange(report, `${STATE}#/$defs/money/properties/note`, "minor", /already required/);
+});
+
 test("an anyOf member removed is breaking", () => {
   const report = compare(changed((t) => t.schemas[STATE].properties.parent.anyOf.pop()));
   assertChange(report, `${P}/parent/anyOf`, "minor", /member removed/);
