@@ -17,6 +17,8 @@ async function reserveProgram(request: APIRequestContext): Promise<{ card: strin
 const MOBILE_PAGES: { name: string; path: string; ready: (page: Page) => Promise<void> }[] = [
   { name: "home", path: "/", ready: async () => {} },
   { name: "tools index", path: "/tools/", ready: async () => {} },
+  { name: "data", path: "/data/", ready: async () => {} },
+  { name: "card schema", path: "/data/schema/card/", ready: (page) => expect(page.locator("table").first()).toBeVisible() },
   { name: "award price", path: AWARD, ready: (page) => expect(page.locator("[data-award-output] table").first()).toBeVisible() },
   { name: "points", path: POINTS, ready: (page) => expect(page.locator("[data-points-output] table").first()).toBeVisible() },
   { name: "compare", path: COMPARE, ready: (page) => expect(page.locator("[data-compare-output] table").first()).toBeVisible() },

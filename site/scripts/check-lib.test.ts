@@ -4,7 +4,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { gzipSync } from "node:zlib";
 import assert from "node:assert/strict";
-import { jsBudgetProblems, liveToolProblems, builtToolDate, toolDateProblems, brokenLinks, feedProblems, notFoundProblems, isNoindex, pagefindMetaProblems, expectedEntityPaths, missingEntityPages, pageProblems, searchProblems, sitemapProblems, strayFeeds } from "./check-lib.js";
+import { descriptionProblems, leakedTextProblems, toolDataTextProblems, faqProblems, jsBudgetProblems, ogImageProblems, liveToolProblems, builtToolDate, toolDateProblems, brokenLinks, feedProblems, notFoundProblems, isNoindex, pagefindMetaProblems, expectedEntityPaths, llmsProblems, missingEntityPages, pageProblems, searchProblems, sitemapProblems, strayFeeds } from "./check-lib.js";
 import { entityPath, pagePath } from "../src/model/paths.js";
 import type { Kind } from "../../src/kinds.js";
 
@@ -287,4 +287,157 @@ test("a data file that disagrees with the first one by name is still reported", 
 test("the check's own date stands in when no tool data can say", () => {
   assert.equal(builtToolDate({}, "2027-01-06"), "2027-01-06");
   assert.equal(builtToolDate({ "/tools/data/cards.json": "{}" }, "2027-01-06"), "2027-01-06");
+});
+
+const VERSIONS: Record<string, string> = { "/og/site.png": "11111111", "/og/cards/a/b.png": "22222222", "/og/programs/x.png": "33333333", "/og/gone.png": "44444444", "/og/small.png": "55555555" };
+const ogPage = (image: string, version = VERSIONS[image]) => {
+  const url = `https://op.iexj.com${image}${version ? `?v=${version}` : ""}`;
+  return `<meta property="og:image" content="${url}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="${url}">`;
+};
+const okSize = { width: 1200, height: 630 };
+
+test("pages whose images exist at 1200x630 have no image problems", () => {
+  const pages = new Map([["/", ogPage("/og/site.png")], ["/cards/a/b/", ogPage("/og/cards/a/b.png")]]);
+  const sizes = new Map([["/og/site.png", okSize], ["/og/cards/a/b.png", okSize]]);
+  assert.deepEqual(ogImageProblems(pages, sizes, new Set(["/cards/a/b/"]), VERSIONS), []);
+});
+
+test("a missing og:image, a missing file and a wrong size are reported", () => {
+  const pages = new Map([["/a/", "<head></head>"], ["/b/", ogPage("/og/gone.png")], ["/c/", ogPage("/og/small.png")]]);
+  const sizes = new Map([["/og/gone.png", null], ["/og/small.png", { width: 600, height: 315 }]]);
+  const problems = ogImageProblems(pages, sizes, new Set(), VERSIONS);
+  assert.equal(problems.length, 3);
+  assert.match(problems[0]!, /^\/a\/: og:image is missing/);
+  assert.match(problems[1]!, /not in the build/);
+  assert.match(problems[2]!, /600x315, not 1200x630/);
+});
+
+test("a card page on the site image, or two entity pages sharing one image, is reported", () => {
+  const sizes = new Map([["/og/site.png", okSize], ["/og/programs/x.png", okSize]]);
+  const onSite = ogImageProblems(new Map([["/programs/x/", ogPage("/og/site.png")]]), sizes, new Set(["/programs/x/"]), VERSIONS);
+  assert.match(onSite[0]!, /should use its own image \/og\/programs\/x\.png/);
+  const shared = ogImageProblems(new Map([["/programs/x/", ogPage("/og/programs/x.png")], ["/programs/y/", ogPage("/og/programs/x.png")]]), sizes, new Set(["/programs/x/", "/programs/y/"]), VERSIONS);
+  assert.ok(shared.some((p) => /share the image/.test(p)));
+});
+
+test("a page that still says twitter:card summary is reported", () => {
+  const html = ogPage("/og/site.png").replace("summary_large_image", "summary");
+  assert.match(ogImageProblems(new Map([["/", html]]), new Map([["/og/site.png", okSize]]), new Set(), VERSIONS)[0]!, /summary_large_image/);
+});
+
+test("an image URL without a version, or with a stale one, is reported", () => {
+  const sizes = new Map([["/og/site.png", okSize]]);
+  const unversioned = ogImageProblems(new Map([["/", ogPage("/og/site.png", "")]]), sizes, new Set(), VERSIONS);
+  assert.deepEqual(unversioned, ["/: og:image /og/site.png has version none, not the image's current 11111111"]);
+  const stale = ogImageProblems(new Map([["/", ogPage("/og/site.png", "99999999")]]), sizes, new Set(), VERSIONS);
+  assert.deepEqual(stale, ["/: og:image /og/site.png has version 99999999, not the image's current 11111111"]);
+  const twitterStale = ogPage("/og/site.png").replace(/(twitter:image" content="[^"]*v=)11111111/, "$199999999");
+  assert.match(ogImageProblems(new Map([["/", twitterStale]]), sizes, new Set(), VERSIONS)[0]!, /same image/);
+});
+
+const llmsIndex = "# open-points\n\n> A summary.\n\n## Sections\n- [Cards](https://op.iexj.com/cards/): x\n\n## Optional\n- [llms-full.txt](https://op.iexj.com/llms-full.txt): y\n";
+const llmsFull = "# open-points: full text\n\n> s\n\n## A\nhttps://op.iexj.com/cards/a/b/\nSummary.\n\n## B\nhttps://op.iexj.com/airlines/nh/\nSummary.\n";
+
+test("llms files that list every entity page once and stay small have no problems", () => {
+  assert.deepEqual(llmsProblems(llmsIndex, llmsFull, ["/cards/a/b/", "/airlines/nh/"], 2 * 1024 * 1024), []);
+});
+
+test("a missing llms file, a missing or doubled entity, a placeholder and a big file are reported", () => {
+  assert.equal(llmsProblems(null, llmsFull, [], 1000).length, 1);
+  assert.equal(llmsProblems(llmsIndex, null, [], 1000).length, 1);
+  assert.deepEqual(llmsProblems(llmsIndex, llmsFull, ["/cards/a/b/", "/charts/x/"], 100).map((p) => p.replace(/\d+ bytes.*/, "N")), ["llms-full.txt has no block for /charts/x/", "llms-full.txt is N"]);
+  assert.match(llmsProblems(llmsIndex, `${llmsFull}${llmsFull}`, ["/cards/a/b/"], 1e6)[0], /\/cards\/a\/b\/ 2 times/);
+  assert.match(llmsProblems(llmsIndex, `${llmsFull}\nWelcome offer: undefined\n`, ["/cards/a/b/"], 1e6)[0], /undefined/);
+  assert.match(llmsProblems("# nope\n", llmsFull, [], 1e6)[0], /llms\.txt/);
+});
+
+const faqPage = (faq: object | null, body: string) => `<html><head><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage"}</script>${faq ? `<script type="application/ld+json">${JSON.stringify(faq)}</script>` : ""}</head><body><h1>X</h1>${body}</body></html>`;
+const faqOf = (...pairs: [string, string][]) => ({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: pairs.map(([name, text]) => ({ "@type": "Question", name, acceptedAnswer: { "@type": "Answer", text } })) });
+
+test("a page whose FAQ answers and questions are on the page has no FAQ problems", () => {
+  const page = faqPage(faqOf(["What's it?", "It's a card, and it's \"good\" & cheap."]), `<h2 id="a">What&#39;s it?</h2><p>It&#39;s a card,\n  and <a href="/x/">it&#39;s</a> &quot;good&quot; &amp; cheap.</p>`);
+  assert.deepEqual(faqProblems(page), []);
+});
+
+test("a FAQ answer that the page doesn't show word for word is reported", () => {
+  const page = faqPage(faqOf(["What's it?", "It's a card."]), `<h2>What's it?</h2><p>It's a different card.</p>`);
+  assert.deepEqual(faqProblems(page), [`FAQ answer isn't in the page's visible text under its question: "It's a card."`]);
+});
+
+test("a FAQ answer found only in JSON-LD, a script or a style isn't visible", () => {
+  const page = faqPage(faqOf(["Q?", "Hidden answer."]), `<h2>Q?</h2><script>var a = "Hidden answer.";</script><style>.x::after{content:"Hidden answer."}</style>`);
+  assert.equal(faqProblems(page).length, 1);
+});
+
+test("a FAQ question that isn't an h2 is reported", () => {
+  const page = faqPage(faqOf(["Q?", "An answer."]), `<h3>Q?</h3><p>An answer.</p>`);
+  assert.deepEqual(faqProblems(page), [`FAQ question isn't an h2: "Q?"`]);
+});
+
+test("a page with no FAQ has no FAQ problems, and an empty FAQPage is reported", () => {
+  assert.deepEqual(faqProblems(faqPage(null, "<h2>Q?</h2>")), []);
+  assert.deepEqual(faqProblems(faqPage(faqOf(), "")), ["FAQPage has no questions"]);
+});
+
+test("a FAQ answer shown under a different question's heading doesn't count", () => {
+  const page = faqPage(faqOf(["One?", "First answer."], ["Two?", "Second answer."]), `<h2>One?</h2><p>Second answer.</p><h2>Two?</h2><p>First answer.</p>`);
+  assert.equal(faqProblems(page).length, 2);
+});
+
+test("visible text with undefined, NaN or [object Object] is reported, scripts and attributes are not", () => {
+  const pages = new Map([
+    ["/cards/a/", `<body><h1>A</h1><p>Fee: <b>undefined</b> and NaN points</p></body>`],
+    ["/cards/b/", `<body><p>Offer [object Object]</p></body>`],
+    ["/cards/c/", `<body><p>Fine, or null in the schema.</p><a title="undefined" href="/x/">x</a><script>var a = undefined; NaN</script><style>.NaN{}</style></body>`],
+    ["/cards/d/", `<body><p>Nothing undefinedly odd, and Nan is a name; banana.</p></body>`],
+  ]);
+  assert.deepEqual(leakedTextProblems(pages), [
+    `/cards/a/: the page text shows "undefined"`,
+    `/cards/a/: the page text shows "NaN"`,
+    `/cards/b/: the page text shows "[object Object]"`,
+  ]);
+});
+
+test("a tool data file with a string value that leaked is reported with its path inside the file", () => {
+  const data = {
+    "/tools/data/cards.json": JSON.stringify({ today: "2026-12-10", cards: [{ name: "A", fee: "undefined" }, { name: "B", note: "NaN%" }], count: null }),
+    "/tools/data/ok.json": JSON.stringify({ a: ["null is a word here", "Fine"], undefined: 1 }),
+  };
+  assert.deepEqual(toolDataTextProblems(data), [
+    `/tools/data/cards.json: cards[0].fee shows "undefined"`,
+    `/tools/data/cards.json: cards[1].note shows "NaN"`,
+  ]);
+});
+
+test("a tool data file that is not JSON is reported by name", () => {
+  assert.deepEqual(toolDataTextProblems({ "/tools/data/bad.json": "{nope" }), ["/tools/data/bad.json: is not valid JSON"]);
+});
+
+const withDescription = (content: string) => `<head><meta name="description" content="${content}"></head>`;
+
+test("a complete sentence may end on a word that would dangle in a cut one", () => {
+  const pages = new Map([
+    ["/airlines/tg/", withDescription("Thai Airways International (TG) is in Star Alliance. Its own program is Royal Orchid Plus.")],
+    ["/cards/cut/", withDescription("Its points transfer to Royal Orchid plus…")],
+  ]);
+  assert.deepEqual(descriptionProblems(pages), [`/cards/cut/: the description ends on "plus"`]);
+});
+
+test("a built description that is cut mid-clause is reported, a clean one is not", () => {
+  const pages = new Map([
+    ["/cards/open/", withDescription("Earn 60,000 points (after $4,000 in spend…")],
+    ["/cards/number/", withDescription("Earn points after spending $4,000…")],
+    ["/cards/dangling/", withDescription("A card with a fee of $95 and…")],
+    ["/cards/clause/", withDescription("Offer of 60,000 points, below the usual range…")],
+    ["/cards/ok/", withDescription("Earn 60,000 points (after $4,000 in spend). No annual fee.")],
+    ["/cards/plain/", withDescription("Earn 80,000 points after spending $4,000 &amp; more…")],
+    ["/cards/whole/", withDescription("A 90,000-point offer, above the usual 75K.")],
+    ["/cards/none/", "<head></head>"],
+  ]);
+  assert.deepEqual(descriptionProblems(pages), [
+    `/cards/open/: the description has an unclosed "("`,
+    `/cards/number/: the description is cut off after a number`,
+    `/cards/dangling/: the description ends on "and"`,
+    `/cards/clause/: the description ends inside a comparison clause`,
+  ]);
 });

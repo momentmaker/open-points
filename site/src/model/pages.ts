@@ -4,6 +4,7 @@ import { allianceBasics } from "./alliance.js";
 import { carrierBasics } from "./carrier.js";
 import { chartBasics } from "./chart.js";
 import { entityBasics, type EntityBasics } from "./entity.js";
+import { issuerBasics } from "./issuer.js";
 import { programBasics } from "./program.js";
 
 const BASICS: Readonly<Partial<Record<Kind, (dataset: Dataset, id: string, today: string) => EntityBasics | null>>> = {
@@ -11,7 +12,7 @@ const BASICS: Readonly<Partial<Record<Kind, (dataset: Dataset, id: string, today
   program: programBasics,
   carrier: carrierBasics,
   alliance: allianceBasics,
-  issuer: (dataset, id, today) => entityBasics(dataset, id, today),
+  issuer: issuerBasics,
   "award-chart": chartBasics,
   "hotel-chart": chartBasics,
 };

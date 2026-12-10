@@ -10,5 +10,5 @@ export function sitemapXml(entries: { url: string; lastmod: string }[]): string 
 
 export function robotsTxt(siteUrl: string): string {
   const blocks = CRAWLERS.map((bot) => `User-agent: ${bot}\nAllow: /`).join("\n\n");
-  return `${blocks}\n\nSitemap: ${siteUrl}/sitemap.xml\n`;
+  return `# For language models: ${siteUrl}/llms.txt\n\n${blocks}\n\nSitemap: ${siteUrl}/sitemap.xml\n`;
 }

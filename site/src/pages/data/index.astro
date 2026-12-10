@@ -1,0 +1,102 @@
+---
+import EntityHeader from "../../components/EntityHeader.astro";
+import Base from "../../layouts/Base.astro";
+import { siteData, REPO_ROOT } from "../../lib/data";
+import { liveChannels } from "../../lib/distribution";
+import { breadcrumbJsonLd, datasetJsonLd, webPageJsonLd } from "../../lib/seo";
+import { REPO_URL } from "../../model/paths";
+import { schemaDocs, schemaPath, type SchemaDoc } from "../../model/schema-ref";
+import { isValidFullDate } from "../../../../src/dates.js";
+import { join } from "node:path";
+
+const { dataset, today, dataDate } = siteData();
+const cards = [...dataset.entities.values()].filter((e) => e.kind === "card").length;
+const modified = isValidFullDate(dataDate) ? dataDate : today;
+const docs = schemaDocs(join(REPO_ROOT, "schema", "v0"));
+const groups: { label: string; note: string; docs: SchemaDoc[] }[] = [
+  { label: "Entity files", note: "One schema per kind of entity: the fields of its state.", docs: docs.filter((d) => d.group === "entity") },
+  { label: "Other files", note: "Files that are not entities, each with its own shape.", docs: docs.filter((d) => d.group === "record") },
+  { label: "Shared by every file", note: "The envelope around each state, and the types the schemas share.", docs: docs.filter((d) => d.group === "shared") },
+];
+
+const title = "Data";
+const url = new URL("/data/", Astro.site).href;
+const description = "Where to get the open-points dataset, what each file holds field by field, how it is licensed (ODbL for the data, MIT for the code) and how to contribute.";
+const jsonLd = [
+  webPageJsonLd(title, url, description, modified),
+  breadcrumbJsonLd([{ name: "Home", url: new URL("/", Astro.site).href }, { name: "Data", url }]),
+  datasetJsonLd(modified, cards),
+];
+---
+
+<Base title={title} description={description} path="/data/" jsonLd={jsonLd}>
+  <EntityHeader crumbs={[{ name: "Home", href: "/" }]} name="Data" />
+  <p class="lede">
+    open-points is an open dataset of travel credit cards, points programs, transfer partners, airline alliances and award charts, with
+    the dated history of every change. The data is licensed under the ODbL; the code is MIT.
+  </p>
+
+  <section aria-labelledby="get">
+    <h2 id="get">Get the data</h2>
+    <ul class="channels">
+      {liveChannels().map((channel) => (
+        <li class="panel">
+          <a href={channel.url ?? undefined}>{channel.name}</a>
+          <span class="muted">{channel.description}</span>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section aria-labelledby="schema">
+    <h2 id="schema">Schema reference</h2>
+    <p>
+      Each file's shape is a JSON Schema in the repository. These pages list every field with its type and whether it is required.
+      In the data, <code>null</code> means unknown and <code>"none"</code> means known to be absent.
+    </p>
+    {groups.map((group) => (
+      <>
+        <h3>{group.label}</h3>
+        <p class="muted">{group.note}</p>
+        <ul class="schemas">
+          {group.docs.map((doc) => <li><a href={schemaPath(doc.kind)}>{doc.title}</a></li>)}
+        </ul>
+      </>
+    ))}
+  </section>
+
+  <section aria-labelledby="sourced">
+    <h2 id="sourced">How it's sourced</h2>
+    <p>Every value lists its sources and the date it was read, and a value that isn't known is left unknown. <a href="/about/#sourced">How it's sourced and checked</a> is on the About page.</p>
+  </section>
+
+  <section aria-labelledby="license">
+    <h2 id="license">Licenses</h2>
+    <p>
+      The data is free to use under the <a href="https://opendatacommons.org/licenses/odbl/1-0/">Open Database License (ODbL 1.0)</a>{" "}
+      (<a href={`${REPO_URL}/blob/main/LICENSE-DATA`}>LICENSE-DATA</a>). Credit it as <q>Data: open-points (ODbL)</q> with a link to{" "}
+      <a href={REPO_URL}>github.com/momentmaker/open-points</a>. If you share an adapted copy of the database, share it under the ODbL too.
+    </p>
+    <p>The code is MIT licensed (<a href={`${REPO_URL}/blob/main/LICENSE`}>LICENSE</a>).</p>
+  </section>
+
+  <section aria-labelledby="contribute">
+    <h2 id="contribute">Contribute</h2>
+    <p>Open an <a href={`${REPO_URL}/issues`}>issue</a> or a <a href={`${REPO_URL}/pulls`}>pull request</a> on GitHub.</p>
+  </section>
+
+  <p class="credit">Made by <a href="https://iexj.com">iexj</a></p>
+</Base>
+
+<style>
+  .lede { color: var(--ink-2); font-size: 1.0625rem; max-width: var(--measure); }
+  section { margin-top: var(--s6); }
+  ul { margin: 0; padding: 0; list-style: none; }
+  .channels { display: grid; gap: var(--s2); max-width: var(--measure); }
+  .channels li { display: grid; gap: var(--s1); }
+  .channels a { font-weight: 500; }
+  .schemas { display: flex; flex-wrap: wrap; gap: var(--s2) var(--s4); margin-bottom: var(--s4); }
+  h3 { margin-top: var(--s4); }
+  q { quotes: "“" "”"; }
+  .credit { margin-top: var(--s6); color: var(--ink-2); }
+</style>

@@ -37,6 +37,7 @@ jobs:
       - run: npm test
       - run: npm run typecheck
       - run: npm run validate
+      - run: npm run site:test
       - name: Fetch the watcher's status file (optional)
         run: |
           mkdir -p "$RUNNER_TEMP/status"
@@ -44,6 +45,13 @@ jobs:
             git show FETCH_HEAD:last-verified.json > "$RUNNER_TEMP/status/last-verified.json" || rm -f "$RUNNER_TEMP/status/last-verified.json"
           fi
           true
+      - name: Restore the preview images
+        uses: actions/cache@v4
+        with:
+          path: site/.cache/og
+          key: og-${{ hashFiles('site/scripts/og.ts', 'site/scripts/woff.ts', 'site/src/lib/og-card.ts') }}-${{ github.run_id }}
+          restore-keys: |
+            og-${{ hashFiles('site/scripts/og.ts', 'site/scripts/woff.ts', 'site/src/lib/og-card.ts') }}-
       - name: Build
         env:
           OP_STATUS_DIR: ${{ runner.temp }}/status
@@ -56,6 +64,7 @@ jobs:
         run: npx playwright install --with-deps chromium
         working-directory: site
       - run: npm run site:smoke
+      - run: npm run site:lighthouse
       - uses: actions/upload-pages-artifact@v5
         with:
           path: site/dist

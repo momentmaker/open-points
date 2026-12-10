@@ -1,7 +1,7 @@
 import { kindOfId, type Kind } from "../../../src/kinds.js";
 
 export const SITE_URL = "https://op.iexj.com";
-const REPO_URL = "https://github.com/momentmaker/open-points";
+export const REPO_URL = "https://github.com/momentmaker/open-points";
 const DATA_URL = `${REPO_URL}/blob/main/data/`;
 
 export const INDEX_PAGES: readonly { href: string; text: string }[] = [
@@ -15,6 +15,7 @@ export const INDEX_PAGES: readonly { href: string; text: string }[] = [
   { href: "/changes/", text: "Changes" },
   { href: "/coming-up/", text: "Coming up" },
   { href: "/tools/", text: "Tools" },
+  { href: "/data/", text: "Data" },
   { href: "/about/", text: "About" },
 ];
 

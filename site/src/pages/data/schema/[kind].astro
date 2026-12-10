@@ -1,0 +1,117 @@
+---
+import { join } from "node:path";
+import EntityHeader from "../../../components/EntityHeader.astro";
+import Base from "../../../layouts/Base.astro";
+import { REPO_ROOT, siteData } from "../../../lib/data";
+import { breadcrumbJsonLd, webPageJsonLd } from "../../../lib/seo";
+import { childLevelPath, fieldAnchor, schemaDocs, schemaLevels, schemaPath, type SchemaDoc, type SchemaField } from "../../../model/schema-ref";
+import { isValidFullDate } from "../../../../../src/dates.js";
+
+export function getStaticPaths() {
+  return schemaDocs(join(REPO_ROOT, "schema", "v0")).map((doc) => ({ params: { kind: doc.kind }, props: { doc } }));
+}
+
+const { doc } = Astro.props as { doc: SchemaDoc };
+const { today, dataDate } = siteData();
+const modified = isValidFullDate(dataDate) ? dataDate : today;
+const LEDES: Record<string, string> = {
+  timeline: "The envelope every entity file shares: its first state, then its dated changes. Each change sets, adds or removes one value.",
+  common: "The types the other schemas share: ids, dates, money, sources and links.",
+};
+const noun = doc.title.toLowerCase();
+const lede =
+  LEDES[doc.kind] ??
+  (doc.group === "entity"
+    ? `Every field in the state of ${/^[aeiou]/.test(noun) ? "an" : "a"} ${noun} file, with its type and whether it is required.`
+    : `Every field in a ${noun} file, with its type and whether it is required.`);
+const title = doc.group === "shared" ? doc.title : `${doc.title} schema`;
+const url = new URL(schemaPath(doc.kind), Astro.site).href;
+const levels = schemaLevels(doc);
+const requiredText = (field: SchemaField) => {
+  if (field.required === "some") return field.requiredWhen;
+  if (field.required === "never") return "No";
+  return /(^| )null$/.test(field.type) ? "Yes (may be null)" : "Yes";
+};
+const showRequired = doc.kind !== "common";
+const jsonLd = [
+  webPageJsonLd(title, url, lede, modified),
+  breadcrumbJsonLd([
+    { name: "Home", url: new URL("/", Astro.site).href },
+    { name: "Data", url: new URL("/data/", Astro.site).href },
+    { name: title, url },
+  ]),
+];
+---
+
+<Base title={title} description={lede} path={schemaPath(doc.kind)} jsonLd={jsonLd}>
+  <EntityHeader crumbs={[{ name: "Home", href: "/" }, { name: "Data", href: "/data/" }]} name={title} />
+  <p class="lede">{lede}</p>
+  <p class="muted">
+    <a href={doc.githubUrl}>Raw schema file</a>: {doc.file}.
+    {doc.group === "entity" && <> The file wraps this state in the <a href={schemaPath("timeline")}>timeline</a>.</>}
+    Types such as money, source and the dates are defined under <a href={schemaPath("common")}>shared definitions</a>.
+    <code>null</code> means unknown; <code>"none"</code> means known to be absent.
+    A type that depends on another field is listed under the field's type; other rules that tie fields together are in the raw file.
+  </p>
+
+  {levels.map((level) => {
+    const hasDescription = level.fields.some((f) => f.description !== null);
+    return (
+      <section aria-labelledby={`level-${fieldAnchor(level.path ?? "top")}`}>
+        <h2 id={`level-${fieldAnchor(level.path ?? "top")}`}>{level.path === null ? (doc.kind === "common" ? "Definitions" : "Fields") : <code>{level.path}</code>}</h2>
+        <div class="panel table-wrap">
+          <table>
+            <caption class="visually-hidden">{level.path ?? title}</caption>
+            <thead>
+              <tr>
+                <th scope="col">Field</th>
+                <th scope="col">Type</th>
+                {showRequired && <th scope="col">Required</th>}
+                {hasDescription && <th scope="col">Description</th>}
+              </tr>
+            </thead>
+            <tbody>
+              {level.fields.map((field) => (
+                <tr id={fieldAnchor(field.path)}>
+                  <td class="name">
+                    <a href={`#${fieldAnchor(field.path)}`}><code>{field.name}</code></a>
+                    {childLevelPath(field) !== null && <a class="sub" href={`#level-${fieldAnchor(childLevelPath(field)!)}`}>Fields below<span class="visually-hidden"> of {field.name}</span></a>}
+                  </td>
+                  <td class="type">
+                    {field.type}
+                    {field.conditions.length > 0 && (
+                      <ul class="when">
+                        {field.conditions.map((c) => <li>{c.when}: {c.type}</li>)}
+                      </ul>
+                    )}
+                  </td>
+                  {showRequired && <td>{requiredText(field)}</td>}
+                  {hasDescription && <td>{field.description}</td>}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    );
+  })}
+</Base>
+
+<style>
+  .lede { color: var(--ink-2); font-size: 1.0625rem; }
+  section { margin-top: var(--s5); }
+  .table-wrap { padding: 0; }
+  td.name { white-space: nowrap; }
+  td.name a { display: inline-block; min-block-size: 24px; line-height: 24px; }
+  td.name .sub { display: block; font-size: 0.8125rem; color: var(--ink-2); }
+  td.type { min-width: 14rem; }
+  .when {
+    margin: var(--s1) 0 0;
+    padding-left: 1.25em;
+    color: var(--ink-2);
+    font-size: 0.8125rem;
+  }
+  tr:target td { background: var(--signal-bg); }
+  code { font-family: var(--f-num); font-size: 0.9em; overflow-wrap: anywhere; }
+  h2 code { font-size: 1em; }
+</style>

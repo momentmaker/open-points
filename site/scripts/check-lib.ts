@@ -4,6 +4,8 @@ import { gzipSync } from "node:zlib";
 import type { Kind } from "../../src/kinds.js";
 import { isValidFullDate } from "../../src/dates.js";
 import { date } from "../src/lib/format.js";
+import { DANGLING } from "../src/lib/seo.js";
+import { OG_HEIGHT, OG_WIDTH, ogPath, type OgManifest } from "../src/lib/og-card.js";
 import { xmlProblems } from "../src/lib/xml.js";
 
 const SITE = "https://op.iexj.com";
@@ -51,6 +53,70 @@ export function pageProblems(html: string, path: string, { noindex = false, enti
   const types = jsonLdTypes(blocks);
   if (entity && !types.has("WebPage")) problems.push("no WebPage JSON-LD");
   if ((entity || breadcrumb) && !types.has("BreadcrumbList")) problems.push("no BreadcrumbList JSON-LD");
+  return problems;
+}
+
+const ENTITIES: Record<string, string> = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " " };
+
+function plainText(html: string): string {
+  return html
+    .replace(/<(script|style)\b[\s\S]*?<\/\1>/g, "")
+    .replace(/<[^>]*>/g, "")
+    .replace(/&(?:#x([0-9a-f]+)|#(\d+)|(\w+));/gi, (whole, hex, dec, name) => {
+      if (hex || dec) return String.fromCodePoint(hex ? parseInt(hex, 16) : Number(dec));
+      return ENTITIES[name.toLowerCase()] ?? whole;
+    })
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+interface FaqQuestion {
+  name?: unknown;
+  acceptedAnswer?: { text?: unknown };
+}
+
+function faqQuestions(blocks: unknown[]): FaqQuestion[] | null {
+  let found: FaqQuestion[] | null = null;
+  const visit = (node: unknown): void => {
+    if (Array.isArray(node)) return node.forEach(visit);
+    if (typeof node !== "object" || node === null) return;
+    const { "@type": type, "@graph": graph, mainEntity } = node as Record<string, unknown>;
+    if ([type].flat().includes("FAQPage")) found = [...(found ?? []), ...(Array.isArray(mainEntity) ? (mainEntity as FaqQuestion[]) : [])];
+    visit(graph);
+  };
+  blocks.forEach(visit);
+  return found;
+}
+
+export function faqProblems(html: string): string[] {
+  const blocks: unknown[] = [];
+  for (const [, json] of html.matchAll(JSON_LD)) {
+    try {
+      blocks.push(JSON.parse(json!));
+    } catch {
+      return [];
+    }
+  }
+  const questions = faqQuestions(blocks);
+  if (questions === null) return [];
+  if (questions.length === 0) return ["FAQPage has no questions"];
+  const body = html.match(/<body[\s>][\s\S]*$/)?.[0] ?? html;
+  const headings = [...body.matchAll(/<h2[\s>][\s\S]*?<\/h2>/g)].map((h2) => {
+    const end = h2.index + h2[0].length;
+    const next = body.indexOf("<h2", end);
+    return { text: plainText(h2[0]), end, next: next === -1 ? body.length : next };
+  });
+  const problems: string[] = [];
+  for (const { name, acceptedAnswer } of questions) {
+    const question = typeof name === "string" ? plainText(name) : "";
+    const answer = typeof acceptedAnswer?.text === "string" ? plainText(acceptedAnswer.text) : "";
+    const section = headings.find((h) => h.text === question);
+    if (question === "" || !section) {
+      problems.push(`FAQ question isn't an h2: "${question}"`);
+      continue;
+    }
+    if (answer === "" || !plainText(body.slice(section.end, section.next)).includes(answer)) problems.push(`FAQ answer isn't in the page's visible text under its question: "${answer}"`);
+  }
   return problems;
 }
 
@@ -252,6 +318,120 @@ export function toolDateProblems(pages: Map<string, string>, data: Record<string
   for (const [path, text] of Object.entries(data)) {
     const asOf = (JSON.parse(text) as { today?: unknown }).today;
     if (asOf !== today) problems.push(`${path} is as of ${typeof asOf === "string" ? asOf : "nothing"}, not the build date ${today}`);
+  }
+  return problems;
+}
+
+function ogImageUrl(html: string): string | null {
+  const url = html.match(/<meta\s+property="og:image"\s+content="([^"]*)"/)?.[1];
+  return url?.startsWith(SITE) ? url.slice(SITE.length) : null;
+}
+
+export function ogImagePath(html: string): string | null {
+  return ogImageUrl(html)?.split("?")[0] ?? null;
+}
+
+function ogImageVersion(html: string): string | null {
+  const query = ogImageUrl(html)?.split("?")[1];
+  return query === undefined ? null : new URLSearchParams(query).get("v");
+}
+
+export function ogImageProblems(pages: Map<string, string>, sizes: Map<string, { width: number; height: number } | null>, ownImagePaths: Set<string>, versions: OgManifest): string[] {
+  const problems: string[] = [];
+  const users = new Map<string, string[]>();
+  for (const [path, html] of pages) {
+    const image = ogImagePath(html);
+    if (image === null) {
+      problems.push(`${path}: og:image is missing or not on ${SITE}`);
+      continue;
+    }
+    const size = sizes.get(image);
+    if (!size) problems.push(`${path}: og:image ${image} is not in the build or is not an image`);
+    else if (size.width !== OG_WIDTH || size.height !== OG_HEIGHT) problems.push(`${path}: og:image ${image} is ${size.width}x${size.height}, not ${OG_WIDTH}x${OG_HEIGHT}`);
+    const version = ogImageVersion(html);
+    if (version !== versions[image]) problems.push(`${path}: og:image ${image} has version ${version || "none"}, not the image's current ${versions[image] ?? "(not in the manifest)"}`);
+    if (!/<meta\s+name="twitter:card"\s+content="summary_large_image"/.test(html) || !html.includes(`<meta name="twitter:image" content="${SITE}${ogImageUrl(html)}"`)) problems.push(`${path}: twitter:card isn't summary_large_image with the same image`);
+    if (ownImagePaths.has(path)) {
+      if (image !== ogPath(path) || image === "/og/site.png") problems.push(`${path}: should use its own image ${ogPath(path)}, not ${image}`);
+      users.set(image, [...(users.get(image) ?? []), path]);
+    }
+  }
+  for (const [image, paths] of users) if (paths.length > 1) problems.push(`${paths.join(", ")} share the image ${image}`);
+  return problems;
+}
+
+const LLMS_PLACEHOLDER = /undefined|NaN|\[object Object\]|\bnull\b/;
+
+export function llmsProblems(index: string | null, full: string | null, entityPaths: string[], maxBytes: number): string[] {
+  const problems: string[] = [];
+  if (index === null) problems.push("llms.txt is missing");
+  else if (!index.startsWith("# open-points\n") || !index.includes("\n## Sections\n") || !index.includes(`](${SITE}/llms-full.txt)`)) problems.push("llms.txt isn't the index: it needs the # open-points title, a Sections list and a link to llms-full.txt");
+  if (full === null) {
+    problems.push("llms-full.txt is missing");
+    return problems;
+  }
+  const lines = full.split("\n");
+  for (const path of entityPaths) {
+    const times = lines.filter((line) => line === `${SITE}${path}`).length;
+    if (times === 0) problems.push(`llms-full.txt has no block for ${path}`);
+    else if (times > 1) problems.push(`llms-full.txt lists ${path} ${times} times`);
+  }
+  for (const [name, text] of [["llms.txt", index], ["llms-full.txt", full]] as const) {
+    const bad = text?.match(LLMS_PLACEHOLDER);
+    if (bad) problems.push(`${name} contains "${bad[0]}"`);
+  }
+  const size = Buffer.byteLength(full);
+  if (size > maxBytes) problems.push(`llms-full.txt is ${size} bytes, over the ${maxBytes} byte limit`);
+  return problems;
+}
+
+const LEAKS: { shown: string; pattern: RegExp }[] = [
+  { shown: "undefined", pattern: /\bundefined\b/ },
+  { shown: "NaN", pattern: /\bNaN\b/ },
+  { shown: "[object Object]", pattern: /\[object Object\]/ },
+];
+
+const leaksIn = (text: string) => LEAKS.filter(({ pattern }) => pattern.test(text)).map(({ shown }) => shown);
+
+export function leakedTextProblems(pages: Map<string, string>): string[] {
+  return [...pages].flatMap(([path, html]) => leaksIn(plainText(html)).map((shown) => `${path}: the page text shows "${shown}"`));
+}
+
+function stringLeaks(value: unknown, at: string): string[] {
+  if (typeof value === "string") return leaksIn(value).map((shown) => `${at} shows "${shown}"`);
+  if (Array.isArray(value)) return value.flatMap((item, i) => stringLeaks(item, `${at}[${i}]`));
+  if (typeof value !== "object" || value === null) return [];
+  return Object.entries(value).flatMap(([key, item]) => stringLeaks(item, at === "" ? key : `${at}.${key}`));
+}
+
+export function toolDataTextProblems(data: Record<string, string>): string[] {
+  return Object.entries(data).flatMap(([path, text]) => {
+    try {
+      return stringLeaks(JSON.parse(text), "").map((p) => `${path}: ${p}`);
+    } catch {
+      return [`${path}: is not valid JSON`];
+    }
+  });
+}
+
+export function metaDescription(html: string): string | null {
+  const raw = html.match(/<meta\s+name="description"\s+content="([^"]*)"/)?.[1];
+  return raw === undefined ? null : plainText(raw);
+}
+
+const COMPARISON_CLAUSE = /, (the (highest|lowest|usual)|above|below)\b[^,]*$/i;
+
+export function descriptionProblems(pages: Map<string, string>): string[] {
+  const problems: string[] = [];
+  for (const [path, html] of pages) {
+    const description = metaDescription(html);
+    if (description === null) continue;
+    const body = description.replace(/[….\s]+$/, "");
+    const last = body.split(" ").at(-1)!.replace(/[,;:]+$/, "").toLowerCase();
+    if ((body.match(/\(/g) ?? []).length > (body.match(/\)/g) ?? []).length) problems.push(`${path}: the description has an unclosed "("`);
+    if (/[\d$%]$/.test(body) && description.endsWith("…")) problems.push(`${path}: the description is cut off after a number`);
+    if (DANGLING.has(last) && description.endsWith("…")) problems.push(`${path}: the description ends on "${last}"`);
+    if (COMPARISON_CLAUSE.test(body) && description.endsWith("…")) problems.push(`${path}: the description ends inside a comparison clause`);
   }
   return problems;
 }

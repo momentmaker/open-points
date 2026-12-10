@@ -5,9 +5,10 @@ import Readout from "../../../components/Readout.astro";
 import Sparkline from "../../../components/Sparkline.astro";
 import { siteData } from "../../../lib/data";
 import { date, money, plural, points } from "../../../lib/format";
-import { channelText, fxText, offerAmount, offerUnit, seriesPoints, seriesShort, seriesWhen, standingBadge, statusText } from "../../../lib/labels";
+import { channelText, fxText, offerReading, seriesPoints, seriesShort, seriesWhen, standingBadge, statusText } from "../../../lib/labels";
 import { cardDescription, cardJsonLd, cardTitle, spendText } from "../../../lib/seo";
 import { readVerified } from "../../../lib/status";
+import { cardFaq, cardTransferParts, faqJsonLd, feeHistoryLead, offerHistoryLead } from "../../../model/faq";
 import { cardView, displayName, type CardOffer, type CardView } from "../../../model/card";
 import { categoryNames } from "../../../model/names";
 import { inEffectBy, type SeriesPoint } from "../../../model/standing";
@@ -41,20 +42,7 @@ const tiered = offer !== null && offer.tiers.length > 1;
 const ends = offer?.ends ?? null;
 const historical = offer === null || offer.points === null;
 
-function offerValue(): string {
-  if (status) return "None";
-  if (v.offerEnded) return `Ended ${date(v.offerEnded)}`;
-  if (!offer) return "None recorded";
-  return offerAmount({ points: offer.points, upTo: offer.upTo || tiered, extras: offer.extras });
-}
-
-function offerSub(): string | undefined {
-  if (status) return "Not open to new applicants";
-  if (v.offerEnded) return "Not rechecked since";
-  if (!offer) return "No public offer recorded";
-  if (offer.points === null) return undefined;
-  return offerUnit(offer);
-}
+const reading = offerReading(v);
 
 function spendValue(o: CardOffer): string {
   if (tiered) return plural(o.tiers.length, "tier");
@@ -77,7 +65,15 @@ const feeLabel = feeFirst && feeLast
 
 const offerWhen = (o: SeriesPoint, i: number) => seriesWhen(o, !historical && i === v.offerSeries.length - 1);
 const feeWhen = (f: SeriesPoint, i: number) => seriesWhen(f, i === v.feeSeries.length - 1);
-const inSentence = (text: string) => text.charAt(0).toLowerCase() + text.slice(1);
+
+const faqs = cardFaq(v, categories);
+const faq = (id: string) => faqs.find((f) => f.id === id);
+const offerFaq = faq("offer")!;
+const offerChangeFaq = faq("offer-history");
+const feeFaq = faq("fee-history");
+const earnFaq = faq("earn");
+const transferParts = cardTransferParts(v);
+const feeLead = feeHistoryLead(v);
 
 const fresh = v.verified ? { date: v.verified, text: "Last read from the issuer's page on" } : null;
 ---
@@ -93,7 +89,7 @@ const fresh = v.verified ? { date: v.verified, text: "Last read from the issuer'
   kicker={v.issuerName}
   kickerHref={entityPath(v.issuerId)}
   answer={v.summary}
-  jsonLd={[cardJsonLd(v, url)]}
+  jsonLd={[cardJsonLd(v, url), faqJsonLd(faqs)].filter((ld) => ld !== null)}
   readoutsLabel="Current terms for new applicants"
   noChanges="We haven't recorded a change to this card since we started tracking it."
   fresh={fresh}
@@ -103,7 +99,7 @@ const fresh = v.verified ? { date: v.verified, text: "Last read from the issuer'
 
   <Fragment slot="readouts">
     <Readout label="Annual fee" value={money(v.fee.cents)} sub={feeSub} />
-    <Readout label="Welcome offer" value={offerValue()} sub={offerSub()}>
+    <Readout label="Welcome offer" value={reading.value} sub={reading.sub}>
       {(badge || ends) && (
         <p class="chips">
           {badge && <Badge tone={badge.tone}>{badge.text}</Badge>}
@@ -128,21 +124,18 @@ const fresh = v.verified ? { date: v.verified, text: "Last read from the issuer'
     <Readout label="Foreign transaction fee" value={fxText(v.fxBps)} />
   </Fragment>
 
+  <section aria-labelledby="offer">
+    <h2 id="offer">{offerFaq.question}</h2>
+    <p>{offerFaq.answer}</p>
+  </section>
+
+  {v.offerSeries.length > 0 && (
   <section aria-labelledby="offer-history">
     <h2 id="offer-history">How has the welcome offer changed?</h2>
-    {v.offerSeries.length === 0 && <p>We haven't recorded a public welcome offer for this card.</p>}
-    {v.offerSeries.length === 1 && offerFirst && (historical ? (
-      <p>We recorded one public welcome offer for this card: {seriesPoints(offerFirst)}, {inSentence(seriesWhen(offerFirst, false).text)}. It isn't current.</p>
-    ) : (
-      <p>We've recorded one public welcome offer: {seriesPoints(offerFirst)}, {inSentence(seriesWhen(offerFirst, true).text)}.</p>
-    ))}
+    {offerChangeFaq && <p>{offerChangeFaq.answer}</p>}
+    <p>{offerHistoryLead(v)}</p>
     {v.offerSeries.length > 1 && offerFirst && (
       <>
-        {historical ? (
-          <p>We recorded {v.offerSeries.length} public welcome offers for this card, the first {inSentence(seriesWhen(offerFirst, false).text)}. None of them is current.</p>
-        ) : (
-          <p>We've recorded {v.offerSeries.length} public welcome offers since {date(inEffectBy(offerFirst))}; the last is today's.</p>
-        )}
         <div class="panel history">
           <Sparkline values={v.offerSeries.map((o) => o.points)} width={320} height={56} label={offerLabel} />
           <ol class="series">
@@ -155,11 +148,13 @@ const fresh = v.verified ? { date: v.verified, text: "Last read from the issuer'
       </>
     )}
   </section>
+  )}
 
-  {v.feeSeries.length >= 2 && feeFirst && (
+  {feeFaq && (
     <section aria-labelledby="fee-history">
-      <h2 id="fee-history">How has the annual fee changed?</h2>
-      <p>We've recorded {v.feeSeries.length} annual fees for new applicants since {date(inEffectBy(feeFirst))}.</p>
+      <h2 id="fee-history">{feeFaq.question}</h2>
+      <p>{feeFaq.answer}</p>
+      <p>{feeLead}</p>
       <div class="panel history">
         <Sparkline values={v.feeSeries.map((f) => f.cents)} width={320} height={56} label={feeLabel} />
         <ol class="series">
@@ -174,6 +169,7 @@ const fresh = v.verified ? { date: v.verified, text: "Last read from the issuer'
 
   <section aria-labelledby="earn">
     <h2 id="earn">What does it earn?</h2>
+    {earnFaq && <p>{earnFaq.answer}</p>}
     {v.earn.length === 0 ? (
       <p>Not recorded.</p>
     ) : (
@@ -206,10 +202,10 @@ const fresh = v.verified ? { date: v.verified, text: "Last read from the issuer'
   <section aria-labelledby="transfers">
     <h2 id="transfers">Where can the points go?</h2>
     {v.transfers.length === 0 ? (
-      <p>Its points are <a href={entityPath(v.programId)}>{v.programName}</a>. We haven't recorded any transfer partners for this card.</p>
+      <p>{transferParts.before}<a href={entityPath(v.programId)}>{transferParts.programName}</a>{transferParts.after}</p>
     ) : (
       <>
-        <p>Its points are <a href={entityPath(v.programId)}>{v.programName}</a>, which transfer to {plural(v.transfers.length, "program")} from this card.</p>
+        <p>{transferParts.before}<a href={entityPath(v.programId)}>{transferParts.programName}</a>{transferParts.after}</p>
         <div class="panel table-wrap">
           <table>
             <thead>

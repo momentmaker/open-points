@@ -4,9 +4,11 @@ import { join } from "node:path";
 import { loadDataset } from "../../../src/dataset.js";
 import { REPO_ROOT } from "../lib/data.js";
 import { BASIC, card, cardState, CLOSED, entity, event, fee, PREMIER } from "./fixtures.js";
+import { entityBasics } from "./entity.js";
 import { entityFeed } from "./feed.js";
-import { issuerView as maybeIssuerView, issuersIndex, type IssuerView } from "./issuer.js";
+import { issuerBasics, issuerView as maybeIssuerView, issuersIndex, type IssuerView } from "./issuer.js";
 import { AIR, BANK, program, programDataset } from "./program-fixtures.js";
+import { entityPages } from "./pages.js";
 import { SITE_URL } from "./paths.js";
 
 const TODAY = "2026-12-09";
@@ -95,4 +97,28 @@ test("an issuer page lists the same changes to its cards as its feed, newest fir
   assert.equal(v.changes.length, 2);
   assert.deepEqual(v.changes.map((i) => [i.text, new URL(i.path, SITE_URL).href, i.end]), feed.items.map((i) => [i.title, i.url, i.date]));
   assert.deepEqual(ids(v.changes.map((i) => ({ id: i.entityId }))), [BASIC, PREMIER]);
+});
+
+test("an issuer's last change is the newest of its own timeline and its cards' changes", () => {
+  const feeChange = (key: string, effective: Parameters<typeof event>[1], from: number, to: number) => event(key, effective, [{ op: "set", path: "/annual_fee", from: fee(from), to: fee(to) }]);
+  const ds = programDataset([card(PREMIER, cardState(), [feeChange("2026-10-annual-fee", "2026-10-01", 69500, 79500)])]);
+  const v = issuerView(ds, ISSUER, TODAY);
+  assert.equal(v.changes[0].end, "2026-10-01");
+  assert.equal(v.basics.lastChanged, "2026-10-01");
+  assert.equal(issuerBasics(ds, ISSUER, TODAY)?.lastChanged, "2026-10-01");
+});
+
+test("an issuer with no card changes keeps its own last change", () => {
+  const ds = programDataset([card(PREMIER, cardState())]);
+  const v = issuerView(ds, ISSUER, TODAY);
+  assert.equal(v.changes.length, 0);
+  assert.equal(v.basics.lastChanged, entityBasics(ds, ISSUER, TODAY)?.lastChanged);
+});
+
+test("the sitemap's issuer lastmod is the issuer page's lastChanged", () => {
+  const feeChange = event("2026-10-annual-fee", "2026-10-01", [{ op: "set", path: "/annual_fee", from: fee(69500), to: fee(79500) }]);
+  const ds = programDataset([card(PREMIER, cardState(), [feeChange])]);
+  const page = entityPages(ds, TODAY).find((p) => p.id === ISSUER);
+  assert.equal(page?.lastChanged, issuerView(ds, ISSUER, TODAY).basics.lastChanged);
+  assert.equal(page?.lastChanged, "2026-10-01");
 });

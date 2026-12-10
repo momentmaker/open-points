@@ -7,14 +7,19 @@ import { cardView } from "../src/model/card.js";
 import { carrierView } from "../src/model/carrier.js";
 import { awardChartView, hotelChartView } from "../src/model/chart.js";
 import { issuerView } from "../src/model/issuer.js";
+import { OG_MANIFEST, ogPath, readOgManifest } from "../src/lib/og-card.js";
 import { INDEX_PAGES, PAGES_LIVE, pagePath } from "../src/model/paths.js";
 import { programView } from "../src/model/program.js";
+import { cardFaq, faqJsonLd, programFaq } from "../src/model/faq.js";
+import { categoryNames } from "../src/model/names.js";
 import { liveTools } from "../src/lib/tools.js";
 import { readVerified } from "../src/lib/status.js";
-import { jsBudgetProblems, liveToolProblems, builtToolDate, toolDateProblems, brokenLinks, feedProblems, notFoundProblems, isNoindex, pagefindMetaProblems, expectedEntityPaths, missingEntityPages, pageProblems, searchProblems, sitemapProblems, strayFeeds } from "./check-lib.js";
+import sharp from "sharp";
+import { descriptionProblems, leakedTextProblems, toolDataTextProblems, faqProblems, jsBudgetProblems, ogImagePath, ogImageProblems, liveToolProblems, builtToolDate, toolDateProblems, brokenLinks, feedProblems, notFoundProblems, isNoindex, pagefindMetaProblems, expectedEntityPaths, llmsProblems, missingEntityPages, pageProblems, searchProblems, sitemapProblems, strayFeeds } from "./check-lib.js";
 
 const DIST = fileURLToPath(new URL("../dist/", import.meta.url));
 const JS_BUDGET_BYTES = 40 * 1024;
+const LLMS_FULL_MAX_BYTES = 2 * 1024 * 1024;
 const NOT_FOUND = "/404.html";
 const ALIASES = "/search/aliases.json";
 
@@ -59,7 +64,16 @@ problems.push(...expected.problems);
 if (entityPaths.length === 0) problems.push("no entity pages are expected; the check would pass on nothing");
 
 for (const [path, html] of pages) {
-  for (const p of [...pageProblems(html, path, { noindex: !indexable.has(path), entity: entityPathSet.has(path), breadcrumb: indexable.has(path) && path !== "/" }), ...pagefindMetaProblems(html)]) problems.push(`${path}: ${p}`);
+  for (const p of [...pageProblems(html, path, { noindex: !indexable.has(path), entity: entityPathSet.has(path), breadcrumb: indexable.has(path) && path !== "/" }), ...pagefindMetaProblems(html), ...faqProblems(html)]) problems.push(`${path}: ${p}`);
+}
+const categories = categoryNames(dataset);
+for (const entity of dataset.entities.values()) {
+  if (entity.kind !== "card" && entity.kind !== "program") continue;
+  const view = entity.kind === "card" ? cardView(dataset, entity.id, today, verified) : programView(dataset, entity.id, today);
+  if (!view) continue;
+  const faqs = "issuerId" in view ? cardFaq(view, categories) : programFaq(view);
+  const path = pagePath(entity.id);
+  if (path !== null && faqJsonLd(faqs) !== null && !pages.get(path)?.includes('"@type":"FAQPage"')) problems.push(`${path}: has FAQ answers in the model but no FAQPage JSON-LD`);
 }
 problems.push(...brokenLinks(pages, files).map((p) => `broken link ${p}`));
 problems.push(...notFoundProblems(pages.get(NOT_FOUND) ?? null, INDEX_PAGES.map((p) => p.href)));
@@ -78,6 +92,18 @@ problems.push(...jsBudgetProblems(DIST, JS_BUDGET_BYTES));
 const toolData = Object.fromEntries([...files].filter((path) => path.startsWith("/tools/data/") && path.endsWith(".json")).map((path) => [path, readFileSync(join(DIST, path), "utf8")]));
 if (Object.keys(toolData).length === 0) problems.push("no tool data files were built");
 problems.push(...toolDateProblems(pages, toolData, process.env.OP_TODAY ?? builtToolDate(toolData, today)));
+problems.push(...descriptionProblems(pages), ...leakedTextProblems(pages), ...toolDataTextProblems(toolData));
+const ogSizes = new Map<string, { width: number; height: number } | null>();
+for (const html of pages.values()) {
+  const image = ogImagePath(html);
+  if (image === null || ogSizes.has(image)) continue;
+  const meta = files.has(image) ? await sharp(join(DIST, image)).metadata().catch(() => null) : null;
+  ogSizes.set(image, meta?.format === "png" && meta.width && meta.height ? { width: meta.width, height: meta.height } : null);
+}
+const ownImagePaths = new Set(entityPaths.filter((path) => ogPath(path) !== "/og/site.png"));
+problems.push(...ogImageProblems(pages, ogSizes, ownImagePaths, readOgManifest(join(DIST, "og", OG_MANIFEST))));
+const builtText = (path: string) => (files.has(path) ? readFileSync(join(DIST, path), "utf8") : null);
+problems.push(...llmsProblems(builtText("/llms.txt"), builtText("/llms-full.txt"), entityPaths, LLMS_FULL_MAX_BYTES));
 problems.push(...searchProblems(files.has(ALIASES) ? readFileSync(join(DIST, ALIASES), "utf8") : null, files, indexable));
 
 if (problems.length > 0) {

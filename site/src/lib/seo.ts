@@ -8,6 +8,7 @@ import { displayName } from "../model/names.js";
 import type { ProgramView } from "../model/program.js";
 import { withArticle } from "../model/summary.js";
 import type { CardOffer, CardView } from "../model/view.js";
+import { distributionJsonLd } from "./distribution.js";
 import { dateWindow, listText, money, plural, points } from "./format.js";
 import { memberCount, VARIES } from "./labels.js";
 
@@ -36,12 +37,45 @@ function offerTitle(v: CardView): string | null {
   return `${upTo}${points(v.offer.points)}-point offer`;
 }
 
-function clipped(text: string): string {
+export const DANGLING = new Set(["and", "or", "after", "with", "for", "of", "to", "in", "by", "a", "an", "the", "as", "at", "on", "from", "than", "plus", "its", "up", "we've", "above", "below", "usual"]);
+
+const QUALIFIER_CLAUSE = /, (the (highest|lowest|usual)|above|below)\b[^,]*$/i;
+const ABBREVIATION_END = /(?<!\b[A-Z])(?<!\b(?:Inc|No|Co|e\.g|i\.e))[.!?](?=\s)/g;
+
+function endsSentence(text: string): boolean {
+  const ends = [...`${text} `.matchAll(ABBREVIATION_END)];
+  return ends.at(-1)?.index === text.length - 1;
+}
+
+function dropTrailingFragment(text: string): string {
+  let kept = text;
+  for (;;) {
+    if (endsSentence(kept)) return kept;
+    const open = kept.lastIndexOf("(");
+    const unclosed = open >= 0 && open > kept.lastIndexOf(")");
+    const next = unclosed
+      ? kept.slice(0, open)
+      : kept.replace(QUALIFIER_CLAUSE, "").replace(/\s+\S*$/, (tail) => {
+        const last = tail.trim().replace(/[,;:.]+$/, "");
+        return /\d$|%$/.test(last) || DANGLING.has(last.toLowerCase()) ? "" : tail;
+      });
+    if (endsSentence(next.trimEnd())) return next.trimEnd();
+    const trimmed = next.replace(/[\s,;:.]+$/, "");
+    if (trimmed === kept || trimmed === "" || !/\s/.test(trimmed)) return trimmed === "" ? kept : trimmed;
+    kept = trimmed;
+  }
+}
+
+export function clipped(text: string, atSentence = true): string {
   if (text.length <= TEXT_MAX) return text;
-  const room = text.slice(0, TEXT_MAX);
-  const space = room.lastIndexOf(" ");
-  const cut = space > 0 ? room.slice(0, space).replace(/[,;:.]+$/, "") : room.slice(0, TEXT_MAX - 1);
-  return `${cut}…`;
+  const room = text.slice(0, TEXT_MAX + 1);
+  const sentenceEnd = Math.max(...[...room.matchAll(ABBREVIATION_END)].map((m) => m.index), -1);
+  if (atSentence && sentenceEnd > 0) return room.slice(0, sentenceEnd + 1);
+  const fitting = text.slice(0, TEXT_MAX);
+  const space = fitting.lastIndexOf(" ");
+  if (space <= 0) return `${fitting.slice(0, TEXT_MAX - 1)}…`;
+  const cut = dropTrailingFragment(fitting.slice(0, space));
+  return endsSentence(cut) ? cut : `${cut}…`;
 }
 
 function nonEmpty(text: string, what: string): string {
@@ -79,7 +113,18 @@ export function cardTitle(v: CardView): string {
 }
 
 export function cardDescription(v: CardView): string {
-  return entityDescription(v.summary);
+  const description = entityDescription(v.summary);
+  const fee = feeText(v.fee.cents);
+  if (fee === null || description.includes(fee) || !v.summary.includes(fee)) return description;
+  const byWord = clipped(v.summary, false);
+  if (byWord.includes(fee)) return byWord;
+  const title = cardTitle(v);
+  return title.includes(fee) ? title : description;
+}
+
+function feeText(cents: number | null): string | null {
+  if (cents === null) return null;
+  return cents === 0 ? "no annual fee" : money(cents);
 }
 
 export function spendText(spendCents: number | null, months: number | null): string | null {
@@ -221,6 +266,6 @@ export function datasetJsonLd(dateModified: string, cards: number): object {
     creator: { "@type": "Organization", name: "iexj", url: "https://iexj.com" },
     isAccessibleForFree: true,
     dateModified,
-    distribution: [{ "@type": "DataDownload", encodingFormat: "application/zip", contentUrl: "https://github.com/momentmaker/open-points/archive/refs/heads/main.zip" }],
+    distribution: distributionJsonLd(),
   };
 }

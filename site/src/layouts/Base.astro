@@ -5,6 +5,9 @@ import CommandPalette from "../components/CommandPalette.astro";
 import Footer from "../components/Footer.astro";
 import Header from "../components/Header.astro";
 import JsonLd from "../components/JsonLd.astro";
+import { join } from "node:path";
+import { REPO_ROOT } from "../lib/data";
+import { OG_HEIGHT, OG_MANIFEST, OG_WIDTH, ogAlt, ogImageUrl, ogPath, readOgManifest } from "../lib/og-card";
 import { resultKind } from "../lib/palette";
 import type { FeedLinks } from "../model/feed";
 import { kindOfPagePath } from "../model/paths";
@@ -23,6 +26,8 @@ const { title, description, path, jsonLd = [], noindex = false, feed, searchTitl
 const searchKind = resultKind(kindOfPagePath(path));
 const fullTitle = path === "/" ? title : `${title} · open-points`;
 const url = new URL(path, Astro.site).href;
+const imagePath = import.meta.env.DEV ? ogPath(path) : ogImageUrl(path, readOgManifest(join(REPO_ROOT, "site", "public", "og", OG_MANIFEST)));
+const image = new URL(imagePath, Astro.site).href;
 ---
 
 <!doctype html>
@@ -38,7 +43,12 @@ const url = new URL(path, Astro.site).href;
     <meta property="og:url" content={url} />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="open-points" />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:width" content={String(OG_WIDTH)} />
+    <meta property="og:image:height" content={String(OG_HEIGHT)} />
+    <meta property="og:image:alt" content={ogAlt(path, fullTitle)} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content={image} />
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />

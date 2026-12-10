@@ -12,7 +12,9 @@ Run these from the repo root.
 - `npm run site:dev` starts the site locally.
 - `npm run site:build` builds it into `site/dist/` (it makes the favicons first).
 - `npm run site:check` runs the Astro type check and the checks on the built pages. Build first.
+- `npm run site:test` runs the unit tests that need the site's dependencies (`site/scripts/*.site-test.ts`: preview images and fonts). The root `npm test` skips them so it runs with root dependencies only.
 - `npm run site:smoke` runs the browser smoke tests against the built site. Build first. See "Tools" below.
+- `npm run site:lighthouse` runs Lighthouse against the built site and fails below the budgets. Build first. Add `-- --strict` for the performance 95 check. See "Lighthouse" below.
 
 ## Pages
 
@@ -30,12 +32,46 @@ Each page is built from a view model in `site/src/model/`: a pure function of th
 | Transfer matrix | `/transfers/` | `matrix.ts` |
 | Changes | `/changes/`, `/changes/<yyyy-mm>/` | `changes.ts` |
 | Coming up | `/coming-up/` | `changes.ts` |
+| Data | `/data/` | `lib/distribution.ts` |
+| Schema reference | `/data/schema/<kind>/` | `schema-ref.ts` |
 | Search | `/search/` | Pagefind, below |
 | About, not found | `/about/`, `/404.html` | none |
 
 Every entity and index page has its own title and description written from its data, a canonical link, one `h1`, `WebPage` and `BreadcrumbList` JSON-LD (cards add `CreditCard`, programs `ProgramMembership`, airlines `Airline`; the home page has `Dataset`), an answer-first summary, and a raw-JSON link. `sitemap.xml` lists every indexable page with its `lastmod`, the date of its newest change. `/search/` and `/404.html` are `noindex`.
 
+Card and program pages also carry `FAQPage` JSON-LD. Each question is an `h2` on the page and each answer is the sentence printed under it, rendered from the same object (`site/src/model/faq.ts`), so the structured data can't say more than the page. Answers name the items the page lists below them, and use the page's own wording for unknowns ("We haven't recorded ..."). A question is left out when the page has no honest one-sentence answer: "Which application rules apply?" (a list of rule summaries), booking partners and ended transfers (lists), the fee and offer changes with fewer than two recorded values, and the earn question when every rate shares a category with another row.
+
 A value the dataset doesn't record shows as "Not recorded", never a guess or a zero. That includes a transfer's card rule: an unrecorded one reads "Not recorded" and the transfer stays off every card's page. A recorded card list names only the cards we track, so the pages word it "of the cards we track". A change whose date is only known as a window reads as a window ("In effect by …", "(date uncertain)"); past windows wider than a month stay off the change lists, and upcoming ones read "By {end}".
+
+## Data section
+
+`/data/` lists where the dataset can be had, the schema reference, the licenses (ODbL for the data, MIT for the code), how to contribute and the credit line. Its channels live in one registry, `site/src/lib/distribution.ts`: the repository and its `data/` and `schema/v0/` folders, `llms.txt` and `llms-full.txt`. Releases, npm and the CDN are in the registry with `live: false` and appear on the page, and in the Dataset JSON-LD `distribution`, once they ship. Set `live: true` and, for a download, its `download` format when they do.
+
+`/data/schema/<kind>/` is built from `schema/v0/` at build time by `site/src/model/schema-ref.ts`: one page for each entity kind's `*.state.schema.json`, one for each standalone file (`transfer-bonus`, `airports`, `categories`), `timeline` (the envelope, events and changes) and `common` (the shared definitions). The per-kind wrapper files (`card.schema.json` and the like) only point at the timeline, so they have no page of their own. A page has one table per object level (field, type, required) with an anchor per field, and links to the raw file. The schemas carry no prose descriptions, so the tables have no description column; the shared definitions show their patterns. `oneOf`/`anyOf` object variants and `if`/`then`/`else` rules (an `if` that tests one field for one value) are read as variants: a field's type under each condition is listed below its type ("When pricing is chart: non-empty list of table"), the fields of a shape that only a `then` names are documented (a rule's `params`), and a field required only in some variants says when. A new schema file gets a page without a code change; a `$ref` the reference can't resolve, or an `if` it can't describe, fails the build.
+
+## Preview images
+
+Every card, program and chart page has its own 1200×630 preview image at `/og/<page path>.png`; every other page uses `/og/site.png`. `site/scripts/og.ts` draws them (satori to SVG, sharp to PNG) before each build, from the card model in `site/src/lib/og-card.ts`, which reads the same view models as the pages, so an "up to" offer, an ended offer and "no current public offer" say what the page says; an offer reading that isn't current is labeled ("Welcome offer: None"). A title that doesn't fit in two lines at 64 px is redrawn at 52, then 44 px; a draw that still overflows the frame is a warning in the build log.
+
+Every character of every image's text must have a glyph in the font that draws it (Space Grotesk for titles, JetBrains Mono for the rest, both Latin subsets), read from the fonts' `cmap` tables by `site/scripts/woff.ts`. A few marks the subsets lack have a stand-in: ℠ draws as a raised "SM", like the fonts' own ™ and ®. Any other missing character stops the og step, and so the build, with the page and the character; add a stand-in to `RAISED` in `og.ts` or a font that has it.
+
+Image URLs carry a version: `og.ts` writes `site/public/og/manifest.json` (git-ignored, like the images), mapping each image to the first 8 hex characters of its hash, and `Base.astro` appends it as `?v=<version>` to `og:image` and `twitter:image`. A changed image gets a new URL, so social platforms, which cache previews by URL, fetch it again.
+
+The cache is `site/.cache/og/` (git-ignored), one PNG per card, named by a SHA-256 of the card's content and `RENDERER_VERSION` (satori's and sharp's versions plus a hash of `og.ts`, `og-card.ts`, `woff.ts` and the fonts, so changing how images are drawn redraws them all). A data change that alters a card's content gives it a new name and redraws only that image; every other image is reused, and cache files no page uses any more are deleted. A cached file that is missing, cut off, or not a 1200×630 PNG is redrawn, never an error. CI restores the folder with `actions/cache`, keyed on `og.ts`, `woff.ts` and `og-card.ts`, so changing the drawing code starts a fresh cache.
+
+To force a redraw of everything, delete the folder (`rm -rf site/.cache/og`) and build; in CI, change the cache key or clear the cache in the repository's Actions settings. To redraw one image, delete its file in the cache (named by hash, so clearing the folder is usually simpler). `site:check` fails when a page's `og:image` or `twitter:image` isn't an image of the build at 1200×630 or doesn't carry that image's current version from the manifest, the two differ, `twitter:card` isn't `summary_large_image`, a card, program or chart page uses the site image, or two pages share one.
+
+## FAQ
+
+Card and program pages are the only pages with FAQ JSON-LD, because their `h2`s are questions. The questions and answers come from `site/src/model/faq.ts`, which the page and the JSON-LD both read. `llms-full.txt` doesn't read it; it uses the pages' summaries and `offerReading`. The rules:
+
+- Each answer is the first answer shown under its question (plain text, no HTML), so the structured data never says more than the page.
+- A question is only asked when the page can answer it from recorded data: no fee history question for a card whose fee never changed, no "where can the points go" claim of transfers that aren't recorded.
+- A card-gated transfer source is qualified in the answer, not listed as open to everyone, and a source whose card rule isn't recorded says so.
+- An answer that returns to the first offer or fee says so in words.
+- The offer change answer adds the offers in between only when they went beyond the first and last: one amount is named ("Between them, it was …"), several are given as a range of those in-between offers only. A series with an "up to" offer gets neither.
+
+`site:check` fails when a FAQ question isn't an `h2`, an answer isn't in the page's text under its own question, or a page with answers in the model has no `FAQPage`.
 
 ## Feeds
 
@@ -43,6 +79,13 @@ A value the dataset doesn't record shows as "Not recorded", never a guess or a z
 - `<page>/feed.xml` and `<page>/feed.json` beside every card, program, airline, alliance, issuer and chart page: that entity's changes, plus related ones (a program's transfers, an airline's alliance moves, an issuer's cards).
 
 Each item's id is a `tag:` URI built from the entity id, the change's dates, its kind and its audience (the same key that groups events into one item), so it stays put across builds and when a backfill adds another event to the same item. Its date is the change's date, or the end of its window. Pages link their Atom feed in the head, and both feeds in the "What changed" section. The feed models are in `site/src/model/feed.ts`.
+
+## llms.txt and llms-full.txt
+
+- `/llms.txt` follows the llms.txt convention: an `# open-points` title, a one-paragraph summary, a `## Sections` list of links (cards, programs, airlines, alliances, issuers, charts, transfers, changes, tools, data) and an `## Optional` list that includes `/llms-full.txt`.
+- `/llms-full.txt` has one block per entity page, sorted by path: the name, the absolute URL, the page's own answer-first summary, a "Welcome offer" line on card pages (the page's offer reading: "Up to …", "None recorded", "Ended …"), and an "As of" line with the page's last change and its raw data link. It reuses the view models' summaries, so it can't disagree with the pages, and holds no history.
+- Both are built from `site/src/model/llms.ts`, as of the build's `today`. `robots.txt` points to `/llms.txt` in a comment line.
+- `site:check` fails when `/llms.txt` isn't the index, `/llms-full.txt` lacks a block for an entity page or lists one twice, either file contains `undefined`, `NaN`, `[object Object]` or `null`, or `/llms-full.txt` is over 2 MB.
 
 ## Search
 
@@ -54,11 +97,16 @@ The ⌘K (or Ctrl+K, or `/`) palette and `/search/` share one search UI. Before 
 
 `npm run site:check` runs `astro check`, then `site/scripts/check.ts` over the built site. It fails the build when:
 
+- a FAQPage answer isn't in the text under its question's `h2`, or a question isn't an `h2`, or a card or program page that has FAQ answers has no `FAQPage`;
 - a page has no title, description, canonical (unless `noindex`), exactly one `h1`, or JSON-LD that parses; an entity page lacks `WebPage` JSON-LD, or any indexable page but the home page lacks `BreadcrumbList`;
 - an entity that should have a page has none (the expected list comes from the view models, not the page generator);
 - an internal link is broken;
 - `sitemap.xml` misses a page, lists one twice or one that doesn't exist, or has a `lastmod` that is missing, not a date, or after the build date; `robots.txt` is missing;
 - a feed isn't valid Atom or JSON Feed 1.1, a page's feed pair is incomplete, or a feed has no page;
+- `llms.txt` or `llms-full.txt` is missing, incomplete or over its size limit (see above);
+- a page's meta description has an unclosed "(", ends on a dangling word ("and", "the", "up"…, the `DANGLING` list in `site/src/lib/seo.ts`), is cut after a number, or is cut inside a ", above/below the usual…" comparison clause (every built page, not just cards);
+- a preview image problem (see Preview images);
+- a page's visible text or a tool data file shows `undefined`, `NaN` or `[object Object]`;
 - the Pagefind index or the alias index is missing, or an alias points to a page that doesn't exist.
 
 ## Tools
@@ -102,6 +150,7 @@ Static JSON the tools fetch, built from the dataset: `/tools/data/award.json`, `
 - the theme switch toggles `data-theme`;
 - no sideways page scroll at 380 px wide, in light and dark, on the home page, the tools index and each tool loaded with a real query;
 - one keyboard-only run per tool: fill the form and submit without the mouse.
+- accessibility: `site/tests/a11y.spec.ts` runs axe (`@axe-core/playwright`, pinned, with its `axe-core`) with the WCAG 2.0, 2.1 and 2.2 A and AA tags on one page of each kind, each tool with a real query, the eligibility tool with a card added and the open palette, in light and dark. Any violation fails, and the message names the rule, the selector and the page. The run uses reduced motion so axe reads the final colors, not a mid-fade frame. No rule is disabled.
 
 To run them:
 
@@ -110,6 +159,15 @@ To run them:
 3. `npm run site:smoke`.
 
 CI runs them after `site:check` and before deploy.
+
+### Lighthouse
+
+`site/scripts/lighthouse.ts` serves `site/dist/` with `serve-dist.ts` on a free port, then runs Lighthouse (`lighthouse`, pinned) three times on each of three pages with the mobile preset, its default throttling and Playwright's Chromium: the home page, `/cards/chase/sapphire-reserve/` and `/tools/award-price/?from=JFK&to=HND&cabin=business&carrier=JL`. It takes the median per category, prints a table and exits 1 when a median is under its budget (`site/scripts/lighthouse-lib.ts`).
+
+- Accessibility, best practices and SEO must each be at least 95.
+- Performance must be at least 90 in CI, where scores vary between runs. `npm run site:lighthouse -- --strict` requires 95; the review task runs it locally and records the result.
+
+CI runs it after the smoke tests and before deploy, so a failing score leaves the previous deploy live. A run takes about a minute.
 
 ## Build settings
 
