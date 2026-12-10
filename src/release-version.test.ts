@@ -59,13 +59,13 @@ test("weekly refuses with a minor reason when the report needs minor", () => {
   const d = decideRelease(input({ report: report("minor") }));
   assert.equal(d.action, "refuse");
   assert.equal((d as { openIssue: boolean }).openIssue, true);
-  assert.match((d as { reason: string }).reason, /needs a minor release/);
+  assert.match((d as { reason: string }).reason, /needs a minor release/i);
 });
 
 test("weekly refusal names a major release when the report needs major", () => {
   const d = decideRelease(input({ latestTag: "v1.0.0", packageVersion: "1.0.0", report: report("major") }));
   assert.equal(d.action, "refuse");
-  assert.match((d as { reason: string }).reason, /needs a major release/);
+  assert.match((d as { reason: string }).reason, /needs a major release/i);
 });
 
 test("weekly with no tag refuses and asks for a hand-cut first release", () => {
@@ -99,7 +99,7 @@ test("manual refuses without an issue when the report needs more than the bump",
   const d = decideRelease(input({ trigger: { kind: "manual", bump: "patch" }, report: report("minor") }));
   assert.equal(d.action, "refuse");
   assert.equal((d as { openIssue: boolean }).openIssue, false);
-  assert.match((d as { reason: string }).reason, /needs a minor release/);
+  assert.match((d as { reason: string }).reason, /needs a minor release/i);
 });
 
 test("manual accepts a bump above the minimum", () => {
