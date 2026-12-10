@@ -44,7 +44,8 @@
                 "spend": {
                   "amount": 700000,
                   "currency": "USD"
-                }
+                },
+                "up_to": true
               }
             ],
             "via": null
@@ -88,7 +89,8 @@
                 "spend": {
                   "amount": 700000,
                   "currency": "USD"
-                }
+                },
+                "up_to": true
               }
             ],
             "via": null
