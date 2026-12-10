@@ -1,11 +1,11 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { compareRows, parseCards, type CompareCard } from "./compare-tool.js";
+import { compareRows, parseCards, rawKeys, type CompareCard } from "./compare-tool.js";
 
 function make(key: string, overrides: Partial<CompareCard> = {}): CompareCard {
   return {
     id: `us/cards/${key}`, key, name: key, path: `/cards/${key}/`, issuer: "Bank", status: "active",
-    feeText: "$95", offerText: "60,000 points after $4,000 in 3 months", offerEnds: null, standingText: null,
+    feeText: "$95", feeKnown: true, offerKnown: true, fxKnown: true, offerText: "60,000 points after $4,000 in 3 months", offerEnds: null, standingText: null,
     fxText: "None", earn: [], credits: [], transfers: [], programName: "Bank Points", ...overrides,
   };
 }
@@ -69,20 +69,66 @@ test("a card with no offer says so instead of leaving the cell empty", () => {
   assert.equal(row.cells[0], "None recorded");
 });
 
-test("earn rows cover the union of categories, and a card without one says Not recorded", () => {
-  const a = make("bank/a", { earn: [{ category: "dining", label: "Dining", text: "3 points per $1" }, { category: "other", label: "Everything else", text: "1 point per $1" }] });
-  const b = make("bank/b", { earn: [{ category: "travel", label: "Travel", text: "5 points per $1" }, { category: "other", label: "Everything else", text: "1 point per $1" }] });
-  const rows = compareRows([a, b]).rows.filter((r) => r.label.startsWith("Earn: "));
-  assert.deepEqual(rows.map((r) => [r.label, r.cells, r.same]), [
-    ["Earn: Dining", ["3 points per $1", "Not recorded"], false],
-    ["Earn: Everything else", ["1 point per $1", "1 point per $1"], true],
-    ["Earn: Travel", ["Not recorded", "5 points per $1"], false],
-  ]);
+const rate = (category: string, label: string, text: string) => ({ category, label, text });
+const earnRowsOf = (cards: CompareCard[]) => compareRows(cards).rows.filter((r) => r.label.startsWith("Earn"));
+
+test("a category one card lacks says the card has no separate rate and states its everything-else rate", () => {
+  const a = make("bank/a", { earn: [rate("dining", "Dining", "3 points per $1"), rate("other", "Everything else", "1 point per $1")] });
+  const b = make("bank/b", { earn: [rate("other", "Everything else", "2 points per $1")] });
+  const dining = earnRowsOf([a, b]).find((r) => r.label === "Earn: Dining")!;
+  assert.deepEqual([dining.cells, dining.same], [["3 points per $1", "No separate rate; everything else earns 2 points per $1"], false]);
 });
 
-test("cards with no earn at all still get one earn row saying Not recorded", () => {
+test("a card with earn data but no everything-else rate says no separate rate recorded", () => {
+  const a = make("bank/a", { earn: [rate("dining", "Dining", "3 points per $1")] });
+  const b = make("bank/b", { earn: [rate("travel", "Travel", "5 points per $1")] });
+  const rows = Object.fromEntries(earnRowsOf([a, b]).map((r) => [r.label, r.cells]));
+  assert.deepEqual(rows["Earn: Dining"], ["3 points per $1", "No separate rate recorded"]);
+  assert.deepEqual(rows["Earn: Travel"], ["No separate rate recorded", "5 points per $1"]);
+});
+
+test("a card with no earn data at all says Not recorded", () => {
+  const a = make("bank/a", { earn: [rate("dining", "Dining", "3 points per $1")] });
+  assert.deepEqual(earnRowsOf([a, B])[0].cells, ["3 points per $1", "Not recorded"]);
+});
+
+test("the everything-else row comes last among the earn rows", () => {
+  const a = make("bank/a", { earn: [rate("other", "Everything else", "1 point per $1"), rate("dining", "Dining", "3 points per $1")] });
+  const b = make("bank/b", { earn: [rate("other", "Everything else", "1 point per $1"), rate("travel", "Travel", "5 points per $1")] });
+  assert.deepEqual(earnRowsOf([a, b]).map((r) => r.label), ["Earn: Dining", "Earn: Travel", "Earn: Everything else"]);
+  assert.equal(earnRowsOf([a, b]).at(-1)!.same, true);
+});
+
+test("cards with no earn at all still get one earn row saying Not recorded, and it isn't a match", () => {
   const row = compareRows([A, B]).rows.find((r) => r.label === "Earn")!;
   assert.deepEqual([row.cells, row.same], [["Not recorded", "Not recorded"], false]);
+});
+
+test("two cards with the same derived no-separate-rate text do match", () => {
+  const a = make("bank/a", { earn: [rate("other", "Everything else", "2 points per $1")] });
+  const b = make("bank/b", { earn: [rate("other", "Everything else", "2 points per $1")] });
+  const c = make("bank/c", { earn: [rate("dining", "Dining", "3 points per $1"), rate("other", "Everything else", "2 points per $1")] });
+  assert.equal(earnRowsOf([a, b]).every((r) => r.same), true);
+  assert.equal(earnRowsOf([a, c]).find((r) => r.label === "Earn: Dining")!.same, false);
+});
+
+test("unknown values never count as matching, whatever their wording", () => {
+  const none = { offerText: "None recorded", offerKnown: false };
+  const ended = { offerText: "Ended Dec 1, 2026", offerKnown: false };
+  const offerRow = (x: Partial<CompareCard>, y: Partial<CompareCard>) => compareRows([make("bank/a", x), make("bank/b", y)]).rows.find((r) => r.label === "Welcome offer")!;
+  assert.equal(offerRow(none, none).same, false);
+  assert.equal(offerRow(ended, ended).same, false);
+  assert.equal(offerRow({}, {}).same, true);
+  const fee = compareRows([make("bank/a", { feeText: "Not recorded", feeKnown: false }), make("bank/b", { feeText: "Not recorded", feeKnown: false })]).rows[0];
+  assert.equal(fee.same, false);
+  const fx = compareRows([make("bank/a", { fxText: "Not recorded", fxKnown: false }), make("bank/b", { fxText: "Not recorded", fxKnown: false })]).rows.find((r) => r.label === "Foreign transaction fee")!;
+  assert.equal(fx.same, false);
+});
+
+test("raw keys split the way parseCards reads them", () => {
+  assert.deepEqual(rawKeys(" a/b, ,c/d"), ["a/b", "c/d"]);
+  assert.deepEqual(rawKeys(undefined), []);
+  assert.deepEqual(rawKeys(","), []);
 });
 
 test("credits say Not recorded when unrecorded, None when recorded as none, and list each credit", () => {

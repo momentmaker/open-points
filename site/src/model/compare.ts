@@ -4,7 +4,7 @@ import { date, money, points } from "../lib/format.js";
 import { channelText, fxText, offerAmount, offerUnit, standingBadge } from "../lib/labels.js";
 import { spendText } from "../lib/seo.js";
 import { cardView, displayName, type CardView } from "./card.js";
-import type { CompareCard } from "./compare-tool.js";
+import { NOT_RECORDED, type CompareCard } from "./compare-tool.js";
 import { entityOf } from "./entity.js";
 import { categoryNames } from "./names.js";
 import { entityPath } from "./paths.js";
@@ -13,18 +13,16 @@ export type { CompareCard } from "./compare-tool.js";
 
 type State = Record<string, any>;
 
-const NOT_RECORDED = "Not recorded";
-
 function feeText(fee: CardView["fee"]): string {
   return fee.firstYearWaived ? `${money(fee.cents)} (waived the first year)` : money(fee.cents);
 }
 
-function offerTexts(v: CardView): Pick<CompareCard, "offerText" | "offerEnds" | "standingText"> {
+function offerTexts(v: CardView): Pick<CompareCard, "offerText" | "offerKnown" | "offerEnds" | "standingText"> {
   const none = { offerEnds: null, standingText: null };
-  if (v.status !== "active") return { offerText: "None", ...none };
-  if (v.offerEnded) return { offerText: `Ended ${date(v.offerEnded)}`, ...none };
+  if (v.status !== "active") return { offerText: "None", offerKnown: true, ...none };
+  if (v.offerEnded) return { offerText: `Ended ${date(v.offerEnded)}`, offerKnown: false, ...none };
   const offer = v.offer;
-  if (!offer) return { offerText: "None recorded", ...none };
+  if (!offer) return { offerText: "None recorded", offerKnown: false, ...none };
 
   const tiered = offer.tiers.length > 1;
   const amount = offerAmount({ points: offer.points, upTo: offer.upTo || tiered, extras: offer.extras });
@@ -35,6 +33,7 @@ function offerTexts(v: CardView): Pick<CompareCard, "offerText" | "offerEnds" | 
   const showsStanding = !offer.upTo && !tiered && offer.points !== null;
   return {
     offerText: `${head}${detail}`,
+    offerKnown: offer.points !== null || offer.extras.length > 0,
     offerEnds: offer.ends ? `Ends ${date(offer.ends)}` : null,
     standingText: showsStanding ? (standingBadge(v.standing)?.text ?? null) : null,
   };
@@ -55,9 +54,14 @@ const FREQUENCIES: Record<string, string> = {
   annual: "a year",
 };
 
-function frequencyText(credit: State): string {
-  if (credit.frequency === "every-n-years" && Number.isInteger(credit.every_years)) return `every ${credit.every_years} years`;
-  return FREQUENCIES[credit.frequency] ?? String(credit.frequency);
+function frequencyText(credit: State): string | null {
+  if (credit.frequency === "every-n-years") return Number.isInteger(credit.every_years) && credit.every_years >= 2 ? `every ${credit.every_years} years` : null;
+  return Object.hasOwn(FREQUENCIES, credit.frequency) ? FREQUENCIES[credit.frequency]! : null;
+}
+
+function amountText(amount: State | undefined): string | null {
+  if (typeof amount?.amount !== "number" || typeof amount.currency !== "string") return null;
+  return amount.currency === "USD" ? money(amount.amount) : `${money(amount.amount).slice(1)} ${amount.currency}`;
 }
 
 function creditsOf(dataset: Dataset, id: string, today: string): CompareCard["credits"] {
@@ -66,9 +70,11 @@ function creditsOf(dataset: Dataset, id: string, today: string): CompareCard["cr
   if (credits === null || credits === undefined) return null;
   return Object.values(credits)
     .map((credit) => {
-      const amount = typeof credit.amount?.amount === "number" ? money(credit.amount.amount) : "Amount not recorded";
+      const amount = amountText(credit.amount) ?? "Amount not recorded";
+      const frequency = frequencyText(credit);
       const enrollment = credit.enrollment_required === true ? ", enrollment required" : "";
-      return { label: String(credit.label), text: `${amount} ${frequencyText(credit)}${enrollment}` };
+      const label = typeof credit.label === "string" && credit.label.trim() !== "" ? credit.label : "Credit name not recorded";
+      return { label, text: `${amount}${frequency ? ` ${frequency}` : ", frequency not recorded"}${enrollment}` };
     })
     .sort((a, b) => a.label.localeCompare(b.label, "en-US"));
 }
@@ -88,8 +94,10 @@ export function compareCards(dataset: Dataset, today: string, verified: Record<s
       issuer: v.issuerName,
       status: v.status,
       feeText: feeText(v.fee),
+      feeKnown: v.fee.cents !== null,
       ...offerTexts(v),
       fxText: fxText(v.fxBps),
+      fxKnown: v.fxBps !== null,
       earn: earnTexts(v, categories),
       credits: creditsOf(dataset, v.id, today),
       transfers: v.transfers.map((t) => ({ program: t.programId, name: t.programName, path: entityPath(t.programId), ratio: t.ratio })),

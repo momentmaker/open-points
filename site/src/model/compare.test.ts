@@ -72,10 +72,45 @@ test("a first-year-waived fee says so, and an unrecorded fee says not recorded",
   assert.deepEqual([unknown.feeText, unknown.fxText], ["Not recorded", "Not recorded"]);
 });
 
+test("the real Sapphire Reserve vs Venture X dining row doesn't say Venture X earns nothing there", async () => {
+  const { compareRows } = await import("./compare-tool.js");
+  const cards = compareCards(real, "2026-12-10", null);
+  const pair = ["chase/sapphire-reserve", "capital-one/venture-x"].map((k) => cards.find((c) => c.key === k)!);
+  const dining = compareRows(pair).rows.find((r) => r.label === "Earn: Dining")!;
+  assert.match(dining.cells[0], /^3 points per \$1$/);
+  assert.equal(dining.cells[1], `No separate rate; everything else earns ${pair[1].earn.find((e) => e.category === "other")!.text}`);
+  assert.equal(compareRows(pair).rows.filter((r) => r.label.startsWith("Earn")).at(-1)!.label, "Earn: Everything else");
+});
+
+test("knowledge flags: no offer, an ended offer and a missing fee are unknown; a real offer is known", () => {
+  assert.equal(only(fixtureDataset()).offerKnown, true);
+  assert.equal(only(fixtureDataset({ offers: null })).offerKnown, false);
+  assert.equal(only(fixtureDataset({ ends: "2026-12-01" })).offerKnown, false);
+  const c = only(dataset([...baseEntities(), card(PREMIER, cardState({ annual_fee: null, fx_fee_bps: null }))]));
+  assert.deepEqual([c.feeKnown, c.fxKnown], [false, false]);
+  assert.deepEqual([only(fixtureDataset()).feeKnown, only(fixtureDataset()).fxKnown], [true, true]);
+});
+
 test("a card that earns on a channel other than anywhere names it", () => {
   const rate = { ...earnRate("travel", 5, "5X on travel booked through the portal"), channel: "portal" };
   const c = only(dataset([...baseEntities(), card(PREMIER, cardState({ earn: { travel: rate } }))]));
   assert.equal(c.earn[0].text, "5 points per $1 (Issuer's travel portal)");
+});
+
+test("credit pieces that are missing or odd read as not recorded, never as junk", () => {
+  const base = { enrollment_required: false, every_years: null, merchants: null, reset: "calendar", frequency: "annual", amount: { amount: 10000, currency: "USD" }, label: "Credit" };
+  const texts = (credits: Record<string, unknown>) => only(dataset([...baseEntities(), card(PREMIER, cardState({ credits }))])).credits!;
+  assert.deepEqual(texts({ a: { ...base, frequency: undefined } }), [{ label: "Credit", text: "$100, frequency not recorded" }]);
+  assert.deepEqual(texts({ a: { ...base, frequency: "every-n-years", every_years: 2.5 } }), [{ label: "Credit", text: "$100, frequency not recorded" }]);
+  assert.deepEqual(texts({ a: { ...base, frequency: "every-n-years", every_years: 1 } }), [{ label: "Credit", text: "$100, frequency not recorded" }]);
+  assert.deepEqual(texts({ a: { ...base, frequency: "every-n-years", every_years: null } }), [{ label: "Credit", text: "$100, frequency not recorded" }]);
+  assert.deepEqual(texts({ a: { ...base, frequency: "weekly" } }), [{ label: "Credit", text: "$100, frequency not recorded" }]);
+  assert.deepEqual(texts({ a: { ...base, label: undefined } }), [{ label: "Credit name not recorded", text: "$100 a year" }]);
+  assert.deepEqual(texts({ a: { ...base, label: "  " } }), [{ label: "Credit name not recorded", text: "$100 a year" }]);
+  assert.deepEqual(texts({ a: { ...base, amount: undefined } }), [{ label: "Credit", text: "Amount not recorded a year" }]);
+  assert.deepEqual(texts({ a: { ...base, amount: { amount: 10000 } } }), [{ label: "Credit", text: "Amount not recorded a year" }]);
+  assert.deepEqual(texts({ a: { ...base, amount: { amount: 10000, currency: "EUR" } } }), [{ label: "Credit", text: "100 EUR a year" }]);
+  assert.deepEqual(texts({ a: { ...base, amount: undefined, frequency: undefined } }), [{ label: "Credit", text: "Amount not recorded, frequency not recorded" }]);
 });
 
 test("credits: null is unrecorded, an empty map is none, and each credit is worded plainly", () => {

@@ -1,6 +1,6 @@
 import { readParams, writeParams } from "../lib/url-state";
 import { statusText } from "../lib/labels";
-import { compareRows, parseCards, type CompareCard, type CompareRow } from "../model/compare-tool";
+import { compareRows, parseCards, rawKeys, type CompareCard, type CompareRow } from "../model/compare-tool";
 
 const DATA_URL = "/tools/data/cards.json";
 const KNOWN = ["cards"] as const;
@@ -70,10 +70,10 @@ function start(data: CardsData): void {
   const known = new Set(data.cards.map((card) => card.key));
 
   function render(raw: string | undefined, unknown: string[]): void {
-    const rawKeys = (raw ?? "").split(",").map((key) => key.trim()).filter((key) => key !== "");
-    pickers.forEach((picker, i) => { picker.value = known.has(rawKeys[i] ?? "") ? rawKeys[i]! : ""; });
+    const keys = rawKeys(raw);
+    pickers.forEach((picker, i) => { picker.value = known.has(keys[i] ?? "") ? keys[i]! : ""; });
     const notes = unknown.length > 0 ? [`Ignoring unknown parameters: ${unknown.join(", ")}.`] : [];
-    if (rawKeys.length === 0) {
+    if (raw === undefined) {
       showMessages(messages, notes);
       output.replaceChildren(h("p", { class: "muted" }, PROMPT));
       return;
@@ -97,7 +97,7 @@ function start(data: CardsData): void {
   function choose(): void {
     const cards = pickers.map((picker) => picker.value).filter((key) => key !== "").join(",");
     history.replaceState(null, "", `${location.pathname}${writeParams({ cards })}${location.hash}`);
-    render(cards, []);
+    render(cards === "" ? undefined : cards, []);
   }
 
   form.addEventListener("change", choose);
