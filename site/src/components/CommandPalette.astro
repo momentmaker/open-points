@@ -1,0 +1,112 @@
+---
+import SearchBox from "./SearchBox.astro";
+---
+
+<dialog class="palette" aria-label="Search open-points" data-palette>
+  <SearchBox id="palette" inDialog />
+</dialog>
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>("[data-palette]");
+  const box = dialog?.querySelector<HTMLElement>("[data-search-box]");
+  const input = box?.querySelector<HTMLInputElement>("[data-search-input]");
+
+  if (dialog && box && input && typeof dialog.showModal === "function") {
+    let opener: HTMLElement | null = null;
+    let ui: Promise<unknown> | null = null;
+
+    const typing = (target: EventTarget | null) =>
+      target instanceof HTMLElement && (target.isContentEditable || ["INPUT", "TEXTAREA", "SELECT"].includes(target.tagName));
+
+    const open = (from: Element | null) => {
+      if (dialog.open) return;
+      opener = from instanceof HTMLElement ? from : null;
+      dialog.showModal();
+      input.focus();
+      input.select();
+      ui ??= import("../scripts/palette-ui").then((m) => m.start(box, { preload: true, maxHits: 20 })).catch(() => {
+        ui = null;
+        const status = box.querySelector("[data-search-status]");
+        if (status) status.textContent = "Search didn't load. Check your connection, or use the search page.";
+      });
+    };
+
+    dialog.addEventListener("close", () => opener?.focus());
+    dialog.addEventListener("click", (event) => {
+      if (event.target === dialog) dialog.close();
+    });
+    const close = box.querySelector<HTMLButtonElement>("[data-search-close]");
+    close?.addEventListener("click", () => dialog.close());
+    dialog.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && !event.isComposing) {
+        event.preventDefault();
+        dialog.close();
+      } else if (event.key === "Tab" && close) {
+        const order = [input, close];
+        const at = order.findIndex((el) => el === document.activeElement);
+        const next = at === -1 ? (event.shiftKey ? close : input) : order[(at + (event.shiftKey ? -1 : 1) + order.length) % order.length]!;
+        event.preventDefault();
+        next.focus();
+      }
+    });
+    addEventListener("pageshow", (event) => {
+      if (event.persisted && dialog.open) dialog.close();
+    });
+
+    for (const trigger of document.querySelectorAll<HTMLElement>("[data-palette-open]")) {
+      trigger.setAttribute("role", "button");
+      trigger.setAttribute("aria-haspopup", "dialog");
+      trigger.addEventListener("click", (event) => {
+        event.preventDefault();
+        open(trigger);
+      });
+      trigger.addEventListener("keydown", (event) => {
+        if (event.key !== " ") return;
+        event.preventDefault();
+        open(trigger);
+      });
+    }
+
+    document.addEventListener("keydown", (event) => {
+      if ((event.metaKey || event.ctrlKey) && !event.altKey && !event.shiftKey && event.key.toLowerCase() === "k") {
+        event.preventDefault();
+        if (dialog.open) dialog.close();
+        else open(document.activeElement);
+      } else if (event.key === "/" && !event.metaKey && !event.ctrlKey && !event.altKey && !dialog.open && !typing(event.target)) {
+        event.preventDefault();
+        open(document.activeElement);
+      }
+    });
+  }
+</script>
+
+<style>
+  .palette {
+    width: min(40rem, calc(100vw - 2 * var(--gutter)));
+    max-width: none;
+    max-height: min(36rem, calc(100dvh - 2 * var(--s5)));
+    margin: max(var(--s5), 10vh) auto auto;
+    padding: 0;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--r-panel);
+    background: var(--panel);
+    color: var(--ink);
+    box-shadow: 0 12px 40px color-mix(in srgb, var(--ink) 18%, transparent);
+    overflow: hidden;
+  }
+  .palette[open] {
+    display: flex;
+    flex-direction: column;
+    animation: palette-in 140ms var(--ease);
+  }
+  .palette::backdrop {
+    background: color-mix(in srgb, var(--ground) 72%, transparent);
+    backdrop-filter: blur(2px);
+  }
+  @keyframes palette-in {
+    from { opacity: 0; transform: translateY(-6px); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .palette[open] { animation: none; }
+  }
+</style>

@@ -137,7 +137,7 @@ test("a card with no record yet as of today is skipped, not an error", () => {
 
 test("changes this month count happened events by kind", () => {
   const b = board(boardDataset(), TODAY, TODAY, null);
-  assert.deepEqual(b.changesThisMonth, { total: 2, offers: 1, fees: 1, partnersAndCharts: 0, other: 0 });
+  assert.deepEqual(b.changesThisMonth, { total: 2, offers: 1, fees: 1, earn: 0, partnersAndCharts: 0, other: 0 });
 });
 
 function onlyThisEvent(e: TimelineEvent, id = PREMIER): ReturnType<typeof dataset> {
@@ -179,7 +179,7 @@ test("changes this month split every kind, so the parts add up to the total", ()
     event("2026-12-join", "2026-12-07", [{ op: "add", path: "/members/tb", to: true }], { audience: "all" }),
   ]);
   const ds = dataset([...baseEntities(), carrier("ta", "Test Airways A"), carrier("tb", "Test Airways B"), chart, earner, alliance]);
-  assert.deepEqual(board(ds, TODAY, TODAY, null).changesThisMonth, { total: 3, offers: 0, fees: 0, partnersAndCharts: 2, other: 1 });
+  assert.deepEqual(board(ds, TODAY, TODAY, null).changesThisMonth, { total: 3, offers: 0, fees: 0, earn: 1, partnersAndCharts: 2, other: 0 });
 });
 
 test("verified this week is left off when status is unavailable", () => {
@@ -196,11 +196,17 @@ test("coming up lists future events and offer end dates; pending events are in n
   assert.ok(!b.comingUp.some((c) => c.date === "2026-12-01"));
 });
 
-test("coming up names the change and links cards to their page and other entities to their data", () => {
+test("coming up names the change and links entities to their page, or to their data when they have none", () => {
   const b = board(boardDataset(), TODAY, TODAY, null);
   assert.deepEqual(b.comingUp, [
-    { date: "2026-12-16", start: "2026-12-16", end: "2026-12-16", exact: true, audience: "all", days: 7, text: "Test Airways B leaves Test Alliance", path: `${GITHUB}${ALLIANCE}.json` },
-    { date: "2027-01-13", start: "2027-01-13", end: "2027-01-13", exact: true, audience: "new", days: 35, text: "Test Bank Hotel offer ends", path: "/cards/test-bank/hotel/" },
+    {
+      date: "2026-12-16", start: "2026-12-16", end: "2026-12-16", exact: true, audience: "all", kind: "partner", days: 7, by: false,
+      text: "Test Airways B leaves Test Alliance", path: "/alliances/test-alliance/", entityId: ALLIANCE, keys: ["2026-12-tb-exit"],
+    },
+    {
+      date: "2027-01-13", start: "2027-01-13", end: "2027-01-13", exact: true, audience: "new", kind: "offer", days: 35, by: false,
+      text: "Test Bank Hotel offer ends", path: "/cards/test-bank/hotel/", entityId: HOTEL, keys: [],
+    },
   ]);
 });
 
@@ -242,7 +248,7 @@ test("one card's changes of one kind on one date are one item", () => {
   assert.deepEqual(b.whatChanged.map((w) => w.text), ["Test Bank Premier: Earn on dining: 3x → 4x; Earn on travel: 8x added"]);
 });
 
-test("the lists say who joins and leaves an alliance and when transfers start or end, and drop changes they can't put in words", () => {
+test("the lists say who joins and leaves an alliance, when transfers start or end and when a chart is updated, and drop changes they can't put in words", () => {
   const chart = entity("global/award-charts/test-air", { program: "global/programs/test-air", tables: [] }, [
     event("2026-12-tables", "2026-12-04", [{ op: "set", path: "/tables", from: [], to: [{ zone: "a" }] }], { audience: "all" }),
   ]);
@@ -253,10 +259,18 @@ test("the lists say who joins and leaves an alliance and when transfers start or
     event("2026-10-end", "2026-10-01", [{ op: "set", path: "/status", from: "active", to: "ended" }], { audience: "all" }),
     event("2026-12-start", "2026-12-08", [{ op: "set", path: "/status", from: "ended", to: "active" }], { audience: "all" }),
   ]) : e));
-  const ds = dataset([...transfers, carrier("ta", "Test Airways A"), carrier("tb", "Test Airways B"), chart, alliance]);
+  const hotelChart = entity("global/hotel-charts/test-hotels", { program: "global/programs/test-air", categories: [] }, [
+    event("2026-12-categories", "2026-12-06", [{ op: "set", path: "/categories", from: [], to: [{ category: 1 }] }], { audience: "all" }),
+  ]);
+  const programs = transfers.map((e) => (e.id === "global/programs/test-air" ? withEvents(e, [
+    event("2026-12-links", "2026-12-07", [{ op: "set", path: "/links/official", from: "https://example.com/air", to: "https://example.com/air2" }], { audience: "all" }),
+  ]) : e));
+  const ds = dataset([...programs, carrier("ta", "Test Airways A"), carrier("tb", "Test Airways B"), chart, hotelChart, alliance]);
   assert.deepEqual(board(ds, TODAY, TODAY, null).whatChanged.map((w) => [w.text, w.path]), [
     ["Test Points → Test Air transfers start", `${GITHUB}${TRANSFER}.json`],
-    ["Test Airways B joins Test Alliance", `${GITHUB}${ALLIANCE}.json`],
+    ["Test Air hotel chart updated", "/charts/hotels/test-hotels/"],
+    ["Test Air award chart updated", "/charts/test-air/"],
+    ["Test Airways B joins Test Alliance", "/alliances/test-alliance/"],
     ["Test Points → Test Air transfers end", `${GITHUB}${TRANSFER}.json`],
   ]);
 });

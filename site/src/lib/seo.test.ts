@@ -1,7 +1,17 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { baseEntities, card, cardState, dataset, fixtureDataset, knownCardView, offer, pointsReward, PREMIER, upTo } from "../model/fixtures.js";
-import { breadcrumbJsonLd, cardDescription, cardJsonLd, cardTitle, datasetJsonLd } from "./seo.js";
+import { entityBasics } from "../model/entity.js";
+import { ALLIANCE, boardDataset } from "../model/fixtures.js";
+import { programView } from "../model/program.js";
+import { AIR, BANK, HOTEL_PROGRAM, program, programDataset } from "../model/program-fixtures.js";
+import { allianceView } from "../model/alliance.js";
+import { carrierView } from "../model/carrier.js";
+import { issuerView } from "../model/issuer.js";
+import { awardChartView, hotelChartView } from "../model/chart.js";
+import { entity } from "../model/fixtures.js";
+import { transferMatrix } from "../model/matrix.js";
+import { allianceTitle, awardChartTitle, changesTitle, matrixDescription, matrixTitle, breadcrumbJsonLd, chartJsonLd, hotelChartTitle, cardDescription, cardJsonLd, cardTitle, carrierJsonLd, carrierTitle, datasetJsonLd, entityDescription, entityTitle, issuerTitle, monthDescription, programJsonLd, programTitle, webPageJsonLd } from "./seo.js";
 
 const URL = "https://op.iexj.com/cards/test-bank/premier/";
 const cardView = knownCardView;
@@ -132,4 +142,193 @@ test("the Dataset JSON-LD declares license, creator and where to get it", () => 
   ]);
   assert.equal(ld.dateModified, "2026-12-09");
   assert.match(ld.description, /97 travel credit cards/);
+});
+
+test("an entity's title is its name, then the facts that set it apart", () => {
+  assert.equal(entityTitle("Aeroplan", ["Air Canada", "Star Alliance"]), "Aeroplan: Air Canada, Star Alliance");
+  assert.equal(entityTitle("Star Alliance", []), "Star Alliance");
+});
+
+test("a title drops its last facts rather than run past 160 characters", () => {
+  const facts = ["a".repeat(60), "b".repeat(60), "c".repeat(60)];
+  const title = entityTitle("Program", facts);
+  assert.equal(title, `Program: ${"a".repeat(60)}, ${"b".repeat(60)}`);
+  assert.ok(title.length <= 160);
+  assert.ok(entityTitle("word ".repeat(50).trim(), facts).length <= 160);
+});
+
+test("an entity's description is its summary, cut to 160 characters on a word boundary", () => {
+  assert.equal(entityDescription("Short."), "Short.");
+  const long = `${"Aeroplan points arrive from five bank programs, ".repeat(5)}end.`;
+  const d = entityDescription(long);
+  assert.ok(d.length <= 160);
+  assert.ok(d.endsWith("…"));
+  assert.ok(long.startsWith(d.slice(0, -1)));
+  assert.match(long.slice(d.length - 1), /^[ ,.]/);
+  assert.equal(entityDescription("x".repeat(200)).length, 160);
+});
+
+test("a title or description is never empty", () => {
+  assert.throws(() => entityTitle(" ", ["fact"]), /empty/);
+  assert.throws(() => entityDescription(""), /empty/);
+});
+
+test("a WebPage JSON-LD without a main entity stands alone, modified when the entity last changed", () => {
+  const b = entityBasics(boardDataset(), ALLIANCE, "2026-12-09");
+  assert.ok(b);
+  const url = "https://op.iexj.com/alliances/test-alliance/";
+  assert.deepEqual(webPageJsonLd(b.name, url, "Members of Test Alliance.", b.lastChanged), {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": url,
+    url,
+    name: "Test Alliance",
+    description: "Members of Test Alliance.",
+    dateModified: "2026-12-03",
+  });
+});
+
+test("a WebPage JSON-LD with a main entity is a graph pointing at it", () => {
+  const airline = { "@type": "Airline", "@id": `${URL}#airline`, name: "Test Air", iataCode: "TA" };
+  const ld = webPageJsonLd("Test Air", URL, "About Test Air.", "2026-12-01", airline) as Record<string, any>;
+  assert.equal(ld["@context"], "https://schema.org");
+  assert.deepEqual(ld["@graph"], [
+    { "@type": "WebPage", "@id": URL, url: URL, name: "Test Air", description: "About Test Air.", dateModified: "2026-12-01", mainEntity: { "@id": `${URL}#airline` } },
+    airline,
+  ]);
+});
+
+function knownProgram(id: string) {
+  const v = programView(programDataset(), id, "2026-12-09");
+  if (!v) throw new Error(`${id} has no view`);
+  return v;
+}
+
+test("a program's title states its kind and its transfers", () => {
+  assert.equal(programTitle(knownProgram(BANK)), "Test Points: bank program, transfers to 3 programs, earned by 3 cards");
+  assert.equal(programTitle(knownProgram(AIR)), "Test Air: Test Airways A, Test Alliance, points from 2 programs");
+  assert.equal(programTitle(knownProgram(HOTEL_PROGRAM)), "Test Hotel: hotel program, points from 1 program, transfers to 1 program");
+  const store = programView(programDataset([program("global/programs/test-store", { type: "retail" })]), "global/programs/test-store", "2026-12-09");
+  assert.equal(store && programTitle(store), "Test Store: retail program");
+});
+
+test("an airline program's JSON-LD is a ProgramMembership hosted by its airline, inside a WebPage", () => {
+  const url = "https://op.iexj.com/programs/test-air/";
+  const v = knownProgram(AIR);
+  assert.deepEqual(programJsonLd(v, url), {
+    "@context": "https://schema.org",
+    "@graph": [
+      { "@type": "WebPage", "@id": url, url, name: programTitle(v), description: v.summary, dateModified: v.basics.lastChanged, mainEntity: { "@id": `${url}#program` } },
+      { "@type": "ProgramMembership", "@id": `${url}#program`, programName: "Test Air", url, hostingOrganization: { "@type": "Airline", name: "Test Airways A" } },
+    ],
+  });
+});
+
+test("a program without an operator has no hosting organization rather than a guessed one", () => {
+  const graph = (programJsonLd(knownProgram(BANK), "https://op.iexj.com/programs/test-points/") as { "@graph": object[] })["@graph"];
+  assert.equal("hostingOrganization" in graph[1], false);
+});
+
+function known<T>(v: T | null): T {
+  if (!v) throw new Error("no view");
+  return v;
+}
+
+test("an airline's title gives its code, alliance and how many programs book it", () => {
+  assert.equal(carrierTitle(known(carrierView(programDataset(), "global/carriers/ta", "2026-12-09"))), "Test Airways A: TA, Test Alliance, bookable with 2 programs");
+  assert.equal(carrierTitle(known(carrierView(programDataset(), "global/carriers/tc", "2026-12-09"))), "Test Airways C: TC, bookable with 1 program");
+});
+
+test("an airline's JSON-LD is an Airline with its IATA code, inside a WebPage", () => {
+  const url = "https://op.iexj.com/airlines/ta/";
+  const v = known(carrierView(programDataset(), "global/carriers/ta", "2026-12-09"));
+  assert.deepEqual(carrierJsonLd(v, url), {
+    "@context": "https://schema.org",
+    "@graph": [
+      { "@type": "WebPage", "@id": url, url, name: carrierTitle(v), description: v.summary, dateModified: v.basics.lastChanged, mainEntity: { "@id": `${url}#airline` } },
+      { "@type": "Airline", "@id": `${url}#airline`, name: "Test Airways A", iataCode: "TA", url },
+    ],
+  });
+});
+
+test("alliance and issuer titles count what the page lists", () => {
+  assert.equal(allianceTitle(known(allianceView(programDataset(), ALLIANCE, "2026-12-09"))), "Test Alliance: 2 member airlines, 2 programs");
+  assert.equal(issuerTitle(known(issuerView(programDataset(), "us/issuers/test-bank", "2026-12-09"))), "Test Bank: 3 cards, 1 points program");
+});
+
+test("an alliance title doesn't claim the whole member count when the list may be incomplete", () => {
+  const incomplete = entity(ALLIANCE, { members: { ta: true, tb: true }, members_complete: false, name: { en: "Test Alliance" } });
+  assert.equal(allianceTitle(known(allianceView(programDataset([incomplete]), ALLIANCE, "2026-12-09"))), "Test Alliance: at least 2 member airlines, 2 programs");
+});
+
+const chartState = (overrides: Record<string, unknown>) => ({
+  program: AIR, pricing: "chart", unit: { kind: "points" }, one_way: "allowed", distance_basis: "trip", seasons: null,
+  zones: { asia: { countries: ["JP"], regions: [], regions_exclude: [], airports_include: [], airports_exclude: [] } },
+  tables: [{ carriers: "partners", trip: "one-way", season: null, rows: [] }],
+  surcharges: { default: null, by_carrier: {} }, dynamic: null, dynamic_carriers: [], notes: { stopovers: null, open_jaw: null, mixed_cabin: null }, ...overrides,
+});
+
+const awardChart = (overrides: Record<string, unknown> = {}) =>
+  known(awardChartView(programDataset([entity("global/award-charts/test-air", chartState(overrides))]), "global/award-charts/test-air", "2026-12-09"));
+
+test("an award chart's title counts its tables and zones, or says how it's priced instead", () => {
+  assert.equal(awardChartTitle(awardChart()), "Test Air award chart: 1 price table, 1 zone");
+  assert.equal(awardChartTitle(awardChart({ zones: null, dynamic_carriers: ["global/carriers/ta"] })), "Test Air award chart: 1 price table, priced by distance, 1 airline priced dynamically");
+  assert.equal(awardChartTitle(awardChart({ pricing: "dynamic", zones: null, tables: null, distance_basis: null })), "Test Air award chart: priced dynamically, no published chart");
+  assert.equal(awardChartTitle(awardChart({ pricing: "unknown", zones: null, tables: null, distance_basis: null })), "Test Air award chart: pricing not recorded");
+});
+
+test("a chart title with zone maps but no zones says priced by distance, as its summary does", () => {
+  const v = awardChart();
+  const noZones = { ...v, zoneMaps: [...v.zoneMaps, ...v.zoneMaps], zoneCount: 0 };
+  assert.equal(awardChartTitle(noZones), "Test Air award chart: 1 price table, priced by distance");
+});
+
+test("a hotel chart's title counts categories and price levels", () => {
+  const hotel = (state: Record<string, unknown>) =>
+    known(hotelChartView(programDataset([entity("global/hotel-charts/test-hotel", { program: HOTEL_PROGRAM, categories: null, dynamic: null, notes: { free_night: null, other: null }, ...state })]), "global/hotel-charts/test-hotel", "2026-12-09"));
+  assert.equal(hotelChartTitle(hotel({ pricing: "chart", categories: { "1": { standard: 5000 }, "2": { standard: 9000 } } })), "Test Hotel hotel chart: 2 categories, 1 price level");
+  assert.equal(hotelChartTitle(hotel({ pricing: "dynamic" })), "Test Hotel hotel chart: priced dynamically, no published chart");
+});
+
+test("a chart's JSON-LD is a WebPage about its program", () => {
+  const v = awardChart();
+  const url = "https://op.iexj.com/charts/test-air/";
+  const programUrl = "https://op.iexj.com/programs/test-air/";
+  assert.deepEqual(chartJsonLd(awardChartTitle(v), url, v.summary, v.basics.lastChanged, { name: "Test Air", url: programUrl }), {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": url,
+    url,
+    name: "Test Air award chart: 1 price table, 1 zone",
+    description: v.summary,
+    dateModified: "2019-01-01",
+    about: { "@type": "ProgramMembership", "@id": `${programUrl}#program`, programName: "Test Air", url: programUrl },
+  });
+});
+
+test("the transfer matrix's title and description count its bank currencies and partners", () => {
+  const m = transferMatrix(programDataset(), "2026-12-09");
+  assert.equal(matrixTitle(m), "Transfer partners: 1 bank currency, 3 partner programs");
+  assert.equal(matrixDescription(m), "Transfer ratios from 1 bank currency to 2 airline programs and 1 hotel program, with card limits, per-card ratios and fees.");
+});
+
+test("the changes page title gives the newest change's day, or its window when it isn't exact", () => {
+  const item = { exact: true, start: "2026-12-05", end: "2026-12-05" };
+  assert.equal(changesTitle(7, item), "Changes: the latest 7, newest Dec 5, 2026");
+  assert.equal(changesTitle(1, { exact: false, start: "2026-11-01", end: "2026-11-30" }), "Changes: the latest 1, newest Nov 1–30, 2026");
+  assert.equal(changesTitle(0, null), "Changes: none recorded yet");
+});
+
+test("a month's description adds its first change only in whole phrases, never stopping on a value", () => {
+  const answer = "In September 2020, 18 changes took effect (2 offers · 16 earn).";
+  assert.equal(monthDescription(answer, "Chase Freedom: Annual fee: $0 → $95"), `${answer} Chase Freedom: Annual fee: $0 → $95.`);
+  const long = "Chase Sapphire Preferred Card: Earn on dining: 2x → 3x; Earn on travel portal: 2x → 5x; Earn on streaming: 3x added";
+  const cut = monthDescription(answer, long);
+  assert.equal(cut, `${answer} Chase Sapphire Preferred Card: Earn on dining: 2x → 3x; and more.`);
+  assert.ok(cut.length <= 160);
+  const existing = monthDescription(answer, `${long} (existing cardholders)`);
+  assert.equal(existing, `${answer} Chase Sapphire Preferred Card: Earn on dining: 2x → 3x (existing cardholders); and more.`);
+  assert.equal(monthDescription(answer, `A very long card name that cannot fit in whole at all, not even its first phrase, ${"x".repeat(80)}: 1x → 2x`), answer);
+  assert.equal(monthDescription(answer, null), answer);
 });

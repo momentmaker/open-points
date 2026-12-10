@@ -1,6 +1,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { brokenLinks, missingCardPages, pageProblems, sitemapGaps } from "./check-lib.js";
+import { brokenLinks, feedProblems, notFoundProblems, isNoindex, pagefindMetaProblems, expectedEntityPaths, missingEntityPages, pageProblems, searchProblems, sitemapProblems, strayFeeds } from "./check-lib.js";
+import { entityPath, pagePath } from "../src/model/paths.js";
+import type { Kind } from "../../src/kinds.js";
 
 const good = `<html><head><title>X · open-points</title><meta name="description" content="d"><link rel="canonical" href="https://op.iexj.com/cards/"><script type="application/ld+json">{"a":1}</script></head><body><h1>X</h1><a href="/about/">a</a></body></html>`;
 
@@ -18,7 +20,158 @@ test("internal links to missing pages are broken; assets and existing pages are 
   assert.deepEqual(brokenLinks(pages, new Set(["/favicon.svg"])), ["/ → /nope/"]);
 });
 
-test("every card id needs a page, and the sitemap must list every page", () => {
-  assert.deepEqual(missingCardPages(["us/cards/a/b", "us/cards/c/d"], new Set(["/cards/a/b/"])), ["us/cards/c/d"]);
-  assert.deepEqual(sitemapGaps("<loc>https://op.iexj.com/</loc>", new Set(["/", "/about/"])), ["/about/"]);
+test("every entity of a live kind needs its built page", () => {
+  assert.deepEqual(missingEntityPages(["/cards/a/b/", "/airlines/nh/", "/charts/x/"], new Set(["/cards/a/b/", "/charts/x/"])), ["/airlines/nh/"]);
+});
+
+const urlset = (...entries: [string, string][]) => `<urlset>${entries.map(([loc, lastmod]) => `<url><loc>https://op.iexj.com${loc}</loc><lastmod>${lastmod}</lastmod></url>`).join("")}</urlset>`;
+
+test("the sitemap must list every indexable page and every listed page must exist", () => {
+  const sitemap = urlset(["/", "2026-12-01"], ["/gone/", "2026-12-01"]);
+  assert.deepEqual(sitemapProblems(sitemap, new Set(["/", "/about/"]), "2026-12-10"), ["sitemap lacks /about/", "sitemap lists /gone/, which has no page"]);
+});
+
+test("every lastmod is a real YYYY-MM-DD date no later than the build date", () => {
+  const sitemap = urlset(["/", "2026-12-10"], ["/a/", "2026-12-11"], ["/b/", "2026-12-1"], ["/c/", "2026-02-30"]);
+  assert.deepEqual(sitemapProblems(sitemap, new Set(["/", "/a/", "/b/", "/c/"]), "2026-12-10"), [
+    "sitemap lastmod 2026-12-11 for /a/ is after the build date 2026-12-10",
+    "sitemap lastmod 2026-12-1 for /b/ is not a YYYY-MM-DD date",
+    "sitemap lastmod 2026-02-30 for /c/ is not a YYYY-MM-DD date",
+  ]);
+});
+
+test("a loc without a lastmod is reported", () => {
+  assert.deepEqual(sitemapProblems(`<urlset><url><loc>https://op.iexj.com/</loc></url></urlset>`, new Set(["/"]), "2026-12-10"), ["sitemap has no lastmod for /"]);
+});
+
+test("a local link to a page kind that has no pages is broken", () => {
+  assert.deepEqual(brokenLinks(new Map([["/", `<a href="/transfers/x/">x</a>`], ["/transfers/", ""]]), new Set()), ["/ → /transfers/x/"]);
+});
+
+test("entityPath sends a kind without pages to GitHub", () => {
+  assert.ok(entityPath("us/transfers/amex/delta").startsWith("https://github.com/"));
+});
+
+test("a sitemap loc listed twice or on another host is reported", () => {
+  const sitemap = `<urlset><url><loc>https://op.iexj.com/</loc><lastmod>2026-12-01</lastmod></url><url><loc>https://op.iexj.com/</loc><lastmod>2026-12-01</lastmod></url><url><loc>https://evil.example/x/</loc><lastmod>2026-12-01</lastmod></url></urlset>`;
+  assert.deepEqual(sitemapProblems(sitemap, new Set(["/"]), "2026-12-10"), ["sitemap lists / twice", "sitemap lists https://evil.example/x/, which is not on https://op.iexj.com"]);
+});
+
+const ENTITIES: { id: string; kind: Kind }[] = [
+  { id: "us/cards/a/b", kind: "card" },
+  { id: "us/cards/a/new", kind: "card" },
+  { id: "global/carriers/nh", kind: "carrier" },
+  { id: "us/transfers/x/y", kind: "transfer" },
+];
+const LIVE = new Set<Kind>(["card", "carrier"]);
+const viewOf = { card: (id: string) => (id.endsWith("new") ? null : {}), carrier: () => ({}) };
+
+test("the expected pages are every live-kind entity with a view today, independent of the page generator", () => {
+  const { paths, problems } = expectedEntityPaths(ENTITIES, LIVE, viewOf, pagePath);
+  assert.deepEqual(paths, ["/cards/a/b/", "/airlines/nh/"]);
+  assert.deepEqual(problems, []);
+});
+
+test("a generator that drops an entity fails the check", () => {
+  const { paths } = expectedEntityPaths(ENTITIES, LIVE, viewOf, pagePath);
+  assert.deepEqual(missingEntityPages(paths, new Set(["/cards/a/b/"])), ["/airlines/nh/"]);
+});
+
+test("a live kind with no view function is reported, not skipped", () => {
+  const { paths, problems } = expectedEntityPaths(ENTITIES, LIVE, { card: viewOf.card }, pagePath);
+  assert.deepEqual(paths, ["/cards/a/b/"]);
+  assert.deepEqual(problems, ["no view function checks carrier pages (global/carriers/nh)"]);
+});
+
+const atom = `<?xml version="1.0" encoding="utf-8"?>\n<feed xmlns="http://www.w3.org/2005/Atom"><id>x</id><title>A &amp; B</title></feed>\n`;
+const jsonFeed = JSON.stringify({ version: "https://jsonfeed.org/version/1.1", title: "x", items: [] });
+
+test("a well-formed Atom feed and a JSON Feed with items have no problems", () => {
+  assert.deepEqual(feedProblems("/feed.xml", atom), []);
+  assert.deepEqual(feedProblems("/feed.json", jsonFeed), []);
+});
+
+test("a malformed Atom feed, a non-Atom root, bad JSON and a JSON Feed without items are reported", () => {
+  assert.notDeepEqual(feedProblems("/feed.xml", atom.replace("&amp;", "&")), []);
+  assert.notDeepEqual(feedProblems("/feed.xml", "<rss></rss>"), []);
+  assert.notDeepEqual(feedProblems("/feed.json", "{nope"), []);
+  assert.notDeepEqual(feedProblems("/feed.json", JSON.stringify({ version: "https://jsonfeed.org/version/1.1", title: "x" })), []);
+});
+
+test("every page's feed comes as a pair, and no feed lacks its page", () => {
+  const files = new Set(["/feed.xml", "/feed.json", "/cards/a/b/feed.xml", "/cards/a/b/feed.json", "/programs/x/feed.xml", "/gone/feed.xml", "/gone/feed.json"]);
+  assert.deepEqual(strayFeeds(files, new Set(["/", "/cards/a/b/", "/programs/x/"])), ["/programs/x/feed.json is missing", "/gone/ has feeds but no page"]);
+});
+
+test("a page marked noindex is told apart from an indexable one", () => {
+  assert.equal(isNoindex(`<head><meta name="robots" content="noindex"></head>`), true);
+  assert.equal(isNoindex(good), false);
+});
+
+const aliases = JSON.stringify({ targets: [{ name: "ANA", path: "/airlines/nh/", kind: "Airline" }, { name: "Gone", path: "/cards/x/gone/", kind: "Card" }], aliases: { nh: [0] } });
+
+test("the search index must exist and every jump must land on a page", () => {
+  const pages = new Set(["/airlines/nh/"]);
+  assert.deepEqual(searchProblems(aliases, new Set(["/pagefind/pagefind.js"]), pages), ["the palette jumps to /cards/x/gone/, which has no page"]);
+  assert.deepEqual(searchProblems(null, new Set(), pages), ["the Pagefind index is missing (run pagefind after astro build)", "the palette's alias index is missing"]);
+  assert.deepEqual(searchProblems("{nope", new Set(["/pagefind/pagefind.js"]), pages), ["the palette's alias index does not parse"]);
+});
+
+const noindexPage = `<html><head><title>Search · open-points</title><meta name="description" content="d"><meta name="robots" content="noindex"></head><body><h1>Search</h1></body></html>`;
+
+test("a noindex page needs no canonical but still needs a title, a description, one h1 and parsable JSON-LD", () => {
+  assert.deepEqual(pageProblems(noindexPage, "/search/", { noindex: true }), []);
+  const bad = noindexPage.replace(/<title>[^<]*<\/title>/, "").replace("<h1>Search</h1>", "<h1>A</h1><h1>B</h1>").replace("</head>", `<script type="application/ld+json">{nope</script></head>`);
+  assert.deepEqual(pageProblems(bad, "/search/", { noindex: true }), ["missing <title>", "more than one <h1>", "JSON-LD does not parse"]);
+  assert.ok(pageProblems(noindexPage, "/search/").some((p) => p.startsWith("canonical is missing")));
+});
+
+test("inline Pagefind meta is one key:value without commas; values with commas go through an attribute", () => {
+  assert.deepEqual(pagefindMetaProblems(`<main data-pagefind-meta="kind:Card"><meta data-pagefind-meta="title[content]" content="Cards, points and more">`), []);
+  assert.deepEqual(pagefindMetaProblems(`<main data-pagefind-meta="kind:Page, title:Cards, points">`), ["Pagefind meta \"kind:Page, title:Cards, points\" has a comma; Pagefind would split it"]);
+});
+
+const withLd = (...blocks: string[]) => good.replace(/<script[^>]*>[^<]*<\/script>/, blocks.map((b) => `<script data-x="1" type="application/ld+json" id="a">${b}</script>`).join(""));
+const webPage = `{"@context":"https://schema.org","@graph":[{"@type":"WebPage"},{"@type":"Airline"}]}`;
+const breadcrumb = `{"@type":"BreadcrumbList"}`;
+
+test("JSON-LD is found whatever the attribute order, and bad JSON is still reported", () => {
+  assert.deepEqual(pageProblems(withLd(webPage, breadcrumb), "/cards/", { entity: true }), []);
+  assert.deepEqual(pageProblems(withLd("{nope"), "/cards/"), ["JSON-LD does not parse"]);
+});
+
+test("an entity page needs a WebPage and a BreadcrumbList in its JSON-LD", () => {
+  assert.deepEqual(pageProblems(withLd(), "/cards/", { entity: true }), ["no WebPage JSON-LD", "no BreadcrumbList JSON-LD"]);
+  assert.deepEqual(pageProblems(withLd(webPage), "/cards/", { entity: true }), ["no BreadcrumbList JSON-LD"]);
+  assert.deepEqual(pageProblems(withLd(breadcrumb), "/cards/", { entity: true }), ["no WebPage JSON-LD"]);
+  assert.deepEqual(pageProblems(withLd(), "/cards/"), []);
+});
+
+test("an empty title is reported, and a page needs exactly one h1", () => {
+  assert.deepEqual(pageProblems(good.replace("X · open-points", " "), "/cards/"), ["empty <title>"]);
+  assert.deepEqual(pageProblems(good.replace("<h1>X</h1>", ""), "/cards/"), ["missing <h1>"]);
+  assert.deepEqual(pageProblems(noindexPage.replace("<h1>Search</h1>", ""), "/search/", { noindex: true }), ["missing <h1>"]);
+});
+
+test("only a script of type application/ld+json counts, not a data-type look-alike", () => {
+  const fake = good.replace('<script type="application/ld+json">{"a":1}</script>', '<script data-type="application/ld+json">{nope</script>');
+  assert.deepEqual(pageProblems(fake, "/cards/"), []);
+});
+
+test("an array @type is read", () => {
+  const html = withLd(`{"@type":["Thing","WebPage"]}`, breadcrumb);
+  assert.deepEqual(pageProblems(html, "/cards/", { entity: true }), []);
+});
+
+test("every indexable page but the home page needs a BreadcrumbList", () => {
+  assert.deepEqual(pageProblems(withLd(webPage), "/cards/", { breadcrumb: true }), ["no BreadcrumbList JSON-LD"]);
+  assert.deepEqual(pageProblems(withLd(breadcrumb), "/cards/", { breadcrumb: true }), []);
+  assert.deepEqual(pageProblems(withLd(webPage), "/cards/"), []);
+});
+
+test("the 404 page must link every index page", () => {
+  const html = `<html><body><a href="/cards/">Cards</a><a href="/about/">About</a></body></html>`;
+  assert.deepEqual(notFoundProblems(html, ["/cards/", "/programs/", "/about/"]), ["the 404 page doesn't link /programs/"]);
+  assert.deepEqual(notFoundProblems(html, ["/cards/", "/about/"]), []);
+  assert.deepEqual(notFoundProblems(null, ["/cards/"]), ["the 404 page is missing"]);
 });

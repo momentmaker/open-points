@@ -1,0 +1,73 @@
+---
+import SearchBox from "../../components/SearchBox.astro";
+import Base from "../../layouts/Base.astro";
+
+const INDEXES = [
+  { href: "/cards/", text: "Cards" },
+  { href: "/programs/", text: "Programs" },
+  { href: "/airlines/", text: "Airlines" },
+  { href: "/alliances/", text: "Alliances" },
+  { href: "/issuers/", text: "Issuers" },
+  { href: "/charts/", text: "Charts" },
+  { href: "/transfers/", text: "Transfers" },
+  { href: "/changes/", text: "Changes" },
+];
+---
+
+<Base
+  title="Search"
+  description="Search every card, points program, airline, alliance, issuer and award chart on open-points."
+  path="/search/"
+  noindex
+>
+  <h1>Search</h1>
+  <div class="find">
+    <SearchBox id="page" hidden />
+  </div>
+  <noscript>
+    <p class="note">Search needs JavaScript. Every page can also be reached from these lists.</p>
+  </noscript>
+
+  <section class="browse" aria-labelledby="browse">
+    <h2 id="browse">Browse instead</h2>
+    <ul>
+      {INDEXES.map((link) => <li><a href={link.href}>{link.text}</a></li>)}
+    </ul>
+  </section>
+</Base>
+
+<script>
+  import { queryFromUrl } from "../../lib/palette";
+  import { start } from "../../scripts/palette-ui";
+
+  const box = document.querySelector<HTMLElement>('[data-search-id="page"]');
+  const input = box?.querySelector<HTMLInputElement>("[data-search-input]");
+  if (box && input) {
+    const query = queryFromUrl(location.search);
+    input.value = query;
+    box.hidden = false;
+    start(box, {
+      preload: query !== "",
+      maxHits: 50,
+      moreLink: false,
+      onQuery: (text) => history.replaceState(null, "", text ? `?q=${encodeURIComponent(text)}` : location.pathname),
+    });
+  }
+</script>
+
+<style>
+  .find {
+    max-width: 48rem;
+    margin-bottom: var(--s6);
+  }
+  .note { margin-bottom: var(--s5); }
+  .browse h2 { font-size: 1rem; }
+  .browse ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s2) var(--s5);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+</style>

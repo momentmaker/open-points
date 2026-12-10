@@ -1,4 +1,4 @@
-import { stateOf, type Dataset } from "../../../src/dataset.js";
+import { stateOf, type Dataset, type Entity } from "../../../src/dataset.js";
 
 const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
@@ -17,9 +17,14 @@ export function categoryNames(dataset: Dataset): Record<string, string> {
 
 type State = Record<string, any>;
 
-export function entityName(dataset: Dataset, id: string, today: string, from: string): string {
+export function entityOf(dataset: Dataset, id: string, from: string): Entity {
   const entity = dataset.entities.get(id);
   if (!entity) throw new Error(`${from}: "${id}" is not in the dataset`);
+  return entity;
+}
+
+export function entityName(dataset: Dataset, id: string, today: string, from: string): string {
+  const entity = entityOf(dataset, id, from);
   const state = (stateOf(entity, { asOf: today }) ?? stateOf(entity)) as State | null;
   const name = state?.name?.en ?? (entity.kind === "rule" ? state?.summary?.en : undefined);
   if (typeof name === "string") return name;

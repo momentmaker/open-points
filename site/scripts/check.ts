@@ -2,12 +2,19 @@ import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 import { siteData } from "../src/lib/data.js";
-import { readVerified } from "../src/lib/status.js";
+import { allianceView } from "../src/model/alliance.js";
 import { cardView } from "../src/model/card.js";
-import { brokenLinks, missingCardPages, pageProblems, sitemapGaps } from "./check-lib.js";
+import { carrierView } from "../src/model/carrier.js";
+import { awardChartView, hotelChartView } from "../src/model/chart.js";
+import { issuerView } from "../src/model/issuer.js";
+import { INDEX_PAGES, PAGES_LIVE, pagePath } from "../src/model/paths.js";
+import { programView } from "../src/model/program.js";
+import { readVerified } from "../src/lib/status.js";
+import { brokenLinks, feedProblems, notFoundProblems, isNoindex, pagefindMetaProblems, expectedEntityPaths, missingEntityPages, pageProblems, searchProblems, sitemapProblems, strayFeeds } from "./check-lib.js";
 
 const DIST = fileURLToPath(new URL("../dist/", import.meta.url));
 const NOT_FOUND = "/404.html";
+const ALIASES = "/search/aliases.json";
 
 function walk(dir: string): string[] {
   return readdirSync(dir).flatMap((name) => {
@@ -25,25 +32,49 @@ for (const file of walk(DIST)) {
   else files.add(path);
 }
 
-const indexable = new Set([...pages.keys()].filter((path) => path !== NOT_FOUND));
+const indexable = new Set([...pages.keys()].filter((path) => path !== NOT_FOUND && !isNoindex(pages.get(path)!)));
 const problems: string[] = [];
-
-for (const path of indexable) for (const p of pageProblems(pages.get(path)!, path)) problems.push(`${path}: ${p}`);
-problems.push(...brokenLinks(pages, files).map((p) => `broken link ${p}`));
 
 const { dataset, today } = siteData();
 const verified = readVerified(process.env.OP_STATUS_DIR);
-const cardIds = [...dataset.entities.values()]
-  .filter((e) => e.kind === "card" && cardView(dataset, e.id, today, verified) !== null)
-  .map((e) => e.id);
+const expected = expectedEntityPaths(
+  [...dataset.entities.values()],
+  PAGES_LIVE,
+  {
+    card: (id) => cardView(dataset, id, today, verified),
+    program: (id) => programView(dataset, id, today),
+    carrier: (id) => carrierView(dataset, id, today),
+    alliance: (id) => allianceView(dataset, id, today),
+    issuer: (id) => issuerView(dataset, id, today),
+    "award-chart": (id) => awardChartView(dataset, id, today),
+    "hotel-chart": (id) => hotelChartView(dataset, id, today),
+  },
+  pagePath,
+);
+const entityPaths = expected.paths;
+const entityPathSet = new Set(entityPaths);
+problems.push(...expected.problems);
+if (entityPaths.length === 0) problems.push("no entity pages are expected; the check would pass on nothing");
+
+for (const [path, html] of pages) {
+  for (const p of [...pageProblems(html, path, { noindex: !indexable.has(path), entity: entityPathSet.has(path), breadcrumb: indexable.has(path) && path !== "/" }), ...pagefindMetaProblems(html)]) problems.push(`${path}: ${p}`);
+}
+problems.push(...brokenLinks(pages, files).map((p) => `broken link ${p}`));
+problems.push(...notFoundProblems(pages.get(NOT_FOUND) ?? null, INDEX_PAGES.map((p) => p.href)));
+
 const sitemap = files.has("/sitemap.xml") ? readFileSync(join(DIST, "sitemap.xml"), "utf8") : "";
 if (!sitemap) problems.push("sitemap.xml is missing");
 if (!files.has("/robots.txt")) problems.push("robots.txt is missing");
-problems.push(...sitemapGaps(sitemap, indexable).map((p) => `sitemap lacks ${p}`));
-problems.push(...missingCardPages(cardIds, indexable).map((id) => `no page for card ${id}`));
+problems.push(...sitemapProblems(sitemap, indexable, today));
+problems.push(...missingEntityPages(entityPaths, indexable).map((path) => `no page for entity ${path}`));
+const feeds = [...files].filter((path) => /\/feed\.(xml|json)$/.test(path));
+for (const path of feeds) for (const p of feedProblems(path, readFileSync(join(DIST, path), "utf8"))) problems.push(`${path}: ${p}`);
+if (!files.has("/feed.xml") || !files.has("/feed.json")) problems.push("the site-wide feeds are missing");
+problems.push(...strayFeeds(files, indexable));
+problems.push(...searchProblems(files.has(ALIASES) ? readFileSync(join(DIST, ALIASES), "utf8") : null, files, indexable));
 
 if (problems.length > 0) {
   console.error(problems.join("\n"));
   process.exit(1);
 }
-console.log(`Site checks passed: ${indexable.size} pages`);
+console.log(`Site checks passed: ${indexable.size} pages, ${feeds.length} feeds`);

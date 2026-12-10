@@ -1,0 +1,9 @@
+---
+interface Props {
+  items: { id: string; name: string; path: string }[];
+}
+
+const { items } = Astro.props;
+---
+
+{items.map((item, i) => <>{i > 0 && ", "}<a href={item.path}>{item.name}</a></>)}

@@ -1,7 +1,9 @@
 import type { Board } from "../model/board.js";
+import type { FilterKey } from "../model/changes.js";
+import type { EventKind } from "../model/events.js";
 import type { SeriesPoint, Standing } from "../model/standing.js";
 import type { CardStatus } from "../model/view.js";
-import { date, daysUntil, points, pointsShort } from "./format.js";
+import { date, daysUntil, inDays, plural, points, pointsShort } from "./format.js";
 
 const FRESH_DAYS = 14;
 
@@ -38,6 +40,35 @@ const SOURCE_KINDS: Record<string, string> = {
   blog: "Blog",
   forum: "Forum",
 };
+
+const EVENT_KINDS: Record<EventKind, string> = {
+  offer: "Offer",
+  fee: "Fee",
+  earn: "Earn",
+  partner: "Partner",
+  chart: "Chart",
+  other: "Terms",
+};
+
+const FILTERS: Record<FilterKey, string> = {
+  offers: "Offers",
+  fees: "Fees",
+  earn: "Earn",
+  partners: "Partners & charts",
+  other: "Other",
+};
+
+export function eventKindText(kind: EventKind): string {
+  return EVENT_KINDS[kind];
+}
+
+export function filterText(key: FilterKey): string {
+  return FILTERS[key];
+}
+
+export function whenText(item: { exact: boolean; start: string; end: string }): string {
+  return item.exact ? `on ${date(item.end)}` : `between ${date(item.start)} and ${date(item.end)}`;
+}
 
 export function networkName(network: string | null): string {
   if (network === null) return "Not recorded";
@@ -94,10 +125,28 @@ export function freshTone(verified: string, today: string): "good" | "warn" {
   return daysUntil(verified, today) <= FRESH_DAYS ? "good" : "warn";
 }
 
+export function countdownText(i: { exact: boolean; by: boolean; days: number }): string {
+  if (i.exact) return inDays(i.days);
+  return `${inDays(i.days)} ${i.by ? "at the latest" : "at the earliest"}`;
+}
+
+export function monthAnswer(m: { counts: Board["changesThisMonth"]; existing: number }, name: string, current: boolean): string {
+  const when = current ? `So far in ${name}` : `In ${name}`;
+  if (m.counts.total > 0) {
+    const another = m.existing === 1
+      ? " One more change, only for existing cardholders, took effect too."
+      : m.existing > 1 ? ` Another ${m.existing} changes only for existing cardholders took effect too.` : "";
+    return `${when}, ${plural(m.counts.total, "change")} took effect (${changesSplit(m.counts)}).${another}`;
+  }
+  if (m.existing > 0) return `${when}, ${plural(m.existing, "change")} only for existing cardholders took effect, and no other change is recorded.`;
+  return `No change is recorded as taking effect in ${name}${current ? " so far" : ""}.`;
+}
+
 export function changesSplit(c: Board["changesThisMonth"]): string | null {
   const parts = [
     [c.offers, c.offers === 1 ? "offer" : "offers"],
     [c.fees, c.fees === 1 ? "fee" : "fees"],
+    [c.earn, "earn"],
     [c.partnersAndCharts, c.partnersAndCharts === 1 ? "partner or chart" : "partners & charts"],
     [c.other, "other"],
   ] as const;
@@ -115,4 +164,43 @@ export function atHighBadge(o: { points: number; upTo: boolean; standing: Standi
 export function seriesWhen(p: SeriesPoint, current: boolean): { text: string; window: string | null } {
   if (p.exact) return { text: `${current ? "Since" : "From"} ${date(p.start)}`, window: null };
   return { text: `In effect by ${date(p.end)}`, window: `started between ${date(p.start)} and ${date(p.end)}` };
+}
+
+const POOLING: Record<string, string> = {
+  "own-cards": "Between your own cards",
+  household: "Within a household",
+  anyone: "With anyone",
+  none: "Not allowed",
+};
+
+export function poolingText(pooling: string | null): string {
+  return pooling === null ? "Not recorded" : (POOLING[pooling] ?? pooling);
+}
+
+const PRICING: Record<string, string> = { chart: "Published chart", dynamic: "Dynamic", unknown: "Not recorded", "no-own-table": "No table for its own flights recorded" };
+
+export function pricingText(chart: { pricing: string } | null): string {
+  return chart === null ? "No chart recorded" : (PRICING[chart.pricing] ?? chart.pricing);
+}
+
+export function minimumText(minimum: number | "none" | null): string {
+  if (minimum === null) return "Not recorded";
+  return minimum === "none" ? "None" : points(minimum);
+}
+
+export function memberTotal(count: number, complete: boolean): string {
+  return complete ? String(count) : `At least ${count}`;
+}
+
+export function memberCount(count: number, complete: boolean, word: string): string {
+  return complete ? plural(count, word) : `at least ${plural(count, word)}`;
+}
+
+export function noneOrUnrecorded<T>(value: T | "none" | null): T | string {
+  return value === "none" ? "None" : value === null ? "Not recorded" : value;
+}
+
+export function cardCount(open: number, closed: number): string {
+  if (closed === 0) return String(open);
+  return open === 0 ? `${closed} closed` : `${open} + ${closed} closed`;
 }

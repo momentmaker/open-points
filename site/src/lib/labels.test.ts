@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { atHighBadge, changesSplit, channelText, freshTone, fxText, networkName, offerAmount, offerUnit, seriesPoints, seriesShort, seriesWhen, sourceKindText, standingBadge, statusText } from "./labels.js";
+import { atHighBadge, cardCount, changesSplit, countdownText, memberTotal, monthAnswer, channelText, eventKindText, filterText, whenText, freshTone, fxText, memberCount, minimumText, networkName, noneOrUnrecorded, offerAmount, offerUnit, seriesPoints, seriesShort, seriesWhen, poolingText, pricingText, sourceKindText, standingBadge, statusText } from "./labels.js";
 
 test("networks read as their brand names, unknown as not recorded", () => {
   assert.equal(networkName("visa"), "Visa");
@@ -70,9 +70,31 @@ test("a freshness mark is green within 14 days and amber after", () => {
 });
 
 test("the changes split names only the kinds that changed", () => {
-  assert.equal(changesSplit({ total: 14, offers: 10, fees: 0, partnersAndCharts: 4, other: 0 }), "10 offers · 4 partners & charts");
-  assert.equal(changesSplit({ total: 3, offers: 1, fees: 1, partnersAndCharts: 0, other: 1 }), "1 offer · 1 fee · 1 other");
-  assert.equal(changesSplit({ total: 0, offers: 0, fees: 0, partnersAndCharts: 0, other: 0 }), null);
+  assert.equal(changesSplit({ total: 14, offers: 10, fees: 0, earn: 0, partnersAndCharts: 4, other: 0 }), "10 offers · 4 partners & charts");
+  assert.equal(changesSplit({ total: 4, offers: 1, fees: 1, earn: 1, partnersAndCharts: 0, other: 1 }), "1 offer · 1 fee · 1 earn · 1 other");
+  assert.equal(changesSplit({ total: 8, offers: 0, fees: 0, earn: 5, partnersAndCharts: 1, other: 2 }), "5 earn · 1 partner or chart · 2 other");
+  assert.equal(changesSplit({ total: 0, offers: 0, fees: 0, earn: 0, partnersAndCharts: 0, other: 0 }), null);
+});
+
+test("a month's answer counts its changes and words a single existing-cardholder change in the singular", () => {
+  const counts = { total: 3, offers: 2, fees: 1, earn: 0, partnersAndCharts: 0, other: 0 };
+  const none = { total: 0, offers: 0, fees: 0, earn: 0, partnersAndCharts: 0, other: 0 };
+  assert.equal(monthAnswer({ counts, existing: 0 }, "March 2026", false), "In March 2026, 3 changes took effect (2 offers · 1 fee).");
+  assert.equal(monthAnswer({ counts, existing: 1 }, "March 2026", false), "In March 2026, 3 changes took effect (2 offers · 1 fee). One more change, only for existing cardholders, took effect too.");
+  assert.equal(monthAnswer({ counts, existing: 2 }, "March 2026", true), "So far in March 2026, 3 changes took effect (2 offers · 1 fee). Another 2 changes only for existing cardholders took effect too.");
+  assert.equal(monthAnswer({ counts: none, existing: 1 }, "March 2026", false), "In March 2026, 1 change only for existing cardholders took effect, and no other change is recorded.");
+  assert.equal(monthAnswer({ counts: none, existing: 0 }, "March 2026", true), "No change is recorded as taking effect in March 2026 so far.");
+});
+
+test("a countdown says at the latest for a change dated by its window's end, and at the earliest for one dated by its start", () => {
+  assert.equal(countdownText({ exact: true, by: false, days: 3 }), "in 3 days");
+  assert.equal(countdownText({ exact: false, by: true, days: 112 }), "in 112 days at the latest");
+  assert.equal(countdownText({ exact: false, by: false, days: 5 }), "in 5 days at the earliest");
+});
+
+test("a member total standing alone says at least when the list may be incomplete, never N+", () => {
+  assert.equal(memberTotal(26, true), "26");
+  assert.equal(memberTotal(26, false), "At least 26");
 });
 
 test("an offer at its high is badged with its points, saying up to and which way it stands", () => {
@@ -90,4 +112,42 @@ test("a history row states an exact date as since or from, and an uncertain one 
   assert.deepEqual(seriesWhen(exact, false), { text: "From Dec 22, 2025", window: null });
   assert.deepEqual(seriesWhen(uncertain, true), { text: "In effect by Dec 2, 2026", window: "started between Dec 22, 2025 and Dec 2, 2026" });
   assert.deepEqual(seriesWhen(uncertain, false), { text: "In effect by Dec 2, 2026", window: "started between Dec 22, 2025 and Dec 2, 2026" });
+});
+
+test("pooling reads as who can share points; unknown as not recorded", () => {
+  assert.deepEqual(["own-cards", "household", "anyone", "none", null].map(poolingText), ["Between your own cards", "Within a household", "With anyone", "Not allowed", "Not recorded"]);
+});
+
+test("award pricing reads as chart, dynamic, not recorded, or no chart", () => {
+  assert.deepEqual([pricingText({ pricing: "chart" }), pricingText({ pricing: "dynamic" }), pricingText({ pricing: "unknown" }), pricingText(null)], ["Published chart", "Dynamic", "Not recorded", "No chart recorded"]);
+  assert.equal(pricingText({ pricing: "no-own-table" }), "No table for its own flights recorded");
+});
+
+test("a transfer minimum reads in points, none, or not recorded", () => {
+  assert.deepEqual([minimumText(1000), minimumText("none"), minimumText(null)], ["1,000", "None", "Not recorded"]);
+});
+
+test("a change's kind reads as one word, and each filter names what it shows", () => {
+  assert.deepEqual((["offer", "fee", "earn", "partner", "chart", "other"] as const).map(eventKindText), ["Offer", "Fee", "Earn", "Partner", "Chart", "Terms"]);
+  assert.deepEqual((["offers", "fees", "earn", "partners", "other"] as const).map(filterText), ["Offers", "Fees", "Earn", "Partners & charts", "Other"]);
+});
+
+test("a change's date reads as a day, or as a window when the record isn't exact", () => {
+  assert.equal(whenText({ exact: true, start: "2026-12-09", end: "2026-12-09" }), "on Dec 9, 2026");
+  assert.equal(whenText({ exact: false, start: "2026-11-01", end: "2026-11-30" }), "between Nov 1, 2026 and Nov 30, 2026");
+});
+
+test("a member count says at least when the list may be incomplete", () => {
+  assert.equal(memberCount(26, true, "member"), "26 members");
+  assert.equal(memberCount(1, true, "member airline"), "1 member airline");
+  assert.equal(memberCount(26, false, "member"), "at least 26 members");
+});
+
+test("a value recorded as none reads None, a missing one Not recorded, anything else as itself", () => {
+  const program = { id: "global/programs/x", name: "X", path: "/programs/x/" };
+  assert.deepEqual([noneOrUnrecorded("none"), noneOrUnrecorded(null), noneOrUnrecorded(program)], ["None", "Not recorded", program]);
+});
+
+test("a card count adds closed cards only when there are some, and drops a zero open count", () => {
+  assert.deepEqual([cardCount(3, 0), cardCount(3, 1), cardCount(0, 1), cardCount(0, 0)], ["3", "3 + 1 closed", "1 closed", "0"]);
 });

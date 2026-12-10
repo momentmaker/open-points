@@ -1,27 +1,84 @@
+import type { Kind } from "../../src/kinds.js";
+import { isValidFullDate } from "../../src/dates.js";
+import { xmlProblems } from "../src/lib/xml.js";
+
 const SITE = "https://op.iexj.com";
 
 function count(html: string, pattern: RegExp): number {
   return (html.match(pattern) ?? []).length;
 }
 
-export function pageProblems(html: string, path: string): string[] {
+const JSON_LD = /<script\b[^>]*(?<![\w-])type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/g;
+
+function jsonLdTypes(blocks: unknown[]): Set<string> {
+  const types = new Set<string>();
+  const visit = (node: unknown): void => {
+    if (Array.isArray(node)) return node.forEach(visit);
+    if (typeof node !== "object" || node === null) return;
+    const { "@type": type, "@graph": graph } = node as Record<string, unknown>;
+    for (const t of [type].flat()) if (typeof t === "string") types.add(t);
+    visit(graph);
+  };
+  blocks.forEach(visit);
+  return types;
+}
+
+export function pageProblems(html: string, path: string, { noindex = false, entity = false, breadcrumb = false }: { noindex?: boolean; entity?: boolean; breadcrumb?: boolean } = {}): string[] {
   const problems: string[] = [];
   const head = html.match(/<head[\s>][\s\S]*?<\/head>/)?.[0] ?? "";
   const titles = count(head, /<title[\s>]/g);
   if (titles === 0) problems.push("missing <title>");
   if (titles > 1) problems.push("more than one <title>");
+  if (titles === 1 && !/<title[^>]*>\s*[^\s<][^<]*<\/title>/.test(head)) problems.push("empty <title>");
   if (!/<meta\s+name="description"\s+content="[^"]+"/.test(html)) problems.push("missing meta description");
   const canonical = html.match(/<link\s+rel="canonical"\s+href="([^"]*)"/)?.[1];
-  if (canonical !== `${SITE}${path}`) problems.push(`canonical is ${canonical ?? "missing"}, expected ${SITE}${path}`);
-  if (count(html, /<h1[\s>]/g) > 1) problems.push("more than one <h1>");
-  for (const [, json] of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
+  if (!noindex && canonical !== `${SITE}${path}`) problems.push(`canonical is ${canonical ?? "missing"}, expected ${SITE}${path}`);
+  const h1s = count(html, /<h1[\s>]/g);
+  if (h1s === 0) problems.push("missing <h1>");
+  if (h1s > 1) problems.push("more than one <h1>");
+  const blocks: unknown[] = [];
+  for (const [, json] of html.matchAll(JSON_LD)) {
     try {
-      JSON.parse(json!);
+      blocks.push(JSON.parse(json!));
     } catch {
       problems.push("JSON-LD does not parse");
     }
   }
+  const types = jsonLdTypes(blocks);
+  if (entity && !types.has("WebPage")) problems.push("no WebPage JSON-LD");
+  if ((entity || breadcrumb) && !types.has("BreadcrumbList")) problems.push("no BreadcrumbList JSON-LD");
   return problems;
+}
+
+export function isNoindex(html: string): boolean {
+  return /<meta\s+name="robots"\s+content="[^"]*noindex/.test(html);
+}
+
+export function pagefindMetaProblems(html: string): string[] {
+  return [...html.matchAll(/data-pagefind-meta="([^"]*)"/g)]
+    .map(([, value]) => value!)
+    .filter((value) => value.includes(","))
+    .map((value) => `Pagefind meta "${value}" has a comma; Pagefind would split it`);
+}
+
+export function searchProblems(aliasJson: string | null, files: Set<string>, pages: Set<string>): string[] {
+  const problems: string[] = [];
+  if (!files.has("/pagefind/pagefind.js")) problems.push("the Pagefind index is missing (run pagefind after astro build)");
+  if (aliasJson === null) return [...problems, "the palette's alias index is missing"];
+  let targets: { path: string }[];
+  try {
+    targets = JSON.parse(aliasJson).targets;
+  } catch {
+    return [...problems, "the palette's alias index does not parse"];
+  }
+  for (const { path } of targets) if (!pages.has(path)) problems.push(`the palette jumps to ${path}, which has no page`);
+  return problems;
+}
+
+export function notFoundProblems(html: string | null, indexes: string[]): string[] {
+  if (html === null) return ["the 404 page is missing"];
+  const linked = new Set([...html.matchAll(/<a\b[^>]*\bhref="([^"]*)"/g)].map((m) => m[1]));
+  return indexes.filter((href) => !linked.has(href)).map((href) => `the 404 page doesn't link ${href}`);
 }
 
 export function brokenLinks(pages: Map<string, string>, files: Set<string>): string[] {
@@ -36,13 +93,72 @@ export function brokenLinks(pages: Map<string, string>, files: Set<string>): str
   return broken;
 }
 
-export function missingCardPages(cardIds: string[], pages: Set<string>): string[] {
-  return cardIds.filter((id) => {
-    const [, , issuer, slug] = id.split("/");
-    return !pages.has(`/cards/${issuer}/${slug}/`);
-  });
+export function expectedEntityPaths(
+  entities: { id: string; kind: Kind }[],
+  live: ReadonlySet<Kind>,
+  viewOf: Partial<Record<Kind, (id: string) => unknown>>,
+  pathOf: (id: string) => string | null,
+): { paths: string[]; problems: string[] } {
+  const paths: string[] = [];
+  const problems: string[] = [];
+  for (const { id, kind } of entities) {
+    if (!live.has(kind)) continue;
+    const view = viewOf[kind];
+    if (!view) problems.push(`no view function checks ${kind} pages (${id})`);
+    else if (view(id) !== null) paths.push(pathOf(id) ?? `${id} has no page path`);
+  }
+  return { paths, problems };
 }
 
-export function sitemapGaps(sitemap: string, pages: Set<string>): string[] {
-  return [...pages].filter((path) => !sitemap.includes(`<loc>${SITE}${path}</loc>`));
+export function missingEntityPages(expectedPaths: string[], pages: Set<string>): string[] {
+  return expectedPaths.filter((path) => !pages.has(path));
+}
+
+const LASTMOD_DATE = /^\d{4}-\d{2}-\d{2}$/;
+
+export function sitemapProblems(sitemap: string, pages: Set<string>, buildDate: string): string[] {
+  const problems: string[] = [];
+  const listed = new Map<string, string | undefined>();
+  for (const [, body] of sitemap.matchAll(/<url>([\s\S]*?)<\/url>/g)) {
+    const loc = body!.match(/<loc>([^<]*)<\/loc>/)?.[1];
+    if (loc === undefined) continue;
+    if (!loc.startsWith(SITE)) problems.push(`sitemap lists ${loc}, which is not on ${SITE}`);
+    else if (listed.has(loc.slice(SITE.length))) problems.push(`sitemap lists ${loc.slice(SITE.length)} twice`);
+    else listed.set(loc.slice(SITE.length), body!.match(/<lastmod>([^<]*)<\/lastmod>/)?.[1]);
+  }
+  for (const path of pages) if (!listed.has(path)) problems.push(`sitemap lacks ${path}`);
+  for (const [path, lastmod] of listed) {
+    if (!pages.has(path)) problems.push(`sitemap lists ${path}, which has no page`);
+    if (lastmod === undefined) problems.push(`sitemap has no lastmod for ${path}`);
+    else if (!LASTMOD_DATE.test(lastmod) || !isValidFullDate(lastmod)) problems.push(`sitemap lastmod ${lastmod} for ${path} is not a YYYY-MM-DD date`);
+    else if (lastmod > buildDate) problems.push(`sitemap lastmod ${lastmod} for ${path} is after the build date ${buildDate}`);
+  }
+  return problems;
+}
+
+const FEED = /^(.*\/)feed\.(xml|json)$/;
+
+function jsonFeedProblems(text: string): string[] {
+  try {
+    const feed = JSON.parse(text);
+    if (feed?.version !== "https://jsonfeed.org/version/1.1") return ["not a JSON Feed 1.1"];
+    return Array.isArray(feed.items) ? [] : ["JSON Feed has no items array"];
+  } catch {
+    return ["JSON Feed does not parse"];
+  }
+}
+
+export function feedProblems(path: string, text: string): string[] {
+  if (path.endsWith(".json")) return jsonFeedProblems(text);
+  const problems = xmlProblems(text);
+  if (!/^<\?xml[^>]*\?>\s*<feed xmlns="http:\/\/www\.w3\.org\/2005\/Atom"/.test(text)) problems.push("not an Atom feed");
+  return problems;
+}
+
+export function strayFeeds(files: Set<string>, pages: Set<string>): string[] {
+  const dirs = new Set([...files].flatMap((file) => file.match(FEED)?.[1] ?? []));
+  return [...dirs].flatMap((dir) => [
+    ...["xml", "json"].filter((ext) => !files.has(`${dir}feed.${ext}`)).map((ext) => `${dir}feed.${ext} is missing`),
+    ...(pages.has(dir) ? [] : [`${dir} has feeds but no page`]),
+  ]);
 }

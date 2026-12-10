@@ -1,0 +1,222 @@
+---
+import Badge from "../../components/Badge.astro";
+import EntityPage from "../../components/EntityPage.astro";
+import NameList from "../../components/NameList.astro";
+import Readout from "../../components/Readout.astro";
+import TransferTable from "../../components/TransferTable.astro";
+import { siteData } from "../../lib/data";
+import { listText, plural } from "../../lib/format";
+import { poolingText, pricingText } from "../../lib/labels";
+import { entityDescription, programJsonLd, programTitle } from "../../lib/seo";
+import { outsidePartners, programView, windowText, type ProgramView } from "../../model/program";
+import { sharedGate, type TransferLine } from "../../model/transfers";
+import { entityFeedLinks } from "../../model/feed";
+
+export function getStaticPaths() {
+  const { dataset, today } = siteData();
+  return [...dataset.entities.values()]
+    .filter((entity) => entity.kind === "program")
+    .map((entity) => programView(dataset, entity.id, today))
+    .filter((view): view is ProgramView => view !== null)
+    .map((view) => ({ params: { slug: view.slug }, props: { view } }));
+}
+
+interface Props {
+  view: ProgramView;
+}
+
+const { view: v } = Astro.props;
+const { basics } = v;
+const url = new URL(basics.path, Astro.site).href;
+
+const KINDS: Record<string, string> = { bank: "Bank program", airline: "Airline program", hotel: "Hotel program", retail: "Retail program" };
+const earning = v.earnedBy.length + v.earnedByClosed.length;
+const earningSub = earning === 0 ? undefined : v.earnedByClosed.length === 0 ? "Open to new applicants" : v.earnedBy.length === 0 ? "Closed to new applicants" : `${v.earnedBy.length} open to new applicants, ${v.earnedByClosed.length} closed`;
+const outGate = v.type === "bank" ? sharedGate(v.transfersOut) : null;
+const gated = (lines: TransferLine[]) => lines.some((l) => l.requiresAnyCard !== null);
+const chartKind = v.type === "hotel" ? "a hotel chart" : "an award chart";
+const chartName = v.type === "hotel" ? "hotel chart" : "award chart";
+const outside = v.bookable ? outsidePartners(v.bookable) : null;
+const dynamicCarriers = v.chart?.pricing === "chart" ? v.chart.dynamicCarriers : [];
+const dynamicSub = dynamicCarriers.length > 0 ? `Except ${plural(dynamicCarriers.length, "airline")}, priced dynamically` : undefined;
+const endedWhen = (line: TransferLine) => {
+  return line.ended ? windowText(line.ended) : "date not recorded";
+};
+---
+
+<EntityPage
+  {...basics}
+  title={programTitle(v)}
+  description={entityDescription(v.summary)}
+  crumbs={[{ name: "Programs", href: "/programs/" }]}
+  kicker={KINDS[v.type] ?? "Program"}
+  answer={v.summary}
+  jsonLd={[programJsonLd(v, url)]}
+  noChanges="We haven't recorded a change to this program since we started tracking it."
+  feed={entityFeedLinks(basics.path, basics.kind, basics.name)}
+>
+  <Fragment slot="readouts">
+    {v.type === "bank" && <Readout label="Earned by" value={plural(earning, "card")} sub={earningSub} />}
+    {v.operator && <Readout label="Airline" value={v.operator.name} href={v.operator.path} />}
+    {v.type === "airline" && <Readout label="Alliance" value={v.alliance?.name ?? "None recorded"} href={v.alliance?.path} sub={v.alliance?.ends ? `Leaves ${windowText(v.alliance.ends)}` : undefined} />}
+    {v.type !== "bank" && <Readout label="Points from" value={plural(v.transfersIn.length, "program")} sub="Transfer partners" />}
+    {(v.type === "bank" || v.transfersOut.length > 0) && <Readout label="Transfers to" value={plural(v.transfersOut.length, "program")} />}
+    {(v.type === "airline" || v.type === "hotel") && <Readout label="Award pricing" value={pricingText(v.chart)} sub={dynamicSub} />}
+    {(v.type === "bank" || v.pooling !== null) && <Readout label="Pooling" value={poolingText(v.pooling)} />}
+  </Fragment>
+
+  {(v.type === "bank" || earning > 0) && (
+    <section aria-labelledby="earned">
+      <h2 id="earned">Which cards earn {v.name}?</h2>
+      {earning === 0 && <p>No card we track earns {v.name}.</p>}
+      {v.earnedBy.length > 0 && (
+        <ul class="names">
+          {v.earnedBy.map((card) => <li><a href={card.path}>{card.name}</a></li>)}
+        </ul>
+      )}
+      {v.earnedByClosed.length > 0 && (
+        <>
+          <h3 class="label closed">Closed to new applicants</h3>
+          <ul class="names">
+            {v.earnedByClosed.map((card) => <li><a href={card.path}>{card.name}</a></li>)}
+          </ul>
+        </>
+      )}
+    </section>
+  )}
+
+  {v.bookable && v.operator && (
+    <section aria-labelledby="book">
+      <h2 id="book">Which airlines can you book with {v.name}?</h2>
+      <p>What the program's partner rules allow, as recorded; it doesn't mean award seats are available.</p>
+      <dl class="book">
+        <div>
+          <dt class="label">Its own airline</dt>
+          <dd><a href={v.operator.path}>{v.operator.name}</a></dd>
+        </div>
+        {v.bookable.alliance && (
+          <div>
+            <dt class="label"><a href={v.bookable.alliance.path}>{v.bookable.alliance.name}</a> airlines</dt>
+            <dd>
+              {v.bookable.allianceAirlines.length === 0 ? "None recorded" : (
+                <ul class="inline">{v.bookable.allianceAirlines.map((a) => <li><a href={a.path}>{a.name}</a>{a.ends && <> <Badge tone="signal">Until {windowText(a.ends)}</Badge></>}</li>)}</ul>
+              )}
+            </dd>
+          </div>
+        )}
+        <div>
+          <dt class="label">{outside?.label}</dt>
+          <dd>
+            {outside?.missing ? (
+              <span class="missing">{outside.missing === "not recorded" ? "Not recorded" : "None recorded"}</span>
+            ) : (
+              <ul class="partners">
+                {(v.bookable.partners ?? []).map((p) => <li><a href={p.path}>{p.name}</a>{p.ends && <> <Badge tone="signal">Until {windowText(p.ends)}</Badge></>}{p.note && <span class="note">{p.note}</span>}</li>)}
+              </ul>
+            )}
+          </dd>
+        </div>
+        {v.bookable.excluded.length > 0 && (
+          <div>
+            <dt class="label">Alliance airlines it can't book</dt>
+            <dd><ul class="inline">{v.bookable.excluded.map((a) => <li><a href={a.path}>{a.name}</a></li>)}</ul></dd>
+          </div>
+        )}
+      </dl>
+    </section>
+  )}
+
+  {v.type !== "bank" && (
+    <section aria-labelledby="in">
+      <h2 id="in">Where do {v.name} points come from?</h2>
+      {v.transfersIn.length === 0 ? (
+        <p>We haven't recorded any program that transfers to {v.name}.</p>
+      ) : (
+        <>
+          <p>{plural(v.transfersIn.length, "program")} {v.transfersIn.length === 1 ? "transfers" : "transfer"} to {v.name}. The ratio is points sent to points received.</p>
+          <TransferTable lines={v.transfersIn} side="from" caption={`Programs that transfer to ${v.name}`} showCards={gated(v.transfersIn)} />
+        </>
+      )}
+    </section>
+  )}
+
+  {(v.type === "bank" || v.transfersOut.length > 0) && (
+    <section aria-labelledby="out">
+      <h2 id="out">Where can {v.name} points go?</h2>
+      {v.transfersOut.length === 0 ? (
+        <p>We haven't recorded any transfer partners for {v.name}.</p>
+      ) : (
+        <>
+          <p>
+            {v.name} transfers to {plural(v.transfersOut.length, "program")}. The ratio is points sent to points received.
+            {outGate && <> Only these cards can transfer: <NameList items={outGate} />.</>}
+          </p>
+          <TransferTable lines={v.transfersOut} side="to" caption={`Programs ${v.name} transfers to`} showCards={!outGate && gated(v.transfersOut)} />
+        </>
+      )}
+    </section>
+  )}
+
+  {v.ended.length > 0 && (
+    <section aria-labelledby="ended">
+      <h2 id="ended">Which transfers have ended?</h2>
+      <ul class="names">
+        {v.ended.map((line) => (
+          <li><a href={line.from.path}>{line.from.name}</a> to <a href={line.to.path}>{line.to.name}</a>, ended {endedWhen(line)}</li>
+        ))}
+      </ul>
+    </section>
+  )}
+
+  {(v.type === "airline" || v.type === "hotel") && (
+    <section aria-labelledby="chart">
+      <h2 id="chart">Does {v.name} have {chartKind}?</h2>
+      {v.chart === null && <p>We haven't recorded {chartKind} for {v.name}.</p>}
+      {v.chart?.pricing === "chart" && (
+        <p>
+          Yes. {v.name} prices awards by a published chart{dynamicCarriers.length > 0 && <>, except on {listText(dynamicCarriers.map((c) => c.name))}, which {dynamicCarriers.length === 1 ? "is" : "are"} priced dynamically</>}.
+          {" "}<a href={v.chart.path}>The {chartName} as recorded</a>.
+        </p>
+      )}
+      {v.chart?.pricing === "dynamic" && <p>No. {v.name} prices awards dynamically, with no published chart. <a href={v.chart.path}>What we've recorded about its pricing</a>.</p>}
+      {v.chart?.pricing === "unknown" && <p>We haven't recorded how {v.name} prices awards. <a href={v.chart.path}>Its {chartName} record</a>.</p>}
+    </section>
+  )}
+</EntityPage>
+
+<style>
+  section { margin-bottom: var(--s6); }
+  .names {
+    max-width: var(--measure);
+    margin: 0;
+    padding-left: 1.25em;
+  }
+  .names li + li { margin-top: var(--s1); }
+  .closed { margin: var(--s4) 0 var(--s2); font-weight: 400; }
+  .book {
+    display: grid;
+    gap: var(--s3);
+    max-width: var(--measure);
+    margin: 0;
+  }
+  .book dt { margin-bottom: var(--s1); }
+  .book dd { margin: 0; }
+  .inline {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s1) var(--s3);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .partners {
+    margin: 0;
+    padding-left: 1.25em;
+  }
+  .partners li + li { margin-top: var(--s2); }
+  .note {
+    display: block;
+    color: var(--ink-2);
+    font-size: 0.8125rem;
+  }
+</style>

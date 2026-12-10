@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { boardDate, boardWindow, dateWindow, daysShort, daysUntil, flapDate, inDays, money, monthDay, monthYear, percentChange, points, pointsShort, date } from "./format.js";
+import { boardDate, boardWindow, dateWindow, daysShort, daysUntil, flapDate, inDays, money, monthDay, monthName, monthYear, shiftMonth, percentChange, plural, points, pointsShort, date } from "./format.js";
 
 test("money formats cents as whole dollars and says when it's unknown", () => {
   assert.equal(money(79500), "$795");
@@ -54,6 +54,17 @@ test("a month reads as its name and year", () => {
   assert.equal(monthYear("2026-11"), "Nov 2026");
 });
 
+test("months shift across year ends", () => {
+  assert.equal(shiftMonth("2026-12", 1), "2027-01");
+  assert.equal(shiftMonth("2027-01", -1), "2026-12");
+  assert.equal(shiftMonth("2026-03", -15), "2024-12");
+});
+
+test("a month reads in full where it is a heading", () => {
+  assert.equal(monthName("2026-12"), "December 2026");
+  assert.equal(monthName("2013-05"), "May 2013");
+});
+
 test("days ahead read short on the board and in words aloud", () => {
   assert.deepEqual([0, 1, 34].map(daysShort), ["today", "1d", "34d"]);
   assert.deepEqual([0, 1, 34].map(inDays), ["today", "in 1 day", "in 34 days"]);
@@ -63,4 +74,9 @@ test("a percent change carries its sign, with a true minus", () => {
   assert.equal(percentChange(12), "+12%");
   assert.equal(percentChange(-3.5), "−3.5%");
   assert.equal(percentChange(0), "0%");
+});
+
+test("plural adds an s except for one", () => {
+  assert.deepEqual([plural(0, "card"), plural(1, "card"), plural(2, "member airline")], ["0 cards", "1 card", "2 member airlines"]);
+  assert.deepEqual([plural(1, "category", "categories"), plural(14, "category", "categories")], ["1 category", "14 categories"]);
 });

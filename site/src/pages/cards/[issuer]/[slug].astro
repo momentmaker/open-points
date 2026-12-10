@@ -1,18 +1,18 @@
 ---
 import Badge from "../../../components/Badge.astro";
+import EntityPage from "../../../components/EntityPage.astro";
 import Readout from "../../../components/Readout.astro";
 import Sparkline from "../../../components/Sparkline.astro";
-import Timeline from "../../../components/Timeline.astro";
-import Base from "../../../layouts/Base.astro";
 import { siteData } from "../../../lib/data";
-import { date, money, points } from "../../../lib/format";
-import { channelText, freshTone, fxText, offerAmount, offerUnit, seriesPoints, seriesShort, seriesWhen, standingBadge, statusText } from "../../../lib/labels";
-import { breadcrumbJsonLd, cardDescription, cardJsonLd, cardTitle, spendText } from "../../../lib/seo";
+import { date, money, plural, points } from "../../../lib/format";
+import { channelText, fxText, offerAmount, offerUnit, seriesPoints, seriesShort, seriesWhen, standingBadge, statusText } from "../../../lib/labels";
+import { cardDescription, cardJsonLd, cardTitle, spendText } from "../../../lib/seo";
 import { readVerified } from "../../../lib/status";
 import { cardView, displayName, type CardOffer, type CardView } from "../../../model/card";
 import { categoryNames } from "../../../model/names";
 import { inEffectBy, type SeriesPoint } from "../../../model/standing";
-import { dataUrl } from "../../../model/paths";
+import { dataUrl, entityPath } from "../../../model/paths";
+import { entityFeedLinks } from "../../../model/feed";
 
 export function getStaticPaths() {
   const { dataset, today } = siteData();
@@ -29,19 +29,17 @@ interface Props {
 }
 
 const { view: v } = Astro.props;
-const { dataset, today } = siteData();
+const { dataset } = siteData();
 const categories = categoryNames(dataset);
 const name = displayName(v.issuerName, v.name);
-const path = `/cards/${v.issuer}/${v.slug}/`;
+const path = entityPath(v.id);
 const url = new URL(path, Astro.site).href;
-const cardsUrl = new URL("/cards/", Astro.site).href;
 const status = statusText(v.status);
 const badge = standingBadge(v.standing);
 const offer = v.offer;
 const tiered = offer !== null && offer.tiers.length > 1;
 const ends = offer?.ends ?? null;
 const historical = offer === null || offer.points === null;
-const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? "" : "s"}`;
 
 function offerValue(): string {
   if (status) return "None";
@@ -81,33 +79,29 @@ const offerWhen = (o: SeriesPoint, i: number) => seriesWhen(o, !historical && i 
 const feeWhen = (f: SeriesPoint, i: number) => seriesWhen(f, i === v.feeSeries.length - 1);
 const inSentence = (text: string) => text.charAt(0).toLowerCase() + text.slice(1);
 
-const rawJson = dataUrl(v.id);
-const jsonLd = [
-  cardJsonLd(v, url),
-  breadcrumbJsonLd([
-    { name: "Cards", url: cardsUrl },
-    { name, url },
-  ]),
-];
+const fresh = v.verified ? { date: v.verified, text: "Last read from the issuer's page on" } : null;
 ---
 
-<Base title={cardTitle(v)} description={cardDescription(v)} path={path} jsonLd={jsonLd}>
-  <nav class="crumbs label" aria-label="Breadcrumb">
-    <ol>
-      <li><a href="/cards/">Cards</a></li>
-      <li aria-current="page">{name}</li>
-    </ol>
-  </nav>
+<EntityPage
+  title={cardTitle(v)}
+  description={cardDescription(v)}
+  path={path}
+  name={name}
+  rawUrl={dataUrl(v.id)}
+  timeline={v.timeline}
+  crumbs={[{ name: "Cards", href: "/cards/" }]}
+  kicker={v.issuerName}
+  kickerHref={entityPath(v.issuerId)}
+  answer={v.summary}
+  jsonLd={[cardJsonLd(v, url)]}
+  readoutsLabel="Current terms for new applicants"
+  noChanges="We haven't recorded a change to this card since we started tracking it."
+  fresh={fresh}
+  feed={entityFeedLinks(path, "card", name)}
+>
+  {status && <Badge slot="badges" tone="neutral">{status}</Badge>}
 
-  <p class="issuer label">{v.issuerName}</p>
-  <header class="title">
-    <h1>{name}</h1>
-    {status && <Badge tone="neutral">{status}</Badge>}
-  </header>
-
-  <p class="answer">{v.summary}</p>
-
-  <section class="readouts" aria-label="Current terms for new applicants">
+  <Fragment slot="readouts">
     <Readout label="Annual fee" value={money(v.fee.cents)} sub={feeSub} />
     <Readout label="Welcome offer" value={offerValue()} sub={offerSub()}>
       {(badge || ends) && (
@@ -132,7 +126,7 @@ const jsonLd = [
       </Readout>
     )}
     <Readout label="Foreign transaction fee" value={fxText(v.fxBps)} />
-  </section>
+  </Fragment>
 
   <section aria-labelledby="offer-history">
     <h2 id="offer-history">How has the welcome offer changed?</h2>
@@ -212,10 +206,10 @@ const jsonLd = [
   <section aria-labelledby="transfers">
     <h2 id="transfers">Where can the points go?</h2>
     {v.transfers.length === 0 ? (
-      <p>Its points are {v.programName}. We haven't recorded any transfer partners for this card.</p>
+      <p>Its points are <a href={entityPath(v.programId)}>{v.programName}</a>. We haven't recorded any transfer partners for this card.</p>
     ) : (
       <>
-        <p>Its points are {v.programName}, which transfer to {plural(v.transfers.length, "program")} from this card.</p>
+        <p>Its points are <a href={entityPath(v.programId)}>{v.programName}</a>, which transfer to {plural(v.transfers.length, "program")} from this card.</p>
         <div class="panel table-wrap">
           <table>
             <thead>
@@ -227,7 +221,7 @@ const jsonLd = [
             <tbody>
               {v.transfers.map((t) => (
                 <tr>
-                  <td>{t.programName}</td>
+                  <td><a href={entityPath(t.programId)}>{t.programName}</a></td>
                   <td class="num">{t.ratio ?? "Not recorded"}</td>
                 </tr>
               ))}
@@ -247,55 +241,9 @@ const jsonLd = [
     </section>
   )}
 
-  <section aria-labelledby="changes">
-    <h2 id="changes">What changed, and when?</h2>
-    {v.timeline.length === 0 ? (
-      <p>We haven't recorded a change to this card since we started tracking it.</p>
-    ) : (
-      <Timeline entries={v.timeline} />
-    )}
-  </section>
-
-  <footer class="meta">
-    {v.verified && (
-      <p class="fresh"><span class:list={["dot", `dot--${freshTone(v.verified, today)}`]} aria-hidden="true"></span><span>Last read from the issuer's page on <time datetime={v.verified}>{date(v.verified)}</time></span></p>
-    )}
-    <p>Data: <a href={rawJson}>raw JSON</a></p>
-  </footer>
-</Base>
+</EntityPage>
 
 <style>
-  .crumbs ol {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--s2);
-    margin: 0 0 var(--s2);
-    padding: 0;
-    list-style: none;
-  }
-  .crumbs li + li::before {
-    content: "›";
-    margin-inline-end: var(--s2);
-  }
-  .title {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: var(--s2) var(--s3);
-    margin-bottom: var(--s3);
-  }
-  .title h1 { margin: 0; }
-  .answer {
-    font-size: 1.0625rem;
-    line-height: 1.55;
-    margin-bottom: var(--s5);
-  }
-  .readouts {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
-    gap: var(--s3);
-    margin-bottom: var(--s6);
-  }
   .chips {
     display: flex;
     flex-wrap: wrap;
@@ -348,23 +296,4 @@ const jsonLd = [
     padding-left: 1.25em;
   }
   .rules li + li { margin-top: var(--s2); }
-  .meta {
-    padding-top: var(--s4);
-    border-top: 1px solid var(--line);
-    color: var(--ink-2);
-    font-size: 0.875rem;
-  }
-  .fresh {
-    display: flex;
-    align-items: center;
-    gap: var(--s2);
-  }
-  .dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-  }
-  .dot--good { background: var(--good); }
-  .dot--warn { background: var(--warn); }
-  .issuer { margin-bottom: var(--s1); }
 </style>

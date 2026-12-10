@@ -1,0 +1,142 @@
+---
+import Badge from "../../components/Badge.astro";
+import EntityPage from "../../components/EntityPage.astro";
+import Readout from "../../components/Readout.astro";
+import { siteData } from "../../lib/data";
+import { memberTotal, noneOrUnrecorded } from "../../lib/labels";
+import { allianceTitle, entityDescription, webPageJsonLd } from "../../lib/seo";
+import { allianceView, type AllianceView } from "../../model/alliance";
+import { windowText } from "../../model/program";
+import { entityFeedLinks } from "../../model/feed";
+
+export function getStaticPaths() {
+  const { dataset, today } = siteData();
+  return [...dataset.entities.values()]
+    .filter((entity) => entity.kind === "alliance")
+    .map((entity) => allianceView(dataset, entity.id, today))
+    .filter((view): view is AllianceView => view !== null)
+    .map((view) => ({ params: { slug: view.slug }, props: { view } }));
+}
+
+interface Props {
+  view: AllianceView;
+}
+
+const { view: v } = Astro.props;
+const { basics } = v;
+const url = new URL(basics.path, Astro.site).href;
+const title = allianceTitle(v);
+const description = entityDescription(v.summary);
+const leaving = v.members.filter((m) => m.leaves !== null).length;
+---
+
+<EntityPage
+  {...basics}
+  title={title}
+  description={description}
+  crumbs={[{ name: "Airlines", href: "/airlines/" }, { name: "Alliances", href: "/alliances/" }]}
+  kicker="Airline alliance"
+  answer={v.summary}
+  jsonLd={[webPageJsonLd(title, url, description, basics.lastChanged)]}
+  noChanges="We haven't recorded a change to this alliance since we started tracking it."
+  feed={entityFeedLinks(basics.path, basics.kind, basics.name)}
+>
+  <Fragment slot="readouts">
+    <Readout label="Members" value={memberTotal(v.members.length, v.complete)} sub={v.complete ? "As recorded" : "List may be incomplete"} />
+    {leaving > 0 && <Readout label="Leaving" value={String(leaving)} sub="Members with a leave date" />}
+    {v.joining.length > 0 && <Readout label="Joining" value={String(v.joining.length)} />}
+    <Readout label="Programs" value={String(v.programs.length)} sub="Run by member airlines" />
+  </Fragment>
+
+  <section aria-labelledby="members">
+    <h2 id="members">Which airlines are in {v.name}?</h2>
+    {!v.complete && <p class="note-line"><Badge tone="signal">Incomplete</Badge> This member list may be incomplete: we haven't recorded every member yet.</p>}
+    {v.members.length === 0 ? (
+      <p>We haven't recorded any members.</p>
+    ) : (
+      <div class="panel table-wrap">
+        <table>
+          <caption class="visually-hidden">{v.name} member airlines</caption>
+          <thead>
+            <tr>
+              <th scope="col">Airline</th>
+              <th scope="col">IATA</th>
+              <th scope="col">Its program</th>
+            </tr>
+          </thead>
+          <tbody>
+            {v.members.map((m) => {
+              const program = noneOrUnrecorded(m.program);
+              return (
+                <tr>
+                  <td class="name">
+                    <a href={m.path}>{m.name}</a>
+                    {m.leaves && <> <Badge tone="signal">Leaves {windowText(m.leaves)}</Badge></>}
+                  </td>
+                  <td class="iata">{m.iata}</td>
+                  <td>{typeof program === "string" ? <span class="muted">{program}</span> : <a href={program.path}>{program.name}</a>}</td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+    )}
+  </section>
+
+  {v.joining.length > 0 && (
+    <section aria-labelledby="joining">
+      <h2 id="joining">Which airlines are joining?</h2>
+      <ul class="names">
+        {v.joining.map((m) => <li><a href={m.path}>{m.name}</a> ({m.iata}) joins {windowText(m.joins)}</li>)}
+      </ul>
+    </section>
+  )}
+
+  {v.former.length > 0 && (
+    <section aria-labelledby="former">
+      <h2 id="former">Which airlines have left?</h2>
+      <ul class="names">
+        {v.former.map((m) => <li><a href={m.path}>{m.name}</a> ({m.iata}) left {windowText(m.left)}</li>)}
+      </ul>
+    </section>
+  )}
+
+  <section aria-labelledby="programs">
+    <h2 id="programs">Which programs belong to {v.name} airlines?</h2>
+    {v.programs.length === 0 ? (
+      <p>We don't track a program run by any of its members.</p>
+    ) : (
+      <>
+        <p>Programs run by member airlines. Each program's page lists the airlines its partner rules let it book.</p>
+        <ul class="programs">
+          {v.programs.map((p) => <li><a href={p.path}>{p.name}</a>{p.ends && <> <Badge tone="signal">Leaves {windowText(p.ends)}</Badge></>}</li>)}
+        </ul>
+      </>
+    )}
+  </section>
+</EntityPage>
+
+<style>
+  section { margin-bottom: var(--s6); }
+  .note-line { color: var(--ink-2); }
+  .table-wrap { padding: 0; }
+  td a { font-weight: 500; }
+  td.iata { font-family: var(--f-num); }
+  td.name { min-width: 14rem; }
+  td.num { white-space: nowrap; }
+  .names {
+    max-width: var(--measure);
+    margin: 0;
+    padding-left: 1.25em;
+  }
+  .names li + li { margin-top: var(--s1); }
+  .programs {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+    gap: var(--s2) var(--s4);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+</style>

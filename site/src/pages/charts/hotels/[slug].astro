@@ -1,0 +1,127 @@
+---
+import EntityPage from "../../../components/EntityPage.astro";
+import Readout from "../../../components/Readout.astro";
+import SourceList from "../../../components/SourceList.astro";
+import { siteData } from "../../../lib/data";
+import { plural } from "../../../lib/format";
+import { pricingText } from "../../../lib/labels";
+import { chartJsonLd, entityDescription, hotelChartTitle } from "../../../lib/seo";
+import { hotelChartView, type HotelChartView } from "../../../model/chart";
+import { windowText } from "../../../model/program";
+import { entityFeedLinks } from "../../../model/feed";
+
+export function getStaticPaths() {
+  const { dataset, today } = siteData();
+  return [...dataset.entities.values()]
+    .filter((entity) => entity.kind === "hotel-chart")
+    .map((entity) => hotelChartView(dataset, entity.id, today))
+    .filter((view): view is HotelChartView => view !== null)
+    .map((view) => ({ params: { slug: view.slug }, props: { view } }));
+}
+
+interface Props {
+  view: HotelChartView;
+}
+
+const { view: v } = Astro.props;
+const { basics } = v;
+const absolute = (path: string) => new URL(path, Astro.site).href;
+const title = hotelChartTitle(v);
+const description = entityDescription(v.summary);
+const jsonLd = chartJsonLd(title, absolute(basics.path), description, basics.lastChanged, { name: v.program.name, url: absolute(v.program.path) });
+const fresh = v.verified ? { date: v.verified, text: "Last read from the program's own pages on" } : null;
+const categories = plural(v.categories.length, "category", "categories");
+---
+
+<EntityPage
+  {...basics}
+  title={title}
+  description={description}
+  crumbs={[{ name: "Charts", href: "/charts/" }]}
+  kicker={v.program.name}
+  kickerHref={v.program.path}
+  answer={v.summary}
+  jsonLd={[jsonLd]}
+  noChanges="We haven't recorded a change to this chart since we started tracking it."
+  feed={entityFeedLinks(basics.path, basics.kind, basics.name)}
+  fresh={fresh}
+>
+  <Fragment slot="readouts">
+    <Readout label="Pricing" value={pricingText(v)} />
+    {v.pricing === "chart" && <Readout label="Categories" value={String(v.categories.length)} sub={plural(v.levels.length, "price level")} />}
+    {v.dynamic && <Readout label="Lowest recorded" value={v.dynamic.floor} sub="Points" />}
+    {v.dynamic && <Readout label="Highest recorded" value={v.dynamic.cap} sub="Points" />}
+    <Readout label="In effect by" value={windowText(v.since)} />
+  </Fragment>
+
+  <section aria-labelledby="prices">
+    <h2 id="prices">What does a free night cost?</h2>
+    {v.pricing === "unknown" && <p>We haven't recorded how {v.program.name} prices free nights, so this page has no prices.</p>}
+    {v.pricing === "dynamic" && <p>{v.program.name} prices free nights dynamically, with no published chart, so there's no table of prices. The lowest and highest prices above are what we've recorded; “Not recorded” means we have none.</p>}
+    {v.pricing === "chart" && (
+      <>
+        <p>Points from the chart as recorded, {categories} by {plural(v.levels.length, "price level")}, cheapest level first; check availability with the program. “Not recorded” means we have no price for that category and level.</p>
+        <div class="panel table-wrap" role="region" tabindex="0" aria-label="Hotel chart, scrolls sideways">
+          <table>
+            <caption class="visually-hidden">{v.name}: points by category and price level</caption>
+            <thead>
+              <tr>
+                <th scope="col">Category</th>
+                {v.levels.map((level) => <th scope="col" class="num">{level.label}</th>)}
+              </tr>
+            </thead>
+            <tbody>
+              {v.categories.map((c) => (
+                <tr>
+                  <th scope="row" class="category">{c.key}</th>
+                  {c.cells.map((cell) => <td class:list={["num", { missing: cell.state !== "price" }]}>{cell.text}</td>)}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </>
+    )}
+  </section>
+
+  <section aria-labelledby="notes">
+    <h2 id="notes">{v.pricing === "chart" ? "What else does the chart say?" : "What else is recorded?"}</h2>
+    {v.notes.length === 0 ? (
+      <p>We haven't recorded notes on free nights or other rules.</p>
+    ) : (
+      <dl class="facts">
+        {v.notes.map((n) => (
+          <div>
+            <dt class="label">{n.label}</dt>
+            <dd>{n.text}</dd>
+          </div>
+        ))}
+      </dl>
+    )}
+  </section>
+
+  <section aria-labelledby="sources">
+    <h2 id="sources">Where does this come from?</h2>
+    <p>The chart as first recorded, in effect by {windowText(v.since)}, and its changes since, from these sources:</p>
+    <SourceList sources={v.sources} />
+  </section>
+</EntityPage>
+
+<style>
+  section { margin-bottom: var(--s6); }
+  .table-wrap { padding: 0; }
+  th.category {
+    position: sticky;
+    left: 0;
+    background: var(--panel);
+    font-family: var(--f-num);
+    font-size: 0.875rem;
+    text-transform: none;
+    letter-spacing: 0;
+    color: var(--ink);
+    border-bottom-color: var(--line);
+  }
+  tbody tr:last-child th { border-bottom: none; }
+  td.num { white-space: nowrap; }
+  td.missing { color: var(--ink-2); font-family: var(--f-text); font-size: 0.8125rem; }
+</style>

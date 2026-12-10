@@ -1,0 +1,75 @@
+---
+import Base from "../../layouts/Base.astro";
+import { siteData } from "../../lib/data";
+import { date, listText, plural } from "../../lib/format";
+import { cardCount, poolingText, pricingText } from "../../lib/labels";
+import { breadcrumbJsonLd, webPageJsonLd } from "../../lib/seo";
+import { programsIndex } from "../../model/program";
+
+const { dataset, today, dataDate } = siteData();
+const groups = programsIndex(dataset, today);
+const total = groups.reduce((n, g) => n + g.programs.length, 0);
+const counts = groups.map((g) => `${g.programs.length} ${g.label.toLowerCase().replace(/ programs$/, "")}`);
+const lede = `As of ${date(today)}, we track ${plural(total, "points program")}: ${listText(counts)}.`;
+const description = `${total} points programs: which cards earn each bank currency, where its points transfer and at what ratio, and which airlines each airline program can book.`;
+const url = new URL("/programs/", Astro.site).href;
+const jsonLd = [webPageJsonLd("Points programs", url, description, dataDate), breadcrumbJsonLd([{ name: "Programs", url }])];
+const kindNote = (type: string) => (type === "bank" ? "Bank currencies earned with cards; they transfer to airline and hotel programs." : type === "airline" ? "Frequent flyer programs, with the airline that runs each one and its alliance." : type === "hotel" ? "Hotel loyalty programs." : "Programs that aren't a bank, airline or hotel.");
+---
+
+<Base title="Points programs" description={description} path="/programs/" jsonLd={jsonLd}>
+  <h1>Programs</h1>
+  <p class="lede">{lede}</p>
+
+  {groups.map((group) => (
+    <section aria-labelledby={`group-${group.type}`}>
+      <h2 id={`group-${group.type}`}>{group.label} <span class="count num">{group.programs.length}</span></h2>
+      <p class="muted">{kindNote(group.type)}</p>
+      <div class="panel table-wrap">
+        <table>
+          <caption class="visually-hidden">{group.label}</caption>
+          <thead>
+            <tr>
+              <th scope="col">Program</th>
+              {group.type === "bank" && <th scope="col" class="num">Cards</th>}
+              {group.type === "airline" && <th scope="col">Airline</th>}
+              {group.type === "airline" && <th scope="col">Alliance</th>}
+              {group.type !== "bank" && <th scope="col" class="num">Points from</th>}
+              <th scope="col" class="num">Transfers to</th>
+              {(group.type === "airline" || group.type === "hotel") && <th scope="col">Award pricing</th>}
+              {group.type === "bank" && <th scope="col">Pooling</th>}
+            </tr>
+          </thead>
+          <tbody>
+            {group.programs.map((p) => (
+              <tr>
+                <td class="name"><a href={p.basics.path}>{p.name}</a></td>
+                {group.type === "bank" && <td class="num">{cardCount(p.earnedBy.length, p.earnedByClosed.length)}</td>}
+                {group.type === "airline" && <td>{p.operator?.name ?? "Not recorded"}</td>}
+                {group.type === "airline" && <td class="nowrap">{p.alliance?.name ?? "None recorded"}</td>}
+                {group.type !== "bank" && <td class="num">{p.transfersIn.length}</td>}
+                <td class="num">{p.transfersOut.length}</td>
+                {(group.type === "airline" || group.type === "hotel") && <td class="nowrap">{p.chart ? <a href={p.chart.path}>{pricingText(p.chart)}</a> : pricingText(p.chart)}</td>}
+                {group.type === "bank" && <td>{poolingText(p.pooling)}</td>}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  ))}
+</Base>
+
+<style>
+  .lede { color: var(--ink-2); margin-bottom: var(--s5); }
+  section { margin-top: var(--s6); }
+  .count {
+    color: var(--ink-2);
+    font-size: 0.875em;
+    font-weight: 400;
+  }
+  .table-wrap { padding: 0; }
+  td a { font-weight: 500; }
+  td.name { min-width: 12rem; }
+  td.num, td.nowrap { white-space: nowrap; }
+</style>

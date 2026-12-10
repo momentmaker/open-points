@@ -45,7 +45,17 @@ function windowOf(entityId: string, event: TimelineEvent) {
   }
 }
 
+const cache = new WeakMap<Dataset, DatedEvent[]>();
+
 export function datedEvents(dataset: Dataset): DatedEvent[] {
+  const cached = cache.get(dataset);
+  if (cached) return cached;
+  const events = readEvents(dataset);
+  cache.set(dataset, events);
+  return events;
+}
+
+function readEvents(dataset: Dataset): DatedEvent[] {
   const out: DatedEvent[] = [];
   for (const entity of dataset.entities.values()) {
     if (!TIMELINE_KINDS.has(entity.kind)) continue;

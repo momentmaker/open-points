@@ -1,6 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
 import { siteData } from "../lib/data";
+import { breadcrumbJsonLd } from "../lib/seo";
 
 const REPO = "https://github.com/momentmaker/open-points";
 
@@ -14,6 +15,7 @@ const programs = count("program");
   title="About"
   description="What open-points is, how every value is sourced and dated, how changes are checked, and how to use the data under the ODbL."
   path="/about/"
+  jsonLd={[breadcrumbJsonLd([{ name: "About", url: new URL("/about/", Astro.site).href }])]}
 >
   <article class="prose">
     <h1>About open-points</h1>

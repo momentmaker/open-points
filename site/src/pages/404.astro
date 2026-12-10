@@ -1,20 +1,61 @@
 ---
 import Base from "../layouts/Base.astro";
+import { INDEX_PAGES } from "../model/paths";
 ---
 
 <Base title="Page not found" description="We couldn't find that page on open-points." path="/404.html" noindex>
   <p class="code label">404</p>
   <h1>We couldn't find that page.</h1>
   <p class="muted">The address may have a typo, or the page may have moved.</p>
-  <ul>
-    <li><a href="/">The home board</a></li>
-    <li><a href="/cards/">All cards</a></li>
-    <li><a href="/about/">About open-points</a></li>
-  </ul>
+  <form class="find" method="get" action="/search/" role="search">
+    <label for="find">Search open-points</label>
+    <div class="row">
+      <input id="find" name="q" type="search" placeholder="Cards, programs, airlines, codes…" autocomplete="off" enterkeyhint="search" />
+      <button type="submit">Search</button>
+    </div>
+  </form>
+  <nav aria-label="Site pages">
+    <ul>
+      <li><a href="/">The home board</a></li>
+      {INDEX_PAGES.map((page) => <li><a href={page.href}>{page.text}</a></li>)}
+    </ul>
+  </nav>
 </Base>
 
 <style>
   .code { margin-bottom: var(--s2); }
+  .find {
+    max-width: 32rem;
+    margin-top: var(--s5);
+  }
+  .find label {
+    display: block;
+    margin-bottom: var(--s1);
+    font-weight: 500;
+  }
+  .row {
+    display: flex;
+    gap: var(--s2);
+  }
+  .find input {
+    flex: 1;
+    min-width: 0;
+    min-height: 44px;
+    padding: 0 var(--s3);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--r-chip);
+    background: var(--panel);
+  }
+  .find button {
+    min-height: 44px;
+    padding: 0 var(--s4);
+    border: 1px solid var(--ink);
+    border-radius: var(--r-chip);
+    background: var(--ink);
+    color: var(--ground);
+    font-weight: 500;
+    cursor: pointer;
+  }
   ul {
     margin: var(--s5) 0 0;
     padding: 0;

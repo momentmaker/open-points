@@ -1,0 +1,81 @@
+---
+import ChangeDays from "../../components/ChangeDays.astro";
+import EntityPage from "../../components/EntityPage.astro";
+import { siteData } from "../../lib/data";
+import { monthName, plural } from "../../lib/format";
+import { monthAnswer } from "../../lib/labels";
+import { entityTitle, monthDescription, webPageJsonLd } from "../../lib/seo";
+import { byDay, changeMonths, type ChangesMonth } from "../../model/changes";
+import { dataDirUrl } from "../../model/paths";
+
+export function getStaticPaths() {
+  const { dataset, today } = siteData();
+  return changeMonths(dataset, today).map((m) => ({ params: { month: m.month }, props: { m } }));
+}
+
+interface Props {
+  m: ChangesMonth;
+}
+
+const { m } = Astro.props;
+const { today, dataDate } = siteData();
+const name = monthName(m.month);
+const current = m.month === today.slice(0, 7);
+const path = `/changes/${m.month}/`;
+const url = new URL(path, Astro.site).href;
+const listed = m.days.reduce((n, d) => n + d.items.length, 0);
+
+const answer = monthAnswer(m, name, current);
+const title = entityTitle(`Changes in ${name}`, [m.counts.total > 0 ? plural(m.counts.total, "change") : "none recorded"]);
+const description = monthDescription(answer, listed > 0 ? m.days[0].items[0].text : null);
+const lastChanged = m.lastChanged ?? dataDate;
+---
+
+<EntityPage
+  title={title}
+  description={description}
+  path={path}
+  name={name}
+  rawUrl={dataDirUrl("")}
+  crumbs={[{ name: "Changes", href: "/changes/" }]}
+  answer={answer}
+  jsonLd={[webPageJsonLd(title, url, description, lastChanged)]}
+>
+  <nav class="pager" aria-label="Months" data-pagefind-ignore>
+    {m.prev && <a rel="prev" href={`/changes/${m.prev}/`}><span aria-hidden="true">←</span> {monthName(m.prev)}</a>}
+    {m.next && <a class="next" rel="next" href={`/changes/${m.next}/`}>{monthName(m.next)} <span aria-hidden="true">→</span></a>}
+  </nav>
+
+  {listed > 0 && (
+    <section aria-labelledby="changed">
+      <h2 id="changed">What changed in {name}?</h2>
+      <div class="panel list">
+        <ChangeDays days={m.days} />
+      </div>
+    </section>
+  )}
+
+  {m.also.length > 0 && (
+    <section aria-labelledby="also">
+      <h2 id="also">What else changed?</h2>
+      <p class="muted">These changed in ways this page doesn't put in words yet; follow each link for the fields that changed.</p>
+      <div class="panel list">
+        <ChangeDays days={byDay(m.also)} />
+      </div>
+    </section>
+  )}
+</EntityPage>
+
+<style>
+  .pager {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--s2) var(--s4);
+    margin-bottom: var(--s6);
+    font-size: 0.9375rem;
+  }
+  .next { margin-inline-start: auto; }
+  .list { padding-block: 0; }
+  section { margin-bottom: var(--s6); }
+</style>

@@ -51,15 +51,20 @@ URLs are short, permanent and mirror dataset ids.
 | Home (live board) | `/` | readouts (bonus index, changes this month, verified this week, last update); offers at their high; coming up; what changed; tools |
 | Card | `/cards/<issuer>/<slug>/` | answer-first summary; current terms (fee, offer with standing badge and end date, earn, FX, credits); offer and fee history chart; full change timeline with sources (new and existing cardholders); where its points go; rules that apply; freshness mark; follow feed |
 | Cards index | `/cards/` | filter by issuer, network, fee band, currency; sortable table |
+| Programs index | `/programs/` | programs by type: bank, airline, hotel, other |
 | Program | `/programs/<slug>/` | earns into it, transfers out (ratios), airlines it can book, its award chart, history |
+| Airlines index | `/airlines/` | every airline with its alliance, program and the programs that can book it |
 | Airline | `/airlines/<iata>/` | alliance, its own program, programs that can book it |
+| Charts index | `/charts/` | award and hotel charts, how each prices, last change |
 | Award chart | `/charts/<slug>/` | the chart as readable tables, zones, seasons and tiers, sources; gaps marked "unknown" |
-| Alliance, issuer | `/alliances/<slug>/`, `/issuers/<slug>/` | members; cards |
-| Changes | `/changes/`, `/changes/<yyyy-mm>/` | every change, newest first, filterable by kind; RSS/JSON |
+| Hotel chart | `/charts/hotels/<slug>/` | categories by price level, or dynamic pricing with the lowest and highest recorded |
+| Alliance, issuer | `/alliances/`, `/alliances/<slug>/`, `/issuers/`, `/issuers/<slug>/` | members; cards |
+| Changes | `/changes/`, `/changes/<yyyy-mm>/` | every change, newest first, filterable by kind; Atom and JSON Feed (§7) |
 | Coming up | `/coming-up/` | future-dated changes and offer end dates, with countdowns |
 | Transfer matrix | `/transfers/` | bank currencies × programs, ratios |
 | Tools | `/tools/award-price/`, `/tools/points/`, `/tools/compare/`, `/tools/eligibility/` | §5 |
 | Data | `/data/` | schema reference generated from `schema/v0/`, downloads and releases, npm, CDN, `llms.txt`, contributing, license and credit line |
+| Search | `/search/` | full-text search (Pagefind) and the palette's jumps, on a page; `noindex` |
 | About | `/about/` | what open-points is, how it's sourced and checked, made by iexj |
 | Not found | `/404.html` | search box and links to the indexes |
 
@@ -136,8 +141,8 @@ Direction "Instrument panels, light ledger ground" (chosen 2026-12-09):
 
 ### Feeds
 
-- Site-wide changes feed (existing `feeds/changes.atom` and `.json`, linked and served).
-- Per-entity feeds: `/cards/<issuer>/<slug>/feed.xml` and `feed.json`, likewise for programs, containing that entity's events. No accounts.
+- Site-wide changes feed: `/feed.xml` (Atom) and `/feed.json` (JSON Feed 1.1), the latest 50 changes.
+- Per-entity feeds: `<page>/feed.xml` and `feed.json` beside every card, program, airline, alliance, issuer and chart page (for example `/cards/<issuer>/<slug>/feed.xml`), containing that entity's events and related ones. No accounts.
 
 ### Preview images
 

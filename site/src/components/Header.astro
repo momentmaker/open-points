@@ -7,27 +7,62 @@ interface Props {
 
 const { path } = Astro.props;
 const links = [
-  { href: "/cards/", text: "Cards" },
-  { href: "/about/", text: "About" },
+  { href: "/cards/", text: "Cards", also: ["/issuers/"] },
+  { href: "/programs/", text: "Programs", also: [] },
+  { href: "/transfers/", text: "Transfers", also: [] },
+  { href: "/airlines/", text: "Airlines", also: ["/alliances/"] },
+  { href: "/charts/", text: "Charts", also: [] },
+  { href: "/changes/", text: "Changes", also: ["/coming-up/"] },
+  { href: "/about/", text: "About", also: [] },
 ];
+const current = (link: (typeof links)[number]) => [link.href, ...link.also].some((prefix) => path.startsWith(prefix));
 ---
 
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="wrap bar">
     <a class="mark" href="/" aria-current={path === "/" ? "page" : undefined}>open<b>/</b>points</a>
-    <nav aria-label="Main">
+    <nav aria-label="Main" data-nav-strip>
       <ul>
         {links.map((link) => (
           <li>
-            <a href={link.href} aria-current={path.startsWith(link.href) ? "page" : undefined}>{link.text}</a>
+            <a href={link.href} aria-current={current(link) ? "page" : undefined}>{link.text}</a>
           </li>
         ))}
       </ul>
     </nav>
-    <ThemeToggle />
+    <div class="tools">
+      <a class="search" href="/search/" aria-keyshortcuts="Control+K Meta+K /" data-palette-open>
+        <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><circle cx="7" cy="7" r="4.75" fill="none" stroke="currentColor" stroke-width="1.5" /><path d="M10.5 10.5 14 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" /></svg>
+        <span class="search-label">Search</span>
+        <kbd class="search-key" aria-hidden="true">/</kbd>
+      </a>
+      <ThemeToggle />
+    </div>
   </div>
 </header>
+
+<script>
+  const EDGE = 32;
+
+  for (const nav of document.querySelectorAll<HTMLElement>("[data-nav-strip]")) {
+    const update = () => {
+      const more = [];
+      if (nav.scrollLeft > 1) more.push("start");
+      if (nav.scrollLeft + nav.clientWidth < nav.scrollWidth - 1) more.push("end");
+      nav.dataset.more = more.join(" ");
+    };
+    const current = nav.querySelector<HTMLElement>('[aria-current="page"]');
+    if (current) {
+      const overflow = current.getBoundingClientRect().right - nav.getBoundingClientRect().right;
+      if (overflow > 0) nav.scrollLeft += overflow + EDGE;
+    }
+    nav.addEventListener("focusin", (event) => (event.target as HTMLElement).scrollIntoView({ block: "nearest", inline: "nearest" }));
+    nav.addEventListener("scroll", update, { passive: true });
+    new ResizeObserver(update).observe(nav);
+    update();
+  }
+</script>
 
 <style>
   .skip {
@@ -59,6 +94,37 @@ const links = [
   .mark:hover { color: inherit; }
   .mark b { color: var(--signal); font-weight: 600; }
   nav { margin-inline-start: auto; }
+  .tools {
+    display: flex;
+    align-items: center;
+    gap: var(--s2);
+  }
+  .search {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s2);
+    min-width: 32px;
+    min-height: 32px;
+    padding: var(--s1) var(--s2);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--r-chip);
+    background: var(--panel);
+    color: var(--ink);
+    font-family: var(--f-num);
+    font-size: 0.75rem;
+    line-height: 1.6;
+    text-decoration: none;
+  }
+  .search:hover { color: var(--ink); border-color: var(--ink-2); }
+  .search svg { flex: none; }
+  .search-key {
+    padding: 0 5px;
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    color: var(--ink-2);
+    font: inherit;
+    line-height: 1.4;
+  }
   ul {
     display: flex;
     gap: var(--s4);
@@ -72,6 +138,7 @@ const links = [
     color: var(--ink-2);
     font-size: 0.9375rem;
     text-decoration: none;
+    white-space: nowrap;
   }
   nav a:hover { color: var(--ink); }
   nav a[aria-current="page"] {
@@ -80,5 +147,50 @@ const links = [
     text-decoration-color: var(--signal);
     text-decoration-thickness: 2px;
     text-underline-offset: 0.35em;
+  }
+
+  @media (max-width: 719.98px) {
+    .bar {
+      flex-wrap: wrap;
+      gap: 0 var(--s3);
+      min-height: 0;
+    }
+    .mark {
+      order: 0;
+      padding-block: var(--s3);
+    }
+    .tools {
+      order: 1;
+      margin-inline-start: auto;
+    }
+    .search-key { display: none; }
+    nav {
+      order: 2;
+      flex: 0 0 calc(100% + 2 * var(--gutter));
+      margin-inline: calc(-1 * var(--gutter));
+      padding-inline: calc(var(--gutter) - var(--s1));
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+      scroll-padding-inline: 32px;
+      scrollbar-width: none;
+    }
+    nav::-webkit-scrollbar { display: none; }
+    nav ul { width: max-content; gap: var(--s2); }
+    nav[data-more="end"] { mask-image: linear-gradient(to right, #000 calc(100% - 32px), transparent); }
+    nav[data-more="start"] { mask-image: linear-gradient(to left, #000 calc(100% - 32px), transparent); }
+    nav[data-more="start end"] { mask-image: linear-gradient(to right, transparent, #000 32px, #000 calc(100% - 32px), transparent); }
+    nav a { padding: var(--s2) var(--s1) var(--s3); }
+    nav a:focus-visible { outline-offset: -2px; }
+  }
+  @media (max-width: 479.98px) {
+    .search { justify-content: center; }
+    .search-label {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+    }
   }
 </style>

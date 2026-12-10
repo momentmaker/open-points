@@ -74,3 +74,8 @@ test("an event whose window ends today has happened", () => {
   assert.equal(happened(fee, "2026-12-09"), true);
   assert.equal(upcoming(fee, "2026-12-09"), false);
 });
+
+test("events are read once per dataset", () => {
+  const ds = fixtureDataset();
+  assert.equal(datedEvents(ds), datedEvents(ds));
+});

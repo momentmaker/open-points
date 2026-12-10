@@ -1,0 +1,150 @@
+---
+import Badge from "../../components/Badge.astro";
+import EntityPage from "../../components/EntityPage.astro";
+import Readout from "../../components/Readout.astro";
+import { siteData } from "../../lib/data";
+import { date, plural } from "../../lib/format";
+import { noneOrUnrecorded, pricingText } from "../../lib/labels";
+import { carrierJsonLd, carrierTitle, entityDescription } from "../../lib/seo";
+import { carrierView, type CarrierView } from "../../model/carrier";
+import { windowText } from "../../model/program";
+import { entityFeedLinks } from "../../model/feed";
+
+export function getStaticPaths() {
+  const { dataset, today } = siteData();
+  return [...dataset.entities.values()]
+    .filter((entity) => entity.kind === "carrier")
+    .map((entity) => carrierView(dataset, entity.id, today))
+    .filter((view): view is CarrierView => view !== null)
+    .map((view) => ({ params: { code: view.code }, props: { view } }));
+}
+
+interface Props {
+  view: CarrierView;
+}
+
+const { view: v } = Astro.props;
+const { basics } = v;
+const url = new URL(basics.path, Astro.site).href;
+
+const { today } = siteData();
+const pricedBy = v.charts.filter((c) => c.bookable);
+const namedOnly = v.charts.filter((c) => !c.bookable);
+const program = noneOrUnrecorded(v.program);
+const own = typeof program === "string" ? null : program;
+const programId = own?.id ?? null;
+const programValue = typeof program === "string" ? program : program.name;
+const programHref = own?.path;
+
+function allianceSub(): string | undefined {
+  if (v.alliance?.leaves) return `Leaves ${windowText(v.alliance.leaves)}`;
+  if (v.alliance?.joined) return `Joined ${windowText(v.alliance.joined)}`;
+  if (v.joins) return `Joins ${v.joins.name} ${windowText(v.joins.joins)}`;
+  if (v.left) return `Left ${v.left.name} ${windowText(v.left.left)}`;
+  return undefined;
+}
+---
+
+<EntityPage
+  {...basics}
+  title={carrierTitle(v)}
+  description={entityDescription(v.summary)}
+  crumbs={[{ name: "Airlines", href: "/airlines/" }]}
+  kicker={`Airline · ${v.iata}`}
+  answer={v.summary}
+  jsonLd={[carrierJsonLd(v, url)]}
+  noChanges="We haven't recorded a change to this airline since we started tracking it."
+  feed={entityFeedLinks(basics.path, basics.kind, basics.name)}
+>
+  <Fragment slot="readouts">
+    <Readout label="IATA code" value={v.iata} />
+    <Readout label="Alliance" value={v.alliance?.name ?? "None recorded"} href={v.alliance?.path} sub={allianceSub()} />
+    <Readout label="Its program" value={programValue} href={programHref} />
+    <Readout label="Bookable with" value={plural(v.bookableBy.length, "program")} sub="By partner rules as recorded" />
+  </Fragment>
+
+  <section aria-labelledby="book">
+    <h2 id="book">Which programs can book {v.name} flights?</h2>
+    {v.bookableBy.length === 0 ? (
+      <p>We haven't recorded any program that can book {v.name} flights.</p>
+    ) : (
+      <>
+        <p>What each program's partner rules allow, as recorded; it doesn't mean award seats are available.</p>
+        <ul class="programs">
+          {v.bookableBy.map((p) => (
+            <li>
+              <a href={p.path}>{p.name}</a>
+              {p.id === programId && <> <Badge tone="neutral">Its own program</Badge></>}
+              {p.until && <> <Badge tone="signal">Until {windowText(p.until)}</Badge></>}
+            </li>
+          ))}
+        </ul>
+      </>
+    )}
+  </section>
+
+  <section aria-labelledby="charts">
+    <h2 id="charts">Which award charts price {v.name} flights?</h2>
+    {pricedBy.length === 0 ? (
+      <p>
+        {namedOnly.length === 0 ? `No chart we track names ${v.name}` : `No chart whose program can book ${v.name} today names it`}{programId ? ", and we haven't recorded a chart for its own program" : ""}.
+        Charts that price partner airlines as a group aren't listed here; see each program's page.
+      </p>
+    ) : (
+      <>
+        <p>Its own program's chart, and charts with a table for {v.name}. Charts that price partner airlines as a group aren't listed here; see each program's page.</p>
+        <div class="panel table-wrap">
+          <table>
+            <caption class="visually-hidden">Award charts that price {v.name} flights</caption>
+            <thead>
+              <tr>
+                <th scope="col">Chart</th>
+                <th scope="col">Pricing</th>
+              </tr>
+            </thead>
+            <tbody>
+              {pricedBy.map((c) => (
+                <tr>
+                  <td class="name"><a href={c.chart.path}>{c.chart.name}</a>{c.own && <> <Badge tone="neutral">Its own program</Badge></>}</td>
+                  <td class:list={{ nowrap: c.pricing !== "no-own-table" }}>{pricingText(c)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </>
+    )}
+    {namedOnly.length > 0 && (
+      <>
+        <h3 class="label apart">Named in a chart, but not bookable today</h3>
+        <p>These charts have a table for {v.name}, but as of {date(today)} their programs can't book {v.name} flights, by their partner rules as recorded.</p>
+        <ul class="charts">
+          {namedOnly.map((c) => <li><a href={c.chart.path}>{c.chart.name}</a></li>)}
+        </ul>
+      </>
+    )}
+  </section>
+</EntityPage>
+
+<style>
+  section { margin-bottom: var(--s6); }
+  .programs {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+    gap: var(--s2) var(--s4);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .table-wrap { padding: 0; }
+  td a { font-weight: 500; }
+  td.name { min-width: 14rem; }
+  td.nowrap { white-space: nowrap; }
+  .apart { margin: var(--s4) 0 var(--s2); font-weight: 400; }
+  .charts {
+    max-width: var(--measure);
+    margin: 0;
+    padding-left: 1.25em;
+  }
+  .charts li + li { margin-top: var(--s1); }
+</style>

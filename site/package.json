@@ -6,6 +6,7 @@
     "dev": "astro dev",
     "prebuild": "tsx scripts/favicons.ts",
     "build": "astro build",
+    "postbuild": "pagefind --site dist",
     "check": "astro check && tsx scripts/check.ts"
   },
   "dependencies": {
@@ -16,6 +17,7 @@
   },
   "devDependencies": {
     "@astrojs/check": "0.9.12",
+    "pagefind": "1.6.0",
     "typescript": "6.0.3"
   }
 }

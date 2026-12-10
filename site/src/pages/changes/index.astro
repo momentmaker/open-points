@@ -1,0 +1,182 @@
+---
+import ChangeDays from "../../components/ChangeDays.astro";
+import EntityPage from "../../components/EntityPage.astro";
+import { siteData } from "../../lib/data";
+import { monthYear, plural } from "../../lib/format";
+import { filterText } from "../../lib/labels";
+import { changesTitle, entityDescription, webPageJsonLd } from "../../lib/seo";
+import { changesIndex } from "../../model/changes";
+import { SITE_FEED_LINKS } from "../../model/feed";
+import { dataDirUrl } from "../../model/paths";
+
+const { dataset, today, dataDate } = siteData();
+const v = changesIndex(dataset, today);
+const path = "/changes/";
+const url = new URL(path, Astro.site).href;
+const first = v.months[0].month;
+const title = changesTitle(v.shown, v.latest);
+const description = entityDescription(
+  `The latest ${v.shown} dated changes to travel cards, points programs, transfers, alliances and award charts, newest first, with a page for each month back to ${monthYear(first)}.`,
+);
+const filters = v.filters.filter((f) => f.count > 0);
+const status = (count: number, what: string) => `Showing ${plural(count, what)}`;
+const years = [...new Set(v.months.map((m) => m.month.slice(0, 4)))].reverse();
+const monthsOf = (year: string) => v.months.filter((m) => m.month.startsWith(year));
+---
+
+<EntityPage
+  title={title}
+  description={description}
+  path={path}
+  name="Changes"
+  rawUrl={dataDirUrl("")}
+  crumbs={[]}
+  answer={v.summary}
+  jsonLd={[webPageJsonLd(title, url, description, v.latest?.date ?? dataDate)]}
+  feed={SITE_FEED_LINKS}
+>
+  <p class="see"><a href="/coming-up/">Everything coming up</a> · <a href="#months">Changes by month</a></p>
+  <p class="follow">
+    <a href={SITE_FEED_LINKS.atom} type="application/atom+xml">{SITE_FEED_LINKS.label}</a> <span class="muted">in a feed reader (Atom) or as <a href={SITE_FEED_LINKS.json} type="application/feed+json">JSON Feed</a></span>
+  </p>
+
+  {v.shown > 0 && (
+    <section aria-labelledby="recent">
+      <h2 id="recent">What changed recently?</h2>
+      <div class="filters" data-filters hidden>
+        <div class="buttons" role="group" aria-label="Show one kind of change">
+          <button type="button" aria-pressed="true" data-filter="all" data-status={status(v.shown, "change")}>All <span class="num">{v.shown}</span></button>
+          {filters.map((f) => (
+            <button type="button" aria-pressed="false" data-filter={f.key} data-status={`${status(f.count, "change")}: ${filterText(f.key)}`}>
+              {filterText(f.key)} <span class="num">{f.count}</span>
+            </button>
+          ))}
+        </div>
+        <p class="status muted" role="status" data-filter-status>{status(v.shown, "change")}</p>
+      </div>
+      <div class="panel list">
+        <ChangeDays days={v.days} />
+      </div>
+    </section>
+  )}
+
+  <section aria-labelledby="months">
+    <h2 id="months">Changes by month</h2>
+    <p class="muted">Each month counts the changes that took effect in it, leaving out first recordings and changes only for existing cardholders, as the home page does.</p>
+    <div class="years">
+      {years.map((year) => (
+        <div class="year">
+          <h3 class="num">{year}</h3>
+          <ol class="months">
+            {monthsOf(year).map((m) => (
+              <li class:list={{ none: m.count === 0 }} style={`--col: ${Number(m.month.slice(5))}`}>
+                <a href={`/changes/${m.month}/`}>
+                  <span>{monthYear(m.month).slice(0, 3)}<span class="visually-hidden"> {year}:</span></span>
+                  <span class="num count">{m.count}<span class="visually-hidden"> {m.count === 1 ? "change" : "changes"}</span></span>
+                </a>
+              </li>
+            ))}
+          </ol>
+        </div>
+      ))}
+    </div>
+  </section>
+</EntityPage>
+
+<script>
+  for (const root of document.querySelectorAll<HTMLElement>("[data-filters]")) {
+    const buttons = [...root.querySelectorAll<HTMLButtonElement>("button[data-filter]")];
+    const status = root.querySelector<HTMLElement>("[data-filter-status]");
+    const list = root.nextElementSibling;
+    const items = [...(list?.querySelectorAll<HTMLElement>("[data-kind]") ?? [])];
+    const days = [...(list?.querySelectorAll<HTMLElement>("[data-day]") ?? [])];
+    const show = (button: HTMLButtonElement) => {
+      const key = button.dataset.filter;
+      for (const b of buttons) b.setAttribute("aria-pressed", String(b === button));
+      for (const item of items) item.hidden = key !== "all" && item.dataset.kind !== key;
+      for (const day of days) day.hidden = !day.querySelector("[data-kind]:not([hidden])");
+      if (status) status.textContent = button.dataset.status ?? "";
+    };
+    for (const button of buttons) button.addEventListener("click", () => show(button));
+    root.hidden = false;
+  }
+</script>
+
+<style>
+  .see { margin-bottom: var(--s2); }
+  .follow {
+    margin-bottom: var(--s5);
+    font-size: 0.875rem;
+  }
+  .filters { margin-bottom: var(--s3); }
+  .buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s2);
+  }
+  .buttons button {
+    display: inline-flex;
+    align-items: baseline;
+    gap: var(--s2);
+    min-height: 32px;
+    padding: var(--s1) var(--s3);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--r-chip);
+    background: var(--panel);
+    color: var(--ink);
+    font-size: 0.875rem;
+    cursor: pointer;
+  }
+  .buttons button:hover { border-color: var(--ink-2); }
+  .buttons button[aria-pressed="true"] {
+    border-color: var(--signal);
+    background: var(--signal-bg);
+    color: var(--signal-ink);
+  }
+  .buttons .num { font-size: 0.75rem; color: inherit; }
+  .status {
+    margin: var(--s2) 0 0;
+    font-size: 0.8125rem;
+  }
+  .list { padding-block: 0; }
+  section { margin-bottom: var(--s6); }
+
+  .years { display: grid; gap: var(--s3); }
+  .year {
+    display: grid;
+    grid-template-columns: 3.5rem minmax(0, 1fr);
+    gap: var(--s3);
+    align-items: baseline;
+  }
+  .year h3 { margin: 0; font-size: 0.875rem; }
+  .months {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: var(--s1);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .months a {
+    display: flex;
+    flex-direction: column;
+    padding: var(--s1) var(--s2);
+    border: 1px solid var(--line);
+    border-radius: var(--r-chip);
+    background: var(--panel);
+    font-size: 0.875rem;
+    text-decoration: none;
+  }
+  .months a:hover { border-color: var(--ink-2); }
+  .months .count { font-size: 0.75rem; color: var(--signal-ink); }
+  .months .none .count { color: var(--ink-2); }
+  @media (min-width: 720px) {
+    .months li { grid-column: var(--col); }
+  }
+  @media (max-width: 719.98px) {
+    .months { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  }
+  @media (max-width: 399.98px) {
+    .year { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>

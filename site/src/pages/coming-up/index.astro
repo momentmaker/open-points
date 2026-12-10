@@ -1,0 +1,52 @@
+---
+import EntityPage from "../../components/EntityPage.astro";
+import UpcomingList from "../../components/UpcomingList.astro";
+import { siteData } from "../../lib/data";
+import { monthName, plural } from "../../lib/format";
+import { entityDescription, entityTitle, webPageJsonLd } from "../../lib/seo";
+import { comingUpView } from "../../model/changes";
+import { dataDirUrl } from "../../model/paths";
+
+const { dataset, today, dataDate } = siteData();
+const v = comingUpView(dataset, today);
+const path = "/coming-up/";
+const url = new URL(path, Astro.site).href;
+
+const title = entityTitle("Coming up", [plural(v.events, "dated change"), plural(v.offerEnds, "offer end date")]);
+const description = entityDescription(
+  `Dated changes ahead for travel cards, points programs, alliances and award charts, and when current welcome offers end, with a countdown to each.${v.next ? ` Next: ${v.next.text}.` : ""}`,
+);
+---
+
+<EntityPage
+  title={title}
+  description={description}
+  path={path}
+  name="Coming up"
+  rawUrl={dataDirUrl("")}
+  crumbs={[]}
+  answer={v.summary}
+  jsonLd={[webPageJsonLd(title, url, description, dataDate)]}
+>
+  <p class="see"><a href="/changes/">All changes</a></p>
+
+  {v.months.map((month) => (
+    <section aria-labelledby={`month-${month.month}`}>
+      <h2 id={`month-${month.month}`}>{monthName(month.month)}</h2>
+      <UpcomingList items={month.items} />
+    </section>
+  ))}
+
+  {v.also.length > 0 && (
+    <section aria-labelledby="also">
+      <h2 id="also">What else is scheduled?</h2>
+      <p class="muted">These are dated to change in ways this page doesn't put in words yet; follow each link for the fields that change.</p>
+      <UpcomingList items={v.also} />
+    </section>
+  )}
+</EntityPage>
+
+<style>
+  .see { margin-bottom: var(--s5); }
+  section { margin-bottom: var(--s6); }
+</style>

@@ -1,9 +1,13 @@
 ---
 import "../styles/tokens.css";
 import "../styles/base.css";
+import CommandPalette from "../components/CommandPalette.astro";
 import Footer from "../components/Footer.astro";
 import Header from "../components/Header.astro";
 import JsonLd from "../components/JsonLd.astro";
+import { resultKind } from "../lib/palette";
+import type { FeedLinks } from "../model/feed";
+import { kindOfPagePath } from "../model/paths";
 
 interface Props {
   title: string;
@@ -11,9 +15,12 @@ interface Props {
   path: string;
   jsonLd?: object[];
   noindex?: boolean;
+  feed?: FeedLinks;
+  searchTitle?: string;
 }
 
-const { title, description, path, jsonLd = [], noindex = false } = Astro.props;
+const { title, description, path, jsonLd = [], noindex = false, feed, searchTitle } = Astro.props;
+const searchKind = resultKind(kindOfPagePath(path));
 const fullTitle = path === "/" ? title : `${title} · open-points`;
 const url = new URL(path, Astro.site).href;
 ---
@@ -36,6 +43,9 @@ const url = new URL(path, Astro.site).href;
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
+    {searchTitle && !noindex && <meta name="op:search-title" content={searchTitle} data-pagefind-meta="title[content]" />}
+    {feed && <link rel="alternate" type="application/atom+xml" title={feed.title} href={new URL(feed.atom, Astro.site).href} />}
+    {feed && <link rel="alternate" type="application/feed+json" title={feed.title} href={new URL(feed.json, Astro.site).href} />}
     <script is:inline>
       try {
         var stored = localStorage.getItem("op-theme");
@@ -46,11 +56,12 @@ const url = new URL(path, Astro.site).href;
   </head>
   <body>
     <Header path={path} />
-    <main id="main">
+    <main id="main" data-pagefind-body={noindex ? undefined : ""} data-pagefind-meta={noindex ? undefined : `kind:${searchKind}`} data-pagefind-filter={noindex ? undefined : `kind:${searchKind}`}>
       <div class="wrap">
         <slot />
       </div>
     </main>
     <Footer />
+    <CommandPalette />
   </body>
 </html>

@@ -1,8 +1,7 @@
+import { escapeXml } from "./xml.js";
+
 const CRAWLERS = ["*", "GPTBot", "ClaudeBot", "PerplexityBot", "Google-Extended", "CCBot", "Applebot-Extended"];
 
-const XML_ESCAPES: Record<string, string> = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&apos;" };
-
-const escapeXml = (s: string) => s.replace(/[&<>"']/g, (c) => XML_ESCAPES[c]!);
 
 export function sitemapXml(entries: { url: string; lastmod: string }[]): string {
   const urls = entries.map((e) => `<url><loc>${escapeXml(e.url)}</loc><lastmod>${escapeXml(e.lastmod)}</lastmod></url>`).join("");
