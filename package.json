@@ -2,6 +2,22 @@
   "name": "open-points",
   "version": "0.1.0",
   "description": "Open dataset of travel credit cards, points programs, transfer partners and airline alliances, with the dated history of every change",
+  "homepage": "https://op.iexj.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/momentmaker/open-points.git"
+  },
+  "keywords": [
+    "credit-cards",
+    "travel-rewards",
+    "points-and-miles",
+    "award-charts",
+    "airline-alliances",
+    "transfer-partners",
+    "frequent-flyer",
+    "open-data",
+    "dataset"
+  ],
   "type": "module",
   "license": "MIT",
   "engines": {

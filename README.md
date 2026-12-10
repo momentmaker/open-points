@@ -1,6 +1,8 @@
 # open-points
 
-An open dataset of travel credit cards, points programs, transfer partners and airline alliances, with the dated history of every change.
+An open dataset of travel credit cards, points programs, transfer partners, airline alliances and award charts, with the dated history of every change.
+
+**Browse it at [op.iexj.com](https://op.iexj.com).**
 
 **Status: 0.x.** The format can still change and coverage is incomplete. 1.0.0 is the first stable release.
 
