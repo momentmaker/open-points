@@ -4,7 +4,7 @@ import EntityHeader from "../../../components/EntityHeader.astro";
 import Base from "../../../layouts/Base.astro";
 import { REPO_ROOT, siteData } from "../../../lib/data";
 import { breadcrumbJsonLd, webPageJsonLd } from "../../../lib/seo";
-import { childLevelPath, fieldAnchor, schemaDocs, schemaLevels, schemaPath, type SchemaDoc } from "../../../model/schema-ref";
+import { childLevelPath, fieldAnchor, schemaDocs, schemaLevels, schemaPath, type SchemaDoc, type SchemaField } from "../../../model/schema-ref";
 import { isValidFullDate } from "../../../../../src/dates.js";
 
 export function getStaticPaths() {
@@ -27,6 +27,11 @@ const lede =
 const title = doc.group === "shared" ? doc.title : `${doc.title} schema`;
 const url = new URL(schemaPath(doc.kind), Astro.site).href;
 const levels = schemaLevels(doc);
+const requiredText = (field: SchemaField) => {
+  if (field.required === "some") return field.requiredWhen;
+  if (field.required === "never") return "No";
+  return /(^| )null$/.test(field.type) ? "Yes (may be null)" : "Yes";
+};
 const showRequired = doc.kind !== "common";
 const jsonLd = [
   webPageJsonLd(title, url, lede, modified),
@@ -73,7 +78,7 @@ const jsonLd = [
                     {childLevelPath(field) !== null && <a class="sub" href={`#level-${fieldAnchor(childLevelPath(field)!)}`}>Fields below<span class="visually-hidden"> of {field.name}</span></a>}
                   </td>
                   <td class="type">{field.type}</td>
-                  {showRequired && <td>{field.required ? "Yes" : "No"}</td>}
+                  {showRequired && <td>{requiredText(field)}</td>}
                   {hasDescription && <td>{field.description}</td>}
                 </tr>
               ))}

@@ -5,7 +5,7 @@ export type ChannelId = "repo" | "data" | "schema" | "llms" | "llms-full" | "rel
 export interface Channel {
   id: ChannelId;
   name: string;
-  url: string;
+  url: string | null;
   description: string;
   live: boolean;
   download?: { encodingFormat: string; contentUrl: string };
@@ -52,21 +52,21 @@ export const CHANNELS: readonly Channel[] = [
   {
     id: "releases",
     name: "Releases",
-    url: `${REPO_URL}/releases`,
+    url: null,
     description: "Tagged snapshots of the dataset.",
     live: false,
   },
   {
     id: "npm",
     name: "npm package",
-    url: "https://www.npmjs.com/package/open-points",
+    url: null,
     description: "The dataset and its schemas as a package.",
     live: false,
   },
   {
     id: "cdn",
     name: "CDN",
-    url: "https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0/",
+    url: null,
     description: "The data and schema files over a CDN.",
     live: false,
   },

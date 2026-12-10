@@ -41,7 +41,7 @@ const jsonLd = [
     <ul class="channels">
       {liveChannels().map((channel) => (
         <li class="panel">
-          <a href={channel.url}>{channel.name}</a>
+          <a href={channel.url ?? undefined}>{channel.name}</a>
           <span class="muted">{channel.description}</span>
         </li>
       ))}

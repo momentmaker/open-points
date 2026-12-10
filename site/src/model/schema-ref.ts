@@ -5,7 +5,8 @@ import { REPO_URL } from "./paths.js";
 export interface SchemaField {
   name: string;
   path: string;
-  required: boolean;
+  required: "always" | "never" | "some";
+  requiredWhen: string | null;
   type: string;
   description: string | null;
   values: string[] | null;
@@ -193,6 +194,27 @@ function variantsOf(node: unknown, defs: Defs, suffix: string, depth: number): V
   return [];
 }
 
+const requires = (v: Variant, name: string) => Array.isArray(v.node.required) && v.node.required.includes(name);
+
+function constOf(v: Variant, key: string): string | null {
+  const property = (v.node.properties as Node)[key];
+  return isNode(property) && (typeof property.const === "string" || typeof property.const === "boolean") ? String(property.const) : null;
+}
+
+function requirement(variants: Variant[], name: string): Pick<SchemaField, "required" | "requiredWhen"> {
+  const needing = variants.filter((v) => requires(v, name));
+  if (needing.length === variants.length) return { required: "always", requiredWhen: null };
+  if (needing.length === 0) return { required: "never", requiredWhen: null };
+  for (const key of Object.keys(needing[0]!.node.properties as Node)) {
+    const values = needing.map((v) => constOf(v, key));
+    if (values.some((value) => value === null)) continue;
+    const others = variants.filter((v) => !needing.includes(v)).map((v) => constOf(v, key));
+    if (others.some((value) => value === null || values.includes(value))) continue;
+    return { required: "some", requiredWhen: `When ${key} is ${unique(values as string[]).join(" or ")}` };
+  }
+  return { required: "some", requiredWhen: "In some variants" };
+}
+
 function fieldsOf(variants: Variant[], base: string, defs: Defs, depth: number): SchemaField[] {
   if (depth > MAX_DEPTH) throw new Error(`${base} nests deeper than the reference can follow`);
   const names = unique(variants.flatMap((v) => Object.keys(v.node.properties as Node)));
@@ -206,7 +228,7 @@ function fieldsOf(variants: Variant[], base: string, defs: Defs, depth: number):
     return {
       name,
       path,
-      required: variants.every((v) => Array.isArray(v.node.required) && v.node.required.includes(name)),
+      ...requirement(variants, name),
       type: compose(merge(nodes.map((node) => typeParts(node, defs)))),
       description: nodes.map((node) => (isNode(node) && typeof node.description === "string" ? node.description : null)).find((d) => d !== null) ?? null,
       values: values.length > 0 ? values : null,
@@ -246,7 +268,8 @@ function commonFields(common: Node, defs: Defs): SchemaField[] {
     return {
       name,
       path: name,
-      required: false,
+      required: "never",
+      requiredWhen: null,
       type: COMMON_LABELS[name] ?? typeText(node, defs),
       description: patternNote(node),
       values: valuesOf(node, defs).length > 0 ? valuesOf(node, defs) : null,

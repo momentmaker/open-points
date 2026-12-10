@@ -112,7 +112,7 @@ test("schemaDocs keeps field paths unique inside a schema", () => {
 test("schemaDocs reads a card's fields, required flags and nesting", () => {
   assert.equal(field("card", "network").type, "one of: visa, mastercard, amex, discover, jcb, diners");
   assert.deepEqual(field("card", "network").values, ["visa", "mastercard", "amex", "discover", "jcb", "diners"]);
-  assert.equal(field("card", "network").required, true);
+  assert.equal(field("card", "network").required, "always");
   assert.equal(field("card", "name").type, "name by language");
   assert.equal(field("card", "fx_fee_bps").type, "integer ≥ 0 or null");
   assert.equal(field("card", "card_type").type, "one of: credit, charge or null");
@@ -123,7 +123,7 @@ test("schemaDocs reads a card's fields, required flags and nesting", () => {
   assert.equal(field("card", "earn.<key>.per").type, "money");
   assert.equal(field("card", "earn.<key>.cap.period").type, "one of: month, quarter, year, cardmember-year");
   assert.equal(field("card", "links.terms").type, "URL or null");
-  assert.equal(field("card", "links.official").required, true);
+  assert.equal(field("card", "links.official").required, "always");
 });
 
 test("schemaDocs reads list items and variants", () => {
@@ -131,8 +131,10 @@ test("schemaDocs reads list items and variants", () => {
   assert.ok(field("award-chart", "tables[].rows"));
   const kind = field("award-chart", "unit.kind");
   assert.equal(kind.type, '"points", "currency" or "named"');
-  assert.equal(kind.required, true);
-  assert.equal(field("award-chart", "unit.currency").required, false);
+  assert.equal(kind.required, "always");
+  assert.equal(field("award-chart", "unit.currency").required, "some");
+  assert.equal(field("award-chart", "unit.currency").requiredWhen, "When kind is currency");
+  assert.equal(field("award-chart", "unit.name").requiredWhen, "When kind is named");
 });
 
 test("schemaDocs documents the timeline envelope and the shared definitions", () => {
@@ -140,9 +142,10 @@ test("schemaDocs documents the timeline envelope and the shared definitions", ()
   assert.equal(timeline.group, "shared");
   assert.equal(field("timeline", "events[].audience").type, "one of: new, existing, all");
   assert.equal(field("timeline", "events[].changes[].op").type, '"set", "add" or "remove"');
-  assert.equal(field("timeline", "events[].changes[].from").required, false);
+  assert.equal(field("timeline", "events[].changes[].from").requiredWhen, "When op is set or remove");
+  assert.equal(field("timeline", "events[].changes[].to").requiredWhen, "When op is set or add");
   const common = byKind("common");
-  assert.ok(common.fields.every((f) => !f.required));
+  assert.ok(common.fields.every((f) => f.required === "never"));
   assert.equal(common.fields.find((f) => f.name === "fullDate")!.type, "date (YYYY-MM-DD)");
   assert.match(common.fields.find((f) => f.name === "fullDate")!.description!, /\^\[0-9\]\{4\}/);
   assert.ok(common.fields.find((f) => f.name === "money")!.children.some((c) => c.name === "currency"));
@@ -171,4 +174,17 @@ test("schemaLevels gives one table per object level, each with its own anchor", 
     const tables = schemaLevels(doc).map((l) => l.path);
     assert.equal(new Set(tables).size, tables.length, doc.kind);
   }
+});
+
+test("schemaDocs never calls a conditionally required field plain optional", () => {
+  const rewards = flat(byKind("card").fields).filter((f) => f.path.includes("rewards[]."));
+  assert.ok(rewards.length > 0);
+  const named = (name: string) => rewards.find((f) => f.name === name)!;
+  assert.equal(named("points").requiredWhen, "When type is points");
+  assert.equal(named("amount").requiredWhen, "When type is statement-credit");
+  assert.equal(named("type").required, "always");
+  const optional = flat(byKind("card").fields).filter((f) => f.required === "never");
+  assert.ok(optional.length > 0);
+  for (const f of optional) assert.equal(f.requiredWhen, null);
+  for (const doc of docs) for (const f of flat(doc.fields)) if (f.required === "some") assert.match(f.requiredWhen ?? "", /^(When \S+ is .+|In some variants)$/, `${doc.kind} ${f.path}`);
 });

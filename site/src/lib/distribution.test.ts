@@ -14,9 +14,13 @@ test("the live channels are the ones that exist today", () => {
   assert.deepEqual(CHANNELS.filter((c) => !c.live).map((c) => c.id), ["releases", "npm", "cdn"]);
 });
 
+test("a live channel has a url and a channel that isn't live asserts none", () => {
+  for (const channel of CHANNELS) assert.equal(channel.url !== null, channel.live, channel.id);
+});
+
 test("a live channel points at a GitHub path or a file the site serves", () => {
   for (const channel of liveChannels()) {
-    assert.ok(GITHUB.test(channel.url) || SITE_FILES.has(channel.url), `${channel.id}: ${channel.url}`);
+    assert.ok(GITHUB.test(channel.url!) || SITE_FILES.has(channel.url!), `${channel.id}: ${channel.url}`);
   }
 });
 
@@ -31,6 +35,6 @@ test("the distribution lists live downloads only", () => {
     { "@type": "DataDownload", name: "open-points repository", url: "https://github.com/momentmaker/open-points", encodingFormat: "application/zip", contentUrl: "https://github.com/momentmaker/open-points/archive/refs/heads/main.zip" },
     { "@type": "DataDownload", name: "llms-full.txt", url: "https://op.iexj.com/llms-full.txt", encodingFormat: "text/plain", contentUrl: "https://op.iexj.com/llms-full.txt" },
   ]);
-  const withReleases = CHANNELS.map((c) => (c.id === "releases" ? { ...c, download: { encodingFormat: "application/zip", contentUrl: c.url } } : c));
+  const withReleases = CHANNELS.map((c) => (c.id === "releases" ? { ...c, download: { encodingFormat: "application/zip", contentUrl: "https://example.test/x.zip" } } : c));
   assert.equal(distributionJsonLd(withReleases).length, 2);
 });
