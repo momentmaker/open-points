@@ -61,3 +61,8 @@ test("an index row carries the first-year waiver and an ended offer's date", () 
   const [ended] = cardsIndex(fixtureDataset({ ends: "2026-12-01" }), "2026-12-09");
   assert.deepEqual([ended.offerPoints, ended.offerEnded], [null, "2026-12-01"]);
 });
+
+test("a card with no record yet as of today isn't listed", () => {
+  const ds = dataset([...baseEntities(), premierCard(), entity("us/cards/test-bank/future", cardState({ name: { en: "Future" } }), [], "2027-01-01")]);
+  assert.deepEqual(cardsIndex(ds, "2026-12-09").map((r) => r.id), [PREMIER]);
+});

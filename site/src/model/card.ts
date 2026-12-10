@@ -4,6 +4,7 @@ import { asOf, type Timeline } from "../../../src/replay.js";
 import { rulesGoverning } from "../../../src/rules.js";
 import { money } from "../lib/format.js";
 import { datedEvents, happened, type DatedEvent } from "./events.js";
+import { entityName } from "./names.js";
 import { liveOffer, offerHistory, offerPoints, publicOffer, standing, valueHistory } from "./standing.js";
 import { summarize } from "./summary.js";
 import type { CardOffer, CardView } from "./view.js";
@@ -19,14 +20,6 @@ function entityOf(dataset: Dataset, id: string, from: string): Entity {
   const entity = dataset.entities.get(id);
   if (!entity) throw new Error(`${from}: "${id}" is not in the dataset`);
   return entity;
-}
-
-function nameOf(dataset: Dataset, id: string, today: string, from: string): string {
-  const entity = entityOf(dataset, id, from);
-  const state = (stateOf(entity, { asOf: today }) ?? stateOf(entity)) as State | null;
-  const name = state?.name?.en;
-  if (typeof name !== "string") throw new Error(`${from}: "${id}" has no English name`);
-  return name;
 }
 
 function offerOf(state: State): CardOffer | null {
@@ -68,7 +61,7 @@ function transfersOf(dataset: Dataset, cardId: string, programId: string, today:
     const requires = state.requires_any_card as string[] | null;
     if (requires && !requires.includes(cardId)) continue;
     const ratio = ((state.ratio_by_card as Record<string, Ratio> | null)?.[cardId] ?? state.ratio) as Ratio | null;
-    out.push({ programId: state.to, programName: nameOf(dataset, state.to, today, cardId), ratio: ratio ? `${ratio.from}:${ratio.to}` : null });
+    out.push({ programId: state.to, programName: entityName(dataset, state.to, today, cardId), ratio: ratio ? `${ratio.from}:${ratio.to}` : null });
   }
   return out.sort((a, b) => (a.programName < b.programName ? -1 : a.programName > b.programName ? 1 : 0));
 }
@@ -87,12 +80,12 @@ function timelineOf(events: DatedEvent[], today: string): CardView["timeline"] {
   return events.map((e) => ({ start: e.start, end: e.end, exact: e.exact, pending: !happened(e, today), audience: e.audience, kind: e.kind, text: e.text, sources: e.sources }));
 }
 
-export function cardView(dataset: Dataset, id: string, today: string, verified: Record<string, string> | null): CardView {
+export function cardView(dataset: Dataset, id: string, today: string, verified: Record<string, string> | null): CardView | null {
   const entity = entityOf(dataset, id, id);
   if (entity.kind !== "card") throw new Error(`"${id}" is a ${entity.kind}, not a card`);
   const timeline = entity.json as Timeline;
   const state = asOf(timeline, today, "new").state as State | null;
-  if (!state) throw new Error(`${id} has no state as of ${today}`);
+  if (!state) return null;
 
   const [, , issuer, slug] = id.split("/");
   const programId = state.program as string;
@@ -107,10 +100,10 @@ export function cardView(dataset: Dataset, id: string, today: string, verified: 
     issuer,
     slug,
     name: state.name.en,
-    issuerName: nameOf(dataset, state.issuer, today, id),
+    issuerName: entityName(dataset, state.issuer, today, id),
     network: state.network ?? null,
     programId,
-    programName: nameOf(dataset, programId, today, id),
+    programName: entityName(dataset, programId, today, id),
     status: state.status,
     fee: { cents: state.annual_fee?.amount ?? null, firstYearWaived: state.annual_fee?.first_year_waived ?? false },
     fxBps: state.fx_fee_bps ?? null,

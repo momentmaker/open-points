@@ -11,16 +11,16 @@ import { breadcrumbJsonLd, cardDescription, cardJsonLd, cardTitle, spendText } f
 import { readVerified } from "../../../lib/status";
 import { cardView, displayName, type CardOffer, type CardView } from "../../../model/card";
 import { categoryNames } from "../../../model/names";
+import { dataUrl } from "../../../model/paths";
 
 export function getStaticPaths() {
   const { dataset, today } = siteData();
   const verified = readVerified(process.env.OP_STATUS_DIR);
   return [...dataset.entities.values()]
     .filter((entity) => entity.kind === "card")
-    .map((entity) => {
-      const view = cardView(dataset, entity.id, today, verified);
-      return { params: { issuer: view.issuer, slug: view.slug }, props: { view } };
-    });
+    .map((entity) => cardView(dataset, entity.id, today, verified))
+    .filter((view): view is CardView => view !== null)
+    .map((view) => ({ params: { issuer: view.issuer, slug: view.slug }, props: { view } }));
 }
 
 interface Props {
@@ -79,7 +79,7 @@ const feeLabel = feeFirst && feeLast
 const offerRowLabel = (i: number) => (historical || i < v.offerSeries.length - 1 ? "From" : "Since");
 const feeRowLabel = (i: number) => (i < v.feeSeries.length - 1 ? "From" : "Since");
 
-const rawJson = `https://github.com/momentmaker/open-points/blob/main/data/${v.id}.json`;
+const rawJson = dataUrl(v.id);
 const jsonLd = [
   cardJsonLd(v, url),
   breadcrumbJsonLd([

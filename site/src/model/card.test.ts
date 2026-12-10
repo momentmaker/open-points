@@ -1,7 +1,14 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { cardView, displayName } from "./card.js";
-import { baseEntities, card, cardState, dataset, earnRate, entity, fixtureDataset, offer, pointsReward, PREMIER, premierCard } from "./fixtures.js";
+import { cardView as maybeCardView, displayName } from "./card.js";
+import { baseEntities, card, cardState, dataset, earnRate, entity, fixtureDataset, knownCardView, offer, pointsReward, PREMIER, premierCard } from "./fixtures.js";
+
+const cardView = knownCardView;
+
+test("a card with no record yet as of today has no view", () => {
+  const ds = dataset([...baseEntities(), entity(PREMIER, cardState(), [], "2027-01-01")]);
+  assert.equal(maybeCardView(ds, PREMIER, "2026-12-09", null), null);
+});
 
 test("the summary states fee and offer with the date, answer first", () => {
   const view = cardView(fixtureDataset(), "us/cards/test-bank/premier", "2026-12-09", null);

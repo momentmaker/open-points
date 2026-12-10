@@ -52,7 +52,7 @@ function textArrow(label: string, { before, after }: Values, read: (v: unknown) 
   return typeof from === "string" && typeof to === "string" && from !== to ? `${label}: ${show(from)} → ${show(to)}` : null;
 }
 
-function specific(change: Change): string | null {
+export function specificChangeText(change: Change): string | null {
   const segments = parsePointer(change.path);
   const values = { before: "from" in change ? change.from : null, after: "to" in change ? change.to : null };
   const [top, second] = segments;
@@ -66,5 +66,5 @@ function specific(change: Change): string | null {
 }
 
 export function changeText(change: Change): string {
-  return specific(change) ?? `${fieldName(change.path)} changed`;
+  return specificChangeText(change) ?? `${fieldName(change.path)} changed`;
 }

@@ -2,6 +2,7 @@ import type { Dataset, Entity } from "../../../src/dataset.js";
 import { kindOfId } from "../../../src/kinds.js";
 import type { DateSpec } from "../../../src/dates.js";
 import type { Source, Timeline, TimelineEvent } from "../../../src/replay.js";
+import { cardView, type CardView } from "./card.js";
 
 type State = Record<string, unknown>;
 
@@ -140,10 +141,16 @@ export const HOTEL = "us/cards/test-bank/hotel";
 export const CLOSED = "us/cards/test-bank/closed";
 export const BASIC = "us/cards/test-bank/basic";
 export const ALLIANCE = "global/alliances/test-alliance";
+export const TRANSFER = "us/transfers/test-points/test-air";
+
+export function carrier(slug: string, name: string): Entity {
+  return entity(`global/carriers/${slug}`, { iata: slug.toUpperCase(), name: { en: name }, program: "global/programs/test-air" });
+}
 
 export function boardDataset(): Dataset {
   const premier = withEvents(premierCard(), [
     event("2026-12-annual-fee", "2026-12-05", [{ op: "set", path: "/annual_fee", from: fee(79500), to: fee(89500) }]),
+    event("2026-12-annual-fee-existing", "2026-12-03", [{ op: "set", path: "/annual_fee", from: fee(55000), to: fee(99900) }], { audience: "existing" }),
   ]);
 
   const hotelBefore = offer([pointsReward(100000)], 300000, 3);
@@ -155,13 +162,28 @@ export function boardDataset(): Dataset {
 
   const closed = card(CLOSED, cardState({ name: { en: "Closed" }, family: "closed", offers: { public: offer([pointsReward(200000)], 1000000, 6) } }), [
     event("2024-03-status", "2024-03-01", [{ op: "set", path: "/status", from: "active", to: "closed-to-new" }]),
+    event("annual-fee-wide", { not_before: "2024-05-01", not_after: "2026-12-07" }, [{ op: "set", path: "/annual_fee", from: fee(55000), to: fee(59500) }]),
+    event("2027-02-annual-fee", "2027-02-01", [{ op: "set", path: "/annual_fee", from: fee(59500), to: fee(69500) }]),
   ]);
 
   const basic = card(BASIC, cardState({ name: { en: "Basic" }, family: "basic", offers: null }));
 
-  const alliance = entity(ALLIANCE, { members: { ta: true, tb: true }, members_complete: true, name: { en: "Test Alliance" } }, [
-    event("2026-12-members", "2026-12-16", [{ op: "remove", path: "/members/tb", from: true }], { audience: "all" }),
+  const alliance = entity(ALLIANCE, { members: { ta: true }, members_complete: false, name: { en: "Test Alliance" } }, [
+    event("2026-12-members", "2026-12-03", [
+      { op: "set", path: "/members", from: { ta: true }, to: { ta: true, tb: true } },
+      { op: "set", path: "/members_complete", from: false, to: true },
+    ], { audience: "all" }),
+    event("2026-12-tb-exit", "2026-12-16", [{ op: "set", path: "/members", from: { ta: true, tb: true }, to: { ta: true } }], { audience: "all" }),
   ]);
 
-  return dataset([...baseEntities(), premier, hotel, closed, basic, alliance]);
+  const firstRatioByCard = event("2026-12-ratio-by-card", "2026-12-04", [{ op: "set", path: "/ratio_by_card", from: null, to: { [PREMIER]: { from: 1, to: 2 } } }], { audience: "all" });
+  const base = baseEntities().map((e) => (e.id === TRANSFER ? withEvents(e, [firstRatioByCard]) : e));
+
+  return dataset([...base, carrier("ta", "Test Airways A"), carrier("tb", "Test Airways B"), premier, hotel, closed, basic, alliance]);
+}
+
+export function knownCardView(...args: Parameters<typeof cardView>): CardView {
+  const view = cardView(...args);
+  if (!view) throw new Error(`${args[1]} has no record as of ${args[2]}`);
+  return view;
 }

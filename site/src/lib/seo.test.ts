@@ -1,10 +1,10 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { cardView } from "../model/card.js";
-import { baseEntities, card, cardState, dataset, fixtureDataset, offer, pointsReward, PREMIER } from "../model/fixtures.js";
+import { baseEntities, card, cardState, dataset, fixtureDataset, knownCardView, offer, pointsReward, PREMIER } from "../model/fixtures.js";
 import { breadcrumbJsonLd, cardDescription, cardJsonLd, cardTitle } from "./seo.js";
 
 const URL = "https://op.iexj.com/cards/test-bank/premier/";
+const cardView = knownCardView;
 
 test("a card's title and description come from its data", () => {
   const v = cardView(fixtureDataset(), PREMIER, "2026-12-09", null);

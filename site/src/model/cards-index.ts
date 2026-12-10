@@ -1,6 +1,7 @@
 import type { Dataset } from "../../../src/dataset.js";
 import { cardView } from "./card.js";
 import { displayName } from "./names.js";
+import { cardPath } from "./paths.js";
 import type { Standing } from "./standing.js";
 import type { CardStatus } from "./view.js";
 
@@ -27,9 +28,10 @@ export function cardsIndex(dataset: Dataset, today: string): CardsIndexRow[] {
   for (const entity of dataset.entities.values()) {
     if (entity.kind !== "card") continue;
     const v = cardView(dataset, entity.id, today, null);
+    if (!v) continue;
     rows.push({
       id: v.id,
-      path: `/cards/${v.issuer}/${v.slug}/`,
+      path: cardPath(v.id),
       name: displayName(v.issuerName, v.name),
       issuerName: v.issuerName,
       network: v.network,

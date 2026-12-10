@@ -1,6 +1,7 @@
 import type { Dataset } from "../../../src/dataset.js";
 import { toWindow } from "../../../src/dates.js";
 import { TIMELINE_KINDS, type Kind } from "../../../src/kinds.js";
+import type { Change } from "../../../src/pointer.js";
 import type { Source, Timeline, TimelineEvent } from "../../../src/replay.js";
 import { changeText } from "./change-text.js";
 
@@ -16,6 +17,7 @@ export interface DatedEvent {
   audience: "new" | "existing" | "all";
   kind: EventKind;
   paths: string[];
+  changes: Change[];
   sources: Source[];
   note: string | null;
   text: string;
@@ -27,6 +29,7 @@ function eventKind(entityKind: Kind, firstPath: string | undefined): EventKind {
   if (entityKind === "award-chart" || entityKind === "hotel-chart") return "chart";
   if (entityKind === "transfer") return "partner";
   const path = firstPath ?? "";
+  if (entityKind === "alliance" && under(path, "/members")) return "partner";
   if (under(path, "/offers")) return "offer";
   if (under(path, "/annual_fee")) return "fee";
   if (under(path, "/earn")) return "earn";
@@ -59,6 +62,7 @@ export function datedEvents(dataset: Dataset): DatedEvent[] {
         audience: event.audience,
         kind: eventKind(entity.kind, paths[0]),
         paths,
+        changes: event.changes,
         sources: event.sources,
         note: event.note,
         text: event.changes.map(changeText).join("; "),
@@ -75,4 +79,8 @@ export function happened(e: DatedEvent, today: string): boolean {
 
 export function upcoming(e: DatedEvent, today: string): boolean {
   return e.start > today;
+}
+
+export function firstRecording(e: DatedEvent): boolean {
+  return e.changes.every((c) => c.op === "set" && c.from === null) || e.paths.some((p) => under(p, "/members_complete"));
 }
