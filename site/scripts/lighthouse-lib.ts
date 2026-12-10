@@ -42,3 +42,10 @@ export function budgetProblems(results: Record<string, Record<string, number[]>>
   }
   return problems;
 }
+
+export function loadProblem(page: string, finalUrl: string, status: number | undefined): string | null {
+  const { pathname, search } = new URL(finalUrl);
+  if (pathname + search !== page) return `${page}: loaded ${finalUrl} instead`;
+  if (status !== 200) return `${page}: status ${status ?? "unknown"}, not 200`;
+  return null;
+}

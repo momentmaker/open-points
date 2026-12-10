@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { CI_BUDGETS, STRICT_BUDGETS, budgetProblems, median } from "./lighthouse-lib.js";
+import { CI_BUDGETS, STRICT_BUDGETS, budgetProblems, loadProblem, median } from "./lighthouse-lib.js";
 
 test("the median of an odd count is the middle score", () => {
   assert.equal(median([0.9, 0.5, 0.7]), 0.7);
@@ -41,4 +41,19 @@ test("CI budgets cover three pages; strict raises only performance to 95", () =>
   assert.equal(CI_BUDGETS.length, 3);
   assert.ok(CI_BUDGETS.every((b) => b.minimum.performance === 90 && b.minimum.seo === 95 && b.minimum.accessibility === 95 && b.minimum["best-practices"] === 95));
   assert.ok(STRICT_BUDGETS.every((b, i) => b.page === CI_BUDGETS[i]!.page && b.minimum.performance === 95 && b.minimum.seo === 95));
+});
+
+test("a page that loaded as requested with status 200 has no load problem", () => {
+  assert.equal(loadProblem("/cards/", "http://127.0.0.1:5000/cards/", 200), null);
+  const query = "/tools/award-price/?from=JFK&to=HND";
+  assert.equal(loadProblem(query, `http://127.0.0.1:5000${query}`, 200), null);
+});
+
+test("a redirect to another page is a load problem", () => {
+  assert.equal(loadProblem("/cards/", "http://127.0.0.1:5000/404/", 200), "/cards/: loaded http://127.0.0.1:5000/404/ instead");
+});
+
+test("a non-200 status is a load problem", () => {
+  assert.equal(loadProblem("/cards/", "http://127.0.0.1:5000/cards/", 404), "/cards/: status 404, not 200");
+  assert.equal(loadProblem("/cards/", "http://127.0.0.1:5000/cards/", undefined), "/cards/: status unknown, not 200");
 });
