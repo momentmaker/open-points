@@ -12,6 +12,14 @@
         "quote": null,
         "type": "secondary",
         "url": "https://upgradedpoints.com/travel/hotels/world-of-hyatt-transfer-partners/"
+      },
+      {
+        "accessed": "2026-12-10",
+        "archive_url": null,
+        "kind": "blog",
+        "quote": null,
+        "type": "secondary",
+        "url": "https://thepointsguy.com/loyalty-programs/should-you-transfer-hotel-points-to-airline-partners/"
       }
     ],
     "state": {
@@ -26,7 +34,7 @@
         "to": 2
       },
       "ratio_by_card": null,
-      "requires_any_card": null,
+      "requires_any_card": [],
       "status": "active",
       "to": "global/programs/emirates-skywards",
       "transfer_time": {

@@ -12,6 +12,22 @@
         "quote": null,
         "type": "secondary",
         "url": "https://upgradedpoints.com/credit-cards/amex-membership-rewards-transfer-partners/"
+      },
+      {
+        "accessed": "2026-12-10",
+        "archive_url": null,
+        "kind": "terms",
+        "quote": "If the only Card Product linked to your Rewards Account is a Legacy Card, this redemption option is not available to you.",
+        "type": "primary",
+        "url": "https://www.americanexpress.com/content/dam/amex/us/rewards/membership-rewards/mr-terms-conditions-november-2026.pdf"
+      },
+      {
+        "accessed": "2026-12-10",
+        "archive_url": null,
+        "kind": "terms",
+        "quote": "Most Card Products will provide access to all available redemption options.",
+        "type": "primary",
+        "url": "https://www.americanexpress.com/content/dam/amex/us/rewards/membership-rewards/mr-terms-conditions-november-2026.pdf"
       }
     ],
     "state": {
@@ -26,7 +42,14 @@
         "to": 8
       },
       "ratio_by_card": null,
-      "requires_any_card": null,
+      "requires_any_card": [
+        "us/cards/amex/blue-business-plus",
+        "us/cards/amex/business-gold",
+        "us/cards/amex/business-platinum",
+        "us/cards/amex/gold",
+        "us/cards/amex/green",
+        "us/cards/amex/platinum"
+      ],
       "status": "active",
       "to": "global/programs/aeromexico-rewards",
       "transfer_time": {

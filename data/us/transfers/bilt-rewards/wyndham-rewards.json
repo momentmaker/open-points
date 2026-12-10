@@ -12,6 +12,22 @@
         "quote": null,
         "type": "secondary",
         "url": "https://upgradedpoints.com/credit-cards/bilt-rewards-transfer-partners/"
+      },
+      {
+        "accessed": "2026-12-10",
+        "archive_url": null,
+        "kind": "blog",
+        "quote": null,
+        "type": "secondary",
+        "url": "https://thepointsguy.com/loyalty-programs/why-you-should-care-bilt-rewards-dont-want-bilt-credit-card/"
+      },
+      {
+        "accessed": "2026-12-10",
+        "archive_url": null,
+        "kind": "blog",
+        "quote": null,
+        "type": "secondary",
+        "url": "https://upgradedpoints.com/credit-cards/bilt-dining-guide/"
       }
     ],
     "state": {
@@ -26,7 +42,7 @@
         "to": 1
       },
       "ratio_by_card": null,
-      "requires_any_card": null,
+      "requires_any_card": [],
       "status": "active",
       "to": "global/programs/wyndham-rewards",
       "transfer_time": null
