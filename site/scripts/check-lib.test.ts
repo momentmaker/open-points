@@ -347,7 +347,7 @@ test("a page whose FAQ answers and questions are on the page has no FAQ problems
 
 test("a FAQ answer that the page doesn't show word for word is reported", () => {
   const page = faqPage(faqOf(["What's it?", "It's a card."]), `<h2>What's it?</h2><p>It's a different card.</p>`);
-  assert.deepEqual(faqProblems(page), [`FAQ answer isn't in the page's visible text: "It's a card."`]);
+  assert.deepEqual(faqProblems(page), [`FAQ answer isn't in the page's visible text under its question: "It's a card."`]);
 });
 
 test("a FAQ answer found only in JSON-LD, a script or a style isn't visible", () => {
@@ -363,4 +363,9 @@ test("a FAQ question that isn't an h2 is reported", () => {
 test("a page with no FAQ has no FAQ problems, and an empty FAQPage is reported", () => {
   assert.deepEqual(faqProblems(faqPage(null, "<h2>Q?</h2>")), []);
   assert.deepEqual(faqProblems(faqPage(faqOf(), "")), ["FAQPage has no questions"]);
+});
+
+test("a FAQ answer shown under a different question's heading doesn't count", () => {
+  const page = faqPage(faqOf(["One?", "First answer."], ["Two?", "Second answer."]), `<h2>One?</h2><p>Second answer.</p><h2>Two?</h2><p>First answer.</p>`);
+  assert.equal(faqProblems(page).length, 2);
 });

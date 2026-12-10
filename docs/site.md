@@ -37,6 +37,8 @@ Each page is built from a view model in `site/src/model/`: a pure function of th
 
 Every entity and index page has its own title and description written from its data, a canonical link, one `h1`, `WebPage` and `BreadcrumbList` JSON-LD (cards add `CreditCard`, programs `ProgramMembership`, airlines `Airline`; the home page has `Dataset`), an answer-first summary, and a raw-JSON link. `sitemap.xml` lists every indexable page with its `lastmod`, the date of its newest change. `/search/` and `/404.html` are `noindex`.
 
+Card and program pages also carry `FAQPage` JSON-LD. Each question is an `h2` on the page and each answer is the sentence printed under it, rendered from the same object (`site/src/model/faq.ts`), so the structured data can't say more than the page. Answers name the items the page lists below them, and use the page's own wording for unknowns ("We haven't recorded ..."). A question is left out when the page has no honest one-sentence answer: "Which application rules apply?" (a list of rule summaries), booking partners and ended transfers (lists), the fee and offer changes with fewer than two recorded values, and the earn question when every rate shares a category with another row.
+
 A value the dataset doesn't record shows as "Not recorded", never a guess or a zero. That includes a transfer's card rule: an unrecorded one reads "Not recorded" and the transfer stays off every card's page. A recorded card list names only the cards we track, so the pages word it "of the cards we track". A change whose date is only known as a window reads as a window ("In effect by …", "(date uncertain)"); past windows wider than a month stay off the change lists, and upcoming ones read "By {end}".
 
 ## Data section
@@ -69,6 +71,7 @@ The ⌘K (or Ctrl+K, or `/`) palette and `/search/` share one search UI. Before 
 
 `npm run site:check` runs `astro check`, then `site/scripts/check.ts` over the built site. It fails the build when:
 
+- a FAQPage answer isn't in the text under its question's `h2`, or a question isn't an `h2`, or a card or program page that has FAQ answers has no `FAQPage`;
 - a page has no title, description, canonical (unless `noindex`), exactly one `h1`, or JSON-LD that parses; an entity page lacks `WebPage` JSON-LD, or any indexable page but the home page lacks `BreadcrumbList`;
 - an entity that should have a page has none (the expected list comes from the view models, not the page generator);
 - an internal link is broken;

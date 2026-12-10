@@ -100,14 +100,21 @@ export function faqProblems(html: string): string[] {
   if (questions === null) return [];
   if (questions.length === 0) return ["FAQPage has no questions"];
   const body = html.match(/<body[\s>][\s\S]*$/)?.[0] ?? html;
-  const visible = plainText(body);
-  const headings = [...body.matchAll(/<h2[\s>][\s\S]*?<\/h2>/g)].map(([h2]) => plainText(h2!));
+  const headings = [...body.matchAll(/<h2[\s>][\s\S]*?<\/h2>/g)].map((h2) => {
+    const end = h2.index + h2[0].length;
+    const next = body.indexOf("<h2", end);
+    return { text: plainText(h2[0]), end, next: next === -1 ? body.length : next };
+  });
   const problems: string[] = [];
   for (const { name, acceptedAnswer } of questions) {
     const question = typeof name === "string" ? plainText(name) : "";
     const answer = typeof acceptedAnswer?.text === "string" ? plainText(acceptedAnswer.text) : "";
-    if (question === "" || !headings.includes(question)) problems.push(`FAQ question isn't an h2: "${question}"`);
-    if (answer === "" || !visible.includes(answer)) problems.push(`FAQ answer isn't in the page's visible text: "${answer}"`);
+    const section = headings.find((h) => h.text === question);
+    if (question === "" || !section) {
+      problems.push(`FAQ question isn't an h2: "${question}"`);
+      continue;
+    }
+    if (answer === "" || !plainText(body.slice(section.end, section.next)).includes(answer)) problems.push(`FAQ answer isn't in the page's visible text under its question: "${answer}"`);
   }
   return problems;
 }

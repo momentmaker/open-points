@@ -1,5 +1,5 @@
-import { date, listText, plural, points } from "../lib/format.js";
-import { channelText, onlyCardsLead, seriesPoints, seriesWhen, VARIES } from "../lib/labels.js";
+import { date, listText, money, points } from "../lib/format.js";
+import { channelText, offerReading, onlyCardsLead, seriesPoints, seriesWhen, statusText, VARIES } from "../lib/labels.js";
 import type { ProgramView } from "./program.js";
 import { inEffectBy } from "./standing.js";
 import { sharedGate, type TransferLine } from "./transfers.js";
@@ -17,10 +17,12 @@ export function gateLead(): string {
   return `${onlyCardsLead()}these can transfer: `;
 }
 
-function offerAnswer(v: CardView): string {
+const isHistorical = (v: CardView) => v.offer === null || v.offer.points === null;
+
+export function offerHistoryLead(v: CardView): string {
   const [first] = v.offerSeries;
   if (!first) return "We haven't recorded a public welcome offer for this card.";
-  const historical = v.offer === null || v.offer.points === null;
+  const historical = isHistorical(v);
   if (v.offerSeries.length === 1) {
     const amount = `${seriesPoints(first)}${first.upTo ? ` ${VARIES}` : ""}`;
     if (!historical) return `We've recorded one public welcome offer: ${amount}, ${lowerFirst(seriesWhen(first, true).text)}.`;
@@ -30,16 +32,56 @@ function offerAnswer(v: CardView): string {
   return `We've recorded ${v.offerSeries.length} public welcome offers since ${date(inEffectBy(first))}; the last is today's.`;
 }
 
-function feeAnswer(v: CardView): string | null {
+function currentOfferAnswer(v: CardView): string {
+  const { offer } = v;
+  if (statusText(v.status)) return "The card isn't open to new applicants, so it has no current welcome offer.";
+  if (v.offerEnded) return `Its last recorded welcome offer ended ${date(v.offerEnded)}, and we haven't rechecked since.`;
+  if (!offer) return "We haven't recorded a public welcome offer for this card.";
+  const { value, sub } = offerReading(v);
+  if (offer.points === null) return value === "Not recorded" ? "We haven't recorded the terms of its welcome offer." : `The current welcome offer is ${value}.`;
+  return `The current welcome offer is ${lowerFirst(value)} ${sub}.`;
+}
+
+function offerAmount(p: { points: number; upTo: boolean }): string {
+  return `${seriesPoints(p)}${p.upTo ? ` ${VARIES}` : ""}`;
+}
+
+function offerChangeAnswer(v: CardView): string | null {
+  const [first] = v.offerSeries;
+  const last = v.offerSeries.at(-1);
+  if (v.offerSeries.length < 2 || !first || !last) return null;
+  const historical = isHistorical(v);
+  const was = `It was ${offerAmount(first)}, ${lowerFirst(seriesWhen(first, false).text)}`;
+  const now = historical
+    ? `the last one we recorded was ${offerAmount(last)}, ${lowerFirst(seriesWhen(last, false).text)}. None of them is current.`
+    : `it's ${offerAmount(last)} now, ${lowerFirst(seriesWhen(last, true).text)}.`;
+  const sentence = `${was}; ${now}`;
+  const allPoints = v.offerSeries.map((o) => o.points);
+  const [low, high] = [Math.min(...allPoints), Math.max(...allPoints)];
+  const between = !v.offerSeries.some((o) => o.upTo) && (low < Math.min(first.points, last.points) || high > Math.max(first.points, last.points));
+  return between ? `${sentence} In between, offers ranged from ${points(low)} to ${points(high)} points.` : sentence;
+}
+
+function feeChangeAnswer(v: CardView): string | null {
+  const [first] = v.feeSeries;
+  const last = v.feeSeries.at(-1);
+  if (v.feeSeries.length < 2 || !first || !last) return null;
+  return `It was ${money(first.cents)}, ${lowerFirst(seriesWhen(first, false).text)}; it's ${money(last.cents)} now, ${lowerFirst(seriesWhen(last, true).text)}.`;
+}
+
+export function feeHistoryLead(v: CardView): string | null {
   const [first] = v.feeSeries;
   if (v.feeSeries.length < 2 || !first) return null;
   return `We've recorded ${v.feeSeries.length} annual fees for new applicants since ${date(inEffectBy(first))}.`;
 }
 
 function earnAnswer(v: CardView, categories: Record<string, string>): string | null {
-  if (v.earn.length === 0) return null;
+  const perCategory = new Map<string, number>();
+  for (const rate of v.earn) perCategory.set(rate.category, (perCategory.get(rate.category) ?? 0) + 1);
+  const named = v.earn.filter((r) => perCategory.get(r.category) === 1);
+  if (named.length === 0) return null;
   const groups = new Map<number, CardView["earn"]>();
-  for (const rate of v.earn) groups.set(rate.points, [...(groups.get(rate.points) ?? []), rate]);
+  for (const rate of named) groups.set(rate.points, [...(groups.get(rate.points) ?? []), rate]);
   const parts = [...groups].map(([rate, rates], i) => {
     const channelShown = rates.some((r) => r.channel !== "any");
     const names = rates.map((r) => {
@@ -50,22 +92,34 @@ function earnAnswer(v: CardView, categories: Record<string, string>): string | n
     const unit = i === 0 ? ` ${rate === 1 ? "point" : "points"} per $1` : "";
     return `${points(rate)}${unit} on ${listText(names)}`;
   });
+  if (named.length < v.earn.length) parts.push("and other rates in the table below");
   return `It earns ${parts.join("; ")}.`;
 }
 
-function cardTransfersAnswer(v: CardView): string {
-  if (v.transfers.length === 0) return `Its points are ${v.programName}. We haven't recorded any transfer partners for this card.`;
-  return `Its points are ${v.programName}, which transfer to ${plural(v.transfers.length, "program")} from this card.`;
+export interface CardTransferParts {
+  before: string;
+  programName: string;
+  after: string;
+}
+
+export function cardTransferParts(v: CardView): CardTransferParts {
+  const after = v.transfers.length === 0
+    ? ". We haven't recorded any transfer partners for this card."
+    : `, which transfer to ${listText(v.transfers.map((t) => t.programName))} from this card.`;
+  return { before: "Its points are ", programName: v.programName, after };
 }
 
 export function cardFaq(v: CardView, categories: Record<string, string> = {}): Faq[] {
-  const fee = feeAnswer(v);
+  const change = offerChangeAnswer(v);
+  const fee = feeChangeAnswer(v);
   const earn = earnAnswer(v, categories);
+  const parts = cardTransferParts(v);
   const faqs: (Faq | null)[] = [
-    { id: "offer-history", question: "How has the welcome offer changed?", answer: offerAnswer(v) },
+    { id: "offer", question: "What's the welcome offer?", answer: currentOfferAnswer(v) },
+    change === null ? null : { id: "offer-history", question: "How has the welcome offer changed?", answer: change },
     fee === null ? null : { id: "fee-history", question: "How has the annual fee changed?", answer: fee },
     earn === null ? null : { id: "earn", question: "What does it earn?", answer: earn },
-    { id: "transfers", question: "Where can the points go?", answer: cardTransfersAnswer(v) },
+    { id: "transfers", question: "Where can the points go?", answer: `${parts.before}${parts.programName}${parts.after}` },
   ];
   return faqs.filter((faq): faq is Faq => faq !== null);
 }
@@ -73,23 +127,26 @@ export function cardFaq(v: CardView, categories: Record<string, string> = {}): F
 const gated = (lines: TransferLine[]) => lines.some((l) => l.requiresAnyCard !== null || !l.cardRuleRecorded);
 
 function earnedAnswer(v: ProgramView): string {
-  const total = v.earnedBy.length + v.earnedByClosed.length;
-  if (total === 0) return `No card we track earns ${v.name}.`;
-  const closed = v.earnedByClosed.length;
-  const closedPart = closed === 0 ? "" : `; ${closed} ${closed === 1 ? "is" : "are"} closed to new applicants`;
-  return `Of the cards we track, ${total} earn${total === 1 ? "s" : ""} ${v.name}${closedPart}.`;
+  const open = v.earnedBy.map((c) => c.name);
+  const closed = v.earnedByClosed.map((c) => c.name);
+  if (open.length + closed.length === 0) return `No card we track earns ${v.name}.`;
+  const verb = (names: string[]) => (names.length === 1 ? "earns" : "earn");
+  if (open.length === 0) return `Of the cards we track, ${listText(closed)} ${verb(closed)} ${v.name}, and ${closed.length === 1 ? "it is" : "they are"} closed to new applicants.`;
+  const head = `Of the cards we track, ${listText(open)} ${verb(open)} ${v.name}`;
+  return closed.length === 0 ? `${head}.` : `${head}. Closed to new applicants: ${listText(closed)}.`;
 }
 
 function inAnswer(v: ProgramView): string {
   if (v.transfersIn.length === 0) return `We haven't recorded any program that transfers to ${v.name}.`;
-  return `${plural(v.transfersIn.length, "program")} ${v.transfersIn.length === 1 ? "transfers" : "transfer"} to ${v.name}. The ratio is points sent to points received.`;
+  const names = listText(v.transfersIn.map((l) => l.from.name));
+  return `${names} ${v.transfersIn.length === 1 ? "transfers" : "transfer"} to ${v.name}. The ratio is points sent to points received.`;
 }
 
 export const outGate = (v: ProgramView) => (v.type === "bank" ? sharedGate(v.transfersOut) : null);
 
 export function outLead(v: ProgramView): string {
   if (v.transfersOut.length === 0) return `We haven't recorded any transfer partners for ${v.name}.`;
-  const ratio = `${v.name} transfers to ${plural(v.transfersOut.length, "program")}. The ratio is points sent to points received.`;
+  const ratio = `${v.name} transfers to ${listText(v.transfersOut.map((l) => l.to.name))}. The ratio is points sent to points received.`;
   if (outGate(v) || !gated(v.transfersOut)) return ratio;
   return `${ratio} The table shows which cards can use each transfer, where recorded.`;
 }

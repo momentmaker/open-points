@@ -8,7 +8,7 @@ import { date, money, plural, points } from "../../../lib/format";
 import { channelText, fxText, offerReading, seriesPoints, seriesShort, seriesWhen, standingBadge, statusText } from "../../../lib/labels";
 import { cardDescription, cardJsonLd, cardTitle, spendText } from "../../../lib/seo";
 import { readVerified } from "../../../lib/status";
-import { cardFaq, faqJsonLd } from "../../../model/faq";
+import { cardFaq, cardTransferParts, faqJsonLd, feeHistoryLead, offerHistoryLead } from "../../../model/faq";
 import { cardView, displayName, type CardOffer, type CardView } from "../../../model/card";
 import { categoryNames } from "../../../model/names";
 import { inEffectBy, type SeriesPoint } from "../../../model/standing";
@@ -68,13 +68,12 @@ const feeWhen = (f: SeriesPoint, i: number) => seriesWhen(f, i === v.feeSeries.l
 
 const faqs = cardFaq(v, categories);
 const faq = (id: string) => faqs.find((f) => f.id === id);
-const offerFaq = faq("offer-history")!;
+const offerFaq = faq("offer")!;
+const offerChangeFaq = faq("offer-history");
 const feeFaq = faq("fee-history");
 const earnFaq = faq("earn");
-const transfersFaq = faq("transfers")!;
-const programAt = transfersFaq.answer.indexOf(v.programName);
-const beforeProgram = transfersFaq.answer.slice(0, programAt);
-const afterProgram = transfersFaq.answer.slice(programAt + v.programName.length);
+const transferParts = cardTransferParts(v);
+const feeLead = feeHistoryLead(v);
 
 const fresh = v.verified ? { date: v.verified, text: "Last read from the issuer's page on" } : null;
 ---
@@ -125,9 +124,16 @@ const fresh = v.verified ? { date: v.verified, text: "Last read from the issuer'
     <Readout label="Foreign transaction fee" value={fxText(v.fxBps)} />
   </Fragment>
 
-  <section aria-labelledby="offer-history">
-    <h2 id="offer-history">{offerFaq.question}</h2>
+  <section aria-labelledby="offer">
+    <h2 id="offer">{offerFaq.question}</h2>
     <p>{offerFaq.answer}</p>
+  </section>
+
+  {v.offerSeries.length > 0 && (
+  <section aria-labelledby="offer-history">
+    <h2 id="offer-history">How has the welcome offer changed?</h2>
+    {offerChangeFaq && <p>{offerChangeFaq.answer}</p>}
+    <p>{offerHistoryLead(v)}</p>
     {v.offerSeries.length > 1 && offerFirst && (
       <>
         <div class="panel history">
@@ -142,11 +148,13 @@ const fresh = v.verified ? { date: v.verified, text: "Last read from the issuer'
       </>
     )}
   </section>
+  )}
 
   {feeFaq && (
     <section aria-labelledby="fee-history">
       <h2 id="fee-history">{feeFaq.question}</h2>
       <p>{feeFaq.answer}</p>
+      <p>{feeLead}</p>
       <div class="panel history">
         <Sparkline values={v.feeSeries.map((f) => f.cents)} width={320} height={56} label={feeLabel} />
         <ol class="series">
@@ -194,10 +202,10 @@ const fresh = v.verified ? { date: v.verified, text: "Last read from the issuer'
   <section aria-labelledby="transfers">
     <h2 id="transfers">Where can the points go?</h2>
     {v.transfers.length === 0 ? (
-      <p>{beforeProgram}<a href={entityPath(v.programId)}>{v.programName}</a>{afterProgram}</p>
+      <p>{transferParts.before}<a href={entityPath(v.programId)}>{transferParts.programName}</a>{transferParts.after}</p>
     ) : (
       <>
-        <p>{beforeProgram}<a href={entityPath(v.programId)}>{v.programName}</a>{afterProgram}</p>
+        <p>{transferParts.before}<a href={entityPath(v.programId)}>{transferParts.programName}</a>{transferParts.after}</p>
         <div class="panel table-wrap">
           <table>
             <thead>

@@ -15,38 +15,56 @@ function program(id: string, replace: Parameters<typeof programDataset>[0] = [])
   return view;
 }
 
-test("a normal card answers offer history, fee history, earn and transfers, each with one sentence", () => {
+test("a normal card answers the offer, how it changed, fee change, earn and transfers, each with one sentence", () => {
   const faqs = cardFaq(knownCardView(fixtureDataset(), PREMIER, TODAY, null), CATEGORIES);
-  assert.deepEqual(faqs.map((f) => f.question), ["How has the welcome offer changed?", "How has the annual fee changed?", "What does it earn?", "Where can the points go?"]);
+  assert.deepEqual(faqs.map((f) => f.question), ["What's the welcome offer?", "How has the welcome offer changed?", "How has the annual fee changed?", "What does it earn?", "Where can the points go?"]);
   assert.deepEqual(answers(faqs), {
-    "How has the welcome offer changed?": "We've recorded 3 public welcome offers since Jan 1, 2019; the last is today's.",
-    "How has the annual fee changed?": "We've recorded 2 annual fees for new applicants since Jan 1, 2019.",
+    "What's the welcome offer?": "The current welcome offer is 125,000 points.",
+    "How has the welcome offer changed?": "It was 50,000 points, from Jan 1, 2019; it's 125,000 points now, since Oct 1, 2026.",
+    "How has the annual fee changed?": "It was $550, from Jan 1, 2019; it's $795 now, since Jun 23, 2025.",
     "What does it earn?": "It earns 3 points per $1 on Dining; 1 on Other purchases.",
-    "Where can the points go?": "Its points are Test Points, which transfer to 1 program from this card.",
+    "Where can the points go?": "Its points are Test Points, which transfer to Test Air from this card.",
   });
 });
 
-test("an up-to offer says it varies by applicant and never claims to be the highest", () => {
+test("an up-to offer is 'up to N points (varies by applicant)' and no answer claims it is the highest", () => {
   const single = card(PREMIER, cardState({ offers: { public: upTo(offer([pointsReward(80000)], 400000, 3)) } }));
-  const view = knownCardView(dataset([...baseEntities(), single]), PREMIER, TODAY, null);
-  const [first] = cardFaq(view, CATEGORIES);
-  assert.equal(first.answer, "We've recorded one public welcome offer: up to 80,000 points (varies by applicant), since Jan 1, 2019.");
-  assert.doesNotMatch(first.answer, /highest/);
+  const faqs = answers(cardFaq(knownCardView(dataset([...baseEntities(), single]), PREMIER, TODAY, null), CATEGORIES));
+  assert.equal(faqs["What's the welcome offer?"], "The current welcome offer is up to 80,000 points (varies by applicant).");
+  assert.equal("How has the welcome offer changed?" in faqs, false);
+  const several = answers(cardFaq(knownCardView(fixtureDataset({ latestUpTo: true }), PREMIER, TODAY, null), CATEGORIES));
+  assert.equal(several["How has the welcome offer changed?"], "It was 50,000 points, from Jan 1, 2019; it's up to 125,000 points (varies by applicant) now, since Oct 1, 2026.");
+  assert.doesNotMatch(Object.values(several).join(" "), /highest/);
 });
 
 test("a card whose offer was withdrawn says none of its offers is current", () => {
-  const view = knownCardView(fixtureDataset({ offers: null }), PREMIER, TODAY, null);
-  assert.equal(answers(cardFaq(view, CATEGORIES))["How has the welcome offer changed?"], "We recorded 3 public welcome offers for this card, the first from Jan 1, 2019. None of them is current.");
+  const faqs = answers(cardFaq(knownCardView(fixtureDataset({ offers: null }), PREMIER, TODAY, null), CATEGORIES));
+  assert.equal(faqs["What's the welcome offer?"], "We haven't recorded a public welcome offer for this card.");
+  assert.equal(faqs["How has the welcome offer changed?"], "It was 50,000 points, from Jan 1, 2019; the last one we recorded was 125,000 points, from Oct 1, 2026. None of them is current.");
 });
 
-test("a card that never had a public offer says so", () => {
-  const view = knownCardView(boardDataset(), BASIC, TODAY, null);
-  assert.equal(answers(cardFaq(view, CATEGORIES))["How has the welcome offer changed?"], "We haven't recorded a public welcome offer for this card.");
+test("an offer that has ended is worded as the page words it", () => {
+  const faqs = answers(cardFaq(knownCardView(fixtureDataset({ ends: "2026-12-01" }), PREMIER, TODAY, null), CATEGORIES));
+  assert.equal(faqs["What's the welcome offer?"], "Its last recorded welcome offer ended Dec 1, 2026, and we haven't rechecked since.");
 });
 
-test("a closed card's one recorded offer isn't current", () => {
-  const view = knownCardView(boardDataset(), CLOSED, TODAY, null);
-  assert.equal(answers(cardFaq(view, CATEGORIES))["How has the welcome offer changed?"], "We recorded one public welcome offer for this card: 200,000 points, from Jan 1, 2019. It isn't current.");
+test("a card that never had a public offer says so and has no change question", () => {
+  const faqs = answers(cardFaq(knownCardView(boardDataset(), BASIC, TODAY, null), CATEGORIES));
+  assert.equal(faqs["What's the welcome offer?"], "We haven't recorded a public welcome offer for this card.");
+  assert.equal("How has the welcome offer changed?" in faqs, false);
+});
+
+test("a closed card has no current offer and one recorded offer isn't a change", () => {
+  const faqs = answers(cardFaq(knownCardView(boardDataset(), CLOSED, TODAY, null), CATEGORIES));
+  assert.equal(faqs["What's the welcome offer?"], "The card isn't open to new applicants, so it has no current welcome offer.");
+  assert.equal("How has the welcome offer changed?" in faqs, false);
+});
+
+test("the change answer adds a range only when the series goes beyond its first and last offers", () => {
+  const view = knownCardView(fixtureDataset(), PREMIER, TODAY, null);
+  const point = (points: number) => ({ ...view.offerSeries[0], points, upTo: false });
+  const dipped = { ...view, offerSeries: [point(80000), point(120000), point(60000), point(90000)] };
+  assert.match(answers(cardFaq(dipped, CATEGORIES))["How has the welcome offer changed?"]!, / In between, offers ranged from 60,000 to 120,000 points\.$/);
 });
 
 test("a card with one fee has no fee question", () => {
@@ -76,6 +94,19 @@ test("earn names the channel of every category in a group that mixes channels, a
   assert.equal(answers(cardFaq(mixed, { flights: "Flights", hotels: "Hotels", internet: "Internet, cable and phone", gas: "Gas" }))["What does it earn?"], "It earns 5 points per $1 on Flights (anywhere) and Hotels (issuer's travel portal); 1 on \u201cInternet, cable and phone\u201d and Gas.");
 });
 
+test("rows that share a category are left out of the sentence, which points to the table", () => {
+  const view = knownCardView(fixtureDataset(), PREMIER, TODAY, null);
+  const business = { ...view, earn: [
+    { category: "flights", label: "5x flights", points: 5, channel: "portal" },
+    { category: "other", label: "2X points on each eligible purchase of $5,000 or more", points: 2, channel: "any" },
+    { category: "shipping", label: "2x shipping", points: 2, channel: "any" },
+    { category: "other", label: "1 point for each dollar you spend on eligible purchases", points: 1, channel: "any" },
+  ] };
+  assert.equal(answers(cardFaq(business, { flights: "Flights", other: "Everything else", shipping: "Shipping" }))["What does it earn?"], "It earns 5 points per $1 on Flights (issuer's travel portal); 2 on Shipping; and other rates in the table below.");
+  const onlyShared = { ...view, earn: business.earn.filter((r) => r.category === "other") };
+  assert.equal(cardFaq(onlyShared, CATEGORIES).some((f) => f.question === "What does it earn?"), false);
+});
+
 test("earn at one point reads as a singular and an unrecorded earn has no question", () => {
   const view = knownCardView(fixtureDataset(), PREMIER, TODAY, null);
   const one = { ...view, earn: [{ category: "other", label: "Everything", points: 1, channel: "any" }] };
@@ -89,9 +120,9 @@ test("a card with no transfer partners says it hasn't recorded any", () => {
   assert.equal(answers(cardFaq(view, CATEGORIES))["Where can the points go?"], "Its points are Test Points. We haven't recorded any transfer partners for this card.");
 });
 
-test("a program earned by cards says how many we track and how many are closed", () => {
+test("a program earned by cards names the open cards and the closed ones", () => {
   const faqs = answers(programFaq(program(BANK)));
-  assert.equal(faqs["Which cards earn Test Points?"], "Of the cards we track, 3 earn Test Points; 1 is closed to new applicants.");
+  assert.equal(faqs["Which cards earn Test Points?"], "Of the cards we track, Test Bank Basic and Test Bank Premier earn Test Points. Closed to new applicants: Test Bank Closed.");
 });
 
 test("a program no card earns says so", () => {
@@ -101,13 +132,13 @@ test("a program no card earns says so", () => {
 
 test("transfers out with per-line gates point to the table for which cards can use each", () => {
   const faqs = answers(programFaq(program(BANK)));
-  assert.equal(faqs["Where can Test Points points go?"], "Test Points transfers to 3 programs. The ratio is points sent to points received. The table shows which cards can use each transfer, where recorded.");
+  assert.equal(faqs["Where can Test Points points go?"], "Test Points transfers to Silent Air, Test Air and Test Hotel. The ratio is points sent to points received. The table shows which cards can use each transfer, where recorded.");
 });
 
 test("transfers out gated by the same cards name those cards, led by 'Of the cards we track, only'", () => {
   const gated = { requires_any_card: [PREMIER] };
   const view = program(BANK, [transfer(BANK, AIR, gated), transfer(BANK, HOTEL_PROGRAM, gated), transfer(BANK, SILENT_AIR, gated)]);
-  assert.equal(answers(programFaq(view))["Where can Test Points points go?"], "Test Points transfers to 3 programs. The ratio is points sent to points received. Of the cards we track, only these can transfer: Test Bank Premier.");
+  assert.equal(answers(programFaq(view))["Where can Test Points points go?"], "Test Points transfers to Silent Air, Test Air and Test Hotel. The ratio is points sent to points received. Of the cards we track, only these can transfer: Test Bank Premier.");
 });
 
 test("a program with no transfer partners says it hasn't recorded any", () => {
@@ -117,7 +148,7 @@ test("a program with no transfer partners says it hasn't recorded any", () => {
 
 test("an airline answers where its points come from and whether it has a chart", () => {
   const faqs = answers(programFaq(program(AIR)));
-  assert.equal(faqs["Where do Test Air points come from?"], "2 programs transfer to Test Air. The ratio is points sent to points received.");
+  assert.equal(faqs["Where do Test Air points come from?"], "Test Hotel and Test Points transfer to Test Air. The ratio is points sent to points received.");
   assert.equal(faqs["Does Test Air have an award chart?"], "Yes. Test Air prices awards by a published chart.");
   assert.equal(Object.keys(faqs).includes("Where can Test Air points go?"), false);
 });
