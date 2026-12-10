@@ -12,6 +12,14 @@
         "quote": "JetBlue offers a 5:3 conversion ratio.",
         "type": "primary",
         "url": "https://www.capitalone.com/learn-grow/money-management/venture-miles-transfer-partnerships/"
+      },
+      {
+        "accessed": "2026-12-10",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "But before you can transfer rewards miles, you’ve got to have a Capital One travel rewards card or a Capital One business rewards card .",
+        "type": "primary",
+        "url": "https://www.capitalone.com/learn-grow/money-management/venture-miles-transfer-partnerships/"
       }
     ],
     "state": {
@@ -26,7 +34,14 @@
         "to": 3
       },
       "ratio_by_card": null,
-      "requires_any_card": null,
+      "requires_any_card": [
+        "us/cards/capital-one/spark-miles",
+        "us/cards/capital-one/spark-miles-select",
+        "us/cards/capital-one/venture",
+        "us/cards/capital-one/venture-x",
+        "us/cards/capital-one/venture-x-business",
+        "us/cards/capital-one/ventureone"
+      ],
       "status": "active",
       "to": "global/programs/jetblue-trueblue",
       "transfer_time": null

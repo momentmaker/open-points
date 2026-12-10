@@ -20,6 +20,38 @@
         "quote": null,
         "type": "secondary",
         "url": "https://upgradedpoints.com/credit-cards/citi-thankyou-points-transfer-partners/"
+      },
+      {
+        "accessed": "2026-12-10",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "Points transfer to American Airlines, JetBlue, Virgin Atlantic, Cathay, Eva Air, Choice Hotels, The Leading Hotels of the World® and others.",
+        "type": "primary",
+        "url": "https://www.citi.com/credit-cards/citi-strata-credit-card"
+      },
+      {
+        "accessed": "2026-12-10",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "Points transfer to American Airlines, JetBlue, Virgin Atlantic, Cathay, Eva Air, Choice Hotels, The Leading Hotels of the World ® and others.",
+        "type": "primary",
+        "url": "https://www.citi.com/credit-cards/citi-strata-premier-credit-card"
+      },
+      {
+        "accessed": "2026-12-10",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "Points transfer to American Airlines, JetBlue, Virgin Atlantic, Cathay, Eva Air, Choice Hotels, The Leading Hotels of the World ® and others.",
+        "type": "primary",
+        "url": "https://www.citi.com/credit-cards/citi-strata-elite-credit-card"
+      },
+      {
+        "accessed": "2026-12-10",
+        "archive_url": null,
+        "kind": "blog",
+        "quote": null,
+        "type": "secondary",
+        "url": "https://frequentmiler.com/now-transfer-from-most-citi-cards-to-most-thankyou-partners-even-from-custom-cash/"
       }
     ],
     "state": {
@@ -43,7 +75,12 @@
           "to": 7
         }
       },
-      "requires_any_card": null,
+      "requires_any_card": [
+        "us/cards/citi/double-cash",
+        "us/cards/citi/strata",
+        "us/cards/citi/strata-elite",
+        "us/cards/citi/strata-premier"
+      ],
       "status": "active",
       "to": "global/programs/virgin-atlantic-flying-club",
       "transfer_time": {
