@@ -3,6 +3,7 @@ import CardTable from "../../components/CardTable.astro";
 import Base from "../../layouts/Base.astro";
 import { siteData } from "../../lib/data";
 import { date } from "../../lib/format";
+import { breadcrumbJsonLd } from "../../lib/seo";
 import { cardsIndex } from "../../model/cards-index";
 
 const { dataset, today } = siteData();
@@ -12,7 +13,7 @@ const closed = rows.filter((r) => r.status !== "active");
 const description = `${open.length} travel credit cards open to new applicants, with each one's annual fee, welcome offer and how that offer compares with its history.${closed.length > 0 ? ` Plus ${closed.length} no longer open.` : ""}`;
 ---
 
-<Base title="Travel credit cards" description={description} path="/cards/">
+<Base title="Travel credit cards" description={description} path="/cards/" jsonLd={[breadcrumbJsonLd([{ name: "Cards", url: new URL("/cards/", Astro.site).href }])]}>
   <h1>Cards</h1>
   <p class="lede">
     As of {date(today)}, we track {open.length} travel credit cards open to new applicants. Fees and offers are for new applicants;

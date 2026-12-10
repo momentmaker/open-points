@@ -2,8 +2,15 @@ import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 import { siteData } from "../src/lib/data.js";
-import { entityPages } from "../src/model/pages.js";
-import { brokenLinks, feedProblems, isNoindex, pagefindMetaProblems, missingEntityPages, pageProblems, searchProblems, sitemapProblems, strayFeeds } from "./check-lib.js";
+import { allianceView } from "../src/model/alliance.js";
+import { cardView } from "../src/model/card.js";
+import { carrierView } from "../src/model/carrier.js";
+import { awardChartView, hotelChartView } from "../src/model/chart.js";
+import { issuerView } from "../src/model/issuer.js";
+import { PAGES_LIVE, pagePath } from "../src/model/paths.js";
+import { programView } from "../src/model/program.js";
+import { readVerified } from "../src/lib/status.js";
+import { brokenLinks, feedProblems, isNoindex, pagefindMetaProblems, expectedEntityPaths, missingEntityPages, pageProblems, searchProblems, sitemapProblems, strayFeeds } from "./check-lib.js";
 
 const DIST = fileURLToPath(new URL("../dist/", import.meta.url));
 const NOT_FOUND = "/404.html";
@@ -29,11 +36,28 @@ const indexable = new Set([...pages.keys()].filter((path) => path !== NOT_FOUND 
 const problems: string[] = [];
 
 const { dataset, today } = siteData();
-const entityPaths = entityPages(dataset, today).map((page) => page.path);
+const verified = readVerified(process.env.OP_STATUS_DIR);
+const expected = expectedEntityPaths(
+  [...dataset.entities.values()],
+  PAGES_LIVE,
+  {
+    card: (id) => cardView(dataset, id, today, verified),
+    program: (id) => programView(dataset, id, today),
+    carrier: (id) => carrierView(dataset, id, today),
+    alliance: (id) => allianceView(dataset, id, today),
+    issuer: (id) => issuerView(dataset, id, today),
+    "award-chart": (id) => awardChartView(dataset, id, today),
+    "hotel-chart": (id) => hotelChartView(dataset, id, today),
+  },
+  pagePath,
+);
+const entityPaths = expected.paths;
 const entityPathSet = new Set(entityPaths);
+problems.push(...expected.problems);
+if (entityPaths.length === 0) problems.push("no entity pages are expected; the check would pass on nothing");
 
 for (const [path, html] of pages) {
-  for (const p of [...pageProblems(html, path, { noindex: !indexable.has(path), entity: entityPathSet.has(path) }), ...pagefindMetaProblems(html)]) problems.push(`${path}: ${p}`);
+  for (const p of [...pageProblems(html, path, { noindex: !indexable.has(path), entity: entityPathSet.has(path), breadcrumb: indexable.has(path) && path !== "/" }), ...pagefindMetaProblems(html)]) problems.push(`${path}: ${p}`);
 }
 problems.push(...brokenLinks(pages, files).map((p) => `broken link ${p}`));
 

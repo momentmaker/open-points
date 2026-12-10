@@ -1,3 +1,4 @@
+import type { Kind } from "../../src/kinds.js";
 import { isValidFullDate } from "../../src/dates.js";
 import { xmlProblems } from "../src/lib/xml.js";
 
@@ -7,7 +8,7 @@ function count(html: string, pattern: RegExp): number {
   return (html.match(pattern) ?? []).length;
 }
 
-const JSON_LD = /<script\b[^>]*\btype=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/g;
+const JSON_LD = /<script\b[^>]*(?<![\w-])type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/g;
 
 function jsonLdTypes(blocks: unknown[]): Set<string> {
   const types = new Set<string>();
@@ -22,7 +23,7 @@ function jsonLdTypes(blocks: unknown[]): Set<string> {
   return types;
 }
 
-export function pageProblems(html: string, path: string, { noindex = false, entity = false }: { noindex?: boolean; entity?: boolean } = {}): string[] {
+export function pageProblems(html: string, path: string, { noindex = false, entity = false, breadcrumb = false }: { noindex?: boolean; entity?: boolean; breadcrumb?: boolean } = {}): string[] {
   const problems: string[] = [];
   const head = html.match(/<head[\s>][\s\S]*?<\/head>/)?.[0] ?? "";
   const titles = count(head, /<title[\s>]/g);
@@ -43,11 +44,9 @@ export function pageProblems(html: string, path: string, { noindex = false, enti
       problems.push("JSON-LD does not parse");
     }
   }
-  if (entity) {
-    const types = jsonLdTypes(blocks);
-    if (!types.has("WebPage")) problems.push("no WebPage JSON-LD");
-    if (!types.has("BreadcrumbList")) problems.push("no BreadcrumbList JSON-LD");
-  }
+  const types = jsonLdTypes(blocks);
+  if (entity && !types.has("WebPage")) problems.push("no WebPage JSON-LD");
+  if ((entity || breadcrumb) && !types.has("BreadcrumbList")) problems.push("no BreadcrumbList JSON-LD");
   return problems;
 }
 
@@ -88,6 +87,23 @@ export function brokenLinks(pages: Map<string, string>, files: Set<string>): str
   return broken;
 }
 
+export function expectedEntityPaths(
+  entities: { id: string; kind: Kind }[],
+  live: ReadonlySet<Kind>,
+  viewOf: Partial<Record<Kind, (id: string) => unknown>>,
+  pathOf: (id: string) => string | null,
+): { paths: string[]; problems: string[] } {
+  const paths: string[] = [];
+  const problems: string[] = [];
+  for (const { id, kind } of entities) {
+    if (!live.has(kind)) continue;
+    const view = viewOf[kind];
+    if (!view) problems.push(`no view function checks ${kind} pages (${id})`);
+    else if (view(id) !== null) paths.push(pathOf(id) ?? `${id} has no page path`);
+  }
+  return { paths, problems };
+}
+
 export function missingEntityPages(expectedPaths: string[], pages: Set<string>): string[] {
   return expectedPaths.filter((path) => !pages.has(path));
 }
@@ -99,7 +115,10 @@ export function sitemapProblems(sitemap: string, pages: Set<string>, buildDate: 
   const listed = new Map<string, string | undefined>();
   for (const [, body] of sitemap.matchAll(/<url>([\s\S]*?)<\/url>/g)) {
     const loc = body!.match(/<loc>([^<]*)<\/loc>/)?.[1];
-    if (loc?.startsWith(SITE)) listed.set(loc.slice(SITE.length), body!.match(/<lastmod>([^<]*)<\/lastmod>/)?.[1]);
+    if (loc === undefined) continue;
+    if (!loc.startsWith(SITE)) problems.push(`sitemap lists ${loc}, which is not on ${SITE}`);
+    else if (listed.has(loc.slice(SITE.length))) problems.push(`sitemap lists ${loc.slice(SITE.length)} twice`);
+    else listed.set(loc.slice(SITE.length), body!.match(/<lastmod>([^<]*)<\/lastmod>/)?.[1]);
   }
   for (const path of pages) if (!listed.has(path)) problems.push(`sitemap lacks ${path}`);
   for (const [path, lastmod] of listed) {

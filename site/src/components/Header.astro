@@ -168,18 +168,18 @@ const current = (link: (typeof links)[number]) => [link.href, ...link.also].some
       order: 2;
       flex: 0 0 calc(100% + 2 * var(--gutter));
       margin-inline: calc(-1 * var(--gutter));
-      padding-inline: var(--gutter);
+      padding-inline: calc(var(--gutter) - var(--s1));
       overflow-x: auto;
       overscroll-behavior-x: contain;
       scroll-padding-inline: 32px;
       scrollbar-width: none;
     }
     nav::-webkit-scrollbar { display: none; }
-    nav ul { width: max-content; }
+    nav ul { width: max-content; gap: var(--s2); }
     nav[data-more="end"] { mask-image: linear-gradient(to right, #000 calc(100% - 32px), transparent); }
     nav[data-more="start"] { mask-image: linear-gradient(to left, #000 calc(100% - 32px), transparent); }
     nav[data-more="start end"] { mask-image: linear-gradient(to right, transparent, #000 32px, #000 calc(100% - 32px), transparent); }
-    nav a { padding-block: var(--s2) var(--s3); }
+    nav a { padding: var(--s2) var(--s1) var(--s3); }
     nav a:focus-visible { outline-offset: -2px; }
   }
   @media (max-width: 479.98px) {
