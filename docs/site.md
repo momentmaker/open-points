@@ -13,6 +13,53 @@ Run these from the repo root.
 - `npm run site:build` builds it into `site/dist/` (it makes the favicons first).
 - `npm run site:check` runs the Astro type check and the checks on the built pages. Build first.
 
+## Pages
+
+Each page is built from a view model in `site/src/model/`: a pure function of the dataset and the build's today. Links to an entity go through `entityPath(id)` in `site/src/model/paths.ts`, which gives the page's path, or the raw JSON on GitHub for a kind with no page.
+
+| Page | URL | View model |
+|---|---|---|
+| Home board | `/` | `board.ts` |
+| Cards | `/cards/`, `/cards/<issuer>/<slug>/` | `cards-index.ts`, `card.ts` |
+| Programs | `/programs/`, `/programs/<slug>/` | `program.ts` |
+| Airlines | `/airlines/`, `/airlines/<iata>/` | `carrier.ts` |
+| Alliances | `/alliances/`, `/alliances/<slug>/` | `alliance.ts` |
+| Issuers | `/issuers/`, `/issuers/<slug>/` | `issuer.ts` |
+| Charts | `/charts/`, `/charts/<slug>/` (award), `/charts/hotels/<slug>/` (hotel) | `chart.ts` |
+| Transfer matrix | `/transfers/` | `matrix.ts` |
+| Changes | `/changes/`, `/changes/<yyyy-mm>/` | `changes.ts` |
+| Coming up | `/coming-up/` | `changes.ts` |
+| Search | `/search/` | Pagefind, below |
+| About, not found | `/about/`, `/404.html` | none |
+
+Every entity and index page has its own title and description written from its data, a canonical link, one `h1`, `WebPage` and `BreadcrumbList` JSON-LD (cards add `CreditCard`, programs `ProgramMembership`, airlines `Airline`; the home page has `Dataset`), an answer-first summary, and a raw-JSON link. `sitemap.xml` lists every indexable page with its `lastmod`, the date of its newest change. `/search/` and `/404.html` are `noindex`.
+
+A value the dataset doesn't record shows as "Not recorded", never a guess or a zero. A change whose date is only known as a window reads as a window ("In effect by …", "(date uncertain)"); past windows wider than a month stay off the change lists, and upcoming ones read "By {end}".
+
+## Feeds
+
+- `/feed.xml` (Atom) and `/feed.json` (JSON Feed 1.1): the latest 50 changes across the site, newest first.
+- `<page>/feed.xml` and `<page>/feed.json` beside every card, program, airline, alliance, issuer and chart page: that entity's changes, plus related ones (a program's transfers, an airline's alliance moves, an issuer's cards).
+
+Each item's id is a `tag:` URI built from the entity id and its event keys, so it stays put across builds. Its date is the change's date, or the end of its window. Pages link their Atom feed in the head, and both feeds in the "What changed" section. The feed models are in `site/src/model/feed.ts`.
+
+## Search
+
+`npm run site:build` runs Pagefind over `site/dist/` after Astro, writing the index to `site/dist/pagefind/`. It indexes each page's `main`, skipping breadcrumbs, source lists and footers (`data-pagefind-ignore`).
+
+The ⌘K (or Ctrl+K, or `/`) palette and `/search/` share one search UI. Before Pagefind's full-text results, the palette checks `/search/aliases.json` (`site/src/model/search.ts`, `site/src/lib/palette.ts`), which maps the names, IATA codes and ids recorded for each page to that page, so "UA" or "amex platinum" jumps straight there.
+
+## Checks
+
+`npm run site:check` runs `astro check`, then `site/scripts/check.ts` over the built site. It fails the build when:
+
+- a page has no title, description, canonical (unless `noindex`), exactly one `h1`, or JSON-LD that parses; an entity page lacks `WebPage` JSON-LD, or any indexable page but the home page lacks `BreadcrumbList`;
+- an entity that should have a page has none (the expected list comes from the view models, not the page generator);
+- an internal link is broken;
+- `sitemap.xml` misses a page, lists one twice or one that doesn't exist, or has a `lastmod` that is missing, not a date, or after the build date; `robots.txt` is missing;
+- a feed isn't valid Atom or JSON Feed 1.1, a page's feed pair is incomplete, or a feed has no page;
+- the Pagefind index or the alias index is missing, or an alias points to a page that doesn't exist.
+
 ## Build settings
 
 The build reads these environment variables. All are optional.
