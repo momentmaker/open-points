@@ -88,7 +88,7 @@ Static JSON the tools fetch, built from the dataset: `/tools/data/award.json`, `
 
 ### JavaScript budget
 
-`site:check` fails when any page's HTML references more than 40 KB gzipped of JavaScript (script `src` plus `modulepreload`). The tool data above is fetched, so it doesn't count.
+`site:check` fails when any page's HTML references more than 40 KB gzipped of JavaScript (inline scripts, script `src` and `modulepreload` links, and every chunk they statically import, counted once, transitively). The tool data above is fetched, so it doesn't count.
 
 ### Smoke tests
 
@@ -115,7 +115,7 @@ CI runs them after `site:check` and before deploy.
 
 The build reads these environment variables. All are optional.
 
-- `OP_TODAY`: the date the site treats as today, as `YYYY-MM-DD`. Without it, the build uses the current date.
+- `OP_TODAY`: the date the site treats as today, as `YYYY-MM-DD`. Without it, the build uses the current date. CI sets it once per job so the build, the check and the smoke tests share one date; the check, without it, takes the date the built tool data carries.
 - `OP_COMMIT`: the short commit hash shown on the site.
 - `OP_DATA_DATE`: the date of the last commit that touched `data/`.
 - `OP_STATUS_DIR`: a folder holding `last-verified.json`, the watcher's freshness record. If the file is missing, the build prints a warning and leaves the freshness marks off.

@@ -20,7 +20,7 @@
 - **Privacy.** "Can I get it?" keeps the visitor's cards in `localStorage` only, wrapped in try/catch; the tool works with storage blocked. Nothing a visitor types is sent anywhere. The site has no analytics.
 - **Rendering.** Scripts build results with DOM APIs and `textContent`. Data is never put into `innerHTML`.
 - **No-JS.** Every tool page says in `<noscript>` that it needs JavaScript and links the static pages that answer part of the question (program pages, charts, card pages).
-- **JS budget.** At most 40 KB gzipped of JavaScript referenced by any page's HTML: script `src` plus `modulepreload`. Tool data (`/tools/data/*.json`) is fetched, so it doesn't count. Task 2 adds a site check for this.
+- **JS budget.** At most 40 KB gzipped of JavaScript referenced by any page's HTML: inline scripts, script `src`, `modulepreload` links and every statically imported chunk, counted once, transitively. Tool data (`/tools/data/*.json`) is fetched, so it doesn't count. Task 2 adds a site check for this.
 - **Design.** Existing tokens and components (Panel, Readout, Badge, NameList and the table styles); colors only from tokens; light and dark; WCAG 2.2 AA; keyboard use; labelled form controls; results region `aria-live="polite"`; no horizontal page scroll at 380px.
 - **Pages.** Each tool page has a unique title and description, a canonical, WebPage and BreadcrumbList JSON-LD, one `h1`, an answer-first intro sentence, the "Data as of" footer, and a sitemap entry with `lastmod` = data date.
 - American English. Dependencies pinned exactly, none published in the last two weeks. No new root dependencies.
@@ -60,7 +60,7 @@ export function stateOf(entity: Entity, opts?: { asOf?: string; audience?: Audie
 export interface RawEntity { id: string; json: unknown }
 export function toRaw(dataset: Dataset, keep: (e: Entity) => boolean): RawEntity[];   // build time, sorted by id
 export function fromRaw(raw: RawEntity[]): Dataset;   // browser: kind from kindOfId; file = `data/${id}.json`; text = ""
-export function toolToday(dataDate: string, local: Date): string; // max(dataDate, local YYYY-MM-DD)
+export function toolToday(today: string, local: Date): string; // browser tools only: max(today, the visitor's local YYYY-MM-DD)
 ```
 
 - [ ] Write the failing test `src/browser-safe.test.ts`. It walks the static import graph from `src/awards.ts`, `src/routes.ts`, `src/rules.ts` and `src/geo.ts`, reading each file's `import … from "…"` lines, and fails if any reachable module imports `node:*`. Run it and watch it fail on `dataset.ts`.
@@ -77,7 +77,7 @@ export function toolToday(dataDate: string, local: Date): string; // max(dataDat
 - `site/src/components/ToolPage.astro`, the shared layout: breadcrumb, `h1`, intro slot, form slot, results `<section aria-live="polite">`, `<noscript>` slot, and an "As of" line the script fills;
 - `site/src/lib/url-state.ts` (+ test);
 - `site/src/pages/tools/index.astro`;
-- `site/src/pages/tools/data/award.json.ts` (award charts, programs, carriers, alliances, airports) and `rules.json.ts` (rules, cards, issuers), both `toRaw` output with `today` and `dataDate` alongside;
+- `site/src/pages/tools/data/award.json.ts` (award charts, programs, carriers, alliances, airports) and `rules.json.ts` (rules, cards, issuers), both `toRaw` output with the build date `today` alongside;
 - `site/scripts/check-lib.ts`: `jsBudgetProblems(dist, limitBytes)` (+ test).
 
 Modify: Header (Tools), the home page (the tools row from the Phase 1 mockup: four tiles linking the tools), `site/src/model/paths.ts`/sitemap (tool pages and `/tools/` listed), `site/scripts/check.ts` (run the budget check at 40 × 1024 gzipped bytes).

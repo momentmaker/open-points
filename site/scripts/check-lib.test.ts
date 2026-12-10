@@ -4,7 +4,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { gzipSync } from "node:zlib";
 import assert from "node:assert/strict";
-import { jsBudgetProblems, liveToolProblems, toolDateProblems, brokenLinks, feedProblems, notFoundProblems, isNoindex, pagefindMetaProblems, expectedEntityPaths, missingEntityPages, pageProblems, searchProblems, sitemapProblems, strayFeeds } from "./check-lib.js";
+import { jsBudgetProblems, liveToolProblems, builtToolDate, toolDateProblems, brokenLinks, feedProblems, notFoundProblems, isNoindex, pagefindMetaProblems, expectedEntityPaths, missingEntityPages, pageProblems, searchProblems, sitemapProblems, strayFeeds } from "./check-lib.js";
 import { entityPath, pagePath } from "../src/model/paths.js";
 import type { Kind } from "../../src/kinds.js";
 
@@ -269,4 +269,22 @@ test("a tool page or data file that shows another date is reported", () => {
     "/tools/data/cards.json is as of 2026-12-10, not the build date 2027-01-05",
     "/tools/data/reach.json is as of nothing, not the build date 2027-01-05",
   ]);
+});
+
+test("the build date is read from the built tool data when the check has no OP_TODAY", () => {
+  const data = { "/tools/data/cards.json": `{"today":"2027-01-05"}`, "/tools/data/points.json": `{"today":"2027-01-05"}` };
+  const pages = new Map([["/tools/points/", asOfPage("Jan 5, 2027")]]);
+  const clockAfterMidnight = "2027-01-06";
+  assert.notEqual(builtToolDate(data, clockAfterMidnight), clockAfterMidnight);
+  assert.deepEqual(toolDateProblems(pages, data, builtToolDate(data, clockAfterMidnight)), []);
+});
+
+test("a data file that disagrees with the first one by name is still reported", () => {
+  const data = { "/tools/data/cards.json": `{"today":"2027-01-05"}`, "/tools/data/points.json": `{"today":"2027-01-06"}` };
+  assert.deepEqual(toolDateProblems(new Map(), data, builtToolDate(data, "2027-01-06")), ["/tools/data/points.json is as of 2027-01-06, not the build date 2027-01-05"]);
+});
+
+test("the check's own date stands in when no tool data can say", () => {
+  assert.equal(builtToolDate({}, "2027-01-06"), "2027-01-06");
+  assert.equal(builtToolDate({ "/tools/data/cards.json": "{}" }, "2027-01-06"), "2027-01-06");
 });

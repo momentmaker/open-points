@@ -30,6 +30,8 @@ jobs:
           cache-dependency-path: |
             package-lock.json
             site/package-lock.json
+      - name: Fix the build date for every later step
+        run: echo "OP_TODAY=$(date -u +%F)" >> "$GITHUB_ENV"
       - run: npm ci
       - run: npm ci --prefix site
       - run: npm test

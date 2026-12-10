@@ -115,3 +115,15 @@ test("in the real dataset, no alias leads to two cards", () => {
     .map(([alias]) => alias);
   assert.deepEqual(shared, []);
 });
+
+test("in the real dataset, 'ihg one' names no single card", () => {
+  assert.deepEqual(parseQuery("ihg one", realSite).jumps.filter((t) => t.kind === "Card"), []);
+});
+
+test("in the real dataset, no card alias is a whole-word prefix of a non-card page's name or alias", () => {
+  const key = (alias: string) => ` ${alias} `;
+  const cardNames = new Set(realSite.targets.flatMap((t, i) => (t.kind === "Card" ? [i] : [])).flatMap((i) => Object.entries(realSite.aliases).filter(([, list]) => list.includes(i)).map(([alias]) => alias)));
+  const others = Object.entries(realSite.aliases).filter(([, list]) => list.some((i) => realSite.targets[i]!.kind !== "Card")).map(([alias]) => alias);
+  const clashes = [...cardNames].filter((name) => others.some((other) => other !== name && key(other).startsWith(key(name).trimEnd() + " ")));
+  assert.deepEqual(clashes, []);
+});

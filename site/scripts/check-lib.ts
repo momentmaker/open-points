@@ -235,6 +235,14 @@ export function liveToolProblems(livePaths: string[], pages: Set<string>): strin
 
 const TOOL_AS_OF = /id="tool-as-of"[^>]*>([^<]*)</;
 
+export function builtToolDate(data: Record<string, string>, fallback: string): string {
+  for (const path of Object.keys(data).sort()) {
+    const asOf = (JSON.parse(data[path]!) as { today?: unknown }).today;
+    if (typeof asOf === "string") return asOf;
+  }
+  return fallback;
+}
+
 export function toolDateProblems(pages: Map<string, string>, data: Record<string, string>, today: string): string[] {
   const problems: string[] = [];
   for (const [path, html] of pages) {

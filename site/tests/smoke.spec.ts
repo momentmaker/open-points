@@ -6,7 +6,7 @@ const COMPARE = "/tools/compare/?cards=chase/sapphire-reserve,capital-one/ventur
 const ELIGIBILITY = "/tools/eligibility/";
 const STORAGE_KEY = "op-eligibility-v1";
 const RESERVE = "chase/sapphire-reserve";
-const FEE = /^\$[\d,]+$|^Not recorded$/;
+const COMPARED = ["chase/sapphire-reserve", "capital-one/venture-x"];
 
 async function reserveProgram(request: APIRequestContext): Promise<{ card: string; program: string }> {
   const index = await (await request.get("/tools/data/points.json")).json();
@@ -56,11 +56,13 @@ test("points lists a card's own program first, and announces a one-line summary"
   await expect(page.locator("[data-tool-results]")).not.toHaveAttribute("aria-live", /.*/);
 });
 
-test("compare shows the annual fee row for two cards, and announces a one-line summary", async ({ page }) => {
+test("compare shows the annual fee row for two cards, and announces a one-line summary", async ({ page, request }) => {
+  const { cards } = await (await request.get("/tools/data/cards.json")).json();
+  const expectedFees = COMPARED.map((key) => cards.find((c: { key: string }) => c.key === key).feeText);
   await page.goto(COMPARE);
   const fee = page.locator("[data-compare-output] tr", { has: page.getByRole("rowheader", { name: "Annual fee" }) });
   await expect(fee.getByRole("cell")).toHaveCount(2);
-  for (const cell of await fee.getByRole("cell").all()) await expect(cell).toHaveText(FEE);
+  await expect(fee.getByRole("cell")).toHaveText(expectedFees);
   await expect(page.locator("[data-compare-announce]")).toHaveText("Comparing 2 cards");
   await expect(page.locator("[data-tool-results]")).not.toHaveAttribute("aria-live", /.*/);
 });
