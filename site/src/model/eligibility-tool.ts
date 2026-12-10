@@ -1,5 +1,5 @@
 import { isValidFullDate } from "../../../src/dates.js";
-import { eligibility, rulesGoverning, type HistoryEntry, type Status, type Verdict } from "../../../src/rules.js";
+import { eligibility, rulesGoverning, type Eligibility, type HistoryEntry, type Status, type Verdict } from "../../../src/rules.js";
 import { stateOf, type Dataset, type Entity } from "../../../src/state.js";
 import { date, monthYear } from "../lib/format.js";
 import { displayName, entityName } from "./names.js";
@@ -149,8 +149,13 @@ function cardProblems(dataset: Dataset, held: HeldCard, label: string, today: st
 
 export function validateHeld(dataset: Dataset, list: HeldCard[], today: string): string[] {
   const labels = heldLabels(dataset, list, today);
-  const messages = list.flatMap((held, i) => cardProblems(dataset, held, labels[i]!, today));
-  const monthOnly = list.flatMap(datesOf).filter(([, value]) => isMonth(value)).length;
+  const messages: string[] = [];
+  let monthOnly = 0;
+  list.forEach((held, i) => {
+    const problems = cardProblems(dataset, held, labels[i]!, today);
+    messages.push(...problems);
+    if (problems.length === 0) monthOnly += rangesOf(held, today).filter((range) => range.first !== range.last).length;
+  });
   if (monthOnly > MAX_MONTH_ONLY) {
     messages.push(`${monthOnly} of your dates are a month only. Add the day to at least ${monthOnly - MAX_MONTH_ONLY} of them, so every case can be checked.`);
   }
@@ -184,17 +189,25 @@ function isPossible(entry: HistoryEntry): boolean {
   return (entry.closed === null || entry.closed >= entry.opened) && (bonus === null || bonus === "none" || bonus >= entry.opened);
 }
 
+function rangesOf(held: HeldCard, today: string): Omit<Slot, "entry">[] {
+  const fullOpened = isMonth(held.opened) ? null : held.opened;
+  const fullEnds = [held.closed, bonusDateOf(held)].filter((value): value is string => value !== null && !isMonth(value));
+  return datesOf(held).filter(([, value]) => isMonth(value)).map(([field, value]) => {
+    let first = `${value}-01`;
+    let last = lastDay(value) > today ? today : lastDay(value);
+    if (field === "opened") for (const end of fullEnds) last = end < last ? end : last;
+    else if (fullOpened !== null && fullOpened > first) first = fullOpened;
+    return { field, first, last };
+  });
+}
+
 function variantsOf(list: HeldCard[], today: string): { slots: Slot[]; variants: Variant[] } {
   const base = list.map(entryOf);
   const slots: Slot[] = [];
   list.forEach((held, entry) => {
-    for (const [field, value] of datesOf(held)) {
-      if (!isMonth(value)) continue;
-      const first = `${value}-01`;
-      const end = lastDay(value);
-      const last = end > today ? today : end;
-      if (first === last) setDate(base[entry]!, field, first);
-      else slots.push({ entry, field, first, last });
+    for (const range of rangesOf(held, today)) {
+      if (range.first === range.last) setDate(base[entry]!, range.field, range.first);
+      else slots.push({ entry, ...range });
     }
   });
   if (slots.length > MAX_MONTH_ONLY) throw new Error(`historyVariants: ${slots.length} month-only dates, but at most ${MAX_MONTH_ONLY} can be checked`);
@@ -219,14 +232,17 @@ function lineText(status: Status, untils: (string | null)[], summary: string): s
   return `Blocked until between ${date(ends[0]!)} and ${date(ends.at(-1)!)}: ${summary}`;
 }
 
-function linesOf(verdicts: Verdict[]): VerdictLine[] {
+function linesOf(verdicts: Verdict[], status: Status): VerdictLine[] {
   const rules = [...new Set(verdicts.flatMap((v) => v.reasons.map((r) => r.rule)))].sort((a, b) => a.localeCompare(b));
   return rules.map((rule) => {
     const found = verdicts.map((v) => v.reasons.find((r) => r.rule === rule));
     const present = found.filter((r) => r !== undefined);
     const first = present[0]!;
     const steady = present.length === verdicts.length && present.every((r) => r.status === first.status);
-    const text = steady ? lineText(first.status, present.map((r) => r.until), first.summary) : `Uncertain: ${first.summary}`;
+    const blocksWherePresent = present.every((r) => r.status === "blocked");
+    const text = steady
+      ? lineText(first.status, present.map((r) => r.until), first.summary)
+      : status === "blocked" && blocksWherePresent ? `Blocked on some of the possible days: ${first.summary}` : `Uncertain: ${first.summary}`;
     return { text, rule, ruleUrl: dataUrl(rule), verified: first.verified };
   });
 }
@@ -251,11 +267,11 @@ function decidingSlots(verdicts: Verdict[], variants: Variant[], slots: Slot[]):
 function merge(verdicts: Verdict[], variants: Variant[], slots: Slot[], labels: string[]): ToolVerdict {
   const statuses = new Set(verdicts.map((v) => v.status));
   const status: Status = statuses.size === 1 ? verdicts[0]!.status : "uncertain";
-  const lines = linesOf(verdicts);
+  const lines = linesOf(verdicts, status);
   const signatures = new Set(verdicts.map((v) => JSON.stringify(v.reasons.map((r) => [r.rule, r.status, r.until]))));
   if (signatures.size <= 1) return { status, lines, notes: [], decidingCards: [] };
   const shapes = new Set(verdicts.map((v) => JSON.stringify(v.reasons.map((r) => [r.rule, r.status]))));
-  const lead = shapes.size === 1 ? "The end date depends on" : "Depends on";
+  const lead = shapes.size === 1 ? "The end date depends on" : status === "blocked" ? "Which rules apply depends on" : "Depends on";
   const deciding = decidingSlots(verdicts, variants, slots);
   return {
     status,
@@ -272,7 +288,7 @@ function frozenCard(entity: Entity, today: string): Entity {
   return { ...entity, json: { $schema: json.$schema, id: entity.id, initial: { effective: FROZEN_SINCE, state, sources: [] }, events: [] } };
 }
 
-// Every run is as of one day, so each card's state is replayed once here instead of once per run; rules stay whole.
+// eligibility() reads a card only through cardInfo (src/rules.ts), at the one asOf every run shares, so each card's state is replayed once here instead of once per run; rules stay whole.
 function workingEntities(dataset: Dataset, today: string): [string, Entity][] {
   return [...dataset.entities.values()]
     .filter((e) => e.kind === "card" || e.kind === "issuer")
@@ -299,27 +315,34 @@ export function openCards(dataset: Dataset, today: string): Entity[] {
   return [...dataset.entities.values()].filter((e) => e.kind === "card" && (stateOf(e, { asOf: today }) as State | null)?.status === "active");
 }
 
-export function cardVerdicts(dataset: Dataset, list: HeldCard[], today: string): CardResult[] {
+function runsOf(dataset: Dataset, list: HeldCard[], today: string, variants: Variant[]): { card: string; runs: Eligibility[] | null }[] {
   const problems = validateHeld(dataset, list, today);
   if (problems.length > 0) throw new Error(`cardVerdicts: the list has problems: ${problems.join(" ")}`);
-  const labels = heldLabels(dataset, list, today);
-  const { slots, variants } = variantsOf(list, today);
   const working = workingEntities(dataset, today);
   const allRules = [...dataset.entities.values()].filter((e) => e.kind === "rule").map((e) => [e.id, e] as [string, Entity]);
   const frozen: Dataset = { entities: new Map([...working, ...allRules]) };
-
-  return openCards(dataset, today).map((entity) => {
-    const id = entity.id;
-    const state = stateAt(entity, today)!;
+  return openCards(dataset, today).map(({ id }) => {
     const rules = rulesGoverning(frozen, id, { asOf: today });
-    let approval = LIKELY;
-    let bonus = LIKELY;
-    if (rules.length > 0) {
-      const subset: Dataset = { entities: new Map([...working, ...rules.map((rule) => [rule, dataset.entities.get(rule)!] as [string, Entity])]) };
-      const runs = variants.map((variant) => eligibility(subset, id, variant.history, { asOf: today }));
-      approval = merge(runs.map((run) => run.approval), variants, slots, labels);
-      bonus = merge(runs.map((run) => run.bonus), variants, slots, labels);
-    }
+    if (rules.length === 0) return { card: id, runs: null };
+    const subset: Dataset = { entities: new Map([...working, ...rules.map((rule) => [rule, dataset.entities.get(rule)!] as [string, Entity])]) };
+    return { card: id, runs: variants.map((variant) => eligibility(subset, id, variant.history, { asOf: today })) };
+  });
+}
+
+export function variantRuns(dataset: Dataset, list: HeldCard[], today: string): { card: string; runs: Eligibility[] }[] {
+  const { variants } = variantsOf(list, today);
+  const none: Verdict = { status: "likely", reasons: [] };
+  return runsOf(dataset, list, today, variants).map(({ card, runs }) => ({ card, runs: runs ?? variants.map(() => ({ approval: none, bonus: none })) }));
+}
+
+export function cardVerdicts(dataset: Dataset, list: HeldCard[], today: string): CardResult[] {
+  const labels = heldLabels(dataset, list, today);
+  const { slots, variants } = variantsOf(list, today);
+
+  return runsOf(dataset, list, today, variants).map(({ card: id, runs }) => {
+    const state = stateAt(dataset.entities.get(id)!, today)!;
+    const approval = runs ? merge(runs.map((run) => run.approval), variants, slots, labels) : LIKELY;
+    const bonus = runs ? merge(runs.map((run) => run.bonus), variants, slots, labels) : LIKELY;
     return {
       card: id,
       key: id.split("/").slice(2).join("/"),
@@ -427,4 +450,48 @@ export function issuerOptions(dataset: Dataset, today: string): { value: string;
     .filter((e) => e.kind === "issuer")
     .map((e) => ({ value: e.id, label: entityName(dataset, e.id, today, "eligibility tool") }))
     .sort((a, b) => byText(a.label, b.label));
+}
+
+export function resultSummary(results: CardResult[]): string {
+  const worst = results.map((r) => Math.min(RANK[r.approval.status], RANK[r.bonus.status]));
+  const count = (rank: number) => worst.filter((w) => w === rank).length;
+  return `Of ${results.length} cards open to new applicants: ${count(RANK.blocked)} blocked, ${count(RANK.uncertain)} uncertain, ${count(RANK.likely)} with no published block.`;
+}
+
+const NAME_FILLER = new Set(["bank", "card", "credit", "na"]);
+
+function bankWords(name: string): string[] {
+  return name.toLowerCase().replace(/[.']/g, "").split(/[^a-z0-9]+/).filter((word) => word !== "");
+}
+
+function normalizedBank(name: string): string {
+  return bankWords(name).filter((word) => !NAME_FILLER.has(word)).join(" ");
+}
+
+function initials(name: string): string[] {
+  const all = bankWords(name);
+  return [all, all.filter((word) => !NAME_FILLER.has(word))].filter((words) => words.length > 1).map((words) => words.map((word) => word[0]).join(""));
+}
+
+function nearlyNamed(typed: string, issuerName: string): boolean {
+  const a = normalizedBank(typed);
+  const b = normalizedBank(issuerName);
+  if (a === "" || b === "") return false;
+  if (a === b || initials(issuerName).includes(a.replace(/ /g, ""))) return true;
+  const [shorter, longer] = a.length <= b.length ? [a, b] : [b, a];
+  const rest = longer.slice(shorter.length);
+  return shorter.length >= 3 && longer.startsWith(shorter) && (rest.startsWith(" ") || NAME_FILLER.has(rest));
+}
+
+export function typedBankMatch(dataset: Dataset, typed: string, today: string): string | null {
+  const text = typed.trim();
+  if (dataset.entities.get(text)?.kind === "issuer") return null;
+  const names = issuerOptions(dataset, today).map((option) => option.label);
+  if (names.some((name) => name.toLowerCase() === text.toLowerCase())) return null;
+  return names.find((name) => nearlyNamed(text, name)) ?? null;
+}
+
+export function bankWarnings(dataset: Dataset, list: HeldCard[], today: string): string[] {
+  const matches = list.flatMap(({ card }) => (typeof card === "string" ? [] : [typedBankMatch(dataset, card.issuer, today)])).filter((name) => name !== null);
+  return [...new Set(matches)].map((name) => `A bank you typed looks like ${name}. If the card is from ${name}, choose ${name} in the bank list, so its own rules count the card.`);
 }

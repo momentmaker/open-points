@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { join } from "node:path";
 import { loadDataset } from "../../../src/dataset.js";
-import { eligibility } from "../../../src/rules.js";
+import { eligibility, type HistoryEntry } from "../../../src/rules.js";
 import { stateOf, type Dataset } from "../../../src/state.js";
 import { cardState, issuerState, ruleState, source, timeline } from "../../../src/test-fixtures.js";
 import { REPO_ROOT } from "../lib/data.js";
@@ -19,7 +19,11 @@ import {
   readStored,
   resolveFocus,
   RESULT_LABEL,
+  bankWarnings,
+  typedBankMatch,
+  variantRuns,
   resultGroups,
+  resultSummary,
   splitDate,
   STORAGE_KEY,
   validateHeld,
@@ -34,6 +38,8 @@ const OLD = "us/cards/test-bank/old";
 const PLAIN = "us/cards/other-bank/plain";
 const FIVE_24 = "us/rules/test-bank/five-24";
 const GEM_BONUS = "us/rules/test-bank/gem-bonus";
+const ONE_30 = "us/rules/test-bank/one-in-30";
+const ONE_30_SUMMARY = "Applications are usually denied with a new account in the past 30 days.";
 const FIVE_24_SUMMARY = "Applications are usually denied with 5 or more new personal accounts in 24 months.";
 const GEM_BONUS_SUMMARY = "The Gem bonus isn't available within 24 months of getting it.";
 
@@ -46,6 +52,10 @@ function world(): Dataset {
     [OLD]: timeline("card", OLD, cardState({ name: { en: "Old" }, status: "closed-to-new" })),
     [PLAIN]: timeline("card", PLAIN, cardState({ name: { en: "Plain" }, issuer: "us/issuers/other-bank" })),
     [FIVE_24]: timeline("rule", FIVE_24, ruleState()),
+    [ONE_30]: timeline("rule", ONE_30, ruleState({
+      params: { ...ruleState().params, max_existing: 0, window: { days: 30 } },
+      summary: { en: ONE_30_SUMMARY },
+    })),
     [GEM_BONUS]: timeline("rule", GEM_BONUS, ruleState({
       effect: "no-bonus",
       type: "bonus-lookback",
@@ -365,4 +375,103 @@ test("the card picker lists every card we track by issuer, marking those not ope
 
 test("the bank picker lists the issuers we track by name", () => {
   assert.deepEqual(issuerOptions(DATASET, TODAY), [{ value: "us/issuers/other-bank", label: "Other Bank" }, { value: "us/issuers/test-bank", label: "Test Bank" }]);
+});
+
+test("a month-only opened date runs only to a closed or bonus date in the same month", () => {
+  const opened = (list: HeldCard[]) => historyVariants(list, TODAY).map((h) => [h[0]!.opened, h[0]!.closed, h[0]!.bonus_received]);
+  assert.deepEqual(opened([held(PLAIN, "2024-12", { closed: "2024-12-20" })]), [["2024-12-01", "2024-12-20", "none"], ["2024-12-20", "2024-12-20", "none"]]);
+  assert.deepEqual(opened([held(PLAIN, "2024-12", { bonus: "yes", bonusDate: "2024-12-20" })]), [["2024-12-01", null, "2024-12-20"], ["2024-12-20", null, "2024-12-20"]]);
+});
+
+test("a month-only closed or bonus date starts no earlier than a full opened date in the same month", () => {
+  const dates = (list: HeldCard[]) => historyVariants(list, TODAY).map((h) => [h[0]!.opened, h[0]!.closed, h[0]!.bonus_received]);
+  assert.deepEqual(dates([held(PLAIN, "2024-12-05", { closed: "2024-12" })]), [["2024-12-05", "2024-12-05", "none"], ["2024-12-05", "2024-12-31", "none"]]);
+  assert.deepEqual(dates([held(PLAIN, "2024-12-05", { bonus: "yes", bonusDate: "2024-12" })]), [["2024-12-05", null, "2024-12-05"], ["2024-12-05", null, "2024-12-31"]]);
+  assert.deepEqual(dates([held(PLAIN, "2024-12-31", { closed: "2024-12" })]), [["2024-12-31", "2024-12-31", "none"]]);
+});
+
+test("opened in a month and closed later that month is uncertain on the window's edge", () => {
+  const { approval } = resultFor([held(PLAIN, "2024-12", { closed: "2024-12-20" }), ...fourInWindow()]);
+  assert.equal(approval.status, "uncertain");
+  assert.deepEqual(approval.decidingCards, ["Other Bank Plain"]);
+});
+
+test("a bonus month after a full opened date in that month is uncertain on the window's edge, not blocked", () => {
+  const { bonus } = resultFor([held(GEM, "2024-12-05", { bonus: "yes", bonusDate: "2024-12" })]);
+  assert.equal(bonus.status, "uncertain");
+  assert.deepEqual(bonus.notes, ["Depends on the exact day you got the welcome bonus on Test Bank Gem"]);
+});
+
+test("month-only dates that can only be one day don't count toward the six", () => {
+  const six = ["2025-01", "2025-02", "2025-03", "2025-04", "2025-05", "2025-06"].map((m) => held(GEM, m));
+  assert.deepEqual(validateHeld(DATASET, [...six, held(AGATE, "2024-12", { closed: "2024-12-01" })], TODAY), []);
+  assert.equal(historyVariants([...six, held(AGATE, "2024-12", { closed: "2024-12-01" })], TODAY).length, 64);
+});
+
+test("a rule that blocks on only some possible days is worded as a block when every day is blocked", () => {
+  const { approval } = resultFor([held(lender(), "2025-03-01"), ...fourInWindow(), held(PLAIN, "2026-11")]);
+  assert.equal(approval.status, "blocked");
+  assert.deepEqual(approval.lines.map((l) => l.text), [
+    `Blocked until Jun 1, 2027: ${FIVE_24_SUMMARY}`,
+    `Blocked on some of the possible days: ${ONE_30_SUMMARY}`,
+  ]);
+  assert.deepEqual(approval.notes, ["Which rules apply depends on the exact day you opened Other Bank Plain"]);
+});
+
+test("resultSummary counts cards by their worse verdict", () => {
+  const results = cardVerdicts(DATASET, [held(GEM, "2025-01-01", { bonus: "yes", bonusDate: "2025-06-01" }), held(lender("business"), "2025-04-01")], TODAY);
+  assert.equal(resultSummary(results), "Of 3 cards open to new applicants: 1 blocked, 0 uncertain, 2 with no published block.");
+});
+
+test("a typed bank name close to a bank we track is matched for a warning", () => {
+  assert.equal(typedBankMatch(DATASET, "Other Bank Inc.", TODAY), "Other Bank");
+  assert.equal(typedBankMatch(DATASET, "Another Lender", TODAY), null);
+  assert.equal(typedBankMatch(DATASET, "Other Bank", TODAY), null);
+  assert.equal(typedBankMatch(DATASET, "us/issuers/other-bank", TODAY), null);
+  assert.equal(typedBankMatch(DATASET, "o", TODAY), null);
+});
+
+test("bankWarnings asks the visitor to pick a tracked bank from the list, once per bank", () => {
+  const list = [held({ issuer: "Other Bank Inc.", segment: "personal" }, "2025-01"), held({ issuer: "other bank card", segment: "business" }, "2025-02"), held(lender(), "2025-03")];
+  assert.deepEqual(bankWarnings(DATASET, list, TODAY), [
+    "A bank you typed looks like Other Bank. If the card is from Other Bank, choose Other Bank in the bank list, so its own rules count the card.",
+  ]);
+});
+
+test("real data: typed names for tracked banks are matched, others aren't", () => {
+  const dataset = REAL();
+  assert.equal(typedBankMatch(dataset, "Chase Bank", TODAY), "Chase");
+  assert.equal(typedBankMatch(dataset, "Citibank", TODAY), "Citi");
+  assert.equal(typedBankMatch(dataset, "US Bank", TODAY), "U.S. Bank");
+  assert.equal(typedBankMatch(dataset, "Column", TODAY), "Column N.A.");
+  assert.equal(typedBankMatch(dataset, "Discover", TODAY), null);
+  assert.equal(typedBankMatch(dataset, "Citizens Bank", TODAY), null);
+  assert.equal(typedBankMatch(dataset, "Credit One Bank", TODAY), null);
+  assert.equal(typedBankMatch(dataset, "American Express", TODAY), null);
+});
+
+test("real data: opened in Dec 2024 and closed Dec 20 makes a Chase card's approval uncertain", () => {
+  const dataset = REAL();
+  const four = ["2025-06-01", "2025-09-01", "2026-01-01", "2026-03-01"].map((d) => held(lender(), d));
+  for (const edge of [held(lender(), "2024-12", { closed: "2024-12-20" }), held(lender(), "2024-12", { bonus: "yes", bonusDate: "2024-12-20" })]) {
+    const sapphire = cardVerdicts(dataset, [edge, ...four], TODAY).find((r) => r.card === "us/cards/chase/sapphire-preferred")!;
+    assert.equal(sapphire.approval.status, "uncertain", JSON.stringify(edge));
+    assert.deepEqual(sapphire.approval.decidingCards, ["your Another Lender personal card (opened Dec 2024)"]);
+  }
+});
+
+test("real data: every run of the shortcut equals eligibility() on the whole dataset, reason for reason", () => {
+  const dataset = REAL();
+  const histories: HeldCard[][] = [
+    [held("us/cards/chase/sapphire-preferred", "2025-02-03", { bonus: "yes", bonusDate: "2025-05-01" }), held("us/cards/amex/gold", "2025-08-09", { bonus: "unknown" })],
+    [held("us/cards/citi/strata-premier", "2024-12", { closed: "2026-03-01" }), held({ issuer: "Discover", segment: "personal" }, "2026-04"), held("us/cards/amex/platinum", "2026-11-20", { bonus: "yes", bonusDate: "2026-12" })],
+    [held("us/cards/capital-one/venture-x", "2022-12-15", { bonus: "yes", bonusDate: "2023-03-01" }), held({ issuer: "us/issuers/chase", segment: "business" }, "2026-07-01", { bonus: "no", authorizedUser: true }), held("us/cards/chase/world-of-hyatt", "2025-05", { closed: "2026-02" })],
+  ];
+  for (const list of histories) {
+    const variants: HistoryEntry[][] = historyVariants(list, TODAY);
+    for (const { card, runs } of variantRuns(dataset, list, TODAY)) {
+      assert.equal(runs.length, variants.length);
+      runs.forEach((run, i) => assert.deepEqual(run, eligibility(dataset, card, variants[i]!, { asOf: TODAY }), `${card} variant ${i}`));
+    }
+  }
 });

@@ -10,9 +10,10 @@ interface Props {
   tool: Tool;
   title: string;
   description: string;
+  liveResults?: boolean;
 }
 
-const { tool, title, description } = Astro.props;
+const { tool, title, description, liveResults = true } = Astro.props;
 const { dataDate } = siteData();
 const url = new URL(tool.path, Astro.site).href;
 const jsonLd = [
@@ -31,7 +32,7 @@ const jsonLd = [
   <section class="form" aria-label={`${tool.name} inputs`}>
     <slot name="form" />
   </section>
-  <section class="results" aria-label="Result" aria-live="polite" data-tool-results>
+  <section class="results" aria-label="Result" aria-live={liveResults ? "polite" : undefined} data-tool-results>
     <slot />
   </section>
   <p class="as-of num muted">As of <span id="tool-as-of">{date(dataDate)}</span></p>

@@ -3,6 +3,7 @@ import { date } from "../lib/format";
 import { fromRaw, toolToday, type RawEntity } from "../lib/tool-data";
 import { readParams } from "../lib/url-state";
 import {
+  bankWarnings,
   cardVerdicts,
   heldLabels,
   heldSummary,
@@ -12,6 +13,7 @@ import {
   resolveFocus,
   RESULT_LABEL,
   resultGroups,
+  resultSummary,
   splitDate,
   STORAGE_KEY,
   validateHeld,
@@ -29,6 +31,9 @@ const KEPT = "Your cards are kept in this browser only and never sent anywhere."
 const STATUS_TEXT: Record<ToolVerdict["status"], string> = { likely: "No block found", blocked: "Blocked", uncertain: "Uncertain" };
 const STATUS_TONE: Record<ToolVerdict["status"], string> = { likely: "good", blocked: "signal", uncertain: "neutral" };
 type DateField = "opened" | "closed" | "bonus";
+const PAINT_DELAY_MS = 20;
+const DAY_FIELDS: readonly DateField[] = ["opened", "closed", "bonus"];
+const DAY_NAME: Record<DateField, string> = { opened: "The day opened", closed: "The day closed", bonus: "The day you got the bonus" };
 
 interface RulesData {
   dataDate: string;
@@ -82,21 +87,21 @@ function verdictNode(name: string, verdict: ToolVerdict): HTMLElement {
   return h("div", { class: "verdict" }, head, body, ...verdict.notes.map((note) => h("p", {}, note)));
 }
 
-function resultBody(result: CardResult): Child[] {
-  return [
-    h("div", { class: "verdicts" }, verdictNode("Approval", result.approval), verdictNode("Welcome bonus", result.bonus)),
-    h("p", { class: "case-label" }, RESULT_LABEL),
-  ];
+function resultBody(result: CardResult): HTMLElement {
+  return h("div", { class: "verdicts" }, verdictNode("Approval", result.approval), verdictNode("Welcome bonus", result.bonus));
 }
 
 function resultNode(result: CardResult): HTMLElement {
-  return h("li", { class: "panel result" }, h("h3", {}, h("a", { href: result.path }, result.name)), ...resultBody(result));
+  return h("li", { class: "panel result" }, h("h3", {}, h("a", { href: result.path }, result.name)), resultBody(result));
 }
 
 function resultNodes(results: CardResult[], focus: string | null): HTMLElement[] {
-  const nodes: HTMLElement[] = [h("p", { class: "result-label" }, RESULT_LABEL)];
+  const nodes: HTMLElement[] = [
+    h("p", { class: "result-summary" }, resultSummary(results)),
+    h("p", { class: "result-label" }, RESULT_LABEL),
+  ];
   const focused = results.find((result) => result.card === focus);
-  if (focused) nodes.push(h("section", { class: "focus panel result" }, h("h2", {}, h("a", { href: focused.path }, focused.name)), ...resultBody(focused)));
+  if (focused) nodes.push(h("section", { class: "focus panel result" }, h("h2", {}, h("a", { href: focused.path }, focused.name)), resultBody(focused)));
   for (const group of resultGroups(results)) {
     nodes.push(h("section", { class: "issuer-group" }, h("h2", {}, group.issuerName), h("ul", { class: "results-list" }, ...group.cards.map(resultNode))));
   }
@@ -125,6 +130,7 @@ function start(dataset: Dataset, today: string): void {
   const heldList = one<HTMLUListElement>("[data-elig-held]");
   const clearArea = one<HTMLElement>("[data-elig-clear-area]");
   const output = one<HTMLElement>("[data-elig-output]");
+  const announce = one<HTMLElement>("[data-elig-announce]");
   const month = (field: DateField) => one<HTMLInputElement>(`[data-elig-month="${field}"]`);
   const day = (field: DateField) => one<HTMLInputElement>(`[data-elig-day="${field}"]`);
 
@@ -142,7 +148,7 @@ function start(dataset: Dataset, today: string): void {
 
   const { params, unknown } = readParams(location.search, KNOWN);
   const notes: string[] = [];
-  if (saved.problem) notes.push(saved.problem);
+  let savedProblem = saved.problem;
   if (unknown.length > 0) notes.push(`Ignoring unknown parameters: ${unknown.join(", ")}.`);
   const focusResult = resolveFocus(dataset, params.card, today);
   const focused = focusResult && "card" in focusResult ? focusResult : null;
@@ -201,6 +207,9 @@ function start(dataset: Dataset, today: string): void {
   function readEditor(): HeldCard | string {
     const choice = cardSelect.value;
     if (choice === "") return "Choose a card, or choose A card from another bank.";
+    const shown = (field: DateField) => field === "opened" || (field === "closed" ? closedCheck.checked : bonus.value === "yes");
+    const unreadDay = DAY_FIELDS.filter(shown).find((field) => day(field).validity.badInput);
+    if (unreadDay) return `${DAY_NAME[unreadDay]} isn't a number. Enter the day as a number, or leave it empty.`;
     const card: HeldCard["card"] = choice === "other"
       ? { issuer: bank.value === "another" ? bankName.value : bank.value, segment: segment.value === "business" ? "business" : "personal" }
       : choice;
@@ -213,6 +222,7 @@ function start(dataset: Dataset, today: string): void {
   function store(next: HeldCard[]): void {
     cards = next;
     kept = save(cards) && kept;
+    if (kept) savedProblem = null;
   }
 
   function heldNodes(): HTMLElement[] {
@@ -281,16 +291,18 @@ function start(dataset: Dataset, today: string): void {
   }
 
   function renderMessages(): void {
-    showMessages(messages, [...editorMessages, ...listProblems(), ...notes]);
+    showMessages(messages, [...editorMessages, ...listProblems(), ...bankWarnings(dataset, cards, today), ...(savedProblem ? [savedProblem] : []), ...notes]);
   }
 
   function renderResults(): void {
     const ticket = ++pending;
     if (listProblems().length > 0) {
-      output.replaceChildren(h("p", { class: "muted" }, "Fix your cards above to see results."));
+      announce.textContent = "Fix your cards above to see results.";
+      output.replaceChildren(h("p", { class: "muted" }, announce.textContent));
       return;
     }
     if (cards.length === 0 && !checkEmpty) {
+      announce.textContent = "";
       const none = h("button", { type: "button", class: "quiet" }, "I haven't opened any cards");
       none.addEventListener("click", () => {
         checkEmpty = true;
@@ -306,12 +318,15 @@ function start(dataset: Dataset, today: string): void {
     setTimeout(() => {
       if (ticket !== pending) return;
       try {
-        output.replaceChildren(...resultNodes(cardVerdicts(dataset, cards, today), focus));
+        const results = cardVerdicts(dataset, cards, today);
+        output.replaceChildren(...resultNodes(results, focus));
+        announce.textContent = resultSummary(results);
       } catch (error) {
         console.error("eligibility tool: checking these cards failed", error);
+        announce.textContent = "Something went wrong checking these cards.";
         output.replaceChildren(h("p", {}, "Something went wrong checking these cards. Try editing them, or use the card pages."));
       }
-    }, 0);
+    }, PAINT_DELAY_MS);
   }
 
   function render(): void {

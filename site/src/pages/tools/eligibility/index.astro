@@ -2,7 +2,7 @@
 import ToolPage from "../../../components/ToolPage.astro";
 import { siteData } from "../../../lib/data";
 import { TOOLS } from "../../../lib/tools";
-import { cardOptions, issuerOptions } from "../../../model/eligibility-tool";
+import { cardOptions, issuerOptions, RESULT_LABEL } from "../../../model/eligibility-tool";
 
 const tool = TOOLS.find((t) => t.id === "eligibility")!;
 const { dataset, dataDate } = siteData();
@@ -13,8 +13,8 @@ const title = "Can I get it?";
 const description = "List the cards you've opened and see, for every card open to new applicants, whether a published issuer rule we track would block your approval or the welcome bonus.";
 ---
 
-<ToolPage tool={tool} title={title} description={description}>
-  <p slot="intro">List the cards you've opened, with when you opened them, and see for every card open to new applicants whether a published issuer rule we track would block your approval or its welcome bonus. Where a date you gave could go either way, it says so rather than guessing. Your cards stay in this browser and are never sent anywhere.</p>
+<ToolPage tool={tool} title={title} description={description} liveResults={false}>
+  <p slot="intro">List the cards you've opened, with when you opened them, and see for every card open to new applicants whether a published issuer rule we track would block your approval or its welcome bonus. Where a date you gave could go either way, it says so rather than guessing. Your cards stay in this browser and are never sent anywhere. {RESULT_LABEL}</p>
 
   <div slot="form" class="eligibility-inputs">
     <form class="panel held-form" method="get" action="/tools/eligibility/" novalidate data-elig-form>
@@ -46,7 +46,8 @@ const description = "List the cards you've opened and see, for every card open t
         </div>
         <div class="field" data-elig-bank-name-field>
           <label for="elig-bank-name">Bank's name</label>
-          <input id="elig-bank-name" type="text" autocomplete="off" spellcheck="false" data-elig-bank-name />
+          <input id="elig-bank-name" type="text" autocomplete="off" spellcheck="false" aria-describedby="elig-bank-hint" data-elig-bank-name />
+          <span id="elig-bank-hint" class="hint muted">If this card is from a bank in the list, choose it there. A bank typed here counts only toward rules that count every bank's cards.</span>
         </div>
         <div class="field">
           <label for="elig-segment">Personal or business</label>
@@ -116,6 +117,7 @@ const description = "List the cards you've opened and see, for every card open t
     </section>
   </div>
 
+  <p class="visually-hidden" aria-live="polite" data-elig-announce></p>
   <div class="eligibility" data-elig-output>
     <p class="muted">Loading the issuer rules…</p>
   </div>
@@ -141,6 +143,7 @@ const description = "List the cards you've opened and see, for every card open t
   .form-title, .wide { grid-column: 1 / -1; }
   .field { display: grid; gap: var(--s1); min-width: 0; }
   label, legend { font-size: 0.875rem; color: var(--ink-2); }
+  .hint { font-size: 0.75rem; }
   .checks { gap: var(--s2); }
   .checks label { display: flex; gap: var(--s2); align-items: center; color: var(--ink); }
   .group {
@@ -217,5 +220,5 @@ const description = "List the cards you've opened and see, for every card open t
   .eligibility :global(.verdict ul) { padding-left: 1.25em; }
   .eligibility :global(.verdict-name) { color: var(--ink-2); margin-right: var(--s2); }
   .eligibility :global(.rule-source) { font-size: 0.75rem; color: var(--ink-2); }
-  .eligibility :global(.case-label) { margin: var(--s2) 0 0; font-size: 0.75rem; color: var(--ink-2); }
+  .eligibility :global(.result-summary) { margin: 0 0 var(--s3); }
 </style>
