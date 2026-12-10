@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { boardDate, boardWindow, dateWindow, daysShort, daysUntil, flapDate, inDays, money, monthDay, monthYear, percentChange, plural, points, pointsShort, date } from "./format.js";
+import { boardDate, boardWindow, dateWindow, daysShort, daysUntil, flapDate, inDays, money, monthDay, monthName, monthYear, shiftMonth, percentChange, plural, points, pointsShort, date } from "./format.js";
 
 test("money formats cents as whole dollars and says when it's unknown", () => {
   assert.equal(money(79500), "$795");
@@ -52,6 +52,17 @@ test("the flap date is the month and a two-digit day, upper-cased", () => {
 test("a month reads as its name and year", () => {
   assert.equal(monthYear("2020-01"), "Jan 2020");
   assert.equal(monthYear("2026-11"), "Nov 2026");
+});
+
+test("months shift across year ends", () => {
+  assert.equal(shiftMonth("2026-12", 1), "2027-01");
+  assert.equal(shiftMonth("2027-01", -1), "2026-12");
+  assert.equal(shiftMonth("2026-03", -15), "2024-12");
+});
+
+test("a month reads in full where it is a heading", () => {
+  assert.equal(monthName("2026-12"), "December 2026");
+  assert.equal(monthName("2013-05"), "May 2013");
 });
 
 test("days ahead read short on the board and in words aloud", () => {
