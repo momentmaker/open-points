@@ -14,7 +14,7 @@ const AEROPLAN_CARD: Target = { name: "Chase Aeroplan® Card", path: "/cards/cha
 
 const ENTRIES: AliasEntry[] = [
   { target: ANA, names: ["ANA"], ids: [], codes: ["NH"] },
-  { target: RESERVE, names: ["Chase Sapphire Reserve®", "Sapphire Reserve®"], ids: ["chase sapphire-reserve", "sapphire-reserve"] },
+  { target: RESERVE, names: ["Chase Sapphire Reserve®", "Sapphire Reserve®"], ids: ["chase sapphire-reserve"] },
   { target: UR, names: ["Chase Ultimate Rewards"], ids: ["chase-ur"] },
   { target: CHASE, names: ["Chase"], ids: ["chase"] },
   { target: OTHER_PLAT, names: ["Platinum"], ids: [] },
@@ -146,10 +146,10 @@ test("the count covers jumps and search results once each, and every result the 
 const TOOL = (name: string, id: string): Target => ({ name, path: `/tools/${id}/`, kind: "Tool" });
 const AWARD_TOOL = TOOL("Award price", "award-price");
 const COMPARE_TOOL = TOOL("Compare cards", "compare");
-const VENTURE_X: Target = { name: "Capital One Venture X", path: "/cards/capital-one/venture-x/", kind: "Card" };
+const VENTURE_X: Target = { name: "Capital One Venture X Rewards Credit Card", path: "/cards/capital-one/venture-x/", kind: "Card" };
 const SHORTCUT_INDEX = aliasIndex([
   ...ENTRIES,
-  { target: VENTURE_X, names: ["Capital One Venture X", "Venture X"], ids: ["capital-one venture-x", "venture-x"] },
+  { target: VENTURE_X, names: ["Capital One Venture X Rewards Credit Card", "Venture X Rewards Credit Card", "Capital One Venture X", "Venture X"], ids: ["capital-one venture-x"] },
   { target: AWARD_TOOL, names: ["Award price", "award price"], ids: [] },
   { target: COMPARE_TOOL, names: ["Compare cards", "compare"], ids: [] },
   { target: TOOL("Can I get it?", "eligibility"), names: ["Can I get it?", "eligibility"], ids: [] },
@@ -172,7 +172,7 @@ test("an award shortcut needs two capitalized airports, in the set, and nothing 
 });
 
 test("compare with two or three cards opens the compare form with each card's key", () => {
-  assert.deepEqual(compare("compare sapphire reserve venture x"), [{ name: "Compare Chase Sapphire Reserve vs Capital One Venture X", path: "/tools/compare/?cards=chase/sapphire-reserve,capital-one/venture-x", kind: "Tool" }]);
+  assert.deepEqual(compare("compare sapphire reserve venture x"), [{ name: "Compare Chase Sapphire Reserve vs Capital One Venture X Rewards Credit Card", path: "/tools/compare/?cards=chase/sapphire-reserve,capital-one/venture-x", kind: "Tool" }]);
   assert.equal(compare("Compare Venture X vs Chase Sapphire Reserve")[0]?.path, "/tools/compare/?cards=capital-one/venture-x,chase/sapphire-reserve");
   assert.equal(compare("compare venture x, sapphire reserve & amex platinum").length, 0);
   assert.equal(compare("compare venture x, sapphire reserve & chase aeroplan")[0]?.path, "/tools/compare/?cards=capital-one/venture-x,chase/sapphire-reserve,chase/aeroplan");

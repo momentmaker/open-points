@@ -48,7 +48,7 @@ Each item's id is a `tag:` URI built from the entity id, the change's dates, its
 
 `npm run site:build` runs Pagefind over `site/dist/` after Astro, writing the index to `site/dist/pagefind/`. It indexes each page's `main`, skipping breadcrumbs, source lists and footers (`data-pagefind-ignore`).
 
-The ⌘K (or Ctrl+K, or `/`) palette and `/search/` share one search UI. Before Pagefind's full-text results, the palette checks `/search/aliases.json` (`site/src/model/search.ts`, `site/src/lib/palette.ts`), which maps the names, IATA codes and ids recorded for each page to that page, so "UA" or "amex platinum" jumps straight there.
+The ⌘K (or Ctrl+K, or `/`) palette and `/search/` share one search UI. Before Pagefind's full-text results, the palette checks `/search/aliases.json` (`site/src/model/search.ts`, `site/src/lib/palette.ts`), which maps the names, IATA codes and ids recorded for each page to that page, so "UA" or "amex platinum" jumps straight there. A card also answers to its recorded name without a trailing "Rewards Credit Card", "Credit Card" or "Card" ("venture x"), but only when that short name has two or more words, isn't only generic words and belongs to no other page. Nicknames like "csr" aren't recorded, so they search instead.
 
 ## Checks
 

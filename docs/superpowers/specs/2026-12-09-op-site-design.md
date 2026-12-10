@@ -104,7 +104,7 @@ All tools show results as of a date, link their sources, keep their state in the
 - **Where can my points go** (`?from=chase-ur` or a card id): programs it transfers to (ratio, time, minimum), then the airlines each program can book; filter by alliance or airline.
 - **Compare** (`?cards=a,b[,c]`): two or three cards side by side (fee, offer with standing and end date, earn by category, FX, credits, transfer partners) with overlaps and differences marked.
 - **Can I get it?** (`/tools/eligibility/`): the visitor enters cards opened or held, with approximate dates; every card shows whether a recorded issuer rule would block it, with the rule's source. Answers stay in the browser (`localStorage`), never sent anywhere. Labeled "published rules only; issuers also decide case by case." A date may be a month only; the tool then checks the first and last day of that month and, if the answers differ, says "uncertain" and names the card whose exact date decides it, never picking a day.
-- **⌘K palette:** one box that searches everything (Pagefind) and recognizes tool shortcuts: "JFK HND business" opens the award lookup filled in, "compare csr venture x" opens the compare, "chase ur" opens the program. Keyboard and touch.
+- **⌘K palette:** one box that searches everything (Pagefind) and recognizes tool shortcuts: "JFK HND business" opens the award lookup filled in, "compare sapphire reserve venture x" opens the compare, "chase ur" opens the program. Keyboard and touch.
 
 ## 6. Design
 

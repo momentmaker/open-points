@@ -7,7 +7,7 @@ import { aliasIndex, parseQuery } from "../lib/palette.js";
 import { entityPages } from "./pages.js";
 import { card, cardState } from "./fixtures.js";
 import { programDataset } from "./program-fixtures.js";
-import { searchEntries } from "./search.js";
+import { searchEntries, siteAliasIndex } from "./search.js";
 
 const TODAY = "2026-12-09";
 const dataset = programDataset();
@@ -70,4 +70,48 @@ test("every page in the real dataset can be reached by its name", () => {
     assert.ok(parseQuery(page.name, realIndex).jumps.some((t) => t.path === page.path), `${page.name} (${page.id})`);
   }
   for (const code of ["NH", "BA", "UA", "AS"]) assert.equal(realIndex.codes[code]?.length, 1, code);
+});
+
+const cardIndex = (...extra: ReturnType<typeof card>[]) => {
+  const ds = programDataset(extra);
+  return aliasIndex(searchEntries(ds, TODAY, entityPages(ds, TODAY)));
+};
+const paths = (query: string, idx: ReturnType<typeof aliasIndex>) => parseQuery(query, idx).jumps.map((t) => t.path);
+
+test("a card also jumps by its name without a trailing Rewards Credit Card, Credit Card or Card, with or without its issuer", () => {
+  const voyager = card("us/cards/test-bank/voyager-x", cardState({ name: { en: "Test Bank Voyager X Rewards Credit Card" }, family: "voyager-x" }));
+  const lounge = card("us/cards/test-bank/lounge-club", cardState({ name: { en: "Test Bank Lounge Club℠ Card" }, family: "lounge-club" }));
+  const idx = cardIndex(voyager, lounge);
+  for (const query of ["voyager x", "test bank voyager x"]) assert.deepEqual(paths(query, idx), ["/cards/test-bank/voyager-x/"], query);
+  for (const query of ["lounge club", "test bank lounge club"]) assert.deepEqual(paths(query, idx), ["/cards/test-bank/lounge-club/"], query);
+});
+
+test("a short name of one word, of generic words, shared by two cards or taken by another page is not made", () => {
+  const voyager = card("us/cards/test-bank/voyager", cardState({ name: { en: "Test Bank Voyager Credit Card" }, family: "voyager" }));
+  const business = card("us/cards/test-bank/business", cardState({ name: { en: "Test Bank Business Rewards Card" }, family: "business" }));
+  const twinA = card("us/cards/test-bank/twin-a", cardState({ name: { en: "Test Bank Twin Star Card" }, family: "twin-a" }));
+  const twinB = card("us/cards/test-bank/twin-b", cardState({ name: { en: "Test Bank Twin Star Credit Card" }, family: "twin-b" }));
+  const air = card("us/cards/test-bank/test-air", cardState({ name: { en: "Test Bank Test Air Card" }, family: "test-air" }));
+  const idx = cardIndex(voyager, business, twinA, twinB, air);
+  assert.deepEqual(paths("voyager", idx), []);
+  assert.deepEqual(paths("business rewards", idx), []);
+  assert.deepEqual(paths("twin star", idx), []);
+  assert.deepEqual(paths("test air", idx), ["/programs/test-air/"]);
+});
+
+const { dataset: realData } = loadDataset(join(REPO_ROOT, "data"));
+const REAL_TODAY = "2026-12-10";
+const realSite = siteAliasIndex(realData, REAL_TODAY);
+
+test("in the real dataset, the documented palette examples jump where they say", () => {
+  assert.equal(parseQuery("JFK HND business", realSite).jumps[0]?.path, "/tools/award-price/?from=JFK&to=HND&cabin=business");
+  assert.equal(parseQuery("compare sapphire reserve venture x", realSite).jumps[0]?.path, "/tools/compare/?cards=chase/sapphire-reserve,capital-one/venture-x");
+  assert.ok(parseQuery("chase ur", realSite).jumps.some((t) => t.path === "/programs/chase-ur/"));
+});
+
+test("in the real dataset, no alias leads to two cards", () => {
+  const shared = Object.entries(realSite.aliases)
+    .filter(([, list]) => list.filter((i) => realSite.targets[i]!.kind === "Card").length > 1)
+    .map(([alias]) => alias);
+  assert.deepEqual(shared, []);
 });
