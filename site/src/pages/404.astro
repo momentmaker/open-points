@@ -1,5 +1,6 @@
 ---
 import Base from "../layouts/Base.astro";
+import { INDEX_PAGES } from "../model/paths";
 ---
 
 <Base title="Page not found" description="We couldn't find that page on open-points." path="/404.html" noindex>
@@ -13,11 +14,12 @@ import Base from "../layouts/Base.astro";
       <button type="submit">Search</button>
     </div>
   </form>
-  <ul>
-    <li><a href="/">The home board</a></li>
-    <li><a href="/cards/">All cards</a></li>
-    <li><a href="/about/">About open-points</a></li>
-  </ul>
+  <nav aria-label="Site pages">
+    <ul>
+      <li><a href="/">The home board</a></li>
+      {INDEX_PAGES.map((page) => <li><a href={page.href}>{page.text}</a></li>)}
+    </ul>
+  </nav>
 </Base>
 
 <style>

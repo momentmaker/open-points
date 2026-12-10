@@ -6,7 +6,7 @@ import { fileURLToPath } from "node:url";
 import { loadDataset } from "../../../src/dataset.js";
 import type { Kind } from "../../../src/kinds.js";
 import { REPO_ROOT } from "../lib/data.js";
-import { dataDirUrl, dataUrl, entityPath, hasPage, kindOfPagePath, PAGE_KINDS, pagePath, PAGES_LIVE } from "./paths.js";
+import { dataDirUrl, dataUrl, entityPath, hasPage, INDEX_PAGES, kindOfPagePath, PAGE_KINDS, pagePath, PAGES_LIVE } from "./paths.js";
 
 const SAMPLES: { kind: Kind; id: string; path: string }[] = [
   { kind: "card", id: "us/cards/amex/platinum", path: "/cards/amex/platinum/" },
@@ -103,4 +103,12 @@ test("no award chart in the real dataset is slugged hotels, the folder hotel cha
 
 test("a data folder links to its listing on GitHub", () => {
   assert.equal(dataDirUrl("us/transfers"), "https://github.com/momentmaker/open-points/tree/main/data/us/transfers");
+});
+
+test("the index pages are every top-level index the site has, plus About", () => {
+  assert.deepEqual(INDEX_PAGES.map((p) => p.text), ["Cards", "Programs", "Airlines", "Alliances", "Issuers", "Charts", "Transfers", "Changes", "Coming up", "About"]);
+  for (const { href } of INDEX_PAGES) {
+    const page = href === "/about/" ? "about.astro" : join(href.slice(1), "index.astro");
+    assert.ok(existsSync(join(PAGES_DIR, page)), `${href} has no page`);
+  }
 });

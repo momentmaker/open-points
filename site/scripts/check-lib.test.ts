@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { brokenLinks, feedProblems, isNoindex, pagefindMetaProblems, expectedEntityPaths, missingEntityPages, pageProblems, searchProblems, sitemapProblems, strayFeeds } from "./check-lib.js";
+import { brokenLinks, feedProblems, notFoundProblems, isNoindex, pagefindMetaProblems, expectedEntityPaths, missingEntityPages, pageProblems, searchProblems, sitemapProblems, strayFeeds } from "./check-lib.js";
 import { entityPath, pagePath } from "../src/model/paths.js";
 import type { Kind } from "../../src/kinds.js";
 
@@ -167,4 +167,11 @@ test("every indexable page but the home page needs a BreadcrumbList", () => {
   assert.deepEqual(pageProblems(withLd(webPage), "/cards/", { breadcrumb: true }), ["no BreadcrumbList JSON-LD"]);
   assert.deepEqual(pageProblems(withLd(breadcrumb), "/cards/", { breadcrumb: true }), []);
   assert.deepEqual(pageProblems(withLd(webPage), "/cards/"), []);
+});
+
+test("the 404 page must link every index page", () => {
+  const html = `<html><body><a href="/cards/">Cards</a><a href="/about/">About</a></body></html>`;
+  assert.deepEqual(notFoundProblems(html, ["/cards/", "/programs/", "/about/"]), ["the 404 page doesn't link /programs/"]);
+  assert.deepEqual(notFoundProblems(html, ["/cards/", "/about/"]), []);
+  assert.deepEqual(notFoundProblems(null, ["/cards/"]), ["the 404 page is missing"]);
 });

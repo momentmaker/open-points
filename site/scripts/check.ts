@@ -7,10 +7,10 @@ import { cardView } from "../src/model/card.js";
 import { carrierView } from "../src/model/carrier.js";
 import { awardChartView, hotelChartView } from "../src/model/chart.js";
 import { issuerView } from "../src/model/issuer.js";
-import { PAGES_LIVE, pagePath } from "../src/model/paths.js";
+import { INDEX_PAGES, PAGES_LIVE, pagePath } from "../src/model/paths.js";
 import { programView } from "../src/model/program.js";
 import { readVerified } from "../src/lib/status.js";
-import { brokenLinks, feedProblems, isNoindex, pagefindMetaProblems, expectedEntityPaths, missingEntityPages, pageProblems, searchProblems, sitemapProblems, strayFeeds } from "./check-lib.js";
+import { brokenLinks, feedProblems, notFoundProblems, isNoindex, pagefindMetaProblems, expectedEntityPaths, missingEntityPages, pageProblems, searchProblems, sitemapProblems, strayFeeds } from "./check-lib.js";
 
 const DIST = fileURLToPath(new URL("../dist/", import.meta.url));
 const NOT_FOUND = "/404.html";
@@ -60,6 +60,7 @@ for (const [path, html] of pages) {
   for (const p of [...pageProblems(html, path, { noindex: !indexable.has(path), entity: entityPathSet.has(path), breadcrumb: indexable.has(path) && path !== "/" }), ...pagefindMetaProblems(html)]) problems.push(`${path}: ${p}`);
 }
 problems.push(...brokenLinks(pages, files).map((p) => `broken link ${p}`));
+problems.push(...notFoundProblems(pages.get(NOT_FOUND) ?? null, INDEX_PAGES.map((p) => p.href)));
 
 const sitemap = files.has("/sitemap.xml") ? readFileSync(join(DIST, "sitemap.xml"), "utf8") : "";
 if (!sitemap) problems.push("sitemap.xml is missing");

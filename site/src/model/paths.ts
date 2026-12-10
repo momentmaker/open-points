@@ -4,6 +4,19 @@ export const SITE_URL = "https://op.iexj.com";
 const REPO_URL = "https://github.com/momentmaker/open-points";
 const DATA_URL = `${REPO_URL}/blob/main/data/`;
 
+export const INDEX_PAGES: readonly { href: string; text: string }[] = [
+  { href: "/cards/", text: "Cards" },
+  { href: "/programs/", text: "Programs" },
+  { href: "/airlines/", text: "Airlines" },
+  { href: "/alliances/", text: "Alliances" },
+  { href: "/issuers/", text: "Issuers" },
+  { href: "/charts/", text: "Charts" },
+  { href: "/transfers/", text: "Transfers" },
+  { href: "/changes/", text: "Changes" },
+  { href: "/coming-up/", text: "Coming up" },
+  { href: "/about/", text: "About" },
+];
+
 const PAGE_PREFIX: Readonly<Partial<Record<Kind, string>>> = {
   card: "/cards/",
   program: "/programs/",

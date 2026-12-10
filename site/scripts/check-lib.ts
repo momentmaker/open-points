@@ -75,6 +75,12 @@ export function searchProblems(aliasJson: string | null, files: Set<string>, pag
   return problems;
 }
 
+export function notFoundProblems(html: string | null, indexes: string[]): string[] {
+  if (html === null) return ["the 404 page is missing"];
+  const linked = new Set([...html.matchAll(/<a\b[^>]*\bhref="([^"]*)"/g)].map((m) => m[1]));
+  return indexes.filter((href) => !linked.has(href)).map((href) => `the 404 page doesn't link ${href}`);
+}
+
 export function brokenLinks(pages: Map<string, string>, files: Set<string>): string[] {
   const broken: string[] = [];
   for (const [page, html] of pages) {
