@@ -1,4 +1,4 @@
-import { stateOf, type Dataset, type Entity } from "../../../src/dataset.js";
+import { stateOf, type Dataset, type Entity } from "../../../src/state.js";
 
 const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 

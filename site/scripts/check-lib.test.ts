@@ -1,6 +1,10 @@
 import { test } from "node:test";
+import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { gzipSync } from "node:zlib";
 import assert from "node:assert/strict";
-import { brokenLinks, feedProblems, notFoundProblems, isNoindex, pagefindMetaProblems, expectedEntityPaths, missingEntityPages, pageProblems, searchProblems, sitemapProblems, strayFeeds } from "./check-lib.js";
+import { jsBudgetProblems, liveToolProblems, builtToolDate, toolDateProblems, brokenLinks, feedProblems, notFoundProblems, isNoindex, pagefindMetaProblems, expectedEntityPaths, missingEntityPages, pageProblems, searchProblems, sitemapProblems, strayFeeds } from "./check-lib.js";
 import { entityPath, pagePath } from "../src/model/paths.js";
 import type { Kind } from "../../src/kinds.js";
 
@@ -174,4 +178,113 @@ test("the 404 page must link every index page", () => {
   assert.deepEqual(notFoundProblems(html, ["/cards/", "/programs/", "/about/"]), ["the 404 page doesn't link /programs/"]);
   assert.deepEqual(notFoundProblems(html, ["/cards/", "/about/"]), []);
   assert.deepEqual(notFoundProblems(null, ["/cards/"]), ["the 404 page is missing"]);
+});
+
+function distWith(files: Record<string, string>): string {
+  const dist = mkdtempSync(join(tmpdir(), "op-dist-"));
+  for (const [path, body] of Object.entries(files)) {
+    mkdirSync(join(dist, path, ".."), { recursive: true });
+    writeFileSync(join(dist, path), body);
+  }
+  return dist;
+}
+
+const noise = (n: number) => Array.from({ length: n }, (_, i) => `v${i}=${(i * 2654435761) % 1000003};`).join("");
+const gz = (text: string) => gzipSync(text).length;
+const page = (...tags: string[]) => `<html><head>${tags.join("")}</head><body></body></html>`;
+
+test("a page under the JS budget has no problems", () => {
+  const dist = distWith({ "_astro/a.js": "console.log(1)", "index.html": page('<script type="module" src="/_astro/a.js"></script>') });
+  assert.deepEqual(jsBudgetProblems(dist, 1024), []);
+});
+
+test("a page over the budget is reported with its path and gzipped bytes", () => {
+  const big = noise(4000);
+  const dist = distWith({ "_astro/big.js": big, "tools/x/index.html": page('<script type="module" src="/_astro/big.js"></script>') });
+  assert.deepEqual(jsBudgetProblems(dist, 1024), [`/tools/x/ uses ${gz(big)} gzipped bytes of JavaScript, over the limit of 1024`]);
+});
+
+test("a chunk shared by a script and a modulepreload counts once per page", () => {
+  const chunk = noise(600);
+  const dist = distWith({
+    "_astro/c.js": chunk,
+    "index.html": page('<link rel="modulepreload" href="/_astro/c.js">', '<script type="module" src="/_astro/c.js"></script>'),
+  });
+  assert.deepEqual(jsBudgetProblems(dist, gz(chunk)), []);
+  assert.equal(jsBudgetProblems(dist, gz(chunk) - 1).length, 1);
+});
+
+test("chunks a counted script imports count too, each file once per page", () => {
+  const [entry, shared, deep] = [`import{a}from"./shared.js";import"./deep.js";${noise(300)}`, `import"/_astro/deep.js";export const a=1;${noise(300)}`, noise(300)];
+  const lazy = noise(3000);
+  const dist = distWith({
+    "_astro/entry.js": `${entry}const later=()=>import("./lazy.js");`,
+    "_astro/shared.js": shared,
+    "_astro/deep.js": deep,
+    "_astro/lazy.js": lazy,
+    "index.html": page('<script type="module" src="/_astro/entry.js"></script>', '<script type="module">import "/_astro/shared.js";</script>'),
+  });
+  const inline = gz('import "/_astro/shared.js";');
+  const total = gz(`${entry}const later=()=>import("./lazy.js");`) + gz(shared) + gz(deep) + inline;
+  assert.deepEqual(jsBudgetProblems(dist, total), []);
+  assert.equal(jsBudgetProblems(dist, total - 1).length, 1);
+});
+
+test("an imported chunk that is not in dist is reported", () => {
+  const dist = distWith({ "_astro/a.js": 'import"./gone.js";', "index.html": page('<script type="module" src="/_astro/a.js"></script>') });
+  assert.match(jsBudgetProblems(dist, 1024)[0]!, /gone\.js/);
+});
+
+test("inline scripts count, and JSON-LD does not", () => {
+  const inline = noise(600);
+  const jsonLd = `{"data":"${noise(600)}"}`;
+  const dist = distWith({ "index.html": page(`<script>${inline}</script>`, `<script type="application/ld+json">${jsonLd}</script>`) });
+  assert.deepEqual(jsBudgetProblems(dist, gz(inline)), []);
+  assert.equal(jsBudgetProblems(dist, gz(inline) - 1).length, 1);
+});
+
+test("a referenced script that is not in dist is reported", () => {
+  const dist = distWith({ "index.html": page('<script src="/_astro/missing.js"></script>') });
+  assert.match(jsBudgetProblems(dist, 1024)[0]!, /missing\.js/);
+});
+
+test("every live tool needs its built page", () => {
+  assert.deepEqual(liveToolProblems(["/tools/points/", "/tools/compare/"], new Set(["/tools/points/"])), ["the live tool /tools/compare/ has no built page"]);
+  assert.deepEqual(liveToolProblems([], new Set()), []);
+});
+
+const asOfPage = (text: string) => `<p class="as-of">As of <span id="tool-as-of">${text}</span></p>`;
+
+test("tool pages and tool data agree on the build date", () => {
+  const pages = new Map([["/tools/points/", asOfPage("Jan 5, 2027")], ["/tools/", "<p>no tool date here</p>"]]);
+  const data = { "/tools/data/points.json": `{"today":"2027-01-05"}` };
+  assert.deepEqual(toolDateProblems(pages, data, "2027-01-05"), []);
+});
+
+test("a tool page or data file that shows another date is reported", () => {
+  const pages = new Map([["/tools/points/", asOfPage("Dec 10, 2026")]]);
+  const data = { "/tools/data/cards.json": `{"today":"2026-12-10"}`, "/tools/data/reach.json": `{"dataDate":"2026-12-10"}` };
+  assert.deepEqual(toolDateProblems(pages, data, "2027-01-05"), [
+    "/tools/points/ shows As of Dec 10, 2026, not the build date Jan 5, 2027",
+    "/tools/data/cards.json is as of 2026-12-10, not the build date 2027-01-05",
+    "/tools/data/reach.json is as of nothing, not the build date 2027-01-05",
+  ]);
+});
+
+test("the build date is read from the built tool data when the check has no OP_TODAY", () => {
+  const data = { "/tools/data/cards.json": `{"today":"2027-01-05"}`, "/tools/data/points.json": `{"today":"2027-01-05"}` };
+  const pages = new Map([["/tools/points/", asOfPage("Jan 5, 2027")]]);
+  const clockAfterMidnight = "2027-01-06";
+  assert.notEqual(builtToolDate(data, clockAfterMidnight), clockAfterMidnight);
+  assert.deepEqual(toolDateProblems(pages, data, builtToolDate(data, clockAfterMidnight)), []);
+});
+
+test("a data file that disagrees with the first one by name is still reported", () => {
+  const data = { "/tools/data/cards.json": `{"today":"2027-01-05"}`, "/tools/data/points.json": `{"today":"2027-01-06"}` };
+  assert.deepEqual(toolDateProblems(new Map(), data, builtToolDate(data, "2027-01-06")), ["/tools/data/points.json is as of 2027-01-06, not the build date 2027-01-05"]);
+});
+
+test("the check's own date stands in when no tool data can say", () => {
+  assert.equal(builtToolDate({}, "2027-01-06"), "2027-01-06");
+  assert.equal(builtToolDate({ "/tools/data/cards.json": "{}" }, "2027-01-06"), "2027-01-06");
 });

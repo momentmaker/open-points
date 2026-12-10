@@ -1,4 +1,4 @@
-import { stateOf, type Dataset } from "./dataset.js";
+import { stateOf, type Dataset } from "./state.js";
 import type { Kind } from "./kinds.js";
 
 type Money = { amount: number; currency: string };

@@ -2,6 +2,7 @@
 import { isValidFullDate } from "../../../src/dates.js";
 import Badge from "../components/Badge.astro";
 import Flap from "../components/Flap.astro";
+import ToolList from "../components/ToolList.astro";
 import Panel from "../components/Panel.astro";
 import Readout from "../components/Readout.astro";
 import Sparkline from "../components/Sparkline.astro";
@@ -10,6 +11,7 @@ import { siteData } from "../lib/data";
 import { boardDate, boardWindow, date, daysShort, flapDate, monthYear, percentChange, pointsShort } from "../lib/format";
 import { atHighBadge, changesSplit, countdownText, seriesShort, standingBadge } from "../lib/labels";
 import { datasetJsonLd } from "../lib/seo";
+import { liveTools } from "../lib/tools";
 import { readVerified } from "../lib/status";
 import { board, type Board, type BoardItem } from "../model/board";
 import { SITE_FEED_LINKS } from "../model/feed";
@@ -40,6 +42,7 @@ const readoutGrid = b.verifiedThisWeek ? "grid-4" : "grid-3";
 type Offer = Board["offersAtHigh"][number];
 
 const offerSeriesLabel = (o: Offer) => `${o.name}, welcome offers recorded: ${o.series.map(seriesShort).join(", ")} points`;
+const tools = liveTools();
 const withWindow = <T extends BoardItem>(items: T[]) =>
   items.map((item) => ({ ...item, window: item.exact || item.start === item.end ? null : boardWindow(item.start, item.end, today) }));
 const comingUp = withWindow(b.comingUp);
@@ -195,6 +198,13 @@ const whatChanged = withWindow(b.whatChanged);
     </div>
   </div>
 
+  {tools.length > 0 && (
+    <section class="tools-row" aria-labelledby="tools-title">
+      <h2 id="tools-title">Tools</h2>
+      <ToolList tools={tools} headingLevel="h3" />
+    </section>
+  )}
+
   <section class="about" aria-labelledby="about-title">
     <h2 id="about-title">What is open-points?</h2>
     <p>
@@ -337,6 +347,7 @@ const whatChanged = withWindow(b.whatChanged);
     font-size: 0.8125rem;
   }
 
+  .tools-row { margin-top: var(--s6); }
   .about {
     margin-top: var(--s7);
     padding-top: var(--s5);

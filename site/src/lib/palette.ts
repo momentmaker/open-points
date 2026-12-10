@@ -43,6 +43,8 @@ export interface AliasIndex {
   targets: Target[];
   aliases: Record<string, number[]>;
   codes: Record<string, number[]>;
+  /** Every airport's IATA code, space-separated; only the build writes it. */
+  airports?: string;
 }
 
 export interface Hit {
@@ -62,10 +64,59 @@ export interface ParsedQuery {
   jumps: Target[];
 }
 
-/** Reads the normalized query; Phase 3 tool shortcuts ("JFK HND business", "compare …") are added here. */
-export type Shortcut = (normalized: string) => Target[];
+export type Shortcut = (query: { raw: string; normalized: string }, index: AliasIndex) => Target[];
 
-export const SHORTCUTS: readonly Shortcut[] = [];
+const TOOL_BASE = "/tools";
+const CABINS = ["economy", "premium", "business", "first"];
+const AWARD_QUERY = /^([A-Z]{3})(?:\s+|\s*[-–→>]\s*)([A-Z]{3})(?:\s+([A-Za-z]+(?: [A-Za-z]+)?))?$/;
+
+const isAirport = (index: AliasIndex, code: string) => ` ${index.airports ?? ""} `.includes(` ${code} `);
+
+export const awardShortcut: Shortcut = ({ raw }, index) => {
+  const [, from, to, word] = AWARD_QUERY.exec(raw.trim()) ?? [];
+  if (!from || !to || from === to || !isAirport(index, from) || !isAirport(index, to)) return [];
+  const cabin = word?.toLowerCase().replace(/^premium economy$/, "premium");
+  if (word && !CABINS.includes(cabin!)) return [];
+  const params = new URLSearchParams({ from, to, ...(cabin ? { cabin } : {}) });
+  return [{ name: `Award price ${from} → ${to}${cabin ? `, ${cabin}` : ""}`, path: `${TOOL_BASE}/award-price/?${params}`, kind: "Tool" }];
+};
+
+const SEPARATORS = new Set(["vs", "and"]);
+const CARD_PATH = /^\/cards\/([^/]+\/[^/]+)\/$/;
+
+function cardAt(index: AliasIndex, words: string[], start: number): { card: Target; end: number } | null {
+  for (let end = words.length; end > start; end--) {
+    const cards = (index.aliases[words.slice(start, end).join(" ")] ?? []).map((i) => index.targets[i]!).filter((t) => t.kind === "Card");
+    if (cards.length === 1) return { card: cards[0]!, end };
+    if (cards.length > 1) return null;
+  }
+  return null;
+}
+
+export const compareShortcut: Shortcut = ({ normalized }, index) => {
+  const words = normalized.split(" ");
+  if (words[0] !== "compare") return [];
+  const cards: Target[] = [];
+  for (let at = 1; at < words.length; ) {
+    if (SEPARATORS.has(words[at]!)) {
+      at++;
+      continue;
+    }
+    const found = cardAt(index, words, at);
+    if (!found) return [];
+    cards.push(found.card);
+    at = found.end;
+  }
+  const keys = cards.map((card) => CARD_PATH.exec(card.path)?.[1]);
+  const distinct = new Set(keys).size === keys.length;
+  if (cards.length < 2 || cards.length > 3 || !distinct || keys.some((key) => !key)) return [];
+  return [{ name: `Compare ${cards.map((c) => c.name).join(" vs ")}`, path: `${TOOL_BASE}/compare/?cards=${keys.join(",")}`, kind: "Tool" }];
+};
+
+export const toolNameShortcut: Shortcut = ({ normalized }, index) =>
+  (index.aliases[normalized] ?? []).map((i) => index.targets[i]!).filter((t) => t.kind === "Tool");
+
+export const SHORTCUTS: readonly Shortcut[] = [awardShortcut, compareShortcut, toolNameShortcut];
 
 export function resultKind(kind: Kind | null): ResultKind {
   return (kind && FROM_ENTITY[kind]) ?? "Page";
@@ -117,7 +168,8 @@ export function parseQuery(query: string, index: AliasIndex | null, shortcuts: r
   const key = normalize(text);
   if (!key) return { text: "", jumps: [] };
   const matches = [...(index?.codes[text] ?? []), ...(index?.aliases[key] ?? [])];
-  const found = [...shortcuts.flatMap((shortcut) => shortcut(key)), ...matches.map((i) => index!.targets[i]!)];
+  const parsed = { raw: text, normalized: key };
+  const found = [...(index ? shortcuts.flatMap((shortcut) => shortcut(parsed, index)) : []), ...matches.map((i) => index!.targets[i]!)];
   const jumps = found.filter((t, i) => found.findIndex((u) => u.path === t.path) === i);
   return { text, jumps };
 }

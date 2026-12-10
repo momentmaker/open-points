@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { aliasIndex, countResults, countText, groupResults, itemText, metaKind, normalize, queryFromUrl, parseQuery, resultKind, type AliasEntry, type Hit, type Shortcut, type Target } from "./palette.js";
+import { aliasIndex, countResults, countText, groupResults, itemText, metaKind, normalize, queryFromUrl, parseQuery, resultKind, type AliasEntry, type Hit, SHORTCUTS, awardShortcut, compareShortcut, toolNameShortcut, type Shortcut, type Target } from "./palette.js";
 
 const ANA: Target = { name: "ANA", path: "/airlines/nh/", kind: "Airline" };
 const RESERVE: Target = { name: "Chase Sapphire Reserve", path: "/cards/chase/sapphire-reserve/", kind: "Card" };
@@ -14,7 +14,7 @@ const AEROPLAN_CARD: Target = { name: "Chase Aeroplan® Card", path: "/cards/cha
 
 const ENTRIES: AliasEntry[] = [
   { target: ANA, names: ["ANA"], ids: [], codes: ["NH"] },
-  { target: RESERVE, names: ["Chase Sapphire Reserve®", "Sapphire Reserve®"], ids: ["chase sapphire-reserve", "sapphire-reserve"] },
+  { target: RESERVE, names: ["Chase Sapphire Reserve®", "Sapphire Reserve®"], ids: ["chase sapphire-reserve"] },
   { target: UR, names: ["Chase Ultimate Rewards"], ids: ["chase-ur"] },
   { target: CHASE, names: ["Chase"], ids: ["chase"] },
   { target: OTHER_PLAT, names: ["Platinum"], ids: [] },
@@ -69,7 +69,7 @@ test("an empty query has no text and no jumps; without the alias index there are
 
 test("shortcuts come first and an entity they already name is not offered twice", () => {
   const tool: Target = { name: "Award price: JFK to HND", path: "/tools/award/?from=JFK&to=HND", kind: "Tool" };
-  const shortcut: Shortcut = (text) => (text === "nh" ? [tool, ANA] : []);
+  const shortcut: Shortcut = ({ normalized }) => (normalized === "nh" ? [tool, ANA] : []);
   assert.deepEqual(jumps("NH", [shortcut]), [tool.path, "/airlines/nh/"]);
 });
 
@@ -141,4 +141,59 @@ test("the count covers jumps and search results once each, and every result the 
   assert.deepEqual(countResults([ANA], [hit("/airlines/nh/"), hit("/a/")], 2), { shown: 2, total: 2 });
   assert.deepEqual(countResults([ANA], [hit("/a/"), hit("/b/")], 9), { shown: 3, total: 10 });
   assert.deepEqual(countResults([], [], 0), { shown: 0, total: 0 });
+});
+
+const TOOL = (name: string, id: string): Target => ({ name, path: `/tools/${id}/`, kind: "Tool" });
+const AWARD_TOOL = TOOL("Award price", "award-price");
+const COMPARE_TOOL = TOOL("Compare cards", "compare");
+const VENTURE_X: Target = { name: "Capital One Venture X Rewards Credit Card", path: "/cards/capital-one/venture-x/", kind: "Card" };
+const SHORTCUT_INDEX = aliasIndex([
+  ...ENTRIES,
+  { target: VENTURE_X, names: ["Capital One Venture X Rewards Credit Card", "Venture X Rewards Credit Card", "Capital One Venture X", "Venture X"], ids: ["capital-one venture-x"] },
+  { target: AWARD_TOOL, names: ["Award price", "award price"], ids: [] },
+  { target: COMPARE_TOOL, names: ["Compare cards", "compare"], ids: [] },
+  { target: TOOL("Can I get it?", "eligibility"), names: ["Can I get it?", "eligibility"], ids: [] },
+]);
+const withAirports = { ...SHORTCUT_INDEX, airports: "HND JFK LHR" };
+const award = (raw: string) => awardShortcut({ raw, normalized: normalize(raw) }, withAirports);
+const compare = (raw: string) => compareShortcut({ raw, normalized: normalize(raw) }, withAirports);
+const toolName = (raw: string) => toolNameShortcut({ raw, normalized: normalize(raw) }, withAirports).map((t) => t.path);
+
+test("two airport codes in capitals open the award price form, with a cabin when one is typed", () => {
+  assert.deepEqual(award("JFK HND business"), [{ name: "Award price JFK → HND, business", path: "/tools/award-price/?from=JFK&to=HND&cabin=business", kind: "Tool" }]);
+  assert.deepEqual(award("JFK-HND").map((t) => [t.name, t.path]), [["Award price JFK → HND", "/tools/award-price/?from=JFK&to=HND"]]);
+  for (const joiner of [" – ", " → ", ">", " > ", "–"]) assert.equal(award(`JFK${joiner}LHR First`)[0]?.path, "/tools/award-price/?from=JFK&to=LHR&cabin=first");
+  assert.equal(award("JFK HND premium economy")[0]?.path, "/tools/award-price/?from=JFK&to=HND&cabin=premium");
+});
+
+test("an award shortcut needs two capitalized airports, in the set, and nothing else", () => {
+  for (const raw of ["JFK hnd", "jfk hnd", "ABC DEF", "JFK ABC", "JFK JFK", "JFK HND business class", "JFK", "JFK HND carrier"]) assert.deepEqual(award(raw), [], raw);
+  assert.deepEqual(awardShortcut({ raw: "JFK HND", normalized: "jfk hnd" }, SHORTCUT_INDEX), []);
+});
+
+test("compare with two or three cards opens the compare form with each card's key", () => {
+  assert.deepEqual(compare("compare sapphire reserve venture x"), [{ name: "Compare Chase Sapphire Reserve vs Capital One Venture X Rewards Credit Card", path: "/tools/compare/?cards=chase/sapphire-reserve,capital-one/venture-x", kind: "Tool" }]);
+  assert.equal(compare("Compare Venture X vs Chase Sapphire Reserve")[0]?.path, "/tools/compare/?cards=capital-one/venture-x,chase/sapphire-reserve");
+  assert.equal(compare("compare venture x, sapphire reserve & amex platinum").length, 0);
+  assert.equal(compare("compare venture x, sapphire reserve & chase aeroplan")[0]?.path, "/tools/compare/?cards=capital-one/venture-x,chase/sapphire-reserve,chase/aeroplan");
+  assert.equal(compare("compare sapphire reserve and venture x and chase aeroplan")[0]?.path, "/tools/compare/?cards=chase/sapphire-reserve,capital-one/venture-x,chase/aeroplan");
+});
+
+test("a compare shortcut needs every word used by two or three distinct, unambiguous cards", () => {
+  for (const raw of ["compare sapphire reserve", "compare foo bar", "compare sapphire reserve venture x foo", "compare venture x venture x", "compare platinum venture x", "sapphire reserve venture x", "compare chase ur venture x"]) assert.deepEqual(compare(raw), [], raw);
+  assert.deepEqual(compare("compare sapphire reserve venture x chase aeroplan venture x"), []);
+});
+
+test("a tool's name or short form jumps to the tool", () => {
+  assert.deepEqual(toolName("award price"), ["/tools/award-price/"]);
+  assert.deepEqual(toolName("Can I get it?"), ["/tools/eligibility/"]);
+  assert.deepEqual(toolName("eligibility"), ["/tools/eligibility/"]);
+  assert.deepEqual(toolName("compare"), ["/tools/compare/"]);
+  assert.deepEqual(toolName("sapphire reserve"), []);
+});
+
+test("every shortcut is registered, and chase ur still opens the program", () => {
+  assert.deepEqual(SHORTCUTS, [awardShortcut, compareShortcut, toolNameShortcut]);
+  assert.deepEqual(parseQuery("chase ur", withAirports).jumps.map((t) => t.path), ["/programs/chase-ur/"]);
+  assert.equal(parseQuery("JFK HND business", withAirports).jumps[0]?.path, "/tools/award-price/?from=JFK&to=HND&cabin=business");
 });

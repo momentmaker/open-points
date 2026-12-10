@@ -1,4 +1,4 @@
-import { stateOf, type Dataset, type Entity } from "./dataset.js";
+import { stateOf, type Dataset, type Entity } from "./state.js";
 import { isValidFullDate, toWindow } from "./dates.js";
 import { airportIndex, distanceMiles, isRestZone, zonesOf, type Airport, type Zone } from "./geo.js";
 import { isVerifiedAsOf, type Source, type Timeline } from "./replay.js";

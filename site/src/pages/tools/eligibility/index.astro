@@ -1,0 +1,224 @@
+---
+import ToolPage from "../../../components/ToolPage.astro";
+import { siteData } from "../../../lib/data";
+import { TOOLS } from "../../../lib/tools";
+import { cardOptions, issuerOptions, RESULT_LABEL } from "../../../model/eligibility-tool";
+
+const tool = TOOLS.find((t) => t.id === "eligibility")!;
+const { dataset, today } = siteData();
+const cardGroups = cardOptions(dataset, today);
+const issuers = issuerOptions(dataset, today);
+
+const title = "Can I get it?";
+const description = "List the cards you've opened and see, for every card open to new applicants, whether a published issuer rule we track would block your approval or the welcome bonus.";
+---
+
+<ToolPage tool={tool} title={title} description={description} liveResults={false}>
+  <p slot="intro">List the cards you've opened, with when you opened them, and see for every card open to new applicants whether a published issuer rule we track would block your approval or its welcome bonus. Where a date you gave could go either way, it says so rather than guessing. Your cards stay in this browser and are never sent anywhere. {RESULT_LABEL}</p>
+
+  <div slot="form" class="eligibility-inputs">
+    <form class="panel held-form" method="get" action="/tools/eligibility/" novalidate data-elig-form>
+      <h2 class="form-title" data-elig-form-title>Add a card you have or had</h2>
+      <div class="field wide">
+        <label for="elig-card">Card</label>
+        <select id="elig-card" data-elig-card>
+          <option value="">Choose a card</option>
+          {cardGroups.map((g) => (
+            <optgroup label={g.issuer}>
+              {g.options.map((o) => <option value={o.value}>{o.label}</option>)}
+            </optgroup>
+          ))}
+          <optgroup label="Not listed">
+            <option value="other">A card from another bank</option>
+          </optgroup>
+        </select>
+      </div>
+      <fieldset class="group wide" data-elig-other hidden>
+        <legend>Card from another bank</legend>
+        <div class="field">
+          <label for="elig-bank">Bank</label>
+          <select id="elig-bank" data-elig-bank>
+            <option value="another">Another bank</option>
+            <optgroup label="Banks we track">
+              {issuers.map((i) => <option value={i.value}>{i.label}</option>)}
+            </optgroup>
+          </select>
+        </div>
+        <div class="field" data-elig-bank-name-field>
+          <label for="elig-bank-name">Bank's name</label>
+          <input id="elig-bank-name" type="text" autocomplete="off" spellcheck="false" aria-describedby="elig-bank-hint" data-elig-bank-name />
+          <span id="elig-bank-hint" class="hint muted">If this card is from a bank in the list, choose it there. A bank typed here counts only toward rules that count every bank's cards.</span>
+        </div>
+        <div class="field">
+          <label for="elig-segment">Personal or business</label>
+          <select id="elig-segment" data-elig-segment>
+            <option value="personal">Personal</option>
+            <option value="business">Business</option>
+          </select>
+        </div>
+      </fieldset>
+      <fieldset class="group">
+        <legend>Opened</legend>
+        <div class="field">
+          <label for="elig-opened">Month</label>
+          <input id="elig-opened" type="month" placeholder="YYYY-MM" data-elig-month="opened" />
+        </div>
+        <div class="field day">
+          <label for="elig-opened-day">Day (optional)</label>
+          <input id="elig-opened-day" type="number" inputmode="numeric" min="1" max="31" data-elig-day="opened" />
+        </div>
+      </fieldset>
+      <div class="field checks">
+        <label><input type="checkbox" data-elig-closed-check /> I've closed it</label>
+        <label><input type="checkbox" data-elig-au /> I'm an authorized user on it, not the account holder</label>
+      </div>
+      <fieldset class="group" data-elig-closed hidden>
+        <legend>Closed</legend>
+        <div class="field">
+          <label for="elig-closed">Month</label>
+          <input id="elig-closed" type="month" placeholder="YYYY-MM" data-elig-month="closed" />
+        </div>
+        <div class="field day">
+          <label for="elig-closed-day">Day (optional)</label>
+          <input id="elig-closed-day" type="number" inputmode="numeric" min="1" max="31" data-elig-day="closed" />
+        </div>
+      </fieldset>
+      <div class="field">
+        <label for="elig-bonus">Did you get its welcome bonus?</label>
+        <select id="elig-bonus" data-elig-bonus>
+          <option value="unknown">Not sure</option>
+          <option value="yes">Yes</option>
+          <option value="no">No</option>
+        </select>
+      </div>
+      <fieldset class="group" data-elig-bonus-date hidden>
+        <legend>When you got the bonus (optional)</legend>
+        <div class="field">
+          <label for="elig-bonus-month">Month</label>
+          <input id="elig-bonus-month" type="month" placeholder="YYYY-MM" data-elig-month="bonus" />
+        </div>
+        <div class="field day">
+          <label for="elig-bonus-day">Day (optional)</label>
+          <input id="elig-bonus-day" type="number" inputmode="numeric" min="1" max="31" data-elig-day="bonus" />
+        </div>
+      </fieldset>
+      <div class="actions wide">
+        <button type="submit" data-elig-submit>Add card</button>
+        <button type="button" class="quiet" data-elig-cancel hidden>Cancel</button>
+      </div>
+      <div class="messages wide" role="status" data-elig-messages></div>
+    </form>
+
+    <section class="panel held" aria-labelledby="elig-held-title">
+      <h2 id="elig-held-title" tabindex="-1" data-elig-held-title>Your cards</h2>
+      <p class="muted storage-note" data-elig-storage>Your cards are kept in this browser only.</p>
+      <ul class="held-list" data-elig-held></ul>
+      <div class="clear" data-elig-clear-area></div>
+    </section>
+  </div>
+
+  <p class="visually-hidden" aria-live="polite" data-elig-announce></p>
+  <div class="eligibility" data-elig-output>
+    <p class="muted">Loading the issuer rules…</p>
+  </div>
+
+  <Fragment slot="noscript">
+    <p>This tool needs JavaScript. Without it, each <a href="/cards/">card page</a> lists the application rules that apply to it, and each <a href="/issuers/">issuer page</a> lists its cards.</p>
+  </Fragment>
+</ToolPage>
+
+<script>
+  import "../../../scripts/eligibility-tool";
+</script>
+
+<style>
+  .eligibility-inputs { display: grid; gap: var(--s4); }
+  .held-form {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+    gap: var(--s3);
+    align-items: end;
+  }
+  .form-title, .held h2 { margin: 0; font-size: 1.125rem; }
+  .form-title, .wide { grid-column: 1 / -1; }
+  .field { display: grid; gap: var(--s1); min-width: 0; }
+  label, legend { font-size: 0.875rem; color: var(--ink-2); }
+  .hint { font-size: 0.75rem; }
+  .checks { gap: var(--s2); }
+  .checks label { display: flex; gap: var(--s2); align-items: center; color: var(--ink); }
+  .group {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+    gap: var(--s2);
+    min-width: 0;
+    margin: 0;
+    padding: var(--s3);
+    border: 1px solid var(--line);
+    border-radius: var(--r-chip);
+  }
+  .group[hidden] { display: none; }
+  .group legend { padding: 0 var(--s1); }
+  select, input[type="text"], input[type="month"], input[type="number"] {
+    width: 100%;
+    min-height: 2.5rem;
+    padding: var(--s1) var(--s2);
+    background: var(--ground);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--r-chip);
+  }
+  .actions { display: flex; flex-wrap: wrap; gap: var(--s2); }
+  button, .eligibility-inputs :global(button) {
+    min-height: 2.5rem;
+    padding: var(--s1) var(--s4);
+    background: var(--flap);
+    color: var(--flap-ink);
+    border: 1px solid var(--flap);
+    border-radius: var(--r-chip);
+    cursor: pointer;
+  }
+  button.quiet, .eligibility-inputs :global(button.quiet), .eligibility :global(button.quiet) {
+    background: transparent;
+    color: var(--ink);
+    border-color: var(--line-strong);
+  }
+  .messages:empty { display: none; }
+  .messages :global(p) { margin: 0; color: var(--bad); }
+  .messages :global(p + p) { margin-top: var(--s1); }
+  .held { display: grid; gap: var(--s2); }
+  .storage-note { margin: 0; font-size: 0.875rem; }
+  .held-list { margin: 0; padding: 0; list-style: none; }
+  .held-list:empty { display: none; }
+  .held-list :global(li) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s2) var(--s3);
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--s2) 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .held-list :global(.held-text) { display: grid; min-width: 0; }
+  .held-list :global(.held-name) { font-weight: 500; overflow-wrap: anywhere; }
+  .held-list :global(.held-when) { font-size: 0.8125rem; color: var(--ink-2); }
+  .held-list :global(.held-actions) { display: flex; gap: var(--s2); }
+  .held-list :global(button), .clear :global(button) { min-height: 2.25rem; padding: var(--s1) var(--s3); }
+  .clear { display: flex; flex-wrap: wrap; gap: var(--s2); align-items: center; }
+  .clear :global(p) { margin: 0; }
+  .eligibility :global(.result-label) { margin: 0 0 var(--s3); font-weight: 500; }
+  .eligibility :global(.issuer-group), .eligibility :global(.focus) { margin-bottom: var(--s5); }
+  .eligibility :global(.issuer-group h2), .eligibility :global(.focus h2) { margin-bottom: var(--s2); }
+  .eligibility :global(.results-list) { margin: 0; padding: 0; list-style: none; }
+  .eligibility :global(.result) { padding: var(--s3); }
+  .eligibility :global(.result + .result) { margin-top: var(--s2); }
+  .eligibility :global(.result h3) { margin: 0 0 var(--s2); font-size: 1rem; }
+  .eligibility :global(.verdicts) {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+    gap: var(--s3);
+  }
+  .eligibility :global(.verdict p), .eligibility :global(.verdict ul) { margin: 0 0 var(--s1); max-width: none; font-size: 0.875rem; }
+  .eligibility :global(.verdict ul) { padding-left: 1.25em; }
+  .eligibility :global(.verdict-name) { color: var(--ink-2); margin-right: var(--s2); }
+  .eligibility :global(.rule-source) { font-size: 0.75rem; color: var(--ink-2); }
+  .eligibility :global(.result-summary) { margin: 0 0 var(--s3); }
+</style>

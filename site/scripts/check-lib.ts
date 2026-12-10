@@ -1,5 +1,9 @@
+import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
+import { join } from "node:path";
+import { gzipSync } from "node:zlib";
 import type { Kind } from "../../src/kinds.js";
 import { isValidFullDate } from "../../src/dates.js";
+import { date } from "../src/lib/format.js";
 import { xmlProblems } from "../src/lib/xml.js";
 
 const SITE = "https://op.iexj.com";
@@ -161,4 +165,93 @@ export function strayFeeds(files: Set<string>, pages: Set<string>): string[] {
     ...["xml", "json"].filter((ext) => !files.has(`${dir}feed.${ext}`)).map((ext) => `${dir}feed.${ext} is missing`),
     ...(pages.has(dir) ? [] : [`${dir} has feeds but no page`]),
   ]);
+}
+
+function htmlFiles(dir: string): string[] {
+  return readdirSync(dir).flatMap((name) => {
+    const full = join(dir, name);
+    if (statSync(full).isDirectory()) return htmlFiles(full);
+    return name.endsWith(".html") ? [full] : [];
+  });
+}
+
+const JS_TYPES = new Set(["", "module", "text/javascript", "application/javascript"]);
+
+function attribute(tag: string, name: string): string | undefined {
+  return tag.match(new RegExp(`\\s${name}=["']([^"']*)["']`))?.[1];
+}
+
+const STATIC_IMPORT = /(?<![\w$.])(?:import\s*(?:[\w$*{},\s]+?\s*from\s*)?|export\s*[\w$*{},\s]*?\s*from\s*)["']([^"']+)["']/g;
+
+function staticImports(code: string, from: string): string[] {
+  return [...code.matchAll(STATIC_IMPORT)]
+    .map(([, spec]) => spec!)
+    .filter((spec) => spec.startsWith("/") || spec.startsWith("."))
+    .map((spec) => new URL(spec, new URL(from, "http://site")).pathname);
+}
+
+export function jsBudgetProblems(dist: string, limitBytes: number): string[] {
+  const problems: string[] = [];
+  for (const file of htmlFiles(dist)) {
+    const html = readFileSync(file, "utf8");
+    const path = `/${file.slice(dist.length).replace(/^[\\/]+/, "").split("\\").join("/")}`.replace(/index\.html$/, "");
+    const queue: string[] = [];
+    for (const [tag] of html.matchAll(/<script\b[^>]*\bsrc=[^>]*>/g)) {
+      const src = attribute(tag, "src");
+      if (src && JS_TYPES.has(attribute(tag, "type") ?? "")) queue.push(src.split(/[?#]/)[0]!);
+    }
+    for (const [tag] of html.matchAll(/<link\b[^>]*\brel=["']modulepreload["'][^>]*>/g)) {
+      const href = attribute(tag, "href");
+      if (href) queue.push(href.split(/[?#]/)[0]!);
+    }
+    let bytes = 0;
+    for (const [, attrs, body] of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/g)) {
+      if (/\bsrc=/.test(attrs!) || !JS_TYPES.has(attribute(attrs!, "type") ?? "")) continue;
+      bytes += gzipSync(body!).length;
+      queue.push(...staticImports(body!, path));
+    }
+    const counted = new Set<string>();
+    while (queue.length > 0) {
+      const src = queue.shift()!;
+      if (counted.has(src)) continue;
+      counted.add(src);
+      const local = join(dist, src);
+      if (!existsSync(local)) {
+        problems.push(`${path} references ${src}, which is not in the build`);
+        continue;
+      }
+      const code = readFileSync(local);
+      bytes += gzipSync(code).length;
+      queue.push(...staticImports(code.toString("utf8"), src));
+    }
+    if (bytes > limitBytes) problems.push(`${path} uses ${bytes} gzipped bytes of JavaScript, over the limit of ${limitBytes}`);
+  }
+  return problems;
+}
+
+export function liveToolProblems(livePaths: string[], pages: Set<string>): string[] {
+  return livePaths.filter((path) => !pages.has(path)).map((path) => `the live tool ${path} has no built page`);
+}
+
+const TOOL_AS_OF = /id="tool-as-of"[^>]*>([^<]*)</;
+
+export function builtToolDate(data: Record<string, string>, fallback: string): string {
+  for (const path of Object.keys(data).sort()) {
+    const asOf = (JSON.parse(data[path]!) as { today?: unknown }).today;
+    if (typeof asOf === "string") return asOf;
+  }
+  return fallback;
+}
+
+export function toolDateProblems(pages: Map<string, string>, data: Record<string, string>, today: string): string[] {
+  const problems: string[] = [];
+  for (const [path, html] of pages) {
+    const shown = TOOL_AS_OF.exec(html)?.[1]?.trim();
+    if (shown !== undefined && shown !== date(today)) problems.push(`${path} shows As of ${shown}, not the build date ${date(today)}`);
+  }
+  for (const [path, text] of Object.entries(data)) {
+    const asOf = (JSON.parse(text) as { today?: unknown }).today;
+    if (asOf !== today) problems.push(`${path} is as of ${typeof asOf === "string" ? asOf : "nothing"}, not the build date ${today}`);
+  }
+  return problems;
 }

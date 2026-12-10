@@ -1,5 +1,5 @@
 import { canonicalize } from "./canonical.js";
-import type { Dataset } from "./dataset.js";
+import type { Dataset } from "./state.js";
 import { AIRPORTS_ID } from "./kinds.js";
 
 export interface Airport {

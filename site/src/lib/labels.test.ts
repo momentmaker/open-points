@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { atHighBadge, cardCount, changesSplit, countdownText, memberTotal, monthAnswer, channelText, eventKindText, filterText, whenText, freshTone, fxText, memberCount, minimumText, networkName, noneOrUnrecorded, offerAmount, offerUnit, seriesPoints, seriesShort, seriesWhen, poolingText, pricingText, sourceKindText, standingBadge, statusText } from "./labels.js";
+import { atHighBadge, cardCount, changesSplit, countdownText, memberTotal, monthAnswer, channelText, eventKindText, filterText, whenText, freshTone, fxText, memberCount, minimumText, networkName, noneOrUnrecorded, offerAmount, offerUnit, seriesPoints, seriesShort, seriesWhen, poolingText, pricingText, sourceKindText, standingBadge, statusText, onlyCardsLead, cardRuleUnrecorded } from "./labels.js";
 
 test("networks read as their brand names, unknown as not recorded", () => {
   assert.equal(networkName("visa"), "Visa");
@@ -150,4 +150,9 @@ test("a value recorded as none reads None, a missing one Not recorded, anything 
 
 test("a card count adds closed cards only when there are some, and drops a zero open count", () => {
   assert.deepEqual([cardCount(3, 0), cardCount(3, 1), cardCount(0, 1), cardCount(0, 0)], ["3", "3 + 1 closed", "1 closed", "0"]);
+});
+
+test("a transfer's card rule reads the same everywhere: the gate's lead words, and an unrecorded rule", () => {
+  assert.equal(`${onlyCardsLead()}Test Bank Premier`, "Of the cards we track, only Test Bank Premier");
+  assert.equal(cardRuleUnrecorded(), "Which cards can transfer: not recorded");
 });

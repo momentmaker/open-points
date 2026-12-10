@@ -12,6 +12,7 @@ Run these from the repo root.
 - `npm run site:dev` starts the site locally.
 - `npm run site:build` builds it into `site/dist/` (it makes the favicons first).
 - `npm run site:check` runs the Astro type check and the checks on the built pages. Build first.
+- `npm run site:smoke` runs the browser smoke tests against the built site. Build first. See "Tools" below.
 
 ## Pages
 
@@ -47,7 +48,7 @@ Each item's id is a `tag:` URI built from the entity id, the change's dates, its
 
 `npm run site:build` runs Pagefind over `site/dist/` after Astro, writing the index to `site/dist/pagefind/`. It indexes each page's `main`, skipping breadcrumbs, source lists and footers (`data-pagefind-ignore`).
 
-The ⌘K (or Ctrl+K, or `/`) palette and `/search/` share one search UI. Before Pagefind's full-text results, the palette checks `/search/aliases.json` (`site/src/model/search.ts`, `site/src/lib/palette.ts`), which maps the names, IATA codes and ids recorded for each page to that page, so "UA" or "amex platinum" jumps straight there.
+The ⌘K (or Ctrl+K, or `/`) palette and `/search/` share one search UI. Before Pagefind's full-text results, the palette checks `/search/aliases.json` (`site/src/model/search.ts`, `site/src/lib/palette.ts`), which maps the names, IATA codes and ids recorded for each page to that page, so "UA" or "amex platinum" jumps straight there. A card also answers to its recorded name without a trailing "Rewards Credit Card", "Credit Card" or "Card" ("venture x"), but only when that short name has two or more words, isn't only generic words and belongs to no other page. Nicknames like "csr" aren't recorded, so they search instead.
 
 ## Checks
 
@@ -60,11 +61,61 @@ The ⌘K (or Ctrl+K, or `/`) palette and `/search/` share one search UI. Before 
 - a feed isn't valid Atom or JSON Feed 1.1, a page's feed pair is incomplete, or a feed has no page;
 - the Pagefind index or the alias index is missing, or an alias points to a page that doesn't exist.
 
+## Tools
+
+Four tools live under `/tools/`, listed on the `/tools/` index and in the header. Each page works from its URL: every input is in the query string, the page reads it on load, and an unknown or malformed parameter gives a plain message beside the form. Each page's canonical URL is the path without a query. The scripts build results with DOM APIs and `textContent`, and each page's `<noscript>` links the static pages that answer part of the question.
+
+| Tool | URL | Parameters | Data |
+|---|---|---|---|
+| Award price | `/tools/award-price/` | `from`, `to` (airport codes), `cabin` (`economy`, `premium`, `business`, `first`), `carrier` (airline IATA codes, comma-separated), `date` (`YYYY-MM-DD`), `via` (connection airport codes, comma-separated) | `award.json`, `reach.json` |
+| Where can my points go | `/tools/points/` | `from` (a program slug like `chase-ur`, or a card key like `chase/sapphire-reserve`), `alliance`, `carrier` | `points.json` |
+| Compare cards | `/tools/compare/` | `cards=<issuer>/<slug>,…` (two or three) | `cards.json` |
+| Can I get it? | `/tools/eligibility/` | `card` (a card key, to focus the answer on one card) | `rules.json` |
+
+The award price asks which airline operates the flight, because the dataset has no schedules and can't know. Without a `carrier` it asks rather than guesses. "Can I get it?" accepts a month without a day; it then checks the first and the last day of that month and says "uncertain" when the answers differ.
+
+### The as-of rule
+
+Every tool computes as of the build date; tools that run in the browser (award price, Can I get it?) use the visitor's local date when it's later. The build date is the day the site was built, not the date of the last data commit, so the daily rebuild puts scheduled changes into effect even when no data changed. Every result shows the date it used ("As of Dec 10, 2026"), and the site check fails if a tool page or data file shows another date.
+
+### Data endpoints
+
+Static JSON the tools fetch, built from the dataset: `/tools/data/award.json`, `rules.json`, `points.json`, `reach.json` and `cards.json`. The files are public, but they are the tools' own format, not a stable API; for the raw data use the links on each page.
+
+### Privacy
+
+"Can I get it?" keeps the visitor's cards in `localStorage` under `op-eligibility-v1`, wrapped in try/catch, so it works with storage blocked. Clearing asks for confirmation inside the page. Nothing a visitor types is sent anywhere, and the site has no analytics.
+
+### JavaScript budget
+
+`site:check` fails when any page's HTML references more than 40 KB gzipped of JavaScript (inline scripts, script `src` and `modulepreload` links, and every chunk they statically import, counted once, transitively). The tool data above is fetched, so it doesn't count.
+
+### Smoke tests
+
+`site/tests/smoke.spec.ts` drives the built site in Chromium with Playwright (`@playwright/test`, pinned). `site/playwright.config.ts` starts `site/scripts/serve-dist.ts`, a small static server over `site/dist/` with clean URLs, on port 4377 (set `OP_SMOKE_PORT` to change it). They check the shape of each answer, not the data's values, so a data change doesn't block a deploy; where a test needs a name, it reads it from the built `/tools/data/*.json`. The tests cover:
+
+- an award price for JFK to HND in business on Japan Airlines: a priced row, the availability label and the one-line summary for screen readers;
+- a card on the points tool: its own program first, and the summary;
+- two cards on compare: an annual fee row with a fee or "Not recorded" for each card, and the summary;
+- Can I get it?: add a card, reload and it's still there, then "Clear my cards" asks, and clearing empties it;
+- the palette: "JFK HND business" and Enter open the award tool with the form filled in;
+- the theme switch toggles `data-theme`;
+- no sideways page scroll at 380 px wide, in light and dark, on the home page, the tools index and each tool loaded with a real query;
+- one keyboard-only run per tool: fill the form and submit without the mouse.
+
+To run them:
+
+1. `npm ci --prefix site`, then once `npx playwright install chromium` in `site/`.
+2. `npm run site:build` (the tests read `site/dist/`).
+3. `npm run site:smoke`.
+
+CI runs them after `site:check` and before deploy.
+
 ## Build settings
 
 The build reads these environment variables. All are optional.
 
-- `OP_TODAY`: the date the site treats as today, as `YYYY-MM-DD`. Without it, the build uses the current date.
+- `OP_TODAY`: the date the site treats as today, as `YYYY-MM-DD`. Without it, the build uses the current date. CI sets it once per job so the build, the check and the smoke tests share one date; the check, without it, takes the date the built tool data carries.
 - `OP_COMMIT`: the short commit hash shown on the site.
 - `OP_DATA_DATE`: the date of the last commit that touched `data/`.
 - `OP_STATUS_DIR`: a folder holding `last-verified.json`, the watcher's freshness record. If the file is missing, the build prints a warning and leaves the freshness marks off.

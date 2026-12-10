@@ -1,4 +1,5 @@
 ---
+import { cardRuleUnrecorded, onlyCardsLead } from "../lib/labels";
 import type { MatrixNote } from "../model/matrix";
 import NameList from "./NameList.astro";
 
@@ -9,7 +10,7 @@ interface Props {
 const { note } = Astro.props;
 ---
 
-{note.kind === "gate" && <>Of the cards we track, only <NameList items={note.cards} /></>}
-{note.kind === "unrecorded" && <>Which cards can transfer: not recorded</>}
+{note.kind === "gate" && <>{onlyCardsLead()}<NameList items={note.cards} /></>}
+{note.kind === "unrecorded" && <>{cardRuleUnrecorded()}</>}
 {note.kind === "ratio" && <><span class="num">{note.ratio}</span> with <NameList items={note.cards} /></>}
 {note.kind === "fee" && <>Fee: {note.fee}</>}

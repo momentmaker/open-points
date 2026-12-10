@@ -1,0 +1,126 @@
+---
+import ToolPage from "../../../components/ToolPage.astro";
+import { siteData } from "../../../lib/data";
+import { TOOLS } from "../../../lib/tools";
+import { pointsIndex } from "../../../model/points-index";
+import { startGroups } from "../../../model/points-view";
+
+const tool = TOOLS.find((t) => t.id === "points")!;
+const { dataset, today } = siteData();
+const index = pointsIndex(dataset, today);
+const byName = (a: { name: string }, b: { name: string }) => a.name.localeCompare(b.name, "en-US");
+
+const groups = startGroups(index);
+const banks = Object.entries(index.programs).filter(([, p]) => p.type === "bank").map(([slug, p]) => ({ slug, name: p.name, path: p.path })).sort(byName);
+const cardGroups = groups.cards.map((g) => ({ label: `${g.issuer} cards`, options: g.options }));
+const alliances = Object.entries(index.alliances).map(([slug, a]) => ({ slug, name: a.name })).sort(byName);
+
+const title = "Where can my points go";
+const description = "Pick a bank program or a card and see every program its points can transfer to, with the ratio, time, minimum and fee, and the airlines each one books.";
+---
+
+<ToolPage tool={tool} title={title} description={description} liveResults={false}>
+  <p slot="intro">Pick the bank program or card your points are in and see every program they can transfer to, with the ratio, how long it takes, the minimum and the fee, and the airlines each program books. Where the data doesn't say, it says "not recorded" rather than guessing.</p>
+
+  <form slot="form" class="panel points-form" method="get" action="/tools/points/" data-points-form>
+    <div class="field">
+      <label for="from">Where are your points?</label>
+      <select id="from" name="from">
+        <option value="">Choose a program or card</option>
+        {groups.programs.map((g) => (
+          <optgroup label={g.label}>
+            {g.options.map((o) => <option value={o.value}>{o.label}</option>)}
+          </optgroup>
+        ))}
+        {cardGroups.map((g) => (
+          <optgroup label={g.label}>
+            {g.options.map((o) => <option value={o.value}>{o.label}</option>)}
+          </optgroup>
+        ))}
+      </select>
+    </div>
+    <div class="field">
+      <label for="alliance">Only programs that reach an alliance</label>
+      <select id="alliance" name="alliance">
+        <option value="">Any alliance</option>
+        {alliances.map((a) => <option value={a.slug}>{a.name}</option>)}
+      </select>
+    </div>
+    <div class="field">
+      <label for="carrier">Only programs that reach an airline</label>
+      <input id="carrier" name="carrier" type="text" list="points-carriers" autocomplete="off" placeholder="Any airline" />
+      <datalist id="points-carriers"></datalist>
+    </div>
+    <button type="submit">Show where they go</button>
+    <div class="messages" role="status" data-points-messages></div>
+  </form>
+
+  <p class="visually-hidden" aria-live="polite" data-points-announce></p>
+  <div class="points" data-points-output>
+    <p class="muted">Choose where your points are now to see where they can go.</p>
+  </div>
+
+  <Fragment slot="noscript">
+    <p>This tool needs JavaScript. Without it, the program pages list the same transfers: <a href="/programs/">all programs</a>, <a href="/transfers/">all transfers</a> and <a href="/cards/">all cards</a>.</p>
+    <ul>
+      {banks.map((p) => <li><a href={p.path}>{p.name}</a></li>)}
+    </ul>
+  </Fragment>
+</ToolPage>
+
+<script>
+  import "../../../scripts/points-tool";
+</script>
+
+<style>
+  .points-form {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+    gap: var(--s3);
+    align-items: end;
+  }
+  .field { display: grid; gap: var(--s1); min-width: 0; }
+  label { font-size: 0.875rem; color: var(--ink-2); }
+  select, input {
+    width: 100%;
+    min-height: 2.5rem;
+    padding: var(--s1) var(--s2);
+    background: var(--ground);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--r-chip);
+  }
+  button {
+    min-height: 2.5rem;
+    padding: var(--s1) var(--s4);
+    background: var(--flap);
+    color: var(--flap-ink);
+    border: 1px solid var(--flap);
+    border-radius: var(--r-chip);
+    cursor: pointer;
+  }
+  .messages { grid-column: 1 / -1; }
+  .messages:empty { display: none; }
+  .messages :global(p) { margin: 0; color: var(--bad); }
+  .points :global(.table-wrap) { padding: 0; margin-bottom: var(--s3); }
+  .points :global(th.program) {
+    font-family: inherit;
+    font-size: inherit;
+    text-transform: none;
+    letter-spacing: normal;
+    color: inherit;
+    white-space: normal;
+    min-width: 10rem;
+  }
+  .points :global(th.program a) { font-weight: 500; }
+  .points :global(td.nowrap), .points :global(td.num) { white-space: nowrap; }
+  .points :global(td.ratio) { min-width: 10rem; }
+  .points :global(td.ratio span) { display: block; }
+  .points :global(.note) {
+    color: var(--ink-2);
+    font-family: var(--f-text);
+    font-size: 0.75rem;
+  }
+  .points :global(tr.detail td) { padding-top: 0; font-size: 0.8125rem; }
+  .points :global(.airlines p) { margin: 0 0 var(--s1); max-width: none; }
+  .points :global(.group-label) { color: var(--ink-2); }
+</style>
