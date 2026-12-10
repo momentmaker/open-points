@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { compareRows, parseCards, rawKeys, type CompareCard } from "./compare-tool.js";
+import { compareRows, compareSummary, parseCards, rawKeys, type CompareCard } from "./compare-tool.js";
 
 function make(key: string, overrides: Partial<CompareCard> = {}): CompareCard {
   return {
@@ -37,15 +37,27 @@ test("a duplicate is an error that names the card", () => {
   assert.match((parseCards(ALL, "bank/a,bank/b,bank/a") as { error: string }).error, /bank\/a.*twice/);
 });
 
-test("an unknown card is an error that doesn't echo what was typed", () => {
-  const { error } = parseCards(ALL, "bank/a,nope/zzz") as { error: string };
-  assert.match(error, /isn't one of the cards we track/);
-  assert.doesNotMatch(error, /nope|zzz/);
-  assert.match((parseCards(ALL, "x/y,z/w") as { error: string }).error, /2 of the cards/);
+const errorOf = (value: string) => (parseCards(ALL, value) as { error: string }).error;
+
+test("an unknown card is an error that names what was typed, trimmed", () => {
+  assert.equal(errorOf("bank/a, nope/zzz "), `We don't track a card called "nope/zzz". Choose cards from the list.`);
+  assert.equal(errorOf("x/y,z/w"), `We don't track cards called "x/y" and "z/w". Choose cards from the list.`);
+  assert.equal(errorOf("a/1,b/2,c/3,d/4,e/5"), `We don't track cards called "a/1", "b/2", "c/3" and 2 more. Choose cards from the list.`);
+});
+
+test("a long unknown card is cut short in the message", () => {
+  const error = errorOf(`bank/a,${"x".repeat(200)}`);
+  assert.match(error, /"x{40}…"/);
+  assert.ok(error.length < 120, error);
 });
 
 test("an unknown card is reported before the count", () => {
-  assert.match((parseCards(ALL, "nope/zzz") as { error: string }).error, /isn't one of the cards we track/);
+  assert.match(errorOf("nope/zzz"), /We don't track a card called "nope\/zzz"/);
+});
+
+test("the comparison is announced in one line", () => {
+  assert.equal(compareSummary([A, B]), "Comparing 2 cards");
+  assert.equal(compareSummary([A, B, C]), "Comparing 3 cards");
 });
 
 test("rows match across cards only when every cell is equal", () => {

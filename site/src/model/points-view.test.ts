@@ -169,3 +169,9 @@ test("an unknown alliance or airline is a message, kept in the URL, and unknown 
   assert.match(r.messages[0]!, /"nope"/);
   assert.match(r.messages[2]!, /Ignoring unknown parameters: x\./);
 });
+
+test("the result is announced in one line: how many programs, or why there are none", () => {
+  assert.equal(view("test-points").announce, "3 programs reachable");
+  assert.equal(view("test-bank/premier").announce, "4 programs reachable");
+  assert.equal(view("test-points", { carrier: "td" }).announce, view("test-points", { carrier: "td" }).empty);
+});

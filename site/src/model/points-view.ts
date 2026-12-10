@@ -1,3 +1,4 @@
+import { plural } from "../lib/format.js";
 import { cardRuleUnrecorded, minimumText, onlyCardsLead, statusText } from "../lib/labels.js";
 import { parseFrom, reach, undetermined, unrecordedForCard, type PointsFrom, type PointsIndex, type Reach, type ReachFilter } from "./points-tool.js";
 
@@ -26,6 +27,7 @@ export interface ResultsView {
   empty: string | null;
   undetermined: Line | null;
   unrecorded: Line | null;
+  announce: string;
 }
 
 const NOT_RECORDED = "Not recorded";
@@ -145,7 +147,8 @@ export function resultsView(index: PointsIndex, from: PointsFrom, filter: ReachF
     ...programLinks(index, unrecorded),
     unrecorded.length === 1 ? ", so it isn't listed for this card." : ", so they aren't listed for this card.",
   ];
-  return { intro: introOf(index, from, all.filter((r) => r.hops === 1).length), rows, empty, undetermined: undeterminedLine, unrecorded: unrecordedLine };
+  const announce = empty ?? `${plural(rows.length, "program")} reachable`;
+  return { intro: introOf(index, from, all.filter((r) => r.hops === 1).length), rows, empty, undetermined: undeterminedLine, unrecorded: unrecordedLine, announce };
 }
 
 type Card = PointsIndex["cards"][string];

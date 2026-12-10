@@ -19,7 +19,7 @@ const title = "Where can my points go";
 const description = "Pick a bank program or a card and see every program its points can transfer to, with the ratio, time, minimum and fee, and the airlines each one books.";
 ---
 
-<ToolPage tool={tool} title={title} description={description}>
+<ToolPage tool={tool} title={title} description={description} liveResults={false}>
   <p slot="intro">Pick the bank program or card your points are in and see every program they can transfer to, with the ratio, how long it takes, the minimum and the fee, and the airlines each program books. Where the data doesn't say, it says "not recorded" rather than guessing.</p>
 
   <form slot="form" class="panel points-form" method="get" action="/tools/points/" data-points-form>
@@ -55,6 +55,7 @@ const description = "Pick a bank program or a card and see every program its poi
     <div class="messages" role="status" data-points-messages></div>
   </form>
 
+  <p class="visually-hidden" aria-live="polite" data-points-announce></p>
   <div class="points" data-points-output>
     <p class="muted">Choose where your points are now to see where they can go.</p>
   </div>

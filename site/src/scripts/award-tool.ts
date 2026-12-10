@@ -4,7 +4,7 @@ import type { Dataset } from "../../../src/state.js";
 import { date } from "../lib/format";
 import { fromRaw, toolToday, type RawEntity } from "../lib/tool-data";
 import { listParam, readParams, writeParams, type Params } from "../lib/url-state";
-import { AWARD_PARAMS, awardResults, CHART_PRICE_LABEL, carrierCodes, carrierLabel, resolveAward, type QuoteRow, type ReachIndex, type ResultGroup } from "../model/award-tool";
+import { AWARD_PARAMS, awardResults, awardSummary, CHART_PRICE_LABEL, carrierCodes, carrierLabel, resolveAward, type QuoteRow, type ReachIndex, type ResultGroup } from "../model/award-tool";
 
 const AWARD_URL = "/tools/data/award.json";
 const REACH_URL = "/tools/data/reach.json";
@@ -92,6 +92,7 @@ function start(dataset: Dataset, today: string, reach: ReachIndex): void {
   const form = document.querySelector<HTMLFormElement>("[data-award-form]")!;
   const output = document.querySelector<HTMLElement>("[data-award-output]")!;
   const messages = document.querySelector<HTMLElement>("[data-award-messages]")!;
+  const announce = document.querySelector<HTMLElement>("[data-award-announce]")!;
   const filter = document.querySelector<HTMLInputElement>("[data-carrier-filter]")!;
   const pickedLine = document.querySelector<HTMLElement>("[data-carrier-picked]")!;
   const items = [...document.querySelectorAll<HTMLLIElement>("[data-carrier-list] li")];
@@ -139,13 +140,17 @@ function start(dataset: Dataset, today: string, reach: ReachIndex): void {
     const { form: trip, messages: notes } = resolveAward(params, unknown, airportSet, carriers);
     showMessages(messages, notes);
     if (!trip) {
+      announce.textContent = "";
       output.replaceChildren(h("p", { class: "muted" }, notes.length > 0 && AWARD_PARAMS.some((key) => (params[key] ?? "").trim() !== "") ? FIX_INPUTS : PROMPT));
       return;
     }
     try {
-      output.replaceChildren(...awardResults(dataset, trip, today, reach).map(groupNode));
+      const groups = awardResults(dataset, trip, today, reach);
+      output.replaceChildren(...groups.map(groupNode));
+      announce.textContent = awardSummary(groups);
     } catch (error) {
       console.error("award tool: rendering these prices failed", error);
+      announce.textContent = "Something went wrong showing these prices.";
       output.replaceChildren(h("p", {}, "Something went wrong showing these prices. Try other inputs, or use the chart pages."));
     }
   }

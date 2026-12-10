@@ -4,7 +4,7 @@ import { airportIndex } from "../../../src/geo.js";
 import type { Source } from "../../../src/replay.js";
 import { canBook } from "../../../src/routes.js";
 import { stateOf, type Dataset } from "../../../src/state.js";
-import { date, points } from "../lib/format.js";
+import { date, plural, points } from "../lib/format.js";
 import { capitalized, keyLabel } from "../lib/key-label.js";
 import { cardRuleUnrecorded, onlyCardsLead, sourceKindText } from "../lib/labels.js";
 import { listParam, type Params } from "../lib/url-state.js";
@@ -316,4 +316,9 @@ export function awardResults(dataset: Dataset, form: AwardForm, today: string, r
     }
     return { carrier: label, rows, none };
   });
+}
+
+export function awardSummary(groups: ResultGroup[]): string {
+  const programs = groups.reduce((sum, group) => sum + group.rows.length, 0);
+  return `Prices for ${plural(groups.length, "airline")}: ${programs === 0 ? "no programs" : plural(programs, "program")}`;
 }

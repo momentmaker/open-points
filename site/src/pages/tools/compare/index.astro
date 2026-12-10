@@ -28,7 +28,7 @@ const title = "Compare cards";
 const description = "Put two or three cards side by side and see their annual fees, welcome offers, foreign transaction fees, earning, credits and transfer partners, in the same words as the card pages.";
 ---
 
-<ToolPage tool={tool} title={title} description={description}>
+<ToolPage tool={tool} title={title} description={description} liveResults={false}>
   <p slot="intro">Choose two or three of the cards we track and see them side by side: annual fee, welcome offer, foreign transaction fee, what each earns, credits and where its points can go. Where a card's data doesn't say, it says "not recorded" rather than guessing.</p>
 
   <form slot="form" class="panel compare-form" method="get" action="/tools/compare/" data-compare-form>
@@ -49,6 +49,7 @@ const description = "Put two or three cards side by side and see their annual fe
     <div class="messages" role="status" data-compare-messages></div>
   </form>
 
+  <p class="visually-hidden" aria-live="polite" data-compare-announce></p>
   <div class="compare" data-compare-output>
     <p class="muted">Choose two or three cards to compare them.</p>
   </div>

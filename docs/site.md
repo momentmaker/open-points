@@ -92,11 +92,11 @@ Static JSON the tools fetch, built from the dataset: `/tools/data/award.json`, `
 
 ### Smoke tests
 
-`site/tests/smoke.spec.ts` drives the built site in Chromium with Playwright (`@playwright/test`, pinned). `site/playwright.config.ts` starts `site/scripts/serve-dist.ts`, a small static server over `site/dist/` with clean URLs, on port 4377 (set `OP_SMOKE_PORT` to change it). The tests cover:
+`site/tests/smoke.spec.ts` drives the built site in Chromium with Playwright (`@playwright/test`, pinned). `site/playwright.config.ts` starts `site/scripts/serve-dist.ts`, a small static server over `site/dist/` with clean URLs, on port 4377 (set `OP_SMOKE_PORT` to change it). They check the shape of each answer, not the data's values, so a data change doesn't block a deploy; where a test needs a name, it reads it from the built `/tools/data/*.json`. The tests cover:
 
-- an award price for JFK to HND in business on Japan Airlines: a priced row and the availability label;
-- a card on the points tool: its own program first;
-- two cards on compare: the annual fee row;
+- an award price for JFK to HND in business on Japan Airlines: a priced row, the availability label and the one-line summary for screen readers;
+- a card on the points tool: its own program first, and the summary;
+- two cards on compare: an annual fee row with a fee or "Not recorded" for each card, and the summary;
 - Can I get it?: add a card, reload and it's still there, then "Clear my cards" asks, and clearing empties it;
 - the palette: "JFK HND business" and Enter open the award tool with the form filled in;
 - the theme switch toggles `data-theme`;

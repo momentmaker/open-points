@@ -18,7 +18,7 @@ const CABIN_OPTIONS = [
 ];
 ---
 
-<ToolPage tool={tool} title={title} description={description}>
+<ToolPage tool={tool} title={title} description={description} liveResults={false}>
   <p slot="intro">Enter where you fly from and to, the cabin and the airline that operates the flight, and see what each program we track charges for it in points, from its published chart. Where a price isn't recorded, it says so and why rather than guessing.</p>
 
   <form slot="form" class="panel award-form" method="get" action="/tools/award-price/" novalidate data-award-form>
@@ -66,6 +66,7 @@ const CABIN_OPTIONS = [
     <div class="messages" role="status" data-award-messages></div>
   </form>
 
+  <p class="visually-hidden" aria-live="polite" data-award-announce></p>
   <div class="award" data-award-output>
     <p class="muted">Loading the award charts…</p>
   </div>

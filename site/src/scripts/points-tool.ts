@@ -62,6 +62,7 @@ function start(index: PointsIndex): void {
   const form = document.querySelector<HTMLFormElement>("[data-points-form]")!;
   const output = document.querySelector<HTMLElement>("[data-points-output]")!;
   const messages = document.querySelector<HTMLElement>("[data-points-messages]")!;
+  const announce = document.querySelector<HTMLElement>("[data-points-announce]")!;
   const control = (name: string) => form.elements.namedItem(name) as HTMLInputElement | HTMLSelectElement;
   fillOptions(index, document.getElementById("points-carriers")!);
 
@@ -71,10 +72,12 @@ function start(index: PointsIndex): void {
     history.replaceState(null, "", `${location.pathname}${writeParams(inputs.url)}${location.hash}`);
     showMessages(messages, inputs.messages);
     if (!inputs.from) {
+      announce.textContent = "";
       output.replaceChildren(h("p", { class: "muted" }, "Choose where your points are now to see where they can go."));
       return;
     }
     const view = resultsView(index, inputs.from, inputs.filter);
+    announce.textContent = view.announce;
     output.replaceChildren(
       ...view.intro.map((line) => h("p", {}, ...lineNodes(line))),
       ...(view.empty ? [h("p", {}, view.empty)] : [table(view.rows)]),

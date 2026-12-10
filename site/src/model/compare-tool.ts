@@ -1,3 +1,4 @@
+import { plural } from "../lib/format.js";
 import type { CardStatus } from "./view.js";
 
 export interface CompareCard {
@@ -31,18 +32,29 @@ const MIN_CARDS = 2;
 const MAX_CARDS = 3;
 export const NOT_RECORDED = "Not recorded";
 const NO_RATIO = "ratio not recorded";
+const SHOWN_LENGTH = 40;
+const SHOWN_UNKNOWN = 3;
 
 export function rawKeys(value: string | undefined): string[] {
   return (value ?? "").split(",").map((key) => key.trim()).filter((key) => key !== "");
+}
+
+const shown = (typed: string) => `"${typed.length > SHOWN_LENGTH ? `${typed.slice(0, SHOWN_LENGTH)}…` : typed}"`;
+
+function unknownCards(typed: string[]): string {
+  if (typed.length === 1) return `We don't track a card called ${shown(typed[0]!)}. Choose cards from the list.`;
+  const names = typed.slice(0, SHOWN_UNKNOWN).map(shown);
+  const rest = typed.length - names.length;
+  const list = rest > 0 ? `${names.join(", ")} and ${rest} more` : `${names.slice(0, -1).join(", ")} and ${names.at(-1)}`;
+  return `We don't track cards called ${list}. Choose cards from the list.`;
 }
 
 export function parseCards(all: CompareCard[], value: string | undefined): { cards: CompareCard[] } | { error: string } {
   const keys = rawKeys(value);
   if (keys.length === 0) return { error: "Choose two or three cards to compare." };
   const found = keys.map((key) => all.find((card) => card.key === key));
-  const unknown = found.filter((card) => card === undefined).length;
-  if (unknown === 1) return { error: "One of the cards in this link isn't one of the cards we track." };
-  if (unknown > 1) return { error: `${unknown} of the cards in this link aren't among the cards we track.` };
+  const unknown = keys.filter((_, i) => found[i] === undefined);
+  if (unknown.length > 0) return { error: unknownCards(unknown) };
   const cards = found as CompareCard[];
   const repeated = cards.find((card, i) => cards.indexOf(card) !== i);
   if (repeated) return { error: `${repeated.name} is chosen twice. Choose different cards.` };
@@ -117,4 +129,8 @@ export function compareRows(cards: CompareCard[]): { rows: CompareRow[]; sharedP
     row("Currency", cards.map((card) => card.programName)),
   ];
   return { rows, ...partners(cards) };
+}
+
+export function compareSummary(cards: CompareCard[]): string {
+  return `Comparing ${plural(cards.length, "card")}`;
 }

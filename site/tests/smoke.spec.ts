@@ -1,10 +1,18 @@
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type APIRequestContext, type Page } from "@playwright/test";
 
 const AWARD = "/tools/award-price/?from=JFK&to=HND&cabin=business&carrier=JL";
 const POINTS = "/tools/points/?from=chase/sapphire-reserve";
 const COMPARE = "/tools/compare/?cards=chase/sapphire-reserve,capital-one/venture-x";
 const ELIGIBILITY = "/tools/eligibility/";
 const STORAGE_KEY = "op-eligibility-v1";
+const RESERVE = "chase/sapphire-reserve";
+const FEE = /^\$[\d,]+$|^Not recorded$/;
+
+async function reserveProgram(request: APIRequestContext): Promise<{ card: string; program: string }> {
+  const index = await (await request.get("/tools/data/points.json")).json();
+  const card = index.cards[RESERVE];
+  return { card: card.name, program: index.programs[card.program].name };
+}
 
 const MOBILE_PAGES: { name: string; path: string; ready: (page: Page) => Promise<void> }[] = [
   { name: "home", path: "/", ready: async () => {} },
@@ -26,27 +34,35 @@ async function addHeldCard(page: Page, card: string, month: string) {
   await page.getByRole("button", { name: "Add card" }).click();
 }
 
-test("award price shows priced rows and the availability label", async ({ page }) => {
+test("award price shows priced rows and the availability label, and announces a one-line summary", async ({ page }) => {
   await page.goto(AWARD);
   const output = page.locator("[data-award-output]");
   await expect(output.getByText(/check availability with the program/).first()).toBeVisible();
-  await expect(output.getByText(/\d[\d,]* points/).first()).toBeVisible();
-  await expect(output.getByRole("rowheader", { name: /JAL Mileage Bank/ })).toBeVisible();
+  await expect(output.locator("td.price").filter({ hasText: /^[\d,]+ points/ }).first()).toBeVisible();
+  await expect(output.getByRole("rowheader").first()).toBeVisible();
+  await expect(page.locator("[data-award-announce]")).toHaveText(/^Prices for 1 airline: \d+ programs?$/);
+  await expect(page.locator("[data-tool-results]")).not.toHaveAttribute("aria-live", /.*/);
 });
 
-test("points lists a card's own program first", async ({ page }) => {
+test("points lists a card's own program first, and announces a one-line summary", async ({ page, request }) => {
+  const { card, program } = await reserveProgram(request);
   await page.goto(POINTS);
   const output = page.locator("[data-points-output]");
-  await expect(output.getByText("Chase Sapphire Reserve earns Chase Ultimate Rewards.")).toBeVisible();
+  await expect(output.getByText(`${card} earns ${program}.`)).toBeVisible();
   const firstRow = output.locator("tbody tr").first();
-  await expect(firstRow).toContainText("Chase Ultimate Rewards");
+  await expect(firstRow).toContainText(program);
   await expect(firstRow).toContainText("No transfer needed");
+  await expect(page.locator("[data-points-announce]")).toHaveText(/^\d+ programs? reachable$/);
+  await expect(page.locator("[data-tool-results]")).not.toHaveAttribute("aria-live", /.*/);
 });
 
-test("compare shows the annual fee row for two cards", async ({ page }) => {
+test("compare shows the annual fee row for two cards, and announces a one-line summary", async ({ page }) => {
   await page.goto(COMPARE);
   const fee = page.locator("[data-compare-output] tr", { has: page.getByRole("rowheader", { name: "Annual fee" }) });
-  await expect(fee.getByRole("cell")).toHaveText(["$795", "$395"]);
+  await expect(fee.getByRole("cell")).toHaveCount(2);
+  for (const cell of await fee.getByRole("cell").all()) await expect(cell).toHaveText(FEE);
+  await expect(page.locator("[data-compare-announce]")).toHaveText("Comparing 2 cards");
+  await expect(page.locator("[data-tool-results]")).not.toHaveAttribute("aria-live", /.*/);
 });
 
 test("eligibility keeps a card across a reload and clears it after confirming", async ({ page }) => {
@@ -139,7 +155,8 @@ test.describe("keyboard only", () => {
     await expect(page.locator("[data-award-output]").getByText(/\d[\d,]* points/).first()).toBeVisible();
   });
 
-  test("points", async ({ page }) => {
+  test("points", async ({ page, request }) => {
+    const { program } = await reserveProgram(request);
     await page.goto("/tools/points/");
     await page.getByLabel("Where are your points?").focus();
     await page.keyboard.type("Chase Sapphire Reserve");
@@ -147,7 +164,9 @@ test.describe("keyboard only", () => {
     await page.keyboard.press("Tab");
     await page.keyboard.press("Tab");
     await page.keyboard.press("Enter");
-    await expect(page.locator("[data-points-output]").getByText("Chase Sapphire Reserve earns Chase Ultimate Rewards.")).toBeVisible();
+    const firstRow = page.locator("[data-points-output] tbody tr").first();
+    await expect(firstRow).toContainText(program);
+    await expect(firstRow).toContainText("No transfer needed");
   });
 
   test("compare", async ({ page }) => {

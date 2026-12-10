@@ -1,6 +1,6 @@
 import { readParams, writeParams } from "../lib/url-state";
 import { statusText } from "../lib/labels";
-import { compareRows, parseCards, rawKeys, type CompareCard, type CompareRow } from "../model/compare-tool";
+import { compareRows, compareSummary, parseCards, rawKeys, type CompareCard, type CompareRow } from "../model/compare-tool";
 
 const DATA_URL = "/tools/data/cards.json";
 const KNOWN = ["cards"] as const;
@@ -66,6 +66,7 @@ function start(data: CardsData): void {
   const form = document.querySelector<HTMLFormElement>("[data-compare-form]")!;
   const output = document.querySelector<HTMLElement>("[data-compare-output]")!;
   const messages = document.querySelector<HTMLElement>("[data-compare-messages]")!;
+  const announce = document.querySelector<HTMLElement>("[data-compare-announce]")!;
   const pickers = [...form.querySelectorAll<HTMLSelectElement>("[data-compare-picker]")];
   const known = new Set(data.cards.map((card) => card.key));
 
@@ -73,6 +74,7 @@ function start(data: CardsData): void {
     const keys = rawKeys(raw);
     pickers.forEach((picker, i) => { picker.value = known.has(keys[i] ?? "") ? keys[i]! : ""; });
     const notes = unknown.length > 0 ? [`Ignoring unknown parameters: ${unknown.join(", ")}.`] : [];
+    announce.textContent = "";
     if (raw === undefined) {
       showMessages(messages, notes);
       output.replaceChildren(h("p", { class: "muted" }, PROMPT));
@@ -88,8 +90,10 @@ function start(data: CardsData): void {
     try {
       const { rows, sharedPartners, onlyIn } = compareRows(parsed.cards);
       output.replaceChildren(table(parsed.cards, rows), ...partnerSections(parsed.cards, sharedPartners, onlyIn));
+      announce.textContent = compareSummary(parsed.cards);
     } catch (error) {
       console.error("compare tool: rendering the comparison failed", error);
+      announce.textContent = "Something went wrong showing this comparison.";
       output.replaceChildren(h("p", {}, "Something went wrong showing this comparison. Try other cards, or use the card pages."));
     }
   }

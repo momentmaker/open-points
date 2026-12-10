@@ -19,6 +19,7 @@ import {
   type AwardForm,
   type QuoteRow,
   type ReachIndex,
+  awardSummary,
 } from "./award-tool.js";
 
 const TODAY = "2026-12-10";
@@ -448,4 +449,11 @@ test("real data: a connection through SFO on UA words every unknown without ids"
   assert.ok(unknown.length > 0);
   for (const row of unknown) assert.ok(row.detail.length > 0 && row.detail.every((d) => d.trim() !== ""), row.program.name);
   for (const text of visibleText(groups)) assert.doesNotMatch(text, ID_LIKE, text);
+});
+
+test("the prices are announced in one line, by airline and program count", () => {
+  const group = (rows: number) => ({ carrier: "X", rows: Array.from({ length: rows }, () => ({}) as never), none: rows === 0 ? "none" : null });
+  assert.equal(awardSummary([group(14), group(0)]), "Prices for 2 airlines: 14 programs");
+  assert.equal(awardSummary([group(1)]), "Prices for 1 airline: 1 program");
+  assert.equal(awardSummary([group(0)]), "Prices for 1 airline: no programs");
 });
