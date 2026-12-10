@@ -54,7 +54,7 @@ const breadcrumbs = breadcrumbJsonLd([...crumbs.map((crumb) => ({ name: crumb.na
       {feed && (
         <p class="follow"><a href={feed.atom} type="application/atom+xml">{feed.label}</a> <span class="muted">in a feed reader (Atom) or as <a href={feed.json} type="application/feed+json">JSON Feed</a></span></p>
       )}
-      {timeline.length === 0 ? <p>{noChanges}</p> : <Timeline entries={timeline} />}
+      {timeline.length > 0 ? <Timeline entries={timeline} /> : noChanges && <p>{noChanges}</p>}
     </section>
   )}
 

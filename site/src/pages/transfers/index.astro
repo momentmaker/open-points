@@ -59,7 +59,7 @@ const edge = (i: number) => (groupStarts.has(i) ? "start" : undefined);
                   <th scope="row" class="bank"><a href={row.bank.path}>{row.bank.name}</a></th>
                   {row.cells.map((cell, i) =>
                     cell ? (
-                      <td class:list={["num", edge(i)]}>
+                      <td id={cell.anchor} class:list={["num", edge(i)]}>
                         {cell.text}
                         {cell.notes.length > 0 && (
                           <sup class="refs">{cell.notes.map((n, k) => <>{k > 0 && ","}<a href={`#transfer-note-${n}`}><span class="visually-hidden">note </span>{n}</a></>)}</sup>
@@ -80,7 +80,7 @@ const edge = (i: number) => (groupStarts.has(i) ? "start" : undefined);
             <h3 id="notes">Notes</h3>
             <ol class="notes" aria-labelledby="notes">
               {m.notes.map((note) => (
-                <li id={`transfer-note-${note.n}`}><MatrixNote note={note} /></li>
+                <li id={`transfer-note-${note.n}`}><MatrixNote note={note} /> <a class="back" href={`#${note.firstCell}`}><span aria-hidden="true">↑</span><span class="visually-hidden">Back to the table</span></a></li>
               ))}
             </ol>
           </>
@@ -179,9 +179,7 @@ const edge = (i: number) => (groupStarts.has(i) ? "start" : undefined);
     line-height: 1.2;
     text-align: left;
     font-weight: 500;
-    text-decoration: none;
   }
-  .matrix th.program a:hover, .matrix th.program a:focus-visible { text-decoration: underline; }
   .matrix .start { border-left: 1px solid var(--line-strong); }
   .matrix th.bank {
     position: sticky;
@@ -217,6 +215,12 @@ const edge = (i: number) => (groupStarts.has(i) ? "start" : undefined);
     padding-inline: 1px;
   }
   .refs a:hover { text-decoration: underline; }
+  .refs a:not(:only-of-type) {
+    display: inline-block;
+    min-width: 24px;
+    text-align: center;
+  }
+  .matrix td:target { background: var(--signal-bg); }
   #notes { margin-top: var(--s5); }
   .notes {
     margin: 0;
@@ -226,6 +230,13 @@ const edge = (i: number) => (groupStarts.has(i) ? "start" : undefined);
   }
   .notes li { padding: 2px var(--s1); border-radius: var(--r-chip); }
   .notes li:target { background: var(--signal-bg); }
+  .notes .back {
+    display: inline-block;
+    min-width: 24px;
+    min-height: 24px;
+    text-align: center;
+    text-decoration: none;
+  }
 
   .list-view { display: none; }
   .bank-list { margin-block: var(--s3); padding: var(--s3) var(--s3) var(--s2); }

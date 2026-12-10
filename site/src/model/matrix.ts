@@ -1,15 +1,16 @@
 import type { Dataset } from "../../../src/dataset.js";
 import { date, listText, plural } from "../lib/format.js";
 import { entityBasics, named, type Named } from "./entity.js";
-import { byName, PROGRAM_GROUPS, statesOf, type ProgramType } from "./program.js";
-import { NO_FEE, programType, ratioGroups, transferLines, type TransferLine } from "./transfers.js";
+import { byName, PROGRAM_GROUPS, slugOf, statesOf, type ProgramType } from "./program.js";
+import { cardsKey, NO_FEE, programType, ratioGroups, sharedGate, transferLines, type TransferLine } from "./transfers.js";
 
 type NoteBody = { kind: "gate"; cards: Named[] } | { kind: "ratio"; ratio: string; cards: Named[] } | { kind: "fee"; fee: string };
 
-export type MatrixNote = NoteBody & { n: number };
+export type MatrixNote = NoteBody & { n: number; firstCell: string };
 
 export interface MatrixCell {
   id: string;
+  anchor: string;
   text: string;
   notes: number[];
 }
@@ -43,11 +44,9 @@ const NOUN: Record<ProgramType, string> = { bank: "bank program", airline: "airl
 
 export const groupCount = (g: MatrixGroup) => plural(g.programs.length, NOUN[g.type]);
 
-const ids = (cards: Named[]) => cards.map((c) => c.id).join(" ");
-
 function noteKey(note: NoteBody): string {
-  if (note.kind === "gate") return `gate ${ids(note.cards)}`;
-  if (note.kind === "ratio") return `ratio ${note.ratio} ${ids(note.cards)}`;
+  if (note.kind === "gate") return `gate ${cardsKey(note.cards)}`;
+  if (note.kind === "ratio") return `ratio ${note.ratio} ${cardsKey(note.cards)}`;
   return `fee ${note.fee}`;
 }
 
@@ -62,13 +61,13 @@ class Notes {
   readonly list: MatrixNote[] = [];
   private readonly numbers = new Map<string, number>();
 
-  number(note: NoteBody): number {
+  number(note: NoteBody, cell: string): number {
     const key = noteKey(note);
     const found = this.numbers.get(key);
     if (found !== undefined) return found;
     const n = this.list.length + 1;
     this.numbers.set(key, n);
-    this.list.push({ ...note, n });
+    this.list.push({ ...note, n, firstCell: cell });
     return n;
   }
 }
@@ -87,19 +86,25 @@ function rowOf(bank: Named, lines: TransferLine[], groups: MatrixGroup[], notes:
   }
   const cellOf = (program: Named): MatrixCell | null => {
     const line = byTo.get(program.id);
-    return line ? { id: line.id, text: line.ratio ?? "Not recorded", notes: notesOf(line).map((note) => notes.number(note)) } : null;
+    if (!line) return null;
+    const anchor = `cell-${slugOf(bank.id)}-${slugOf(program.id)}`;
+    return { id: line.id, anchor, text: line.ratio ?? "Not recorded", notes: notesOf(line).map((note) => notes.number(note, anchor)) };
   };
+  const cells = new Map(groups.flatMap((g) => g.programs).map((program) => [program.id, cellOf(program)]));
   const partners = groups.map((g) => ({
     type: g.type,
     label: g.label,
-    items: g.programs.map((program) => ({ program, cell: cellOf(program) })).filter((i): i is { program: Named; cell: MatrixCell } => i.cell !== null),
+    items: g.programs.flatMap((program) => {
+      const cell = cells.get(program.id);
+      return cell ? [{ program, cell }] : [];
+    }),
   }));
-  const gates = lines.map((l) => (l.requiresAnyCard ? ids(l.requiresAnyCard) : null));
-  const shared = gates.every((g) => g !== null && g === gates[0]) && lines[0].requiresAnyCard;
+  const shared = sharedGate(lines);
+  const sharedCell = [...cells.values()].find((c) => c !== null);
   return {
     bank,
-    cells: groups.flatMap((g) => g.programs.map(cellOf)),
-    sharedGate: shared ? { n: notes.number({ kind: "gate", cards: shared }), cards: shared } : null,
+    cells: [...cells.values()],
+    sharedGate: shared && sharedCell ? { n: notes.number({ kind: "gate", cards: shared }, sharedCell.anchor), cards: shared } : null,
     transfers: lines.length,
     partners: partners.filter((p) => p.items.length > 0),
   };

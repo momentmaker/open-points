@@ -139,12 +139,12 @@ export function ratioGroups(line: TransferLine): { ratio: string; cards: Named[]
   return [...groups].map(([ratio, cards]) => ({ ratio, cards }));
 }
 
-const gateKey = (cards: Named[]) => cards.map((c) => c.id).join(" ");
+export const cardsKey = (cards: Named[]) => cards.map((c) => c.id).sort().join(" ");
 
 export function sharedGate(lines: TransferLine[]): Named[] | null {
   const first = lines[0]?.requiresAnyCard;
   if (!first) return null;
-  return lines.every((l) => l.requiresAnyCard && gateKey(l.requiresAnyCard) === gateKey(first)) ? first : null;
+  return lines.every((l) => l.requiresAnyCard && cardsKey(l.requiresAnyCard) === cardsKey(first)) ? first : null;
 }
 
 const lower = (text: string) => text.charAt(0).toLowerCase() + text.slice(1);

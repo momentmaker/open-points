@@ -64,7 +64,7 @@ test("a program only an ended transfer reaches isn't a column", () => {
 
 test("an ended transfer is an empty cell, never an open one", () => {
   assert.equal(cell(matrix(), BANK, SOLO_AIR), null);
-  assert.deepEqual(cell(matrix(), OTHER_BANK, SOLO_AIR), { id: "us/transfers/other-points/solo-air", text: "2:1", notes: [] });
+  assert.deepEqual(cell(matrix(), OTHER_BANK, SOLO_AIR), { id: "us/transfers/other-points/solo-air", anchor: "cell-other-points-solo-air", text: "2:1", notes: [] });
 });
 
 test("a pair with no transfer is an empty cell", () => {
@@ -82,20 +82,20 @@ test("a transfer only some cards can make shows its ratio and a note naming thos
   assert.equal(gated.text, "1:1");
   assert.equal(gated.notes.length, 1);
   const note = m.notes.find((n) => n.n === gated.notes[0]);
-  assert.deepEqual(note, { n: gated.notes[0], kind: "gate", cards: [{ id: PREMIER, name: "Test Bank Premier", path: "/cards/test-bank/premier/" }] });
+  assert.deepEqual(note, { n: gated.notes[0], firstCell: "cell-test-points-test-air", kind: "gate", cards: [{ id: PREMIER, name: "Test Bank Premier", path: "/cards/test-bank/premier/" }] });
 });
 
 test("a transfer some cards make at another ratio shows the default and a note with the other ratio and cards", () => {
   const m = matrix();
   const perCard = cell(m, BANK, HOTEL_PROGRAM)!;
   assert.equal(perCard.text, "1:1");
-  assert.deepEqual(m.notes.find((n) => n.n === perCard.notes[0]), { n: perCard.notes[0], kind: "ratio", ratio: "4:3", cards: [{ id: BASIC, name: "Test Bank Basic", path: "/cards/test-bank/basic/" }] });
+  assert.deepEqual(m.notes.find((n) => n.n === perCard.notes[0]), { n: perCard.notes[0], firstCell: "cell-test-points-test-hotel", kind: "ratio", ratio: "4:3", cards: [{ id: BASIC, name: "Test Bank Basic", path: "/cards/test-bank/basic/" }] });
 });
 
 test("a transfer that charges a fee carries a fee note; no fee or an unrecorded one carries none", () => {
   const m = matrix();
   const charged = cell(m, OTHER_BANK, AIR)!;
-  assert.deepEqual(m.notes.find((n) => n.n === charged.notes[0]), { n: charged.notes[0], kind: "fee", fee: "$6 per 10,000 points, up to $99" });
+  assert.deepEqual(m.notes.find((n) => n.n === charged.notes[0]), { n: charged.notes[0], firstCell: "cell-other-points-test-air", kind: "fee", fee: "$6 per 10,000 points, up to $99" });
   const free = matrix(matrixDataset([transfer(OTHER_BANK, AIR, { fee: "none" })]));
   assert.deepEqual(cell(free, OTHER_BANK, AIR)?.notes, []);
   assert.deepEqual(cell(free, OTHER_BANK, SOLO_AIR)?.notes, []);
@@ -109,6 +109,12 @@ test("notes are numbered in reading order, and the same note is shared, not repe
   assert.deepEqual(cell(m, OTHER_BANK, HOTEL_PROGRAM)?.notes, [2]);
   assert.deepEqual(cell(m, BANK, AIR)?.notes, [2]);
   assert.deepEqual(cell(m, BANK, HOTEL_PROGRAM)?.notes, [3]);
+});
+
+test("each note points back to the first cell that cites it, in reading order", () => {
+  const ds = matrixDataset([transfer(OTHER_BANK, HOTEL_PROGRAM, { requires_any_card: [PREMIER] })]);
+  const m = transferMatrix(ds, TODAY);
+  assert.deepEqual(m.notes.map((n) => [n.n, n.firstCell]), [[1, "cell-other-points-test-air"], [2, "cell-other-points-test-hotel"], [3, "cell-test-points-test-hotel"]]);
 });
 
 test("a gated transfer with its own ratios carries both notes, gate first", () => {

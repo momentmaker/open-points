@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { BASIC, PREMIER } from "./fixtures.js";
 import { AIR, BANK, ENDED_TRANSFER, HOTEL_PROGRAM, programDataset, SILENT_AIR, SOLO_AIR, transfer } from "./program-fixtures.js";
-import { cardRatio, durationText, opensTo, ratioGroups, sharedGate, transferLines, type TransferLine } from "./transfers.js";
+import { cardsKey, cardRatio, durationText, opensTo, ratioGroups, sharedGate, transferLines, type TransferLine } from "./transfers.js";
 
 const TODAY = "2026-12-09";
 
@@ -99,4 +99,10 @@ test("a transfer fee reads from the data's own fields; none and not recorded sta
     const ds = programDataset([transfer(BANK, AIR, { fee })]);
     assert.equal(transferLines(ds, TODAY).find((l) => l.id === "us/transfers/test-points/test-air")?.fee, text, JSON.stringify(fee));
   }
+});
+
+test("a set of cards has one key whatever order the cards come in", () => {
+  const a = { id: "us/cards/b/a", name: "Z", path: "/a/" };
+  const b = { id: "us/cards/b/b", name: "A", path: "/b/" };
+  assert.equal(cardsKey([a, b]), cardsKey([b, a]));
 });
