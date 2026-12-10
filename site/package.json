@@ -4,6 +4,7 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
+    "prebuild": "tsx scripts/favicons.ts",
     "build": "astro build",
     "check": "tsx scripts/check.ts"
   },
