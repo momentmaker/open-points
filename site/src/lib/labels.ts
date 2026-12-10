@@ -2,7 +2,7 @@ import type { Board } from "../model/board.js";
 import type { FilterKey } from "../model/changes.js";
 import type { EventKind } from "../model/events.js";
 import type { SeriesPoint, Standing } from "../model/standing.js";
-import type { CardStatus } from "../model/view.js";
+import type { CardStatus, CardView } from "../model/view.js";
 import { date, daysUntil, inDays, plural, points, pointsShort } from "./format.js";
 
 const FRESH_DAYS = 14;
@@ -117,6 +117,15 @@ export function offerAmount(offer: { points: number | null; upTo: boolean; extra
 export function offerUnit(offer: { upTo: boolean; extras: string[] }): string {
   const unit = ["points", ...offer.extras].join(" + ");
   return offer.upTo ? `${unit} ${VARIES}` : unit;
+}
+
+export function offerReading(v: CardView): { value: string; sub: string | undefined } {
+  const { offer } = v;
+  if (statusText(v.status)) return { value: "None", sub: "Not open to new applicants" };
+  if (v.offerEnded) return { value: `Ended ${date(v.offerEnded)}`, sub: "Not rechecked since" };
+  if (!offer) return { value: "None recorded", sub: "No public offer recorded" };
+  const value = offerAmount({ points: offer.points, upTo: offer.upTo || offer.tiers.length > 1, extras: offer.extras });
+  return { value, sub: offer.points === null ? undefined : offerUnit(offer) };
 }
 
 const upToPrefix = (p: { upTo: boolean }) => (p.upTo ? "up to " : "");

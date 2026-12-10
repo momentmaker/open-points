@@ -5,7 +5,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import sharp from "sharp";
 import { ogHash, SITE_OG, type OgCard } from "../src/lib/og-card.js";
-import { HEIGHT, RENDERER_VERSION, renderOg, WIDTH, writeImages, type OgRender } from "./og.js";
+import { HEIGHT, RENDERER_VERSION, renderOg, rendererVersion, WIDTH, writeImages, type OgRender } from "./og.js";
 
 const card: OgCard = { kind: "card", title: "Chase Sapphire Reserve", eyebrow: "Chase", lines: ["Annual fee $795", "125,000 points"], badge: "Highest of 3 offers since 2019", path: "/cards/chase/sapphire-reserve/" };
 const other: OgCard = { ...card, title: "Chase Freedom", path: "/cards/chase/freedom/" };
@@ -130,4 +130,17 @@ test("pages with no image of their own share site.png", async () => {
   const { cacheDir, outDir } = dirs();
   await writeImages([SITE_OG], { cacheDir, outDir });
   assert.deepEqual(readdirSync(outDir), ["site.png"]);
+});
+
+test("the renderer version changes with the satori version, any source text or any font byte", () => {
+  const base = rendererVersion("0.63.2", ["layout", "card"], [Buffer.from("font")]);
+  assert.equal(base, rendererVersion("0.63.2", ["layout", "card"], [Buffer.from("font")]));
+  const others = [
+    rendererVersion("0.64.0", ["layout", "card"], [Buffer.from("font")]),
+    rendererVersion("0.63.2", ["layout2", "card"], [Buffer.from("font")]),
+    rendererVersion("0.63.2", ["layout", "card2"], [Buffer.from("font")]),
+    rendererVersion("0.63.2", ["layout", "card"], [Buffer.from("fonT")]),
+  ];
+  assert.equal(new Set([base, ...others]).size, 5);
+  assert.match(RENDERER_VERSION, /^satori-[\d.]+-[0-9a-f]{16}$/);
 });

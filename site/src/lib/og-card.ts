@@ -5,7 +5,7 @@ import { entityPath } from "../model/paths.js";
 import type { ProgramView } from "../model/program.js";
 import type { CardView } from "../model/view.js";
 import { date, money, plural } from "./format.js";
-import { offerAmount, offerUnit, pricingText, standingBadge, statusText } from "./labels.js";
+import { offerReading, pricingText, standingBadge, statusText } from "./labels.js";
 
 export const OG_WIDTH = 1200;
 export const OG_HEIGHT = 630;
@@ -22,15 +22,10 @@ export interface OgCard {
 const PROGRAM_KINDS: Record<string, string> = { bank: "Bank program", airline: "Airline program", hotel: "Hotel program", retail: "Retail program" };
 
 function offerLines(v: CardView): string[] {
-  const closed = statusText(v.status);
-  if (closed) return [closed];
-  if (v.offerEnded) return ["No current public offer", `Last offer ended ${date(v.offerEnded)}`];
-  const { offer } = v;
-  if (!offer) return ["No current public offer"];
-  const tiered = offer.tiers.length > 1;
-  const amount = offerAmount({ points: offer.points, upTo: offer.upTo || tiered, extras: offer.extras });
-  const text = offer.points === null ? amount : `${amount} ${offerUnit(offer)}`;
-  return [text, ...(offer.ends ? [`Ends ${date(offer.ends)}`] : [])];
+  const { value, sub } = offerReading(v);
+  const current = v.offer !== null && !statusText(v.status) && !v.offerEnded;
+  if (current) return [[value, sub].filter(Boolean).join(" "), ...(v.offer?.ends ? [`Ends ${date(v.offer.ends)}`] : [])];
+  return sub ? [value, sub] : [value];
 }
 
 export function cardOg(v: CardView): OgCard {
@@ -97,7 +92,7 @@ export function ogPath(path: string): string {
 }
 
 export function ogAlt(path: string, pageTitle: string): string {
-  return ogPath(path) === "/og/site.png" ? "open-points: an open dataset of travel cards, points programs and award charts" : pageTitle;
+  return ogPath(path) === "/og/site.png" ? "open-points: an open dataset of travel cards, points programs and award charts" : `Preview of ${pageTitle}`;
 }
 
 export function ogHash(card: OgCard, rendererVersion: string): string {

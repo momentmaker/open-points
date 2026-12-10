@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { mkdirSync, readdirSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { dirname, join } from "node:path";
@@ -37,7 +38,17 @@ const FONTS = [
   { name: "JetBrains Mono", data: fontFile("@fontsource/jetbrains-mono", "jetbrains-mono-latin-600-normal.woff"), weight: 600 as const, style: "normal" as const },
 ];
 
-export const RENDERER_VERSION = `satori-${require("satori/package.json").version}-layout-1`;
+export function rendererVersion(satoriVersion: string, sources: string[], fonts: Buffer[]): string {
+  const hash = createHash("sha256");
+  for (const part of [...sources, ...fonts]) hash.update(part).update("\0");
+  return `satori-${satoriVersion}-${hash.digest("hex").slice(0, 16)}`;
+}
+
+export const RENDERER_VERSION = rendererVersion(
+  require("satori/package.json").version,
+  [fileURLToPath(import.meta.url), join(root, "src/lib/og-card.ts")].map((file) => readFileSync(file, "utf8")),
+  FONTS.map((font) => font.data),
+);
 
 type Style = Record<string, string | number>;
 interface El {

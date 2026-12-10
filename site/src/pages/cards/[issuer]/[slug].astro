@@ -5,7 +5,7 @@ import Readout from "../../../components/Readout.astro";
 import Sparkline from "../../../components/Sparkline.astro";
 import { siteData } from "../../../lib/data";
 import { date, money, plural, points } from "../../../lib/format";
-import { channelText, fxText, offerAmount, offerUnit, seriesPoints, seriesShort, seriesWhen, standingBadge, statusText } from "../../../lib/labels";
+import { channelText, fxText, offerReading, seriesPoints, seriesShort, seriesWhen, standingBadge, statusText } from "../../../lib/labels";
 import { cardDescription, cardJsonLd, cardTitle, spendText } from "../../../lib/seo";
 import { readVerified } from "../../../lib/status";
 import { cardView, displayName, type CardOffer, type CardView } from "../../../model/card";
@@ -41,20 +41,7 @@ const tiered = offer !== null && offer.tiers.length > 1;
 const ends = offer?.ends ?? null;
 const historical = offer === null || offer.points === null;
 
-function offerValue(): string {
-  if (status) return "None";
-  if (v.offerEnded) return `Ended ${date(v.offerEnded)}`;
-  if (!offer) return "None recorded";
-  return offerAmount({ points: offer.points, upTo: offer.upTo || tiered, extras: offer.extras });
-}
-
-function offerSub(): string | undefined {
-  if (status) return "Not open to new applicants";
-  if (v.offerEnded) return "Not rechecked since";
-  if (!offer) return "No public offer recorded";
-  if (offer.points === null) return undefined;
-  return offerUnit(offer);
-}
+const reading = offerReading(v);
 
 function spendValue(o: CardOffer): string {
   if (tiered) return plural(o.tiers.length, "tier");
@@ -103,7 +90,7 @@ const fresh = v.verified ? { date: v.verified, text: "Last read from the issuer'
 
   <Fragment slot="readouts">
     <Readout label="Annual fee" value={money(v.fee.cents)} sub={feeSub} />
-    <Readout label="Welcome offer" value={offerValue()} sub={offerSub()}>
+    <Readout label="Welcome offer" value={reading.value} sub={reading.sub}>
       {(badge || ends) && (
         <p class="chips">
           {badge && <Badge tone={badge.tone}>{badge.text}</Badge>}

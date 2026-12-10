@@ -7,6 +7,7 @@ import { fixtureDataset, knownCardView, PREMIER } from "../model/fixtures.js";
 import { programView } from "../model/program.js";
 import { AIR, BANK, HOTEL_PROGRAM, programDataset } from "../model/program-fixtures.js";
 import { REPO_ROOT } from "./data.js";
+import { offerReading } from "./labels.js";
 import { cardOg, chartOg, ogAlt, ogHash, ogPath, programOg, SITE_OG, type OgCard } from "./og-card.js";
 
 const TODAY = "2026-12-09";
@@ -33,20 +34,24 @@ test("an up-to offer says so, with the page's wording, and has no badge", () => 
   assert.equal(og.badge, null);
 });
 
-test("a card with no offer says there is no current public offer", () => {
+test("a card with no offer says what its page says", () => {
   const og = cardOg(view({ offers: null }));
-  assert.deepEqual(og.lines, ["Annual fee $795", "No current public offer"]);
+  const reading = offerReading(view({ offers: null }));
+  assert.deepEqual(reading, { value: "None recorded", sub: "No public offer recorded" });
+  assert.deepEqual(og.lines, ["Annual fee $795", reading.value, reading.sub]);
   assert.equal(og.badge, null);
 });
 
 test("an ended offer is not shown as current", () => {
   const og = cardOg(view({ ends: "2026-12-01" }));
-  assert.deepEqual(og.lines, ["Annual fee $795", "No current public offer", "Last offer ended Dec 1, 2026"]);
+  const reading = offerReading(view({ ends: "2026-12-01" }));
+  assert.deepEqual(reading, { value: "Ended Dec 1, 2026", sub: "Not rechecked since" });
+  assert.deepEqual(og.lines, ["Annual fee $795", reading.value, reading.sub]);
   assert.equal(og.badge, null);
 });
 
 test("a card closed to new applicants says so instead of an offer", () => {
-  assert.deepEqual(cardOg(view({ status: "closed-to-new" })).lines, ["Annual fee $795", "Closed to new applicants"]);
+  assert.deepEqual(cardOg(view({ status: "closed-to-new" })).lines, ["Annual fee $795", "None", "Not open to new applicants"]);
 });
 
 test("a card name that repeats its issuer isn't doubled in the title", () => {
@@ -131,7 +136,7 @@ test("the hash is stable and changes with any field or the renderer version", ()
   assert.match(ogHash(base, "1"), /^[0-9a-f]{64}$/);
 });
 
-test("a page's image alt is its title, and the site image has its own", () => {
-  assert.equal(ogAlt("/cards/a/b/", "Name: $95 fee · open-points"), "Name: $95 fee · open-points");
+test("a page's image alt describes the preview of its title, and the site image has its own", () => {
+  assert.equal(ogAlt("/cards/a/b/", "Name: $95 fee · open-points"), "Preview of Name: $95 fee · open-points");
   assert.match(ogAlt("/about/", "About · open-points"), /^open-points: an open dataset/);
 });
