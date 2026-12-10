@@ -20,5 +20,5 @@ test("every example is a link to its own tool with a query", () => {
 
 test("liveTools lists only the tools marked live", () => {
   assert.deepEqual(liveTools(TOOLS).map((t) => t.id), TOOLS.filter((t) => t.live).map((t) => t.id));
-  assert.deepEqual(liveTools([{ ...TOOLS[0]!, live: true }, TOOLS[1]!]).map((t) => t.id), ["award-price"]);
+  assert.deepEqual(liveTools([{ ...TOOLS[0]!, live: true }, { ...TOOLS[1]!, live: false }]).map((t) => t.id), ["award-price"]);
 });

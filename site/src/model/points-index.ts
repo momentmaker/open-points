@@ -1,0 +1,72 @@
+import type { Dataset } from "../../../src/dataset.js";
+import type { PointsIndex, PointsProgram, PointsTransfer } from "./points-tool.js";
+import { named } from "./entity.js";
+import { programView, slugOf, statesOf, type ProgramView } from "./program.js";
+import type { TransferLine } from "./transfers.js";
+
+const cardKey = (id: string) => id.split("/").slice(2).join("/");
+
+export function transferRecord(line: TransferLine): PointsTransfer {
+  return {
+    to: slugOf(line.to.id),
+    ratio: line.ratio,
+    ratioByCard: Object.fromEntries(line.ratioByCard.map((r) => [cardKey(r.card.id), r.ratio])),
+    onlyCards: line.requiresAnyCard ? line.requiresAnyCard.map((card) => cardKey(card.id)).sort() : null,
+    cardRuleRecorded: line.cardRuleRecorded,
+    time: line.transferTime,
+    minimum: line.minimum,
+    fee: line.fee,
+  };
+}
+
+function programRecord(view: ProgramView): PointsProgram {
+  const bookable = view.bookable;
+  return {
+    name: view.name,
+    path: view.basics.path,
+    type: view.type,
+    out: view.transfersOut.map(transferRecord),
+    alliance: bookable?.alliance ? slugOf(bookable.alliance.id) : null,
+    allianceAirlines: (bookable?.allianceAirlines ?? []).map((c) => slugOf(c.id)),
+    partners: bookable === null ? [] : bookable.partners === null ? null : bookable.partners.map((c) => slugOf(c.id)),
+    excluded: (bookable?.excluded ?? []).map((c) => slugOf(c.id)),
+    operator: view.operator ? slugOf(view.operator.id) : null,
+  };
+}
+
+export function pointsIndex(dataset: Dataset, today: string): PointsIndex {
+  const programs: PointsIndex["programs"] = {};
+  for (const entity of dataset.entities.values()) {
+    if (entity.kind !== "program") continue;
+    const view = programView(dataset, entity.id, today);
+    if (view) programs[slugOf(entity.id)] = programRecord(view);
+  }
+  for (const [slug, program] of Object.entries(programs)) {
+    for (const transfer of program.out) {
+      if (!Object.hasOwn(programs, transfer.to)) throw new Error(`${slug} transfers to "${transfer.to}", which has no program record as of ${today}`);
+    }
+  }
+
+  const alliances: PointsIndex["alliances"] = {};
+  const allianceOfCarrier = new Map<string, string>();
+  for (const [id, state] of statesOf(dataset, "alliance", today)) {
+    const { name, path } = named(dataset, id, today);
+    alliances[slugOf(id)] = { name, path };
+    for (const member of Object.keys(state.members ?? {}).sort()) if (!allianceOfCarrier.has(member)) allianceOfCarrier.set(member, slugOf(id));
+  }
+
+  const carriers: PointsIndex["carriers"] = {};
+  for (const [id] of statesOf(dataset, "carrier", today)) {
+    const { name, path } = named(dataset, id, today);
+    carriers[slugOf(id)] = { name, path, alliance: allianceOfCarrier.get(slugOf(id)) ?? null };
+  }
+
+  const cards: PointsIndex["cards"] = {};
+  for (const [id, state] of statesOf(dataset, "card", today)) {
+    const program = slugOf(state.program);
+    if (!Object.hasOwn(programs, program)) continue;
+    const { name, path } = named(dataset, id, today);
+    cards[cardKey(id)] = { name, path, program, closed: state.status !== "active" };
+  }
+  return { today, programs, carriers, alliances, cards };
+}

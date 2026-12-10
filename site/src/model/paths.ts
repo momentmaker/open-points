@@ -14,6 +14,7 @@ export const INDEX_PAGES: readonly { href: string; text: string }[] = [
   { href: "/transfers/", text: "Transfers" },
   { href: "/changes/", text: "Changes" },
   { href: "/coming-up/", text: "Coming up" },
+  { href: "/tools/", text: "Tools" },
   { href: "/about/", text: "About" },
 ];
 

@@ -26,7 +26,7 @@ export const TOOLS: readonly Tool[] = [
     name: "Where can my points go",
     description: "Every program a card or bank currency can reach, with ratios and limits.",
     example: "/tools/points/?from=chase-ur",
-    live: false,
+    live: true,
   },
   {
     id: "compare",
