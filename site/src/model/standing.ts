@@ -55,7 +55,8 @@ export function standing(history: { date: string; points: number }[]): Standing 
   const values = history.map((h) => h.points);
   const tally = new Map<number, number>();
   values.forEach((p) => tally.set(p, (tally.get(p) ?? 0) + 1));
-  const usual = [...tally.entries()].sort((a, b) => b[1] - a[1] || values.lastIndexOf(b[0]) - values.lastIndexOf(a[0]))[0][0];
+  const [usual, seen] = [...tally.entries()].sort((a, b) => b[1] - a[1] || values.lastIndexOf(b[0]) - values.lastIndexOf(a[0]))[0];
+  if (seen < 2) return null;
   if (current === usual) return { kind: "usual", count, since };
   return { kind: current > usual ? "above-usual" : "below-usual", usual, count, since };
 }

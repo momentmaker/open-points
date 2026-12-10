@@ -59,3 +59,18 @@ test("offer, earn, status and name changes without a number to compare still rea
   ])]);
   assert.deepEqual(datedEvents(ds).map((e) => e.text), ["Welcome offer changed", "Earn on dining changed", "Status: active → closed to new", "Name: Old Card → Co-Brand Card"]);
 });
+
+test("an offer that changes to one with no points says so, and a removed offer is none recorded", () => {
+  const certificateOnly = { tiers: [{ rewards: [{ type: "certificate", label: "Free Night Reward" }] }] };
+  const ds = dataset([card("us/cards/test-bank/nights", cardState(), [
+    event("a", "2022-01-01", [{ op: "set", path: "/offers/public", from: { tiers: [{ rewards: [{ type: "points", points: 60000 }] }] }, to: certificateOnly }]),
+    event("b", "2023-01-01", [{ op: "set", path: "/offers", from: { public: { tiers: [{ rewards: [{ type: "points", points: 70000 }] }] } }, to: null }]),
+  ])]);
+  assert.deepEqual(datedEvents(ds).map((e) => e.text), ["Welcome offer: 60,000 points → no points", "Welcome offer: 70,000 points → none recorded"]);
+});
+
+test("an event whose window ends today has happened", () => {
+  const [fee] = datedEvents(fixtureDataset({ pendingFee: { not_before: "2026-12-01", not_after: "2026-12-09", cents: 89500 } })).filter((e) => !e.exact);
+  assert.equal(happened(fee, "2026-12-09"), true);
+  assert.equal(upcoming(fee, "2026-12-09"), false);
+});

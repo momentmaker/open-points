@@ -121,7 +121,7 @@ export function premierCard(opts: FixtureOptions = {}): Entity {
     events.push(event("2026-12-annual-fee", { not_before, not_after }, [{ op: "set", path: "/annual_fee", from: fee(79500), to: fee(cents) }]));
   }
   if (opts.existingFee) {
-    events.push(event("annual-fee-existing", opts.existingFee, [{ op: "set", path: "/annual_fee", from: fee(55000), to: fee(79500) }], { audience: "existing" }));
+    events.push(event("annual-fee-existing", opts.existingFee, [{ op: "set", path: "/annual_fee", from: fee(55000), to: fee(99900) }], { audience: "existing" }));
   }
   const initial = cardState({ name: { en: opts.name ?? "Premier" }, status: opts.status ?? "active" });
   return card(PREMIER, initial, events);

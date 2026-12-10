@@ -16,16 +16,17 @@ type Values = { before: unknown; after: unknown };
 const field = (value: unknown, key: string): unknown => (value && typeof value === "object" ? (value as Record<string, unknown>)[key] : undefined);
 const numberOrNull = (value: unknown): number | null => (typeof value === "number" ? value : null);
 
-function arrow<T>(label: string, before: T | null, after: T | null, show: (v: T) => string, unit = ""): string | null {
+function arrow<T>(label: string, before: T | null, after: T | null, show: (v: T) => string, unit = "", gone = "none recorded"): string | null {
   if (before === after) return null;
-  if (after === null) return before === null ? null : `${label}: ${show(before)}${unit} → none recorded`;
+  if (after === null) return before === null ? null : `${label}: ${show(before)}${unit} → ${gone}`;
   if (before === null) return `${label}: ${show(after)}${unit}`;
   return `${label}: ${show(before)} → ${show(after)}${unit}`;
 }
 
 function offerText(segments: string[], { before, after }: Values): string | null {
-  const pick = (v: unknown) => offerPoints(segments.length === 1 ? field(v, "public") : v);
-  return arrow("Welcome offer", pick(before), pick(after), points, " points") ?? (segments.length === 1 ? "Offers changed" : "Welcome offer changed");
+  const offerIn = (v: unknown) => (segments.length === 1 ? field(v, "public") : v);
+  const gone = offerIn(after) ? "no points" : "none recorded";
+  return arrow("Welcome offer", offerPoints(offerIn(before)), offerPoints(offerIn(after)), points, " points", gone) ?? (segments.length === 1 ? "Offers changed" : "Welcome offer changed");
 }
 
 function feeText(segments: string[], { before, after }: Values): string | null {

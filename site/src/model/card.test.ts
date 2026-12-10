@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { cardView, displayName } from "./card.js";
-import { baseEntities, dataset, entity, fixtureDataset, premierCard } from "./fixtures.js";
+import { baseEntities, card, cardState, dataset, entity, fixtureDataset, offer, pointsReward, PREMIER, premierCard } from "./fixtures.js";
 
 test("the summary states fee and offer with the date, answer first", () => {
   const view = cardView(fixtureDataset(), "us/cards/test-bank/premier", "2026-12-09", null);
@@ -30,9 +30,37 @@ test("extra rewards and an end date appear on the offer", () => {
   assert.match(view.summary, /ends Jan 13, 2027/);
 });
 
+test("an end date that has passed isn't in the summary", () => {
+  const view = cardView(fixtureDataset({ ends: "2026-12-01" }), "us/cards/test-bank/premier", "2026-12-09", null);
+  assert.doesNotMatch(view.summary, /ends/);
+  assert.match(cardView(fixtureDataset({ ends: "2026-12-09" }), "us/cards/test-bank/premier", "2026-12-09", null).summary, /which ends Dec 9, 2026/);
+});
+
+test("an offer with several spend tiers totals its points and lists the tiers", () => {
+  const tiered = offer([pointsReward(60000)], 300000, 3);
+  (tiered.tiers as object[]).push({ months: 12, rewards: [pointsReward(40000)], spend: { amount: 1000000, currency: "USD" } });
+  const ds = dataset([...baseEntities(), card(PREMIER, cardState({ offers: { public: tiered } }))]);
+  const view = cardView(ds, PREMIER, "2026-12-09", null);
+  assert.deepEqual(view.offer, {
+    points: 100000, extras: [], spendCents: null, months: null, upTo: false, ends: null,
+    tiers: [{ points: 60000, spendCents: 300000, months: 3 }, { points: 40000, spendCents: 1000000, months: 12 }],
+  });
+  assert.match(view.summary, /has a \$550 annual fee and a welcome offer of up to 100,000 points across 2 spend tiers\. /);
+});
+
 test("a closed card says so first", () => {
   const view = cardView(fixtureDataset({ status: "closed-to-new" }), "us/cards/test-bank/premier", "2026-12-09", null);
   assert.match(view.summary, /^The Test Bank Premier is closed to new applicants\./);
+});
+
+test("a card that isn't open to new applicants has no offer, no standing and no offer clause", () => {
+  for (const status of ["closed-to-new", "product-change-only", "discontinued"] as const) {
+    const view = cardView(fixtureDataset({ status }), "us/cards/test-bank/premier", "2026-12-09", null);
+    assert.equal(view.offer, null, status);
+    assert.equal(view.standing, null, status);
+    assert.doesNotMatch(view.summary, /welcome offer/, status);
+    assert.match(view.summary, /As of Dec 9, 2026, the Test Bank Premier has a \$795 annual fee\. Its points are Test Points, which transfer to 1 program\.$/, status);
+  }
 });
 
 test("a discontinued card says so first", () => {
@@ -46,6 +74,16 @@ test("an event pending today is on the timeline as uncertain, not in the current
   const pending = view.timeline.find((t) => t.kind === "fee" && !t.exact);
   assert.ok(pending);
   assert.equal(pending.end, "2026-12-31");
+  assert.equal(pending.pending, true);
+  assert.ok(view.timeline.filter((t) => t !== pending).every((t) => !t.pending));
+});
+
+test("an event whose window ends today has happened and is in the current terms", () => {
+  const view = cardView(fixtureDataset({ pendingFee: { not_before: "2026-12-01", not_after: "2026-12-09", cents: 89500 } }), "us/cards/test-bank/premier", "2026-12-09", null);
+  assert.equal(view.fee.cents, 89500);
+  const fee = view.timeline.find((t) => t.end === "2026-12-09");
+  assert.deepEqual([fee?.exact, fee?.pending], [false, false]);
+  assert.equal(view.lastChanged, "2026-12-09");
 });
 
 test("future events stay off the timeline", () => {
@@ -53,9 +91,11 @@ test("future events stay off the timeline", () => {
   assert.ok(!view.timeline.some((t) => t.start > "2026-12-09"));
 });
 
-test("existing-cardholder events are on the timeline with their audience", () => {
+test("existing-cardholder events are on the timeline with their audience, not in the terms for new applicants", () => {
   const view = cardView(fixtureDataset({ existingFee: "2025-10-26" }), "us/cards/test-bank/premier", "2026-12-09", null);
-  assert.ok(view.timeline.some((t) => t.audience === "existing" && t.kind === "fee"));
+  assert.ok(view.timeline.some((t) => t.audience === "existing" && t.kind === "fee" && t.text === "Annual fee: $550 → $999"));
+  assert.equal(view.fee.cents, 79500);
+  assert.deepEqual(view.feeSeries.map((f) => f.cents), [55000, 79500]);
 });
 
 test("the timeline is newest first, with words for each change", () => {
@@ -80,7 +120,7 @@ test("current terms, series, earn and transfers come from the data", () => {
     ["test-bank", "premier", "Premier", "Test Bank", "visa", "us/programs/test-points", "Test Points", "active", 0],
   );
   assert.deepEqual(view.fee, { cents: 79500, firstYearWaived: false });
-  assert.deepEqual(view.offer, { points: 125000, extras: [], spendCents: 600000, months: 3, upTo: false, ends: null });
+  assert.deepEqual(view.offer, { points: 125000, extras: [], spendCents: 600000, months: 3, upTo: false, ends: null, tiers: [{ points: 125000, spendCents: 600000, months: 3 }] });
   assert.deepEqual(view.standing, { kind: "highest", count: 3, since: "2019-01-01" });
   assert.deepEqual(view.feeSeries, [{ date: "2019-01-01", cents: 55000 }, { date: "2025-06-23", cents: 79500 }]);
   assert.deepEqual(view.earn.map((e) => [e.category, e.points, e.channel]), [["dining", 3, "any"], ["other", 1, "any"]]);
@@ -94,6 +134,32 @@ test("rules that govern the card come with their summaries", () => {
   });
   const view = cardView(dataset([...baseEntities(), premierCard(), rule]), "us/cards/test-bank/premier", "2026-12-09", null);
   assert.deepEqual(view.rules, [{ id: "us/rules/test-bank/five-in-24", summary: "Test Bank may deny applicants with many recent accounts." }]);
+});
+
+test("a rule without an English summary fails loudly", () => {
+  const rule = entity("us/rules/test-bank/silent", {
+    issuer: "us/issuers/test-bank", effect: "no-approval", applies_to: { issuer: true }, type: "discretionary", params: {}, summary: {}, status: "active",
+  });
+  assert.throws(() => cardView(dataset([...baseEntities(), premierCard(), rule]), PREMIER, "2026-12-09", null), /us\/rules\/test-bank\/silent.*summary/);
+});
+
+test("transfers use the card's own ratio and leave out partners that need another card", () => {
+  const transfer = (to: string, extra: Record<string, unknown>) => entity(`us/transfers/test-points/${to}`, {
+    annual_cap: null, block_bonus: null, fee: null, from: "us/programs/test-points", increment: null, minimum: 1000,
+    ratio: { from: 1, to: 1 }, ratio_by_card: null, requires_any_card: null, status: "active", to: `global/programs/${to}`,
+    transfer_time: null, ...extra,
+  });
+  const program = (slug: string, name: string) => entity(`global/programs/${slug}`, { name: { en: name } });
+  const ds = dataset([
+    ...baseEntities(), premierCard(),
+    program("test-hotel", "Test Hotel"), program("test-gated", "Test Gated"), program("test-open-to-us", "Test Open To Us"),
+    transfer("test-hotel", { ratio_by_card: { [PREMIER]: { from: 4, to: 3 }, "us/cards/test-bank/other": { from: 1, to: 1 } } }),
+    transfer("test-gated", { requires_any_card: ["us/cards/test-bank/other"] }),
+    transfer("test-open-to-us", { requires_any_card: [PREMIER] }),
+  ]);
+  const view = cardView(ds, PREMIER, "2026-12-09", null);
+  assert.deepEqual(view.transfers.map((t) => [t.programName, t.ratio]), [["Test Air", "1:1"], ["Test Hotel", "4:3"], ["Test Open To Us", "1:1"]]);
+  assert.match(view.summary, /which transfer to 3 programs\.$/);
 });
 
 test("an unknown card id fails loudly", () => {

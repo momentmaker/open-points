@@ -41,3 +41,14 @@ test("a pending event that starts earlier doesn't hide a later offer that has ta
   const timeline = fixtureDataset({ pendingFee: { not_before: "2026-09-01", not_after: "2026-12-31", cents: 89500 } }).entities.get(PREMIER)?.json as Timeline;
   assert.equal(offerHistory(timeline, "2026-12-09").at(-1)?.points, 125000);
 });
+
+test("no usual offer without a value seen at least twice, so no badge unless it's the highest", () => {
+  assert.equal(standing([{ date: "2019-01-01", points: 100000 }, { date: "2021-01-01", points: 60000 }]), null);
+  assert.equal(standing([{ date: "2019-01-01", points: 50000 }, { date: "2020-01-01", points: 100000 }, { date: "2021-01-01", points: 75000 }]), null);
+  assert.deepEqual(standing([{ date: "2019-01-01", points: 60000 }, { date: "2021-01-01", points: 100000 }]), { kind: "highest", count: 2, since: "2019-01-01" });
+});
+
+test("the current offer can be the usual one", () => {
+  const s = standing([{ date: "2019-01-01", points: 60000 }, { date: "2020-01-01", points: 75000 }, { date: "2021-01-01", points: 60000 }]);
+  assert.deepEqual(s, { kind: "usual", count: 3, since: "2019-01-01" });
+});
