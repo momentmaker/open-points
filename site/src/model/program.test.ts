@@ -4,6 +4,7 @@ import { join } from "node:path";
 import { loadDataset } from "../../../src/dataset.js";
 import { REPO_ROOT } from "../lib/data.js";
 import { ALLIANCE, BASIC, card, cardState, CLOSED, entity, event, PREMIER } from "./fixtures.js";
+import { carriersIndex } from "./carrier.js";
 import { programBasics, outsidePartners, programsIndex, programView as maybeProgramView, type ProgramView } from "./program.js";
 import { AIR, airline, BANK, chart, transfer, ENDED_TRANSFER, HOTEL_PROGRAM, program, programDataset, SILENT_AIR, SOLO_AIR } from "./program-fixtures.js";
 
@@ -177,6 +178,41 @@ test("an alliance member that leaves on a future date is marked, on the alliance
   assert.match(silent.summary, /^Silent Air is Test Airways B's program in Test Alliance until Dec 16, 2026\. /);
   assert.equal(programView(ds, SILENT_AIR, "2026-12-16").alliance, null);
   assert.deepEqual(programView(ds, AIR, "2026-12-16").bookable?.allianceAirlines, []);
+});
+
+test("a program whose own airline leaves its alliance marks every alliance airline until that date", () => {
+  const leaves = event("2026-12-tb-leaves", "2026-12-16", [{ op: "set", path: "/members", from: { ta: true, tb: true }, to: { ta: true } }], { audience: "all" });
+  const ds = programDataset([entity(ALLIANCE, { members: { ta: true, tb: true }, members_complete: true, name: { en: "Test Alliance" } }, [leaves])]);
+  assert.deepEqual(programView(ds, SILENT_AIR, TODAY).bookable?.allianceAirlines, [{ ...carrierNamed("ta", "Test Airways A"), ends: { start: "2026-12-16", end: "2026-12-16" } }]);
+  assert.deepEqual(programView(ds, SILENT_AIR, "2026-12-16").bookable?.allianceAirlines, []);
+});
+
+test("a program page and an airline page give the same end date for every airline the program books", () => {
+  const leaves = event("2026-12-tb-leaves", "2026-12-16", [{ op: "set", path: "/members", from: { ta: true, tb: true }, to: { ta: true } }], { audience: "all" });
+  const include = { tc: { note: null } };
+  const stops = event("2027-04-tc-ends", "2027-04-07", [{ op: "set", path: "/bookable/include", from: include, to: {} }], { audience: "all" });
+  const ds = programDataset([
+    entity(ALLIANCE, { members: { ta: true, tb: true }, members_complete: true, name: { en: "Test Alliance" } }, [leaves]),
+    airline(AIR, "global/carriers/ta", include, {}, [stops]),
+  ]);
+  let compared = 0;
+  for (const c of carriersIndex(ds, TODAY)) {
+    for (const by of c.bookableBy) {
+      const book = programView(ds, by.id, TODAY).bookable;
+      const listed = [...(book?.allianceAirlines ?? []), ...(book?.partners ?? [])].find((a) => a.id === c.id);
+      if (!listed) continue;
+      assert.deepEqual(listed.ends, by.until, `${by.id} books ${c.id}`);
+      compared += 1;
+    }
+  }
+  assert.equal(compared, 3);
+});
+
+test("Asiana Club marks every Star Alliance airline until Asiana leaves, as their airline pages do", () => {
+  const { dataset } = loadDataset(join(REPO_ROOT, "data"));
+  const v = programView(dataset, "global/programs/asiana-club", "2026-12-10");
+  assert.ok((v.bookable?.allianceAirlines.length ?? 0) > 0);
+  for (const a of v.bookable?.allianceAirlines ?? []) assert.deepEqual(a.ends, { start: "2026-12-16", end: "2026-12-16" }, a.id);
 });
 
 test("a program that stops booking partners at all counts as its partners ending", () => {

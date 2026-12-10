@@ -81,8 +81,24 @@ export function memberEnds(entity: Entity, slug: string, today: string): Window 
   return endsWhen(entity, today, (after) => !Object.hasOwn(after.members ?? {}, slug));
 }
 
-function partnerEnds(entity: Entity, slug: string, today: string): Window | null {
-  return endsWhen(entity, today, (after) => after.bookable === "none" || (after.bookable.include !== null && !Object.hasOwn(after.bookable.include, slug)));
+export function allianceIds(dataset: Dataset): string[] {
+  return [...dataset.entities.values()].filter((e) => e.kind === "alliance").map((e) => e.id);
+}
+
+export const byEnd = (a: Window, b: Window) => (a.end < b.end ? -1 : a.end > b.end ? 1 : 0);
+
+function partnerListed(dataset: Dataset, programId: string, carrierId: string, at: string): boolean | null {
+  const state = stateOf(entityOf(dataset, programId, carrierId), { asOf: at }) as ProgramState | null;
+  if (!state || state.bookable === "none") return false;
+  return state.bookable.include === null ? null : Object.hasOwn(state.bookable.include, slugOf(carrierId));
+}
+
+export function bookableUntil(dataset: Dataset, programId: string, carrierId: string, today: string): Window | null {
+  const entities = [programId, ...allianceIds(dataset)].map((id) => entityOf(dataset, id, carrierId));
+  const windows = entities.flatMap((e) => upcomingWindows(e, today)).sort(byEnd);
+  const viaPartnerList = partnerListed(dataset, programId, carrierId, today) === true;
+  const becomesUnknown = (at: string) => viaPartnerList && partnerListed(dataset, programId, carrierId, at) === null;
+  return windows.find((w) => !canBook(dataset, programId, carrierId, { asOf: w.end }) && !becomesUnknown(w.end)) ?? null;
 }
 
 export function allianceOf(dataset: Dataset, operator: string, today: string): Leaving | null {
@@ -97,17 +113,15 @@ function bookableOf(dataset: Dataset, id: string, state: ProgramState, alliance:
   if (state.type !== "airline" || state.bookable === "none") return null;
   const { include, exclude } = state.bookable;
   const listed = new Set([state.operator, ...Object.keys(include ?? {}).map(carrierId)]);
-  const program = entityOf(dataset, id, id);
-  const allianceEntity = alliance ? entityOf(dataset, alliance.id, alliance.id) : null;
   const allianceAirlines = statesOf(dataset, "carrier", today)
     .map(([carrier]) => carrier)
     .filter((carrier) => !listed.has(carrier) && canBook(dataset, id, carrier, { asOf: today }))
-    .map((carrier) => ({ ...named(dataset, carrier, today), ends: allianceEntity ? memberEnds(allianceEntity, slugOf(carrier), today) : null }))
+    .map((carrier) => ({ ...named(dataset, carrier, today), ends: bookableUntil(dataset, id, carrier, today) }))
     .sort(byName);
   return {
     alliance: state.bookable.default === "alliance" && alliance ? { id: alliance.id, name: alliance.name, path: alliance.path } : null,
     allianceAirlines,
-    partners: include === null ? null : Object.entries(include).map(([slug, { note }]) => ({ ...named(dataset, carrierId(slug), today), note, ends: partnerEnds(program, slug, today) })).sort(byName),
+    partners: include === null ? null : Object.entries(include).map(([slug, { note }]) => ({ ...named(dataset, carrierId(slug), today), note, ends: bookableUntil(dataset, id, carrierId(slug), today) })).sort(byName),
     excluded: Object.keys(exclude ?? {}).map((slug) => named(dataset, carrierId(slug), today)).sort(byName),
   };
 }

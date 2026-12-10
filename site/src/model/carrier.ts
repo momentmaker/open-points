@@ -4,7 +4,7 @@ import { plural } from "../lib/format.js";
 import { carrierProgram, isMember, joinsWhen, lastMove, memberChanges, membershipMoves, type CarrierProgram } from "./alliance.js";
 import { entityBasics, entityOf, named, type EntityBasics, type Named, type RelatedEvents } from "./entity.js";
 import { firstRecording } from "./events.js";
-import { allianceOf, byName, slugOf, statesOf, upcomingWindows, windowText, type Pricing, type Window } from "./program.js";
+import { allianceIds, allianceOf, bookableUntil, byEnd, byName, slugOf, statesOf, windowText, type Pricing, type Window } from "./program.js";
 
 export interface ChartPricing {
   chart: Named;
@@ -32,12 +32,6 @@ type CarrierState = { iata: string; program: string | null };
 type CarrierSet = "own" | "partners" | "all" | { carriers: string[] };
 type ChartState = { program: string; pricing: Pricing; dynamic_carriers: string[]; tables: { carriers: CarrierSet }[] | null };
 
-const byEnd = (a: Window, b: Window) => (a.end < b.end ? -1 : a.end > b.end ? 1 : 0);
-
-function allianceIds(dataset: Dataset): string[] {
-  return [...dataset.entities.values()].filter((e) => e.kind === "alliance").map((e) => e.id);
-}
-
 export function carrierRelated(dataset: Dataset, id: string, today: string): RelatedEvents {
   const slug = slugOf(id);
   const allianceName = (allianceId: string) => named(dataset, allianceId, today).name;
@@ -55,12 +49,6 @@ export function carrierRelated(dataset: Dataset, id: string, today: string): Rel
 
 export function carrierBasics(dataset: Dataset, id: string, today: string): EntityBasics | null {
   return entityBasics(dataset, id, today, { related: carrierRelated(dataset, id, today) });
-}
-
-function bookableUntil(dataset: Dataset, programId: string, carrierId: string, today: string): Window | null {
-  const entities = [programId, ...allianceIds(dataset)].map((id) => entityOf(dataset, id, carrierId));
-  const windows = entities.flatMap((e) => upcomingWindows(e, today)).sort(byEnd);
-  return windows.find((w) => !canBook(dataset, programId, carrierId, { asOf: w.end })) ?? null;
 }
 
 function bookableBy(dataset: Dataset, carrierId: string, today: string): CarrierView["bookableBy"] {

@@ -6,7 +6,7 @@ import { canBook } from "../../../src/routes.js";
 import { REPO_ROOT } from "../lib/data.js";
 import { carrierView as maybeCarrierView, carriersIndex, type CarrierView } from "./carrier.js";
 import { ALLIANCE, entity, event } from "./fixtures.js";
-import { AIR, carrier, chart, programDataset, SILENT_AIR, SOLO_AIR } from "./program-fixtures.js";
+import { AIR, airline, carrier, chart, programDataset, SILENT_AIR, SOLO_AIR } from "./program-fixtures.js";
 
 const TODAY = "2026-12-09";
 const TB = "global/carriers/tb";
@@ -45,6 +45,13 @@ test("an airline leaving its alliance on a future date is a member until then, a
   assert.equal(v.left, null);
   assert.deepEqual(v.bookableBy.map((p) => [p.name, p.until]), [["Silent Air", null], ["Test Air", day("2026-12-16")]]);
   assert.match(v.summary, /^Test Airways B \(TB\) is in Test Alliance until Dec 16, 2026\. /);
+});
+
+test("a program's partner list becoming not recorded isn't an end date on the airline's page", () => {
+  const include = { tc: { note: null } };
+  const unknown = event("2027-04-include-unknown", "2027-04-07", [{ op: "set", path: "/bookable/include", from: include, to: null }], { audience: "all" });
+  const v = carrierView(programDataset([airline(AIR, TA, include, {}, [unknown])]), "global/carriers/tc", TODAY);
+  assert.deepEqual(v.bookableBy.map((p) => [p.name, p.until]), [["Test Air", null]]);
 });
 
 test("on and after the day it leaves, the airline is no longer a member, and the alliance route is gone", () => {

@@ -99,7 +99,7 @@ const endedWhen = (line: TransferLine) => {
             <dt class="label"><a href={v.bookable.alliance.path}>{v.bookable.alliance.name}</a> airlines</dt>
             <dd>
               {v.bookable.allianceAirlines.length === 0 ? "None recorded" : (
-                <ul class="inline">{v.bookable.allianceAirlines.map((a) => <li><a href={a.path}>{a.name}</a>{a.ends && <> <Badge tone="signal">Leaves {windowText(a.ends)}</Badge></>}</li>)}</ul>
+                <ul class="inline">{v.bookable.allianceAirlines.map((a) => <li><a href={a.path}>{a.name}</a>{a.ends && <> <Badge tone="signal">Until {windowText(a.ends)}</Badge></>}</li>)}</ul>
               )}
             </dd>
           </div>
@@ -111,7 +111,7 @@ const endedWhen = (line: TransferLine) => {
               <span class="missing">{outside.missing === "not recorded" ? "Not recorded" : "None recorded"}</span>
             ) : (
               <ul class="partners">
-                {(v.bookable.partners ?? []).map((p) => <li><a href={p.path}>{p.name}</a>{p.ends && <> <Badge tone="signal">Ends {windowText(p.ends)}</Badge></>}{p.note && <span class="note">{p.note}</span>}</li>)}
+                {(v.bookable.partners ?? []).map((p) => <li><a href={p.path}>{p.name}</a>{p.ends && <> <Badge tone="signal">Until {windowText(p.ends)}</Badge></>}{p.note && <span class="note">{p.note}</span>}</li>)}
               </ul>
             )}
           </dd>
