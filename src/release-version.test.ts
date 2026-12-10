@@ -41,7 +41,8 @@ test("nextVersion rejects anything but X.Y.Z", () => {
 test("weekly skips when no data changed", () => {
   const d = decideRelease(input({ dataChanged: false, report: report("none") }));
   assert.equal(d.action, "skip");
-  assert.match((d as { reason: string }).reason, /v0\.1\.0/);
+  if (d.action !== "skip") return;
+  assert.match(d.reason, /v0\.1\.0/);
 });
 
 test("weekly with a data-only change releases the next patch", () => {
@@ -51,21 +52,42 @@ test("weekly with a data-only change releases the next patch", () => {
 test("weekly refuses and opens an issue when the schema changed", () => {
   const d = decideRelease(input({ schemaChanged: true }));
   assert.equal(d.action, "refuse");
-  assert.equal((d as { openIssue: boolean }).openIssue, true);
-  assert.match((d as { reason: string }).reason, /minor/);
+  if (d.action !== "refuse") return;
+  assert.equal(d.openIssue, true);
+  assert.equal(
+    d.reason,
+    "The schema changed (check-breaking found no breaking change), so this needs a manual release: patch if only descriptions or formatting changed, minor for a new field.",
+  );
+});
+
+test("weekly refuses on a schema change even when no data changed", () => {
+  const d = decideRelease(input({ schemaChanged: true, dataChanged: false, report: report("none") }));
+  assert.equal(d.action, "refuse");
+  if (d.action !== "refuse") return;
+  assert.equal(d.openIssue, true);
+});
+
+test("weekly names the bump and the schema change when both apply", () => {
+  const d = decideRelease(input({ schemaChanged: true, report: report("major"), latestTag: "v1.0.0", packageVersion: "1.0.0" }));
+  assert.equal(d.action, "refuse");
+  if (d.action !== "refuse") return;
+  assert.match(d.reason, /needs a major release/i);
+  assert.match(d.reason, /schema changed too/);
 });
 
 test("weekly refuses with a minor reason when the report needs minor", () => {
   const d = decideRelease(input({ report: report("minor") }));
   assert.equal(d.action, "refuse");
-  assert.equal((d as { openIssue: boolean }).openIssue, true);
-  assert.match((d as { reason: string }).reason, /needs a minor release/i);
+  if (d.action !== "refuse") return;
+  assert.equal(d.openIssue, true);
+  assert.match(d.reason, /needs a minor release/i);
 });
 
 test("weekly refusal names a major release when the report needs major", () => {
   const d = decideRelease(input({ latestTag: "v1.0.0", packageVersion: "1.0.0", report: report("major") }));
   assert.equal(d.action, "refuse");
-  assert.match((d as { reason: string }).reason, /needs a major release/i);
+  if (d.action !== "refuse") return;
+  assert.match(d.reason, /needs a major release/i);
 });
 
 test("weekly with no tag refuses and asks for a hand-cut first release", () => {
@@ -75,7 +97,9 @@ test("weekly with no tag refuses and asks for a hand-cut first release", () => {
 
 test("weekly with no tag uses the real package version in the reason", () => {
   const d = decideRelease(input({ latestTag: null, packageVersion: "0.4.2" }));
-  assert.match((d as { reason: string }).reason, /cut v0\.4\.2 by hand first/);
+  assert.equal(d.action, "refuse");
+  if (d.action !== "refuse") return;
+  assert.match(d.reason, /cut v0\.4\.2 by hand first/);
 });
 
 test("manual with no tag releases the package version as is", () => {
@@ -98,8 +122,22 @@ test("manual releases the requested bump", () => {
 test("manual refuses without an issue when the report needs more than the bump", () => {
   const d = decideRelease(input({ trigger: { kind: "manual", bump: "patch" }, report: report("minor") }));
   assert.equal(d.action, "refuse");
-  assert.equal((d as { openIssue: boolean }).openIssue, false);
-  assert.match((d as { reason: string }).reason, /needs a minor release/i);
+  if (d.action !== "refuse") return;
+  assert.equal(d.openIssue, false);
+  assert.match(d.reason, /needs a minor release/i);
+});
+
+test("manual refuses a patch bump for a 0.x breaking change", () => {
+  const d = decideRelease(input({ latestTag: "v0.3.0", trigger: { kind: "manual", bump: "patch" }, report: report("minor") }));
+  assert.equal(d.action, "refuse");
+  if (d.action !== "refuse") return;
+  assert.equal(d.openIssue, false);
+  assert.match(d.reason, /needs a minor release/i);
+});
+
+test("retry works with no tag recorded", () => {
+  const d = decideRelease(input({ latestTag: null, trigger: { kind: "retry", tag: "v0.1.0" } }));
+  assert.deepEqual(d, { action: "retry", tag: "v0.1.0" });
 });
 
 test("manual accepts a bump above the minimum", () => {

@@ -45,19 +45,22 @@ function released(version: string): ReleaseDecision {
 }
 
 function weekly(input: ReleaseInput, latest: string): ReleaseDecision {
+  const breaking = RANK[input.report.minimum] > RANK.patch;
+  if (input.schemaChanged || breaking) {
+    return { action: "refuse", reason: weeklyRefusal(input, latest, breaking), openIssue: true };
+  }
   if (!input.dataChanged) {
     return { action: "skip", reason: `No data changed since v${latest}, so there is nothing to release.` };
   }
-  const needed = RANK[input.report.minimum] > RANK.patch ? input.report.minimum : "minor";
-  if (input.schemaChanged || RANK[input.report.minimum] > RANK.patch) {
-    const why = input.schemaChanged ? "the schema changed" : "a breaking change was found";
-    return {
-      action: "refuse",
-      reason: `Needs a ${needed} release: ${why} since v${latest}. A weekly run only releases data-only patches.`,
-      openIssue: true,
-    };
-  }
   return released(nextVersion(latest, "patch"));
+}
+
+function weeklyRefusal(input: ReleaseInput, latest: string, breaking: boolean): string {
+  if (!breaking) {
+    return "The schema changed (check-breaking found no breaking change), so this needs a manual release: patch if only descriptions or formatting changed, minor for a new field.";
+  }
+  const schemaNote = input.schemaChanged ? " The schema changed too." : "";
+  return `Needs a ${input.report.minimum} release: check-breaking found a breaking change since v${latest}.${schemaNote} A weekly run only releases data-only patches.`;
 }
 
 function manual(input: ReleaseInput, latest: string, bump: "patch" | "minor" | "major"): ReleaseDecision {
