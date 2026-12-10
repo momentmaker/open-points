@@ -333,3 +333,50 @@ test("a month's description adds its first change only in whole phrases, never s
   assert.equal(monthDescription(answer, `A very long card name that cannot fit in whole at all, not even its first phrase, ${"x".repeat(80)}: 1x → 2x`), answer);
   assert.equal(monthDescription(answer, null), answer);
 });
+
+test("a long description is cut at the last sentence end that fits", () => {
+  const first = "The Test Card has a $95 annual fee and a 60,000-point welcome offer after $4,000 in 3 months.";
+  const text = `${first} Its points are Test Rewards, which transfer to 12 airline programs and 4 hotel programs, only some of them open.`;
+  assert.equal(entityDescription(text), first);
+});
+
+test("a description with no sentence end that fits never ends right after a number", () => {
+  const lead = "A card with a 60,000-point welcome offer, plus benefits that continue far beyond every ordinary need, quite honest, yes really truly, yes";
+  const text = `${lead} after $4,000 in 3 months and then more words follow here`;
+  assert.ok(text.slice(0, 160).endsWith(" in 3 mont"));
+  const d = entityDescription(text);
+  assert.ok(d.length <= 160);
+  assert.equal(d, `${lead}…`);
+});
+
+test("a description never ends on a dangling and, or, after, with, for, of or to", () => {
+  for (const word of ["and", "or", "after", "with", "for", "of", "to"]) {
+    const filler = "Words go here to fill the line, ".repeat(4).trimEnd();
+    const text = `${filler} ${"x".repeat(160 - filler.length - word.length - 2)} ${word} the rest of the sentence continues on`;
+    const d = entityDescription(text);
+    assert.ok(d.endsWith("…"));
+    assert.doesNotMatch(d, new RegExp(`\\b${word}…$`));
+  }
+});
+
+test("a description that is cut after a currency amount drops the amount and the word before it", () => {
+  const text = `${"The Test Card has a long summary that runs on and on, ".repeat(2)}with a welcome offer after $4,000 in 3 months. Its points are Test Rewards.`;
+  const d = entityDescription(text);
+  assert.doesNotMatch(d, /[\d$]…$/);
+  assert.doesNotMatch(d, /\b(after|in)…$/);
+});
+
+test("a description that would end on 'of up' or 'above the usual' drops those words", () => {
+  const lead = "The Test Card has a $95 annual fee (waived the first year) and a welcome offer, which is a very long offer indeed";
+  const text = `${lead} of up to 80,000 points after $4,000 in 3 months, above the usual 75K and more words`;
+  const d = entityDescription(text);
+  assert.doesNotMatch(d, /\b(up|of|above|the|usual)…$/);
+  assert.doesNotMatch(d, /[\d$]…$/);
+});
+
+test("an abbreviation like U.S. is not taken for the end of a sentence", () => {
+  const text = `As of Dec 10, 2026, the U.S. Test Card has a $95 annual fee and a long run of other terms, benefits, perks and conditions that keep going well past the limit of what anyone would ever read in one go.`;
+  const d = entityDescription(text);
+  assert.ok(d.length > "As of Dec 10, 2026, the U.S.".length);
+  assert.ok(d.endsWith("…"));
+});

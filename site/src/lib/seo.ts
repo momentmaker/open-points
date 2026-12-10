@@ -37,12 +37,28 @@ function offerTitle(v: CardView): string | null {
   return `${upTo}${points(v.offer.points)}-point offer`;
 }
 
+const DANGLING = new Set(["and", "or", "after", "with", "for", "of", "to", "in", "by", "a", "an", "the", "as", "at", "on", "from", "than", "plus", "its", "up", "we've", "above", "below", "usual"]);
+
+function dropTrailingFragment(words: string[]): string[] {
+  const kept = [...words];
+  while (kept.length > 1) {
+    const last = kept[kept.length - 1].replace(/[,;:.]+$/, "");
+    if (!/\d$|%$/.test(last) && !DANGLING.has(last.toLowerCase())) break;
+    kept.pop();
+  }
+  return kept;
+}
+
 function clipped(text: string): string {
   if (text.length <= TEXT_MAX) return text;
-  const room = text.slice(0, TEXT_MAX);
-  const space = room.lastIndexOf(" ");
-  const cut = space > 0 ? room.slice(0, space).replace(/[,;:.]+$/, "") : room.slice(0, TEXT_MAX - 1);
-  return `${cut}…`;
+  const room = text.slice(0, TEXT_MAX + 1);
+  const sentenceEnd = Math.max(...[...room.matchAll(/(?<!\b[A-Z])[.!?](?=\s)/g)].map((m) => m.index), -1);
+  if (sentenceEnd > 0) return room.slice(0, sentenceEnd + 1);
+  const fitting = text.slice(0, TEXT_MAX);
+  const space = fitting.lastIndexOf(" ");
+  if (space <= 0) return `${fitting.slice(0, TEXT_MAX - 1)}…`;
+  const words = dropTrailingFragment(fitting.slice(0, space).split(" "));
+  return `${words.join(" ").replace(/[,;:.]+$/, "")}…`;
 }
 
 function nonEmpty(text: string, what: string): string {
