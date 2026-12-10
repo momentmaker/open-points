@@ -1,0 +1,92 @@
+---
+import Base from "../layouts/Base.astro";
+import { siteData } from "../lib/data";
+import { date } from "../lib/format";
+import { freshTone } from "../lib/labels";
+import { breadcrumbJsonLd } from "../lib/seo";
+import type { TimelineEntry } from "../model/entity";
+import EntityHeader from "./EntityHeader.astro";
+import Timeline from "./Timeline.astro";
+
+interface Props {
+  title: string;
+  description: string;
+  path: string;
+  name: string;
+  rawUrl: string;
+  timeline: TimelineEntry[];
+  crumbs: { name: string; href: string }[];
+  kicker?: string;
+  answer: string;
+  jsonLd?: object[];
+  readoutsLabel?: string;
+  noChanges: string;
+  fresh?: { date: string; text: string } | null;
+}
+
+const { title, description, path, name, rawUrl, timeline, crumbs, kicker, answer, jsonLd = [], readoutsLabel = "At a glance", noChanges, fresh = null } = Astro.props;
+const { today } = siteData();
+const absolute = (href: string) => new URL(href, Astro.site).href;
+const breadcrumbs = breadcrumbJsonLd([...crumbs.map((crumb) => ({ name: crumb.name, url: absolute(crumb.href) })), { name, url: absolute(path) }]);
+---
+
+<Base title={title} description={description} path={path} jsonLd={[...jsonLd, breadcrumbs]}>
+  <EntityHeader crumbs={crumbs} name={name} kicker={kicker}>
+    <slot name="badges" />
+  </EntityHeader>
+
+  <p class="answer">{answer}</p>
+
+  {Astro.slots.has("readouts") && (
+    <section class="readouts" aria-label={readoutsLabel}>
+      <slot name="readouts" />
+    </section>
+  )}
+
+  <slot />
+
+  <section aria-labelledby="changes">
+    <h2 id="changes">What changed, and when?</h2>
+    {timeline.length === 0 ? <p>{noChanges}</p> : <Timeline entries={timeline} />}
+  </section>
+
+  <footer class="meta">
+    {fresh && (
+      <p class="fresh"><span class:list={["dot", `dot--${freshTone(fresh.date, today)}`]} aria-hidden="true"></span><span>{fresh.text} <time datetime={fresh.date}>{date(fresh.date)}</time></span></p>
+    )}
+    <p>Data: <a href={rawUrl}>raw JSON</a></p>
+  </footer>
+</Base>
+
+<style>
+  .answer {
+    font-size: 1.0625rem;
+    line-height: 1.55;
+    margin-bottom: var(--s5);
+  }
+  .readouts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+    gap: var(--s3);
+    margin-bottom: var(--s6);
+  }
+  section { margin-bottom: var(--s6); }
+  .meta {
+    padding-top: var(--s4);
+    border-top: 1px solid var(--line);
+    color: var(--ink-2);
+    font-size: 0.875rem;
+  }
+  .fresh {
+    display: flex;
+    align-items: center;
+    gap: var(--s2);
+  }
+  .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+  }
+  .dot--good { background: var(--good); }
+  .dot--warn { background: var(--warn); }
+</style>

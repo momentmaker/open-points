@@ -1,7 +1,9 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { baseEntities, card, cardState, dataset, fixtureDataset, knownCardView, offer, pointsReward, PREMIER, upTo } from "../model/fixtures.js";
-import { breadcrumbJsonLd, cardDescription, cardJsonLd, cardTitle, datasetJsonLd } from "./seo.js";
+import { entityBasics } from "../model/entity.js";
+import { ALLIANCE, boardDataset } from "../model/fixtures.js";
+import { breadcrumbJsonLd, cardDescription, cardJsonLd, cardTitle, datasetJsonLd, entityDescription, entityTitle, webPageJsonLd } from "./seo.js";
 
 const URL = "https://op.iexj.com/cards/test-bank/premier/";
 const cardView = knownCardView;
@@ -132,4 +134,58 @@ test("the Dataset JSON-LD declares license, creator and where to get it", () => 
   ]);
   assert.equal(ld.dateModified, "2026-12-09");
   assert.match(ld.description, /97 travel credit cards/);
+});
+
+test("an entity's title is its name, then the facts that set it apart", () => {
+  assert.equal(entityTitle("Aeroplan", ["Air Canada", "Star Alliance"]), "Aeroplan: Air Canada, Star Alliance");
+  assert.equal(entityTitle("Star Alliance", []), "Star Alliance");
+});
+
+test("a title drops its last facts rather than run past 160 characters", () => {
+  const facts = ["a".repeat(60), "b".repeat(60), "c".repeat(60)];
+  const title = entityTitle("Program", facts);
+  assert.equal(title, `Program: ${"a".repeat(60)}, ${"b".repeat(60)}`);
+  assert.ok(title.length <= 160);
+  assert.ok(entityTitle("word ".repeat(50).trim(), facts).length <= 160);
+});
+
+test("an entity's description is its summary, cut to 160 characters on a word boundary", () => {
+  assert.equal(entityDescription("Short."), "Short.");
+  const long = `${"Aeroplan points arrive from five bank programs, ".repeat(5)}end.`;
+  const d = entityDescription(long);
+  assert.ok(d.length <= 160);
+  assert.ok(d.endsWith("…"));
+  assert.ok(long.startsWith(d.slice(0, -1)));
+  assert.match(long.slice(d.length - 1), /^[ ,.]/);
+  assert.equal(entityDescription("x".repeat(200)).length, 160);
+});
+
+test("a title or description is never empty", () => {
+  assert.throws(() => entityTitle(" ", ["fact"]), /empty/);
+  assert.throws(() => entityDescription(""), /empty/);
+});
+
+test("a WebPage JSON-LD without a main entity stands alone, modified when the entity last changed", () => {
+  const b = entityBasics(boardDataset(), ALLIANCE, "2026-12-09");
+  assert.ok(b);
+  const url = "https://op.iexj.com/alliances/test-alliance/";
+  assert.deepEqual(webPageJsonLd(b.name, url, "Members of Test Alliance.", b.lastChanged), {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": url,
+    url,
+    name: "Test Alliance",
+    description: "Members of Test Alliance.",
+    dateModified: "2026-12-03",
+  });
+});
+
+test("a WebPage JSON-LD with a main entity is a graph pointing at it", () => {
+  const airline = { "@type": "Airline", "@id": `${URL}#airline`, name: "Test Air", iataCode: "TA" };
+  const ld = webPageJsonLd("Test Air", URL, "About Test Air.", "2026-12-01", airline) as Record<string, any>;
+  assert.equal(ld["@context"], "https://schema.org");
+  assert.deepEqual(ld["@graph"], [
+    { "@type": "WebPage", "@id": URL, url: URL, name: "Test Air", description: "About Test Air.", dateModified: "2026-12-01", mainEntity: { "@id": `${URL}#airline` } },
+    airline,
+  ]);
 });

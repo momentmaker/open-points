@@ -4,7 +4,7 @@ import type { CardOffer, CardView } from "../model/view.js";
 import { money, points } from "./format.js";
 import { VARIES } from "./labels.js";
 
-const DESCRIPTION_MAX = 160;
+const TEXT_MAX = 160;
 
 const CLOSED_TITLE: Partial<Record<CardView["status"], string>> = {
   "closed-to-new": "closed to new applicants",
@@ -30,15 +30,38 @@ function offerTitle(v: CardView): string | null {
   return `${upTo}${points(v.offer.points)}-point offer`;
 }
 
+function clipped(text: string): string {
+  if (text.length <= TEXT_MAX) return text;
+  const room = text.slice(0, TEXT_MAX);
+  const space = room.lastIndexOf(" ");
+  const cut = space > 0 ? room.slice(0, space).replace(/[,;:.]+$/, "") : room.slice(0, TEXT_MAX - 1);
+  return `${cut}…`;
+}
+
+function nonEmpty(text: string, what: string): string {
+  if (text.trim() === "") throw new Error(`${what} is empty`);
+  return text;
+}
+
+export function entityTitle(name: string, facts: string[]): string {
+  nonEmpty(name, "An entity title's name");
+  for (let n = facts.length; n > 0; n--) {
+    const title = `${name}: ${facts.slice(0, n).join(", ")}`;
+    if (title.length <= TEXT_MAX) return title;
+  }
+  return clipped(name);
+}
+
+export function entityDescription(summary: string): string {
+  return clipped(nonEmpty(summary, "An entity description's summary"));
+}
+
 export function cardTitle(v: CardView): string {
-  return `${displayName(v.issuerName, v.name)}: ${[feeTitle(v.fee.cents), offerTitle(v)].filter(Boolean).join(", ")}`;
+  return entityTitle(displayName(v.issuerName, v.name), [feeTitle(v.fee.cents), offerTitle(v)].filter((fact): fact is string => fact !== null));
 }
 
 export function cardDescription(v: CardView): string {
-  if (v.summary.length <= DESCRIPTION_MAX) return v.summary;
-  const room = v.summary.slice(0, DESCRIPTION_MAX);
-  const cut = room.slice(0, room.lastIndexOf(" ")).replace(/[,;:.]+$/, "");
-  return `${cut}…`;
+  return entityDescription(v.summary);
 }
 
 export function spendText(spendCents: number | null, months: number | null): string | null {
@@ -60,8 +83,8 @@ function offerDescription(offer: CardOffer): string {
   return spend ? `${what} after ${spend}` : what;
 }
 
-function withoutUndefined(o: Record<string, unknown>): Record<string, unknown> {
-  return Object.fromEntries(Object.entries(o).filter(([, value]) => value !== undefined));
+function withoutUndefined<T extends object>(o: T): T {
+  return Object.fromEntries(Object.entries(o).filter(([, value]) => value !== undefined)) as T;
 }
 
 function feeSpecification(fee: CardView["fee"]): string | undefined {
@@ -69,28 +92,24 @@ function feeSpecification(fee: CardView["fee"]): string | undefined {
   return `Annual fee ${money(fee.cents)}${fee.firstYearWaived ? ", first year waived" : ""}`;
 }
 
+export function webPageJsonLd(name: string, url: string, description: string, dateModified: string, mainEntity?: { "@id": string }): object {
+  const page = { "@type": "WebPage", "@id": url, url, name, description, dateModified };
+  if (!mainEntity) return { "@context": "https://schema.org", ...page };
+  return { "@context": "https://schema.org", "@graph": [{ ...page, mainEntity: { "@id": mainEntity["@id"] } }, mainEntity] };
+}
+
 export function cardJsonLd(v: CardView, url: string): object {
-  const cardId = `${url}#card`;
   const description = v.offer ? offerDescription(v.offer) : "";
   const card = withoutUndefined({
     "@type": "CreditCard",
-    "@id": cardId,
+    "@id": `${url}#card`,
     name: displayName(v.issuerName, v.name),
     url,
     provider: { "@type": "BankOrCreditUnion", name: v.issuerName },
     feesAndCommissionsSpecification: feeSpecification(v.fee),
     offers: description ? { "@type": "Offer", description } : undefined,
   });
-  const page = {
-    "@type": "WebPage",
-    "@id": url,
-    url,
-    name: cardTitle(v),
-    description: cardDescription(v),
-    dateModified: v.lastChanged,
-    mainEntity: { "@id": cardId },
-  };
-  return { "@context": "https://schema.org", "@graph": [page, card] };
+  return webPageJsonLd(cardTitle(v), url, cardDescription(v), v.lastChanged, card);
 }
 
 export function breadcrumbJsonLd(items: { name: string; url: string }[]): object {
