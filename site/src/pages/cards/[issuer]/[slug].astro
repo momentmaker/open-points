@@ -5,8 +5,8 @@ import Sparkline from "../../../components/Sparkline.astro";
 import Timeline from "../../../components/Timeline.astro";
 import Base from "../../../layouts/Base.astro";
 import { siteData } from "../../../lib/data";
-import { date, money, points, pointsShort } from "../../../lib/format";
-import { channelText, freshTone, fxText, offerAmount, seriesWhen, standingBadge, statusText } from "../../../lib/labels";
+import { date, money, points } from "../../../lib/format";
+import { channelText, freshTone, fxText, offerAmount, offerUnit, seriesPoints, seriesShort, seriesWhen, standingBadge, statusText } from "../../../lib/labels";
 import { breadcrumbJsonLd, cardDescription, cardJsonLd, cardTitle, spendText } from "../../../lib/seo";
 import { readVerified } from "../../../lib/status";
 import { cardView, displayName, type CardOffer, type CardView } from "../../../model/card";
@@ -55,7 +55,7 @@ function offerSub(): string | undefined {
   if (v.offerEnded) return "Not rechecked since";
   if (!offer) return "No public offer recorded";
   if (offer.points === null) return undefined;
-  return ["points", ...offer.extras].join(" + ");
+  return offerUnit(offer);
 }
 
 function spendValue(o: CardOffer): string {
@@ -69,7 +69,7 @@ const feeSub = v.fee.firstYearWaived ? "Waived the first year" : undefined;
 const offerFirst = v.offerSeries[0];
 const offerLast = v.offerSeries.at(-1);
 const offerLabel = offerFirst && offerLast
-  ? `Welcome offer, ${date(inEffectBy(offerFirst))} to ${date(inEffectBy(offerLast))}: ${v.offerSeries.map((o) => pointsShort(o.points)).join(", ")} points`
+  ? `Welcome offer, ${date(inEffectBy(offerFirst))} to ${date(inEffectBy(offerLast))}: ${v.offerSeries.map(seriesShort).join(", ")} points`
   : "";
 const feeFirst = v.feeSeries[0];
 const feeLast = v.feeSeries.at(-1);
@@ -138,9 +138,9 @@ const jsonLd = [
     <h2 id="offer-history">How has the welcome offer changed?</h2>
     {v.offerSeries.length === 0 && <p>We haven't recorded a public welcome offer for this card.</p>}
     {v.offerSeries.length === 1 && offerFirst && (historical ? (
-      <p>We recorded one public welcome offer for this card: {points(offerFirst.points)} points, {inSentence(seriesWhen(offerFirst, false).text)}. It isn't current.</p>
+      <p>We recorded one public welcome offer for this card: {seriesPoints(offerFirst)}, {inSentence(seriesWhen(offerFirst, false).text)}. It isn't current.</p>
     ) : (
-      <p>We've recorded one public welcome offer: {points(offerFirst.points)} points, {inSentence(seriesWhen(offerFirst, true).text)}.</p>
+      <p>We've recorded one public welcome offer: {seriesPoints(offerFirst)}, {inSentence(seriesWhen(offerFirst, true).text)}.</p>
     ))}
     {v.offerSeries.length > 1 && offerFirst && (
       <>
@@ -154,7 +154,7 @@ const jsonLd = [
           <ol class="series">
             {v.offerSeries.map((o, i) => {
               const when = offerWhen(o, i);
-              return <li><span class="label">{when.text}</span> <span class="num">{points(o.points)} points</span>{when.window && <span class="window">{when.window}</span>}</li>;
+              return <li><span class="label">{when.text}</span> <span class="num">{seriesPoints(o)}</span>{when.window && <span class="window">{when.window}</span>}</li>;
             })}
           </ol>
         </div>

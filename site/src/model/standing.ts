@@ -9,7 +9,7 @@ export type Standing =
 
 type State = Record<string, unknown>;
 type Reward = { type: string; points?: number };
-type Offer = { tiers?: { rewards?: Reward[] }[] } | null | undefined;
+type Offer = { tiers?: { up_to?: boolean; rewards?: Reward[] }[] } | null | undefined;
 
 export function offerPoints(offer: unknown): number | null {
   const total = ((offer as Offer)?.tiers ?? [])
@@ -17,6 +17,10 @@ export function offerPoints(offer: unknown): number | null {
     .filter((r) => r.type === "points" && typeof r.points === "number")
     .reduce((sum, r) => sum + (r.points as number), 0);
   return total > 0 ? total : null;
+}
+
+export function isUpTo(offer: unknown): boolean {
+  return ((offer as Offer)?.tiers ?? []).some((t) => t.up_to === true);
 }
 
 export function publicOffer(state: State | null): unknown {
@@ -36,9 +40,18 @@ export interface SeriesPoint {
   exact: boolean;
 }
 
+type OfferReading = { points: number; upTo: boolean };
+
+export type OfferPoint = SeriesPoint & OfferReading;
+
 export const inEffectBy = (p: SeriesPoint) => (p.exact ? p.start : p.end);
 
-export function valueHistory(timeline: Timeline, today: string, read: (state: State) => number | null): (SeriesPoint & { value: number })[] {
+export function valueHistory<T>(
+  timeline: Timeline,
+  today: string,
+  read: (state: State) => T | null,
+  same: (a: T, b: T) => boolean = (a, b) => a === b,
+): (SeriesPoint & { value: T })[] {
   const initial = toWindow(timeline.initial.effective);
   if (initial.end > today) return [];
   const windows = new Map([["initial", initial]]);
@@ -47,21 +60,31 @@ export function valueHistory(timeline: Timeline, today: string, read: (state: St
     windows.set(e.key, window);
     return window.end <= today;
   });
-  const out: (SeriesPoint & { value: number })[] = [];
+  const out: (SeriesPoint & { value: T })[] = [];
   for (const step of replaySteps({ ...timeline, events: settled }, "new").steps) {
     const value = read(step.state);
-    if (value === null || out.at(-1)?.value === value) continue;
+    const last = out.at(-1);
+    if (value === null || (last && same(last.value, value))) continue;
     const { start, end } = windows.get(step.key) as { start: string; end: string };
     out.push({ start, end, exact: start === end, value });
   }
   return out;
 }
 
-export function offerHistory(timeline: Timeline, today: string): (SeriesPoint & { points: number })[] {
-  return valueHistory(timeline, today, (state) => offerPoints(publicOffer(state))).map(({ value, ...when }) => ({ ...when, points: value }));
+function offerReading(state: State): OfferReading | null {
+  const offer = publicOffer(state);
+  const points = offerPoints(offer);
+  return points === null ? null : { points, upTo: isUpTo(offer) };
 }
 
-export function standing(history: (SeriesPoint & { points: number })[]): Standing {
+export function offerHistory(timeline: Timeline, today: string): OfferPoint[] {
+  const same = (a: OfferReading, b: OfferReading) => a.points === b.points && a.upTo === b.upTo;
+  return valueHistory(timeline, today, offerReading, same).map(({ value, ...when }) => ({ ...when, ...value }));
+}
+
+export function standing(offers: OfferPoint[]): Standing {
+  if (offers.at(-1)?.upTo) return null;
+  const history = offers.filter((o) => !o.upTo);
   if (history.length < 2) return null;
   const current = history[history.length - 1].points;
   const count = history.length;

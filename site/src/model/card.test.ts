@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { cardView as maybeCardView, displayName } from "./card.js";
-import { baseEntities, card, cardState, dataset, earnRate, entity, fixtureDataset, knownCardView, offer, pointsReward, PREMIER, premierCard } from "./fixtures.js";
+import { baseEntities, card, cardState, dataset, earnRate, entity, event, fixtureDataset, knownCardView, offer, pointsReward, PREMIER, premierCard, upTo } from "./fixtures.js";
 
 const cardView = knownCardView;
 
@@ -62,6 +62,35 @@ test("an offer with several spend tiers totals its points and lists the tiers", 
     tiers: [{ points: 60000, spendCents: 300000, months: 3 }, { points: 40000, spendCents: 1000000, months: 12 }],
   });
   assert.match(view.summary, /has a \$550 annual fee and a welcome offer of up to 100,000 points across 2 spend tiers\. /);
+});
+
+test("an up-to offer says it varies by applicant and has no standing, but stays in the offer history", () => {
+  const view = cardView(fixtureDataset({ latestUpTo: true }), PREMIER, "2026-12-09", null);
+  assert.equal(view.offer?.upTo, true);
+  assert.equal(view.standing, null);
+  assert.deepEqual(view.offerSeries.map((p) => [p.points, p.upTo]), [[50000, false], [60000, false], [125000, true]]);
+  assert.equal(view.summary, "As of Dec 9, 2026, the Test Bank Premier has a $795 annual fee and a welcome offer of up to 125,000 points (varies by applicant) after $6,000 in 3 months. Its points are Test Points, which transfer to 1 program.");
+});
+
+test("a flat offer is ranked only against earlier flat offers, not an earlier up-to ceiling", () => {
+  const first = offer([pointsReward(60000)], 400000, 3);
+  const ceiling = upTo(offer([pointsReward(200000)], 1500000, 3));
+  const now = offer([pointsReward(125000)], 600000, 3);
+  const ds = dataset([...baseEntities(), card(PREMIER, cardState({ offers: { public: first } }), [
+    event("2024-01-offers-public", "2024-01-01", [{ op: "set", path: "/offers/public", from: first, to: ceiling }]),
+    event("2026-10-offers-public", "2026-10-01", [{ op: "set", path: "/offers/public", from: ceiling, to: now }]),
+  ])]);
+  const view = cardView(ds, PREMIER, "2026-12-09", null);
+  assert.deepEqual(view.standing, { kind: "highest", count: 2, since: "2019-01-01" });
+  assert.equal(view.offerSeries.length, 3);
+  assert.match(view.summary, /the highest of 2 offers we've recorded since Jan 1, 2019\./);
+});
+
+test("a tiered up-to offer says both that it varies and how many tiers it has", () => {
+  const tiered = offer([pointsReward(60000)], 300000, 3);
+  (tiered.tiers as object[]).push({ months: 12, rewards: [pointsReward(40000)], spend: { amount: 1000000, currency: "USD" } });
+  const view = cardView(dataset([...baseEntities(), card(PREMIER, cardState({ offers: { public: upTo(tiered) } }))]), PREMIER, "2026-12-09", null);
+  assert.match(view.summary, /a welcome offer of up to 100,000 points \(varies by applicant\) across 2 spend tiers\. /);
 });
 
 test("a closed card says so first", () => {
@@ -191,7 +220,7 @@ test("an earn rate names its taxonomy category, not the key it's stored under", 
 
 test("an uncertain first record states the day it was in effect by, never the start of its window", () => {
   const view = cardView(fixtureDataset({ firstEffective: { not_before: "2009-10-08", not_after: "2018-12-31" } }), PREMIER, "2026-12-09", null);
-  assert.deepEqual(view.offerSeries[0], { start: "2009-10-08", end: "2018-12-31", exact: false, points: 50000 });
+  assert.deepEqual(view.offerSeries[0], { start: "2009-10-08", end: "2018-12-31", exact: false, points: 50000, upTo: false });
   assert.deepEqual(view.feeSeries[0], { start: "2009-10-08", end: "2018-12-31", exact: false, cents: 55000 });
   assert.deepEqual(view.standing, { kind: "highest", count: 3, since: "2018-12-31" });
   assert.match(view.summary, /the highest of 3 offers we've recorded since Dec 31, 2018\./);

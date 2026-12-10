@@ -8,7 +8,7 @@ import { specificChangeText } from "./change-text.js";
 import { datedEvents, firstRecording, happened, upcoming, type DatedEvent } from "./events.js";
 import { displayName, entityName } from "./names.js";
 import { cardPath, dataUrl } from "./paths.js";
-import { liveOffer, offerPoints, type Standing } from "./standing.js";
+import { isUpTo, liveOffer, offerPoints, type Standing } from "./standing.js";
 
 export interface BoardItem {
   date: string;
@@ -37,7 +37,7 @@ export interface Board {
   changesThisMonth: { total: number; offers: number; fees: number; partnersAndCharts: number; other: number };
   verifiedThisWeek: { verified: number; watched: number } | null;
   dataDate: string;
-  offersAtHigh: { id: string; path: string; name: string; points: number; upTo: boolean; standing: Standing; series: number[] }[];
+  offersAtHigh: { id: string; path: string; name: string; points: number; upTo: boolean; standing: Standing; series: { points: number; upTo: boolean }[] }[];
   comingUp: (BoardItem & { days: number })[];
   whatChanged: BoardItem[];
 }
@@ -74,7 +74,8 @@ function yearAgoMonthEnd(today: string): string {
 function livePointsAt(timeline: Timeline, date: string): number | null {
   const { state, uncertain } = asOf(timeline, date, "new");
   if (!state || uncertain.some((p) => touches(p, "/offers") || touches(p, "/status"))) return null;
-  return offerPoints(liveOffer(state, date));
+  const offer = liveOffer(state, date);
+  return isUpTo(offer) ? null : offerPoints(offer);
 }
 
 function indexSeries(timelines: Timeline[], today: string, todayCards: number): IndexPoint[] {
@@ -104,7 +105,7 @@ function indexChange(current: { timeline: Timeline; points: number }[], today: s
 
 function bonusIndex(dataset: Dataset, views: CardView[], today: string): Board["bonusIndex"] {
   const timelineOf = (id: string) => dataset.entities.get(id)?.json as Timeline;
-  const current = views.flatMap((v) => (v.offer?.points != null ? [{ timeline: timelineOf(v.id), points: v.offer.points }] : []));
+  const current = views.flatMap((v) => (v.offer?.points != null && !v.offer.upTo ? [{ timeline: timelineOf(v.id), points: v.offer.points }] : []));
   const average = mean(current.map((c) => c.points));
   if (average === null) return null;
   const cards = [...dataset.entities.values()].filter((e) => e.kind === "card").map((e) => e.json as Timeline);
@@ -132,7 +133,7 @@ function verifiedThisWeek(open: CardView[], verified: Record<string, string> | n
 }
 
 function offersAtHigh(open: CardView[]): Board["offersAtHigh"] {
-  const withOffer = open.filter((v) => v.offer?.points != null && v.standing !== null);
+  const withOffer = open.filter((v) => v.offer?.points != null && !v.offer.upTo && v.standing !== null);
   const byPoints = (a: CardView, b: CardView) => (b.offer?.points as number) - (a.offer?.points as number);
   const high = withOffer.filter((v) => v.standing?.kind === "highest" || v.standing?.kind === "above-usual").sort(byPoints);
   const low = withOffer.filter((v) => v.standing?.kind === "below-usual").sort(byPoints);
@@ -141,9 +142,9 @@ function offersAtHigh(open: CardView[]): Board["offersAtHigh"] {
     path: cardPath(v.id),
     name: cardName(v),
     points: v.offer?.points as number,
-    upTo: v.offer !== null && (v.offer.upTo || v.offer.tiers.length > 1),
+    upTo: (v.offer?.tiers.length ?? 0) > 1,
     standing: v.standing,
-    series: v.offerSeries.map((p) => p.points),
+    series: v.offerSeries.map(({ points, upTo }) => ({ points, upTo })),
   }));
 }
 

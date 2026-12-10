@@ -8,7 +8,7 @@ import Sparkline from "../components/Sparkline.astro";
 import Base from "../layouts/Base.astro";
 import { siteData } from "../lib/data";
 import { boardDate, boardWindow, date, daysShort, flapDate, inDays, monthYear, percentChange, pointsShort } from "../lib/format";
-import { atHighBadge, changesSplit, standingBadge } from "../lib/labels";
+import { atHighBadge, changesSplit, seriesShort, standingBadge } from "../lib/labels";
 import { datasetJsonLd } from "../lib/seo";
 import { readVerified } from "../lib/status";
 import { board, type Board, type BoardItem } from "../model/board";
@@ -38,7 +38,7 @@ const readoutGrid = b.verifiedThisWeek ? "grid-4" : "grid-3";
 
 type Offer = Board["offersAtHigh"][number];
 
-const offerSeriesLabel = (o: Offer) => `${o.name}, welcome offers recorded: ${o.series.map(pointsShort).join(", ")} points`;
+const offerSeriesLabel = (o: Offer) => `${o.name}, welcome offers recorded: ${o.series.map(seriesShort).join(", ")} points`;
 const withWindow = <T extends BoardItem>(items: T[]) =>
   items.map((item) => ({ ...item, window: item.exact || item.start === item.end ? null : boardWindow(item.start, item.end, today) }));
 const comingUp = withWindow(b.comingUp);
@@ -114,7 +114,7 @@ const whatChanged = withWindow(b.whatChanged);
                     <div class="offer-meta">
                       <span class="basis">{standingBadge(o.standing)?.text}</span>
                       <span class="glance">
-                        <Sparkline values={o.series} width={56} height={18} label={offerSeriesLabel(o)} />
+                        <Sparkline values={o.series.map((p) => p.points)} width={56} height={18} label={offerSeriesLabel(o)} />
                         <Badge tone={badge.tone}><span aria-hidden="true">{badge.arrow}</span> {badge.text}</Badge>
                       </span>
                     </div>

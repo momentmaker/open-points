@@ -2,6 +2,7 @@ import { displayName } from "../model/names.js";
 import { withArticle } from "../model/summary.js";
 import type { CardOffer, CardView } from "../model/view.js";
 import { money, points } from "./format.js";
+import { VARIES } from "./labels.js";
 
 const DESCRIPTION_MAX = 160;
 
@@ -45,14 +46,16 @@ export function spendText(spendCents: number | null, months: number | null): str
   return `${money(spendCents)} in ${plural(months, "month")}`;
 }
 
+const pointsPhrase = (n: number, upTo: boolean) => (upTo ? `Up to ${points(n)} points ${VARIES}` : `${points(n)} points`);
+
 function offerDescription(offer: CardOffer): string {
   const extras = offer.extras.map(withArticle).join(" and ");
   if (offer.tiers.length > 1) {
     const tiers = offer.tiers.map((t) => [t.points === null ? null : points(t.points), spendText(t.spendCents, t.months)].filter(Boolean).join(" after "));
-    const head = offer.points === null ? "Welcome offer" : `Up to ${points(offer.points)} points`;
+    const head = offer.points === null ? "Welcome offer" : `Up to ${points(offer.points)} points${offer.upTo ? ` ${VARIES}` : ""}`;
     return `${head}${extras ? ` plus ${extras}` : ""}: ${tiers.join("; ")}`;
   }
-  const what = offer.points === null ? extras : `${offer.upTo ? "Up to " : ""}${points(offer.points)} points${extras ? ` plus ${extras}` : ""}`;
+  const what = offer.points === null ? extras : `${pointsPhrase(offer.points, offer.upTo)}${extras ? ` plus ${extras}` : ""}`;
   const spend = spendText(offer.spendCents, offer.months);
   return spend ? `${what} after ${spend}` : what;
 }

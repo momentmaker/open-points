@@ -5,7 +5,7 @@ import { rulesGoverning } from "../../../src/rules.js";
 import { money } from "../lib/format.js";
 import { datedEvents, happened, type DatedEvent } from "./events.js";
 import { entityName } from "./names.js";
-import { liveOffer, offerHistory, offerPoints, publicOffer, standing, valueHistory } from "./standing.js";
+import { isUpTo, liveOffer, offerHistory, offerPoints, publicOffer, standing, valueHistory } from "./standing.js";
 import { summarize } from "./summary.js";
 import type { CardOffer, CardView } from "./view.js";
 
@@ -14,7 +14,7 @@ export { displayName } from "./names.js";
 
 type State = Record<string, any>;
 type Reward = { type: string; label?: string; amount?: { amount: number } };
-type Tier = { spend?: { amount: number }; months?: number; up_to?: boolean; rewards?: Reward[] };
+type Tier = { spend?: { amount: number }; months?: number; rewards?: Reward[] };
 
 function entityOf(dataset: Dataset, id: string, from: string): Entity {
   const entity = dataset.entities.get(id);
@@ -37,7 +37,7 @@ function offerOf(state: State): CardOffer | null {
     extras,
     spendCents: single ? (tiers[0].spend?.amount ?? null) : null,
     months: single ? (tiers[0].months ?? null) : null,
-    upTo: tiers.some((t) => t.up_to === true),
+    upTo: isUpTo(offer),
     ends: offer.ends ?? null,
     tiers: tiers.map((t) => ({ points: offerPoints({ tiers: [t] }), spendCents: t.spend?.amount as number, months: t.months as number })),
   };

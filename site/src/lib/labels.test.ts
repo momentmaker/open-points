@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { atHighBadge, changesSplit, channelText, freshTone, fxText, networkName, offerAmount, seriesWhen, sourceKindText, standingBadge, statusText } from "./labels.js";
+import { atHighBadge, changesSplit, channelText, freshTone, fxText, networkName, offerAmount, offerUnit, seriesPoints, seriesShort, seriesWhen, sourceKindText, standingBadge, statusText } from "./labels.js";
 
 test("networks read as their brand names, unknown as not recorded", () => {
   assert.equal(networkName("visa"), "Visa");
@@ -48,6 +48,20 @@ test("an offer amount says up to, or names its extras when it has no points", ()
   assert.equal(offerAmount({ points: 85000, upTo: true, extras: [] }), "Up to 85,000");
   assert.equal(offerAmount({ points: null, upTo: false, extras: ["Free Night Reward"] }), "Free Night Reward");
   assert.equal(offerAmount({ points: null, upTo: false, extras: [] }), "Not recorded");
+});
+
+test("the unit under an offer amount names its extras and says when the amount varies by applicant", () => {
+  assert.equal(offerUnit({ upTo: false, extras: [] }), "points");
+  assert.equal(offerUnit({ upTo: false, extras: ["Free Night Reward"] }), "points + Free Night Reward");
+  assert.equal(offerUnit({ upTo: true, extras: [] }), "points (varies by applicant)");
+  assert.equal(offerUnit({ upTo: true, extras: ["Free Night Reward"] }), "points + Free Night Reward (varies by applicant)");
+});
+
+test("an offer in the history says up to when it was a ceiling", () => {
+  assert.equal(seriesPoints({ points: 300000, upTo: true }), "up to 300,000 points");
+  assert.equal(seriesPoints({ points: 125000, upTo: false }), "125,000 points");
+  assert.equal(seriesShort({ points: 300000, upTo: true }), "up to 300K");
+  assert.equal(seriesShort({ points: 125000, upTo: false }), "125K");
 });
 
 test("a freshness mark is green within 14 days and amber after", () => {

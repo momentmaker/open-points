@@ -46,6 +46,7 @@ test("an up-to or tiered offer is marked up to", () => {
   (upTo.tiers as Record<string, unknown>[])[0].up_to = true;
   const [upToRow] = cardsIndex(dataset([...baseEntities(), card(PREMIER, cardState({ offers: { public: upTo } }))]), "2026-12-09");
   assert.deepEqual([upToRow.offerPoints, upToRow.upTo], [85000, true]);
+  assert.equal(upToRow.standing, null);
   assert.equal(cardsIndex(fixtureDataset(), "2026-12-09")[0].upTo, false);
 });
 
@@ -65,4 +66,9 @@ test("an index row carries the first-year waiver and an ended offer's date", () 
 test("a card with no record yet as of today isn't listed", () => {
   const ds = dataset([...baseEntities(), premierCard(), entity("us/cards/test-bank/future", cardState({ name: { en: "Future" } }), [], "2027-01-01")]);
   assert.deepEqual(cardsIndex(ds, "2026-12-09").map((r) => r.id), [PREMIER]);
+});
+
+test("an up-to offer is listed without a standing badge", () => {
+  const [row] = cardsIndex(fixtureDataset({ latestUpTo: true }), "2026-12-09");
+  assert.deepEqual([row.offerPoints, row.upTo, row.standing], [125000, true, null]);
 });

@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { baseEntities, card, cardState, dataset, fixtureDataset, knownCardView, offer, pointsReward, PREMIER } from "../model/fixtures.js";
+import { baseEntities, card, cardState, dataset, fixtureDataset, knownCardView, offer, pointsReward, PREMIER, upTo } from "../model/fixtures.js";
 import { breadcrumbJsonLd, cardDescription, cardJsonLd, cardTitle, datasetJsonLd } from "./seo.js";
 
 const URL = "https://op.iexj.com/cards/test-bank/premier/";
@@ -101,6 +101,16 @@ test("CreditCard JSON-LD describes a tiered offer and its extras without inventi
   const ds = dataset([...baseEntities(), card(PREMIER, cardState({ offers: { public: tiered } }))]);
   const { card: node } = graph(cardJsonLd(cardView(ds, PREMIER, "2026-12-09", null), URL));
   assert.equal(node.offers.description, "Up to 100,000 points plus a Free Night Reward: 60,000 after $3,000 in 3 months; 40,000 after $10,000 in 12 months");
+});
+
+test("an up-to offer is titled up to and described as varying by applicant", () => {
+  const v = cardView(fixtureDataset({ latestUpTo: true }), PREMIER, "2026-12-09", null);
+  assert.equal(cardTitle(v), "Test Bank Premier: $795 fee, up to 125,000-point offer");
+  assert.equal(graph(cardJsonLd(v, URL)).card.offers.description, "Up to 125,000 points (varies by applicant) after $6,000 in 3 months");
+  const tiered = offer([pointsReward(60000)], 300000, 3);
+  (tiered.tiers as object[]).push({ months: 12, rewards: [pointsReward(40000)], spend: { amount: 1000000, currency: "USD" } });
+  const ds = dataset([...baseEntities(), card(PREMIER, cardState({ offers: { public: upTo(tiered) } }))]);
+  assert.match(graph(cardJsonLd(cardView(ds, PREMIER, "2026-12-09", null), URL)).card.offers.description, /^Up to 100,000 points \(varies by applicant\): /);
 });
 
 test("breadcrumbs are numbered from 1", () => {

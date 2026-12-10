@@ -67,11 +67,11 @@ Every fact links to its source; official sources show their quote.
 
 ### Home board components
 
-- **Bonus index:** the average public welcome offer across all tracked cards that have one, counting each offer's total points across its tiers (an "up to" tier at its stated maximum) and only points rewards, as of today, with a sparkline of the same average at each month-end since the earliest backfilled data. The label states what's averaged and how many cards.
+- **Bonus index:** the average public welcome offer across all tracked cards that have one, counting each offer's total points across its tiers and only points rewards, as of today, with a sparkline of the same average at each month-end since the earliest backfilled data. An "up to" offer (any tier with `up_to: true`) is left out of the average, of each month-end in the sparkline and of the matched set behind the yearly change, today or a year ago (owner decision, 2026-12-09): its number is a ceiling, not what an applicant gets. A multi-tier offer without an `up_to` tier still counts at its total. The label states what's averaged and how many cards.
 - **Changes this month:** count of events effective this calendar month, split by kind (offers, fees, partners and charts).
 - **Verified this week:** cards whose issuer page the watcher checked in the last 7 days, out of those it watches.
 - **Last update:** date of the newest commit to `data/`, shown with a departure-board flip on load.
-- **Offers at their high:** cards whose current public offer is at or above the highest recorded for that card, plus cards notably below their usual offer.
+- **Offers at their high:** cards whose current public offer is at or above the highest recorded for that card, plus cards notably below their usual offer. An "up to" offer has no standing, so it's never listed here.
 - **Coming up:** the next future-dated events and offer end dates.
 - **What changed:** the latest events.
 
@@ -83,6 +83,12 @@ For each card with a current public offer, compare its points with the history o
 - **No badge** when the card has fewer than two recorded offers.
 
 The badge always names its basis ("highest of 9 offers recorded since 2019").
+
+**"Up to" offers (owner decision, 2026-12-09).** Some issuers, Amex most of all, show each applicant a personalized offer "as high as" N; the data marks that tier `up_to: true`. A ceiling can't be ranked against flat offers, so:
+- An offer with any `up_to` tier gets no badge (no highest, above, below or usual). The card page shows it as "Up to 300,000 points (varies by applicant)", and so does the summary; the cards index shows "Up to 300,000" with no badge.
+- A flat offer's standing is computed over the card's earlier flat offers only: earlier "up to" offers are left out of the comparison, and the count ("highest of N") is the number of flat offers compared. Fewer than two flat offers means no badge.
+- The offer history chart and list still show every offer, with "up to" ones labeled as such.
+- A multi-tier offer whose total is reached by spending more (several tiers, none `up_to`) isn't a ceiling in this sense and keeps its standing.
 
 ## 5. Tools
 
