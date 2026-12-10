@@ -231,8 +231,10 @@ function writeFile(path: string, text: string): void {
 }
 
 export function writeData(files: Record<string, unknown>, raw: Record<string, string> = {}): string {
-  const dataDir = join(mkdtempSync(join(tmpdir(), "open-points-")), "data");
+  const root = mkdtempSync(join(tmpdir(), "open-points-"));
+  const dataDir = join(root, "data");
   mkdirSync(dataDir, { recursive: true });
+  writeFile(join(root, "redirects.json"), "{}\n");
   for (const [id, json] of Object.entries(files)) writeFile(join(dataDir, `${id}.json`), formatJson(json));
   for (const [rel, text] of Object.entries(raw)) writeFile(join(dataDir, rel), text);
   return dataDir;

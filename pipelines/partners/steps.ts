@@ -102,6 +102,8 @@ export function validateWrites(dataDir: string, writes: Map<string, Timeline>): 
   const scratch = mkdtempSync(join(tmpdir(), "partners-validate-"));
   try {
     cpSync(dataDir, join(scratch, "data"), { recursive: true });
+    const redirects = join(dirname(dataDir), "redirects.json");
+    if (existsSync(redirects)) cpSync(redirects, join(scratch, "redirects.json"));
     for (const [id, timeline] of writes) {
       const path = join(scratch, "data", `${id}.json`);
       mkdirSync(dirname(path), { recursive: true });
