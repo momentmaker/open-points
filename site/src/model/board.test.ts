@@ -4,7 +4,7 @@ import type { Entity } from "../../../src/dataset.js";
 import type { TimelineEvent } from "../../../src/replay.js";
 import { board } from "./board.js";
 import {
-  ALLIANCE, baseEntities, boardDataset, card, cardState, carrier, dataset, earnRate, entity, event, fee, HOTEL, offer, PREMIER, pointsReward, TRANSFER, withEvents,
+  ALLIANCE, baseEntities, boardDataset, card, cardState, carrier, dataset, earnRate, entity, event, fee, HOTEL, offer, PREMIER, pointsReward, TRANSFER, upTo, withEvents,
 } from "./fixtures.js";
 
 const TODAY = "2026-12-09";
@@ -16,6 +16,10 @@ function simpleCard(slug: string, effective: string, points: number, events: Tim
 
 function offerChange(key: string, effective: TimelineEvent["effective"], from: number, to: number): TimelineEvent {
   return event(key, effective, [{ op: "set", path: "/offers/public", from: offer([pointsReward(from)], 1, 1), to: offer([pointsReward(to)], 1, 1) }]);
+}
+
+function ceilingChange(key: string, effective: TimelineEvent["effective"], from: number, to: number): TimelineEvent {
+  return event(key, effective, [{ op: "set", path: "/offers/public", from: offer([pointsReward(from)], 1, 1), to: upTo(offer([pointsReward(to)], 1, 1)) }]);
 }
 
 test("the bonus index averages current public offers of open cards, points only", () => {
@@ -92,6 +96,31 @@ test("a multi-tier offer counts its points across every tier", () => {
   (tiered.tiers as object[]).push({ months: 12, rewards: [pointsReward(40000)], spend: { amount: 1000000, currency: "USD" } });
   const ds = dataset([...baseEntities(), card(PREMIER, cardState({ offers: { public: tiered } }))]);
   assert.equal(board(ds, TODAY, TODAY, null).bonusIndex?.average, 100000);
+});
+
+test("an up-to offer is left out of the bonus index average", () => {
+  const ceiling = simpleCard("ceiling", "2019-01-01", 50000, [ceilingChange("ceiling", "2026-10-01", 50000, 300000)]);
+  const b = board(dataset([...boardDataset().entities.values(), ceiling]), TODAY, TODAY, null);
+  assert.equal(b.bonusIndex?.cards, 2);
+  assert.equal(b.bonusIndex?.average, Math.round((125000 + 130000) / 2));
+});
+
+test("an up-to offer is left out of the index series from the month it starts", () => {
+  const ceiling = simpleCard("ceiling", "2019-01-01", 50000, [ceilingChange("ceiling", "2026-10-01", 50000, 300000)]);
+  const series = new Map(board(dataset([...boardDataset().entities.values(), ceiling]), TODAY, TODAY, null).bonusIndex?.series.map((p) => [p.month, p]));
+  assert.deepEqual(series.get("2026-09"), { month: "2026-09", average: Math.round((60000 + 100000 + 50000) / 3), cards: 3 });
+  assert.deepEqual(series.get("2026-10"), { month: "2026-10", average: Math.round((125000 + 100000) / 2), cards: 2 });
+});
+
+test("the index change leaves out a card whose offer is up to now or was up to a year ago", () => {
+  const ten = Array.from({ length: 10 }, (_, i) => simpleCard(`c${i}`, "2024-01-01", 50000, [offerChange("raise", "2026-06-01", 50000, 60000)]));
+  const nowUpTo = simpleCard("now-up-to", "2024-01-01", 50000, [ceilingChange("ceiling", "2026-06-01", 50000, 300000)]);
+  const thenUpTo = entity("us/cards/test-bank/then-up-to", cardState({ name: { en: "then" }, offers: { public: upTo(offer([pointsReward(300000)], 1, 1)) } }), [
+    event("flat", "2026-06-01", [{ op: "set", path: "/offers/public", from: upTo(offer([pointsReward(300000)], 1, 1)), to: offer([pointsReward(20000)], 1, 1) }]),
+  ], "2024-01-01");
+  const b = board(dataset([...baseEntities(), ...ten, nowUpTo, thenUpTo]), TODAY, TODAY, null);
+  assert.equal(b.bonusIndex?.changePct, 20);
+  assert.deepEqual(b.bonusIndex?.changeBasis, { since: "2025-11-30", cards: 10 });
 });
 
 test("there is no bonus index when no open card has an offer", () => {
@@ -241,12 +270,38 @@ test("offers at their high come first by points, then offers below their usual, 
     [PREMIER, 125000, "highest"],
     ["us/cards/test-bank/low", 50000, "below-usual"],
   ]);
-  assert.deepEqual(b.offersAtHigh[1].series, [50000, 60000, 125000]);
+  assert.deepEqual(b.offersAtHigh[1].series, [{ points: 50000, upTo: false }, { points: 60000, upTo: false }, { points: 125000, upTo: false }]);
   assert.equal(b.offersAtHigh[1].name, "Test Bank Premier");
   assert.equal(b.offersAtHigh[1].path, "/cards/test-bank/premier/");
 });
 
-test("an offer at its high says when its points are an \"up to\" or tiered total", () => {
+test("an up-to offer is left off the offers at their high, however high its ceiling", () => {
+  const ceiling = simpleCard("ceiling", "2019-01-01", 50000, [ceilingChange("ceiling", "2026-10-01", 50000, 300000)]);
+  const b = board(dataset([...boardDataset().entities.values(), ceiling]), TODAY, TODAY, null);
+  assert.deepEqual(b.offersAtHigh.map((o) => o.id), [HOTEL, PREMIER]);
+});
+
+test("an offer at its high keeps an earlier up-to offer in its sparkline, marked up to", () => {
+  const flat = simpleCard("flat", "2019-01-01", 50000, [
+    ceilingChange("ceiling", "2024-01-01", 50000, 300000),
+    event("flat", "2026-10-01", [{ op: "set", path: "/offers/public", from: upTo(offer([pointsReward(300000)], 1, 1)), to: offer([pointsReward(140000)], 1, 1) }]),
+  ]);
+  const b = board(dataset([...boardDataset().entities.values(), flat]), TODAY, TODAY, null);
+  const row = b.offersAtHigh.find((o) => o.id === "us/cards/test-bank/flat");
+  assert.deepEqual(row?.standing, { kind: "highest", count: 2, since: "2019-01-01" });
+  assert.deepEqual(row?.series, [{ points: 50000, upTo: false }, { points: 300000, upTo: true }, { points: 140000, upTo: false }]);
+});
+
+test("a flat offer that only matches earlier flat offers of the same amount isn't at its high", () => {
+  const same = simpleCard("same", "2019-01-01", 85000, [
+    ceilingChange("ceiling", "2024-01-01", 85000, 135000),
+    event("flat", "2026-05-01", [{ op: "set", path: "/offers/public", from: upTo(offer([pointsReward(135000)], 1, 1)), to: offer([pointsReward(85000)], 1, 1) }]),
+  ]);
+  const b = board(dataset([...boardDataset().entities.values(), same]), TODAY, TODAY, null);
+  assert.ok(!b.offersAtHigh.some((o) => o.id === "us/cards/test-bank/same"));
+});
+
+test("an offer at its high says when its points are a tiered total", () => {
   const tiered = offer([pointsReward(60000)], 300000, 3);
   (tiered.tiers as object[]).push({ months: 12, rewards: [pointsReward(40000)], spend: { amount: 1000000, currency: "USD" } });
   const tieredCard = simpleCard("tiered", "2019-01-01", 50000, [event("t", "2024-01-01", [{ op: "set", path: "/offers/public", from: offer([pointsReward(50000)], 1, 1), to: tiered }])]);

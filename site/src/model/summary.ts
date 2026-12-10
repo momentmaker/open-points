@@ -1,4 +1,5 @@
 import { date, money, points, pointsShort } from "../lib/format.js";
+import { VARIES } from "../lib/labels.js";
 import { displayName } from "./names.js";
 import type { CardView } from "./view.js";
 
@@ -30,9 +31,11 @@ function offerClause(offer: CardView["offer"], offerEnded: string | null): strin
   const extras = offer.extras.map(withArticle).join(" and ");
   let text: string;
   if (offer.points === null) text = extras ? ` and a welcome offer of ${extras}` : " and a welcome offer";
-  else if (offer.tiers.length > 1) text = ` and a welcome offer of up to ${points(offer.points)} points across ${offer.tiers.length} spend tiers`;
-  else if (offer.upTo) text = ` and a welcome offer of up to ${points(offer.points)} points`;
-  else text = ` and ${withArticle(points(offer.points))}-point welcome offer`;
+  else if (offer.upTo || offer.tiers.length > 1) {
+    text = ` and a welcome offer of up to ${points(offer.points)} points`;
+    if (offer.upTo) text += ` ${VARIES}`;
+    if (offer.tiers.length > 1) text += ` across ${offer.tiers.length} spend tiers`;
+  } else text = ` and ${withArticle(points(offer.points))}-point welcome offer`;
   if (offer.spendCents !== null && offer.months !== null) text += ` after ${money(offer.spendCents)} in ${plural(offer.months, "month")}`;
   if (offer.points !== null && extras) text += ` plus ${extras}`;
   if (offer.ends) text += `, which ends ${date(offer.ends)}`;

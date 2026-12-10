@@ -46,6 +46,10 @@ export function offer(rewards: Reward[], spendCents: number, months: number, ext
   return { eligibility_text: null, tiers: [{ months, rewards, spend: { amount: spendCents, currency: "USD" } }], via: null, ...extra };
 }
 
+export function upTo(o: State): State {
+  return { ...o, tiers: (o.tiers as State[]).map((t) => ({ ...t, up_to: true })) };
+}
+
 export function earnRate(category: string, points: number, label: string): State {
   return {
     auto_top_category: false, cap: null, cap_group: null, category, channel: "any", label, min_transaction: null,
@@ -103,12 +107,14 @@ export interface FixtureOptions {
   existingFee?: string;
   firstEffective?: DateSpec;
   latestOfferEffective?: DateSpec;
+  latestUpTo?: boolean;
 }
 
 export function premierCard(opts: FixtureOptions = {}): Entity {
   const latestRewards: Reward[] = [pointsReward(125000)];
   if (opts.withFreeNight) latestRewards.push({ type: "certificate", label: "Free Night Reward" });
-  const latest = offer(latestRewards, 600000, 3, opts.ends ? { ends: opts.ends } : {});
+  const flat = offer(latestRewards, 600000, 3, opts.ends ? { ends: opts.ends } : {});
+  const latest = opts.latestUpTo ? upTo(flat) : flat;
   const events: TimelineEvent[] = [
     event("2021-01-offers-public", "2021-01-01", [
       { op: "set", path: "/offers/public", from: offer([pointsReward(50000)], 400000, 3), to: offer([pointsReward(60000)], 400000, 3) },

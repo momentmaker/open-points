@@ -5,6 +5,8 @@ import { date, daysUntil, points, pointsShort } from "./format.js";
 
 const FRESH_DAYS = 14;
 
+export const VARIES = "(varies by applicant)";
+
 const NETWORKS: Record<string, string> = {
   visa: "Visa",
   mastercard: "Mastercard",
@@ -71,6 +73,21 @@ export function standingBadge(standing: Standing): { tone: "signal" | "neutral";
 export function offerAmount(offer: { points: number | null; upTo: boolean; extras: string[] }): string {
   if (offer.points === null) return offer.extras.join(" + ") || "Not recorded";
   return `${offer.upTo ? "Up to " : ""}${points(offer.points)}`;
+}
+
+export function offerUnit(offer: { upTo: boolean; extras: string[] }): string {
+  const unit = ["points", ...offer.extras].join(" + ");
+  return offer.upTo ? `${unit} ${VARIES}` : unit;
+}
+
+const upToPrefix = (p: { upTo: boolean }) => (p.upTo ? "up to " : "");
+
+export function seriesPoints(p: { points: number; upTo: boolean }): string {
+  return `${upToPrefix(p)}${points(p.points)} points`;
+}
+
+export function seriesShort(p: { points: number; upTo: boolean }): string {
+  return `${upToPrefix(p)}${pointsShort(p.points)}`;
 }
 
 export function freshTone(verified: string, today: string): "good" | "warn" {

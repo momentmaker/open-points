@@ -1,6 +1,6 @@
 import type { Source } from "../../../src/replay.js";
 import type { EventKind } from "./events.js";
-import type { SeriesPoint, Standing } from "./standing.js";
+import type { OfferPoint, SeriesPoint, Standing } from "./standing.js";
 
 export type CardStatus = "active" | "closed-to-new" | "product-change-only" | "discontinued";
 
@@ -29,7 +29,7 @@ export interface CardView {
   offer: CardOffer | null;
   offerEnded: string | null;
   standing: Standing;
-  offerSeries: (SeriesPoint & { points: number })[];
+  offerSeries: OfferPoint[];
   feeSeries: (SeriesPoint & { cents: number })[];
   earn: { category: string; label: string; points: number; channel: string }[];
   transfers: { programId: string; programName: string; ratio: string | null }[];
