@@ -40,9 +40,9 @@ export const TOOLS: readonly Tool[] = [
     id: "eligibility",
     path: "/tools/eligibility/",
     name: "Can I get it?",
-    description: "Whether a card's issuer rules would let you apply, from the cards you hold.",
-    example: "/tools/eligibility/?card=chase-sapphire-preferred",
-    live: false,
+    description: "Whether an issuer rule we track would block a card or its welcome bonus, from the cards you have opened.",
+    example: "/tools/eligibility/?card=chase/sapphire-preferred",
+    live: true,
   },
 ];
 
