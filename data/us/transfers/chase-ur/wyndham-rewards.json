@@ -12,6 +12,22 @@
         "quote": null,
         "type": "secondary",
         "url": "https://awardwallet.com/credit-cards/chase-ultimate-rewards/chase-transfer-partners/"
+      },
+      {
+        "accessed": "2026-12-09",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "To transfer points to a travel partner, you need to have one of the following Chase credit cards: Sapphire Preferred ® , Sapphire Reserve ® , Ink Business Preferred ® .",
+        "type": "primary",
+        "url": "https://www.chase.com/personal/credit-cards/education/basics/how-to-transfer-chase-ultimate-rewards-points"
+      },
+      {
+        "accessed": "2026-12-09",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "Enjoy a 1:1 points transfer to leading hotel and airline loyalty programs.",
+        "type": "primary",
+        "url": "https://creditcards.chase.com/business-credit-cards/sapphire/reserve"
       }
     ],
     "state": {
@@ -26,7 +42,12 @@
         "to": 1
       },
       "ratio_by_card": null,
-      "requires_any_card": null,
+      "requires_any_card": [
+        "us/cards/chase/ink-business-preferred",
+        "us/cards/chase/sapphire-preferred",
+        "us/cards/chase/sapphire-reserve",
+        "us/cards/chase/sapphire-reserve-business"
+      ],
       "status": "active",
       "to": "global/programs/wyndham-rewards",
       "transfer_time": null
