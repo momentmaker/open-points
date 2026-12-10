@@ -372,3 +372,26 @@ export function llmsProblems(index: string | null, full: string | null, entityPa
   if (size > maxBytes) problems.push(`llms-full.txt is ${size} bytes, over the ${maxBytes} byte limit`);
   return problems;
 }
+
+const LEAKS: { shown: string; pattern: RegExp }[] = [
+  { shown: "undefined", pattern: /\bundefined\b/ },
+  { shown: "NaN", pattern: /\bNaN\b/ },
+  { shown: "[object Object]", pattern: /\[object Object\]/ },
+];
+
+const leaksIn = (text: string) => LEAKS.filter(({ pattern }) => pattern.test(text)).map(({ shown }) => shown);
+
+export function leakedTextProblems(pages: Map<string, string>): string[] {
+  return [...pages].flatMap(([path, html]) => leaksIn(plainText(html)).map((shown) => `${path}: the page text shows "${shown}"`));
+}
+
+function stringLeaks(value: unknown, at: string): string[] {
+  if (typeof value === "string") return leaksIn(value).map((shown) => `${at} shows "${shown}"`);
+  if (Array.isArray(value)) return value.flatMap((item, i) => stringLeaks(item, `${at}[${i}]`));
+  if (typeof value !== "object" || value === null) return [];
+  return Object.entries(value).flatMap(([key, item]) => stringLeaks(item, at === "" ? key : `${at}.${key}`));
+}
+
+export function toolDataTextProblems(data: Record<string, string>): string[] {
+  return Object.entries(data).flatMap(([path, text]) => stringLeaks(JSON.parse(text), "").map((p) => `${path}: ${p}`));
+}

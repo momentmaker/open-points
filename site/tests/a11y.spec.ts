@@ -72,7 +72,8 @@ for (const theme of THEMES) {
   for (const { name, path, ready } of TARGETS) {
     test(`${name} has no axe violations in ${theme}`, async ({ page }) => {
       await page.addInitScript((value) => localStorage.setItem("op-theme", value), theme);
-      await page.goto(path);
+      const response = await page.goto(path);
+      expect(response?.status(), `${path} loaded`).toBe(200);
       await expect(page.locator("html")).toHaveAttribute("data-theme", theme);
       await ready?.(page);
       const found = await violationsOn(page);

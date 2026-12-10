@@ -4,7 +4,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { gzipSync } from "node:zlib";
 import assert from "node:assert/strict";
-import { faqProblems, jsBudgetProblems, ogImageProblems, liveToolProblems, builtToolDate, toolDateProblems, brokenLinks, feedProblems, notFoundProblems, isNoindex, pagefindMetaProblems, expectedEntityPaths, llmsProblems, missingEntityPages, pageProblems, searchProblems, sitemapProblems, strayFeeds } from "./check-lib.js";
+import { leakedTextProblems, toolDataTextProblems, faqProblems, jsBudgetProblems, ogImageProblems, liveToolProblems, builtToolDate, toolDateProblems, brokenLinks, feedProblems, notFoundProblems, isNoindex, pagefindMetaProblems, expectedEntityPaths, llmsProblems, missingEntityPages, pageProblems, searchProblems, sitemapProblems, strayFeeds } from "./check-lib.js";
 import { entityPath, pagePath } from "../src/model/paths.js";
 import type { Kind } from "../../src/kinds.js";
 
@@ -368,4 +368,29 @@ test("a page with no FAQ has no FAQ problems, and an empty FAQPage is reported",
 test("a FAQ answer shown under a different question's heading doesn't count", () => {
   const page = faqPage(faqOf(["One?", "First answer."], ["Two?", "Second answer."]), `<h2>One?</h2><p>Second answer.</p><h2>Two?</h2><p>First answer.</p>`);
   assert.equal(faqProblems(page).length, 2);
+});
+
+test("visible text with undefined, NaN or [object Object] is reported, scripts and attributes are not", () => {
+  const pages = new Map([
+    ["/cards/a/", `<body><h1>A</h1><p>Fee: <b>undefined</b> and NaN points</p></body>`],
+    ["/cards/b/", `<body><p>Offer [object Object]</p></body>`],
+    ["/cards/c/", `<body><p>Fine, or null in the schema.</p><a title="undefined" href="/x/">x</a><script>var a = undefined; NaN</script><style>.NaN{}</style></body>`],
+    ["/cards/d/", `<body><p>Nothing undefinedly odd, and Nan is a name; banana.</p></body>`],
+  ]);
+  assert.deepEqual(leakedTextProblems(pages), [
+    `/cards/a/: the page text shows "undefined"`,
+    `/cards/a/: the page text shows "NaN"`,
+    `/cards/b/: the page text shows "[object Object]"`,
+  ]);
+});
+
+test("a tool data file with a string value that leaked is reported with its path inside the file", () => {
+  const data = {
+    "/tools/data/cards.json": JSON.stringify({ today: "2026-12-10", cards: [{ name: "A", fee: "undefined" }, { name: "B", note: "NaN%" }], count: null }),
+    "/tools/data/ok.json": JSON.stringify({ a: ["null is a word here", "Fine"], undefined: 1 }),
+  };
+  assert.deepEqual(toolDataTextProblems(data), [
+    `/tools/data/cards.json: cards[0].fee shows "undefined"`,
+    `/tools/data/cards.json: cards[1].note shows "NaN"`,
+  ]);
 });
