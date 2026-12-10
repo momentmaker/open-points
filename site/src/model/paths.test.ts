@@ -106,7 +106,7 @@ test("a data folder links to its listing on GitHub", () => {
 });
 
 test("the index pages are every top-level index the site has, plus About", () => {
-  assert.deepEqual(INDEX_PAGES.map((p) => p.text), ["Cards", "Programs", "Airlines", "Alliances", "Issuers", "Charts", "Transfers", "Changes", "Coming up", "Tools", "About"]);
+  assert.deepEqual(INDEX_PAGES.map((p) => p.text), ["Cards", "Programs", "Airlines", "Alliances", "Issuers", "Charts", "Transfers", "Changes", "Coming up", "Tools", "Data", "About"]);
   for (const { href } of INDEX_PAGES) {
     const page = href === "/about/" ? "about.astro" : join(href.slice(1), "index.astro");
     assert.ok(existsSync(join(PAGES_DIR, page)), `${href} has no page`);

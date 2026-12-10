@@ -14,6 +14,7 @@ const links = [
   { href: "/charts/", text: "Charts", also: [] },
   { href: "/tools/", text: "Tools", also: [] },
   { href: "/changes/", text: "Changes", also: ["/coming-up/"] },
+  { href: "/data/", text: "Data", also: [] },
   { href: "/about/", text: "About", also: [] },
 ];
 const current = (link: (typeof links)[number]) => [link.href, ...link.also].some((prefix) => path.startsWith(prefix));

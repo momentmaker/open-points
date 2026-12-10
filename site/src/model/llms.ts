@@ -12,7 +12,7 @@ import type { EntityBasics } from "./entity.js";
 import { issuerView } from "./issuer.js";
 import { transferMatrix } from "./matrix.js";
 import { entityPages } from "./pages.js";
-import { dataDirUrl, SITE_URL } from "./paths.js";
+import { SITE_URL } from "./paths.js";
 import { programView } from "./program.js";
 
 export const LLMS_PATH = "/llms.txt";
@@ -73,7 +73,7 @@ export function llmsIndex(dataset: Dataset, today: string, pages: EntityBasics[]
     `- [Changes](${url("/changes/")}): Dated changes to cards, programs, transfers and charts, newest first`,
     `- [Tools](${url("/tools/")}): Calculators that run on this data`,
     ...liveTools().map((t) => `- [${t.name}](${url(t.path)}): ${t.description}`),
-    `- [Data](${dataDirUrl("")}): The dataset itself, as JSON files in the repository, under ODbL`,
+    `- [Data](${url("/data/")}): Where to get the dataset, the schema reference, and the licenses: ODbL for the data, MIT for the code`,
   ];
   const optional = [
     `- [llms-full.txt](${url(LLMS_FULL_PATH)}): The current summary of every card, program, airline, alliance, issuer and chart page, one block each`,

@@ -30,12 +30,20 @@ Each page is built from a view model in `site/src/model/`: a pure function of th
 | Transfer matrix | `/transfers/` | `matrix.ts` |
 | Changes | `/changes/`, `/changes/<yyyy-mm>/` | `changes.ts` |
 | Coming up | `/coming-up/` | `changes.ts` |
+| Data | `/data/` | `lib/distribution.ts` |
+| Schema reference | `/data/schema/<kind>/` | `schema-ref.ts` |
 | Search | `/search/` | Pagefind, below |
 | About, not found | `/about/`, `/404.html` | none |
 
 Every entity and index page has its own title and description written from its data, a canonical link, one `h1`, `WebPage` and `BreadcrumbList` JSON-LD (cards add `CreditCard`, programs `ProgramMembership`, airlines `Airline`; the home page has `Dataset`), an answer-first summary, and a raw-JSON link. `sitemap.xml` lists every indexable page with its `lastmod`, the date of its newest change. `/search/` and `/404.html` are `noindex`.
 
 A value the dataset doesn't record shows as "Not recorded", never a guess or a zero. That includes a transfer's card rule: an unrecorded one reads "Not recorded" and the transfer stays off every card's page. A recorded card list names only the cards we track, so the pages word it "of the cards we track". A change whose date is only known as a window reads as a window ("In effect by …", "(date uncertain)"); past windows wider than a month stay off the change lists, and upcoming ones read "By {end}".
+
+## Data section
+
+`/data/` lists where the dataset can be had, the schema reference, the licenses (ODbL for the data, MIT for the code), how to contribute and the credit line. Its channels live in one registry, `site/src/lib/distribution.ts`: the repository and its `data/` and `schema/v0/` folders, `llms.txt` and `llms-full.txt`. Releases, npm and the CDN are in the registry with `live: false` and appear on the page, and in the Dataset JSON-LD `distribution`, once they ship. Set `live: true` and, for a download, its `download` format when they do.
+
+`/data/schema/<kind>/` is built from `schema/v0/` at build time by `site/src/model/schema-ref.ts`: one page for each entity kind's `*.state.schema.json`, one for each standalone file (`transfer-bonus`, `airports`, `categories`), `timeline` (the envelope, events and changes) and `common` (the shared definitions). The per-kind wrapper files (`card.schema.json` and the like) only point at the timeline, so they have no page of their own. A page has one table per object level (field, type, required) with an anchor per field, and links to the raw file. The schemas carry no prose descriptions, so the tables have no description column; the shared definitions show their patterns. A new schema file gets a page without a code change; a `$ref` the reference can't resolve fails the build.
 
 ## Feeds
 

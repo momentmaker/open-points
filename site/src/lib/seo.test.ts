@@ -138,7 +138,8 @@ test("the Dataset JSON-LD declares license, creator and where to get it", () => 
   assert.equal(ld.license, "https://opendatacommons.org/licenses/odbl/1-0/");
   assert.equal(ld.creator.name, "iexj");
   assert.deepEqual(ld.distribution, [
-    { "@type": "DataDownload", encodingFormat: "application/zip", contentUrl: "https://github.com/momentmaker/open-points/archive/refs/heads/main.zip" },
+    { "@type": "DataDownload", name: "open-points repository", url: "https://github.com/momentmaker/open-points", encodingFormat: "application/zip", contentUrl: "https://github.com/momentmaker/open-points/archive/refs/heads/main.zip" },
+    { "@type": "DataDownload", name: "llms-full.txt", url: "https://op.iexj.com/llms-full.txt", encodingFormat: "text/plain", contentUrl: "https://op.iexj.com/llms-full.txt" },
   ]);
   assert.equal(ld.dateModified, "2026-12-09");
   assert.match(ld.description, /97 travel credit cards/);

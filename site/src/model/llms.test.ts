@@ -100,6 +100,13 @@ test("the index follows the llms.txt shape and links every section and the full 
   for (const line of text.split("\n").filter((l) => l.startsWith("- "))) assert.match(line, /^- \[[^\]]+\]\(https?:\/\/[^)\s]+\): .+/);
 });
 
+test("the index links the Data page on this site, not the repository folder", () => {
+  const ds = withPremier();
+  const text = llmsIndex(ds, TODAY, entityPages(ds, TODAY));
+  assert.match(text, new RegExp(`^- \\[Data\\]\\(${SITE_URL}/data/\\): `, "m"));
+  assert.doesNotMatch(text, /github\.com\/[^)]*\/data\//);
+});
+
 test("the index counts cards as of the cards we track", () => {
   const ds = withPremier();
   const text = llmsIndex(ds, TODAY, entityPages(ds, TODAY));

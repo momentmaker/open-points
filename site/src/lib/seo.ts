@@ -8,6 +8,7 @@ import { displayName } from "../model/names.js";
 import type { ProgramView } from "../model/program.js";
 import { withArticle } from "../model/summary.js";
 import type { CardOffer, CardView } from "../model/view.js";
+import { distributionJsonLd } from "./distribution.js";
 import { dateWindow, listText, money, plural, points } from "./format.js";
 import { memberCount, VARIES } from "./labels.js";
 
@@ -221,6 +222,6 @@ export function datasetJsonLd(dateModified: string, cards: number): object {
     creator: { "@type": "Organization", name: "iexj", url: "https://iexj.com" },
     isAccessibleForFree: true,
     dateModified,
-    distribution: [{ "@type": "DataDownload", encodingFormat: "application/zip", contentUrl: "https://github.com/momentmaker/open-points/archive/refs/heads/main.zip" }],
+    distribution: distributionJsonLd(),
   };
 }
