@@ -17,8 +17,8 @@ export const TOOLS: readonly Tool[] = [
     path: "/tools/award-price/",
     name: "Award price",
     description: "What a flight costs in each program's points, from its published chart.",
-    example: "/tools/award-price/?from=JFK&to=HND&cabin=BUSINESS&carrier=JL",
-    live: false,
+    example: "/tools/award-price/?from=JFK&to=HND&cabin=business&carrier=JL",
+    live: true,
   },
   {
     id: "points",

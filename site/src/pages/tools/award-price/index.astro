@@ -1,0 +1,165 @@
+---
+import ToolPage from "../../../components/ToolPage.astro";
+import { siteData } from "../../../lib/data";
+import { TOOLS } from "../../../lib/tools";
+import { carrierOptions } from "../../../model/award-tool";
+
+const tool = TOOLS.find((t) => t.id === "award-price")!;
+const { dataset, dataDate } = siteData();
+const carriers = carrierOptions(dataset, dataDate);
+
+const title = "Award price";
+const description = "Enter a flight's airports, cabin and airline and see what each program we track charges for it in points, from its published award chart.";
+const CABIN_OPTIONS = [
+  { value: "economy", label: "Economy" },
+  { value: "premium", label: "Premium economy" },
+  { value: "business", label: "Business" },
+  { value: "first", label: "First" },
+];
+---
+
+<ToolPage tool={tool} title={title} description={description}>
+  <p slot="intro">Enter where you fly from and to, the cabin and the airline that operates the flight, and see what each program we track charges for it in points, from its published chart. Where a price isn't recorded, it says so and why rather than guessing.</p>
+
+  <form slot="form" class="panel award-form" method="get" action="/tools/award-price/" novalidate data-award-form>
+    <div class="field">
+      <label for="award-from">From</label>
+      <input id="award-from" name="from" type="text" list="award-airports" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="JFK" />
+    </div>
+    <div class="field">
+      <label for="award-to">To</label>
+      <input id="award-to" name="to" type="text" list="award-airports" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="HND" />
+    </div>
+    <div class="field">
+      <label for="award-cabin">Cabin</label>
+      <select id="award-cabin" name="cabin">
+        <option value="">Choose a cabin</option>
+        {CABIN_OPTIONS.map((c) => <option value={c.value}>{c.label}</option>)}
+      </select>
+    </div>
+    <div class="field">
+      <label for="award-date">Travel date (optional)</label>
+      <input id="award-date" name="date" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" placeholder="YYYY-MM-DD" />
+    </div>
+    <div class="field">
+      <label for="award-via">Connections (optional)</label>
+      <input id="award-via" name="via" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="NRT, ICN" aria-describedby="award-via-hint" />
+      <span id="award-via-hint" class="hint muted">Airport codes, separated by commas</span>
+    </div>
+    <fieldset class="airlines">
+      <legend>Airline that operates the flight</legend>
+      <div class="field">
+        <label for="award-carrier-filter">Filter airlines</label>
+        <input id="award-carrier-filter" type="search" autocomplete="off" spellcheck="false" placeholder="Name or code" data-carrier-filter />
+      </div>
+      <p class="picked muted" data-carrier-picked>No airline picked yet.</p>
+      <ul class="carrier-list" data-carrier-list>
+        {carriers.map((c) => (
+          <li data-carrier-search={`${c.name} ${c.code}`.toLowerCase()}>
+            <label><input type="checkbox" name="carrier" value={c.code} data-carrier-name={c.name} /> {c.name} <span class="num muted">{c.code}</span></label>
+          </li>
+        ))}
+      </ul>
+    </fieldset>
+    <datalist id="award-airports"></datalist>
+    <button type="submit">Price it</button>
+    <div class="messages" role="status" data-award-messages></div>
+  </form>
+
+  <div class="award" data-award-output>
+    <p class="muted">Loading the award charts…</p>
+  </div>
+
+  <Fragment slot="noscript">
+    <p>This tool needs JavaScript. Without it, the <a href="/charts/">award charts</a> list every price we've recorded, the <a href="/programs/">program pages</a> show which airlines each program books and which bank points transfer to it, and the <a href="/airlines/">airline pages</a> list the programs that book each airline.</p>
+  </Fragment>
+</ToolPage>
+
+<script>
+  import "../../../scripts/award-tool";
+</script>
+
+<style>
+  .award-form {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+    gap: var(--s3);
+    align-items: end;
+  }
+  .field { display: grid; gap: var(--s1); min-width: 0; }
+  label, legend { font-size: 0.875rem; color: var(--ink-2); }
+  .hint { font-size: 0.75rem; }
+  select, input[type="text"], input[type="search"] {
+    width: 100%;
+    min-height: 2.5rem;
+    padding: var(--s1) var(--s2);
+    background: var(--ground);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--r-chip);
+  }
+  .airlines {
+    grid-column: 1 / -1;
+    display: grid;
+    gap: var(--s2);
+    min-width: 0;
+    margin: 0;
+    padding: var(--s3);
+    border: 1px solid var(--line);
+    border-radius: var(--r-chip);
+  }
+  .airlines legend { padding: 0 var(--s1); }
+  .picked { margin: 0; font-size: 0.875rem; max-width: none; }
+  .carrier-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+    gap: 0 var(--s3);
+    max-height: 14rem;
+    overflow-y: auto;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .carrier-list label {
+    display: flex;
+    gap: var(--s2);
+    align-items: center;
+    min-height: 2rem;
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .carrier-list .num { font-size: 0.75rem; }
+  button {
+    min-height: 2.5rem;
+    padding: var(--s1) var(--s4);
+    background: var(--flap);
+    color: var(--flap-ink);
+    border: 1px solid var(--flap);
+    border-radius: var(--r-chip);
+    cursor: pointer;
+  }
+  .messages { grid-column: 1 / -1; }
+  .messages:empty { display: none; }
+  .messages :global(p) { margin: 0; color: var(--bad); }
+  .award :global(.award-group) { margin-bottom: var(--s5); }
+  .award :global(.award-group h2) { margin-bottom: var(--s1); }
+  .award :global(.chart-label) { margin: 0 0 var(--s2); font-size: 0.875rem; color: var(--ink-2); }
+  .award :global(.table-wrap) { padding: 0; }
+  .award :global(th.program) {
+    font-family: inherit;
+    font-size: inherit;
+    text-transform: none;
+    letter-spacing: normal;
+    color: inherit;
+    white-space: normal;
+  }
+  .award :global(th.program a) { font-weight: 500; }
+  .award :global(.chart-link) { display: block; font-size: 0.75rem; }
+  .award :global(td.price) { font-family: var(--f-num); }
+  .award :global(td.price.unknown) { color: var(--ink-2); font-family: inherit; }
+  .award :global(tr.detail td) { padding-top: 0; font-size: 0.8125rem; }
+  .award :global(tr.detail p), .award :global(tr.detail ul) { margin: 0 0 var(--s1); max-width: none; }
+  .award :global(.detail-lines) { padding-left: var(--s4); }
+  .award :global(.label) { color: var(--ink-2); }
+  .award :global(details ul) { padding-left: var(--s4); }
+  .award :global(details a) { overflow-wrap: anywhere; }
+</style>

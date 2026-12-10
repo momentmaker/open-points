@@ -1,9 +1,10 @@
 import type { Dataset } from "../../../src/dataset.js";
 import type { CardStatus } from "./view.js";
+import type { ReachIndex } from "./award-tool.js";
 import type { PointsIndex, PointsProgram, PointsTransfer } from "./points-tool.js";
 import { named } from "./entity.js";
 import { programView, slugOf, statesOf, windowText, type ProgramView } from "./program.js";
-import type { TransferLine } from "./transfers.js";
+import { programType, transferLines, type TransferLine } from "./transfers.js";
 
 const cardKey = (id: string) => id.split("/").slice(2).join("/");
 
@@ -70,4 +71,16 @@ export function pointsIndex(dataset: Dataset, today: string): PointsIndex {
     cards[cardKey(id)] = { name, path, program, status: state.status as CardStatus };
   }
   return { today, programs, carriers, alliances, cards };
+}
+
+export function reachIndex(dataset: Dataset, today: string): ReachIndex {
+  const reach: ReachIndex = {};
+  for (const line of transferLines(dataset, today)) {
+    if (line.status !== "active" || line.fromType !== "bank" || programType(dataset, line.to.id, today) !== "airline") continue;
+    const record = transferRecord(line);
+    const otherRatios = [...new Set(Object.values(record.ratioByCard).filter((ratio) => ratio !== record.ratio))].sort();
+    const entry = { bank: line.from.id, name: line.from.name, path: line.from.path, ratio: record.ratio, onlyCards: record.onlyCards, cardRuleRecorded: record.cardRuleRecorded, otherRatios };
+    reach[line.to.id] = [...(reach[line.to.id] ?? []), entry];
+  }
+  return reach;
 }
