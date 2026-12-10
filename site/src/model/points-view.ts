@@ -1,5 +1,5 @@
-import { minimumText, statusText } from "../lib/labels.js";
-import { parseFrom, reach, undetermined, type PointsFrom, type PointsIndex, type Reach, type ReachFilter } from "./points-tool.js";
+import { cardRuleUnrecorded, minimumText, onlyCardsLead, statusText } from "../lib/labels.js";
+import { parseFrom, reach, undetermined, unrecordedForCard, type PointsFrom, type PointsIndex, type Reach, type ReachFilter } from "./points-tool.js";
 
 export type Part = string | { text: string; href: string };
 export type Line = Part[];
@@ -25,6 +25,7 @@ export interface ResultsView {
   rows: RowView[];
   empty: string | null;
   undetermined: Line | null;
+  unrecorded: Line | null;
 }
 
 const NOT_RECORDED = "Not recorded";
@@ -48,6 +49,10 @@ export function parseFilter(index: PointsIndex, raw: { alliance?: string; carrie
 
 const link = (name: string, path: string): Part => ({ text: name, href: path });
 
+function programLinks(index: PointsIndex, ids: string[]): Line {
+  return ids.flatMap((id, i): Line => [...(i > 0 ? [", "] : []), link(index.programs[id]!.name, index.programs[id]!.path)]);
+}
+
 function cardLinks(index: PointsIndex, ids: string[]): Line {
   return ids.flatMap((id, i): Line => {
     const card = index.cards[id];
@@ -62,8 +67,8 @@ function ratioLines(index: PointsIndex, row: Reach, from: PointsFrom): Line[] {
   const byRatio = new Map<string, string[]>();
   for (const [card, ratio] of Object.entries(row.cardRatios)) if (ratio !== row.ratio) byRatio.set(ratio, [...(byRatio.get(ratio) ?? []), card]);
   for (const [ratio, cards] of byRatio) lines.push([`${ratio} with `, ...cardLinks(index, cards.sort())]);
-  if (!row.cardRuleRecorded) lines.push(["Which cards can transfer isn't recorded"]);
-  else if (row.onlyCards) lines.push(["Only from these of the cards we track: ", ...cardLinks(index, row.onlyCards)]);
+  if (!row.cardRuleRecorded) lines.push([cardRuleUnrecorded()]);
+  else if (row.onlyCards) lines.push([onlyCardsLead(), ...cardLinks(index, row.onlyCards)]);
   return lines;
 }
 
@@ -132,9 +137,15 @@ export function resultsView(index: PointsIndex, from: PointsFrom, filter: ReachF
   const unknown = undetermined(index, from, filter);
   const undeterminedLine: Line | null = unknown.length === 0 ? null : [
     `These programs don't record their partner airlines, so we can't say whether they reach ${filterWords(index, filter)}: `,
-    ...unknown.flatMap((id, i): Line => [...(i > 0 ? [", "] : []), link(index.programs[id]!.name, index.programs[id]!.path)]),
+    ...programLinks(index, unknown),
   ];
-  return { intro: introOf(index, from, all.filter((r) => r.hops === 1).length), rows, empty, undetermined: undeterminedLine };
+  const unrecorded = unrecordedForCard(index, from, filter);
+  const unrecordedLine: Line | null = unrecorded.length === 0 ? null : [
+    `${cardRuleUnrecorded()} for `,
+    ...programLinks(index, unrecorded),
+    unrecorded.length === 1 ? ", so it isn't listed for this card." : ", so they aren't listed for this card.",
+  ];
+  return { intro: introOf(index, from, all.filter((r) => r.hops === 1).length), rows, empty, undetermined: undeterminedLine, unrecorded: unrecordedLine };
 }
 
 type Card = PointsIndex["cards"][string];
@@ -155,8 +166,7 @@ export function startGroups(index: PointsIndex): { programs: { label: string; op
     Object.entries(index.programs).filter(([, p]) => keep(p)).map(([value, p]) => ({ value, label: p.name })).sort(byLabel);
   const issuers = new Map<string, StartOption[]>();
   for (const [value, card] of Object.entries(index.cards)) {
-    const issuer = value.split("/")[0]!;
-    issuers.set(issuer, [...(issuers.get(issuer) ?? []), { value, label: cardOptionLabel(card) }]);
+    issuers.set(card.issuerName, [...(issuers.get(card.issuerName) ?? []), { value, label: cardOptionLabel(card) }]);
   }
   return {
     programs: [

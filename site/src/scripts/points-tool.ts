@@ -79,6 +79,7 @@ function start(index: PointsIndex): void {
       ...view.intro.map((line) => h("p", {}, ...lineNodes(line))),
       ...(view.empty ? [h("p", {}, view.empty)] : [table(view.rows)]),
       ...(view.undetermined ? [h("p", { class: "muted" }, ...lineNodes(view.undetermined))] : []),
+      ...(view.unrecorded ? [h("p", { class: "muted" }, ...lineNodes(view.unrecorded))] : []),
     );
   }
 

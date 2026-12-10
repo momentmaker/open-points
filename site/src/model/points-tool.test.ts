@@ -3,10 +3,11 @@ import assert from "node:assert/strict";
 import { join } from "node:path";
 import { loadDataset } from "../../../src/dataset.js";
 import { REPO_ROOT } from "../lib/data.js";
-import { ALLIANCE, entity, event } from "./fixtures.js";
+import { ALLIANCE, card, cardState, entity, event } from "./fixtures.js";
 import { AIR, BANK, programDataset, transfer } from "./program-fixtures.js";
 import { pointsIndex, transferRecord } from "./points-index.js";
-import { parseFrom, reach, undetermined, type PointsFrom } from "./points-tool.js";
+import { parseFrom, reach, undetermined, unrecordedForCard, type PointsFrom } from "./points-tool.js";
+import { cardView } from "./card.js";
 import { transferLines } from "./transfers.js";
 
 const TODAY = "2026-12-10";
@@ -47,7 +48,7 @@ test("carriers, alliances and cards are indexed for names, paths and links", () 
   assert.deepEqual(index.carriers["ta"], { name: "Test Airways A", path: "/airlines/ta/", alliance: "test-alliance" });
   assert.deepEqual(index.carriers["tc"], { name: "Test Airways C", path: "/airlines/tc/", alliance: null });
   assert.deepEqual(index.alliances["test-alliance"], { name: "Test Alliance", path: "/alliances/test-alliance/" });
-  assert.deepEqual(index.cards[PREMIER], { name: "Test Bank Premier", path: "/cards/test-bank/premier/", program: "test-points", status: "active" });
+  assert.deepEqual(index.cards[PREMIER], { name: "Test Bank Premier", path: "/cards/test-bank/premier/", program: "test-points", status: "active", issuer: "test-bank", issuerName: "Test Bank" });
   assert.equal(index.cards[CLOSED]!.status, "closed-to-new");
 });
 
@@ -180,4 +181,33 @@ test("real data: Asiana is in a Star Alliance program's airlines with its leavin
   const holders = Object.values(real.programs).filter((p) => p.allianceAirlines.includes("oz") || p.operator === "oz");
   assert.ok(holders.length > 0);
   assert.ok(holders.some((p) => p.leaving["oz"] === "Dec 16, 2026"));
+});
+
+test("a card's issuer comes from its recorded issuer, named as the issuer page names it, not from its folder", () => {
+  const other = entity("us/issuers/other-bank", { links: { official: "https://example.com" }, name: { en: "Other Bank" }, parent: "none" });
+  const moved = card("us/cards/test-bank/moved", cardState({ name: { en: "Moved" }, family: "moved", issuer: "us/issuers/other-bank" }));
+  const cards = pointsIndex(programDataset([other, moved]), TODAY).cards;
+  assert.deepEqual([cards["test-bank/moved"]!.issuer, cards["test-bank/moved"]!.issuerName], ["other-bank", "Other Bank"]);
+});
+
+test("for a card, a transfer whose card rule isn't recorded is named apart, not left out silently", () => {
+  const unrecorded = pointsIndex(programDataset([transfer(BANK, AIR, { requires_any_card: null })]), TODAY);
+  assert.deepEqual(unrecordedForCard(unrecorded, cardOf(PREMIER), {}), ["test-air"]);
+  assert.deepEqual(unrecordedForCard(unrecorded, cardOf(PREMIER), { carrier: "tc" }), ["test-air"]);
+  assert.deepEqual(unrecordedForCard(unrecorded, cardOf(PREMIER), { carrier: "td" }), []);
+  assert.deepEqual(unrecordedForCard(unrecorded, programOf("test-points"), {}), []);
+  assert.deepEqual(unrecordedForCard(index, cardOf(PREMIER), {}), []);
+});
+
+test("real data: for every card, the points tool reaches the same programs at the same ratios as the card page", () => {
+  const { dataset } = loadDataset(join(REPO_ROOT, "data"));
+  const real = pointsIndex(dataset, TODAY);
+  for (const key of Object.keys(real.cards)) {
+    const page = cardView(dataset, `us/cards/${key}`, TODAY, null);
+    assert.ok(page, key);
+    const tool = reach(real, cardOf(key)).filter((r) => r.hops === 1).map((r) => [`global/programs/${r.program}`, r.ratio]);
+    const fromPage = page.transfers.map((t) => [t.programId, t.ratio]);
+    const sort = (rows: (string | null)[][]) => rows.map((r) => JSON.stringify(r)).sort();
+    assert.deepEqual(sort(tool), sort(fromPage), key);
+  }
 });

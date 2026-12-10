@@ -36,7 +36,7 @@ function showMessages(box: HTMLElement, messages: string[]): void {
 }
 
 function banksNode(row: QuoteRow): HTMLElement | null {
-  if (row.kind !== "priced") return null;
+  if (row.kind === "unknown") return null;
   if (row.banks.length === 0) return h("p", {}, h("span", { class: "label" }, "Transfer from: "), "no bank transfers to this program are recorded");
   const items = row.banks.map((bank) => h("li", {},
     link(bank.path, bank.name),

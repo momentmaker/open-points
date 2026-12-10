@@ -75,6 +75,14 @@ export function networkName(network: string | null): string {
   return NETWORKS[network] ?? network;
 }
 
+export function onlyCardsLead(): string {
+  return "Of the cards we track, only ";
+}
+
+export function cardRuleUnrecorded(): string {
+  return "Which cards can transfer: not recorded";
+}
+
 export function statusText(status: CardStatus): string | null {
   return STATUSES[status];
 }

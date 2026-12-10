@@ -2,7 +2,6 @@
 import ToolPage from "../../../components/ToolPage.astro";
 import { siteData } from "../../../lib/data";
 import { TOOLS } from "../../../lib/tools";
-import { entityName } from "../../../model/names";
 import { pointsIndex } from "../../../model/points-index";
 import { startGroups } from "../../../model/points-view";
 
@@ -13,8 +12,7 @@ const byName = (a: { name: string }, b: { name: string }) => a.name.localeCompar
 
 const groups = startGroups(index);
 const banks = Object.entries(index.programs).filter(([, p]) => p.type === "bank").map(([slug, p]) => ({ slug, name: p.name, path: p.path })).sort(byName);
-const issuerLabel = (slug: string) => `${dataset.entities.has(`us/issuers/${slug}`) ? entityName(dataset, `us/issuers/${slug}`, today, "points tool") : slug} cards`;
-const cardGroups = groups.cards.map((g) => ({ label: issuerLabel(g.issuer), options: g.options })).sort((a, b) => a.label.localeCompare(b.label, "en-US"));
+const cardGroups = groups.cards.map((g) => ({ label: `${g.issuer} cards`, options: g.options }));
 const alliances = Object.entries(index.alliances).map(([slug, a]) => ({ slug, name: a.name })).sort(byName);
 
 const title = "Where can my points go";

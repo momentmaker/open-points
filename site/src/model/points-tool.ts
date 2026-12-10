@@ -28,7 +28,7 @@ export interface PointsIndex {
   programs: Record<string, PointsProgram>;
   carriers: Record<string, { name: string; path: string; alliance: string | null }>;
   alliances: Record<string, { name: string; path: string }>;
-  cards: Record<string, { name: string; path: string; program: string; status: CardStatus }>;
+  cards: Record<string, { name: string; path: string; program: string; status: CardStatus; issuer: string; issuerName: string }>;
 }
 
 export type PointsFrom = { kind: "program"; id: string } | { kind: "card"; id: string };
@@ -118,6 +118,18 @@ function matches(index: PointsIndex, row: Reach, filter: ReachFilter): boolean {
 
 export function reach(index: PointsIndex, from: PointsFrom, filter: ReachFilter = {}): Reach[] {
   return unfiltered(index, from).filter((row) => matches(index, row, filter));
+}
+
+export function unrecordedForCard(index: PointsIndex, from: PointsFrom, filter: ReachFilter): string[] {
+  if (from.kind !== "card") return [];
+  const card = index.cards[from.id];
+  if (!card) return [];
+  return index.programs[card.program]!.out
+    .filter((t) => !t.cardRuleRecorded)
+    .map((t) => rowOf(index, t.to, 1, t, t.ratio))
+    .filter((row) => matches(index, row, filter) || !row.partnersRecorded)
+    .sort(byProgramName(index))
+    .map((row) => row.program);
 }
 
 export function undetermined(index: PointsIndex, from: PointsFrom, filter: ReachFilter): string[] {

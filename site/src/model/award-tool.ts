@@ -6,7 +6,7 @@ import { canBook } from "../../../src/routes.js";
 import { stateOf, type Dataset } from "../../../src/state.js";
 import { date, points } from "../lib/format.js";
 import { capitalized, keyLabel } from "../lib/key-label.js";
-import { sourceKindText } from "../lib/labels.js";
+import { cardRuleUnrecorded, onlyCardsLead, sourceKindText } from "../lib/labels.js";
 import { listParam, type Params } from "../lib/url-state.js";
 import { entityName } from "./names.js";
 import { entityPath } from "./paths.js";
@@ -237,7 +237,7 @@ const lastRead = (sources: Source[]): string | null => sources.filter((s) => s.t
 const verifiedText = (iso: string | null) => (iso === null ? null : `Last read from the program's own pages on ${isoDate(iso)}`);
 
 function bankNote(entry: ReachEntry): string | null {
-  const gate = !entry.cardRuleRecorded ? "Which cards: not recorded" : entry.onlyCards !== null ? "Only some cards (of the cards we track)" : null;
+  const gate = !entry.cardRuleRecorded ? cardRuleUnrecorded() : entry.onlyCards !== null ? `${onlyCardsLead()}some` : null;
   const others = entry.otherRatios.map((other) => `${other.ratio} with ${other.cards.join(", ")}`);
   const parts = [gate, ...others].filter((part) => part !== null);
   return parts.length > 0 ? parts.join("; ") : null;
@@ -267,7 +267,7 @@ export function quoteRow(dataset: Dataset, quote: AwardQuote, today: string, rea
     return { ...base, kind: "priced", price, detail: pricedDetail(quote), sources: sourceRows(quote.sources), verified: verifiedText(quote.verified_as_of), banks: bankRows(reach, quote.program) };
   }
   if (quote.status === "dynamic") {
-    return { ...base, kind: "dynamic", price: dynamicPrice(quote), detail: [], sources: sourceRows(quote.sources), verified: verifiedText(lastRead(quote.sources)), banks: [] };
+    return { ...base, kind: "dynamic", price: dynamicPrice(quote), detail: [], sources: sourceRows(quote.sources), verified: verifiedText(lastRead(quote.sources)), banks: bankRows(reach, quote.program) };
   }
   if (quote.status === "not-bookable") {
     const detail = quote.reason === "carrier" ? "This program doesn't book this airline" : "This program doesn't offer this cabin on this trip";

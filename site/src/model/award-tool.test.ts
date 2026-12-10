@@ -348,8 +348,8 @@ test("gated, unrecorded and per-card bank transfers carry their note", () => {
   };
   const row = onlyRow(datasetWith(), formOf(), reach);
   assert.deepEqual(row.banks, [
-    { name: "Bank A", path: "/programs/a/", ratio: null, note: "Which cards: not recorded" },
-    { name: "Bank B", path: "/programs/b/", ratio: "1:1", note: "Only some cards (of the cards we track)" },
+    { name: "Bank A", path: "/programs/a/", ratio: null, note: "Which cards can transfer: not recorded" },
+    { name: "Bank B", path: "/programs/b/", ratio: "1:1", note: "Of the cards we track, only some" },
     { name: "Bank C", path: "/programs/c/", ratio: "1:1", note: "10:7 with Bank Basic, Bank Plus" },
   ]);
 });
@@ -363,14 +363,17 @@ test("a gated or unrecorded transfer still names the cards with other ratios", (
     ],
   };
   assert.deepEqual(onlyRow(datasetWith(), formOf(), reach).banks.map((b) => b.note), [
-    "Only some cards (of the cards we track); 10:7 with Bank Basic, Bank Plus",
-    "Which cards: not recorded; 10:7 with Bank Basic, Bank Plus",
+    "Of the cards we track, only some; 10:7 with Bank Basic, Bank Plus",
+    "Which cards can transfer: not recorded; 10:7 with Bank Basic, Bank Plus",
   ]);
 });
 
-test("only priced programs list banks", () => {
-  const reach: ReachIndex = { [XC]: [{ bank: "us/programs/a", name: "Bank A", path: "/programs/a/", ratio: "1:1", onlyCards: null, cardRuleRecorded: true, otherRatios: [] }] };
-  assert.deepEqual(onlyRow(datasetWith(), formOf({ carriers: [carrier("xc")] }), reach).banks, []);
+test("priced and dynamic programs list banks; unknown rows don't", () => {
+  const bankA = { bank: "us/programs/a", name: "Bank A", path: "/programs/a/", ratio: "1:1", onlyCards: null, cardRuleRecorded: true, otherRatios: [] };
+  assert.deepEqual(onlyRow(datasetWith(), formOf({ carriers: [carrier("xc")] }), { [XC]: [bankA] }).banks, []);
+  const dynamic = onlyRow(datasetWith((w) => setChart(w, awardChartState({ pricing: "dynamic", tables: null, zones: null }))), formOf(), { [XA]: [bankA] });
+  assert.equal(dynamic.kind, "dynamic");
+  assert.deepEqual(dynamic.banks, [{ name: "Bank A", path: "/programs/a/", ratio: "1:1", note: null }]);
 });
 
 test("quoteRow names the program from its entity", () => {
@@ -422,7 +425,7 @@ test("real data: Citi ThankYou to Asia Miles names the cards that transfer at 10
   const row = awardResults(dataset, form.form, TODAY, reachIndex(dataset, TODAY))[0]!.rows.find((r) => r.program.name === "Asia Miles");
   const citi = row?.banks.find((b) => b.name === "Citi ThankYou Rewards");
   assert.equal(citi?.ratio, "1:1");
-  assert.match(citi?.note ?? "", /^Only some cards \(of the cards we track\); 10:7 with .*Double Cash/);
+  assert.match(citi?.note ?? "", /^Of the cards we track, only some; 10:7 with .*Double Cash/);
 });
 
 test("real data: JFK to CDG on AF marks a round-trip price and sorts it after the one-way prices", () => {

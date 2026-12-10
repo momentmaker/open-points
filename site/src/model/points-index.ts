@@ -68,7 +68,8 @@ export function pointsIndex(dataset: Dataset, today: string): PointsIndex {
     const program = slugOf(state.program);
     if (!Object.hasOwn(programs, program)) continue;
     const { name, path } = named(dataset, id, today);
-    cards[cardKey(id)] = { name, path, program, status: state.status as CardStatus };
+    const issuer = named(dataset, state.issuer, today);
+    cards[cardKey(id)] = { name, path, program, status: state.status as CardStatus, issuer: slugOf(issuer.id), issuerName: issuer.name };
   }
   return { today, programs, carriers, alliances, cards };
 }

@@ -41,7 +41,7 @@ test("a card source resolves its ratio and shows no gate notes", () => {
 });
 
 test("a program source says which cards a gated transfer is for, and which cards get a different ratio", () => {
-  assert.deepEqual(rowOf("test-points", "Test Air").ratio.map(text), ["1:1", "Only from these of the cards we track: Test Bank Premier"]);
+  assert.deepEqual(rowOf("test-points", "Test Air").ratio.map(text), ["1:1", "Of the cards we track, only Test Bank Premier"]);
   assert.deepEqual(rowOf("test-points", "Test Hotel").ratio.map(text), ["1:1", "4:3 with Test Bank Basic"]);
 });
 
@@ -53,7 +53,15 @@ test("a ratio nobody recorded says so", () => {
 test("an unrecorded card rule is stated, never shown as open to all", () => {
   const unrecorded = pointsIndex(programDataset([transfer(BANK, AIR, { requires_any_card: null })]), TODAY);
   const row = resultsView(unrecorded, { kind: "program", id: "test-points" }, {}).rows.find((r) => r.program.name === "Test Air")!;
-  assert.deepEqual(row.ratio.map(text), ["1:1", "Which cards can transfer isn't recorded"]);
+  assert.deepEqual(row.ratio.map(text), ["1:1", "Which cards can transfer: not recorded"]);
+});
+
+test("for a card, transfers whose card rule isn't recorded are named under the table, not shown as reachable", () => {
+  const unrecorded = pointsIndex(programDataset([transfer(BANK, AIR, { requires_any_card: null })]), TODAY);
+  const result = resultsView(unrecorded, { kind: "card", id: "test-bank/premier" }, {});
+  assert.equal(result.rows.some((r) => r.program.name === "Test Air"), false);
+  assert.equal(result.unrecorded && text(result.unrecorded), "Which cards can transfer: not recorded for Test Air, so it isn't listed for this card.");
+  assert.equal(view("test-bank/premier").unrecorded, null);
 });
 
 test("each program's airlines come in groups, with an unrecorded partner list worded as such", () => {
@@ -110,10 +118,10 @@ test("each card status is worded as the card page words it, and never claims poi
 });
 
 test("a card's option label carries its status in the card page's words", () => {
-  assert.equal(cardOptionLabel({ name: "X", path: "", program: "p", status: "active" }), "X");
-  assert.equal(cardOptionLabel({ name: "X", path: "", program: "p", status: "discontinued" }), "X (discontinued)");
-  assert.equal(cardOptionLabel({ name: "X", path: "", program: "p", status: "product-change-only" }), "X (product change only)");
-  assert.equal(cardOptionLabel({ name: "X", path: "", program: "p", status: "closed-to-new" }), "X (closed to new applicants)");
+  assert.equal(cardOptionLabel({ name: "X", path: "", program: "p", issuer: "i", issuerName: "I", status: "active" }), "X");
+  assert.equal(cardOptionLabel({ name: "X", path: "", program: "p", issuer: "i", issuerName: "I", status: "discontinued" }), "X (discontinued)");
+  assert.equal(cardOptionLabel({ name: "X", path: "", program: "p", issuer: "i", issuerName: "I", status: "product-change-only" }), "X (product change only)");
+  assert.equal(cardOptionLabel({ name: "X", path: "", program: "p", issuer: "i", issuerName: "I", status: "closed-to-new" }), "X (closed to new applicants)");
 });
 
 test("an airline leaving its alliance shows the date beside it", () => {
@@ -128,7 +136,7 @@ test("an airline leaving its alliance shows the date beside it", () => {
 test("the starting list holds bank programs, then any other program with transfers out, then cards by issuer", () => {
   const groups = startGroups(index);
   assert.deepEqual(groups.programs.map((g) => [g.label, g.options.map((o) => o.value)]), [["Bank programs", ["test-points"]], ["Other programs with transfers", ["test-hotel"]]]);
-  assert.deepEqual(groups.cards.map((g) => [g.issuer, g.options.map((o) => o.value)]), [["test-bank", ["test-bank/basic", "test-bank/closed", "test-bank/premier"]]]);
+  assert.deepEqual(groups.cards.map((g) => [g.issuer, g.options.map((o) => o.value)]), [["Test Bank", ["test-bank/basic", "test-bank/closed", "test-bank/premier"]]]);
 });
 
 const resolve = (raw: { from?: string; alliance?: string; carrier?: string }, unknown: string[] = []) => resolveInputs(index, raw, unknown);
