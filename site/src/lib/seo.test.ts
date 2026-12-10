@@ -1,4 +1,9 @@
 import { test } from "node:test";
+import { join } from "node:path";
+import { loadDataset } from "../../../src/dataset.js";
+import { REPO_ROOT } from "./data.js";
+import { cardsIndex } from "../model/cards-index.js";
+import { money } from "./format.js";
 import assert from "node:assert/strict";
 import { baseEntities, card, cardState, dataset, fixtureDataset, knownCardView, offer, pointsReward, PREMIER, upTo } from "../model/fixtures.js";
 import { entityBasics } from "../model/entity.js";
@@ -11,7 +16,7 @@ import { issuerView } from "../model/issuer.js";
 import { awardChartView, hotelChartView } from "../model/chart.js";
 import { entity } from "../model/fixtures.js";
 import { transferMatrix } from "../model/matrix.js";
-import { allianceTitle, awardChartTitle, changesTitle, matrixDescription, matrixTitle, breadcrumbJsonLd, chartJsonLd, hotelChartTitle, cardDescription, cardJsonLd, cardTitle, carrierJsonLd, carrierTitle, datasetJsonLd, entityDescription, entityTitle, issuerTitle, monthDescription, programJsonLd, programTitle, webPageJsonLd } from "./seo.js";
+import { DANGLING, allianceTitle, awardChartTitle, changesTitle, matrixDescription, matrixTitle, breadcrumbJsonLd, chartJsonLd, hotelChartTitle, cardDescription, cardJsonLd, cardTitle, carrierJsonLd, carrierTitle, datasetJsonLd, entityDescription, entityTitle, issuerTitle, monthDescription, programJsonLd, programTitle, webPageJsonLd } from "./seo.js";
 
 const URL = "https://op.iexj.com/cards/test-bank/premier/";
 const cardView = knownCardView;
@@ -379,4 +384,53 @@ test("an abbreviation like U.S. is not taken for the end of a sentence", () => {
   const d = entityDescription(text);
   assert.ok(d.length > "As of Dec 10, 2026, the U.S.".length);
   assert.ok(d.endsWith("…"));
+});
+
+const FILLER = "Words that fill the line with plain text so the cut falls where the test wants it to fall";
+
+test("a description is never cut inside an open parenthesis", () => {
+  const text = `${FILLER}, then a welcome offer of up to 100,000 points (varies by applicant) and more words that go on and on`;
+  const d = entityDescription(text);
+  assert.ok(d.length <= 160);
+  assert.ok((d.match(/\(/g) ?? []).length === (d.match(/\)/g) ?? []).length);
+  const open = entityDescription(`${FILLER} ${"x ".repeat(18)}of up to 100,000 points (varies by applicant) after more`);
+  assert.doesNotMatch(open, /\([^)]*…$/);
+});
+
+test("a trailing comparison clause is dropped whole, not left as 'the highest'", () => {
+  const text = `${FILLER} after $4,000 in 3 months, the highest of 3 offers recorded since 2019 and more words follow`;
+  const d = entityDescription(text);
+  assert.doesNotMatch(d, /highest|, the/);
+  assert.ok(d.endsWith("…"));
+  assert.doesNotMatch(d, /[\d$]…$/);
+});
+
+test("Inc., No., Co., e.g. and i.e. are not sentence ends", () => {
+  for (const abbreviation of ["Inc.", "No.", "Co.", "e.g.", "i.e."]) {
+    const text = `${FILLER} and ${abbreviation} ${"then more words and words ".repeat(5)}`;
+    const d = entityDescription(text);
+    assert.ok(d.endsWith("…"), abbreviation);
+    assert.ok(d.length > FILLER.length, abbreviation);
+  }
+});
+
+test("over the real dataset no description ends inside a parenthesis, after a number, on a dangling word or in a comparison clause, and a card's fee stays", () => {
+  const real = loadDataset(join(REPO_ROOT, "data")).dataset;
+  const today = "2026-12-09";
+  const rows = cardsIndex(real, today);
+  assert.ok(rows.length > 90);
+  const bad: string[] = [];
+  for (const row of rows) {
+    const v = knownCardView(real, row.id, today, null);
+    const d = cardDescription(v);
+    const body = d.endsWith("…") ? d.slice(0, -1) : d;
+    const last = body.split(" ").at(-1)!.replace(/[,;:.]+$/, "").toLowerCase();
+    if ((body.match(/\(/g) ?? []).length !== (body.match(/\)/g) ?? []).length) bad.push(`${row.id}: open parenthesis`);
+    if (d.endsWith("…") && /[\d$%]$/.test(body)) bad.push(`${row.id}: ends after a number`);
+    if (d.endsWith("…") && DANGLING.has(last)) bad.push(`${row.id}: ends on "${last}"`);
+    if (d.endsWith("…") && /, (the (highest|lowest|usual)|above|below)\b[^,]*$/i.test(body)) bad.push(`${row.id}: ends inside a comparison clause`);
+    const fee = v.fee.cents === null ? null : v.fee.cents === 0 ? "no annual fee" : money(v.fee.cents);
+    if (fee !== null && !d.includes(fee)) bad.push(`${row.id}: lost its fee ${fee}`);
+  }
+  assert.deepEqual(bad, []);
 });

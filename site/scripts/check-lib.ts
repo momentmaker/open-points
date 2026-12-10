@@ -393,5 +393,11 @@ function stringLeaks(value: unknown, at: string): string[] {
 }
 
 export function toolDataTextProblems(data: Record<string, string>): string[] {
-  return Object.entries(data).flatMap(([path, text]) => stringLeaks(JSON.parse(text), "").map((p) => `${path}: ${p}`));
+  return Object.entries(data).flatMap(([path, text]) => {
+    try {
+      return stringLeaks(JSON.parse(text), "").map((p) => `${path}: ${p}`);
+    } catch {
+      return [`${path}: is not valid JSON`];
+    }
+  });
 }

@@ -394,3 +394,7 @@ test("a tool data file with a string value that leaked is reported with its path
     `/tools/data/cards.json: cards[1].note shows "NaN"`,
   ]);
 });
+
+test("a tool data file that is not JSON is reported by name", () => {
+  assert.deepEqual(toolDataTextProblems({ "/tools/data/bad.json": "{nope" }), ["/tools/data/bad.json: is not valid JSON"]);
+});

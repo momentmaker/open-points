@@ -37,28 +37,37 @@ function offerTitle(v: CardView): string | null {
   return `${upTo}${points(v.offer.points)}-point offer`;
 }
 
-const DANGLING = new Set(["and", "or", "after", "with", "for", "of", "to", "in", "by", "a", "an", "the", "as", "at", "on", "from", "than", "plus", "its", "up", "we've", "above", "below", "usual"]);
+export const DANGLING = new Set(["and", "or", "after", "with", "for", "of", "to", "in", "by", "a", "an", "the", "as", "at", "on", "from", "than", "plus", "its", "up", "we've", "above", "below", "usual"]);
 
-function dropTrailingFragment(words: string[]): string[] {
-  const kept = [...words];
-  while (kept.length > 1) {
-    const last = kept[kept.length - 1].replace(/[,;:.]+$/, "");
-    if (!/\d$|%$/.test(last) && !DANGLING.has(last.toLowerCase())) break;
-    kept.pop();
+const QUALIFIER_CLAUSE = /, (the (highest|lowest|usual)|above|below)\b[^,]*$/i;
+const ABBREVIATION_END = /(?<!\b[A-Z])(?<!\b(?:Inc|No|Co|e\.g|i\.e))[.!?](?=\s)/g;
+
+function dropTrailingFragment(text: string): string {
+  let kept = text;
+  for (;;) {
+    const open = kept.lastIndexOf("(");
+    const unclosed = open >= 0 && open > kept.lastIndexOf(")");
+    const next = unclosed
+      ? kept.slice(0, open)
+      : kept.replace(QUALIFIER_CLAUSE, "").replace(/\s+\S*$/, (tail) => {
+        const last = tail.trim().replace(/[,;:.]+$/, "");
+        return /\d$|%$/.test(last) || DANGLING.has(last.toLowerCase()) ? "" : tail;
+      });
+    const trimmed = next.replace(/[\s,;:.]+$/, "");
+    if (trimmed === kept || trimmed === "" || !/\s/.test(trimmed)) return trimmed === "" ? kept : trimmed;
+    kept = trimmed;
   }
-  return kept;
 }
 
-function clipped(text: string): string {
+function clipped(text: string, atSentence = true): string {
   if (text.length <= TEXT_MAX) return text;
   const room = text.slice(0, TEXT_MAX + 1);
-  const sentenceEnd = Math.max(...[...room.matchAll(/(?<!\b[A-Z])[.!?](?=\s)/g)].map((m) => m.index), -1);
-  if (sentenceEnd > 0) return room.slice(0, sentenceEnd + 1);
+  const sentenceEnd = Math.max(...[...room.matchAll(ABBREVIATION_END)].map((m) => m.index), -1);
+  if (atSentence && sentenceEnd > 0) return room.slice(0, sentenceEnd + 1);
   const fitting = text.slice(0, TEXT_MAX);
   const space = fitting.lastIndexOf(" ");
   if (space <= 0) return `${fitting.slice(0, TEXT_MAX - 1)}…`;
-  const words = dropTrailingFragment(fitting.slice(0, space).split(" "));
-  return `${words.join(" ").replace(/[,;:.]+$/, "")}…`;
+  return `${dropTrailingFragment(fitting.slice(0, space))}…`;
 }
 
 function nonEmpty(text: string, what: string): string {
@@ -96,7 +105,18 @@ export function cardTitle(v: CardView): string {
 }
 
 export function cardDescription(v: CardView): string {
-  return entityDescription(v.summary);
+  const description = entityDescription(v.summary);
+  const fee = feeText(v.fee.cents);
+  if (fee === null || description.includes(fee) || !v.summary.includes(fee)) return description;
+  const byWord = clipped(v.summary, false);
+  if (byWord.includes(fee)) return byWord;
+  const title = cardTitle(v);
+  return title.includes(fee) ? title : description;
+}
+
+function feeText(cents: number | null): string | null {
+  if (cents === null) return null;
+  return cents === 0 ? "no annual fee" : money(cents);
 }
 
 export function spendText(spendCents: number | null, months: number | null): string | null {
