@@ -278,6 +278,12 @@ test("an award chart's title counts its tables and zones, or says how it's price
   assert.equal(awardChartTitle(awardChart({ pricing: "unknown", zones: null, tables: null, distance_basis: null })), "Test Air award chart: pricing not recorded");
 });
 
+test("a chart title with zone maps but no zones says priced by distance, as its summary does", () => {
+  const v = awardChart();
+  const noZones = { ...v, zoneMaps: [...v.zoneMaps, ...v.zoneMaps], zoneCount: 0 };
+  assert.equal(awardChartTitle(noZones), "Test Air award chart: 1 price table, priced by distance");
+});
+
 test("a hotel chart's title counts categories and price levels", () => {
   const hotel = (state: Record<string, unknown>) =>
     known(hotelChartView(programDataset([entity("global/hotel-charts/test-hotel", { program: HOTEL_PROGRAM, categories: null, dynamic: null, notes: { free_night: null, other: null }, ...state })]), "global/hotel-charts/test-hotel", "2026-12-09"));

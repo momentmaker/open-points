@@ -350,8 +350,8 @@ function chartEntity(dataset: Dataset, id: string, kind: "award-chart" | "hotel-
 export const SEASONS_ENDED = "This chart's recorded seasons have all ended, so prices for future dates aren't recorded.";
 
 export function zonesText(v: { zoneMaps: ZoneMap[]; zoneCount: number }): string {
-  if (v.zoneMaps.length > 1) return plural(v.zoneMaps.length, "zone map");
-  return v.zoneCount > 0 ? plural(v.zoneCount, "zone") : "priced by distance";
+  if (v.zoneCount === 0) return "priced by distance";
+  return v.zoneMaps.length > 1 ? plural(v.zoneMaps.length, "zone map") : plural(v.zoneCount, "zone");
 }
 
 function awardSummary(v: Omit<AwardChartView, "summary" | "basics">, oneWay: string | null, today: string): string {
