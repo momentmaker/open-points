@@ -62,6 +62,7 @@ function baseTree(): Tree {
     ids: new Set([CARD, PROGRAM]),
     redirects: {},
     folders: { cards: "card", programs: "program" },
+    pathRule: "export function kindOfId(id) { return id.split(\"/\")[1]; }",
     dataFiles: new Map([
       [`data/${CARD}.json`, "hash-card"],
       [`data/${PROGRAM}.json`, "hash-program"],
@@ -88,7 +89,7 @@ function withoutData(tree: Tree, ...ids: string[]): Tree {
   return { ...tree, dataFiles, ids: new Set([...tree.ids].filter((id) => !ids.includes(id))) };
 }
 
-function compare(after: Tree, previous = "0.1.0"): BreakingReport {
+function compare(after: Tree, previous = "1.0.0"): BreakingReport {
   return compareTrees(baseTree(), after, previous);
 }
 
@@ -102,13 +103,13 @@ const P = `${STATE}#/properties`;
 
 test("an entity id removed without a redirect is breaking", () => {
   const report = compare(withoutData(baseTree(), CARD));
-  assertChange(report, `data/${CARD}.json`, "minor", /id removed/);
-  assert.equal(report.minimum, "minor");
+  assertChange(report, `data/${CARD}.json`, "major", /id removed/);
+  assert.equal(report.minimum, "major");
 });
 
 test("an entity id removed with a redirect to a missing id is breaking", () => {
   const after = { ...withoutData(baseTree(), CARD), redirects: { [CARD]: "us/cards/bank/nowhere" } };
-  assert.equal(compare(after).minimum, "minor");
+  assert.equal(compare(after).minimum, "major");
 });
 
 test("an entity id removed with a redirect to an existing id is data only", () => {
@@ -120,52 +121,57 @@ test("an entity id removed with a redirect to an existing id is data only", () =
 
 test("a redirect removed is breaking", () => {
   const before = { ...baseTree(), redirects: { "us/cards/bank/old": CARD } };
-  const report = compareTrees(before, baseTree(), "0.1.0");
-  assertChange(report, "redirects.json#/us~1cards~1bank~1old", "minor", /redirect removed/);
+  const report = compareTrees(before, baseTree(), "1.0.0");
+  assertChange(report, "redirects.json#/us~1cards~1bank~1old", "major", /redirect removed/);
 });
 
 test("a redirect retargeted to follow its target's own move is data only", () => {
   const before = { ...baseTree(), redirects: { "us/cards/bank/old": CARD } };
   const moved = withData(withoutData(baseTree(), CARD), { "data/us/cards/bank/card-new.json": "hash-card" });
   const after = { ...moved, redirects: { [CARD]: "us/cards/bank/card-new", "us/cards/bank/old": "us/cards/bank/card-new" } };
-  assert.equal(compareTrees(before, after, "0.1.0").minimum, "patch");
+  assert.equal(compareTrees(before, after, "1.0.0").minimum, "patch");
 });
 
 test("a redirect retargeted elsewhere is breaking", () => {
   const before = { ...baseTree(), redirects: { "us/cards/bank/old": CARD } };
   const after = { ...baseTree(), redirects: { "us/cards/bank/old": PROGRAM } };
-  assertChange(compareTrees(before, after, "0.1.0"), "redirects.json#/us~1cards~1bank~1old", "minor", /target changed/);
+  assertChange(compareTrees(before, after, "1.0.0"), "redirects.json#/us~1cards~1bank~1old", "major", /target changed/);
 });
 
 test("a schema file removed is breaking", () => {
   const report = compare(changed((t) => delete t.schemas[STATE]));
-  assertChange(report, STATE, "minor", /schema file removed/);
+  assertChange(report, STATE, "major", /schema file removed/);
 });
 
 test("a property removed from a schema is breaking", () => {
   const report = compare(changed((t) => delete t.schemas[STATE].properties.extra));
-  assertChange(report, `${P}/extra`, "minor", /property removed/);
+  assertChange(report, `${P}/extra`, "major", /property removed/);
 });
 
 test("a $defs entry removed is breaking", () => {
   const report = compare(changed((t) => delete t.schemas[COMMON].$defs.code));
-  assertChange(report, `${COMMON}#/$defs/code`, "minor", /removed/);
+  assertChange(report, `${COMMON}#/$defs/code`, "major", /removed/);
 });
 
 test("an existing property added to required is breaking", () => {
   const report = compare(changed((t) => t.schemas[STATE].required.push("extra")));
-  assertChange(report, `${STATE}#/required`, "minor", /"extra" added to required/);
+  assertChange(report, `${STATE}#/required`, "major", /"extra" added to required/);
 });
 
-test("a new required property is breaking", () => {
+test("a new property added as required is a minor change", () => {
   const report = compare(
     changed((t) => {
-      t.schemas[STATE].properties.added = { type: "string" };
+      t.schemas[STATE].properties.added = { type: ["string", "null"] };
       t.schemas[STATE].required.push("added");
     }),
   );
-  assertChange(report, `${STATE}#/required`, "minor", /"added"/);
+  assertChange(report, `${STATE}#/required`, "minor", /new required property "added"/);
   assert.equal(report.minimum, "minor");
+});
+
+test("a name required without a property schema is breaking", () => {
+  const report = compare(changed((t) => t.schemas[STATE].required.push("ghost")));
+  assertChange(report, `${STATE}#/required`, "major", /"ghost" added to required without a property schema/);
 });
 
 test("a schema given to a property that was already required is breaking", () => {
@@ -174,84 +180,129 @@ test("a schema given to a property that was already required is breaking", () =>
     requireNote(t);
     t.schemas[STATE].$defs.money.properties.note = { type: "string" };
   });
-  const report = compareTrees(changed(requireNote), after, "0.1.0");
-  assertChange(report, `${STATE}#/$defs/money/properties/note`, "minor", /already required/);
+  const report = compareTrees(changed(requireNote), after, "1.0.0");
+  assertChange(report, `${STATE}#/$defs/money/properties/note`, "major", /already required/);
 });
 
 test("an anyOf member removed is breaking", () => {
   const report = compare(changed((t) => t.schemas[STATE].properties.parent.anyOf.pop()));
-  assertChange(report, `${P}/parent/anyOf`, "minor", /member removed/);
+  assertChange(report, `${P}/parent/anyOf`, "major", /member removed/);
 });
 
 test("a oneOf member removed is breaking", () => {
   const report = compare(changed((t) => t.schemas[STATE].properties.choice.oneOf.pop()));
-  assertChange(report, `${P}/choice/oneOf`, "minor", /member removed/);
+  assertChange(report, `${P}/choice/oneOf`, "major", /member removed/);
 });
 
 test("an enum value removed is breaking", () => {
   const report = compare(changed((t) => (t.schemas[STATE].properties.status.enum = ["active", null])));
-  assertChange(report, `${P}/status/enum`, "minor", /"closed" removed/);
+  assertChange(report, `${P}/status/enum`, "major", /"closed" removed/);
 });
 
 test("a const changed is breaking", () => {
   const report = compare(changed((t) => (t.schemas[STATE].properties.kind.const = "other")));
-  assertChange(report, `${P}/kind/const`, "minor", /const changed/);
+  assertChange(report, `${P}/kind/const`, "major", /const changed/);
 });
 
 test("null no longer allowed by a type array is breaking", () => {
   const report = compare(changed((t) => (t.schemas[STATE].properties.extra.type = ["string"])));
-  assertChange(report, `${P}/extra/type`, "minor", /null no longer allowed/);
+  assertChange(report, `${P}/extra/type`, "major", /null no longer allowed/);
 });
 
 test("null no longer allowed by an anyOf is breaking", () => {
   const report = compare(changed((t) => t.schemas[STATE].properties.fee.anyOf.pop()));
-  assertChange(report, `${P}/fee/anyOf`, "minor", /null no longer allowed/);
+  assertChange(report, `${P}/fee/anyOf`, "major", /null no longer allowed/);
 });
 
 test("null no longer allowed by an enum is breaking", () => {
   const report = compare(changed((t) => (t.schemas[STATE].properties.status.enum = ["active", "closed"])));
-  assertChange(report, `${P}/status/enum`, "minor", /null no longer allowed/);
+  assertChange(report, `${P}/status/enum`, "major", /null no longer allowed/);
 });
 
 test("a minimum raised is breaking", () => {
   const report = compare(changed((t) => (t.schemas[STATE].properties.fee.anyOf[0].minimum = 1)));
-  assertChange(report, `${P}/fee/anyOf/0/minimum`, "minor", /raised/);
+  assertChange(report, `${P}/fee/anyOf/0/minimum`, "major", /raised/);
 });
 
 test("a maximum lowered is breaking", () => {
   const report = compare(changed((t) => (t.schemas[STATE].properties.fee.anyOf[0].maximum = 999)));
-  assertChange(report, `${P}/fee/anyOf/0/maximum`, "minor", /lowered/);
+  assertChange(report, `${P}/fee/anyOf/0/maximum`, "major", /lowered/);
 });
 
 test("a pattern changed is breaking", () => {
   const report = compare(changed((t) => (t.schemas[COMMON].$defs.code.pattern = "^[A-Z]{2}$")));
-  assertChange(report, `${COMMON}#/$defs/code/pattern`, "minor", /pattern changed/);
+  assertChange(report, `${COMMON}#/$defs/code/pattern`, "major", /pattern changed/);
 });
 
 test("additionalProperties changed from allowed to false is breaking", () => {
   const report = compare(changed((t) => (t.schemas[STATE].$defs.money.additionalProperties = false)));
-  assertChange(report, `${STATE}#/$defs/money/additionalProperties`, "minor", /allowed to false/);
+  assertChange(report, `${STATE}#/$defs/money/additionalProperties`, "major", /allowed to false/);
 });
 
 test("an entity folder removed is breaking", () => {
   const report = compare(changed((t) => (t.folders = { cards: "card" })));
-  assertChange(report, "src/kinds.ts#/KIND_BY_FOLDER/programs", "minor", /folder removed/);
+  assertChange(report, "src/kinds.ts#/KIND_BY_FOLDER/programs", "major", /folder removed/);
 });
 
 test("an entity folder renamed is breaking", () => {
   const report = compare(changed((t) => (t.folders = { cards: "card", loyalty: "program" })));
-  assertChange(report, "src/kinds.ts#/KIND_BY_FOLDER/programs", "minor", /renamed to "loyalty"/);
-  assert.equal(report.minimum, "minor");
+  assertChange(report, "src/kinds.ts#/KIND_BY_FOLDER/programs", "major", /renamed to "loyalty"/);
+  assert.equal(report.minimum, "major");
 });
 
 test("an entity folder's kind changed is breaking", () => {
   const report = compare(changed((t) => (t.folders = { cards: "card", programs: "loyalty" })));
-  assertChange(report, "src/kinds.ts#/KIND_BY_FOLDER/programs", "minor", /kind changed/);
+  assertChange(report, "src/kinds.ts#/KIND_BY_FOLDER/programs", "major", /kind changed/);
 });
 
 test("the id rule changed is breaking", () => {
   const report = compare(changed((t) => (t.schemas[COMMON].$defs.id.pattern = "^[a-z/-]+$")));
-  assertChange(report, `${COMMON}#/$defs/id/pattern`, "minor");
+  assertChange(report, `${COMMON}#/$defs/id/pattern`, "major");
+});
+
+test("a $ref retargeted to another file with the same relative refs is compared in each file", () => {
+  const B = "schema/v0/b.schema.json";
+  const x = { items: { $ref: "#/$defs/z" } };
+  const withRef = (ref: string) =>
+    changed((t) => {
+      t.schemas[STATE].$defs.x = x;
+      t.schemas[STATE].$defs.z = { type: "string" };
+      t.schemas[STATE].properties.list = { $ref: ref };
+      t.schemas[B] = { $defs: { x, z: { type: "string", maxLength: 1 } } };
+    });
+  const report = compareTrees(withRef("#/$defs/x"), withRef("b.schema.json#/$defs/x"), "1.0.0");
+  assertChange(report, `${P}/list/items/maxLength`, "major");
+});
+
+function withChoice(oneOf: Json[]): Tree {
+  return changed((t) => (t.schemas[STATE].properties.alt = { oneOf }));
+}
+
+test("a oneOf member added is breaking", () => {
+  const report = compareTrees(withChoice([{ type: "number" }, { type: "string" }]), withChoice([{ type: "number" }, { type: "string" }, { type: "integer" }]), "1.0.0");
+  assertChange(report, `${P}/alt/oneOf`, "major", /member added/);
+});
+
+test("a oneOf member widened is breaking", () => {
+  const report = compareTrees(withChoice([{ type: "integer" }, { type: "string" }]), withChoice([{ type: "number" }, { type: "string" }]), "1.0.0");
+  assertChange(report, `${P}/alt/oneOf/0/type`, "major", /widened/);
+});
+
+test("a definition widened that a oneOf reaches through a $ref is breaking", () => {
+  const before = withChoice([{ $ref: "#/$defs/money" }, { type: "string" }]);
+  const after = withChoice([{ $ref: "#/$defs/money" }, { type: "string" }]) as Tree & { schemas: Record<string, Json> };
+  after.schemas[STATE].$defs.money.properties.amount.type = "number";
+  assertChange(compareTrees(before, after, "1.0.0"), `${STATE}#/$defs/money/properties/amount/type`, "major", /oneOf/);
+});
+
+test("the id or path rules in src/kinds.ts changed is breaking", () => {
+  const report = compare(changed((t) => (t.pathRule = "export function kindOfId(id) { return id.split(\"/\")[2]; }")));
+  assertChange(report, "src/kinds.ts", "major", /id or path rules/);
+});
+
+test("a previous tree without src/kinds.ts is breaking", () => {
+  const report = compareTrees({ ...baseTree(), pathRule: "" }, baseTree(), "1.0.0");
+  assertChange(report, "src/kinds.ts", "major", /id or path rules/);
 });
 
 test("a new schema file is a minor change", () => {
@@ -320,7 +371,7 @@ test("data only stays a patch from 1.0", () => {
 
 test("nothing changed is none", () => {
   const report = compare(baseTree());
-  assert.deepEqual(report, { previous: "0.1.0", changes: [], minimum: "none" });
+  assert.deepEqual(report, { previous: "1.0.0", changes: [], minimum: "none" });
 });
 
 test("a breaking change needs a minor on 0.x", () => {
@@ -347,22 +398,22 @@ test("no previous tree allows any bump", () => {
 
 test("an unknown keyword change is breaking", () => {
   const report = compare(changed((t) => (t.schemas[STATE].properties.tags.contains = { const: "x" })));
-  assertChange(report, `${P}/tags/contains`, "minor", /unclassified/);
+  assertChange(report, `${P}/tags/contains`, "major", /unclassified/);
 });
 
 test("a changed annotation is breaking because it is not classified", () => {
   const report = compare(changed((t) => (t.schemas[STATE].$id = "other.schema.json")));
-  assertChange(report, `${STATE}#/$id`, "minor", /unclassified/);
+  assertChange(report, `${STATE}#/$id`, "major", /unclassified/);
 });
 
 test("items are walked", () => {
   const report = compare(changed((t) => (t.schemas[STATE].properties.tags.items.pattern = "^x")));
-  assertChange(report, `${P}/tags/items/pattern`, "minor");
+  assertChange(report, `${P}/tags/items/pattern`, "major");
 });
 
 test("a $ref retargeted within common is resolved and compared", () => {
   const report = compare(changed((t) => (t.schemas[STATE].properties.code.$ref = "common.schema.json#/$defs/code")));
-  assertChange(report, `${P}/code/pattern`, "minor", /pattern changed/);
+  assertChange(report, `${P}/code/pattern`, "major", /pattern changed/);
 });
 
 test("a $ref replaced by the same schema inline is no change", () => {
@@ -372,12 +423,12 @@ test("a $ref replaced by the same schema inline is no change", () => {
 
 test("an unresolvable $ref is breaking", () => {
   const report = compare(changed((t) => (t.schemas[STATE].properties.code.$ref = "common.schema.json#/$defs/missing")));
-  assertChange(report, `${P}/code/$ref`, "minor", /cannot be resolved/);
+  assertChange(report, `${P}/code/$ref`, "major", /cannot be resolved/);
 });
 
 test("a then branch narrowed is breaking", () => {
   const report = compare(changed((t) => (t.schemas[STATE].allOf[0].then.properties.business.const = null)));
-  assertChange(report, `${STATE}#/allOf/0/then/properties/business/const`, "minor");
+  assertChange(report, `${STATE}#/allOf/0/then/properties/business/const`, "major");
 });
 
 test("an else branch widened is a minor change", () => {
@@ -387,12 +438,12 @@ test("an else branch widened is a minor change", () => {
 
 test("an if condition changed is breaking", () => {
   const report = compare(changed((t) => (t.schemas[STATE].allOf[0].if.properties.segment.const = "business")));
-  assertChange(report, `${STATE}#/allOf/0/if`, "minor", /condition changed/);
+  assertChange(report, `${STATE}#/allOf/0/if`, "major", /condition changed/);
 });
 
 test("an allOf entry added is breaking", () => {
   const report = compare(changed((t) => t.schemas[STATE].allOf.push({ required: ["extra"] })));
-  assertChange(report, `${STATE}#/allOf`, "minor", /entry added/);
+  assertChange(report, `${STATE}#/allOf`, "major", /entry added/);
 });
 
 test("integer widened to number is a minor change", () => {
@@ -457,6 +508,7 @@ test("treeFrom builds ids from data files and parses the rest", () => {
   });
   assert.deepEqual([...tree.ids], [CARD]);
   assert.deepEqual(tree.folders, { cards: "card" });
+  assert.equal(tree.pathRule, "");
   assert.deepEqual(tree.redirects, { "us/cards/bank/old": CARD });
   assert.deepEqual(tree.schemas[COMMON], commonSchema());
 });
@@ -464,6 +516,17 @@ test("treeFrom builds ids from data files and parses the rest", () => {
 test("treeFrom reads a missing redirects file as empty", () => {
   const tree = treeFrom({ schemas: {}, kinds: `export const KIND_BY_FOLDER = {};`, redirects: null, dataFiles: new Map() });
   assert.deepEqual(tree.redirects, {});
+});
+
+test("treeFrom reads the path rule as kinds.ts without the folder map, whitespace collapsed", () => {
+  const kinds = `export const KIND_BY_FOLDER = {\n  cards: "card",\n};\n\nexport function kindOfId(id: string) {\n  return id;\n}\n`;
+  const tree = treeFrom({ schemas: {}, kinds, redirects: null, dataFiles: new Map() });
+  assert.equal(tree.pathRule, "export function kindOfId(id: string) { return id; }");
+});
+
+test("treeFrom reads a missing src/kinds.ts as no folders and an empty path rule", () => {
+  const tree = treeFrom({ schemas: {}, kinds: null, redirects: null, dataFiles: new Map() });
+  assert.deepEqual([tree.folders, tree.pathRule], [{}, ""]);
 });
 
 test("treeFrom names a schema file it cannot parse", () => {

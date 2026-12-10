@@ -25,4 +25,5 @@ jobs:
       - run: npm run typecheck
       - run: npm run validate
       - name: check-breaking (a warning, never a gate)
+        continue-on-error: true
         run: npm run --silent check-breaking -- --summary >> "$GITHUB_STEP_SUMMARY"

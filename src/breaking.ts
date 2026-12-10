@@ -9,6 +9,7 @@ export interface Tree {
   ids: ReadonlySet<string>;
   redirects: Redirects;
   folders: Readonly<Record<string, string>>;
+  pathRule: string;
   dataFiles: ReadonlyMap<string, string>;
 }
 
@@ -26,7 +27,7 @@ export interface BreakingReport {
 
 export interface TreeSource {
   schemas: Readonly<Record<string, string>>;
-  kinds: string;
+  kinds: string | null;
   redirects: string | null;
   dataFiles: ReadonlyMap<string, string>;
 }
@@ -47,6 +48,7 @@ export function compareTrees(before: Tree | null, after: Tree, previousVersion: 
   const found = [
     ...schemaChanges(before, after),
     ...folderChanges(before.folders, after.folders),
+    ...pathRuleChanges(before.pathRule, after.pathRule),
     ...idChanges(before, after),
     ...redirectChanges(before.redirects, after.redirects, before.ids),
     ...countryChanges(before.ids, after.ids),
@@ -85,8 +87,10 @@ export function reportText(report: BreakingReport): string {
   return `${lines.join("\n")}\n`;
 }
 
+const KIND_BY_FOLDER_LITERAL = /export const KIND_BY_FOLDER\b[^=]*=\s*\{([^}]*)\}/;
+
 export function parseKindByFolder(text: string): Record<string, string> {
-  const literal = /export const KIND_BY_FOLDER\b[^=]*=\s*\{([^}]*)\}/.exec(text);
+  const literal = KIND_BY_FOLDER_LITERAL.exec(text);
   if (!literal) throw new Error("src/kinds.ts: cannot find the KIND_BY_FOLDER object literal");
   const folders: Record<string, string> = {};
   for (const raw of literal[1].split(",")) {
@@ -99,6 +103,10 @@ export function parseKindByFolder(text: string): Record<string, string> {
     folders[folder] = match[3];
   }
   return folders;
+}
+
+export function pathRuleOf(kindsText: string): string {
+  return kindsText.replace(new RegExp(`${KIND_BY_FOLDER_LITERAL.source}\\s*;?`), "").replace(/\s+/g, " ").trim();
 }
 
 export function treeFrom(source: TreeSource): Tree {
@@ -119,7 +127,8 @@ export function treeFrom(source: TreeSource): Tree {
     schemas,
     ids,
     redirects: source.redirects === null ? {} : parseRedirects(source.redirects),
-    folders: parseKindByFolder(source.kinds),
+    folders: source.kinds === null ? {} : parseKindByFolder(source.kinds),
+    pathRule: source.kinds === null ? "" : pathRuleOf(source.kinds),
     dataFiles: source.dataFiles,
   };
 }
@@ -158,6 +167,11 @@ function folderChanges(before: Readonly<Record<string, string>>, after: Readonly
     if (!renameTargets.has(folder)) found.push({ pointer: pointer(folder), what: "new entity folder", effect: "addition" });
   }
   return found;
+}
+
+function pathRuleChanges(before: string, after: string): Found[] {
+  if (before === after) return [];
+  return [{ pointer: "src/kinds.ts", what: "unclassified change to the id or path rules in src/kinds.ts", effect: "breaking" }];
 }
 
 function validRedirectTarget(redirects: Redirects, ids: ReadonlySet<string>, id: string): boolean {
@@ -227,7 +241,56 @@ function dataChanges(before: ReadonlyMap<string, string>, after: ReadonlyMap<str
   return [{ pointer: "data/", what: parts.filter((p) => p !== null).join(", "), effect: "data" }];
 }
 
+const ONE_OF_NOTE = " (inside a oneOf, where a value may now match two members)";
+
+function markOneOfAdditions(found: Found[], start: number) {
+  for (let i = start; i < found.length; i++) {
+    if (found[i].effect === "addition") found[i] = { ...found[i], what: `${found[i].what}${ONE_OF_NOTE}`, effect: "breaking" };
+  }
+}
+
+function refsIn(node: unknown): string[] {
+  if (Array.isArray(node)) return node.flatMap(refsIn);
+  if (!isRecord(node)) return [];
+  const own = typeof node.$ref === "string" ? [node.$ref] : [];
+  return [...own, ...Object.values(node).flatMap(refsIn)];
+}
+
+function oneOfMembers(node: unknown): unknown[] {
+  if (Array.isArray(node)) return node.flatMap(oneOfMembers);
+  if (!isRecord(node)) return [];
+  const own = Array.isArray(node.oneOf) ? node.oneOf : [];
+  return [...own, ...Object.values(node).flatMap(oneOfMembers)];
+}
+
+function targetsReachedFromOneOf(files: Record<string, unknown>): Set<string> {
+  const reached = new Set<string>();
+  const queue: Resolved[] = [];
+  const follow = (file: string, node: unknown) => {
+    for (const ref of refsIn(node)) {
+      const target = resolveRef({ files, file, node }, ref);
+      if (target !== null && !reached.has(target.key)) {
+        reached.add(target.key);
+        queue.push(target);
+      }
+    }
+  };
+  for (const [file, root] of Object.entries(files)) follow(file, oneOfMembers(root));
+  while (queue.length > 0) {
+    const target = queue.pop()!;
+    follow(target.file, target.node);
+  }
+  return reached;
+}
+
 function schemaChanges(before: Tree, after: Tree): Found[] {
+  const found = walkSchemas(before, after);
+  const reached = new Set([...targetsReachedFromOneOf(before.schemas), ...targetsReachedFromOneOf(after.schemas)]);
+  const isReached = (pointer: string) => [...reached].some((key) => pointer === key || pointer.startsWith(`${key}/`));
+  return found.map((f) => (f.effect === "addition" && isReached(f.pointer) ? { ...f, what: `${f.what}${ONE_OF_NOTE}`, effect: "breaking" } : f));
+}
+
+function walkSchemas(before: Tree, after: Tree): Found[] {
   const found: Found[] = [];
   for (const path of sortedUnion(Object.keys(before.schemas), Object.keys(after.schemas))) {
     if (!Object.hasOwn(after.schemas, path)) {
@@ -327,7 +390,7 @@ class SchemaWalk {
     if (hasRef(b) !== hasRef(a) && (isRefOnly(b) || isRefOnly(a))) return this.compareInlined(before, after, pointer);
     if (hasRef(b) || hasRef(a)) this.compareRefs(before, after, pointer);
     for (const keyword of sortedUnion(Object.keys(b), Object.keys(a))) {
-      if (keyword === "$ref" || deepEqual(b[keyword], a[keyword])) continue;
+      if (keyword === "$ref" || (deepEqual(b[keyword], a[keyword]) && (before.file === after.file || refsIn(b[keyword]).length === 0))) continue;
       this.compareKeyword(keyword, before, after, pointer);
     }
   }
@@ -430,8 +493,11 @@ class SchemaWalk {
     const after = a.required ?? [];
     if (!Array.isArray(before) || !Array.isArray(after)) return this.breaking(at, "unclassified change to required");
     const beforeProperties = isRecord(b.properties) ? b.properties : {};
+    const afterProperties = isRecord(a.properties) ? a.properties : {};
     for (const name of after.filter((n) => !before.includes(n))) {
-      this.breaking(at, Object.hasOwn(beforeProperties, name) ? `${show(name)} added to required` : `new required property ${show(name)}`);
+      if (Object.hasOwn(beforeProperties, name)) this.breaking(at, `${show(name)} added to required`);
+      else if (Object.hasOwn(afterProperties, name)) this.addition(at, `new required property ${show(name)}`);
+      else this.breaking(at, `${show(name)} added to required without a property schema`);
     }
     for (const name of before.filter((n) => !after.includes(n))) this.addition(at, `${show(name)} no longer required`);
   }
@@ -464,9 +530,11 @@ class SchemaWalk {
     if (a === undefined) return this.addition(at, `${keyword} removed: widened`);
     if (b === undefined) return this.breaking(at, `${keyword} added: narrowed`);
     if (!Array.isArray(b) || !Array.isArray(a)) return this.breaking(at, `unclassified change to ${keyword}`);
+    const start = this.found.length;
     const { removed, added } = this.pairMembers(before, after, b, a, at);
     for (const member of removed) this.breaking(at, isNullOnly(member) ? `null no longer allowed (${keyword} member removed)` : `${keyword} member removed`);
     for (let i = 0; i < added.length; i++) this.addition(at, `${keyword} member added`);
+    if (keyword === "oneOf") markOneOfAdditions(this.found, start);
   }
 
   private compareAllOf(before: Side, after: Side, at: string) {

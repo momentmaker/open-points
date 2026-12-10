@@ -1,29 +1,39 @@
 import { join } from "node:path";
 import { compareTrees, reportText } from "../src/breaking.js";
-import { latestTag, refExists, treeFromGit, treeFromWorkingTree } from "./trees.js";
+import { latestTag, refExists, RELEASE_TAG, treeFromGit, treeFromWorkingTree } from "./trees.js";
 
-const USAGE = "usage: npm run check-breaking -- [--summary] [--against <tag>]";
+const USAGE = "usage: npm run check-breaking -- [--summary] [--against vX.Y.Z]";
 
-function againstFrom(args: string[]): string | null {
+function fail(message: string): never {
+  console.error(message);
+  process.exit(1);
+}
+
+function parseArgs(args: string[]): { summary: boolean; against: string | null } {
+  let summary = false;
   let against: string | null = null;
   for (let i = 0; i < args.length; i++) {
-    if (args[i] === "--summary") continue;
-    if (args[i] === "--against" && args[i + 1] !== undefined && !args[i + 1].startsWith("--")) {
-      against = args[++i];
-      continue;
-    }
-    console.error(`unexpected argument "${args[i]}"\n${USAGE}`);
-    process.exit(1);
+    if (args[i] === "--summary") summary = true;
+    else if (args[i] === "--against") against = args[++i] ?? fail(`--against needs a tag\n${USAGE}`);
+    else fail(`unexpected argument "${args[i]}"\n${USAGE}`);
   }
-  return against;
+  return { summary, against };
+}
+
+function report(root: string, against: string | null): string {
+  if (against !== null && !RELEASE_TAG.test(against)) fail(`--against: "${against}" is not a release tag (vX.Y.Z)`);
+  if (against !== null && !refExists(root, against)) fail(`--against: there is no tag "${against}" in this repository`);
+  const tag = against ?? latestTag(root);
+  const before = tag === null ? null : treeFromGit(root, tag);
+  return reportText(compareTrees(before, treeFromWorkingTree(root), tag));
 }
 
 const root = join(import.meta.dirname, "..");
-const against = againstFrom(process.argv.slice(2));
-if (against !== null && !refExists(root, against)) {
-  console.error(`--against: "${against}" is not a tag or commit in this repository`);
+const { summary, against } = parseArgs(process.argv.slice(2));
+try {
+  process.stdout.write(report(root, against));
+} catch (e) {
+  if (!summary) throw e;
+  console.log(`check-breaking could not run: ${(e as Error).message.split("\n")[0]}`);
   process.exit(1);
 }
-const tag = against ?? latestTag(root);
-const before = tag === null ? null : treeFromGit(root, tag);
-process.stdout.write(reportText(compareTrees(before, treeFromWorkingTree(root), tag)));

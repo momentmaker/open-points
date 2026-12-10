@@ -6,7 +6,7 @@ import { treeFrom, type Tree } from "../src/breaking.js";
 
 const KINDS = "src/kinds.ts";
 const REDIRECTS = "redirects.json";
-const RELEASE_TAG = /^v\d+\.\d+\.\d+$/;
+export const RELEASE_TAG = /^v\d+\.\d+\.\d+$/;
 
 function git(cwd: string, args: string[]): string {
   return execFileSync("git", args, { cwd, encoding: "utf-8", maxBuffer: 256 * 1024 * 1024 });
@@ -64,10 +64,9 @@ export function treeFromGit(cwd: string, ref: string): Tree {
   const blobs = blobsAt(cwd, ref);
   const show = (path: string) => git(cwd, ["show", `${ref}:${path}`]);
   const json = (dir: string) => [...blobs.keys()].filter((path) => path.startsWith(`${dir}/`) && path.endsWith(".json")).sort();
-  if (!blobs.has(KINDS)) throw new Error(`${ref} has no ${KINDS}`);
   return treeFrom({
     schemas: Object.fromEntries(json("schema").map((path) => [path, show(path)])),
-    kinds: show(KINDS),
+    kinds: blobs.has(KINDS) ? show(KINDS) : null,
     redirects: blobs.has(REDIRECTS) ? show(REDIRECTS) : null,
     dataFiles: new Map(json("data").map((path) => [path, blobs.get(path)!])),
   });
