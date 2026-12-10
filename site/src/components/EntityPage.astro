@@ -58,6 +58,8 @@ const breadcrumbs = breadcrumbJsonLd([...crumbs.map((crumb) => ({ name: crumb.na
     </section>
   )}
 
+  <slot name="after-timeline" />
+
   <footer class="meta" data-pagefind-ignore>
     {fresh && (
       <p class="fresh"><span class:list={["dot", `dot--${freshTone(fresh.date, today)}`]} aria-hidden="true"></span><span>{fresh.text} <time datetime={fresh.date}>{date(fresh.date)}</time></span></p>

@@ -2,6 +2,8 @@ import { stateOf, type Dataset } from "../../../src/dataset.js";
 import { listText, plural } from "../lib/format.js";
 import { cardsIndex, type CardsIndexRow } from "./cards-index.js";
 import { entityBasics, entityOf, named, type EntityBasics, type Named } from "./entity.js";
+import { entityChanges } from "./feed.js";
+import type { ListItem } from "./listable.js";
 import { byName, programsText, slugOf, TYPE_ORDER, type ProgramType } from "./program.js";
 
 export interface IssuerView {
@@ -12,6 +14,7 @@ export interface IssuerView {
   cards: CardsIndexRow[];
   closed: CardsIndexRow[];
   programs: (Named & { type: ProgramType })[];
+  changes: ListItem[];
   summary: string;
   basics: EntityBasics;
 }
@@ -37,7 +40,7 @@ function cardsClause(open: number, closed: number): string {
   return `${total} we track: ${open} open to new applicants and ${closed} closed to them`;
 }
 
-type Draft = Omit<IssuerView, "summary" | "basics">;
+type Draft = Omit<IssuerView, "summary" | "basics" | "changes">;
 
 function summarize(dataset: Dataset, v: Draft, today: string): string {
   if (v.cards.length + v.closed.length === 0) return `We haven't recorded any cards from ${v.name}.`;
@@ -66,7 +69,7 @@ export function issuerView(dataset: Dataset, id: string, today: string, rows: Ca
     closed: ours.filter((r) => r.status !== "active"),
     programs: programsOf(dataset, ours, today),
   };
-  return { ...draft, summary: summarize(dataset, draft, today), basics };
+  return { ...draft, changes: entityChanges(dataset, basics, today), summary: summarize(dataset, draft, today), basics };
 }
 
 export function issuersIndex(dataset: Dataset, today: string): IssuerView[] {

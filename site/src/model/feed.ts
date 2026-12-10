@@ -5,7 +5,7 @@ import { whenText } from "../lib/labels.js";
 import { escapeXml } from "../lib/xml.js";
 import { carrierRelated } from "./carrier.js";
 import { CHANGES_SHOWN } from "./changes.js";
-import { entityBasics, type RelatedEvents } from "./entity.js";
+import { entityBasics, type EntityBasics, type RelatedEvents } from "./entity.js";
 import { datedEvents, type DatedEvent } from "./events.js";
 import { cardsById, cardViews, groupKey, pastItems, type ListItem } from "./listable.js";
 import { SITE_URL } from "./paths.js";
@@ -128,15 +128,19 @@ function belongsTo(dataset: Dataset, id: string, kind: Kind, today: string): (it
   return (item) => item.entityId === id || isRelated(item);
 }
 
+export function entityChanges(dataset: Dataset, basics: EntityBasics, today: string): ListItem[] {
+  const belongs = belongsTo(dataset, basics.id, basics.kind, today);
+  return allPast(dataset, today)
+    .filter(belongs)
+    .slice(0, CHANGES_SHOWN)
+    .map((item) => (item.path.startsWith("/") ? item : { ...item, path: basics.path }));
+}
+
 export function entityFeed(dataset: Dataset, id: string, today: string, dataDate: string): Feed | null {
   const basics = entityBasics(dataset, id, today);
   if (!basics) return null;
   const links = entityFeedLinks(basics.path, basics.kind, basics.name);
-  const belongs = belongsTo(dataset, id, basics.kind, today);
-  const items = allPast(dataset, today)
-    .filter(belongs)
-    .slice(0, CHANGES_SHOWN)
-    .map((item) => feedItem(item, item.path.startsWith("/") ? item.path : basics.path));
+  const items = entityChanges(dataset, basics, today).map((item) => feedItem(item, item.path));
   return {
     id: `${TAG}feed/${id}`,
     title: links.title,

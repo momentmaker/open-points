@@ -3,9 +3,11 @@ import assert from "node:assert/strict";
 import { join } from "node:path";
 import { loadDataset } from "../../../src/dataset.js";
 import { REPO_ROOT } from "../lib/data.js";
-import { BASIC, card, cardState, CLOSED, entity, PREMIER } from "./fixtures.js";
+import { BASIC, card, cardState, CLOSED, entity, event, fee, PREMIER } from "./fixtures.js";
+import { entityFeed } from "./feed.js";
 import { issuerView as maybeIssuerView, issuersIndex, type IssuerView } from "./issuer.js";
 import { AIR, BANK, program, programDataset } from "./program-fixtures.js";
+import { SITE_URL } from "./paths.js";
 
 const TODAY = "2026-12-09";
 const ISSUER = "us/issuers/test-bank";
@@ -80,4 +82,17 @@ test("every real issuer has a view, and every card shows on exactly one issuer p
   assert.equal(new Set(shown).size, shown.length);
   assert.ok(shown.length > 90);
   assert.ok(views.every((v) => v.closed.every((c) => c.status !== "active") && v.cards.every((c) => c.status === "active")));
+});
+
+test("an issuer page lists the same changes to its cards as its feed, newest first", () => {
+  const feeChange = (key: string, effective: Parameters<typeof event>[1], from: number, to: number) => event(key, effective, [{ op: "set", path: "/annual_fee", from: fee(from), to: fee(to) }]);
+  const ds = programDataset([
+    card(PREMIER, cardState(), [feeChange("2026-10-annual-fee", "2026-10-01", 69500, 79500)]),
+    card(BASIC, cardState({ name: { en: "Basic" }, family: "basic", offers: null }), [feeChange("2026-11-annual-fee", { not_before: "2026-11-03", not_after: "2026-11-20" }, 0, 9500)]),
+  ]);
+  const v = issuerView(ds, ISSUER, TODAY);
+  const feed = entityFeed(ds, ISSUER, TODAY, TODAY)!;
+  assert.equal(v.changes.length, 2);
+  assert.deepEqual(v.changes.map((i) => [i.text, new URL(i.path, SITE_URL).href, i.end]), feed.items.map((i) => [i.title, i.url, i.date]));
+  assert.deepEqual(ids(v.changes.map((i) => ({ id: i.entityId }))), [BASIC, PREMIER]);
 });

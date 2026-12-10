@@ -1,5 +1,6 @@
 ---
 import CardTable from "../../components/CardTable.astro";
+import ChangeDays from "../../components/ChangeDays.astro";
 import EntityPage from "../../components/EntityPage.astro";
 import Readout from "../../components/Readout.astro";
 import { siteData } from "../../lib/data";
@@ -7,6 +8,7 @@ import { plural } from "../../lib/format";
 import { entityDescription, issuerTitle, webPageJsonLd } from "../../lib/seo";
 import { issuerView, type IssuerView } from "../../model/issuer";
 import { cardsIndex } from "../../model/cards-index";
+import { byDay, CHANGES_SHOWN } from "../../model/changes";
 import { entityFeedLinks } from "../../model/feed";
 
 export function getStaticPaths() {
@@ -39,7 +41,7 @@ const TYPES: Record<string, string> = { bank: "Bank program", airline: "Airline 
   kicker="Card issuer"
   answer={v.summary}
   jsonLd={[webPageJsonLd(title, url, description, basics.lastChanged)]}
-  noChanges="We haven't recorded a change to this issuer since we started tracking it."
+  noChanges={`We haven't recorded a change to ${v.name} itself.`}
   feed={entityFeedLinks(basics.path, basics.kind, basics.name)}
 >
   <Fragment slot="readouts">
@@ -77,11 +79,26 @@ const TYPES: Record<string, string> = { bank: "Bank program", airline: "Airline 
       </ul>
     </section>
   )}
+
+  <section aria-labelledby="card-changes" slot="after-timeline">
+    <h2 id="card-changes">Recent changes to {v.name} cards</h2>
+    {v.changes.length === 0 ? (
+      <p>We haven't recorded a change to {v.name} cards since we started tracking them.</p>
+    ) : (
+      <>
+        <p class="muted">{v.changes.length < CHANGES_SHOWN ? "Every dated change" : `The latest ${v.changes.length} changes`} we've recorded to {v.name} and its cards, newest first, as in this issuer's feed.</p>
+        <div class="panel list">
+          <ChangeDays days={byDay(v.changes)} />
+        </div>
+      </>
+    )}
+  </section>
 </EntityPage>
 
 <style>
   section { margin-bottom: var(--s6); }
   .official { color: var(--ink-2); }
+  .list { padding-block: 0; }
   .programs {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
