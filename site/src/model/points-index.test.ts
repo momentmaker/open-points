@@ -29,9 +29,9 @@ test("reachIndex marks an unrecorded card rule", () => {
   assert.deepEqual(reach[AIR], [{ ...bankEntry, ratio: "1:1", onlyCards: null, cardRuleRecorded: false, otherRatios: [] }]);
 });
 
-test("reachIndex lists the other ratios some cards get", () => {
+test("reachIndex lists the other ratios some cards get, with the cards' names", () => {
   const reach = reachIndex(programDataset([transfer(BANK, AIR, { ratio_by_card: { [BASIC]: { from: 4, to: 3 }, [PREMIER]: { from: 1, to: 1 } } })]), TODAY);
-  assert.deepEqual(reach[AIR]?.[0]?.otherRatios, ["4:3"]);
+  assert.deepEqual(reach[AIR]?.[0]?.otherRatios, [{ ratio: "4:3", cards: ["Test Bank Basic"] }]);
 });
 
 test("real data: reachIndex agrees with the transfer reader for every active bank transfer", () => {

@@ -158,8 +158,41 @@ test("a halved round-trip price says so", () => {
   assert.equal(halved.price, "35,000 points");
   assert.equal(halved.detail[0], "One way (half the round-trip price)");
   const whole = onlyRow(datasetWith((w) => setChart(w, { ...roundTrip, one_way: "not-allowed" })));
-  assert.equal(whole.price, "70,000 points");
+  assert.equal(whole.price, "70,000 points round trip");
   assert.equal(whole.detail[0], "Round trip: this chart has no one-way price for this trip");
+});
+
+test("round-trip prices come after one-way prices, before dynamic and unknown rows", () => {
+  const roundTrip: Record<string, any> = awardChartState({ one_way: "not-allowed" });
+  for (const t of roundTrip.tables as { trip: string }[]) t.trip = "round-trip";
+  const dataset = datasetWith((w) => {
+    setChart(w, roundTrip);
+    w["global/award-charts/xc-miles"] = timeline("award-chart", "global/award-charts/xc-miles", awardChartState({ program: XC, surcharges: { default: null, by_carrier: {} } }));
+    w["global/programs/xd-miles"] = timeline("program", "global/programs/xd-miles", { ...(w[XC] as { initial: { state: Record<string, unknown> } }).initial.state, operator: "global/carriers/xd" });
+    w["global/award-charts/xd-miles"] = timeline("award-chart", "global/award-charts/xd-miles", awardChartState({ program: "global/programs/xd-miles", pricing: "dynamic", tables: null, zones: null }));
+    w["global/carriers/xd"] = timeline("carrier", "global/carriers/xd", carrierState("XD", { program: "global/programs/xd-miles" }));
+    const alliance = w["global/alliances/test-alliance"] as { initial: { state: { members: Record<string, boolean> } } };
+    alliance.initial.state.members = { xa: true, xb: true, xc: true, xd: true };
+  });
+  const [group] = awardResults(dataset, formOf({ carriers: [carrier("xb")] }), TODAY, NO_REACH);
+  assert.deepEqual(group!.rows.map((r) => [r.program.id, r.price]), [
+    [XC, "87,500 points"],
+    [XA, "87,500 points round trip"],
+    ["global/programs/xd-miles", "Priced dynamically"],
+  ]);
+});
+
+test("a range with no tiers and no date asks for a travel date", () => {
+  const state: Record<string, any> = awardChartState({ seasons: { peak: [{ start: "2027-06-01", end: "2027-08-31" }] } });
+  const tables = state.tables as { season: string | null; rows: { prices: Record<string, unknown> }[] }[];
+  const peak = JSON.parse(JSON.stringify(tables)).map((t: { season: string | null; rows: { prices: { business: number } }[] }) => ({ ...t, season: "peak", rows: t.rows.map((r) => ({ ...r, prices: { ...r.prices, business: r.prices.business + 10000 } })) }));
+  state.tables = [...tables, ...peak];
+  const dataset = datasetWith((w) => setChart(w, state));
+  const undated = onlyRow(dataset, formOf({ carriers: [carrier("xb")] }));
+  assert.equal(undated.price, "87,500–97,500 points");
+  assert.equal(undated.detail[1], "Depends on the season; add a travel date to narrow it");
+  const dated = onlyRow(dataset, formOf({ carriers: [carrier("xb")], date: "2027-07-01" }));
+  assert.ok(!dated.detail.some((d) => d.startsWith("Depends on the season")));
 });
 
 test("tiers make a range and are listed by name, in rank order", () => {
@@ -210,6 +243,12 @@ test("no-chart is worded", () => {
   assert.equal(row.price, "Unknown");
   assert.deepEqual(row.detail, ["No published chart we've recorded"]);
   assert.equal(row.chartPath, null);
+});
+
+test("a recorded chart that doesn't say how it prices keeps its link and says so", () => {
+  const row = onlyRow(datasetWith((w) => setChart(w, awardChartState({ pricing: "unknown", tables: null, zones: null }))));
+  assert.deepEqual(row.detail, ["The chart we've recorded doesn't say how it prices"]);
+  assert.equal(row.chartPath, "/charts/xa-miles/");
 });
 
 test("no-zone names the airport", () => {
@@ -297,19 +336,35 @@ test("a priced program lists the bank currencies that reach it, with ratio", () 
   assert.deepEqual(row.banks, [{ name: "Test Points", path: "/programs/test-points/", ratio: "1:1", note: null }]);
 });
 
+const TEN_SEVEN = [{ ratio: "10:7", cards: ["Bank Basic", "Bank Plus"] }];
+
 test("gated, unrecorded and per-card bank transfers carry their note", () => {
   const reach: ReachIndex = {
     [XA]: [
       { bank: "us/programs/b", name: "Bank B", path: "/programs/b/", ratio: "1:1", onlyCards: ["b/premier"], cardRuleRecorded: true, otherRatios: [] },
       { bank: "us/programs/a", name: "Bank A", path: "/programs/a/", ratio: null, onlyCards: null, cardRuleRecorded: false, otherRatios: [] },
-      { bank: "us/programs/c", name: "Bank C", path: "/programs/c/", ratio: "1:1", onlyCards: null, cardRuleRecorded: true, otherRatios: ["10:7"] },
+      { bank: "us/programs/c", name: "Bank C", path: "/programs/c/", ratio: "1:1", onlyCards: null, cardRuleRecorded: true, otherRatios: TEN_SEVEN },
     ],
   };
   const row = onlyRow(datasetWith(), formOf(), reach);
   assert.deepEqual(row.banks, [
     { name: "Bank A", path: "/programs/a/", ratio: null, note: "Which cards: not recorded" },
     { name: "Bank B", path: "/programs/b/", ratio: "1:1", note: "Only some cards (of the cards we track)" },
-    { name: "Bank C", path: "/programs/c/", ratio: "1:1", note: "Some cards transfer at 10:7" },
+    { name: "Bank C", path: "/programs/c/", ratio: "1:1", note: "10:7 with Bank Basic, Bank Plus" },
+  ]);
+});
+
+test("a gated or unrecorded transfer still names the cards with other ratios", () => {
+  const entry = { path: "/programs/d/", ratio: "1:1", cardRuleRecorded: true, otherRatios: TEN_SEVEN };
+  const reach: ReachIndex = {
+    [XA]: [
+      { ...entry, bank: "us/programs/d", name: "Bank D", onlyCards: ["d/basic", "d/plus"] },
+      { ...entry, bank: "us/programs/e", name: "Bank E", onlyCards: null, cardRuleRecorded: false },
+    ],
+  };
+  assert.deepEqual(onlyRow(datasetWith(), formOf(), reach).banks.map((b) => b.note), [
+    "Only some cards (of the cards we track); 10:7 with Bank Basic, Bank Plus",
+    "Which cards: not recorded; 10:7 with Bank Basic, Bank Plus",
   ]);
 });
 
@@ -344,7 +399,7 @@ function visibleText(groups: ReturnType<typeof awardResults>): string[] {
   return groups.flatMap((g) => [g.carrier, g.none ?? "", ...g.rows.flatMap((r) => [r.program.name, r.price, ...r.detail, r.verified ?? "", ...r.sources.map((s) => s.label), ...r.banks.flatMap((b) => [b.name, b.ratio ?? "", b.note ?? ""])])]);
 }
 
-const ID_LIKE = /\b(?:global|us)\/[a-z0-9-]+\//;
+const ID_LIKE = /\b[a-z]{2,6}\/[a-z0-9-]+\/[a-z0-9-]+/;
 
 test("real data: JFK to HND in business on JL includes a priced program", () => {
   const { dataset } = loadDataset(join(REPO_ROOT, "data"));
@@ -358,6 +413,27 @@ test("real data: JFK to HND in business on JL includes a priced program", () => 
   assert.ok(priced.some((r) => /^\d{1,3}(,\d{3})* points$/.test(r.price)), priced.map((r) => r.price).join(", "));
   assert.ok(priced.some((r) => r.banks.length > 0));
   for (const text of visibleText(groups)) assert.doesNotMatch(text, ID_LIKE, text);
+});
+
+test("real data: Citi ThankYou to Asia Miles names the cards that transfer at 10:7", () => {
+  const { dataset } = loadDataset(join(REPO_ROOT, "data"));
+  const form = parseAwardForm({ from: "JFK", to: "NRT", cabin: "business", carrier: "JL" }, airportCodes(dataset), carrierCodes(dataset, TODAY));
+  assert.ok("form" in form);
+  const row = awardResults(dataset, form.form, TODAY, reachIndex(dataset, TODAY))[0]!.rows.find((r) => r.program.name === "Asia Miles");
+  const citi = row?.banks.find((b) => b.name === "Citi ThankYou Rewards");
+  assert.equal(citi?.ratio, "1:1");
+  assert.match(citi?.note ?? "", /^Only some cards \(of the cards we track\); 10:7 with .*Double Cash/);
+});
+
+test("real data: JFK to CDG on AF marks a round-trip price and sorts it after the one-way prices", () => {
+  const { dataset } = loadDataset(join(REPO_ROOT, "data"));
+  const form = parseAwardForm({ from: "JFK", to: "CDG", cabin: "business", carrier: "AF" }, airportCodes(dataset), carrierCodes(dataset, TODAY));
+  assert.ok("form" in form);
+  const rows = awardResults(dataset, form.form, TODAY, reachIndex(dataset, TODAY))[0]!.rows;
+  const priced = rows.filter((r) => r.kind === "priced");
+  const firstRoundTrip = priced.findIndex((r) => r.price.endsWith("round trip"));
+  assert.ok(firstRoundTrip > 0, priced.map((r) => r.price).join(", "));
+  assert.ok(priced.slice(firstRoundTrip).every((r) => r.price.endsWith("round trip")));
 });
 
 test("real data: a connection through SFO on UA words every unknown without ids", () => {

@@ -4,7 +4,7 @@ import type { Dataset } from "../../../src/state.js";
 import { date } from "../lib/format";
 import { fromRaw, toolToday, type RawEntity } from "../lib/tool-data";
 import { listParam, readParams, writeParams, type Params } from "../lib/url-state";
-import { AWARD_PARAMS, awardResults, CHART_PRICE_LABEL, carrierCodes, resolveAward, type QuoteRow, type ReachIndex, type ResultGroup } from "../model/award-tool";
+import { AWARD_PARAMS, awardResults, CHART_PRICE_LABEL, carrierCodes, carrierLabel, resolveAward, type QuoteRow, type ReachIndex, type ResultGroup } from "../model/award-tool";
 
 const AWARD_URL = "/tools/data/award.json";
 const REACH_URL = "/tools/data/reach.json";
@@ -38,13 +38,12 @@ function showMessages(box: HTMLElement, messages: string[]): void {
 function banksNode(row: QuoteRow): HTMLElement | null {
   if (row.kind !== "priced") return null;
   if (row.banks.length === 0) return h("p", {}, h("span", { class: "label" }, "Transfer from: "), "no bank transfers to this program are recorded");
-  const items = row.banks.flatMap((bank, i): Child[] => [
-    i > 0 ? "; " : null,
+  const items = row.banks.map((bank) => h("li", {},
     link(bank.path, bank.name),
-    ` ${bank.ratio ?? "(ratio not recorded)"}`,
-    ...(bank.note ? [" (", link(bank.path, bank.note), ")"] : []),
-  ]);
-  return h("p", {}, h("span", { class: "label" }, "Transfer from: "), ...items);
+    ` ${bank.ratio ?? "ratio not recorded"}`,
+    ...(bank.note ? [" · ", link(bank.path, bank.note)] : []),
+  ));
+  return h("div", {}, h("p", {}, h("span", { class: "label" }, "Transfer from:")), h("ul", { class: "banks" }, ...items));
 }
 
 function sourcesNode(row: QuoteRow): HTMLElement | null {
@@ -75,7 +74,8 @@ function groupNode(group: ResultGroup): HTMLElement {
         h("thead", {}, h("tr", {}, h("th", { scope: "col" }, "Program"), h("th", { scope: "col" }, "Price"))),
         h("tbody", {}, ...group.rows.flatMap(rowNodes)),
       ))];
-  return h("section", { class: "award-group" }, h("h2", {}, group.carrier), h("p", { class: "chart-label" }, CHART_PRICE_LABEL), ...body);
+  const label = group.none ? null : h("p", { class: "chart-label" }, CHART_PRICE_LABEL);
+  return h("section", { class: "award-group" }, h("h2", {}, group.carrier), label, ...body);
 }
 
 function airportOptions(airports: Map<string, Airport>): HTMLOptionElement[] {
@@ -103,7 +103,7 @@ function start(dataset: Dataset, today: string, reach: ReachIndex): void {
   document.getElementById("award-airports")!.replaceChildren(...airportOptions(airports));
   const airportSet = new Set(airports.keys());
   const carriers = carrierCodes(dataset, today);
-  const nameOf = new Map(boxes.map((box) => [box.value, `${box.dataset.carrierName ?? box.value} (${box.value})`]));
+  const nameOf = new Map([...carriers].map(([code, id]) => [code, carrierLabel(dataset, id, today).label]));
 
   let picked: string[] = [];
   const showPicked = () => {
@@ -144,8 +144,9 @@ function start(dataset: Dataset, today: string, reach: ReachIndex): void {
     }
     try {
       output.replaceChildren(...awardResults(dataset, trip, today, reach).map(groupNode));
-    } catch {
-      output.replaceChildren(h("p", {}, "Something went wrong pricing this trip. Try other inputs, or use the chart pages."));
+    } catch (error) {
+      console.error("award tool: rendering these prices failed", error);
+      output.replaceChildren(h("p", {}, "Something went wrong showing these prices. Try other inputs, or use the chart pages."));
     }
   }
 
@@ -164,25 +165,29 @@ function start(dataset: Dataset, today: string, reach: ReachIndex): void {
 async function loadJson<T>(url: string): Promise<T | null> {
   try {
     const response = await fetch(url);
-    return response.ok ? ((await response.json()) as T) : null;
-  } catch {
+    if (response.ok) return (await response.json()) as T;
+    console.error(`award tool: ${url} answered ${response.status}`);
+    return null;
+  } catch (error) {
+    console.error(`award tool: loading ${url} failed`, error);
     return null;
   }
 }
 
-const [award, reachData] = await Promise.all([loadJson<AwardData>(AWARD_URL), loadJson<ReachData>(REACH_URL)]);
-function started(): boolean {
-  if (!award || !reachData) return false;
-  try {
-    start(fromRaw(award.entities), toolToday(award.dataDate, new Date()), reachData.reach);
-    return true;
-  } catch {
-    return false;
-  }
+function fail(message: string): void {
+  const messages = document.querySelector<HTMLElement>("[data-award-messages]");
+  if (messages) showMessages(messages, [message]);
+  document.querySelector<HTMLElement>("[data-award-output]")?.replaceChildren();
 }
 
-if (!started()) {
-  const messages = document.querySelector<HTMLElement>("[data-award-messages]");
-  if (messages) showMessages(messages, ["The award charts didn't load. Check your connection and reload, or use the chart pages."]);
-  document.querySelector<HTMLElement>("[data-award-output]")?.replaceChildren();
+const [award, reachData] = await Promise.all([loadJson<AwardData>(AWARD_URL), loadJson<ReachData>(REACH_URL)]);
+if (!award || !reachData) {
+  fail("The award charts didn't load. Check your connection and reload, or use the chart pages.");
+} else {
+  try {
+    start(fromRaw(award.entities), toolToday(award.dataDate, new Date()), reachData.reach);
+  } catch (error) {
+    console.error("award tool: starting failed", error);
+    fail("Something went wrong setting up this tool. Reload to try again, or use the chart pages.");
+  }
 }

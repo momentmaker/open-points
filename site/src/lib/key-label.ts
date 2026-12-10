@@ -1,5 +1,5 @@
 const regionNames = new Intl.DisplayNames(["en"], { type: "region" });
-const capitalized = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+export const capitalized = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
 const ISO_CODES = Array.from({ length: 26 * 26 }, (_, i) => String.fromCharCode(65 + Math.floor(i / 26), 65 + (i % 26)));
 const PLACE_WORDS = new Set([

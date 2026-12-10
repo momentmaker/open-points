@@ -5,7 +5,7 @@ import type { Source } from "../../../src/replay.js";
 import { canBook } from "../../../src/routes.js";
 import { stateOf, type Dataset } from "../../../src/state.js";
 import { date, points } from "../lib/format.js";
-import { keyLabel } from "../lib/key-label.js";
+import { capitalized, keyLabel } from "../lib/key-label.js";
 import { sourceKindText } from "../lib/labels.js";
 import { listParam, type Params } from "../lib/url-state.js";
 import { entityName } from "./names.js";
@@ -49,7 +49,7 @@ export interface ReachEntry {
   ratio: string | null;
   onlyCards: string[] | null;
   cardRuleRecorded: boolean;
-  otherRatios: string[];
+  otherRatios: { ratio: string; cards: string[] }[];
 }
 
 export type ReachIndex = Record<string, ReachEntry[]>;
@@ -162,7 +162,6 @@ function amount(value: Points, unit: PriceUnit): string {
   return `${number} ${unitWord(unit)}`;
 }
 
-const capitalized = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
 const ENTITY_ID = /\b[a-z]{2,6}\/[a-z0-9-]+\/[a-z0-9-]+(?:\/[a-z0-9-]+)?\b/g;
 
 function withoutIds(dataset: Dataset, text: string, today: string): string {
@@ -191,8 +190,8 @@ function noRowText(dataset: Dataset, core: string, today: string): string {
   return capitalized(withoutIds(dataset, core, today));
 }
 
-function unknownText(dataset: Dataset, quote: Extract<AwardQuote, { status: "unknown" }>, today: string): string {
-  if (quote.reason === "no-chart") return "No published chart we've recorded";
+function unknownText(dataset: Dataset, quote: Extract<AwardQuote, { status: "unknown" }>, today: string, chartRecorded: boolean): string {
+  if (quote.reason === "no-chart") return chartRecorded ? "The chart we've recorded doesn't say how it prices" : "No published chart we've recorded";
   const { core, hints } = splitHints(quote.detail);
   if (quote.reason === "no-zone") {
     const code = /^(\S+) is in no zone/.exec(core)?.[1];
@@ -238,9 +237,10 @@ const lastRead = (sources: Source[]): string | null => sources.filter((s) => s.t
 const verifiedText = (iso: string | null) => (iso === null ? null : `Last read from the program's own pages on ${isoDate(iso)}`);
 
 function bankNote(entry: ReachEntry): string | null {
-  if (!entry.cardRuleRecorded) return "Which cards: not recorded";
-  if (entry.onlyCards !== null) return "Only some cards (of the cards we track)";
-  return entry.otherRatios.length > 0 ? `Some cards transfer at ${entry.otherRatios.join(" or ")}` : null;
+  const gate = !entry.cardRuleRecorded ? "Which cards: not recorded" : entry.onlyCards !== null ? "Only some cards (of the cards we track)" : null;
+  const others = entry.otherRatios.map((other) => `${other.ratio} with ${other.cards.join(", ")}`);
+  const parts = [gate, ...others].filter((part) => part !== null);
+  return parts.length > 0 ? parts.join("; ") : null;
 }
 
 function bankRows(reach: ReachIndex, program: string): BankRow[] {
@@ -249,8 +249,10 @@ function bankRows(reach: ReachIndex, program: string): BankRow[] {
     .sort((a, b) => a.name.localeCompare(b.name, "en-US"));
 }
 
+const chartIdOf = (program: string) => `global/award-charts/${program.slice(program.lastIndexOf("/") + 1)}`;
+
 function chartPathOf(dataset: Dataset, program: string, today: string): string | null {
-  const id = `global/award-charts/${program.slice(program.lastIndexOf("/") + 1)}`;
+  const id = chartIdOf(program);
   const chart = dataset.entities.get(id);
   return chart?.kind === "award-chart" && stateOf(chart, { asOf: today }) !== null ? entityPath(id) : null;
 }
@@ -261,7 +263,8 @@ export function quoteRow(dataset: Dataset, quote: AwardQuote, today: string, rea
     chartPath: chartPathOf(dataset, quote.program, today),
   };
   if (quote.status === "priced") {
-    return { ...base, kind: "priced", price: amount(quote.points, quote.unit), detail: pricedDetail(quote), sources: sourceRows(quote.sources), verified: verifiedText(quote.verified_as_of), banks: bankRows(reach, quote.program) };
+    const price = `${amount(quote.points, quote.unit)}${quote.trip === "round-trip" ? " round trip" : ""}`;
+    return { ...base, kind: "priced", price, detail: pricedDetail(quote), sources: sourceRows(quote.sources), verified: verifiedText(quote.verified_as_of), banks: bankRows(reach, quote.program) };
   }
   if (quote.status === "dynamic") {
     return { ...base, kind: "dynamic", price: dynamicPrice(quote), detail: [], sources: sourceRows(quote.sources), verified: verifiedText(lastRead(quote.sources)), banks: [] };
@@ -270,10 +273,10 @@ export function quoteRow(dataset: Dataset, quote: AwardQuote, today: string, rea
     const detail = quote.reason === "carrier" ? "This program doesn't book this airline" : "This program doesn't offer this cabin on this trip";
     return { ...base, kind: "unknown", price: "Not bookable", detail: [detail], sources: [], verified: null, banks: [] };
   }
-  return { ...base, kind: "unknown", price: "Unknown", detail: [unknownText(dataset, quote, today)], sources: [], verified: null, banks: [] };
+  return { ...base, kind: "unknown", price: "Unknown", detail: [unknownText(dataset, quote, today, base.chartPath !== null)], sources: [], verified: null, banks: [] };
 }
 
-function carrierLabel(dataset: Dataset, id: string, today: string): { name: string; label: string } {
+export function carrierLabel(dataset: Dataset, id: string, today: string): { name: string; label: string } {
   const name = entityName(dataset, id, today, NAMED_FROM);
   const iata = (stateOf(dataset.entities.get(id)!, { asOf: today }) as { iata?: string } | null)?.iata;
   return { name, label: iata ? `${name} (${iata})` : name };
@@ -283,11 +286,28 @@ function anyProgramBooks(dataset: Dataset, carrier: string, today: string): bool
   return [...dataset.entities.values()].some((e) => e.kind === "program" && canBook(dataset, e.id, carrier, { asOf: today }));
 }
 
+const SEASON_RANGE = "Depends on the season; add a travel date to narrow it";
+
+const tripRank = (quote: AwardQuote) => (quote.status !== "priced" ? 2 : quote.trip === "round-trip" ? 1 : 0);
+function seasonalRange(dataset: Dataset, quote: AwardQuote, today: string): boolean {
+  if (quote.status !== "priced" || typeof quote.points === "number" || quote.tiers !== null) return false;
+  const chart = dataset.entities.get(chartIdOf(quote.program));
+  const state = chart ? (stateOf(chart, { asOf: today }) as { tables?: { season: string | null }[] | null } | null) : null;
+  return (state?.tables ?? []).some((table) => table.season !== null);
+}
+
 export function awardResults(dataset: Dataset, form: AwardForm, today: string, reach: ReachIndex): ResultGroup[] {
   return form.carriers.map((carrier) => {
     const { name, label } = carrierLabel(dataset, carrier, today);
     const request = { from: form.from, to: form.to, via: form.via, cabin: form.cabin, carrier, ...(form.date === null ? {} : { date: form.date }) };
-    const rows = awardOptions(dataset, request, { asOf: today }).map((quote) => quoteRow(dataset, quote, today, reach));
+    const rows = awardOptions(dataset, request, { asOf: today })
+      .map((quote, i) => ({ quote, i }))
+      .sort((a, b) => tripRank(a.quote) - tripRank(b.quote) || a.i - b.i)
+      .map(({ quote }) => {
+        const row = quoteRow(dataset, quote, today, reach);
+        if (form.date === null && seasonalRange(dataset, quote, today)) row.detail.splice(1, 0, SEASON_RANGE);
+        return row;
+      });
     let none: string | null = null;
     if (rows.length === 0) {
       none = anyProgramBooks(dataset, carrier, today)
