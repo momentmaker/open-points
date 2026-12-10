@@ -16,7 +16,7 @@ test("a transfer line names both ends, links them and reads its terms", () => {
   const l = line("us/transfers/test-hotel/test-air");
   assert.deepEqual(l.from, { id: HOTEL_PROGRAM, name: "Test Hotel", path: "/programs/test-hotel/" });
   assert.deepEqual(l.to, { id: AIR, name: "Test Air", path: "/programs/test-air/" });
-  assert.deepEqual([l.ratio, l.ratioByCard, l.requiresAnyCard, l.status, l.transferTime, l.minimum, l.ended], ["3:1", [], null, "active", "2 to 3 weeks", 3000, null]);
+  assert.deepEqual([l.ratio, l.ratioByCard, l.requiresAnyCard, l.status, l.transferTime, l.minimum, l.ended, l.fee, l.fromType], ["3:1", [], null, "active", "2 to 3 weeks", 3000, null, null, "hotel"]);
 });
 
 test("a transfer only some cards can make lists those cards, named as their pages name them", () => {
@@ -82,4 +82,21 @@ test("transfer times read in hours, days or weeks", () => {
   ];
   for (const [min, max, text] of cases) assert.equal(durationText({ min_hours: min, max_hours: max }), text, `${min}-${max}`);
   assert.equal(durationText(null), null);
+});
+
+test("a transfer fee reads from the data's own fields; none and not recorded stay apart", () => {
+  const usd = (amount: number) => ({ amount, currency: "USD" });
+  const cases: [unknown, string | null][] = [
+    [{ per_points: 10000, amount: usd(600), cap: usd(9900) }, "$6 per 10,000 points, up to $99"],
+    [{ per_points: 1000, amount: usd(50), cap: "none" }, "$0.50 per 1,000 points, no cap"],
+    [{ per_points: 1000, amount: usd(50), cap: null }, "$0.50 per 1,000 points, cap not recorded"],
+    [{ annual: usd(5000) }, "$50 a year"],
+    [{ annual: { amount: 5000, currency: "EUR" } }, "50 EUR a year"],
+    ["none", "None"],
+    [null, null],
+  ];
+  for (const [fee, text] of cases) {
+    const ds = programDataset([transfer(BANK, AIR, { fee })]);
+    assert.equal(transferLines(ds, TODAY).find((l) => l.id === "us/transfers/test-points/test-air")?.fee, text, JSON.stringify(fee));
+  }
 });

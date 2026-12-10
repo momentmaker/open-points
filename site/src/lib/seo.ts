@@ -117,9 +117,10 @@ export function programTitle(v: ProgramView): string {
   const counted = (n: number, text: string) => (n > 0 ? [`${text} ${plural(n, "program")}`] : []);
   const from = counted(v.transfersIn.length, "points from");
   const to = counted(v.transfersOut.length, "transfers to");
-  if (v.type === "bank") return entityTitle(v.name, ["bank program", ...to, ...(v.earnedBy.length > 0 ? [`earned by ${plural(v.earnedBy.length, "card")}`] : [])]);
-  if (v.type === "airline" && v.operator) return entityTitle(v.name, [v.operator.name, ...(v.alliance ? [v.alliance.name] : []), ...from, ...to]);
-  return entityTitle(v.name, [`${v.type === "hotel" ? "hotel" : "retail"} program`, ...from, ...to]);
+  const cards = v.earnedBy.length + v.earnedByClosed.length;
+  if (v.type === "bank") return entityTitle(v.name, ["bank program", ...to, ...(cards > 0 ? [`earned by ${plural(cards, "card")}`] : [])]);
+  if (v.operator) return entityTitle(v.name, [v.operator.name, ...(v.alliance ? [v.alliance.name] : []), ...from, ...to]);
+  return entityTitle(v.name, [`${v.type} program`, ...from, ...to]);
 }
 
 export function programJsonLd(v: ProgramView, url: string): object {

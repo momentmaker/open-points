@@ -46,7 +46,7 @@ const kindNote = (type: string) => (type === "bank" ? "Bank currencies earned wi
             {group.programs.map((p) => (
               <tr>
                 <td class="name"><a href={p.basics.path}>{p.name}</a></td>
-                {group.type === "bank" && <td class="num">{p.earnedBy.length}</td>}
+                {group.type === "bank" && <td class="num">{p.earnedBy.length}{p.earnedByClosed.length > 0 && ` + ${p.earnedByClosed.length} closed`}</td>}
                 {group.type === "airline" && <td>{p.operator?.name ?? "Not recorded"}</td>}
                 {group.type === "airline" && <td class="nowrap">{p.alliance?.name ?? "None recorded"}</td>}
                 {group.type !== "bank" && <td class="num">{p.transfersIn.length}</td>}

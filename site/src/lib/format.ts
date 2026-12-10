@@ -83,3 +83,7 @@ export function percentChange(pct: number): string {
   if (pct === 0) return "0%";
   return `${pct > 0 ? "+" : "−"}${Math.abs(pct)}%`;
 }
+
+export function listText(parts: string[]): string {
+  return parts.length <= 1 ? parts.join("") : `${parts.slice(0, -1).join(", ")} and ${parts.at(-1)}`;
+}

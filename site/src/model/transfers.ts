@@ -2,7 +2,11 @@ import { stateOf, type Dataset, type Entity } from "../../../src/dataset.js";
 import { toWindow } from "../../../src/dates.js";
 import type { Timeline } from "../../../src/replay.js";
 import type { TransferState } from "../../../src/routes.js";
-import { named, type Named } from "./entity.js";
+import { listText, money, points } from "../lib/format.js";
+import type { Change } from "../../../src/pointer.js";
+import { fieldName } from "./change-text.js";
+import { entityOf, named, type Named } from "./entity.js";
+import { firstRecording, type DatedEvent } from "./events.js";
 
 export interface TransferLine {
   id: string;
@@ -14,6 +18,8 @@ export interface TransferLine {
   status: "active" | "ended";
   transferTime: string | null;
   minimum: number | "none" | null;
+  fee: string | null;
+  fromType: string;
   ended: { start: string; end: string } | null;
 }
 
@@ -54,6 +60,27 @@ function minimumOf(minimum: TransferState["minimum"]): TransferLine["minimum"] {
   return typeof minimum === "number" || minimum === "none" ? minimum : null;
 }
 
+type Money = { amount: number; currency: string };
+
+function moneyText(m: Money): string {
+  return m.currency === "USD" ? money(m.amount) : `${(m.amount / 100).toLocaleString("en-US", { maximumFractionDigits: 2 })} ${m.currency}`;
+}
+
+function feeText(fee: TransferState["fee"]): string | null {
+  if (fee === null) return null;
+  if (fee === "none") return "None";
+  if ("annual" in fee) return `${moneyText(fee.annual)} a year`;
+  const cap = fee.cap === null ? ", cap not recorded" : fee.cap === "none" ? ", no cap" : `, up to ${moneyText(fee.cap)}`;
+  return `${moneyText(fee.amount)} per ${points(fee.per_points)} points${cap}`;
+}
+
+function programType(dataset: Dataset, id: string, today: string): string {
+  const entity = entityOf(dataset, id, id);
+  const state = (stateOf(entity, { asOf: today }) ?? stateOf(entity)) as { type?: string } | null;
+  if (typeof state?.type !== "string") throw new Error(`"${id}" has no program type`);
+  return state.type;
+}
+
 function lineOf(dataset: Dataset, entity: Entity, state: TransferState, today: string): TransferLine {
   const gate = state.requires_any_card;
   return {
@@ -68,6 +95,8 @@ function lineOf(dataset: Dataset, entity: Entity, state: TransferState, today: s
     status: state.status,
     transferTime: durationText(state.transfer_time),
     minimum: minimumOf(state.minimum),
+    fee: feeText(state.fee),
+    fromType: programType(dataset, state.from, today),
     ended: state.status === "ended" ? endedWindow(entity) : null,
   };
 }
@@ -114,4 +143,29 @@ export function sharedGate(lines: TransferLine[]): Named[] | null {
   const first = lines[0]?.requiresAnyCard;
   if (!first) return null;
   return lines.every((l) => l.requiresAnyCard && gateKey(l.requiresAnyCard) === gateKey(first)) ? first : null;
+}
+
+const lower = (text: string) => text.charAt(0).toLowerCase() + text.slice(1);
+
+export function transferEventText(dataset: Dataset, event: DatedEvent, programId: string, today: string): string {
+  const state = stateOf(entityOf(dataset, event.entityId, programId)) as unknown as TransferState;
+  const outgoing = state.from === programId;
+  const direction = outgoing ? "to" : "from";
+  const other = named(dataset, outgoing ? state.to : state.from, today).name;
+  const subject = `Transfers ${direction} ${other}`;
+  if (firstRecording(event)) return `${subject}: ${listText(event.changes.map((c) => lower(fieldName(c.path))))} first recorded`;
+  return event.changes.map((change) => changeText(dataset, change, subject, `${direction} ${other}`, today)).join("; ");
+}
+
+function changeText(dataset: Dataset, change: Change, subject: string, toward: string, today: string): string {
+  const after = "to" in change ? change.to : null;
+  const before = "from" in change ? change.from : null;
+  if (change.path === "/requires_any_card") {
+    const cards = Array.isArray(after) ? (after as string[]) : [];
+    return cards.length > 0 ? `${subject} now need one of: ${cards.map((c) => named(dataset, c, today)).sort(byName).map((c) => c.name).join(", ")}` : `${subject} are open to any card`;
+  }
+  if (change.path === "/ratio") return `Transfer ratio ${toward}: ${ratioText(before as Ratio | null) ?? "not recorded"} → ${ratioText(after as Ratio | null) ?? "not recorded"}`;
+  if (change.path === "/status" && (after === "ended" || after === "active")) return `${subject} ${after === "ended" ? "ended" : "reopened"}`;
+  if (change.path === "/ratio_by_card") return `Per-card ratios for transfers ${toward} changed`;
+  return `${subject}: ${lower(fieldName(change.path))} changed`;
 }

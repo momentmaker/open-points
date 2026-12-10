@@ -3,10 +3,10 @@ import assert from "node:assert/strict";
 import { join } from "node:path";
 import { loadDataset } from "../../../src/dataset.js";
 import { REPO_ROOT } from "../lib/data.js";
-import { ALLIANCE, BASIC, entity, event, PREMIER } from "./fixtures.js";
+import { ALLIANCE, BASIC, card, cardState, CLOSED, entity, event, PREMIER } from "./fixtures.js";
 import { dataUrl } from "./paths.js";
-import { outsidePartners, programsIndex, programView as maybeProgramView, type ProgramView } from "./program.js";
-import { AIR, airline, BANK, chart, ENDED_TRANSFER, HOTEL_PROGRAM, program, programDataset, SILENT_AIR, SOLO_AIR } from "./program-fixtures.js";
+import { programBasics, outsidePartners, programsIndex, programView as maybeProgramView, type ProgramView } from "./program.js";
+import { AIR, airline, BANK, chart, transfer, ENDED_TRANSFER, HOTEL_PROGRAM, program, programDataset, SILENT_AIR, SOLO_AIR } from "./program-fixtures.js";
 
 const TODAY = "2026-12-09";
 
@@ -26,13 +26,14 @@ test("a program with no record yet as of today has no view; a non-program is ref
   assert.throws(() => maybeProgramView(programDataset(), PREMIER, TODAY), /is a card, not a program/);
 });
 
-test("a bank program is earned by the cards open to new applicants that earn into it", () => {
+test("a bank program is earned by cards open to new applicants, with cards closed to them listed apart", () => {
   const v = programView(programDataset(), BANK, TODAY);
   assert.deepEqual([v.id, v.slug, v.name, v.type, v.pooling], [BANK, "test-points", "Test Points", "bank", "household"]);
   assert.deepEqual(v.earnedBy, [
     { id: BASIC, name: "Test Bank Basic", path: "/cards/test-bank/basic/" },
     { id: PREMIER, name: "Test Bank Premier", path: "/cards/test-bank/premier/" },
   ]);
+  assert.deepEqual(v.earnedByClosed, [{ id: CLOSED, name: "Test Bank Closed", path: "/cards/test-bank/closed/" }]);
 });
 
 test("a bank program's open transfers are listed with gates, per-card ratios and unknown ratios; the ended one isn't", () => {
@@ -56,10 +57,10 @@ test("an ended transfer doesn't reach the program it used to feed", () => {
 test("an airline program names its operator and alliance, and the airlines it can book", () => {
   const v = programView(programDataset(), AIR, TODAY);
   assert.deepEqual(v.operator, carrierNamed("ta", "Test Airways A"));
-  assert.deepEqual(v.alliance, { id: ALLIANCE, name: "Test Alliance", path: dataUrl(ALLIANCE) });
+  assert.deepEqual(v.alliance, { id: ALLIANCE, name: "Test Alliance", path: dataUrl(ALLIANCE), ends: null });
   assert.deepEqual(v.bookable, {
     alliance: { id: ALLIANCE, name: "Test Alliance", path: dataUrl(ALLIANCE) },
-    allianceAirlines: [carrierNamed("tb", "Test Airways B")],
+    allianceAirlines: [{ ...carrierNamed("tb", "Test Airways B"), ends: null }],
     partners: [{ ...carrierNamed("tc", "Test Airways C"), note: "Test Airways C is a partner, priced dynamically.", ends: null }],
     excluded: [],
   });
@@ -86,7 +87,7 @@ test("a partner list that becomes not recorded doesn't count as the partner endi
 test("partners outside the alliance not recorded (include: null) say so, never none", () => {
   const v = programView(programDataset(), SILENT_AIR, TODAY);
   assert.equal(v.bookable?.partners, null);
-  assert.deepEqual(v.bookable?.allianceAirlines, [carrierNamed("ta", "Test Airways A")]);
+  assert.deepEqual(v.bookable?.allianceAirlines, [{ ...carrierNamed("ta", "Test Airways A"), ends: null }]);
   assert.deepEqual(outsidePartners(v.bookable!), { label: "Partners outside Test Alliance", missing: "not recorded" });
 });
 
@@ -130,7 +131,7 @@ test("a hotel program has transfers in and out, and no bookable airlines", () =>
 
 test("summaries answer first: what the program is, where points come from or go, and how it prices", () => {
   const summary = (id: string) => programView(programDataset(), id, TODAY).summary;
-  assert.equal(summary(BANK), "Test Points is a bank points program, earned by 2 cards we track. Its points transfer to 2 airline programs and 1 hotel program, some only from certain cards.");
+  assert.equal(summary(BANK), "Test Points is a bank points program, earned by 2 cards open to new applicants and 1 closed to them. Its points transfer to 2 airline programs and 1 hotel program, some only from certain cards.");
   assert.equal(summary(AIR), "Test Air is Test Airways A's program in Test Alliance. Points transfer in from 1 bank program and 1 hotel program. Its awards are priced by a published chart.");
   assert.equal(summary(SILENT_AIR), "Silent Air is Test Airways B's program in Test Alliance. Points transfer in from 1 bank program. It prices awards dynamically, with no published chart.");
   assert.equal(summary(SOLO_AIR), "Solo Air is Test Airways D's program. We haven't recorded any program that transfers to it. We haven't recorded an award chart for it.");
@@ -160,6 +161,57 @@ test("a bank program nothing earns and nothing leaves says both", () => {
   assert.equal(programView(ds, "us/programs/lonely", TODAY).summary, "Lonely is a bank points program; no card we track earns it. We haven't recorded any transfer partners for it.");
 });
 
+test("a program only a closed card earns says so, never that no tracked card earns it", () => {
+  const closedOnly = card("us/cards/test-bank/lonely-card", cardState({ name: { en: "Lonely Card" }, family: "lonely", program: "us/programs/lonely", status: "closed-to-new" }));
+  const v = programView(programDataset([program("us/programs/lonely"), closedOnly]), "us/programs/lonely", TODAY);
+  assert.deepEqual([v.earnedBy, ids(v.earnedByClosed)], [[], ["us/cards/test-bank/lonely-card"]]);
+  assert.match(v.summary, /^Lonely is a bank points program, earned by 1 card closed to new applicants\. /);
+});
+
+test("an alliance member that leaves on a future date is marked, on the alliance list and on its own program", () => {
+  const leaves = event("2026-12-tb-leaves", "2026-12-16", [{ op: "set", path: "/members", from: { ta: true, tb: true }, to: { ta: true } }], { audience: "all" });
+  const ds = programDataset([entity(ALLIANCE, { members: { ta: true, tb: true }, members_complete: true, name: { en: "Test Alliance" } }, [leaves])]);
+  const when = { start: "2026-12-16", end: "2026-12-16" };
+  assert.deepEqual(programView(ds, AIR, TODAY).bookable?.allianceAirlines, [{ ...carrierNamed("tb", "Test Airways B"), ends: when }]);
+  const silent = programView(ds, SILENT_AIR, TODAY);
+  assert.deepEqual(silent.alliance?.ends, when);
+  assert.match(silent.summary, /^Silent Air is Test Airways B's program in Test Alliance until Dec 16, 2026\. /);
+  assert.equal(programView(ds, SILENT_AIR, "2026-12-16").alliance, null);
+  assert.deepEqual(programView(ds, AIR, "2026-12-16").bookable?.allianceAirlines, []);
+});
+
+test("a program that stops booking partners at all counts as its partners ending", () => {
+  const include = { tc: { note: null } };
+  const stops = event("2027-04-bookable-none", "2027-04-07", [{ op: "set", path: "/bookable", from: { default: "alliance", exclude: null, include }, to: "none" }], { audience: "all" });
+  const v = programView(programDataset([airline(AIR, "global/carriers/ta", include, {}, [stops])]), AIR, TODAY);
+  assert.deepEqual(v.bookable?.partners?.[0].ends, { start: "2027-04-07", end: "2027-04-07" });
+});
+
+test("a program's timeline includes its transfers' events, told from its side", () => {
+  const gate = event("2026-11-gate", "2026-11-01", [{ op: "set", path: "/requires_any_card", from: [BASIC], to: [PREMIER] }], { audience: "all" });
+  const first = event("2026-12-ratio", "2026-12-03", [
+    { op: "set", path: "/ratio", from: null, to: { from: 1, to: 1 } },
+    { op: "set", path: "/transfer_time", from: null, to: { max_hours: 0, min_hours: 0 } },
+  ], { audience: "all" });
+  const ratio = event("2026-10-ratio", "2026-10-01", [{ op: "set", path: "/ratio", from: { from: 1, to: 1 }, to: { from: 2, to: 1 } }], { audience: "all" });
+  const open = event("2026-09-open", "2026-09-01", [{ op: "set", path: "/requires_any_card", from: [BASIC], to: null }, { op: "set", path: "/minimum", from: 500, to: 1000 }], { audience: "all" });
+  const ds = programDataset([
+    transfer(BANK, AIR, { requires_any_card: [PREMIER] }, [gate]),
+    transfer(BANK, HOTEL_PROGRAM, {}, [first, ratio, open]),
+  ]);
+  const bank = programBasics(ds, BANK, TODAY)!;
+  assert.deepEqual(bank.timeline.map((t) => [t.end, t.kind, t.text]), [
+    ["2026-12-03", "partner", "Transfers to Test Hotel: ratio and transfer time first recorded"],
+    ["2026-11-01", "partner", "Transfers to Test Air now need one of: Test Bank Premier"],
+    ["2026-10-01", "partner", "Transfer ratio to Test Hotel: 1:1 → 2:1"],
+    ["2026-09-01", "partner", "Transfers to Test Hotel are open to any card; Transfers to Test Hotel: minimum changed"],
+    ["2026-06-01", "partner", "Transfers to Solo Air ended"],
+  ]);
+  assert.equal(bank.lastChanged, "2026-12-03");
+  assert.deepEqual(programBasics(ds, AIR, TODAY)!.timeline.map((t) => t.text), ["Transfers from Test Points now need one of: Test Bank Premier"]);
+  assert.deepEqual(programView(ds, BANK, TODAY)!.basics, bank);
+});
+
 test("an operator whose name ends in s takes a bare apostrophe", () => {
   const ds = programDataset([entity("global/carriers/td", { iata: "TD", name: { en: "Test Airlines" }, program: SOLO_AIR })]);
   assert.match(programView(ds, SOLO_AIR, TODAY).summary, /^Solo Air is Test Airlines' program\./);
@@ -171,12 +223,13 @@ test("a first recording on a program's timeline is one entry; later changes keep
     event("2026-02-name", "2026-02-01", [{ op: "set", path: "/name/en", from: "Test Points", to: "Test Points Plus" }], { audience: "all" }),
   ];
   const v = programView(programDataset([program(BANK, {}, events)]), BANK, TODAY);
-  assert.deepEqual(v.basics.timeline.map((t) => [t.end, t.text]), [["2026-02-01", "Name: Test Points → Test Points Plus"], ["2026-01-01", "First recorded"]]);
+  assert.deepEqual(v.basics.timeline.map((t) => [t.end, t.text]), [["2026-06-01", "Transfers to Solo Air ended"], ["2026-02-01", "Name: Test Points → Test Points Plus"], ["2026-01-01", "First recorded"]]);
   assert.equal(v.basics.path, "/programs/test-points/");
 });
 
 test("the index groups programs bank, airline, hotel, then other, each by name", () => {
   const ds = programDataset([program("global/programs/test-store", { type: "retail" })]);
+  assert.equal(programView(ds, "global/programs/test-store", TODAY).summary, "Test Store is a retail program. We haven't recorded any program that transfers to it.");
   assert.deepEqual(programsIndex(ds, TODAY).map((g) => [g.type, g.label, g.programs.map((p) => p.name)]), [
     ["bank", "Bank programs", ["Test Points"]],
     ["airline", "Airline programs", ["Silent Air", "Solo Air", "Test Air"]],

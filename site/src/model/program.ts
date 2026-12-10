@@ -3,8 +3,10 @@ import { toWindow } from "../../../src/dates.js";
 import { asOf, type Timeline } from "../../../src/replay.js";
 import { canBook } from "../../../src/routes.js";
 import { entityBasics, entityOf, named, type EntityBasics, type Named } from "./entity.js";
+import { withArticle } from "./summary.js";
+import { date, dateWindow, listText } from "../lib/format.js";
 import { entityPath } from "./paths.js";
-import { sharedGate, transferLines, type TransferLine } from "./transfers.js";
+import { sharedGate, transferEventText, transferLines, type TransferLine } from "./transfers.js";
 
 export type { Named } from "./entity.js";
 export type { TransferLine } from "./transfers.js";
@@ -14,9 +16,11 @@ export type Pricing = "chart" | "dynamic" | "unknown";
 
 export type Window = { start: string; end: string };
 
+export type Leaving = Named & { ends: Window | null };
+
 export interface Bookable {
   alliance: Named | null;
-  allianceAirlines: Named[];
+  allianceAirlines: Leaving[];
   partners: (Named & { note: string | null; ends: Window | null })[] | null;
   excluded: Named[];
 }
@@ -28,8 +32,9 @@ export interface ProgramView {
   type: ProgramType;
   pooling: string | null;
   operator: Named | null;
-  alliance: Named | null;
+  alliance: Leaving | null;
   earnedBy: Named[];
+  earnedByClosed: Named[];
   transfersOut: TransferLine[];
   transfersIn: TransferLine[];
   ended: TransferLine[];
@@ -59,43 +64,48 @@ function statesOf(dataset: Dataset, kind: string, today: string): [string, Recor
     .filter((pair): pair is [string, Record<string, any>] => pair[1] !== null);
 }
 
-function allianceOf(dataset: Dataset, operator: string, today: string): Named | null {
+type State = Record<string, any>;
+
+function endsWhen(entity: Entity, today: string, gone: (after: State) => boolean): Window | null {
+  const timeline = entity.json as Timeline;
+  const upcoming = timeline.events.map((e) => toWindow(e.effective)).filter((w) => w.start > today).sort((a, b) => (a.end < b.end ? -1 : 1));
+  return upcoming.find((w) => {
+    const after = asOf(timeline, w.end, "new", { pending: "apply" }).state;
+    return after !== null && gone(after);
+  }) ?? null;
+}
+
+function memberEnds(entity: Entity, slug: string, today: string): Window | null {
+  return endsWhen(entity, today, (after) => !Object.hasOwn(after.members ?? {}, slug));
+}
+
+function partnerEnds(entity: Entity, slug: string, today: string): Window | null {
+  return endsWhen(entity, today, (after) => after.bookable === "none" || (after.bookable.include !== null && !Object.hasOwn(after.bookable.include, slug)));
+}
+
+function allianceOf(dataset: Dataset, operator: string, today: string): Leaving | null {
   const found = statesOf(dataset, "alliance", today)
     .filter(([, state]) => Object.hasOwn(state.members ?? {}, slugOf(operator)))
-    .map(([id]) => named(dataset, id, today))
+    .map(([id]) => ({ ...named(dataset, id, today), ends: memberEnds(entityOf(dataset, id, id), slugOf(operator), today) }))
     .sort(byName);
   return found[0] ?? null;
 }
 
-function includedAfter(timeline: Timeline, date: string): Partners {
-  const state = asOf(timeline, date, "new", { pending: "apply" }).state as ProgramState | null;
-  return state && state.bookable !== "none" ? state.bookable.include : null;
-}
-
-function partnerEnds(entity: Entity, today: string): (slug: string) => Window | null {
-  const timeline = entity.json as Timeline;
-  const upcoming = timeline.events.map((e) => toWindow(e.effective)).filter((w) => w.start > today).sort((a, b) => (a.end < b.end ? -1 : 1));
-  const gone = (slug: string, w: Window) => {
-    const after = includedAfter(timeline, w.end);
-    return after !== null && !Object.hasOwn(after, slug);
-  };
-  return (slug) => upcoming.find((w) => gone(slug, w)) ?? null;
-}
-
-function bookableOf(dataset: Dataset, id: string, state: ProgramState, alliance: Named | null, today: string): Bookable | null {
+function bookableOf(dataset: Dataset, id: string, state: ProgramState, alliance: Leaving | null, today: string): Bookable | null {
   if (state.type !== "airline" || state.bookable === "none") return null;
   const { include, exclude } = state.bookable;
   const listed = new Set([state.operator, ...Object.keys(include ?? {}).map(carrierId)]);
-  const ends = partnerEnds(entityOf(dataset, id, id), today);
+  const program = entityOf(dataset, id, id);
+  const allianceEntity = alliance ? entityOf(dataset, alliance.id, alliance.id) : null;
   const allianceAirlines = statesOf(dataset, "carrier", today)
     .map(([carrier]) => carrier)
     .filter((carrier) => !listed.has(carrier) && canBook(dataset, id, carrier, { asOf: today }))
-    .map((carrier) => named(dataset, carrier, today))
+    .map((carrier) => ({ ...named(dataset, carrier, today), ends: allianceEntity ? memberEnds(allianceEntity, slugOf(carrier), today) : null }))
     .sort(byName);
   return {
-    alliance: state.bookable.default === "alliance" ? alliance : null,
+    alliance: state.bookable.default === "alliance" && alliance ? { id: alliance.id, name: alliance.name, path: alliance.path } : null,
     allianceAirlines,
-    partners: include === null ? null : Object.entries(include).map(([slug, { note }]) => ({ ...named(dataset, carrierId(slug), today), note, ends: ends(slug) })).sort(byName),
+    partners: include === null ? null : Object.entries(include).map(([slug, { note }]) => ({ ...named(dataset, carrierId(slug), today), note, ends: partnerEnds(program, slug, today) })).sort(byName),
     excluded: Object.keys(exclude ?? {}).map((slug) => named(dataset, carrierId(slug), today)).sort(byName),
   };
 }
@@ -116,15 +126,13 @@ function chartOf(dataset: Dataset, id: string, type: ProgramType, today: string)
   return { id: chartId, path: entityPath(chartId), pricing: state.pricing as Pricing, dynamicCarriers };
 }
 
-function earnedByOf(dataset: Dataset, id: string, today: string): Named[] {
+const CLOSED_TO_NEW = new Set(["closed-to-new", "product-change-only"]);
+
+function cardsEarning(dataset: Dataset, id: string, today: string, open: (status: string) => boolean): Named[] {
   return statesOf(dataset, "card", today)
-    .filter(([, state]) => state.program === id && state.status === "active")
+    .filter(([, state]) => state.program === id && open(state.status))
     .map(([card]) => named(dataset, card, today))
     .sort(byName);
-}
-
-export function listText(parts: string[]): string {
-  return parts.length <= 1 ? parts.join("") : `${parts.slice(0, -1).join(", ")} and ${parts.at(-1)}`;
 }
 
 const TYPE_ORDER: ProgramType[] = ["bank", "airline", "hotel", "retail"];
@@ -156,13 +164,24 @@ function gateClause(lines: TransferLine[]): string {
   return lines.some((l) => l.requiresAnyCard) ? ", some only from certain cards" : "";
 }
 
+function earnedClause(open: number, closed: number): string {
+  if (open === 0 && closed === 0) return "; no card we track earns it";
+  if (closed === 0) return `, earned by ${plural(open, "card")} open to new applicants`;
+  if (open === 0) return `, earned by ${plural(closed, "card")} closed to new applicants`;
+  return `, earned by ${plural(open, "card")} open to new applicants and ${closed} closed to them`;
+}
+
+export function windowText(w: Window): string {
+  return w.start === w.end ? date(w.end) : `${dateWindow(w.start, w.end)} (date uncertain)`;
+}
+
 function identity(v: Draft): string {
-  if (v.type === "bank") {
-    const earned = v.earnedBy.length > 0 ? `, earned by ${plural(v.earnedBy.length, "card")} we track` : "; no card we track earns it";
-    return `${v.name} is a bank points program${earned}.`;
+  if (v.type === "bank") return `${v.name} is a bank points program${earnedClause(v.earnedBy.length, v.earnedByClosed.length)}.`;
+  if (v.operator) {
+    const until = v.alliance?.ends ? ` until ${windowText(v.alliance.ends)}` : "";
+    return `${v.name} is ${possessive(v.operator.name)} program${v.alliance ? ` in ${v.alliance.name}${until}` : ""}.`;
   }
-  if (v.type === "airline" && v.operator) return `${v.name} is ${possessive(v.operator.name)} program${v.alliance ? ` in ${v.alliance.name}` : ""}.`;
-  return `${v.name} is a ${v.type === "hotel" ? "hotel" : "retail"} program.`;
+  return `${v.name} is ${withArticle(`${v.type} program`)}.`;
 }
 
 function transfersSentence(dataset: Dataset, v: Draft, today: string): string {
@@ -184,11 +203,24 @@ function summarize(dataset: Dataset, v: Draft, today: string): string {
   return [identity(v), transfersSentence(dataset, v, today), chart].filter(Boolean).join(" ");
 }
 
+function transfersTouching(dataset: Dataset, id: string): Set<string> {
+  const touching = [...dataset.entities.values()].filter((e) => {
+    if (e.kind !== "transfer") return false;
+    const state = stateOf(e) as { from: string; to: string } | null;
+    return state?.from === id || state?.to === id;
+  });
+  return new Set(touching.map((e) => e.id));
+}
+
+export function programBasics(dataset: Dataset, id: string, today: string): EntityBasics | null {
+  return entityBasics(dataset, id, today, { ids: transfersTouching(dataset, id), text: (event) => transferEventText(dataset, event, id, today) });
+}
+
 export function programView(dataset: Dataset, id: string, today: string): ProgramView | null {
   const entity = entityOf(dataset, id, id);
   if (entity.kind !== "program") throw new Error(`"${id}" is a ${entity.kind}, not a program`);
   const state = stateOf(entity, { asOf: today }) as ProgramState | null;
-  const basics = entityBasics(dataset, id, today);
+  const basics = programBasics(dataset, id, today);
   if (!state || !basics) return null;
 
   const lines = transferLines(dataset, today);
@@ -203,7 +235,8 @@ export function programView(dataset: Dataset, id: string, today: string): Progra
     pooling: state.pooling,
     operator,
     alliance,
-    earnedBy: earnedByOf(dataset, id, today),
+    earnedBy: cardsEarning(dataset, id, today, (status) => status === "active"),
+    earnedByClosed: cardsEarning(dataset, id, today, (status) => CLOSED_TO_NEW.has(status)),
     transfersOut: lines.filter((t) => t.status === "active" && t.from.id === id).sort((a, b) => byName(a.to, b.to)),
     transfersIn: lines.filter((t) => t.status === "active" && t.to.id === id).sort((a, b) => byName(a.from, b.from)),
     ended: lines.filter((t) => t.status === "ended" && touches(t)),

@@ -1,6 +1,7 @@
 ---
 import { minimumText } from "../lib/labels";
 import { ratioGroups, type TransferLine } from "../model/transfers";
+import NameList from "./NameList.astro";
 
 interface Props {
   lines: TransferLine[];
@@ -10,7 +11,7 @@ interface Props {
 }
 
 const { lines, side, caption, showCards } = Astro.props;
-const names = (cards: { name: string }[]) => cards.map((c) => c.name).join(", ");
+const showFee = lines.some((line) => line.fee !== null);
 ---
 
 <div class="panel table-wrap">
@@ -22,6 +23,7 @@ const names = (cards: { name: string }[]) => cards.map((c) => c.name).join(", ")
         <th scope="col" class="num">Ratio</th>
         <th scope="col">Time</th>
         <th scope="col" class="num">Minimum</th>
+        {showFee && <th scope="col">Fee</th>}
         {showCards && <th scope="col">Cards</th>}
       </tr>
     </thead>
@@ -33,11 +35,16 @@ const names = (cards: { name: string }[]) => cards.map((c) => c.name).join(", ")
             <th scope="row" class="program"><a href={other.path}>{other.name}</a></th>
             <td class="num">
               {line.ratio ?? "Not recorded"}
-              {ratioGroups(line).map((g) => <span class="note">{g.ratio} with {names(g.cards)}</span>)}
+              {ratioGroups(line).map((g) => <span class="note">{g.ratio} with <NameList items={g.cards} /></span>)}
             </td>
             <td class="nowrap">{line.transferTime ?? "Not recorded"}</td>
             <td class="num">{minimumText(line.minimum)}</td>
-            {showCards && <td class="cards">{line.requiresAnyCard ? `Only with ${names(line.requiresAnyCard)}` : "Any card"}</td>}
+            {showFee && <td class="fee">{line.fee ?? "Not recorded"}</td>}
+            {showCards && (
+              <td class="cards">
+                {line.requiresAnyCard ? <>Only with <NameList items={line.requiresAnyCard} /></> : line.fromType === "bank" ? "Any card" : "Anyone"}
+              </td>
+            )}
           </tr>
         );
       })}
@@ -61,6 +68,7 @@ const names = (cards: { name: string }[]) => cards.map((c) => c.name).join(", ")
   th.program a { font-weight: 500; }
   td.num, td.nowrap { white-space: nowrap; }
   td.cards { min-width: 14rem; }
+  td.fee { min-width: 11rem; }
   .note {
     display: block;
     color: var(--ink-2);

@@ -4,7 +4,7 @@ import { sitemapXml } from "../lib/sitemap";
 import { readVerified } from "../lib/status";
 import { cardView } from "../model/card";
 import { entityPath } from "../model/paths";
-import { entityBasics } from "../model/entity";
+import { programBasics } from "../model/program";
 
 const SITE = "https://op.iexj.com";
 
@@ -17,7 +17,7 @@ export const GET: APIRoute = () => {
       const view = cardView(dataset, entity.id, today, verified);
       if (view) entries.push({ url: `${SITE}${entityPath(entity.id)}`, lastmod: view.lastChanged });
     } else if (entity.kind === "program") {
-      const basics = entityBasics(dataset, entity.id, today);
+      const basics = programBasics(dataset, entity.id, today);
       if (basics) entries.push({ url: `${SITE}${basics.path}`, lastmod: basics.lastChanged });
     }
   }

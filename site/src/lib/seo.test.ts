@@ -4,7 +4,7 @@ import { baseEntities, card, cardState, dataset, fixtureDataset, knownCardView, 
 import { entityBasics } from "../model/entity.js";
 import { ALLIANCE, boardDataset } from "../model/fixtures.js";
 import { programView } from "../model/program.js";
-import { AIR, BANK, HOTEL_PROGRAM, programDataset } from "../model/program-fixtures.js";
+import { AIR, BANK, HOTEL_PROGRAM, program, programDataset } from "../model/program-fixtures.js";
 import { breadcrumbJsonLd, cardDescription, cardJsonLd, cardTitle, datasetJsonLd, entityDescription, entityTitle, programJsonLd, programTitle, webPageJsonLd } from "./seo.js";
 
 const URL = "https://op.iexj.com/cards/test-bank/premier/";
@@ -199,9 +199,11 @@ function knownProgram(id: string) {
 }
 
 test("a program's title states its kind and its transfers", () => {
-  assert.equal(programTitle(knownProgram(BANK)), "Test Points: bank program, transfers to 3 programs, earned by 2 cards");
+  assert.equal(programTitle(knownProgram(BANK)), "Test Points: bank program, transfers to 3 programs, earned by 3 cards");
   assert.equal(programTitle(knownProgram(AIR)), "Test Air: Test Airways A, Test Alliance, points from 2 programs");
   assert.equal(programTitle(knownProgram(HOTEL_PROGRAM)), "Test Hotel: hotel program, points from 1 program, transfers to 1 program");
+  const store = programView(programDataset([program("global/programs/test-store", { type: "retail" })]), "global/programs/test-store", "2026-12-09");
+  assert.equal(store && programTitle(store), "Test Store: retail program");
 });
 
 test("an airline program's JSON-LD is a ProgramMembership hosted by its airline, inside a WebPage", () => {
