@@ -36,7 +36,7 @@ test("a transfer keeps its gate, its per-card ratios and its unrecorded fields",
 
 test("an airline program lists its own airline, alliance airlines and recorded partners; unrecorded partners are null", () => {
   const air = index.programs["test-air"]!;
-  assert.deepEqual([air.type, air.alliance, air.allianceAirlines, air.partners, air.excluded], ["airline", "test-alliance", ["tb"], ["tc"], []]);
+  assert.deepEqual([air.type, air.alliance, air.allianceAirlines, air.partners], ["airline", "test-alliance", ["tb"], ["tc"]]);
   const silent = index.programs["silent-air"]!;
   assert.deepEqual([silent.partners, silent.allianceAirlines], [null, ["ta"]]);
   const hotel = index.programs["test-hotel"]!;
@@ -47,8 +47,8 @@ test("carriers, alliances and cards are indexed for names, paths and links", () 
   assert.deepEqual(index.carriers["ta"], { name: "Test Airways A", path: "/airlines/ta/", alliance: "test-alliance" });
   assert.deepEqual(index.carriers["tc"], { name: "Test Airways C", path: "/airlines/tc/", alliance: null });
   assert.deepEqual(index.alliances["test-alliance"], { name: "Test Alliance", path: "/alliances/test-alliance/" });
-  assert.deepEqual(index.cards[PREMIER], { name: "Test Bank Premier", path: "/cards/test-bank/premier/", program: "test-points", closed: false });
-  assert.equal(index.cards[CLOSED]!.closed, true);
+  assert.deepEqual(index.cards[PREMIER], { name: "Test Bank Premier", path: "/cards/test-bank/premier/", program: "test-points", status: "active" });
+  assert.equal(index.cards[CLOSED]!.status, "closed-to-new");
 });
 
 test("an airline that leaves its alliance still counts until the day it goes", () => {
@@ -101,9 +101,9 @@ test("an unrecorded card rule leaves the transfer out for every card", () => {
   assert.deepEqual([row.cardRuleRecorded, row.onlyCards], [false, null]);
 });
 
-test("a closed card still reaches its transfers and is marked closed in the index", () => {
+test("a closed card still reaches its transfers and is carries its status in the index", () => {
   assert.deepEqual(targets(reach(index, cardOf(CLOSED))), [["test-points", 0, null], ["silent-air", 1, null], ["test-hotel", 1, "1:1"]]);
-  assert.equal(index.cards[CLOSED]!.closed, true);
+  assert.equal(index.cards[CLOSED]!.status, "closed-to-new");
 });
 
 test("an ended transfer never appears for a program or a card", () => {
@@ -165,4 +165,19 @@ test("real data: a no-transfer Chase card (Freedom Flex) reaches no transfer par
   const real = pointsIndex(loadDataset(join(REPO_ROOT, "data")).dataset, TODAY);
   const rows = reach(real, { kind: "card", id: "chase/freedom-flex" });
   assert.deepEqual(rows.map((r) => [r.program, r.hops]), [["chase-ur", 0]]);
+});
+
+test("an airline leaving its alliance carries the leaving window's words, the same as the program page", () => {
+  const exit = event("exit", "2026-12-16", [{ op: "set", path: "/members", from: { ta: true, tb: true }, to: { ta: true } }], { audience: "all" });
+  const alliance = entity(ALLIANCE, { members: { ta: true, tb: true }, members_complete: true, name: { en: "Test Alliance" } }, [exit]);
+  const leaving = pointsIndex(programDataset([alliance]), TODAY).programs["test-air"]!.leaving;
+  assert.deepEqual(leaving, { tb: "Dec 16, 2026" });
+  assert.deepEqual(index.programs["test-air"]!.leaving, {});
+});
+
+test("real data: Asiana is in a Star Alliance program's airlines with its leaving date", () => {
+  const real = pointsIndex(loadDataset(join(REPO_ROOT, "data")).dataset, TODAY);
+  const holders = Object.values(real.programs).filter((p) => p.allianceAirlines.includes("oz") || p.operator === "oz");
+  assert.ok(holders.length > 0);
+  assert.ok(holders.some((p) => p.leaving["oz"] === "Dec 16, 2026"));
 });

@@ -1,6 +1,6 @@
 import { readParams, writeParams } from "../lib/url-state";
-import { parseFrom, type PointsIndex } from "../model/points-tool";
-import { parseFilter, resultsView, type Line, type RowView } from "../model/points-view";
+import type { PointsIndex } from "../model/points-tool";
+import { resolveInputs, resultsView, type Line, type RowView } from "../model/points-view";
 
 const DATA_URL = "/tools/data/points.json";
 const KNOWN = ["from", "alliance", "carrier"] as const;
@@ -21,7 +21,7 @@ function lineNodes(line: Line): Child[] {
 function airlinesCell(row: RowView): HTMLElement {
   const box = h("div", { class: "airlines" });
   for (const group of row.airlines) {
-    const items = group.items.flatMap((item, i): Child[] => [i > 0 ? ", " : null, h("a", { href: item.path }, item.name)]);
+    const items = group.items.flatMap((item, i): Child[] => [i > 0 ? ", " : null, item.path === "" ? item.name : h("a", { href: item.path }, item.name), item.until ? ` (until ${item.until})` : null]);
     box.append(h("p", {}, h("span", { class: "group-label" }, `${group.label}: `), ...(group.missing ? [group.missing] : items)));
   }
   return box;
@@ -41,7 +41,7 @@ function rowNodes(row: RowView): HTMLElement[] {
 }
 
 function table(rows: RowView[]): HTMLElement {
-  const head = h("tr", {}, ...["Program", "Ratio", "Time", "Minimum", "Fee"].map((name) => h("th", { scope: "col", class: name === "Ratio" || name === "Minimum" ? "num" : "" }, name)));
+  const head = h("tr", {}, ...["Program", "Ratio", "Time", "Minimum", "Fee"].map((name) => h("th", { scope: "col", ...(name === "Ratio" || name === "Minimum" ? { class: "num" } : {}) }, name)));
   return h("div", { class: "panel table-wrap" }, h("table", {},
     h("caption", { class: "visually-hidden" }, "Programs these points can reach"),
     h("thead", {}, head),
@@ -63,23 +63,18 @@ function start(index: PointsIndex): void {
   const output = document.querySelector<HTMLElement>("[data-points-output]")!;
   const messages = document.querySelector<HTMLElement>("[data-points-messages]")!;
   const control = (name: string) => form.elements.namedItem(name) as HTMLInputElement | HTMLSelectElement;
-  const initial = readParams(location.search, KNOWN);
-  for (const name of KNOWN) control(name).value = initial.params[name] ?? "";
   fillOptions(index, document.getElementById("points-carriers")!);
 
-  function render(unknown: string[]): void {
-    const values = { from: control("from").value, alliance: control("alliance").value, carrier: control("carrier").value };
-    history.replaceState(null, "", `${location.pathname}${writeParams(values)}${location.hash}`);
-    const notes = unknown.length > 0 ? [`Ignoring unknown parameters: ${unknown.join(", ")}.`] : [];
-    const from = parseFrom(index, values.from);
-    const { filter, errors } = parseFilter(index, values);
-    if ("error" in from) {
-      showMessages(messages, [...(values.from === "" ? [] : [from.error]), ...errors, ...notes]);
+  function render(raw: { from?: string; alliance?: string; carrier?: string }, unknown: string[]): void {
+    const inputs = resolveInputs(index, raw, unknown);
+    for (const name of KNOWN) control(name).value = inputs.url[name] ?? "";
+    history.replaceState(null, "", `${location.pathname}${writeParams(inputs.url)}${location.hash}`);
+    showMessages(messages, inputs.messages);
+    if (!inputs.from) {
       output.replaceChildren(h("p", { class: "muted" }, "Choose where your points are now to see where they can go."));
       return;
     }
-    showMessages(messages, [...errors, ...notes]);
-    const view = resultsView(index, from, filter);
+    const view = resultsView(index, inputs.from, inputs.filter);
     output.replaceChildren(
       ...view.intro.map((line) => h("p", {}, ...lineNodes(line))),
       ...(view.empty ? [h("p", {}, view.empty)] : [table(view.rows)]),
@@ -87,12 +82,14 @@ function start(index: PointsIndex): void {
     );
   }
 
+  const fromControls = () => ({ from: control("from").value, alliance: control("alliance").value, carrier: control("carrier").value });
   form.addEventListener("submit", (event) => {
     event.preventDefault();
-    render([]);
+    render(fromControls(), []);
   });
-  form.addEventListener("change", () => render([]));
-  render(initial.unknown);
+  form.addEventListener("change", () => render(fromControls(), []));
+  const initial = readParams(location.search, KNOWN);
+  render(initial.params, initial.unknown);
 }
 
 async function load(): Promise<PointsIndex | null> {

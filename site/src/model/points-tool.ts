@@ -1,3 +1,5 @@
+import type { CardStatus } from "./view.js";
+
 export interface PointsTransfer {
   to: string;
   ratio: string | null;
@@ -17,8 +19,8 @@ export interface PointsProgram {
   alliance: string | null;
   allianceAirlines: string[];
   partners: string[] | null;
-  excluded: string[];
   operator: string | null;
+  leaving: Record<string, string>;
 }
 
 export interface PointsIndex {
@@ -26,7 +28,7 @@ export interface PointsIndex {
   programs: Record<string, PointsProgram>;
   carriers: Record<string, { name: string; path: string; alliance: string | null }>;
   alliances: Record<string, { name: string; path: string }>;
-  cards: Record<string, { name: string; path: string; program: string; closed: boolean }>;
+  cards: Record<string, { name: string; path: string; program: string; status: CardStatus }>;
 }
 
 export type PointsFrom = { kind: "program"; id: string } | { kind: "card"; id: string };

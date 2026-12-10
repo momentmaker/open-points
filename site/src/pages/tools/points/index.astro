@@ -4,21 +4,17 @@ import { siteData } from "../../../lib/data";
 import { TOOLS } from "../../../lib/tools";
 import { entityName } from "../../../model/names";
 import { pointsIndex } from "../../../model/points-index";
+import { startGroups } from "../../../model/points-view";
 
 const tool = TOOLS.find((t) => t.id === "points")!;
 const { dataset, dataDate } = siteData();
 const index = pointsIndex(dataset, dataDate);
 const byName = (a: { name: string }, b: { name: string }) => a.name.localeCompare(b.name, "en-US");
 
+const groups = startGroups(index);
 const banks = Object.entries(index.programs).filter(([, p]) => p.type === "bank").map(([slug, p]) => ({ slug, name: p.name, path: p.path })).sort(byName);
-const issuers = new Map<string, { id: string; name: string; closed: boolean }[]>();
-for (const [id, card] of Object.entries(index.cards)) {
-  const issuer = id.split("/")[0]!;
-  issuers.set(issuer, [...(issuers.get(issuer) ?? []), { id, name: card.name, closed: card.closed }]);
-}
-const cardGroups = [...issuers]
-  .map(([slug, cards]) => ({ label: `${dataset.entities.has(`us/issuers/${slug}`) ? entityName(dataset, `us/issuers/${slug}`, dataDate, "points tool") : slug} cards`, cards: cards.sort(byName) }))
-  .sort((a, b) => a.label.localeCompare(b.label, "en-US"));
+const issuerLabel = (slug: string) => `${dataset.entities.has(`us/issuers/${slug}`) ? entityName(dataset, `us/issuers/${slug}`, dataDate, "points tool") : slug} cards`;
+const cardGroups = groups.cards.map((g) => ({ label: issuerLabel(g.issuer), options: g.options })).sort((a, b) => a.label.localeCompare(b.label, "en-US"));
 const alliances = Object.entries(index.alliances).map(([slug, a]) => ({ slug, name: a.name })).sort(byName);
 
 const title = "Where can my points go";
@@ -33,12 +29,14 @@ const description = "Pick a bank program or a card and see every program its poi
       <label for="from">Where are your points?</label>
       <select id="from" name="from">
         <option value="">Choose a program or card</option>
-        <optgroup label="Bank programs">
-          {banks.map((p) => <option value={p.slug}>{p.name}</option>)}
-        </optgroup>
+        {groups.programs.map((g) => (
+          <optgroup label={g.label}>
+            {g.options.map((o) => <option value={o.value}>{o.label}</option>)}
+          </optgroup>
+        ))}
         {cardGroups.map((g) => (
           <optgroup label={g.label}>
-            {g.cards.map((c) => <option value={c.id}>{c.closed ? `${c.name} (closed to new applicants)` : c.name}</option>)}
+            {g.options.map((o) => <option value={o.value}>{o.label}</option>)}
           </optgroup>
         ))}
       </select>
@@ -56,7 +54,7 @@ const description = "Pick a bank program or a card and see every program its poi
       <datalist id="points-carriers"></datalist>
     </div>
     <button type="submit">Show where they go</button>
-    <div class="messages" data-points-messages></div>
+    <div class="messages" role="status" data-points-messages></div>
   </form>
 
   <div class="points" data-points-output>

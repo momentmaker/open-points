@@ -1,8 +1,9 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { ALLIANCE, entity, event } from "./fixtures.js";
 import { AIR, BANK, programDataset, transfer } from "./program-fixtures.js";
 import { pointsIndex } from "./points-index.js";
-import { parseFilter, resultsView, type Line } from "./points-view.js";
+import { cardOptionLabel, parseFilter, resolveInputs, resultsView, startGroups, type Line } from "./points-view.js";
 
 const TODAY = "2026-12-10";
 const index = pointsIndex(programDataset(), TODAY);
@@ -73,10 +74,10 @@ test("an airline program with a recorded empty partner list says none recorded",
   assert.deepEqual(row.airlines.at(-1), { label: "Partner airlines", items: [], missing: "none recorded" });
 });
 
-test("a closed card is flagged and still lists its transfers", () => {
+test("a closed card is flagged and lists the transfers recorded for its program", () => {
   const v = view("test-bank/closed");
   assert.match(text(v.intro[0]!), /Test Bank Closed/);
-  assert.ok(v.intro.map(text).includes("No longer open to new applicants. Its points still transfer as below."));
+  assert.ok(v.intro.map(text).includes("Closed to new applicants."));
   assert.equal(v.rows.length, 3);
 });
 
@@ -90,4 +91,73 @@ test("with a filter that matches nothing the answer says so, and names programs 
 
 test("a program with no recorded transfers says so instead of showing nothing", () => {
   assert.equal(view("solo-air").empty, "No transfers out of Solo Air are recorded.");
+});
+
+const statusIndex = (status: string) => {
+  const ds = programDataset();
+  const card = ds.entities.get("us/cards/test-bank/premier")!;
+  (card.json as { initial: { state: Record<string, unknown> } }).initial.state.status = status;
+  return pointsIndex(ds, TODAY);
+};
+const closedLine = (status: string) => resultsView(statusIndex(status), { kind: "card", id: "test-bank/premier" }, {}).intro.map(text).slice(1);
+
+test("each card status is worded as the card page words it, and never claims points still transfer", () => {
+  assert.deepEqual(closedLine("active"), []);
+  assert.deepEqual(closedLine("closed-to-new"), ["Closed to new applicants.", "These are the transfers recorded for its program."]);
+  assert.deepEqual(closedLine("product-change-only"), ["Product change only.", "These are the transfers recorded for its program."]);
+  assert.deepEqual(closedLine("discontinued"), ["Discontinued.", "These are the transfers recorded for its program."]);
+  for (const status of ["closed-to-new", "product-change-only", "discontinued"]) assert.ok(!closedLine(status).join(" ").includes("still transfer"));
+});
+
+test("a card's option label carries its status in the card page's words", () => {
+  assert.equal(cardOptionLabel({ name: "X", path: "", program: "p", status: "active" }), "X");
+  assert.equal(cardOptionLabel({ name: "X", path: "", program: "p", status: "discontinued" }), "X (discontinued)");
+  assert.equal(cardOptionLabel({ name: "X", path: "", program: "p", status: "product-change-only" }), "X (product change only)");
+  assert.equal(cardOptionLabel({ name: "X", path: "", program: "p", status: "closed-to-new" }), "X (closed to new applicants)");
+});
+
+test("an airline leaving its alliance shows the date beside it", () => {
+  const exit = event("exit", "2026-12-16", [{ op: "set", path: "/members", from: { ta: true, tb: true }, to: { ta: true } }], { audience: "all" });
+  const alliance = entity(ALLIANCE, { members: { ta: true, tb: true }, members_complete: true, name: { en: "Test Alliance" } }, [exit]);
+  const leaving = pointsIndex(programDataset([alliance]), TODAY);
+  const row = resultsView(leaving, { kind: "program", id: "test-points" }, {}).rows.find((r) => r.program.name === "Test Air")!;
+  assert.deepEqual(row.airlines[1]!.items, [{ name: "Test Airways B", path: "/airlines/tb/", until: "Dec 16, 2026" }]);
+  assert.equal(row.airlines[0]!.items[0]!.until, null);
+});
+
+test("the starting list holds bank programs, then any other program with transfers out, then cards by issuer", () => {
+  const groups = startGroups(index);
+  assert.deepEqual(groups.programs.map((g) => [g.label, g.options.map((o) => o.value)]), [["Bank programs", ["test-points"]], ["Other programs with transfers", ["test-hotel"]]]);
+  assert.deepEqual(groups.cards.map((g) => [g.issuer, g.options.map((o) => o.value)]), [["test-bank", ["test-bank/basic", "test-bank/closed", "test-bank/premier"]]]);
+});
+
+const resolve = (raw: { from?: string; alliance?: string; carrier?: string }, unknown: string[] = []) => resolveInputs(index, raw, unknown);
+
+test("an empty form gives no message and no source", () => {
+  assert.deepEqual(resolve({}), { from: null, filter: {}, messages: [], url: {} });
+});
+
+test("a junk, unknown, or wrong-case source is a message beside the form, and the bad value stays in the URL", () => {
+  for (const bad of ["nope", "test-bank/nope"]) {
+    const r = resolve({ from: bad });
+    assert.equal(r.from, null);
+    assert.match(r.messages[0]!, new RegExp(`"${bad}"`));
+    assert.equal(r.url.from, bad);
+  }
+  const wrongCase = resolve({ from: "Test-Points" });
+  assert.deepEqual([wrongCase.from, wrongCase.messages, wrongCase.url.from], [{ kind: "program", id: "test-points" }, [], "test-points"]);
+});
+
+test("a program that isn't a bank still starts a search when it has transfers, and one without says so", () => {
+  assert.deepEqual(resolve({ from: "test-hotel" }).from, { kind: "program", id: "test-hotel" });
+  assert.equal(resolve({ from: "solo-air" }).from?.id, "solo-air");
+});
+
+test("an unknown alliance or airline is a message, kept in the URL, and unknown parameters are named", () => {
+  const r = resolve({ from: "test-points", alliance: "nope", carrier: "zz" }, ["x"]);
+  assert.deepEqual(r.filter, {});
+  assert.deepEqual(r.url, { from: "test-points", alliance: "nope", carrier: "zz" });
+  assert.equal(r.messages.length, 3);
+  assert.match(r.messages[0]!, /"nope"/);
+  assert.match(r.messages[2]!, /Ignoring unknown parameters: x\./);
 });

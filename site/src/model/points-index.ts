@@ -1,7 +1,8 @@
 import type { Dataset } from "../../../src/dataset.js";
+import type { CardStatus } from "./view.js";
 import type { PointsIndex, PointsProgram, PointsTransfer } from "./points-tool.js";
 import { named } from "./entity.js";
-import { programView, slugOf, statesOf, type ProgramView } from "./program.js";
+import { programView, slugOf, statesOf, windowText, type ProgramView } from "./program.js";
 import type { TransferLine } from "./transfers.js";
 
 const cardKey = (id: string) => id.split("/").slice(2).join("/");
@@ -29,8 +30,8 @@ function programRecord(view: ProgramView): PointsProgram {
     alliance: bookable?.alliance ? slugOf(bookable.alliance.id) : null,
     allianceAirlines: (bookable?.allianceAirlines ?? []).map((c) => slugOf(c.id)),
     partners: bookable === null ? [] : bookable.partners === null ? null : bookable.partners.map((c) => slugOf(c.id)),
-    excluded: (bookable?.excluded ?? []).map((c) => slugOf(c.id)),
     operator: view.operator ? slugOf(view.operator.id) : null,
+    leaving: Object.fromEntries([...(bookable?.allianceAirlines ?? []), ...(bookable?.partners ?? [])].flatMap((c) => (c.ends ? [[slugOf(c.id), windowText(c.ends)]] : []))),
   };
 }
 
@@ -66,7 +67,7 @@ export function pointsIndex(dataset: Dataset, today: string): PointsIndex {
     const program = slugOf(state.program);
     if (!Object.hasOwn(programs, program)) continue;
     const { name, path } = named(dataset, id, today);
-    cards[cardKey(id)] = { name, path, program, closed: state.status !== "active" };
+    cards[cardKey(id)] = { name, path, program, status: state.status as CardStatus };
   }
   return { today, programs, carriers, alliances, cards };
 }

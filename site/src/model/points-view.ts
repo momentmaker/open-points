@@ -1,12 +1,12 @@
-import { minimumText } from "../lib/labels.js";
-import { reach, undetermined, type PointsFrom, type PointsIndex, type Reach, type ReachFilter } from "./points-tool.js";
+import { minimumText, statusText } from "../lib/labels.js";
+import { parseFrom, reach, undetermined, type PointsFrom, type PointsIndex, type Reach, type ReachFilter } from "./points-tool.js";
 
 export type Part = string | { text: string; href: string };
 export type Line = Part[];
 
 export interface AirlineGroup {
   label: string;
-  items: { name: string; path: string }[];
+  items: { name: string; path: string; until: string | null }[];
   missing: "not recorded" | "none recorded" | null;
 }
 
@@ -73,7 +73,7 @@ function airlineGroups(index: PointsIndex, row: Reach): AirlineGroup[] {
   const items = (via: Reach["airlines"][number]["via"]) =>
     row.airlines
       .filter((a) => a.via === via)
-      .map((a) => ({ name: index.carriers[a.carrier]?.name ?? a.carrier, path: index.carriers[a.carrier]?.path ?? "" }))
+      .map((a) => ({ name: index.carriers[a.carrier]?.name ?? a.carrier, path: index.carriers[a.carrier]?.path ?? "", until: program.leaving[a.carrier] ?? null }))
       .sort((a, b) => a.name.localeCompare(b.name, "en-US"));
   const alliance = program.alliance ? index.alliances[program.alliance] : undefined;
   const groups: AirlineGroup[] = [];
@@ -112,7 +112,8 @@ function introOf(index: PointsIndex, from: PointsFrom, total: number): Line[] {
   const card = index.cards[from.id]!;
   const program = index.programs[card.program]!;
   const lines: Line[] = [[link(card.name, card.path), " earns ", link(program.name, program.path), "."]];
-  if (card.closed) lines.push(["No longer open to new applicants. Its points still transfer as below."]);
+  const status = statusText(card.status);
+  if (status) lines.push([`${status}.`], ["These are the transfers recorded for its program."]);
   return lines;
 }
 
@@ -134,4 +135,56 @@ export function resultsView(index: PointsIndex, from: PointsFrom, filter: ReachF
     ...unknown.flatMap((id, i): Line => [...(i > 0 ? [", "] : []), link(index.programs[id]!.name, index.programs[id]!.path)]),
   ];
   return { intro: introOf(index, from, all.filter((r) => r.hops === 1).length), rows, empty, undetermined: undeterminedLine };
+}
+
+type Card = PointsIndex["cards"][string];
+
+export function cardOptionLabel(card: Card): string {
+  const status = statusText(card.status);
+  return status ? `${card.name} (${status.toLowerCase()})` : card.name;
+}
+
+export interface StartOption {
+  value: string;
+  label: string;
+}
+
+export function startGroups(index: PointsIndex): { programs: { label: string; options: StartOption[] }[]; cards: { issuer: string; options: StartOption[] }[] } {
+  const byLabel = (a: StartOption, b: StartOption) => a.label.localeCompare(b.label, "en-US");
+  const programs = (keep: (p: PointsIndex["programs"][string]) => boolean) =>
+    Object.entries(index.programs).filter(([, p]) => keep(p)).map(([value, p]) => ({ value, label: p.name })).sort(byLabel);
+  const issuers = new Map<string, StartOption[]>();
+  for (const [value, card] of Object.entries(index.cards)) {
+    const issuer = value.split("/")[0]!;
+    issuers.set(issuer, [...(issuers.get(issuer) ?? []), { value, label: cardOptionLabel(card) }]);
+  }
+  return {
+    programs: [
+      { label: "Bank programs", options: programs((p) => p.type === "bank") },
+      { label: "Other programs with transfers", options: programs((p) => p.type !== "bank" && p.out.length > 0) },
+    ].filter((g) => g.options.length > 0),
+    cards: [...issuers].map(([issuer, options]) => ({ issuer, options: options.sort((a, b) => a.value.localeCompare(b.value, "en-US")) })).sort((a, b) => a.issuer.localeCompare(b.issuer, "en-US")),
+  };
+}
+
+export interface Inputs {
+  from: PointsFrom | null;
+  filter: ReachFilter;
+  messages: string[];
+  url: { from?: string; alliance?: string; carrier?: string };
+}
+
+export function resolveInputs(index: PointsIndex, raw: { from?: string; alliance?: string; carrier?: string }, unknown: string[]): Inputs {
+  const rawFrom = raw.from?.trim() ?? "";
+  const parsed = rawFrom === "" ? null : parseFrom(index, rawFrom);
+  const from = parsed && !("error" in parsed) ? parsed : null;
+  const { filter, errors } = parseFilter(index, raw);
+  const url: Inputs["url"] = {};
+  if (rawFrom !== "") url.from = from ? from.id : rawFrom;
+  const rawAlliance = raw.alliance?.trim() ?? "";
+  if (rawAlliance !== "") url.alliance = filter.alliance ?? rawAlliance;
+  const rawCarrier = raw.carrier?.trim() ?? "";
+  if (rawCarrier !== "") url.carrier = rawCarrier;
+  const messages = [...(parsed && "error" in parsed ? [parsed.error] : []), ...errors, ...(unknown.length > 0 ? [`Ignoring unknown parameters: ${unknown.join(", ")}.`] : [])];
+  return { from, filter, messages, url };
 }
