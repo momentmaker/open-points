@@ -15,6 +15,13 @@ const TODAY = "2026-12-09";
 const chartTablesEvent = (key: string, effective: TimelineEvent["effective"]) =>
   event(key, effective, [{ op: "set", path: "/tables", from: [], to: [{ zone: "a" }] }], { audience: "all" });
 
+const linksEvent = (key: string, effective: TimelineEvent["effective"]) =>
+  event(key, effective, [{ op: "set", path: "/links/official", from: "https://example.com/air", to: "https://example.com/air2" }], { audience: "all" });
+
+function withProgramEvents(base: ReturnType<typeof dataset>, events: TimelineEvent[]) {
+  return dataset([...base.entities.values()].map((e) => (e.id === "global/programs/test-air" ? withEvents(e, events) : e)));
+}
+
 function withChart(events: TimelineEvent[]) {
   const chart = entity("global/award-charts/test-air", { program: "global/programs/test-air", tables: [] }, events);
   return dataset([...boardDataset().entities.values(), chart]);
@@ -45,12 +52,23 @@ test("the changes page shows at most 50 changes and says how many there are in a
 });
 
 test("the changes page leaves out first recordings, wide windows and changes it can't put in words", () => {
-  const ds = withChart([chartTablesEvent("2026-12-tables", "2026-12-04")]);
+  const ds = withProgramEvents(boardDataset(), [linksEvent("2026-12-links", "2026-12-04")]);
   const texts = changesIndex(ds, TODAY).days.flatMap((d) => d.items.map((i) => i.text));
   assert.ok(!texts.some((t) => t.includes("Test Alliance")), "the alliance's completed member list is a first recording");
   assert.ok(!texts.some((t) => t.includes("Test Points → Test Air")), "a transfer's first per-card ratio is a first recording");
   assert.ok(!texts.some((t) => t.includes("$595")), "the closed card's 2024–2026 fee window is too wide");
-  assert.ok(!texts.some((t) => t.includes("award chart")), "a chart's tables changed, with no words for it");
+  assert.ok(!texts.some((t) => t.startsWith("Test Air")), "a program's link changed, with no words for it");
+});
+
+test("a chart update is listed as one, however many of its tables changed", () => {
+  const ds = withChart([
+    chartTablesEvent("2026-12-tables", "2026-12-04"),
+    event("2026-12-zones", "2026-12-04", [{ op: "set", path: "/zones", from: {}, to: { a: ["US"] } }], { audience: "all" }),
+  ]);
+  const items = changesIndex(ds, TODAY).days.flatMap((d) => d.items).filter((i) => i.entityId === "global/award-charts/test-air");
+  assert.deepEqual(items.map((i) => [i.date, i.kind, i.text, i.path, i.keys]), [
+    ["2026-12-04", "chart", "Test Air award chart updated", "/charts/test-air/", ["2026-12-tables", "2026-12-zones"]],
+  ]);
 });
 
 test("changes are grouped by date, newest first, with a window kept as its own group", () => {
@@ -80,13 +98,25 @@ test("each change carries the filter it belongs to", () => {
   ]);
 });
 
-test("months run from the earliest listable change to today's month, each with prev and next", () => {
+test("there is a month for each month with a listable change, and prev and next skip the months without", () => {
   const months = changeMonths(boardDataset(), TODAY);
-  assert.equal(months[0].month, "2021-01");
-  assert.equal(months.at(-1)?.month, "2026-12");
-  assert.equal(months.length, 6 * 12);
-  assert.deepEqual([months[0].prev, months[0].next], [null, "2021-02"]);
-  assert.deepEqual([months.at(-1)?.prev, months.at(-1)?.next], ["2026-11", null]);
+  assert.deepEqual(months.map((m) => [m.prev, m.month, m.next]), [
+    [null, "2021-01", "2024-03"],
+    ["2021-01", "2024-03", "2025-06"],
+    ["2024-03", "2025-06", "2026-10"],
+    ["2025-06", "2026-10", "2026-12"],
+    ["2026-10", "2026-12", null],
+  ]);
+});
+
+test("today's month has a page even when nothing is recorded in it yet", () => {
+  const months = changeMonths(boardDataset(), "2027-01-20");
+  const january = months.at(-1)!;
+  assert.deepEqual([january.prev, january.month, january.next], ["2026-12", "2027-01", null]);
+  assert.deepEqual(january.days, []);
+  assert.deepEqual(january.also, []);
+  assert.equal(january.counts.total, 0);
+  assert.equal(january.lastChanged, null);
 });
 
 test("a month lists every listable change whose window ends in it, existing-cardholder changes labeled", () => {
@@ -100,13 +130,6 @@ test("a month lists every listable change whose window ends in it, existing-card
   assert.equal(december.existing, 1);
 });
 
-test("a month with nothing recorded is empty, not an error", () => {
-  const march = changeMonths(boardDataset(), TODAY).find((m) => m.month === "2023-03")!;
-  assert.deepEqual(march.days, []);
-  assert.equal(march.counts.total, 0);
-  assert.equal(march.lastChanged, null);
-});
-
 test("today's month counts the same changes as the home board", () => {
   const ds = withChart([chartTablesEvent("2026-12-tables", "2026-12-04")]);
   const december = changeMonths(ds, TODAY).at(-1)!;
@@ -115,23 +138,36 @@ test("today's month counts the same changes as the home board", () => {
 });
 
 test("a month names what changed without words, so its count can be traced", () => {
-  const ds = withChart([chartTablesEvent("2026-12-tables", "2026-12-04")]);
+  const ds = withProgramEvents(boardDataset(), [linksEvent("2026-12-links", "2026-12-04")]);
   const december = changeMonths(ds, TODAY).at(-1)!;
-  assert.deepEqual(december.also.map((i) => [i.date, i.text, i.path]), [["2026-12-04", "Test Air award chart", "/charts/test-air/"]]);
+  assert.deepEqual(december.also.map((i) => [i.date, i.text, i.path]), [["2026-12-04", "Test Air", "/programs/test-air/"]]);
   assert.equal(december.lastChanged, "2026-12-05");
+});
+
+const countedOnPage = (m: ReturnType<typeof changeMonths>[number]) =>
+  [...m.days.flatMap((d) => d.items), ...m.also].filter((i) => i.audience !== "existing").reduce((n, i) => n + i.keys.length, 0);
+
+test("a month's count is exactly the changes it lists for everyone and new applicants, worded or not", () => {
+  const ds = withProgramEvents(withChart([chartTablesEvent("2026-12-tables", "2026-12-04")]), [linksEvent("2026-12-links", "2026-12-04")]);
+  for (const m of changeMonths(ds, TODAY)) assert.equal(countedOnPage(m), m.counts.total, m.month);
 });
 
 test("over the real dataset, today's month counts the same changes as the home board", () => {
   const real = loadDataset(join(REPO_ROOT, "data")).dataset;
   const months = changeMonths(real, TODAY);
   assert.deepEqual(months.at(-1)?.counts, board(real, TODAY, TODAY, null).changesThisMonth);
+  for (const m of months) assert.equal(countedOnPage(m), m.counts.total, m.month);
 });
 
-test("the changes page links every month with its count", () => {
+test("the changes page links every month page with its count", () => {
   const view = changesIndex(boardDataset(), TODAY);
-  assert.equal(view.months.length, 72);
-  assert.deepEqual(view.months.at(-1), { month: "2026-12", count: 2 });
-  assert.deepEqual(view.months.find((m) => m.month === "2026-10"), { month: "2026-10", count: 1 });
+  assert.deepEqual(view.months, [
+    { month: "2021-01", count: 1 },
+    { month: "2024-03", count: 1 },
+    { month: "2025-06", count: 1 },
+    { month: "2026-10", count: 1 },
+    { month: "2026-12", count: 2 },
+  ]);
 });
 
 test("coming up lists every upcoming event and offer end date with a countdown, grouped by month", () => {
@@ -152,15 +188,19 @@ test("coming up isn't cut to the board's six", () => {
   assert.equal(view.months.flatMap((m) => m.items).length, 8);
 });
 
-test("coming up keeps a window as a window and names scheduled changes it can't put in words", () => {
-  const ds = withChart([chartTablesEvent("2027-01-tables", "2027-01-05")]);
+test("coming up keeps a window as a window, lists chart updates and names scheduled changes it can't put in words", () => {
+  const ds = withProgramEvents(withChart([chartTablesEvent("2027-01-tables", "2027-01-05")]), [linksEvent("2027-02-links", "2027-02-10")]);
   const late = dataset([...ds.entities.values()].map((e) => (e.id === ALLIANCE ? withEvents(e, [
     event("2027-03-ta-exit", { not_before: "2027-03-01", not_after: "2027-03-31" }, [{ op: "set", path: "/members", from: { ta: true }, to: {} }], { audience: "all" }),
   ]) : e)));
   const view = comingUpView(late, TODAY);
   const march = view.months.find((m) => m.month === "2027-03")!.items[0];
   assert.deepEqual([march.start, march.end, march.exact, march.days], ["2027-03-01", "2027-03-31", false, daysTo("2027-03-01")]);
-  assert.deepEqual(view.also.map((i) => [i.date, i.days, i.text]), [["2027-01-05", 27, "Test Air award chart"]]);
+  assert.deepEqual(view.months.find((m) => m.month === "2027-01")!.items.map((i) => [i.date, i.days, i.text]), [
+    ["2027-01-05", 27, "Test Air award chart updated"],
+    ["2027-01-13", 35, "Test Bank Hotel offer ends"],
+  ]);
+  assert.deepEqual(view.also.map((i) => [i.date, i.days, i.text]), [["2027-02-10", daysTo("2027-02-10"), "Test Air"]]);
 });
 
 const daysTo = (iso: string) => Math.round((Date.parse(iso) - Date.parse(TODAY)) / 86_400_000);

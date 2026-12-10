@@ -80,6 +80,10 @@ interface Words {
 function eventWords(dataset: Dataset, e: DatedEvent, today: string): Words {
   const words: Words = { partial: [], whole: [] };
   const name = () => entityName(dataset, e.entityId, today, "board");
+  if (e.entityKind === "award-chart" || e.entityKind === "hotel-chart") {
+    words.whole.push(`${name()} updated`);
+    return words;
+  }
   for (const change of e.changes) {
     if (e.entityKind === "alliance" && touches(change.path, "/members")) {
       const { joins, leaves } = memberMoves(change);
@@ -128,7 +132,7 @@ function item(g: Group, text: string, dateOf: (e: DatedEvent) => string): ListIt
 
 function wordedText(g: Group): string {
   const { partial, whole } = g.words;
-  return [...(partial.length > 0 ? [`${g.name}: ${partial.join("; ")}`] : []), ...whole].join("; ");
+  return [...(partial.length > 0 ? [`${g.name}: ${partial.join("; ")}`] : []), ...new Set(whole)].join("; ");
 }
 
 export function listItems(dataset: Dataset, cards: Cards, events: DatedEvent[], dateOf: (e: DatedEvent) => string, today: string): ListItem[] {

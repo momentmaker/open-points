@@ -1,5 +1,4 @@
 import type { Dataset } from "../../../src/dataset.js";
-import { shiftMonth } from "../lib/format.js";
 import { datedEvents, type DatedEvent, type EventKind } from "./events.js";
 import {
   cardsById, cardViews, countChanges, listItems, monthEvents, offerEndItems, pastItems, pastListable, unwordedItems, upcomingItems, upcomingUnworded,
@@ -85,25 +84,23 @@ export function changeMonths(dataset: Dataset, today: string): ChangesMonth[] {
 function months({ dataset, cards, events, today }: Listed): ChangesMonth[] {
   const past = events.filter((e) => pastListable(e, cards, today));
   const current = monthOf(today);
-  const first = past.length > 0 ? monthOf(past[0].end) : current;
-  const out: ChangesMonth[] = [];
-  for (let month = first; month <= current; month = shiftMonth(month, 1)) {
+  const listedMonths = [...new Set([...past.map((e) => monthOf(e.end)), current])].sort();
+  return listedMonths.map((month, i) => {
     const inMonth = past.filter((e) => monthOf(e.end) === month);
     const items = listItems(dataset, cards, inMonth, (e) => e.end, today).reverse();
     const also = unwordedItems(dataset, cards, inMonth, (e) => e.end, today).reverse();
-    const dates = [...items, ...also].map((i) => i.date).sort(descending);
-    out.push({
+    const dates = [...items, ...also].map((item) => item.date).sort(descending);
+    return {
       month,
       days: byDay(items),
       also,
       counts: countChanges(events, month, today),
       existing: monthEvents(events, month, today).filter((e) => e.audience === "existing").length,
-      prev: month === first ? null : shiftMonth(month, -1),
-      next: month === current ? null : shiftMonth(month, 1),
+      prev: listedMonths[i - 1] ?? null,
+      next: listedMonths[i + 1] ?? null,
       lastChanged: dates[0] ?? null,
-    });
-  }
-  return out;
+    };
+  });
 }
 
 export function changesIndex(dataset: Dataset, today: string): ChangesIndex {

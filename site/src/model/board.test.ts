@@ -248,7 +248,7 @@ test("one card's changes of one kind on one date are one item", () => {
   assert.deepEqual(b.whatChanged.map((w) => w.text), ["Test Bank Premier: Earn on dining: 3x → 4x; Earn on travel: 8x added"]);
 });
 
-test("the lists say who joins and leaves an alliance and when transfers start or end, and drop changes they can't put in words", () => {
+test("the lists say who joins and leaves an alliance, when transfers start or end and when a chart is updated, and drop changes they can't put in words", () => {
   const chart = entity("global/award-charts/test-air", { program: "global/programs/test-air", tables: [] }, [
     event("2026-12-tables", "2026-12-04", [{ op: "set", path: "/tables", from: [], to: [{ zone: "a" }] }], { audience: "all" }),
   ]);
@@ -259,9 +259,17 @@ test("the lists say who joins and leaves an alliance and when transfers start or
     event("2026-10-end", "2026-10-01", [{ op: "set", path: "/status", from: "active", to: "ended" }], { audience: "all" }),
     event("2026-12-start", "2026-12-08", [{ op: "set", path: "/status", from: "ended", to: "active" }], { audience: "all" }),
   ]) : e));
-  const ds = dataset([...transfers, carrier("ta", "Test Airways A"), carrier("tb", "Test Airways B"), chart, alliance]);
+  const hotelChart = entity("global/hotel-charts/test-hotels", { program: "global/programs/test-air", categories: [] }, [
+    event("2026-12-categories", "2026-12-06", [{ op: "set", path: "/categories", from: [], to: [{ category: 1 }] }], { audience: "all" }),
+  ]);
+  const programs = transfers.map((e) => (e.id === "global/programs/test-air" ? withEvents(e, [
+    event("2026-12-links", "2026-12-07", [{ op: "set", path: "/links/official", from: "https://example.com/air", to: "https://example.com/air2" }], { audience: "all" }),
+  ]) : e));
+  const ds = dataset([...programs, carrier("ta", "Test Airways A"), carrier("tb", "Test Airways B"), chart, hotelChart, alliance]);
   assert.deepEqual(board(ds, TODAY, TODAY, null).whatChanged.map((w) => [w.text, w.path]), [
     ["Test Points → Test Air transfers start", `${GITHUB}${TRANSFER}.json`],
+    ["Test Air hotel chart updated", "/charts/hotels/test-hotels/"],
+    ["Test Air award chart updated", "/charts/test-air/"],
     ["Test Airways B joins Test Alliance", "/alliances/test-alliance/"],
     ["Test Points → Test Air transfers end", `${GITHUB}${TRANSFER}.json`],
   ]);
