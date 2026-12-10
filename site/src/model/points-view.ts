@@ -111,8 +111,9 @@ function rowView(index: PointsIndex, row: Reach, from: PointsFrom): RowView {
   };
 }
 
-function introOf(index: PointsIndex, from: PointsFrom, total: number): Line[] {
+function introOf(index: PointsIndex, from: PointsFrom, total: number, hasRows: boolean): Line[] {
   if (from.kind === "program") {
+    if (total === 0) return hasRows ? [[`We haven't recorded any transfers out of ${index.programs[from.id]!.name}.`]] : [];
     const program = index.programs[from.id]!;
     return [[link(program.name, program.path), total === 1 ? " has 1 active transfer partner we track." : ` has ${total} active transfer partners we track.`]];
   }
@@ -135,7 +136,7 @@ export function resultsView(index: PointsIndex, from: PointsFrom, filter: ReachF
   const filtered = Boolean(filter.alliance || filter.carrier);
   let empty: string | null = null;
   if (rows.length === 0 && filtered) empty = `No program here is known to reach ${filterWords(index, filter)}.`;
-  else if (rows.length === 0) empty = `No transfers out of ${from.kind === "program" ? index.programs[from.id]!.name : index.cards[from.id]!.name} are recorded.`;
+  else if (rows.length === 0) empty = `We haven't recorded any transfers out of ${from.kind === "program" ? index.programs[from.id]!.name : index.cards[from.id]!.name}.`;
   const unknown = undetermined(index, from, filter);
   const undeterminedLine: Line | null = unknown.length === 0 ? null : [
     `These programs don't record their partner airlines, so we can't say whether they reach ${filterWords(index, filter)}: `,
@@ -148,7 +149,7 @@ export function resultsView(index: PointsIndex, from: PointsFrom, filter: ReachF
     unrecorded.length === 1 ? ", so it isn't listed for this card." : ", so they aren't listed for this card.",
   ];
   const announce = empty ?? `${plural(rows.length, "program")} reachable`;
-  return { intro: introOf(index, from, all.filter((r) => r.hops === 1).length), rows, empty, undetermined: undeterminedLine, unrecorded: unrecordedLine, announce };
+  return { intro: introOf(index, from, all.filter((r) => r.hops === 1).length, rows.length > 0), rows, empty, undetermined: undeterminedLine, unrecorded: unrecordedLine, announce };
 }
 
 type Card = PointsIndex["cards"][string];

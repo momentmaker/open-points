@@ -98,7 +98,10 @@ test("with a filter that matches nothing the answer says so, and names programs 
 });
 
 test("a program with no recorded transfers says so instead of showing nothing", () => {
-  assert.equal(view("solo-air").empty, "No transfers out of Solo Air are recorded.");
+  const solo = view("solo-air");
+  assert.equal(solo.empty, "We haven't recorded any transfers out of Solo Air.");
+  assert.deepEqual(solo.intro, []);
+  assert.equal(solo.announce, "We haven't recorded any transfers out of Solo Air.");
 });
 
 const statusIndex = (status: string) => {
