@@ -33,8 +33,8 @@ export const TOOLS: readonly Tool[] = [
     path: "/tools/compare/",
     name: "Compare cards",
     description: "Two or more cards side by side: fees, offers, earning and transfers.",
-    example: "/tools/compare/?cards=chase-sapphire-preferred,amex-gold",
-    live: false,
+    example: "/tools/compare/?cards=chase/sapphire-reserve,capital-one/venture-x",
+    live: true,
   },
   {
     id: "eligibility",

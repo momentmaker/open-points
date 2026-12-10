@@ -1,0 +1,128 @@
+---
+import ToolPage from "../../../components/ToolPage.astro";
+import { siteData } from "../../../lib/data";
+import { statusText } from "../../../lib/labels";
+import { readVerified } from "../../../lib/status";
+import { TOOLS } from "../../../lib/tools";
+import { compareCards } from "../../../model/compare";
+
+const tool = TOOLS.find((t) => t.id === "compare")!;
+const { dataset, today } = siteData();
+const cards = compareCards(dataset, today, readVerified(process.env.OP_STATUS_DIR));
+
+const groups: { issuer: string; options: { key: string; label: string }[] }[] = [];
+for (const card of cards) {
+  const closed = statusText(card.status);
+  const option = { key: card.key, label: closed ? `${card.name} (${closed.toLowerCase()})` : card.name };
+  const last = groups.at(-1);
+  if (last?.issuer === card.issuer) last.options.push(option);
+  else groups.push({ issuer: card.issuer, options: [option] });
+}
+const PICKERS = [
+  { id: "compare-1", label: "First card" },
+  { id: "compare-2", label: "Second card" },
+  { id: "compare-3", label: "Third card (optional)" },
+];
+
+const title = "Compare cards";
+const description = "Put two or three cards side by side and see their annual fees, welcome offers, foreign transaction fees, earning, credits and transfer partners, in the same words as the card pages.";
+---
+
+<ToolPage tool={tool} title={title} description={description}>
+  <p slot="intro">Choose two or three of the cards we track and see them side by side: annual fee, welcome offer, foreign transaction fee, what each earns, credits and where its points can go. Where a card's data doesn't say, it says "not recorded" rather than guessing.</p>
+
+  <form slot="form" class="panel compare-form" method="get" action="/tools/compare/" data-compare-form>
+    {PICKERS.map((picker) => (
+      <div class="field">
+        <label for={picker.id}>{picker.label}</label>
+        <select id={picker.id} data-compare-picker>
+          <option value="">{picker.id === "compare-3" ? "No third card" : "Choose a card"}</option>
+          {groups.map((g) => (
+            <optgroup label={g.issuer}>
+              {g.options.map((o) => <option value={o.key}>{o.label}</option>)}
+            </optgroup>
+          ))}
+        </select>
+      </div>
+    ))}
+    <button type="button" data-compare-swap>Swap first two</button>
+    <div class="messages" role="status" data-compare-messages></div>
+  </form>
+
+  <div class="compare" data-compare-output>
+    <p class="muted">Choose two or three cards to compare them.</p>
+  </div>
+
+  <Fragment slot="noscript">
+    <p>This tool needs JavaScript. Without it, each card has its own page with the same terms: <a href="/cards/">all cards</a>, <a href="/programs/">all programs</a> and <a href="/transfers/">all transfers</a>.</p>
+  </Fragment>
+</ToolPage>
+
+<script>
+  import "../../../scripts/compare-tool";
+</script>
+
+<style>
+  .compare-form {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+    gap: var(--s3);
+    align-items: end;
+  }
+  .field { display: grid; gap: var(--s1); min-width: 0; }
+  label { font-size: 0.875rem; color: var(--ink-2); }
+  select {
+    width: 100%;
+    min-height: 2.5rem;
+    padding: var(--s1) var(--s2);
+    background: var(--ground);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--r-chip);
+  }
+  button {
+    min-height: 2.5rem;
+    padding: var(--s1) var(--s4);
+    background: var(--flap);
+    color: var(--flap-ink);
+    border: 1px solid var(--flap);
+    border-radius: var(--r-chip);
+    cursor: pointer;
+  }
+  .messages { grid-column: 1 / -1; }
+  .messages:empty { display: none; }
+  .messages :global(p) { margin: 0; color: var(--bad); }
+  .compare :global(.table-wrap) { padding: 0; margin-bottom: var(--s5); }
+  .compare :global(table) { min-width: 36rem; }
+  .compare :global(th), .compare :global(td) { vertical-align: top; }
+  .compare :global(thead th) {
+    font-family: inherit;
+    font-size: 0.875rem;
+    text-transform: none;
+    letter-spacing: normal;
+    color: var(--ink);
+    white-space: normal;
+  }
+  .compare :global(th[scope="row"]) {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    min-width: 8rem;
+    background: var(--panel);
+    font-family: inherit;
+    font-size: 0.875rem;
+    text-transform: none;
+    letter-spacing: normal;
+    color: var(--ink);
+    white-space: normal;
+    border-right: 1px solid var(--line);
+  }
+  .compare :global(td.cell) { white-space: pre-line; min-width: 11rem; }
+  .compare :global(.note), .compare :global(.sub) {
+    display: block;
+    color: var(--ink-2);
+    font-size: 0.75rem;
+    font-weight: 400;
+  }
+  .compare :global(h2) { margin-top: var(--s5); }
+  .compare :global(ul) { margin: 0 0 var(--s3); padding-left: 1.25em; }
+</style>

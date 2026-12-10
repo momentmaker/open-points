@@ -5,7 +5,7 @@ import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
-const SCRIPTS = ["points-tool.ts", "award-tool.ts"];
+const SCRIPTS = ["points-tool.ts", "award-tool.ts", "compare-tool.ts"];
 const VALUE_IMPORT = /^\s*(?:import|export)\s+(?!type\b)[^"']*?from\s+["']([^"']+)["']|^\s*import\s+["']([^"']+)["']/gm;
 
 function moduleFile(from: string, spec: string): string {
