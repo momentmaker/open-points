@@ -1,10 +1,41 @@
+import { kindOfId, type Kind } from "../../../src/kinds.js";
+
 const DATA_URL = "https://github.com/momentmaker/open-points/blob/main/data/";
 
-export function cardPath(id: string): string {
-  const [, , issuer, slug] = id.split("/");
-  return `/cards/${issuer}/${slug}/`;
+const PAGE_PREFIX: Readonly<Partial<Record<Kind, string>>> = {
+  card: "/cards/",
+  program: "/programs/",
+  carrier: "/airlines/",
+  alliance: "/alliances/",
+  issuer: "/issuers/",
+  "award-chart": "/charts/",
+  "hotel-chart": "/charts/hotels/",
+};
+
+export const PAGE_KINDS: ReadonlySet<Kind> = new Set(Object.keys(PAGE_PREFIX) as Kind[]);
+
+// The task that ships a kind's pages adds the kind here; until then its links go to the raw JSON.
+export const PAGES_LIVE: ReadonlySet<Kind> = new Set<Kind>(["card"]);
+
+function kindOf(id: string): Kind {
+  const kind = kindOfId(id);
+  if (!kind) throw new Error(`"${id}" is not an entity id`);
+  return kind;
+}
+
+export function pagePath(id: string): string | null {
+  const prefix = PAGE_PREFIX[kindOf(id)];
+  return prefix === undefined ? null : `${prefix}${id.split("/").slice(2).join("/")}/`;
+}
+
+export function hasPage(id: string): boolean {
+  return PAGES_LIVE.has(kindOf(id));
 }
 
 export function dataUrl(id: string): string {
   return `${DATA_URL}${id}.json`;
+}
+
+export function entityPath(id: string): string {
+  return (hasPage(id) ? pagePath(id) : null) ?? dataUrl(id);
 }

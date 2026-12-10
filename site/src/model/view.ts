@@ -1,5 +1,4 @@
-import type { Source } from "../../../src/replay.js";
-import type { EventKind } from "./events.js";
+import type { TimelineEntry } from "./entity.js";
 import type { OfferPoint, SeriesPoint, Standing } from "./standing.js";
 
 export type CardStatus = "active" | "closed-to-new" | "product-change-only" | "discontinued";
@@ -34,7 +33,7 @@ export interface CardView {
   earn: { category: string; label: string; points: number; channel: string }[];
   transfers: { programId: string; programName: string; ratio: string | null }[];
   rules: { id: string; summary: string }[];
-  timeline: { start: string; end: string; exact: boolean; pending: boolean; audience: string; kind: EventKind; text: string; sources: Source[] }[];
+  timeline: TimelineEntry[];
   verified: string | null;
   summary: string;
   lastChanged: string;

@@ -7,7 +7,7 @@ import { cardView, type CardView } from "./card.js";
 import { specificChangeText } from "./change-text.js";
 import { datedEvents, firstRecording, happened, upcoming, type DatedEvent } from "./events.js";
 import { displayName, entityName } from "./names.js";
-import { cardPath, dataUrl } from "./paths.js";
+import { entityPath } from "./paths.js";
 import { isUpTo, liveOffer, offerPoints, type Standing } from "./standing.js";
 
 export interface BoardItem {
@@ -139,7 +139,7 @@ function offersAtHigh(open: CardView[]): Board["offersAtHigh"] {
   const low = withOffer.filter((v) => v.standing?.kind === "below-usual").sort(byPoints);
   return [...high, ...low].slice(0, LIST_LENGTH).map((v) => ({
     id: v.id,
-    path: cardPath(v.id),
+    path: entityPath(v.id),
     name: cardName(v),
     points: v.offer?.points as number,
     upTo: (v.offer?.tiers.length ?? 0) > 1,
@@ -202,7 +202,7 @@ function listItems(dataset: Dataset, cards: Map<string, CardView>, events: Dated
     const name = card ? cardName(card) : entityName(dataset, e.entityId, today, "board");
     const parts = [...(words.partial.length > 0 ? [`${name}: ${words.partial.join("; ")}`] : []), ...words.whole];
     const text = `${parts.join("; ")}${e.audience === "existing" ? EXISTING : ""}`;
-    return [{ date: dateOf(e), start: e.start, end: e.end, exact: e.exact, audience: e.audience, text, path: card ? cardPath(e.entityId) : dataUrl(e.entityId) }];
+    return [{ date: dateOf(e), start: e.start, end: e.end, exact: e.exact, audience: e.audience, text, path: entityPath(e.entityId) }];
   });
 }
 
@@ -217,7 +217,7 @@ function comingUp(dataset: Dataset, cards: Map<string, CardView>, events: DatedE
   const future = listItems(dataset, cards, events.filter((e) => upcoming(e, today) && listable(e, cards)), (e) => e.start, today);
   const ends: BoardItem[] = [...cards.values()].flatMap((v) => {
     const ends = v.offer?.ends;
-    return ends ? [{ date: ends, start: ends, end: ends, exact: true, audience: "new" as const, text: `${cardName(v)} offer ends`, path: cardPath(v.id) }] : [];
+    return ends ? [{ date: ends, start: ends, end: ends, exact: true, audience: "new" as const, text: `${cardName(v)} offer ends`, path: entityPath(v.id) }] : [];
   });
   return [...future, ...ends]
     .sort((a, b) => order(a.date, b.date))

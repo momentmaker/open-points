@@ -1,5 +1,6 @@
 ---
 import Badge from "../../../components/Badge.astro";
+import EntityHeader from "../../../components/EntityHeader.astro";
 import Readout from "../../../components/Readout.astro";
 import Sparkline from "../../../components/Sparkline.astro";
 import Timeline from "../../../components/Timeline.astro";
@@ -12,7 +13,7 @@ import { readVerified } from "../../../lib/status";
 import { cardView, displayName, type CardOffer, type CardView } from "../../../model/card";
 import { categoryNames } from "../../../model/names";
 import { inEffectBy, type SeriesPoint } from "../../../model/standing";
-import { dataUrl } from "../../../model/paths";
+import { dataUrl, entityPath } from "../../../model/paths";
 
 export function getStaticPaths() {
   const { dataset, today } = siteData();
@@ -32,7 +33,7 @@ const { view: v } = Astro.props;
 const { dataset, today } = siteData();
 const categories = categoryNames(dataset);
 const name = displayName(v.issuerName, v.name);
-const path = `/cards/${v.issuer}/${v.slug}/`;
+const path = entityPath(v.id);
 const url = new URL(path, Astro.site).href;
 const cardsUrl = new URL("/cards/", Astro.site).href;
 const status = statusText(v.status);
@@ -92,18 +93,9 @@ const jsonLd = [
 ---
 
 <Base title={cardTitle(v)} description={cardDescription(v)} path={path} jsonLd={jsonLd}>
-  <nav class="crumbs label" aria-label="Breadcrumb">
-    <ol>
-      <li><a href="/cards/">Cards</a></li>
-      <li aria-current="page">{name}</li>
-    </ol>
-  </nav>
-
-  <p class="issuer label">{v.issuerName}</p>
-  <header class="title">
-    <h1>{name}</h1>
+  <EntityHeader crumbs={[{ name: "Cards", href: "/cards/" }]} name={name} kicker={v.issuerName}>
     {status && <Badge tone="neutral">{status}</Badge>}
-  </header>
+  </EntityHeader>
 
   <p class="answer">{v.summary}</p>
 
@@ -265,26 +257,6 @@ const jsonLd = [
 </Base>
 
 <style>
-  .crumbs ol {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--s2);
-    margin: 0 0 var(--s2);
-    padding: 0;
-    list-style: none;
-  }
-  .crumbs li + li::before {
-    content: "›";
-    margin-inline-end: var(--s2);
-  }
-  .title {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: var(--s2) var(--s3);
-    margin-bottom: var(--s3);
-  }
-  .title h1 { margin: 0; }
   .answer {
     font-size: 1.0625rem;
     line-height: 1.55;
@@ -366,5 +338,4 @@ const jsonLd = [
   }
   .dot--good { background: var(--good); }
   .dot--warn { background: var(--warn); }
-  .issuer { margin-bottom: var(--s1); }
 </style>

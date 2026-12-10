@@ -1,0 +1,46 @@
+---
+interface Props {
+  crumbs: { name: string; href: string }[];
+  name: string;
+  kicker?: string;
+}
+
+const { crumbs, name, kicker } = Astro.props;
+---
+
+<nav class="crumbs label" aria-label="Breadcrumb">
+  <ol>
+    {crumbs.map((crumb) => <li><a href={crumb.href}>{crumb.name}</a></li>)}
+    <li aria-current="page">{name}</li>
+  </ol>
+</nav>
+
+{kicker && <p class="kicker label">{kicker}</p>}
+<header class="title">
+  <h1>{name}</h1>
+  <slot />
+</header>
+
+<style>
+  .crumbs ol {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s2);
+    margin: 0 0 var(--s2);
+    padding: 0;
+    list-style: none;
+  }
+  .crumbs li + li::before {
+    content: "›";
+    margin-inline-end: var(--s2);
+  }
+  .kicker { margin-bottom: var(--s1); }
+  .title {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--s2) var(--s3);
+    margin-bottom: var(--s3);
+  }
+  .title h1 { margin: 0; }
+</style>

@@ -3,7 +3,7 @@ import { siteData } from "../lib/data";
 import { sitemapXml } from "../lib/sitemap";
 import { readVerified } from "../lib/status";
 import { cardView } from "../model/card";
-import { cardPath } from "../model/paths";
+import { entityPath } from "../model/paths";
 
 const SITE = "https://op.iexj.com";
 
@@ -14,7 +14,7 @@ export const GET: APIRoute = () => {
   for (const entity of dataset.entities.values()) {
     if (entity.kind !== "card") continue;
     const view = cardView(dataset, entity.id, today, verified);
-    if (view) entries.push({ url: `${SITE}${cardPath(entity.id)}`, lastmod: view.lastChanged });
+    if (view) entries.push({ url: `${SITE}${entityPath(entity.id)}`, lastmod: view.lastChanged });
   }
   return new Response(sitemapXml(entries), { headers: { "Content-Type": "application/xml; charset=utf-8" } });
 };
