@@ -80,7 +80,7 @@ const edge = (i: number) => (groupStarts.has(i) ? "start" : undefined);
             <h3 id="notes">Notes</h3>
             <ol class="notes" aria-labelledby="notes">
               {m.notes.map((note) => (
-                <li id={`transfer-note-${note.n}`}><MatrixNote note={note} /> <a class="back" href={`#${note.firstCell}`}><span aria-hidden="true">↑</span><span class="visually-hidden">Back to the table</span></a></li>
+                <li id={`transfer-note-${note.n}`}><MatrixNote note={note} /> <a class="back" href={`#${note.firstCell}`}><span aria-hidden="true">↑</span><span class="visually-hidden">Back to the first cell citing note {note.n}</span></a></li>
               ))}
             </ol>
           </>

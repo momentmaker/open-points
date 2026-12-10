@@ -87,7 +87,7 @@ function rowOf(bank: Named, lines: TransferLine[], groups: MatrixGroup[], notes:
   const cellOf = (program: Named): MatrixCell | null => {
     const line = byTo.get(program.id);
     if (!line) return null;
-    const anchor = `cell-${slugOf(bank.id)}-${slugOf(program.id)}`;
+    const anchor = `cell-${slugOf(bank.id)}_${slugOf(program.id)}`;
     return { id: line.id, anchor, text: line.ratio ?? "Not recorded", notes: notesOf(line).map((note) => notes.number(note, anchor)) };
   };
   const cells = new Map(groups.flatMap((g) => g.programs).map((program) => [program.id, cellOf(program)]));

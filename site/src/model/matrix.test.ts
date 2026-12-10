@@ -1,8 +1,10 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import type { Dataset } from "../../../src/dataset.js";
+import { join } from "node:path";
+import { loadDataset, type Dataset } from "../../../src/dataset.js";
+import { REPO_ROOT } from "../lib/data.js";
 import { BASIC, event, PREMIER } from "./fixtures.js";
-import { AIR, BANK, HOTEL_PROGRAM, program, programDataset, SILENT_AIR, SOLO_AIR, transfer } from "./program-fixtures.js";
+import { AIR, airline, BANK, HOTEL_PROGRAM, program, programDataset, SILENT_AIR, SOLO_AIR, transfer } from "./program-fixtures.js";
 import { transferMatrix, type MatrixCell, type TransferMatrix } from "./matrix.js";
 
 const TODAY = "2026-12-09";
@@ -64,7 +66,7 @@ test("a program only an ended transfer reaches isn't a column", () => {
 
 test("an ended transfer is an empty cell, never an open one", () => {
   assert.equal(cell(matrix(), BANK, SOLO_AIR), null);
-  assert.deepEqual(cell(matrix(), OTHER_BANK, SOLO_AIR), { id: "us/transfers/other-points/solo-air", anchor: "cell-other-points-solo-air", text: "2:1", notes: [] });
+  assert.deepEqual(cell(matrix(), OTHER_BANK, SOLO_AIR), { id: "us/transfers/other-points/solo-air", anchor: "cell-other-points_solo-air", text: "2:1", notes: [] });
 });
 
 test("a pair with no transfer is an empty cell", () => {
@@ -82,20 +84,20 @@ test("a transfer only some cards can make shows its ratio and a note naming thos
   assert.equal(gated.text, "1:1");
   assert.equal(gated.notes.length, 1);
   const note = m.notes.find((n) => n.n === gated.notes[0]);
-  assert.deepEqual(note, { n: gated.notes[0], firstCell: "cell-test-points-test-air", kind: "gate", cards: [{ id: PREMIER, name: "Test Bank Premier", path: "/cards/test-bank/premier/" }] });
+  assert.deepEqual(note, { n: gated.notes[0], firstCell: "cell-test-points_test-air", kind: "gate", cards: [{ id: PREMIER, name: "Test Bank Premier", path: "/cards/test-bank/premier/" }] });
 });
 
 test("a transfer some cards make at another ratio shows the default and a note with the other ratio and cards", () => {
   const m = matrix();
   const perCard = cell(m, BANK, HOTEL_PROGRAM)!;
   assert.equal(perCard.text, "1:1");
-  assert.deepEqual(m.notes.find((n) => n.n === perCard.notes[0]), { n: perCard.notes[0], firstCell: "cell-test-points-test-hotel", kind: "ratio", ratio: "4:3", cards: [{ id: BASIC, name: "Test Bank Basic", path: "/cards/test-bank/basic/" }] });
+  assert.deepEqual(m.notes.find((n) => n.n === perCard.notes[0]), { n: perCard.notes[0], firstCell: "cell-test-points_test-hotel", kind: "ratio", ratio: "4:3", cards: [{ id: BASIC, name: "Test Bank Basic", path: "/cards/test-bank/basic/" }] });
 });
 
 test("a transfer that charges a fee carries a fee note; no fee or an unrecorded one carries none", () => {
   const m = matrix();
   const charged = cell(m, OTHER_BANK, AIR)!;
-  assert.deepEqual(m.notes.find((n) => n.n === charged.notes[0]), { n: charged.notes[0], firstCell: "cell-other-points-test-air", kind: "fee", fee: "$6 per 10,000 points, up to $99" });
+  assert.deepEqual(m.notes.find((n) => n.n === charged.notes[0]), { n: charged.notes[0], firstCell: "cell-other-points_test-air", kind: "fee", fee: "$6 per 10,000 points, up to $99" });
   const free = matrix(matrixDataset([transfer(OTHER_BANK, AIR, { fee: "none" })]));
   assert.deepEqual(cell(free, OTHER_BANK, AIR)?.notes, []);
   assert.deepEqual(cell(free, OTHER_BANK, SOLO_AIR)?.notes, []);
@@ -114,7 +116,27 @@ test("notes are numbered in reading order, and the same note is shared, not repe
 test("each note points back to the first cell that cites it, in reading order", () => {
   const ds = matrixDataset([transfer(OTHER_BANK, HOTEL_PROGRAM, { requires_any_card: [PREMIER] })]);
   const m = transferMatrix(ds, TODAY);
-  assert.deepEqual(m.notes.map((n) => [n.n, n.firstCell]), [[1, "cell-other-points-test-air"], [2, "cell-other-points-test-hotel"], [3, "cell-test-points-test-hotel"]]);
+  assert.deepEqual(m.notes.map((n) => [n.n, n.firstCell]), [[1, "cell-other-points_test-air"], [2, "cell-other-points_test-hotel"], [3, "cell-test-points_test-hotel"]]);
+});
+
+test("cell anchors stay unique where bank and program slugs joined by a hyphen would collide", () => {
+  const ds = matrixDataset([
+    program("us/programs/test"),
+    airline("global/programs/air", "global/carriers/ta", null),
+    airline("global/programs/points-air", "global/carriers/ta", null),
+    transfer(BANK, "global/programs/air"),
+    transfer("us/programs/test", "global/programs/points-air"),
+  ]);
+  const anchors = transferMatrix(ds, TODAY).rows.flatMap((r) => r.cells).flatMap((c) => (c ? [c.anchor] : []));
+  assert.ok(anchors.includes("cell-test-points_air") && anchors.includes("cell-test_points-air"));
+  assert.equal(new Set(anchors).size, anchors.length);
+});
+
+test("every cell anchor in the real matrix is unique", () => {
+  const { dataset } = loadDataset(join(REPO_ROOT, "data"));
+  const anchors = transferMatrix(dataset, TODAY).rows.flatMap((r) => r.cells).flatMap((c) => (c ? [c.anchor] : []));
+  assert.ok(anchors.length > 100);
+  assert.equal(new Set(anchors).size, anchors.length);
 });
 
 test("a gated transfer with its own ratios carries both notes, gate first", () => {
