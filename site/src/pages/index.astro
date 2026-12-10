@@ -75,7 +75,7 @@ const whatChanged = withWindow(b.whatChanged);
         <Readout label="Bonus index" value="Not recorded" sub="no open card has a public offer with points" />
       )}
 
-      <Readout label="Changes this month" value={String(b.changesThisMonth.total)} sub={changesSplit(b.changesThisMonth) ?? "No changes yet this month"} />
+      <Readout label="Changes this month" value={String(b.changesThisMonth.total)} href={`/changes/${today.slice(0, 7)}/`} sub={changesSplit(b.changesThisMonth) ?? "No changes yet this month"} />
 
       {b.verifiedThisWeek && (
         <Readout
@@ -156,6 +156,7 @@ const whatChanged = withWindow(b.whatChanged);
           ) : (
             <p class="empty">Nothing scheduled</p>
           )}
+          <p class="more"><a href="/coming-up/">Everything coming up</a></p>
         </Panel>
       </section>
 
@@ -183,6 +184,7 @@ const whatChanged = withWindow(b.whatChanged);
           ) : (
             <p class="empty">No changes recorded yet</p>
           )}
+          <p class="more"><a href="/changes/">All changes</a></p>
         </Panel>
       </section>
     </div>
@@ -316,6 +318,13 @@ const whatChanged = withWindow(b.whatChanged);
     font-family: var(--f-num);
     font-size: 0.75rem;
     text-align: center;
+  }
+
+  .more {
+    margin: var(--s3) 0 0;
+    padding-top: var(--s2);
+    border-top: 1px solid var(--line);
+    font-size: 0.8125rem;
   }
 
   .about {

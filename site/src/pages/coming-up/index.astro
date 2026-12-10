@@ -1,0 +1,57 @@
+---
+import EntityPage from "../../components/EntityPage.astro";
+import UpcomingList from "../../components/UpcomingList.astro";
+import { siteData } from "../../lib/data";
+import { date, inDays, monthName, plural } from "../../lib/format";
+import { entityDescription, entityTitle, webPageJsonLd } from "../../lib/seo";
+import { comingUpView } from "../../model/changes";
+import type { UpcomingItem } from "../../model/listable";
+import { dataDirUrl } from "../../model/paths";
+
+const { dataset, today, dataDate } = siteData();
+const v = comingUpView(dataset, today);
+const path = "/coming-up/";
+const url = new URL(path, Astro.site).href;
+
+const when = (i: UpcomingItem) => (i.exact ? `on ${date(i.date)}, ${inDays(i.days)}` : `between ${date(i.start)} and ${date(i.end)}, ${inDays(i.days)} at the earliest`);
+const ahead = `${plural(v.events, "dated change")} and ${plural(v.offerEnds, "offer end date")} ${v.events + v.offerEnds === 1 ? "is" : "are"} ahead`;
+const also = v.also.length > 0 ? `, plus ${plural(v.also.length, "change")} listed at the end that this page doesn't yet put in words` : "";
+const answer = v.next ? `Next: ${v.next.text}, ${when(v.next)}. In all, ${ahead}${also}.` : `Nothing is scheduled: no dated change or offer end date is ahead as of ${date(today)}.`;
+const title = entityTitle("Coming up", [plural(v.events, "dated change"), plural(v.offerEnds, "offer end date")]);
+const description = entityDescription(
+  `Dated changes ahead for travel cards, points programs, alliances and award charts, and when current welcome offers end, with a countdown to each.${v.next ? ` Next: ${v.next.text}.` : ""}`,
+);
+---
+
+<EntityPage
+  title={title}
+  description={description}
+  path={path}
+  name="Coming up"
+  rawUrl={dataDirUrl("")}
+  crumbs={[]}
+  answer={answer}
+  jsonLd={[webPageJsonLd(title, url, description, dataDate)]}
+>
+  <p class="see"><a href="/changes/">All changes</a></p>
+
+  {v.months.map((month) => (
+    <section aria-labelledby={`month-${month.month}`}>
+      <h2 id={`month-${month.month}`}>{monthName(month.month)}</h2>
+      <UpcomingList items={month.items} />
+    </section>
+  ))}
+
+  {v.also.length > 0 && (
+    <section aria-labelledby="also">
+      <h2 id="also">What else is scheduled?</h2>
+      <p class="muted">These are dated to change in ways this page doesn't put in words yet; follow each link for the fields that change.</p>
+      <UpcomingList items={v.also} />
+    </section>
+  )}
+</EntityPage>
+
+<style>
+  .see { margin-bottom: var(--s5); }
+  section { margin-bottom: var(--s6); }
+</style>

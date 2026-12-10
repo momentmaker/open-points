@@ -1,4 +1,6 @@
 import type { Board } from "../model/board.js";
+import type { FilterKey } from "../model/changes.js";
+import type { EventKind } from "../model/events.js";
 import type { SeriesPoint, Standing } from "../model/standing.js";
 import type { CardStatus } from "../model/view.js";
 import { date, daysUntil, points, pointsShort } from "./format.js";
@@ -38,6 +40,31 @@ const SOURCE_KINDS: Record<string, string> = {
   blog: "Blog",
   forum: "Forum",
 };
+
+const EVENT_KINDS: Record<EventKind, string> = {
+  offer: "Offer",
+  fee: "Fee",
+  earn: "Earn",
+  partner: "Partner",
+  chart: "Chart",
+  other: "Terms",
+};
+
+const FILTERS: Record<FilterKey, string> = {
+  offers: "Offers",
+  fees: "Fees",
+  earn: "Earn",
+  partners: "Partners & charts",
+  other: "Other",
+};
+
+export function eventKindText(kind: EventKind): string {
+  return EVENT_KINDS[kind];
+}
+
+export function filterText(key: FilterKey): string {
+  return FILTERS[key];
+}
 
 export function networkName(network: string | null): string {
   if (network === null) return "Not recorded";

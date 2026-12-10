@@ -9,12 +9,14 @@ interface Props {
 const { crumbs, name, kicker, kickerHref } = Astro.props;
 ---
 
-<nav class="crumbs label" aria-label="Breadcrumb">
-  <ol>
-    {crumbs.map((crumb) => <li><a href={crumb.href}>{crumb.name}</a></li>)}
-    <li aria-current="page">{name}</li>
-  </ol>
-</nav>
+{crumbs.length > 0 && (
+  <nav class="crumbs label" aria-label="Breadcrumb">
+    <ol>
+      {crumbs.map((crumb) => <li><a href={crumb.href}>{crumb.name}</a></li>)}
+      <li aria-current="page">{name}</li>
+    </ol>
+  </nav>
+)}
 
 {kicker && <p class="kicker label">{kickerHref ? <a href={kickerHref}>{kicker}</a> : kicker}</p>}
 <header class="title">

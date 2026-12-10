@@ -1,5 +1,6 @@
 ---
 import { date, dateWindow } from "../lib/format";
+import { eventKindText } from "../lib/labels";
 import type { TimelineEntry } from "../model/entity";
 import Badge from "./Badge.astro";
 import SourceList from "./SourceList.astro";
@@ -9,15 +10,6 @@ interface Props {
 }
 
 const { entries } = Astro.props;
-
-const KIND_LABELS: Record<TimelineEntry["kind"], string> = {
-  offer: "Offer",
-  fee: "Fee",
-  earn: "Earn",
-  partner: "Partner",
-  chart: "Chart",
-  other: "Terms",
-};
 ---
 
 <ol class="timeline">
@@ -27,7 +19,7 @@ const KIND_LABELS: Record<TimelineEntry["kind"], string> = {
         {entry.exact
           ? <time class="num" datetime={entry.end}>{date(entry.end)}</time>
           : <span class="num">{dateWindow(entry.start, entry.end)} <span class="uncertain">(date uncertain)</span></span>}
-        <span class="label">{KIND_LABELS[entry.kind]}</span>
+        <span class="label">{eventKindText(entry.kind)}</span>
       </div>
       <div class="what">
         <p class="text">

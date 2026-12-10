@@ -12,6 +12,7 @@ const links = [
   { href: "/transfers/", text: "Transfers", also: [] },
   { href: "/airlines/", text: "Airlines", also: ["/alliances/"] },
   { href: "/charts/", text: "Charts", also: [] },
+  { href: "/changes/", text: "Changes", also: ["/coming-up/"] },
   { href: "/about/", text: "About", also: [] },
 ];
 const current = (link: (typeof links)[number]) => [link.href, ...link.also].some((prefix) => path.startsWith(prefix));
@@ -49,6 +50,7 @@ const current = (link: (typeof links)[number]) => [link.href, ...link.also].some
       const overflow = current.getBoundingClientRect().right - nav.getBoundingClientRect().right;
       if (overflow > 0) nav.scrollLeft += overflow + EDGE;
     }
+    nav.addEventListener("focusin", (event) => (event.target as HTMLElement).scrollIntoView({ block: "nearest", inline: "nearest" }));
     nav.addEventListener("scroll", update, { passive: true });
     new ResizeObserver(update).observe(nav);
     update();

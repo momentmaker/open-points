@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { atHighBadge, changesSplit, channelText, freshTone, fxText, minimumText, networkName, offerAmount, offerUnit, seriesPoints, seriesShort, seriesWhen, poolingText, pricingText, sourceKindText, standingBadge, statusText } from "./labels.js";
+import { atHighBadge, changesSplit, channelText, eventKindText, filterText, freshTone, fxText, minimumText, networkName, offerAmount, offerUnit, seriesPoints, seriesShort, seriesWhen, poolingText, pricingText, sourceKindText, standingBadge, statusText } from "./labels.js";
 
 test("networks read as their brand names, unknown as not recorded", () => {
   assert.equal(networkName("visa"), "Visa");
@@ -103,4 +103,9 @@ test("award pricing reads as chart, dynamic, not recorded, or no chart", () => {
 
 test("a transfer minimum reads in points, none, or not recorded", () => {
   assert.deepEqual([minimumText(1000), minimumText("none"), minimumText(null)], ["1,000", "None", "Not recorded"]);
+});
+
+test("a change's kind reads as one word, and each filter names what it shows", () => {
+  assert.deepEqual((["offer", "fee", "earn", "partner", "chart", "other"] as const).map(eventKindText), ["Offer", "Fee", "Earn", "Partner", "Chart", "Terms"]);
+  assert.deepEqual((["offers", "fees", "earn", "partners", "other"] as const).map(filterText), ["Offers", "Fees", "Earn", "Partners & charts", "Other"]);
 });

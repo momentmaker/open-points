@@ -1,0 +1,67 @@
+---
+import { date, dateWindow } from "../lib/format";
+import { eventKindText } from "../lib/labels";
+import { filterKey, type ChangeDay } from "../model/changes";
+
+interface Props {
+  days: ChangeDay[];
+}
+
+const { days } = Astro.props;
+---
+
+<div class="days">
+  {days.map((day) => (
+    <section class="day" data-day>
+      <h3 class="when num">
+        {day.exact
+          ? <time datetime={day.end}>{date(day.end)}</time>
+          : <span>{dateWindow(day.start, day.end)} <span class="uncertain">(date uncertain)</span></span>}
+      </h3>
+      <ul class="items">
+        {day.items.map((item) => (
+          <li class="item" data-kind={filterKey(item.kind)}>
+            <span class="label">{eventKindText(item.kind)}</span>
+            <a href={item.path}>{item.text}</a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+</div>
+
+<style>
+  .day {
+    display: grid;
+    grid-template-columns: minmax(0, 11rem) minmax(0, 1fr);
+    gap: var(--s1) var(--s4);
+    padding-block: var(--s3);
+    border-bottom: 1px solid var(--line);
+  }
+  .day:last-child { border-bottom: none; }
+  .when {
+    margin: 0;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    line-height: 1.6;
+  }
+  .uncertain { color: var(--ink-2); font-weight: 400; white-space: nowrap; }
+  .items {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .item {
+    display: grid;
+    grid-template-columns: 4.5rem minmax(0, 1fr);
+    gap: var(--s3);
+    align-items: baseline;
+    padding-block: 2px var(--s1);
+    font-size: 0.9375rem;
+  }
+  .item a { text-decoration-color: transparent; }
+  .item a:hover { text-decoration-color: currentColor; }
+  @media (max-width: 559.98px) {
+    .day { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>

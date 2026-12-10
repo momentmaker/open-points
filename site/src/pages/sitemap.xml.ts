@@ -5,6 +5,7 @@ import { siteData } from "../lib/data";
 import { sitemapXml } from "../lib/sitemap";
 import { readVerified } from "../lib/status";
 import { cardView } from "../model/card";
+import { changeMonths, changesIndex } from "../model/changes";
 import { entityPath } from "../model/paths";
 import { allianceBasics } from "../model/alliance";
 import { carrierBasics } from "../model/carrier";
@@ -29,6 +30,9 @@ export const GET: APIRoute = () => {
   const verified = readVerified(process.env.OP_STATUS_DIR);
   const entries = ["/", "/about/", "/cards/", "/programs/", "/airlines/", "/alliances/", "/issuers/", "/charts/"].map((path) => ({ url: `${SITE}${path}`, lastmod: dataDate }));
   entries.push({ url: `${SITE}/transfers/`, lastmod: transferMatrix(dataset, today).lastChanged ?? dataDate });
+  entries.push({ url: `${SITE}/changes/`, lastmod: changesIndex(dataset, today).latest?.date ?? dataDate });
+  entries.push(...changeMonths(dataset, today).map((m) => ({ url: `${SITE}/changes/${m.month}/`, lastmod: m.lastChanged ?? dataDate })));
+  entries.push({ url: `${SITE}/coming-up/`, lastmod: dataDate });
   for (const entity of dataset.entities.values()) {
     if (entity.kind === "card") {
       const view = cardView(dataset, entity.id, today, verified);
