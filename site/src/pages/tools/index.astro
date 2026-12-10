@@ -1,0 +1,30 @@
+---
+import EntityHeader from "../../components/EntityHeader.astro";
+import ToolList from "../../components/ToolList.astro";
+import Base from "../../layouts/Base.astro";
+import { siteData } from "../../lib/data";
+import { breadcrumbJsonLd, webPageJsonLd } from "../../lib/seo";
+import { liveTools, TOOLS_PATH } from "../../lib/tools";
+
+const { dataDate } = siteData();
+const tools = liveTools();
+const url = new URL(TOOLS_PATH, Astro.site).href;
+const title = "Tools";
+const description = "Small tools that answer a question from the open-points data: award prices, where points can go, card comparisons and whether you can get a card.";
+const jsonLd = [
+  webPageJsonLd(title, url, description, dataDate),
+  breadcrumbJsonLd([{ name: "Home", url: new URL("/", Astro.site).href }, { name: "Tools", url }]),
+];
+---
+
+<Base title={title} description={description} path={TOOLS_PATH} jsonLd={jsonLd}>
+  <EntityHeader crumbs={[{ name: "Home", href: "/" }]} name="Tools" />
+  {tools.length > 0 ? (
+    <>
+      <p class="lede">Each tool answers one question from the dataset, in your browser, and says "unknown" when the data doesn't.</p>
+      <ToolList tools={tools} />
+    </>
+  ) : (
+    <p class="lede">The tools are on their way. Until they land, the <a href="/programs/">programs</a>, <a href="/charts/">charts</a> and <a href="/cards/">cards</a> pages hold the same data.</p>
+  )}
+</Base>

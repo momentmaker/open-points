@@ -1,3 +1,6 @@
+import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
+import { join } from "node:path";
+import { gzipSync } from "node:zlib";
 import type { Kind } from "../../src/kinds.js";
 import { isValidFullDate } from "../../src/dates.js";
 import { xmlProblems } from "../src/lib/xml.js";
@@ -161,4 +164,51 @@ export function strayFeeds(files: Set<string>, pages: Set<string>): string[] {
     ...["xml", "json"].filter((ext) => !files.has(`${dir}feed.${ext}`)).map((ext) => `${dir}feed.${ext} is missing`),
     ...(pages.has(dir) ? [] : [`${dir} has feeds but no page`]),
   ]);
+}
+
+function htmlFiles(dir: string): string[] {
+  return readdirSync(dir).flatMap((name) => {
+    const full = join(dir, name);
+    if (statSync(full).isDirectory()) return htmlFiles(full);
+    return name.endsWith(".html") ? [full] : [];
+  });
+}
+
+const JS_TYPES = new Set(["", "module", "text/javascript", "application/javascript"]);
+
+function attribute(tag: string, name: string): string | undefined {
+  return tag.match(new RegExp(`\\s${name}=["']([^"']*)["']`))?.[1];
+}
+
+export function jsBudgetProblems(dist: string, limitBytes: number): string[] {
+  const problems: string[] = [];
+  for (const file of htmlFiles(dist)) {
+    const html = readFileSync(file, "utf8");
+    const path = `/${file.slice(dist.length).replace(/^[\\/]+/, "").split("\\").join("/")}`.replace(/index\.html$/, "");
+    const sources = new Set<string>();
+    for (const [tag] of html.matchAll(/<script\b[^>]*\bsrc=[^>]*>/g)) {
+      const src = attribute(tag, "src");
+      if (src && JS_TYPES.has(attribute(tag, "type") ?? "")) sources.add(src);
+    }
+    for (const [tag] of html.matchAll(/<link\b[^>]*\brel=["']modulepreload["'][^>]*>/g)) {
+      const href = attribute(tag, "href");
+      if (href) sources.add(href);
+    }
+    let bytes = 0;
+    for (const src of sources) {
+      const local = join(dist, src.split(/[?#]/)[0]!);
+      if (!existsSync(local)) problems.push(`${path} references ${src}, which is not in the build`);
+      else bytes += gzipSync(readFileSync(local)).length;
+    }
+    for (const [, attrs, body] of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/g)) {
+      if (/\bsrc=/.test(attrs!) || !JS_TYPES.has(attribute(attrs!, "type") ?? "")) continue;
+      bytes += gzipSync(body!).length;
+    }
+    if (bytes > limitBytes) problems.push(`${path} uses ${bytes} gzipped bytes of JavaScript, over the limit of ${limitBytes}`);
+  }
+  return problems;
+}
+
+export function liveToolProblems(livePaths: string[], pages: Set<string>): string[] {
+  return livePaths.filter((path) => !pages.has(path)).map((path) => `the live tool ${path} has no built page`);
 }

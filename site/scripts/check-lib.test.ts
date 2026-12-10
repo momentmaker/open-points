@@ -1,6 +1,10 @@
 import { test } from "node:test";
+import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { gzipSync } from "node:zlib";
 import assert from "node:assert/strict";
-import { brokenLinks, feedProblems, notFoundProblems, isNoindex, pagefindMetaProblems, expectedEntityPaths, missingEntityPages, pageProblems, searchProblems, sitemapProblems, strayFeeds } from "./check-lib.js";
+import { jsBudgetProblems, liveToolProblems, brokenLinks, feedProblems, notFoundProblems, isNoindex, pagefindMetaProblems, expectedEntityPaths, missingEntityPages, pageProblems, searchProblems, sitemapProblems, strayFeeds } from "./check-lib.js";
 import { entityPath, pagePath } from "../src/model/paths.js";
 import type { Kind } from "../../src/kinds.js";
 
@@ -174,4 +178,56 @@ test("the 404 page must link every index page", () => {
   assert.deepEqual(notFoundProblems(html, ["/cards/", "/programs/", "/about/"]), ["the 404 page doesn't link /programs/"]);
   assert.deepEqual(notFoundProblems(html, ["/cards/", "/about/"]), []);
   assert.deepEqual(notFoundProblems(null, ["/cards/"]), ["the 404 page is missing"]);
+});
+
+function distWith(files: Record<string, string>): string {
+  const dist = mkdtempSync(join(tmpdir(), "op-dist-"));
+  for (const [path, body] of Object.entries(files)) {
+    mkdirSync(join(dist, path, ".."), { recursive: true });
+    writeFileSync(join(dist, path), body);
+  }
+  return dist;
+}
+
+const noise = (n: number) => Array.from({ length: n }, (_, i) => `v${i}=${(i * 2654435761) % 1000003};`).join("");
+const gz = (text: string) => gzipSync(text).length;
+const page = (...tags: string[]) => `<html><head>${tags.join("")}</head><body></body></html>`;
+
+test("a page under the JS budget has no problems", () => {
+  const dist = distWith({ "_astro/a.js": "console.log(1)", "index.html": page('<script type="module" src="/_astro/a.js"></script>') });
+  assert.deepEqual(jsBudgetProblems(dist, 1024), []);
+});
+
+test("a page over the budget is reported with its path and gzipped bytes", () => {
+  const big = noise(4000);
+  const dist = distWith({ "_astro/big.js": big, "tools/x/index.html": page('<script type="module" src="/_astro/big.js"></script>') });
+  assert.deepEqual(jsBudgetProblems(dist, 1024), [`/tools/x/ uses ${gz(big)} gzipped bytes of JavaScript, over the limit of 1024`]);
+});
+
+test("a chunk shared by a script and a modulepreload counts once per page", () => {
+  const chunk = noise(600);
+  const dist = distWith({
+    "_astro/c.js": chunk,
+    "index.html": page('<link rel="modulepreload" href="/_astro/c.js">', '<script type="module" src="/_astro/c.js"></script>'),
+  });
+  assert.deepEqual(jsBudgetProblems(dist, gz(chunk)), []);
+  assert.equal(jsBudgetProblems(dist, gz(chunk) - 1).length, 1);
+});
+
+test("inline scripts count, and JSON-LD does not", () => {
+  const inline = noise(600);
+  const jsonLd = `{"data":"${noise(600)}"}`;
+  const dist = distWith({ "index.html": page(`<script>${inline}</script>`, `<script type="application/ld+json">${jsonLd}</script>`) });
+  assert.deepEqual(jsBudgetProblems(dist, gz(inline)), []);
+  assert.equal(jsBudgetProblems(dist, gz(inline) - 1).length, 1);
+});
+
+test("a referenced script that is not in dist is reported", () => {
+  const dist = distWith({ "index.html": page('<script src="/_astro/missing.js"></script>') });
+  assert.match(jsBudgetProblems(dist, 1024)[0]!, /missing\.js/);
+});
+
+test("every live tool needs its built page", () => {
+  assert.deepEqual(liveToolProblems(["/tools/points/", "/tools/compare/"], new Set(["/tools/points/"])), ["the live tool /tools/compare/ has no built page"]);
+  assert.deepEqual(liveToolProblems([], new Set()), []);
 });

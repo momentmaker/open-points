@@ -1,0 +1,37 @@
+---
+import Panel from "./Panel.astro";
+import type { Tool } from "../lib/tools";
+
+interface Props {
+  tools: readonly Tool[];
+  headingLevel?: "h2" | "h3";
+}
+
+const { tools, headingLevel: Heading = "h2" } = Astro.props;
+---
+
+<ul class="tools grid-2">
+  {tools.map((tool) => (
+    <li>
+      <Panel>
+        <Heading class="name"><a href={tool.path}>{tool.name}</a></Heading>
+        <p>{tool.description}</p>
+        <p class="example label"><a href={tool.example}>See an example</a></p>
+      </Panel>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .tools {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .tools :global(.panel) { height: 100%; }
+  .name {
+    margin: 0 0 var(--s2);
+    font-size: 1rem;
+  }
+  .example { margin: 0; }
+</style>

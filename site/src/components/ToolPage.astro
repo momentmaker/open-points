@@ -1,0 +1,48 @@
+---
+import Base from "../layouts/Base.astro";
+import EntityHeader from "./EntityHeader.astro";
+import { siteData } from "../lib/data";
+import { date } from "../lib/format";
+import { breadcrumbJsonLd, webPageJsonLd } from "../lib/seo";
+import type { Tool } from "../lib/tools";
+
+interface Props {
+  tool: Tool;
+  title: string;
+  description: string;
+}
+
+const { tool, title, description } = Astro.props;
+const { dataDate } = siteData();
+const url = new URL(tool.path, Astro.site).href;
+const jsonLd = [
+  webPageJsonLd(title, url, description, dataDate),
+  breadcrumbJsonLd([
+    { name: "Home", url: new URL("/", Astro.site).href },
+    { name: "Tools", url: new URL("/tools/", Astro.site).href },
+    { name: tool.name, url },
+  ]),
+];
+---
+
+<Base title={title} description={description} path={tool.path} jsonLd={jsonLd}>
+  <EntityHeader crumbs={[{ name: "Home", href: "/" }, { name: "Tools", href: "/tools/" }]} name={tool.name} />
+  <div class="lede"><slot name="intro" /></div>
+  <section class="form" aria-label={`${tool.name} inputs`}>
+    <slot name="form" />
+  </section>
+  <section class="results" aria-label="Result" aria-live="polite" data-tool-results>
+    <slot />
+  </section>
+  <p class="as-of num muted">As of <span id="tool-as-of">{date(dataDate)}</span></p>
+  <noscript>
+    <div class="panel nojs"><slot name="noscript" /></div>
+  </noscript>
+</Base>
+
+<style>
+  .lede { margin-bottom: var(--s4); }
+  .form, .results { margin-bottom: var(--s4); }
+  .as-of { font-size: 0.75rem; }
+  .nojs { margin-top: var(--s4); }
+</style>
