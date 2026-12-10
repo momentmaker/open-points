@@ -4,16 +4,15 @@ import { sitemapXml } from "../lib/sitemap";
 import { changeMonths, changesIndex } from "../model/changes";
 import { transferMatrix } from "../model/matrix";
 import { entityPages } from "../model/pages";
-
-const SITE = "https://op.iexj.com";
+import { SITE_URL } from "../model/paths";
 
 export const GET: APIRoute = () => {
   const { dataset, today, dataDate } = siteData();
-  const entries = ["/", "/about/", "/cards/", "/programs/", "/airlines/", "/alliances/", "/issuers/", "/charts/"].map((path) => ({ url: `${SITE}${path}`, lastmod: dataDate }));
-  entries.push({ url: `${SITE}/transfers/`, lastmod: transferMatrix(dataset, today).lastChanged ?? dataDate });
-  entries.push({ url: `${SITE}/changes/`, lastmod: changesIndex(dataset, today).latest?.date ?? dataDate });
-  entries.push(...changeMonths(dataset, today).map((m) => ({ url: `${SITE}/changes/${m.month}/`, lastmod: m.lastChanged ?? dataDate })));
-  entries.push({ url: `${SITE}/coming-up/`, lastmod: dataDate });
-  entries.push(...entityPages(dataset, today).map((page) => ({ url: `${SITE}${page.path}`, lastmod: page.lastChanged })));
+  const entries = ["/", "/about/", "/cards/", "/programs/", "/airlines/", "/alliances/", "/issuers/", "/charts/"].map((path) => ({ url: `${SITE_URL}${path}`, lastmod: dataDate }));
+  entries.push({ url: `${SITE_URL}/transfers/`, lastmod: transferMatrix(dataset, today).lastChanged ?? dataDate });
+  entries.push({ url: `${SITE_URL}/changes/`, lastmod: changesIndex(dataset, today).latest?.date ?? dataDate });
+  entries.push(...changeMonths(dataset, today).map((m) => ({ url: `${SITE_URL}/changes/${m.month}/`, lastmod: m.lastChanged ?? dataDate })));
+  entries.push({ url: `${SITE_URL}/coming-up/`, lastmod: dataDate });
+  entries.push(...entityPages(dataset, today).map((page) => ({ url: `${SITE_URL}${page.path}`, lastmod: page.lastChanged })));
   return new Response(sitemapXml(entries), { headers: { "Content-Type": "application/xml; charset=utf-8" } });
 };

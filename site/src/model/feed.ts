@@ -80,7 +80,8 @@ function allPast(dataset: Dataset, today: string): ListItem[] {
 
 function feedItem(item: ListItem, url: string): FeedItem {
   const when = `Took effect ${whenText(item)}${item.exact ? "" : " (date uncertain)"}.`;
-  return { id: `${TAG}${item.entityId}#${item.keys.join(",")}`, title: item.text, url: absolute(url), date: item.end, content: `${item.text}\n${when}` };
+  const link = absolute(url);
+  return { id: `${TAG}${item.entityId}#${item.keys.join(",")}`, title: item.text, url: link, date: item.end, content: `${when}\nMore on its page: ${link}` };
 }
 
 const updatedOf = (items: FeedItem[], today: string, dataDate: string) => items[0]?.date ?? (isValidFullDate(dataDate) ? dataDate : today);

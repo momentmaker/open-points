@@ -59,14 +59,14 @@ test("an item has a stable tag id, the entity page as its link and the window en
     title: "Test Bank Premier: Annual fee: $795 → $895",
     url: "https://op.iexj.com/cards/test-bank/premier/",
     date: "2026-12-05",
-    content: "Test Bank Premier: Annual fee: $795 → $895\nTook effect on Dec 5, 2026.",
+    content: "Took effect on Dec 5, 2026.\nMore on its page: https://op.iexj.com/cards/test-bank/premier/",
   });
 });
 
 test("a change with an uncertain date carries its window in the text and dates to the window's end", () => {
   const item = siteFeed(feedDataset(), TODAY, DATA_DATE).items.find((i) => i.id.includes(AMP))!;
   assert.equal(item.date, "2026-11-20");
-  assert.match(item.content, /Took effect between Nov 3, 2026 and Nov 20, 2026 \(date uncertain\)\.$/);
+  assert.match(item.content, /^Took effect between Nov 3, 2026 and Nov 20, 2026 \(date uncertain\)\.\n/);
 });
 
 test("existing-cardholder changes keep their label, and no item is dated after today", () => {
