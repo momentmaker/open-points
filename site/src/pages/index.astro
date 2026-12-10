@@ -1,0 +1,6 @@
+---
+import { siteData } from "../lib/data";
+const { dataset } = siteData();
+const cards = [...dataset.entities.values()].filter((e) => e.kind === "card").length;
+---
+<p>{cards} cards</p>
