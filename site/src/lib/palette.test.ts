@@ -175,6 +175,7 @@ test("compare with two or three cards opens the compare form with each card's ke
   assert.deepEqual(compare("compare sapphire reserve venture x"), [{ name: "Compare Chase Sapphire Reserve vs Capital One Venture X", path: "/tools/compare/?cards=chase/sapphire-reserve,capital-one/venture-x", kind: "Tool" }]);
   assert.equal(compare("Compare Venture X vs Chase Sapphire Reserve")[0]?.path, "/tools/compare/?cards=capital-one/venture-x,chase/sapphire-reserve");
   assert.equal(compare("compare venture x, sapphire reserve & amex platinum").length, 0);
+  assert.equal(compare("compare venture x, sapphire reserve & chase aeroplan")[0]?.path, "/tools/compare/?cards=capital-one/venture-x,chase/sapphire-reserve,chase/aeroplan");
   assert.equal(compare("compare sapphire reserve and venture x and chase aeroplan")[0]?.path, "/tools/compare/?cards=chase/sapphire-reserve,capital-one/venture-x,chase/aeroplan");
 });
 

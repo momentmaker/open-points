@@ -50,6 +50,10 @@ jobs:
           export OP_DATA_DATE="$(git log -1 --format=%cs -- data)"
           npm run site:build
           npm run site:check
+      - name: Install Chromium for the smoke tests
+        run: npx playwright install --with-deps chromium
+        working-directory: site
+      - run: npm run site:smoke
       - uses: actions/upload-pages-artifact@v5
         with:
           path: site/dist
