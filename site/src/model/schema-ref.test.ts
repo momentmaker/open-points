@@ -188,3 +188,57 @@ test("schemaDocs never calls a conditionally required field plain optional", () 
   for (const f of optional) assert.equal(f.requiredWhen, null);
   for (const doc of docs) for (const f of flat(doc.fields)) if (f.required === "some") assert.match(f.requiredWhen ?? "", /^(When \S+ is .+|In some variants)$/, `${doc.kind} ${f.path}`);
 });
+
+test("a rule's params list the shape each rule type takes", () => {
+  const params = field("rule", "params");
+  assert.equal(params.type, "object");
+  assert.deepEqual(params.conditions, [
+    { when: "When type is new-account-limit", type: "new account limit" },
+    { when: "When type is holding-limit", type: "holding limit" },
+    { when: "When type is bonus-lookback", type: "bonus lookback" },
+    { when: "When type is exclusive-holding", type: "exclusive holding" },
+    { when: "When type is discretionary", type: "empty object" },
+  ]);
+});
+
+test("a rule's params fields are documented, each required for the rule types that have it", () => {
+  assert.equal(field("rule", "params.max_existing").type, "integer ≥ 0");
+  assert.equal(field("rule", "params.max_existing").requiredWhen, "When type is new-account-limit or holding-limit");
+  assert.equal(field("rule", "params.window").requiredWhen, "When type is new-account-limit");
+  assert.equal(field("rule", "params.lookback").type, 'window or "lifetime"');
+  assert.equal(field("rule", "params.lookback").requiredWhen, "When type is bonus-lookback");
+  assert.equal(field("rule", "params.trigger").type, "one of: bonus-received, opened, held");
+  assert.equal(field("rule", "params.while_holding").requiredWhen, "When type is exclusive-holding");
+  assert.equal(field("rule", "params.counts").requiredWhen, "When type is new-account-limit or holding-limit");
+  assert.equal(field("rule", "params.counts.issuers").requiredWhen, "When type is new-account-limit");
+  assert.equal(field("rule", "params.counts.segments").required, "always");
+  assert.ok(field("rule", "params.on.cards"));
+});
+
+test("award chart fields that are null unless the pricing is a chart say so", () => {
+  assert.deepEqual(field("award-chart", "tables").conditions, [
+    { when: "When pricing is chart", type: "non-empty list of table" },
+    { when: "When pricing is dynamic or unknown", type: "null" },
+  ]);
+  assert.deepEqual(field("award-chart", "zones").conditions, [{ when: "When pricing is dynamic or unknown", type: "null" }]);
+  assert.deepEqual(field("award-chart", "distance_basis").conditions, [
+    { when: "When pricing is chart", type: "one of: trip, segment" },
+    { when: "When pricing is dynamic or unknown", type: "null" },
+  ]);
+  assert.deepEqual(field("award-chart", "dynamic").conditions, [{ when: "When pricing is chart or unknown", type: "null" }]);
+});
+
+test("a credit's every_years, a program's operator and a source's quote carry their conditions", () => {
+  assert.deepEqual(field("card", "credits.<key>.every_years").conditions, [
+    { when: "When frequency is every-n-years", type: "integer ≥ 2" },
+    { when: "When frequency is monthly, quarterly, semiannual or annual", type: "null" },
+  ]);
+  assert.deepEqual(field("program", "operator").conditions, [
+    { when: "When type is airline", type: "id" },
+    { when: "When type is bank, hotel or retail", type: '"none"' },
+  ]);
+  assert.deepEqual(byKind("common").fields.find((f) => f.name === "source")!.children.find((f) => f.name === "quote")!.conditions, [
+    { when: "When type is secondary", type: "null" },
+  ]);
+  assert.deepEqual(field("card", "network").conditions, []);
+});
