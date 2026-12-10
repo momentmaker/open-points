@@ -10,6 +10,7 @@ const links = [
   { href: "/cards/", text: "Cards", also: ["/issuers/"] },
   { href: "/programs/", text: "Programs", also: [] },
   { href: "/airlines/", text: "Airlines", also: ["/alliances/"] },
+  { href: "/charts/", text: "Charts", also: [] },
   { href: "/about/", text: "About", also: [] },
 ];
 const current = (link: (typeof links)[number]) => [link.href, ...link.also].some((prefix) => path.startsWith(prefix));
@@ -132,6 +133,7 @@ const current = (link: (typeof links)[number]) => [link.href, ...link.also].some
       scrollbar-width: none;
     }
     nav::-webkit-scrollbar { display: none; }
+    nav ul { width: max-content; }
     nav[data-more="end"] { mask-image: linear-gradient(to right, #000 calc(100% - 32px), transparent); }
     nav[data-more="start"] { mask-image: linear-gradient(to left, #000 calc(100% - 32px), transparent); }
     nav[data-more="start end"] { mask-image: linear-gradient(to right, transparent, #000 32px, #000 calc(100% - 32px), transparent); }

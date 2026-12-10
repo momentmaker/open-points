@@ -8,7 +8,9 @@ import { AIR, BANK, HOTEL_PROGRAM, program, programDataset } from "../model/prog
 import { allianceView } from "../model/alliance.js";
 import { carrierView } from "../model/carrier.js";
 import { issuerView } from "../model/issuer.js";
-import { allianceTitle, breadcrumbJsonLd, cardDescription, cardJsonLd, cardTitle, carrierJsonLd, carrierTitle, datasetJsonLd, entityDescription, entityTitle, issuerTitle, programJsonLd, programTitle, webPageJsonLd } from "./seo.js";
+import { awardChartView, hotelChartView } from "../model/chart.js";
+import { entity } from "../model/fixtures.js";
+import { allianceTitle, awardChartTitle, breadcrumbJsonLd, chartJsonLd, hotelChartTitle, cardDescription, cardJsonLd, cardTitle, carrierJsonLd, carrierTitle, datasetJsonLd, entityDescription, entityTitle, issuerTitle, programJsonLd, programTitle, webPageJsonLd } from "./seo.js";
 
 const URL = "https://op.iexj.com/cards/test-bank/premier/";
 const cardView = knownCardView;
@@ -251,4 +253,44 @@ test("an airline's JSON-LD is an Airline with its IATA code, inside a WebPage", 
 test("alliance and issuer titles count what the page lists", () => {
   assert.equal(allianceTitle(known(allianceView(programDataset(), ALLIANCE, "2026-12-09"))), "Test Alliance: 2 member airlines, 2 programs");
   assert.equal(issuerTitle(known(issuerView(programDataset(), "us/issuers/test-bank", "2026-12-09"))), "Test Bank: 3 cards, 1 points program");
+});
+
+const chartState = (overrides: Record<string, unknown>) => ({
+  program: AIR, pricing: "chart", unit: { kind: "points" }, one_way: "allowed", distance_basis: "trip", seasons: null,
+  zones: { asia: { countries: ["JP"], regions: [], regions_exclude: [], airports_include: [], airports_exclude: [] } },
+  tables: [{ carriers: "partners", trip: "one-way", season: null, rows: [] }],
+  surcharges: { default: null, by_carrier: {} }, dynamic: null, dynamic_carriers: [], notes: { stopovers: null, open_jaw: null, mixed_cabin: null }, ...overrides,
+});
+
+const awardChart = (overrides: Record<string, unknown> = {}) =>
+  known(awardChartView(programDataset([entity("global/award-charts/test-air", chartState(overrides))]), "global/award-charts/test-air", "2026-12-09"));
+
+test("an award chart's title counts its tables and zones, or says how it's priced instead", () => {
+  assert.equal(awardChartTitle(awardChart()), "Test Air award chart: 1 price table, 1 zone");
+  assert.equal(awardChartTitle(awardChart({ zones: null, dynamic_carriers: ["global/carriers/ta"] })), "Test Air award chart: 1 price table, priced by distance, 1 airline priced dynamically");
+  assert.equal(awardChartTitle(awardChart({ pricing: "dynamic", zones: null, tables: null, distance_basis: null })), "Test Air award chart: priced dynamically, no published chart");
+  assert.equal(awardChartTitle(awardChart({ pricing: "unknown", zones: null, tables: null, distance_basis: null })), "Test Air award chart: pricing not recorded");
+});
+
+test("a hotel chart's title counts categories and price levels", () => {
+  const hotel = (state: Record<string, unknown>) =>
+    known(hotelChartView(programDataset([entity("global/hotel-charts/test-hotel", { program: HOTEL_PROGRAM, categories: null, dynamic: null, notes: { free_night: null, other: null }, ...state })]), "global/hotel-charts/test-hotel", "2026-12-09"));
+  assert.equal(hotelChartTitle(hotel({ pricing: "chart", categories: { "1": { standard: 5000 }, "2": { standard: 9000 } } })), "Test Hotel hotel chart: 2 categories, 1 price level");
+  assert.equal(hotelChartTitle(hotel({ pricing: "dynamic" })), "Test Hotel hotel chart: priced dynamically, no published chart");
+});
+
+test("a chart's JSON-LD is a WebPage about its program", () => {
+  const v = awardChart();
+  const url = "https://op.iexj.com/charts/test-air/";
+  const programUrl = "https://op.iexj.com/programs/test-air/";
+  assert.deepEqual(chartJsonLd(awardChartTitle(v), url, v.summary, v.basics.lastChanged, { name: "Test Air", url: programUrl }), {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": url,
+    url,
+    name: "Test Air award chart: 1 price table, 1 zone",
+    description: v.summary,
+    dateModified: "2019-01-01",
+    about: { "@type": "ProgramMembership", "@id": `${programUrl}#program`, programName: "Test Air", url: programUrl },
+  });
 });

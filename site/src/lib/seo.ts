@@ -1,5 +1,6 @@
 import type { AllianceView } from "../model/alliance.js";
 import type { CarrierView } from "../model/carrier.js";
+import type { AwardChartView, HotelChartView } from "../model/chart.js";
 import type { IssuerView } from "../model/issuer.js";
 import { displayName } from "../model/names.js";
 import type { ProgramView } from "../model/program.js";
@@ -153,6 +154,25 @@ export function allianceTitle(v: AllianceView): string {
 
 export function issuerTitle(v: IssuerView): string {
   return entityTitle(v.name, [plural(v.cards.length + v.closed.length, "card"), plural(v.programs.length, "points program")]);
+}
+
+const PRICED_OTHERWISE: Record<string, string> = { dynamic: "priced dynamically, no published chart", unknown: "pricing not recorded" };
+
+export function awardChartTitle(v: AwardChartView): string {
+  if (v.pricing !== "chart") return entityTitle(v.name, [PRICED_OTHERWISE[v.pricing]]);
+  const dynamic = v.dynamicCarriers.length > 0 ? [`${plural(v.dynamicCarriers.length, "airline")} priced dynamically`] : [];
+  return entityTitle(v.name, [plural(v.tables.length, "price table"), v.zoneCount > 0 ? plural(v.zoneCount, "zone") : "priced by distance", ...dynamic]);
+}
+
+export function hotelChartTitle(v: HotelChartView): string {
+  if (v.pricing !== "chart") return entityTitle(v.name, [PRICED_OTHERWISE[v.pricing]]);
+  const categories = `${v.categories.length} ${v.categories.length === 1 ? "category" : "categories"}`;
+  return entityTitle(v.name, [categories, plural(v.levels.length, "price level")]);
+}
+
+export function chartJsonLd(title: string, url: string, description: string, dateModified: string, program: { name: string; url: string }): object {
+  const about = { "@type": "ProgramMembership", "@id": `${program.url}#program`, programName: program.name, url: program.url };
+  return { "@context": "https://schema.org", "@type": "WebPage", "@id": url, url, name: title, description, dateModified, about };
 }
 
 export function breadcrumbJsonLd(items: { name: string; url: string }[]): object {

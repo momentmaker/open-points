@@ -4,7 +4,6 @@ import { join } from "node:path";
 import { loadDataset } from "../../../src/dataset.js";
 import { REPO_ROOT } from "../lib/data.js";
 import { ALLIANCE, BASIC, card, cardState, CLOSED, entity, event, PREMIER } from "./fixtures.js";
-import { dataUrl } from "./paths.js";
 import { programBasics, outsidePartners, programsIndex, programView as maybeProgramView, type ProgramView } from "./program.js";
 import { AIR, airline, BANK, chart, transfer, ENDED_TRANSFER, HOTEL_PROGRAM, program, programDataset, SILENT_AIR, SOLO_AIR } from "./program-fixtures.js";
 
@@ -118,9 +117,9 @@ test("points arrive from bank and hotel programs, with each transfer's gate", ()
 });
 
 test("the chart is linked with how it prices; no chart is null", () => {
-  assert.deepEqual(programView(programDataset(), AIR, TODAY).chart, { id: "global/award-charts/test-air", path: dataUrl("global/award-charts/test-air"), pricing: "chart", dynamicCarriers: [] });
+  assert.deepEqual(programView(programDataset(), AIR, TODAY).chart, { id: "global/award-charts/test-air", path: "/charts/test-air/", pricing: "chart", dynamicCarriers: [] });
   assert.equal(programView(programDataset(), SILENT_AIR, TODAY).chart?.pricing, "dynamic");
-  assert.deepEqual(programView(programDataset(), HOTEL_PROGRAM, TODAY).chart, { id: "global/hotel-charts/test-hotel", path: dataUrl("global/hotel-charts/test-hotel"), pricing: "dynamic", dynamicCarriers: [] });
+  assert.deepEqual(programView(programDataset(), HOTEL_PROGRAM, TODAY).chart, { id: "global/hotel-charts/test-hotel", path: "/charts/hotels/test-hotel/", pricing: "dynamic", dynamicCarriers: [] });
   assert.equal(programView(programDataset(), SOLO_AIR, TODAY).chart, null);
 });
 

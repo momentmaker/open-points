@@ -42,9 +42,9 @@ test("an entity's timeline is newest first, without future events", () => {
   assert.equal(b.lastChanged, "2026-12-03");
 });
 
-test("a kind whose pages haven't shipped links to its raw JSON", () => {
-  const chartId = "global/award-charts/test-air";
-  assert.equal(basics(programDataset(), chartId, TODAY).path, dataUrl(chartId));
+test("a kind without pages links to its raw JSON", () => {
+  const transferId = "us/transfers/test-points/test-air";
+  assert.equal(basics(programDataset(), transferId, TODAY).path, dataUrl(transferId));
 });
 
 test("an entity that never changed was last changed when first recorded", () => {

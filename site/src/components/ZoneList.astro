@@ -1,0 +1,82 @@
+---
+import type { ZoneView } from "../model/chart";
+
+interface Props {
+  zones: ZoneView[];
+}
+
+const { zones } = Astro.props;
+const OPEN_LIMIT = 8;
+
+function extras(z: ZoneView): { label: string; items: string[] }[] {
+  const added = z.countries.length > 0;
+  return [
+    { label: added ? "Plus regions" : "Regions", items: z.regions },
+    { label: added ? "Plus airports" : "Airports", items: z.airports },
+    { label: "Leaves out regions", items: z.regionsExcluded },
+    { label: "Leaves out airports", items: z.airportsExcluded },
+  ].filter((e) => e.items.length > 0);
+}
+
+const empty = (z: ZoneView) => !z.rest && z.countries.length + z.regions.length + z.airports.length === 0;
+---
+
+<dl class="zones">
+  {zones.map((z) => (
+    <div class="zone">
+      <dt class="num">{z.slug}</dt>
+      <dd>
+        {z.rest && z.except.length <= OPEN_LIMIT && <p>{z.text}</p>}
+        {z.rest && z.except.length > OPEN_LIMIT && (
+          <details>
+            <summary>Everywhere else, except {z.except.length} countries</summary>
+            <p>{z.except.join(", ")}</p>
+          </details>
+        )}
+        {empty(z) && <p class="muted">No members recorded</p>}
+        {z.countries.length > 0 && z.countries.length <= OPEN_LIMIT && <p>{z.countries.join(", ")}</p>}
+        {z.countries.length > OPEN_LIMIT && (
+          <details>
+            <summary>{z.countries.length} countries</summary>
+            <p>{z.countries.join(", ")}</p>
+          </details>
+        )}
+        {extras(z).map((e) => <p class="extra"><span class="muted">{e.label}:</span> {e.items.join(", ")}</p>)}
+      </dd>
+    </div>
+  ))}
+</dl>
+
+<style>
+  .zones {
+    display: grid;
+    margin: 0;
+    max-width: var(--measure);
+  }
+  .zone {
+    display: grid;
+    grid-template-columns: minmax(0, 14rem) minmax(0, 1fr);
+    gap: var(--s1) var(--s4);
+    padding: var(--s2) 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .zone:last-child { border-bottom: none; }
+  dt {
+    font-size: 0.8125rem;
+    overflow-wrap: anywhere;
+  }
+  dd { margin: 0; }
+  dd p { margin: 0; font-size: 0.9375rem; }
+  dd p + p, details + p { margin-top: var(--s1); }
+  .extra { font-size: 0.875rem; }
+  summary {
+    cursor: pointer;
+    width: fit-content;
+    color: var(--ink);
+    font-size: 0.9375rem;
+  }
+  details[open] summary { margin-bottom: var(--s1); }
+  @media (max-width: 559.98px) {
+    .zone { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>

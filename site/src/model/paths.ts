@@ -15,7 +15,7 @@ const PAGE_PREFIX: Readonly<Partial<Record<Kind, string>>> = {
 export const PAGE_KINDS: ReadonlySet<Kind> = new Set(Object.keys(PAGE_PREFIX) as Kind[]);
 
 // The task that ships a kind's pages adds the kind here; until then its links go to the raw JSON.
-export const PAGES_LIVE: ReadonlySet<Kind> = new Set<Kind>(["card", "program", "carrier", "alliance", "issuer"]);
+export const PAGES_LIVE: ReadonlySet<Kind> = new Set<Kind>(["card", "program", "carrier", "alliance", "issuer", "award-chart", "hotel-chart"]);
 
 function kindOf(id: string): Kind {
   const kind = kindOfId(id);

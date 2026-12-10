@@ -1,0 +1,317 @@
+---
+import EntityPage from "../../components/EntityPage.astro";
+import NameList from "../../components/NameList.astro";
+import Readout from "../../components/Readout.astro";
+import SourceList from "../../components/SourceList.astro";
+import ZoneList from "../../components/ZoneList.astro";
+import { siteData } from "../../lib/data";
+import { listText, plural } from "../../lib/format";
+import { pricingText } from "../../lib/labels";
+import { awardChartTitle, chartJsonLd, entityDescription } from "../../lib/seo";
+import { awardChartView, type AwardChartView } from "../../model/chart";
+import { windowText } from "../../model/program";
+
+export function getStaticPaths() {
+  const { dataset, today } = siteData();
+  return [...dataset.entities.values()]
+    .filter((entity) => entity.kind === "award-chart")
+    .map((entity) => awardChartView(dataset, entity.id, today))
+    .filter((view): view is AwardChartView => view !== null)
+    .map((view) => ({ params: { slug: view.slug }, props: { view } }));
+}
+
+interface Props {
+  view: AwardChartView;
+}
+
+const { view: v } = Astro.props;
+const { basics } = v;
+const absolute = (path: string) => new URL(path, Astro.site).href;
+const title = awardChartTitle(v);
+const description = entityDescription(v.summary);
+const jsonLd = chartJsonLd(title, absolute(basics.path), description, basics.lastChanged, { name: v.program.name, url: absolute(v.program.path) });
+
+const CABINS: Record<string, string> = { economy: "Economy", premium: "Premium economy", business: "Business", first: "First" };
+const cabinNames = (cabins: string[]) => listText(cabins.map((c) => CABINS[c]));
+const dynamicSub = v.dynamicCarriers.length > 0 ? `Except ${plural(v.dynamicCarriers.length, "airline")}, priced dynamically` : undefined;
+const unitText = v.unit === "Points" ? "points" : v.unit;
+const zoneSub = v.zoneCount > 0 ? `Over ${plural(v.zoneCount, "zone")}` : "Priced by distance";
+const zoneMapTitle = (anchor: string) => {
+  const title = v.zoneMaps.find((m) => m.anchor === anchor)?.title ?? "Zones";
+  return title === "Zones" ? "the zone list" : title;
+};
+const fresh = v.verified ? { date: v.verified, text: "Last read from the program's own pages on" } : null;
+---
+
+<EntityPage
+  {...basics}
+  title={title}
+  description={description}
+  crumbs={[{ name: "Charts", href: "/charts/" }]}
+  kicker={v.program.name}
+  kickerHref={v.program.path}
+  answer={v.summary}
+  jsonLd={[jsonLd]}
+  noChanges="We haven't recorded a change to this chart since we started tracking it."
+  fresh={fresh}
+>
+  <Fragment slot="readouts">
+    <Readout label="Pricing" value={pricingText(v)} sub={dynamicSub} />
+    {v.pricing === "chart" ? <Readout label="Price tables" value={String(v.tables.length)} sub={`${zoneSub}, in ${unitText}`} /> : <Readout label="Prices in" value={v.unit} />}
+    <Readout label="One-way awards" value={v.oneWay} />
+    <Readout label="In effect by" value={windowText(v.since)} />
+  </Fragment>
+
+  <section aria-labelledby="how">
+    <h2 id="how">How does {v.program.name} price awards?</h2>
+    {v.pricing === "unknown" && <p>We haven't recorded how {v.program.name} prices awards, so this page has no prices.</p>}
+    {v.pricing === "dynamic" && (
+      <>
+        <p>{v.program.name} prices awards dynamically, with no published chart. {v.dynamic ? "What we've recorded of its range:" : "We haven't recorded a lowest or highest price."}</p>
+        {v.dynamic && (
+          <div class="panel table-wrap">
+            <table>
+              <caption class="visually-hidden">Recorded range of {v.program.name}'s dynamic prices, in {unitText}</caption>
+              <thead><tr><th scope="col">Cabin</th><th scope="col" class="num">Lowest</th><th scope="col" class="num">Highest</th></tr></thead>
+              <tbody>
+                {v.dynamic.map((d) => (
+                  <tr>
+                    <th scope="row">{CABINS[d.cabin]}</th>
+                    <td class:list={["num", { missing: d.floor.state !== "price" }]}>{d.floor.text}</td>
+                    <td class:list={["num", { missing: d.cap.state !== "price" }]}>{d.cap.text}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </>
+    )}
+    {v.pricing === "chart" && (
+      <dl class="facts">
+        <div>
+          <dt class="label">Distance</dt>
+          <dd>{v.distanceBasis ?? "Not recorded"}</dd>
+        </div>
+        <div>
+          <dt class="label">Priced dynamically</dt>
+          <dd>{v.dynamicCarriers.length === 0 ? "None recorded" : <><NameList items={v.dynamicCarriers} />: priced dynamically, not from the tables below</>}</dd>
+        </div>
+        <div>
+          <dt class="label">Surcharges</dt>
+          <dd>
+            {v.surcharges.default === "Not recorded" ? "Not recorded in general" : `${v.surcharges.default} in general`}
+            {v.surcharges.byCarrier.length > 0 && (
+              <ul class="plain">
+                {v.surcharges.byCarrier.map((s) => <li><a href={s.carrier.path}>{s.carrier.name}</a>: {s.level.toLowerCase()}{s.typical && `, typically ${s.typical}`}</li>)}
+              </ul>
+            )}
+          </dd>
+        </div>
+      </dl>
+    )}
+  </section>
+
+  {v.pricing === "chart" && (
+    <section aria-labelledby="prices">
+      <h2 id="prices">What does an award cost?</h2>
+      <p>
+        Prices in {unitText}, from the chart as recorded; check availability with the program.
+        “Not recorded” means we have no price for that cabin; “Not offered” means the chart doesn't sell that cabin there.
+        A route marked <span aria-hidden="true">↔</span><span class="visually-hidden">with a two-way arrow</span> is priced the same in both directions; <span aria-hidden="true">→</span><span class="visually-hidden">a one-way arrow</span> means that direction only.
+      </p>
+      {v.tables.length > 1 && (
+        <nav class="toc" aria-label="Price tables">
+          <ol>
+            {v.tables.map((t) => <li><a href={`#${t.anchor}`}>{t.heading}</a></li>)}
+          </ol>
+        </nav>
+      )}
+      {v.tables.map((t, i) => (
+        <section class="table" aria-labelledby={t.anchor}>
+          <h3 id={t.anchor}><span class="label num">Table {i + 1}</span> {t.heading}</h3>
+          <ul class="plain meta">
+            {t.carriers.listed && (
+              <li>
+                Airlines:
+                <ul class="carriers">
+                  {t.carriers.listed.map((c) => (
+                    <li><a href={c.path}>{c.name}</a>{c.note && <span class:list={["note", { warn: c.note.startsWith("Not bookable") }]}> · {c.note}</span>}</li>
+                  ))}
+                </ul>
+              </li>
+            )}
+            {t.within && !t.heading.includes(t.within) && <li>{t.within}.</li>}
+            {t.dynamicExcept.length > 0 && <li>Except <NameList items={t.dynamicExcept} />, priced dynamically.</li>}
+            {t.distanceBasis && <li>{t.distanceBasis}.</li>}
+            {t.connectionsChangePrice && <li>For nonstop trips: a connection changes the price, so a trip with one isn't priced from this table.</li>}
+            {t.hasRoute && t.zoneMap && <li>Which countries are in each zone: <a href={`#${t.zoneMap}`}>{zoneMapTitle(t.zoneMap)}</a></li>}
+            {t.notOffered.length > 0 && <li>Not offered in {cabinNames(t.notOffered)}.</li>}
+          </ul>
+          {t.rows.length === 0 ? (
+            <p class="muted">No prices recorded for this table.</p>
+          ) : (
+            <div class="panel table-wrap" role="region" tabindex="0" aria-label={`Table ${i + 1}, scrolls sideways`}>
+              <table>
+                <caption class="visually-hidden">Table {i + 1}: {t.heading}, {t.trip === "one-way" ? "one-way" : "round-trip"} prices in {unitText}</caption>
+                <thead>
+                  <tr>
+                    {t.hasRoute && <th scope="col" class="sticky">Route</th>}
+                    {t.hasDistance && <th scope="col" class:list={["num", { sticky: !t.hasRoute }]}>Miles</th>}
+                    {t.cabins.map((c) => <th scope="col" class="num">{CABINS[c]}</th>)}
+                  </tr>
+                </thead>
+                <tbody>
+                  {t.rows.map((r) => (
+                    <tr>
+                      {t.hasRoute && (
+                        <th scope="row" class="route sticky">
+                          {r.route ? (
+                            <><span class="zone">{r.route.from}</span> <span aria-hidden="true">{r.route.symmetric ? "↔" : "→"}</span><span class="visually-hidden">{r.route.symmetric ? " to or from " : " to "}</span> <span class="zone">{r.route.to}</span></>
+                          ) : "Any route"}
+                        </th>
+                      )}
+                      {t.hasDistance && (t.hasRoute ? <td class="num nowrap">{r.distance ?? "Any"}</td> : <th scope="row" class="num nowrap sticky">{r.distance ?? "Any"}</th>)}
+                      {r.cells.map((c) => <td class:list={["num", { missing: c.state !== "price" }]}>{c.text}</td>)}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+        </section>
+      ))}
+    </section>
+  )}
+
+  {v.zoneMaps.length > 0 && (
+    <section aria-labelledby="zones-heading">
+      <h2 id="zones-heading">Which countries are in each zone?</h2>
+      <p>Zones as the chart names them. An airport counts in a zone by its country, unless the zone adds or leaves out its region or the airport itself.</p>
+      {v.zoneMaps.map((map) => (
+        <section class="zone-map" aria-labelledby={map.anchor}>
+          <h3 id={map.anchor}>{map.title} <span class="count num">{map.zones.length}</span></h3>
+          <ZoneList zones={map.zones} />
+        </section>
+      ))}
+    </section>
+  )}
+
+  {v.seasons.length > 0 && (
+    <section aria-labelledby="seasons">
+      <h2 id="seasons">When are the seasons?</h2>
+      <p>Travel dates in a season use that season's tables; other dates use the tables without a season.</p>
+      <dl class="facts">
+        {v.seasons.map((s) => (
+          <div>
+            <dt class="label">{s.label}</dt>
+            <dd>{s.ranges.length === 0 ? <span class="muted">Dates not recorded</span> : <ul class="plain">{s.ranges.map((r) => <li>{r}</li>)}</ul>}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+  )}
+
+  {v.pricing === "chart" && (
+    <section aria-labelledby="notes">
+      <h2 id="notes">What else does the chart say?</h2>
+      {v.notes.length === 0 ? (
+        <p>We haven't recorded its rules for stopovers, open jaws or mixed cabins.</p>
+      ) : (
+        <dl class="facts">
+          {v.notes.map((n) => (
+            <div>
+              <dt class="label">{n.label}</dt>
+              <dd>{n.text}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
+    </section>
+  )}
+
+  <section aria-labelledby="sources">
+    <h2 id="sources">Where does this come from?</h2>
+    <p>The chart as first recorded, in effect by {windowText(v.since)}, and its changes since, from these sources:</p>
+    <SourceList sources={v.sources} />
+  </section>
+</EntityPage>
+
+<style>
+  section { margin-bottom: var(--s6); }
+  .facts {
+    display: grid;
+    gap: var(--s3);
+    max-width: var(--measure);
+    margin: 0;
+  }
+  .facts dt { margin-bottom: var(--s1); }
+  .facts dd { margin: 0; }
+  .plain {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .plain li + li { margin-top: var(--s1); }
+  .toc ol {
+    max-width: var(--measure);
+    margin: 0 0 var(--s5);
+    padding-left: 1.5em;
+    font-size: 0.875rem;
+  }
+  .toc li + li { margin-top: var(--s1); }
+  section.table { margin-bottom: var(--s5); }
+  .carriers {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px var(--s3);
+    margin: 2px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .carriers a { color: var(--ink); }
+  .note.warn { color: var(--signal-ink); }
+  section.table h3 .label { display: block; margin-bottom: 2px; }
+  .meta {
+    max-width: var(--measure);
+    margin-bottom: var(--s3);
+    color: var(--ink-2);
+    font-size: 0.875rem;
+  }
+  .table-wrap { padding: 0; }
+  .table-wrap:focus-visible { outline-offset: 2px; }
+  th.route {
+    min-width: 9rem;
+    font-family: var(--f-num);
+    font-size: 0.8125rem;
+    text-transform: none;
+    letter-spacing: 0;
+    color: var(--ink);
+    white-space: normal;
+    border-bottom-color: var(--line);
+  }
+  tbody th.num {
+    font-size: 0.8125rem;
+    text-transform: none;
+    letter-spacing: 0;
+    color: var(--ink);
+    border-bottom-color: var(--line);
+  }
+  tbody tr:last-child th { border-bottom: none; }
+  td.num, td.nowrap, th.nowrap { white-space: nowrap; }
+  .zone { white-space: nowrap; }
+  .sticky {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    background: var(--panel);
+    box-shadow: inset -1px 0 0 var(--line);
+  }
+  td.missing { color: var(--ink-2); font-family: var(--f-text); font-size: 0.8125rem; }
+  .zone-map { margin-bottom: var(--s5); }
+  .count {
+    color: var(--ink-2);
+    font-size: 0.875em;
+    font-weight: 400;
+  }
+</style>

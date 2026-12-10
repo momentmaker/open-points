@@ -51,7 +51,7 @@ const kindNote = (type: string) => (type === "bank" ? "Bank currencies earned wi
                 {group.type === "airline" && <td class="nowrap">{p.alliance?.name ?? "None recorded"}</td>}
                 {group.type !== "bank" && <td class="num">{p.transfersIn.length}</td>}
                 <td class="num">{p.transfersOut.length}</td>
-                {(group.type === "airline" || group.type === "hotel") && <td class="nowrap">{pricingText(p.chart)}</td>}
+                {(group.type === "airline" || group.type === "hotel") && <td class="nowrap">{p.chart ? <a href={p.chart.path}>{pricingText(p.chart)}</a> : pricingText(p.chart)}</td>}
                 {group.type === "bank" && <td>{poolingText(p.pooling)}</td>}
               </tr>
             ))}

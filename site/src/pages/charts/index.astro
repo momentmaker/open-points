@@ -1,0 +1,81 @@
+---
+import Base from "../../layouts/Base.astro";
+import { siteData } from "../../lib/data";
+import { date, listText, plural } from "../../lib/format";
+import { pricingText } from "../../lib/labels";
+import { breadcrumbJsonLd, webPageJsonLd } from "../../lib/seo";
+import { chartsIndex, type ChartRow } from "../../model/chart";
+
+const { dataset, today, dataDate } = siteData();
+const { award, hotel } = chartsIndex(dataset, today);
+function split(rows: ChartRow[], kind: string): string {
+  const count = (pricing: string) => rows.filter((r) => r.pricing === pricing).length;
+  const parts = [
+    [count("chart"), "publish a chart"],
+    [count("dynamic"), "price dynamically"],
+    [count("unknown"), "price in a way we haven't recorded"],
+  ] as const;
+  return `Of the ${kind} programs, ${listText(parts.filter(([n]) => n > 0).map(([n, text]) => `${n} ${text}`))}.`;
+}
+const lede = `As of ${date(today)}, we track ${plural(award.length, "award chart")} and ${plural(hotel.length, "hotel chart")}. ${split(award, "airline")} ${split(hotel, "hotel")}`;
+const description = `${award.length} airline award charts and ${hotel.length} hotel charts as readable tables: zones, seasons, price tiers and the airlines each one prices, with every change dated.`;
+const url = new URL("/charts/", Astro.site).href;
+const jsonLd = [webPageJsonLd("Award and hotel charts", url, description, dataDate), breadcrumbJsonLd([{ name: "Charts", url }])];
+const groups = [
+  { id: "award", label: "Award charts", note: "Airline programs: what an award costs, by zone or distance, cabin and season.", rows: award },
+  { id: "hotel", label: "Hotel charts", note: "Hotel programs: what a free night costs, by category and price level.", rows: hotel },
+];
+const dynamicNote = (r: ChartRow) => (r.pricing === "chart" && r.dynamicCarriers > 0 ? `Except ${plural(r.dynamicCarriers, "airline")}, priced dynamically` : null);
+---
+
+<Base title="Award and hotel charts" description={description} path="/charts/" jsonLd={jsonLd}>
+  <h1>Charts</h1>
+  <p class="lede">{lede}</p>
+
+  {groups.map((group) => (
+    <section aria-labelledby={`group-${group.id}`}>
+      <h2 id={`group-${group.id}`}>{group.label} <span class="count num">{group.rows.length}</span></h2>
+      <p class="muted">{group.note}</p>
+      <div class="panel table-wrap">
+        <table>
+          <caption class="visually-hidden">{group.label}</caption>
+          <thead>
+            <tr>
+              <th scope="col">Program</th>
+              <th scope="col">Pricing</th>
+              <th scope="col" class="num">Last changed</th>
+            </tr>
+          </thead>
+          <tbody>
+            {group.rows.map((r) => (
+              <tr>
+                <td class="name"><a href={r.path}>{r.program.name}</a></td>
+                <td>{pricingText(r)}{dynamicNote(r) && <span class="sub">{dynamicNote(r)}</span>}</td>
+                <td class="num"><time datetime={r.lastChanged}>{date(r.lastChanged)}</time></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  ))}
+</Base>
+
+<style>
+  .lede { color: var(--ink-2); margin-bottom: var(--s5); }
+  section { margin-top: var(--s6); }
+  .count {
+    color: var(--ink-2);
+    font-size: 0.875em;
+    font-weight: 400;
+  }
+  .table-wrap { padding: 0; }
+  td a { font-weight: 500; }
+  td.name { min-width: 9rem; }
+  .sub {
+    display: block;
+    color: var(--ink-2);
+    font-size: 0.8125rem;
+  }
+  td.num { white-space: nowrap; }
+</style>

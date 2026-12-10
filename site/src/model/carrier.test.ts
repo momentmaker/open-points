@@ -116,8 +116,21 @@ test("award charts that price an airline: its own program's chart, and charts th
   const shown = (id: string) => carrierView(ds, id, TODAY).charts.map((c) => [c.chart.name, c.pricing, c.own]);
   assert.deepEqual(shown(TA), [["Test Air award chart", "dynamic", true], ["Silent Air award chart", "chart", false]]);
   assert.deepEqual(shown(TB), [["Silent Air award chart", "chart", true]]);
-  assert.deepEqual(shown(TD), [["Solo Air award chart", "unknown", true]]);
-  assert.deepEqual(shown("global/carriers/tc"), [["Test Air award chart", "unknown", true]]);
+  assert.deepEqual(shown(TD), [["Solo Air award chart", "not-covered", true]]);
+  assert.deepEqual(shown("global/carriers/tc"), [["Test Air award chart", "chart", true]]);
+});
+
+test("an own chart with only partner tables doesn't cover the airline's own flights; one with a table for them does", () => {
+  const partnersOnly = programDataset([chart("global/award-charts/test-air", AIR, "chart", [], ["partners", { carriers: [TB] }])]);
+  assert.deepEqual(carrierView(partnersOnly, TA, TODAY).charts.map((c) => [c.pricing, c.own]), [["not-covered", true]]);
+  const ownTable = programDataset([chart("global/award-charts/test-air", AIR, "chart", [], ["partners", "own"])]);
+  assert.deepEqual(carrierView(ownTable, TA, TODAY).charts.map((c) => c.pricing), ["chart"]);
+});
+
+test("a chart that names an airline its program can't book today is kept apart from the charts that price it", () => {
+  const ds = programDataset([chart("global/award-charts/test-air", AIR, "chart", [], [{ carriers: [TD] }]), chart("global/award-charts/silent-air", SILENT_AIR, "chart", [], [{ carriers: [TA] }])]);
+  assert.deepEqual(carrierView(ds, TD, TODAY).charts.map((c) => [c.chart.name, c.own, c.bookable]), [["Test Air award chart", false, false]]);
+  assert.deepEqual(carrierView(ds, TA, TODAY).charts.map((c) => [c.chart.name, c.own, c.bookable]), [["Test Air award chart", true, true], ["Silent Air award chart", false, true]]);
 });
 
 test("a dynamic or unrecorded own chart says so", () => {

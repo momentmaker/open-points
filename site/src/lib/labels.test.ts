@@ -98,6 +98,7 @@ test("pooling reads as who can share points; unknown as not recorded", () => {
 
 test("award pricing reads as chart, dynamic, not recorded, or no chart", () => {
   assert.deepEqual([pricingText({ pricing: "chart" }), pricingText({ pricing: "dynamic" }), pricingText({ pricing: "unknown" }), pricingText(null)], ["Published chart", "Dynamic", "Not recorded", "No chart recorded"]);
+  assert.equal(pricingText({ pricing: "not-covered" }), "Its program's chart doesn't cover its own flights");
 });
 
 test("a transfer minimum reads in points, none, or not recorded", () => {

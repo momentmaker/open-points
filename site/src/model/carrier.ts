@@ -8,8 +8,9 @@ import { allianceOf, byName, slugOf, statesOf, upcomingWindows, windowText, type
 
 export interface ChartPricing {
   chart: Named;
-  pricing: Pricing;
+  pricing: Pricing | "not-covered";
   own: boolean;
+  bookable: boolean;
 }
 
 export interface CarrierView {
@@ -68,9 +69,16 @@ function bookableBy(dataset: Dataset, carrierId: string, today: string): Carrier
     .sort(byName);
 }
 
-function ownPricing(chart: ChartState): Pricing {
+function covers(carriers: CarrierSet, carrierId: string, operator: string | null): boolean {
+  if (typeof carriers === "object") return carriers.carriers.includes(carrierId);
+  if (carriers === "all") return true;
+  return carriers === "own" ? carrierId === operator : carrierId !== operator;
+}
+
+function ownPricing(dataset: Dataset, chart: ChartState, carrierId: string, today: string): ChartPricing["pricing"] {
   if (chart.pricing !== "chart") return chart.pricing;
-  return (chart.tables ?? []).some((t) => t.carriers === "own" || t.carriers === "all") ? "chart" : "unknown";
+  const operator = (stateOf(entityOf(dataset, chart.program, carrierId), { asOf: today }) as { operator?: string } | null)?.operator ?? null;
+  return (chart.tables ?? []).some((t) => covers(t.carriers, carrierId, operator)) ? "chart" : "not-covered";
 }
 
 function chartsPricing(dataset: Dataset, carrierId: string, programId: string | null, today: string): ChartPricing[] {
@@ -80,8 +88,8 @@ function chartsPricing(dataset: Dataset, carrierId: string, programId: string | 
     const dynamic = state.dynamic_carriers.includes(carrierId);
     const listed = (state.tables ?? []).some((t) => typeof t.carriers === "object" && t.carriers.carriers.includes(carrierId));
     if (!own && !dynamic && !listed) continue;
-    const pricing: Pricing = dynamic ? "dynamic" : listed ? "chart" : ownPricing(state);
-    found.push({ chart: named(dataset, chartId, today), pricing, own });
+    const pricing = dynamic ? "dynamic" : listed ? "chart" : ownPricing(dataset, state, carrierId, today);
+    found.push({ chart: named(dataset, chartId, today), pricing, own, bookable: canBook(dataset, state.program, carrierId, { asOf: today }) });
   }
   return found.sort((a, b) => Number(b.own) - Number(a.own) || byName(a.chart, b.chart));
 }

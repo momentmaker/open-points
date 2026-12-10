@@ -8,6 +8,7 @@ import { cardView } from "../model/card";
 import { entityPath } from "../model/paths";
 import { allianceBasics } from "../model/alliance";
 import { carrierBasics } from "../model/carrier";
+import { chartBasics } from "../model/chart";
 import { entityBasics, type EntityBasics } from "../model/entity";
 import { programBasics } from "../model/program";
 
@@ -18,12 +19,14 @@ const BASICS: Partial<Record<Kind, (dataset: Dataset, id: string, today: string)
   carrier: carrierBasics,
   alliance: allianceBasics,
   issuer: (dataset, id, today) => entityBasics(dataset, id, today),
+  "award-chart": chartBasics,
+  "hotel-chart": chartBasics,
 };
 
 export const GET: APIRoute = () => {
   const { dataset, today, dataDate } = siteData();
   const verified = readVerified(process.env.OP_STATUS_DIR);
-  const entries = ["/", "/about/", "/cards/", "/programs/", "/airlines/", "/alliances/", "/issuers/"].map((path) => ({ url: `${SITE}${path}`, lastmod: dataDate }));
+  const entries = ["/", "/about/", "/cards/", "/programs/", "/airlines/", "/alliances/", "/issuers/", "/charts/"].map((path) => ({ url: `${SITE}${path}`, lastmod: dataDate }));
   for (const entity of dataset.entities.values()) {
     if (entity.kind === "card") {
       const view = cardView(dataset, entity.id, today, verified);
