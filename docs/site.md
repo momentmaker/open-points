@@ -121,6 +121,7 @@ Static JSON the tools fetch, built from the dataset: `/tools/data/award.json`, `
 - the theme switch toggles `data-theme`;
 - no sideways page scroll at 380 px wide, in light and dark, on the home page, the tools index and each tool loaded with a real query;
 - one keyboard-only run per tool: fill the form and submit without the mouse.
+- accessibility: `site/tests/a11y.spec.ts` runs axe (`@axe-core/playwright`, pinned, with its `axe-core`) with the WCAG 2.0, 2.1 and 2.2 A and AA tags on one page of each kind, each tool with a real query, the eligibility tool with a card added and the open palette, in light and dark. Any violation fails, and the message names the rule, the selector and the page. The run uses reduced motion so axe reads the final colors, not a mid-fade frame. No rule is disabled.
 
 To run them:
 
