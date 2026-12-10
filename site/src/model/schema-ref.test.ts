@@ -242,3 +242,13 @@ test("a credit's every_years, a program's operator and a source's quote carry th
   ]);
   assert.deepEqual(field("card", "network").conditions, []);
 });
+
+test("fields always required inside an object stay required when a condition swaps the whole object for a non-object", () => {
+  for (const path of ["business.reports_to_personal_credit", "business.personal_guarantee", "business.sole_proprietor_ok"]) {
+    assert.equal(field("card", path).required, "always", `card ${path}`);
+  }
+  for (const path of ["bookable.default", "bookable.include", "bookable.exclude"]) {
+    assert.equal(field("program", path).required, "always", `program ${path}`);
+  }
+  assert.equal(field("rule", "params.max_existing").requiredWhen, "When type is new-account-limit or holding-limit");
+});
