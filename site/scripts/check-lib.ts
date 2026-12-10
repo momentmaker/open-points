@@ -55,6 +55,63 @@ export function pageProblems(html: string, path: string, { noindex = false, enti
   return problems;
 }
 
+const ENTITIES: Record<string, string> = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " " };
+
+function plainText(html: string): string {
+  return html
+    .replace(/<(script|style)\b[\s\S]*?<\/\1>/g, "")
+    .replace(/<[^>]*>/g, "")
+    .replace(/&(?:#x([0-9a-f]+)|#(\d+)|(\w+));/gi, (whole, hex, dec, name) => {
+      if (hex || dec) return String.fromCodePoint(hex ? parseInt(hex, 16) : Number(dec));
+      return ENTITIES[name.toLowerCase()] ?? whole;
+    })
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+interface FaqQuestion {
+  name?: unknown;
+  acceptedAnswer?: { text?: unknown };
+}
+
+function faqQuestions(blocks: unknown[]): FaqQuestion[] | null {
+  let found: FaqQuestion[] | null = null;
+  const visit = (node: unknown): void => {
+    if (Array.isArray(node)) return node.forEach(visit);
+    if (typeof node !== "object" || node === null) return;
+    const { "@type": type, "@graph": graph, mainEntity } = node as Record<string, unknown>;
+    if ([type].flat().includes("FAQPage")) found = [...(found ?? []), ...(Array.isArray(mainEntity) ? (mainEntity as FaqQuestion[]) : [])];
+    visit(graph);
+  };
+  blocks.forEach(visit);
+  return found;
+}
+
+export function faqProblems(html: string): string[] {
+  const blocks: unknown[] = [];
+  for (const [, json] of html.matchAll(JSON_LD)) {
+    try {
+      blocks.push(JSON.parse(json!));
+    } catch {
+      return [];
+    }
+  }
+  const questions = faqQuestions(blocks);
+  if (questions === null) return [];
+  if (questions.length === 0) return ["FAQPage has no questions"];
+  const body = html.match(/<body[\s>][\s\S]*$/)?.[0] ?? html;
+  const visible = plainText(body);
+  const headings = [...body.matchAll(/<h2[\s>][\s\S]*?<\/h2>/g)].map(([h2]) => plainText(h2!));
+  const problems: string[] = [];
+  for (const { name, acceptedAnswer } of questions) {
+    const question = typeof name === "string" ? plainText(name) : "";
+    const answer = typeof acceptedAnswer?.text === "string" ? plainText(acceptedAnswer.text) : "";
+    if (question === "" || !headings.includes(question)) problems.push(`FAQ question isn't an h2: "${question}"`);
+    if (answer === "" || !visible.includes(answer)) problems.push(`FAQ answer isn't in the page's visible text: "${answer}"`);
+  }
+  return problems;
+}
+
 export function isNoindex(html: string): boolean {
   return /<meta\s+name="robots"\s+content="[^"]*noindex/.test(html);
 }

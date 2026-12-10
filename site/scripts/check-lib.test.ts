@@ -4,7 +4,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { gzipSync } from "node:zlib";
 import assert from "node:assert/strict";
-import { jsBudgetProblems, ogImageProblems, liveToolProblems, builtToolDate, toolDateProblems, brokenLinks, feedProblems, notFoundProblems, isNoindex, pagefindMetaProblems, expectedEntityPaths, llmsProblems, missingEntityPages, pageProblems, searchProblems, sitemapProblems, strayFeeds } from "./check-lib.js";
+import { faqProblems, jsBudgetProblems, ogImageProblems, liveToolProblems, builtToolDate, toolDateProblems, brokenLinks, feedProblems, notFoundProblems, isNoindex, pagefindMetaProblems, expectedEntityPaths, llmsProblems, missingEntityPages, pageProblems, searchProblems, sitemapProblems, strayFeeds } from "./check-lib.js";
 import { entityPath, pagePath } from "../src/model/paths.js";
 import type { Kind } from "../../src/kinds.js";
 
@@ -335,4 +335,32 @@ test("a missing llms file, a missing or doubled entity, a placeholder and a big 
   assert.match(llmsProblems(llmsIndex, `${llmsFull}${llmsFull}`, ["/cards/a/b/"], 1e6)[0], /\/cards\/a\/b\/ 2 times/);
   assert.match(llmsProblems(llmsIndex, `${llmsFull}\nWelcome offer: undefined\n`, ["/cards/a/b/"], 1e6)[0], /undefined/);
   assert.match(llmsProblems("# nope\n", llmsFull, [], 1e6)[0], /llms\.txt/);
+});
+
+const faqPage = (faq: object | null, body: string) => `<html><head><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage"}</script>${faq ? `<script type="application/ld+json">${JSON.stringify(faq)}</script>` : ""}</head><body><h1>X</h1>${body}</body></html>`;
+const faqOf = (...pairs: [string, string][]) => ({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: pairs.map(([name, text]) => ({ "@type": "Question", name, acceptedAnswer: { "@type": "Answer", text } })) });
+
+test("a page whose FAQ answers and questions are on the page has no FAQ problems", () => {
+  const page = faqPage(faqOf(["What's it?", "It's a card, and it's \"good\" & cheap."]), `<h2 id="a">What&#39;s it?</h2><p>It&#39;s a card,\n  and <a href="/x/">it&#39;s</a> &quot;good&quot; &amp; cheap.</p>`);
+  assert.deepEqual(faqProblems(page), []);
+});
+
+test("a FAQ answer that the page doesn't show word for word is reported", () => {
+  const page = faqPage(faqOf(["What's it?", "It's a card."]), `<h2>What's it?</h2><p>It's a different card.</p>`);
+  assert.deepEqual(faqProblems(page), [`FAQ answer isn't in the page's visible text: "It's a card."`]);
+});
+
+test("a FAQ answer found only in JSON-LD, a script or a style isn't visible", () => {
+  const page = faqPage(faqOf(["Q?", "Hidden answer."]), `<h2>Q?</h2><script>var a = "Hidden answer.";</script><style>.x::after{content:"Hidden answer."}</style>`);
+  assert.equal(faqProblems(page).length, 1);
+});
+
+test("a FAQ question that isn't an h2 is reported", () => {
+  const page = faqPage(faqOf(["Q?", "An answer."]), `<h3>Q?</h3><p>An answer.</p>`);
+  assert.deepEqual(faqProblems(page), [`FAQ question isn't an h2: "Q?"`]);
+});
+
+test("a page with no FAQ has no FAQ problems, and an empty FAQPage is reported", () => {
+  assert.deepEqual(faqProblems(faqPage(null, "<h2>Q?</h2>")), []);
+  assert.deepEqual(faqProblems(faqPage(faqOf(), "")), ["FAQPage has no questions"]);
 });

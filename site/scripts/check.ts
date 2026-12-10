@@ -10,10 +10,12 @@ import { issuerView } from "../src/model/issuer.js";
 import { ogPath } from "../src/lib/og-card.js";
 import { INDEX_PAGES, PAGES_LIVE, pagePath } from "../src/model/paths.js";
 import { programView } from "../src/model/program.js";
+import { cardFaq, faqJsonLd, programFaq } from "../src/model/faq.js";
+import { categoryNames } from "../src/model/names.js";
 import { liveTools } from "../src/lib/tools.js";
 import { readVerified } from "../src/lib/status.js";
 import sharp from "sharp";
-import { jsBudgetProblems, ogImagePath, ogImageProblems, liveToolProblems, builtToolDate, toolDateProblems, brokenLinks, feedProblems, notFoundProblems, isNoindex, pagefindMetaProblems, expectedEntityPaths, llmsProblems, missingEntityPages, pageProblems, searchProblems, sitemapProblems, strayFeeds } from "./check-lib.js";
+import { faqProblems, jsBudgetProblems, ogImagePath, ogImageProblems, liveToolProblems, builtToolDate, toolDateProblems, brokenLinks, feedProblems, notFoundProblems, isNoindex, pagefindMetaProblems, expectedEntityPaths, llmsProblems, missingEntityPages, pageProblems, searchProblems, sitemapProblems, strayFeeds } from "./check-lib.js";
 
 const DIST = fileURLToPath(new URL("../dist/", import.meta.url));
 const JS_BUDGET_BYTES = 40 * 1024;
@@ -62,7 +64,16 @@ problems.push(...expected.problems);
 if (entityPaths.length === 0) problems.push("no entity pages are expected; the check would pass on nothing");
 
 for (const [path, html] of pages) {
-  for (const p of [...pageProblems(html, path, { noindex: !indexable.has(path), entity: entityPathSet.has(path), breadcrumb: indexable.has(path) && path !== "/" }), ...pagefindMetaProblems(html)]) problems.push(`${path}: ${p}`);
+  for (const p of [...pageProblems(html, path, { noindex: !indexable.has(path), entity: entityPathSet.has(path), breadcrumb: indexable.has(path) && path !== "/" }), ...pagefindMetaProblems(html), ...faqProblems(html)]) problems.push(`${path}: ${p}`);
+}
+const categories = categoryNames(dataset);
+for (const entity of dataset.entities.values()) {
+  if (entity.kind !== "card" && entity.kind !== "program") continue;
+  const view = entity.kind === "card" ? cardView(dataset, entity.id, today, verified) : programView(dataset, entity.id, today);
+  if (!view) continue;
+  const faqs = "issuerId" in view ? cardFaq(view, categories) : programFaq(view);
+  const path = pagePath(entity.id);
+  if (path !== null && faqJsonLd(faqs) !== null && !pages.get(path)?.includes('"@type":"FAQPage"')) problems.push(`${path}: has FAQ answers in the model but no FAQPage JSON-LD`);
 }
 problems.push(...brokenLinks(pages, files).map((p) => `broken link ${p}`));
 problems.push(...notFoundProblems(pages.get(NOT_FOUND) ?? null, INDEX_PAGES.map((p) => p.href)));
