@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { channelText, freshTone, fxText, networkName, offerAmount, sourceKindText, standingBadge, statusText } from "./labels.js";
+import { changesSplit, channelText, freshTone, fxText, networkName, offerAmount, sourceKindText, standingBadge, statusText } from "./labels.js";
 
 test("networks read as their brand names, unknown as not recorded", () => {
   assert.equal(networkName("visa"), "Visa");
@@ -53,4 +53,10 @@ test("an offer amount says up to, or names its extras when it has no points", ()
 test("a freshness mark is green within 14 days and amber after", () => {
   assert.equal(freshTone("2026-11-25", "2026-12-09"), "good");
   assert.equal(freshTone("2026-11-24", "2026-12-09"), "warn");
+});
+
+test("the changes split names only the kinds that changed", () => {
+  assert.equal(changesSplit({ total: 14, offers: 10, fees: 0, partnersAndCharts: 4, other: 0 }), "10 offers · 4 partners & charts");
+  assert.equal(changesSplit({ total: 3, offers: 1, fees: 1, partnersAndCharts: 0, other: 1 }), "1 offer · 1 fee · 1 other");
+  assert.equal(changesSplit({ total: 0, offers: 0, fees: 0, partnersAndCharts: 0, other: 0 }), null);
 });

@@ -97,3 +97,18 @@ export function breadcrumbJsonLd(items: { name: string; url: string }[]): object
     itemListElement: items.map((item, i) => ({ "@type": "ListItem", position: i + 1, name: item.name, item: item.url })),
   };
 }
+
+export function datasetJsonLd(dateModified: string, cards: number): object {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Dataset",
+    name: "open-points",
+    description: `An open dataset of ${cards} travel credit cards, points programs, transfer partners, airline alliances and award charts, with the dated history of every change.`,
+    url: "https://op.iexj.com/",
+    license: "https://opendatacommons.org/licenses/odbl/1-0/",
+    creator: { "@type": "Organization", name: "iexj", url: "https://iexj.com" },
+    isAccessibleForFree: true,
+    dateModified,
+    distribution: [{ "@type": "DataDownload", encodingFormat: "application/json", contentUrl: "https://github.com/momentmaker/open-points/tree/main/data" }],
+  };
+}

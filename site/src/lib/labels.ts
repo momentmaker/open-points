@@ -1,3 +1,4 @@
+import type { Board } from "../model/board.js";
 import type { Standing } from "../model/standing.js";
 import type { CardStatus } from "../model/view.js";
 import { daysUntil, points, pointsShort } from "./format.js";
@@ -74,4 +75,15 @@ export function offerAmount(offer: { points: number | null; upTo: boolean; extra
 
 export function freshTone(verified: string, today: string): "good" | "warn" {
   return daysUntil(verified, today) <= FRESH_DAYS ? "good" : "warn";
+}
+
+export function changesSplit(c: Board["changesThisMonth"]): string | null {
+  const parts = [
+    [c.offers, c.offers === 1 ? "offer" : "offers"],
+    [c.fees, c.fees === 1 ? "fee" : "fees"],
+    [c.partnersAndCharts, c.partnersAndCharts === 1 ? "partner or chart" : "partners & charts"],
+    [c.other, "other"],
+  ] as const;
+  const named = parts.filter(([n]) => n > 0).map(([n, word]) => `${n} ${word}`);
+  return named.length > 0 ? named.join(" · ") : null;
 }

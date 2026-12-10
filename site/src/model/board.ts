@@ -37,7 +37,7 @@ export interface Board {
   changesThisMonth: { total: number; offers: number; fees: number; partnersAndCharts: number; other: number };
   verifiedThisWeek: { verified: number; watched: number } | null;
   dataDate: string;
-  offersAtHigh: { id: string; path: string; name: string; points: number; standing: Standing; series: number[] }[];
+  offersAtHigh: { id: string; path: string; name: string; points: number; upTo: boolean; standing: Standing; series: number[] }[];
   comingUp: (BoardItem & { days: number })[];
   whatChanged: BoardItem[];
 }
@@ -141,6 +141,7 @@ function offersAtHigh(open: CardView[]): Board["offersAtHigh"] {
     path: cardPath(v.id),
     name: cardName(v),
     points: v.offer?.points as number,
+    upTo: v.offer !== null && (v.offer.upTo || v.offer.tiers.length > 1),
     standing: v.standing,
     series: v.offerSeries.map((p) => p.points),
   }));

@@ -246,6 +246,15 @@ test("offers at their high come first by points, then offers below their usual, 
   assert.equal(b.offersAtHigh[1].path, "/cards/test-bank/premier/");
 });
 
+test("an offer at its high says when its points are an \"up to\" or tiered total", () => {
+  const tiered = offer([pointsReward(60000)], 300000, 3);
+  (tiered.tiers as object[]).push({ months: 12, rewards: [pointsReward(40000)], spend: { amount: 1000000, currency: "USD" } });
+  const tieredCard = simpleCard("tiered", "2019-01-01", 50000, [event("t", "2024-01-01", [{ op: "set", path: "/offers/public", from: offer([pointsReward(50000)], 1, 1), to: tiered }])]);
+  const b = board(dataset([...boardDataset().entities.values(), tieredCard]), TODAY, TODAY, null);
+  const upTo = Object.fromEntries(b.offersAtHigh.map((o) => [o.id, o.upTo]));
+  assert.deepEqual(upTo, { [HOTEL]: false, [PREMIER]: false, "us/cards/test-bank/tiered": true });
+});
+
 test("the data date is passed through", () => {
   assert.equal(board(boardDataset(), TODAY, "2026-12-08", null).dataDate, "2026-12-08");
 });

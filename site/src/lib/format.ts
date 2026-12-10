@@ -44,3 +44,16 @@ export function dateWindow(start: string, end: string): string {
   if (sm !== em) return `${monthDay(start)} – ${monthDay(end)}, ${ey}`;
   return `${MONTHS[sm - 1]} ${sd}–${ed}, ${ey}`;
 }
+
+export function monthDayWindow(start: string, end: string): string {
+  if (start === end) return monthDay(start);
+  const [, sm, sd] = parts(start);
+  const [, em, ed] = parts(end);
+  if (sm === em) return `${MONTHS[sm - 1]} ${sd}–${ed}`;
+  return `${monthDay(start)} – ${monthDay(end)}`;
+}
+
+export function percentChange(pct: number): string {
+  if (pct === 0) return "0%";
+  return `${pct > 0 ? "+" : "−"}${Math.abs(pct)}%`;
+}

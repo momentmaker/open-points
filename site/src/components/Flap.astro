@@ -1,13 +1,14 @@
 ---
 interface Props {
   text: string;
+  label?: string;
 }
 
-const { text } = Astro.props;
+const { text, label = text } = Astro.props;
 const cells = [...text].map((char) => (char === " " ? "\u00a0" : char));
 ---
 
-<span class="flap" role="img" aria-label={text}>
+<span class="flap" role="img" aria-label={label}>
   {cells.map((char, i) => <span class="cell" aria-hidden="true" style={`--i: ${i}`}>{char}</span>)}
 </span>
 

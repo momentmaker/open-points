@@ -1,11 +1,335 @@
 ---
+import { isValidFullDate } from "../../../src/dates.js";
+import Badge from "../components/Badge.astro";
+import Flap from "../components/Flap.astro";
+import Panel from "../components/Panel.astro";
+import Readout from "../components/Readout.astro";
+import Sparkline from "../components/Sparkline.astro";
 import Base from "../layouts/Base.astro";
 import { siteData } from "../lib/data";
+import { date, monthDay, monthDayWindow, percentChange, pointsShort } from "../lib/format";
+import { changesSplit, standingBadge } from "../lib/labels";
+import { datasetJsonLd } from "../lib/seo";
+import { readVerified } from "../lib/status";
+import { board, type Board, type BoardItem } from "../model/board";
 
-const { dataset } = siteData();
-const cards = [...dataset.entities.values()].filter((e) => e.kind === "card").length;
+const MIN_SERIES = 6;
+
+const { dataset, today, commit, dataDate } = siteData();
+const b = board(dataset, today, dataDate, readVerified(process.env.OP_STATUS_DIR));
+
+const count = (...kinds: string[]) => [...dataset.entities.values()].filter((e) => kinds.includes(e.kind)).length;
+const cards = count("card");
+const description = `An open dataset of ${cards} travel credit cards, ${count("program")} points programs, ${count("transfer")} transfer partnerships and ${count("award-chart", "hotel-chart")} award charts, with the dated history of every change.`;
+
+const dataDateKnown = isValidFullDate(dataDate);
+const flapText = dataDateKnown ? monthDay(dataDate).replace(/ (\d)$/, " 0$1").toUpperCase() : "";
+
+const index = b.bonusIndex;
+const indexSeries = index && index.series.length >= MIN_SERIES ? index.series : [];
+const monthName = (month: string) => date(`${month}-01`).replace(" 1,", "");
+const [seriesFirst, seriesLast] = [indexSeries[0], indexSeries[indexSeries.length - 1]];
+const indexSeriesLabel = indexSeries.length > 0
+  ? `Bonus index at each month-end, ${monthName(seriesFirst.month)} to ${monthName(seriesLast.month)}: from ${pointsShort(seriesFirst.average)} to ${pointsShort(seriesLast.average)} points`
+  : "";
+const change = index?.changePct ?? null;
+const changeTone = change === null || change === 0 ? "flat" : change > 0 ? "up" : "down";
+const changeArrow = { up: "▲", down: "▼", flat: "■" }[changeTone];
+
+const readoutGrid = b.verifiedThisWeek ? "grid-4" : "grid-3";
+
+type Offer = Board["offersAtHigh"][number];
+
+function offerBadge(o: Offer): { tone: "signal" | "neutral"; arrow: string; text: string } {
+  const amount = `${o.upTo ? "up to " : ""}${pointsShort(o.points)}`;
+  if (o.standing?.kind === "below-usual") return { tone: "neutral", arrow: "▼", text: `${amount} below usual` };
+  if (o.standing?.kind === "above-usual") return { tone: "signal", arrow: "▲", text: `${amount} above usual` };
+  return { tone: "signal", arrow: "▲", text: `${amount} high` };
+}
+
+const offerSeriesLabel = (o: Offer) => `${o.name}, welcome offers recorded: ${o.series.map(pointsShort).join(", ")} points`;
+const when = (item: BoardItem) => (item.exact ? monthDay(item.date) : monthDayWindow(item.start, item.end));
+const inDays = (days: number) => (days === 0 ? "today" : days === 1 ? "in 1 day" : `in ${days} days`);
+const daysShort = (days: number) => (days === 0 ? "today" : `${days}d`);
 ---
 
-<Base title="open-points" description={`An open dataset of ${cards} travel credit cards, with the dated history of every change.`} path="/">
-  <p>{cards} cards</p>
+<Base
+  title="open-points: travel credit cards, points and award charts, with every change dated"
+  description={description}
+  path="/"
+  jsonLd={[datasetJsonLd(dataDateKnown ? dataDate : today, cards)]}
+>
+  <h1>Every travel card, points program and transfer, with the history of every change.</h1>
+
+  <div class="board">
+    <section class:list={["readouts", readoutGrid]} aria-labelledby="readouts-title">
+      <h2 id="readouts-title" class="visually-hidden">The board today</h2>
+
+      {index ? (
+        <Readout label="Bonus index" value={pointsShort(index.average)} sub={`average public welcome offer, ${index.cards} cards`}>
+          {change !== null && index.changeBasis && (
+            <p class:list={["change", changeTone]}>
+              <span aria-hidden="true">{changeArrow}</span>
+              {percentChange(change)} vs. a year ago, same {index.changeBasis.cards} cards
+            </p>
+          )}
+          {indexSeries.length > 0 && (
+            <div class="index-spark">
+              <Sparkline values={indexSeries.map((p) => p.average)} width={200} height={28} label={indexSeriesLabel} />
+            </div>
+          )}
+        </Readout>
+      ) : (
+        <Readout label="Bonus index" value="Not recorded" sub="no open card has a public offer with points" />
+      )}
+
+      <Readout label="Changes this month" value={String(b.changesThisMonth.total)} sub={changesSplit(b.changesThisMonth) ?? "No changes yet this month"} />
+
+      {b.verifiedThisWeek && (
+        <Readout
+          label="Verified this week"
+          value={`${b.verifiedThisWeek.verified}/${b.verifiedThisWeek.watched}`}
+          sub="cards whose issuer page the watcher checked in the last 7 days"
+        />
+      )}
+
+      <Panel label="Last update">
+        {dataDateKnown ? (
+          <time class="flap-time" datetime={dataDate}><Flap text={flapText} label={date(dataDate)} /></time>
+        ) : (
+          <p class="value num">Not recorded</p>
+        )}
+        <p class="sub">
+          <a class="num" href={`https://github.com/momentmaker/open-points/commit/${commit}`}>commit {commit}</a>
+        </p>
+      </Panel>
+    </section>
+
+    <div class="lists grid-3">
+      <section aria-labelledby="high-title">
+        <Panel>
+          <div class="list-head">
+            <h2 id="high-title" class="label">Offers at their high</h2>
+            <span class="label">vs. history</span>
+          </div>
+          {b.offersAtHigh.length > 0 ? (
+            <ul class="rows">
+              {b.offersAtHigh.map((o) => {
+                const badge = offerBadge(o);
+                return (
+                  <li class="row offer">
+                    <a class="name" href={o.path}>{o.name}</a>
+                    <div class="offer-meta">
+                      <span class="basis">{standingBadge(o.standing)?.text}</span>
+                      <span class="glance">
+                        <Sparkline values={o.series} width={56} height={18} label={offerSeriesLabel(o)} />
+                        <Badge tone={badge.tone}><span aria-hidden="true">{badge.arrow}</span> {badge.text}</Badge>
+                      </span>
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
+          ) : (
+            <p class="empty">No offer is at its recorded high right now</p>
+          )}
+        </Panel>
+      </section>
+
+      <section aria-labelledby="coming-title">
+        <Panel>
+          <div class="list-head">
+            <h2 id="coming-title" class="label">Coming up</h2>
+            <span class="label">dated changes ahead</span>
+          </div>
+          {b.comingUp.length > 0 ? (
+            <ul class="rows">
+              {b.comingUp.map((item) => (
+                <li class="row dated">
+                  {item.exact ? <time class="when num" datetime={item.date}>{when(item)}</time> : <span class="when num">{when(item)}</span>}
+                  <a class="text" href={item.path}>{item.text}</a>
+                  <span class="days num">
+                    <span aria-hidden="true">{daysShort(item.days)}</span>
+                    <span class="visually-hidden">{inDays(item.days)}</span>
+                  </span>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p class="empty">Nothing scheduled</p>
+          )}
+        </Panel>
+      </section>
+
+      <section aria-labelledby="changed-title">
+        <Panel>
+          <div class="list-head">
+            <h2 id="changed-title" class="label">What changed</h2>
+            <span class="label">latest</span>
+          </div>
+          {b.whatChanged.length > 0 ? (
+            <ul class="rows">
+              {b.whatChanged.map((item) => (
+                <li class="row dated">
+                  {item.exact ? <time class="when num" datetime={item.date}>{when(item)}</time> : <span class="when num">{when(item)}</span>}
+                  <a class="text" href={item.path}>{item.text}</a>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p class="empty">No changes recorded yet</p>
+          )}
+        </Panel>
+      </section>
+    </div>
+  </div>
+
+  <section class="about" aria-labelledby="about-title">
+    <h2 id="about-title">What is open-points?</h2>
+    <p>
+      An open dataset of {cards} travel credit cards and the points programs, transfer partners, airline alliances and award charts around them.
+      Every record cites its sources, every change is a dated event, and anything we don't know is marked unknown rather than guessed.
+      The data is free to use under the ODbL. <a href="/about/">How it's sourced and checked</a> · <a href="/cards/">Browse the cards</a>
+    </p>
+  </section>
 </Base>
+
+<style>
+  h1 {
+    max-width: 34ch;
+    margin-bottom: var(--s5);
+    font-size: clamp(1.25rem, 1.1rem + 0.7vw, 1.625rem);
+  }
+  .board {
+    display: grid;
+    gap: var(--s3);
+  }
+  .board :global(.panel) {
+    height: 100%;
+    animation: reveal 480ms var(--ease) both;
+  }
+  .readouts > :global(:nth-child(3)) { animation-delay: 40ms; }
+  .readouts > :global(:nth-child(4)) { animation-delay: 80ms; }
+  .readouts > :global(:nth-child(5)) { animation-delay: 120ms; }
+  .lists > :nth-child(1) :global(.panel) { animation-delay: 140ms; }
+  .lists > :nth-child(2) :global(.panel) { animation-delay: 180ms; }
+  .lists > :nth-child(3) :global(.panel) { animation-delay: 220ms; }
+  @keyframes reveal {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: none; }
+  }
+
+  .change {
+    display: flex;
+    gap: var(--s1);
+    margin: var(--s2) 0 0;
+    font-family: var(--f-num);
+    font-size: 0.75rem;
+    line-height: 1.4;
+  }
+  .change.up { color: var(--good); }
+  .change.down { color: var(--bad); }
+  .change.flat { color: var(--ink-2); }
+  .index-spark { margin-top: var(--s2); }
+  .index-spark :global(.sparkline) { width: 100%; }
+
+  .flap-time { display: block; }
+  .value {
+    margin: 0;
+    font-size: 1.5rem;
+    line-height: 1.15;
+  }
+  .sub {
+    margin: var(--s2) 0 0;
+    color: var(--ink-2);
+    font-size: 0.8125rem;
+  }
+
+  .list-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: var(--s2);
+    margin-bottom: var(--s1);
+  }
+  .list-head h2 { margin: 0; }
+  .list-head span { text-align: end; }
+
+  .rows {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .row {
+    padding-block: var(--s2);
+    border-bottom: 1px solid var(--line);
+    font-size: 0.875rem;
+    line-height: 1.4;
+  }
+  .row:last-child { border-bottom: none; padding-bottom: 0; }
+  .row a { text-decoration-color: transparent; }
+  .row a:hover { text-decoration-color: currentColor; }
+
+  .name { font-weight: 500; }
+  .offer-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s1) var(--s3);
+    margin-top: 2px;
+  }
+  .basis {
+    color: var(--ink-2);
+    font-family: var(--f-num);
+    font-size: 0.6875rem;
+  }
+  .glance {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s2);
+    margin-inline-start: auto;
+  }
+
+  .dated {
+    display: grid;
+    grid-template-columns: 4.75rem minmax(0, 1fr) auto;
+    gap: var(--s3);
+    align-items: baseline;
+  }
+  .when, .days {
+    font-size: 0.75rem;
+    color: var(--ink-2);
+  }
+  .days { color: var(--signal-ink); text-align: end; }
+
+  .empty {
+    margin: var(--s2) 0 0;
+    padding: var(--s3);
+    border: 1px dashed var(--line-strong);
+    border-radius: var(--r-chip);
+    color: var(--ink-2);
+    font-family: var(--f-num);
+    font-size: 0.75rem;
+    text-align: center;
+  }
+
+  .about {
+    margin-top: var(--s7);
+    padding-top: var(--s5);
+    border-top: 1px solid var(--line);
+  }
+
+  @media (min-width: 720px) and (max-width: 1023.98px) {
+    .lists { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .lists > :first-child { grid-column: 1 / -1; }
+    .readouts.grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (min-width: 1024px) {
+    .lists { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) minmax(0, 1fr); }
+  }
+  @media (min-width: 480px) and (max-width: 719.98px) {
+    .readouts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .readouts.grid-3 > :global(:first-of-type) { grid-column: 1 / -1; }
+  }
+</style>

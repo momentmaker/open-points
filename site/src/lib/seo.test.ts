@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { baseEntities, card, cardState, dataset, fixtureDataset, knownCardView, offer, pointsReward, PREMIER } from "../model/fixtures.js";
-import { breadcrumbJsonLd, cardDescription, cardJsonLd, cardTitle } from "./seo.js";
+import { breadcrumbJsonLd, cardDescription, cardJsonLd, cardTitle, datasetJsonLd } from "./seo.js";
 
 const URL = "https://op.iexj.com/cards/test-bank/premier/";
 const cardView = knownCardView;
@@ -110,4 +110,14 @@ test("breadcrumbs are numbered from 1", () => {
     { "@type": "ListItem", position: 1, name: "Cards", item: "https://op.iexj.com/cards/" },
     { "@type": "ListItem", position: 2, name: "Test Bank Premier", item: URL },
   ]);
+});
+
+test("the Dataset JSON-LD declares license, creator and where to get it", () => {
+  const ld = datasetJsonLd("2026-12-09", 97) as Record<string, any>;
+  assert.equal(ld["@type"], "Dataset");
+  assert.equal(ld.license, "https://opendatacommons.org/licenses/odbl/1-0/");
+  assert.equal(ld.creator.name, "iexj");
+  assert.ok(ld.distribution.some((d: any) => d.contentUrl.startsWith("https://github.com/momentmaker/open-points")));
+  assert.equal(ld.dateModified, "2026-12-09");
+  assert.match(ld.description, /97 travel credit cards/);
 });

@@ -1,0 +1,114 @@
+---
+import Base from "../layouts/Base.astro";
+import { siteData } from "../lib/data";
+
+const REPO = "https://github.com/momentmaker/open-points";
+
+const { dataset } = siteData();
+const count = (...kinds: string[]) => [...dataset.entities.values()].filter((e) => kinds.includes(e.kind)).length;
+const cards = count("card");
+const programs = count("program");
+---
+
+<Base
+  title="About"
+  description="What open-points is, how every value is sourced and dated, how changes are checked, and how to use the data under the ODbL."
+  path="/about/"
+>
+  <article class="prose">
+    <h1>About open-points</h1>
+    <p class="lede">
+      open-points is an open dataset of travel credit cards, points programs, transfer partners, airline alliances and award charts,
+      with the dated history of every change. This site is a way to read it.
+    </p>
+
+    <section aria-labelledby="what">
+      <h2 id="what">What it is</h2>
+      <p>
+        Each card, program, transfer partnership, alliance and award chart is one file. The file holds what was true when it was first
+        recorded and every change since, each as a dated event. So you can see a card's terms today and how they got there: when the
+        welcome offer went up, when the annual fee changed, when a partner left.
+      </p>
+      <p>Today it covers {cards} US travel credit cards and {programs} points programs.</p>
+    </section>
+
+    <section aria-labelledby="sourced">
+      <h2 id="sourced">How it's sourced</h2>
+      <p>
+        Each entity's first record and every event after it list their sources, each with the date it was read and, where there is one,
+        a link to an archived copy.
+      </p>
+      <ul>
+        <li>
+          <strong>Primary sources</strong> are the issuer's or program's own words: official pages, terms, press releases and program
+          announcements. Where we can, we keep a short quote of the words that state the value, so you can check it yourself.
+        </li>
+        <li>
+          <strong>Secondary sources</strong>, such as travel blogs and forums, fill in history that issuers don't keep public. They're
+          marked as secondary, and they never carry a quote.
+        </li>
+      </ul>
+      <p>
+        Changes are dated events. When the exact day isn't known, the event records the window it falls in, and this site shows that
+        window instead of picking a day.
+      </p>
+      <p>
+        <strong>Unknown beats a guess.</strong> A wrong answer is worse than no answer, so when a value isn't known the data says so,
+        and this site shows “Not recorded” rather than filling the gap.
+      </p>
+    </section>
+
+    <section aria-labelledby="checked">
+      <h2 id="checked">How it's checked</h2>
+      <ul>
+        <li>
+          <strong>Validation on every change.</strong> Each file must match the schema, every event in its history must lead to a valid
+          state, and every reference to another card, program or airline must point at one that exists.
+        </li>
+        <li>
+          <strong>A watcher.</strong> Once a week it reads the issuer page of each card it watches, and when the terms there change, it
+          proposes the change as a new dated event. Every day it also reads travel blog feeds for posts that report a change, and turns
+          them into leads to check.
+        </li>
+        <li><strong>Review.</strong> Every change, the watcher's included, is reviewed before it goes into the data.</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="use">
+      <h2 id="use">Use the data</h2>
+      <p>
+        The data is free to use under the <a href="https://opendatacommons.org/licenses/odbl/1-0/">Open Database License (ODbL 1.0)</a>.
+        Credit it as <q>Data: open-points (ODbL)</q> with a link to <a href={REPO}>github.com/momentmaker/open-points</a>. If you share
+        an adapted copy of the database, share it under the ODbL too.
+      </p>
+      <p>
+        The code is MIT licensed. The data lives in the repository as one JSON file per entity, and every card page here links to its
+        file.
+      </p>
+      <p><a href={REPO}>open-points on GitHub</a></p>
+    </section>
+
+    <section aria-labelledby="who">
+      <h2 id="who">Who makes it</h2>
+      <p>
+        open-points is made by <a href="https://iexj.com">iexj</a>. Corrections and questions are welcome as <a href={`${REPO}/issues`}>GitHub issues</a>.
+      </p>
+    </section>
+  </article>
+</Base>
+
+<style>
+  .prose { max-width: var(--measure); }
+  .lede {
+    color: var(--ink-2);
+    font-size: 1.0625rem;
+  }
+  section { margin-top: var(--s6); }
+  ul {
+    margin: 0 0 var(--s3);
+    padding-left: var(--s5);
+  }
+  li { margin-bottom: var(--s2); }
+  li::marker { color: var(--signal); }
+  q { quotes: "“" "”"; }
+</style>
