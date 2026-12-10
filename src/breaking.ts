@@ -105,8 +105,16 @@ export function parseKindByFolder(text: string): Record<string, string> {
   return folders;
 }
 
+const KIND_TYPE = /export type Kind\b[^=;]*=[^;]*;/g;
+
 export function pathRuleOf(kindsText: string): string {
-  return kindsText.replace(new RegExp(`${KIND_BY_FOLDER_LITERAL.source}\\s*;?`), "").replace(/\s+/g, " ").trim();
+  const kindTypes = kindsText.match(KIND_TYPE) ?? [];
+  if (kindTypes.length !== 1) throw new Error(`src/kinds.ts: expected exactly one Kind type declaration, found ${kindTypes.length}`);
+  return kindsText
+    .replace(KIND_TYPE, "")
+    .replace(new RegExp(`${KIND_BY_FOLDER_LITERAL.source}\\s*;?`), "")
+    .replace(/\s+/g, " ")
+    .trim();
 }
 
 export function treeFrom(source: TreeSource): Tree {

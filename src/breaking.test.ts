@@ -295,6 +295,40 @@ test("a definition widened that a oneOf reaches through a $ref is breaking", () 
   assertChange(compareTrees(before, after, "1.0.0"), `${STATE}#/$defs/money/properties/amount/type`, "major", /oneOf/);
 });
 
+function kindsTree(kinds: string[], folders: Record<string, string>, segment = 1): Tree {
+  const text = [
+    `export type Kind = ${kinds.map((k) => `"${k}"`).join(" | ")};`,
+    `export const KIND_BY_FOLDER: Readonly<Record<string, Kind>> = {`,
+    ...Object.entries(folders).map(([folder, kind]) => `  "${folder}": "${kind}",`),
+    `};`,
+    `export function kindOfId(id: string) { return KIND_BY_FOLDER[id.split("/")[${segment}]]; }`,
+  ].join("\n");
+  const parsed = treeFrom({ schemas: {}, kinds: text, redirects: null, dataFiles: baseTree().dataFiles });
+  return { ...baseTree(), folders: parsed.folders, pathRule: parsed.pathRule };
+}
+
+test("a new entity folder with its new Kind member is a minor change", () => {
+  const before = kindsTree(["card", "program"], { cards: "card", programs: "program" });
+  const after = kindsTree(["card", "program", "hotel"], { cards: "card", programs: "program", hotels: "hotel" });
+  const report = compareTrees(before, after, "1.0.0");
+  assertChange(report, "src/kinds.ts#/KIND_BY_FOLDER/hotels", "minor", /new entity folder/);
+  assert.equal(report.minimum, "minor");
+});
+
+test("an entity folder removed with its Kind member is breaking", () => {
+  const before = kindsTree(["card", "program"], { cards: "card", programs: "program" });
+  const after = kindsTree(["card"], { cards: "card" });
+  const report = compareTrees(before, after, "1.0.0");
+  assertChange(report, "src/kinds.ts#/KIND_BY_FOLDER/programs", "major", /folder removed/);
+  assert.equal(report.minimum, "major");
+});
+
+test("the segment rule in kindOfId changed is breaking", () => {
+  const before = kindsTree(["card", "program"], { cards: "card", programs: "program" });
+  const after = kindsTree(["card", "program"], { cards: "card", programs: "program" }, 2);
+  assertChange(compareTrees(before, after, "1.0.0"), "src/kinds.ts", "major", /id or path rules/);
+});
+
 test("the id or path rules in src/kinds.ts changed is breaking", () => {
   const report = compare(changed((t) => (t.pathRule = "export function kindOfId(id) { return id.split(\"/\")[2]; }")));
   assertChange(report, "src/kinds.ts", "major", /id or path rules/);
@@ -502,7 +536,7 @@ test("parseKindByFolder throws on a duplicate folder", () => {
 test("treeFrom builds ids from data files and parses the rest", () => {
   const tree = treeFrom({
     schemas: { [COMMON]: JSON.stringify(commonSchema()) },
-    kinds: `export const KIND_BY_FOLDER = { cards: "card" };`,
+    kinds: `export type Kind = "card";\nexport const KIND_BY_FOLDER = { cards: "card" };`,
     redirects: `{ "us/cards/bank/old": "${CARD}" }`,
     dataFiles: new Map([[`data/${CARD}.json`, "h1"]]),
   });
@@ -514,14 +548,23 @@ test("treeFrom builds ids from data files and parses the rest", () => {
 });
 
 test("treeFrom reads a missing redirects file as empty", () => {
-  const tree = treeFrom({ schemas: {}, kinds: `export const KIND_BY_FOLDER = {};`, redirects: null, dataFiles: new Map() });
+  const tree = treeFrom({ schemas: {}, kinds: `export type Kind = never;\nexport const KIND_BY_FOLDER = {};`, redirects: null, dataFiles: new Map() });
   assert.deepEqual(tree.redirects, {});
 });
 
-test("treeFrom reads the path rule as kinds.ts without the folder map, whitespace collapsed", () => {
-  const kinds = `export const KIND_BY_FOLDER = {\n  cards: "card",\n};\n\nexport function kindOfId(id: string) {\n  return id;\n}\n`;
+test("treeFrom reads the path rule as kinds.ts without the Kind type and the folder map, whitespace collapsed", () => {
+  const kinds = `export type Kind =\n  | "card"\n  | "program";\n\nexport const KIND_BY_FOLDER = {\n  cards: "card",\n};\n\nexport function kindOfId(id: string) {\n  return id;\n}\n`;
   const tree = treeFrom({ schemas: {}, kinds, redirects: null, dataFiles: new Map() });
   assert.equal(tree.pathRule, "export function kindOfId(id: string) { return id; }");
+});
+
+test("treeFrom throws when kinds.ts has no Kind type", () => {
+  assert.throws(() => treeFrom({ schemas: {}, kinds: `export const KIND_BY_FOLDER = {};`, redirects: null, dataFiles: new Map() }), /Kind type/);
+});
+
+test("treeFrom throws when kinds.ts has two Kind types", () => {
+  const kinds = `export type Kind = "a";\nexport type Kind = "b";\nexport const KIND_BY_FOLDER = {};`;
+  assert.throws(() => treeFrom({ schemas: {}, kinds, redirects: null, dataFiles: new Map() }), /Kind type/);
 });
 
 test("treeFrom reads a missing src/kinds.ts as no folders and an empty path rule", () => {
@@ -531,7 +574,7 @@ test("treeFrom reads a missing src/kinds.ts as no folders and an empty path rule
 
 test("treeFrom names a schema file it cannot parse", () => {
   assert.throws(
-    () => treeFrom({ schemas: { [STATE]: "{" }, kinds: `export const KIND_BY_FOLDER = {};`, redirects: null, dataFiles: new Map() }),
+    () => treeFrom({ schemas: { [STATE]: "{" }, kinds: `export type Kind = never;\nexport const KIND_BY_FOLDER = {};`, redirects: null, dataFiles: new Map() }),
     /thing\.state\.schema\.json/,
   );
 });
