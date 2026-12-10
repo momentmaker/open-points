@@ -4,6 +4,7 @@ import type { TimelineEvent } from "../../../src/replay.js";
 import { xmlProblems } from "../lib/xml.js";
 import { CHANGES_SHOWN, changesIndex } from "./changes.js";
 import { atomXml, entityFeed, entityFeedLinks, jsonFeed, SITE_FEED_LINKS, siteFeed, type Feed } from "./feed.js";
+import { HOTEL_PROGRAM, programDataset, transfer } from "./program-fixtures.js";
 import {
   ALLIANCE, baseEntities, boardDataset, card, cardState, carrier, dataset, entity, event, fee, PREMIER, TRANSFER, withEvents,
 } from "./fixtures.js";
@@ -135,7 +136,7 @@ test("an airline's feed includes its alliance moves", () => {
 });
 
 test("an entity with no listable change gets a valid empty feed", () => {
-  const feed = entityFeed(feedDataset(), ISSUER, TODAY, DATA_DATE)!;
+  const feed = entityFeed(feedDataset(), ALLIANCE, TODAY, DATA_DATE)!;
   assert.deepEqual(feed.items, []);
   assert.equal(feed.updated, DATA_DATE);
   const xml = atomXml(feed);
@@ -158,4 +159,26 @@ test("feed links name what the reader follows", () => {
   });
   assert.equal(entityFeedLinks("/charts/hotels/x/", "hotel-chart", "X").label, "Follow this chart");
   assert.deepEqual(SITE_FEED_LINKS, { label: "Follow all changes", title: "open-points changes", atom: "/feed.xml", json: "/feed.json" });
+});
+
+test("a transfer change is in both programs' feeds and once in the site feed", () => {
+  const ratio = event("2026-10-ratio", "2026-10-01", [{ op: "set", path: "/ratio", from: { from: 1, to: 1 }, to: { from: 2, to: 1 } }], { audience: "all" });
+  const ds = programDataset([transfer(BANK, HOTEL_PROGRAM, {}, [ratio])]);
+  const title = "Test Points → Test Hotel: ratio 1:1 → 2:1";
+  assert.equal(siteFeed(ds, TODAY, DATA_DATE).items.filter((i) => i.title === title).length, 1);
+  assert.deepEqual(entityFeed(ds, BANK, TODAY, DATA_DATE)!.items.filter((i) => i.title === title).map((i) => i.url), ["https://op.iexj.com/programs/test-points/"]);
+  assert.deepEqual(entityFeed(ds, HOTEL_PROGRAM, TODAY, DATA_DATE)!.items.filter((i) => i.title === title).map((i) => i.url), ["https://op.iexj.com/programs/test-hotel/"]);
+});
+
+test("an issuer's feed carries its own changes and its cards', newest first", () => {
+  const renamed = event("2026-11-name", "2026-11-30", [{ op: "set", path: "/name", from: { en: "Test Bank" }, to: { en: "Test Bancorp" } }], { audience: "all" });
+  const other = card("us/cards/other-bank/plain", cardState({ issuer: "us/issuers/other-bank", name: { en: "Plain" }, family: "plain" }), [feeEvent("2026-11-annual-fee", "2026-11-12", 55000, 60000)]);
+  const otherIssuer = entity("us/issuers/other-bank", { links: { official: "https://example.com/o" }, name: { en: "Other Bank" }, parent: "none" });
+  const ds = dataset([...[...feedDataset().entities.values()].map((e) => (e.id === ISSUER ? withEvents(e, [renamed]) : e)), other, otherIssuer]);
+  const site = siteFeed(ds, TODAY, DATA_DATE).items;
+  const feed = entityFeed(ds, ISSUER, TODAY, DATA_DATE)!;
+  assert.ok(feed.items.some((i) => i.id === `tag:op.iexj.com,2026:${ISSUER}#2026-11-name`));
+  assert.ok(!feed.items.some((i) => i.id.includes("other-bank")));
+  assert.deepEqual(feed.items.map((i) => i.id), site.filter((i) => i.id.includes("us/cards/test-bank/") || i.id.includes(`${ISSUER}#`)).map((i) => i.id));
+  assert.equal(entityFeed(manyChanges(CHANGES_SHOWN + 10), ISSUER, TODAY, DATA_DATE)!.items.length, CHANGES_SHOWN);
 });

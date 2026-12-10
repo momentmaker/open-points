@@ -1,4 +1,4 @@
-import type { Dataset } from "../../../src/dataset.js";
+import { stateOf, type Dataset } from "../../../src/dataset.js";
 import { isValidFullDate } from "../../../src/dates.js";
 import type { Kind } from "../../../src/kinds.js";
 import { whenText } from "../lib/labels.js";
@@ -99,15 +99,32 @@ export function siteFeed(dataset: Dataset, today: string, dataDate: string): Fee
   };
 }
 
-function belongsTo(dataset: Dataset, id: string, kind: Kind, today: string): (item: ListItem) => boolean {
-  const related = RELATED[kind]?.(dataset, id, today);
-  if (!related) return (item) => item.entityId === id;
+function issuerCards(dataset: Dataset, id: string, today: string): Set<string> {
+  const cards = [...dataset.entities.values()].filter((e) => {
+    if (e.kind !== "card") return false;
+    const state = (stateOf(e, { asOf: today }) ?? stateOf(e)) as { issuer?: string } | null;
+    return state?.issuer === id;
+  });
+  return new Set(cards.map((e) => e.id));
+}
+
+function relatedItem(dataset: Dataset, related: RelatedEvents): (item: ListItem) => boolean {
   const events = new Map<string, DatedEvent>(datedEvents(dataset).filter((e) => related.ids.has(e.entityId)).map((e) => [`${e.entityId}#${e.key}`, e]));
   const shows = (entityId: string, key: string) => {
     const event = events.get(`${entityId}#${key}`);
     return event !== undefined && related.text(event) !== null;
   };
-  return (item) => item.entityId === id || (related.ids.has(item.entityId) && item.keys.some((key) => shows(item.entityId, key)));
+  return (item) => related.ids.has(item.entityId) && item.keys.some((key) => shows(item.entityId, key));
+}
+
+function belongsTo(dataset: Dataset, id: string, kind: Kind, today: string): (item: ListItem) => boolean {
+  if (kind === "issuer") {
+    const cards = issuerCards(dataset, id, today);
+    return (item) => item.entityId === id || cards.has(item.entityId);
+  }
+  const related = RELATED[kind]?.(dataset, id, today);
+  const isRelated = related ? relatedItem(dataset, related) : () => false;
+  return (item) => item.entityId === id || isRelated(item);
 }
 
 export function entityFeed(dataset: Dataset, id: string, today: string, dataDate: string): Feed | null {

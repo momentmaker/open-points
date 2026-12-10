@@ -6,6 +6,7 @@ import { specificChangeText } from "./change-text.js";
 import { firstRecording, happened, upcoming, type DatedEvent, type EventKind } from "./events.js";
 import { displayName, entityName } from "./names.js";
 import { entityPath } from "./paths.js";
+import { pairWords, transferChangeText } from "./transfers.js";
 
 export interface ListItem {
   date: string;
@@ -91,9 +92,9 @@ function eventWords(dataset: Dataset, e: DatedEvent, today: string): Words {
       const { joins, leaves } = memberMoves(change);
       const carrier = (slug: string) => entityName(dataset, `global/carriers/${slug}`, today, e.entityId);
       words.whole.push(...joins.map((m) => `${carrier(m)} joins ${name()}`), ...leaves.map((m) => `${carrier(m)} leaves ${name()}`));
-    } else if (e.entityKind === "transfer" && change.path === "/status" && change.op === "set") {
-      if (change.from === "active" && change.to === "ended") words.whole.push(`${name()} transfers end`);
-      if (change.from === "ended" && change.to === "active") words.whole.push(`${name()} transfers start`);
+    } else if (e.entityKind === "transfer") {
+      const text = transferChangeText(dataset, change, pairWords(name()), today);
+      if (text) words.whole.push(text);
     } else {
       const text = specificChangeText(change);
       if (text) words.partial.push(text);

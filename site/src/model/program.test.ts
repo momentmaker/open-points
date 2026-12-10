@@ -203,7 +203,7 @@ test("a program's timeline includes its transfers' events, told from its side", 
     ["2026-12-03", "partner", "Transfers to Test Hotel: ratio and transfer time first recorded"],
     ["2026-11-01", "partner", "Transfers to Test Air now need one of: Test Bank Premier"],
     ["2026-10-01", "partner", "Transfer ratio to Test Hotel: 1:1 → 2:1"],
-    ["2026-09-01", "partner", "Transfers to Test Hotel are open to any card; Transfers to Test Hotel: minimum changed"],
+    ["2026-09-01", "partner", "Transfers to Test Hotel no longer need a specific card; Transfers to Test Hotel: minimum changed"],
     ["2026-06-01", "partner", "Transfers to Solo Air ended"],
   ]);
   assert.equal(bank.lastChanged, "2026-12-03");
@@ -250,4 +250,10 @@ test("every real program has a view, and every real gated transfer lists its car
     if (v.type === "airline") assert.ok(v.bookable && v.operator, v.id);
     else assert.equal(v.bookable, null, v.id);
   }
+});
+
+test("a program's timeline words a transfer fee change as /changes/ does, from its side", () => {
+  const fee = event("2026-08-fee", "2026-08-03", [{ op: "set", path: "/fee", from: "none", to: { per_points: 1000, amount: { amount: 60, currency: "USD" }, cap: { amount: 9900, currency: "USD" } } }], { audience: "all" });
+  const ds = programDataset([transfer(BANK, HOTEL_PROGRAM, {}, [fee])]);
+  assert.equal(programBasics(ds, HOTEL_PROGRAM, TODAY)!.timeline[0].text, "Transfer fee from Test Points: None → $0.60 per 1,000 points, up to $99");
 });

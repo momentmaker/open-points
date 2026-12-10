@@ -5,9 +5,10 @@ import { loadDataset } from "../../../src/dataset.js";
 import type { TimelineEvent } from "../../../src/replay.js";
 import { REPO_ROOT } from "../lib/data.js";
 import { board } from "./board.js";
+import { BANK, HOTEL_PROGRAM, programDataset, transfer } from "./program-fixtures.js";
 import { changeMonths, changesIndex, comingUpView, filterKey } from "./changes.js";
 import {
-  ALLIANCE, baseEntities, boardDataset, card, cardState, dataset, earnRate, entity, event, fee, offer, PREMIER, pointsReward, withEvents,
+  ALLIANCE, BASIC, baseEntities, boardDataset, card, cardState, dataset, earnRate, entity, event, fee, offer, PREMIER, pointsReward, withEvents,
 } from "./fixtures.js";
 
 const TODAY = "2026-12-09";
@@ -242,3 +243,38 @@ test("coming up keeps a window as a window, lists chart updates and names schedu
 });
 
 const daysTo = (iso: string) => Math.round((Date.parse(iso) - Date.parse(TODAY)) / 86_400_000);
+
+const ALL = { audience: "all" as const };
+const FEE_SET = { per_points: 1000, amount: { amount: 60, currency: "USD" }, cap: { amount: 9900, currency: "USD" } };
+
+function transferChanges() {
+  const gate = event("2026-11-gate", "2026-11-01", [{ op: "set", path: "/requires_any_card", from: [BASIC], to: [PREMIER] }], ALL);
+  const first = event("2026-12-first", "2026-12-03", [
+    { op: "set", path: "/annual_cap", from: null, to: 100000 },
+    { op: "set", path: "/increment", from: null, to: 1000 },
+  ], ALL);
+  const ratio = event("2026-10-ratio", "2026-10-01", [{ op: "set", path: "/ratio", from: { from: 1, to: 1 }, to: { from: 2, to: 1 } }], ALL);
+  const open = event("2026-09-open", "2026-09-01", [{ op: "set", path: "/requires_any_card", from: [BASIC], to: null }], ALL);
+  const fee = event("2026-08-fee", "2026-08-03", [{ op: "set", path: "/fee", from: "none", to: FEE_SET }], ALL);
+  const perCard = event("2026-07-per-card", "2026-07-01", [{ op: "set", path: "/ratio_by_card", from: { [BASIC]: { from: 4, to: 3 } }, to: { [BASIC]: { from: 1, to: 1 } } }], ALL);
+  const minimum = event("2026-07-minimum", "2026-07-15", [{ op: "set", path: "/minimum", from: 1000, to: 500 }], ALL);
+  return programDataset([
+    transfer(BANK, "global/programs/test-air", { requires_any_card: [PREMIER] }, [gate]),
+    transfer(BANK, HOTEL_PROGRAM, {}, [first, ratio, open, fee, perCard, minimum]),
+  ]);
+}
+
+test("transfer changes are put in words on /changes/; first recordings stay off and unworded fields go to what else", () => {
+  const ds = transferChanges();
+  assert.deepEqual(changesIndex(ds, TODAY).days.flatMap((d) => d.items.map((i) => [i.date, i.text])), [
+    ["2026-11-01", "Test Points → Test Air transfers now need one of: Test Bank Premier"],
+    ["2026-10-01", "Test Points → Test Hotel: ratio 1:1 → 2:1"],
+    ["2026-09-01", "Test Points → Test Hotel transfers no longer need a specific card"],
+    ["2026-08-03", "Test Points → Test Hotel: fee None → $0.60 per 1,000 points, up to $99"],
+    ["2026-07-01", "Test Points → Test Hotel: per-card ratios changed"],
+    ["2026-06-01", "Test Points → Solo Air transfers end"],
+  ]);
+  const july = changeMonths(ds, TODAY).find((m) => m.month === "2026-07")!;
+  assert.deepEqual(july.also.map((i) => i.text), ["Test Points → Test Hotel"]);
+  for (const m of changeMonths(ds, TODAY)) assert.equal(countedOnPage(m), m.counts.total, m.month);
+});

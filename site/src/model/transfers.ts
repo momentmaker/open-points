@@ -149,25 +149,52 @@ export function sharedGate(lines: TransferLine[]): Named[] | null {
 
 const lower = (text: string) => text.charAt(0).toLowerCase() + text.slice(1);
 
+export interface TransferWords {
+  subject: string;
+  ratio: string;
+  perCard: string;
+  fee: string;
+  ended: string;
+  reopened: string;
+}
+
+function sideWords(direction: "to" | "from", other: string): TransferWords {
+  const subject = `Transfers ${direction} ${other}`;
+  return {
+    subject,
+    ratio: `Transfer ratio ${direction} ${other}:`,
+    perCard: `Per-card ratios for transfers ${direction} ${other}`,
+    fee: `Transfer fee ${direction} ${other}:`,
+    ended: `${subject} ended`,
+    reopened: `${subject} reopened`,
+  };
+}
+
+export function pairWords(pair: string): TransferWords {
+  return { subject: `${pair} transfers`, ratio: `${pair}: ratio`, perCard: `${pair}: per-card ratios`, fee: `${pair}: fee`, ended: `${pair} transfers end`, reopened: `${pair} transfers start` };
+}
+
+export function transferChangeText(dataset: Dataset, change: Change, words: TransferWords, today: string): string | null {
+  const after = "to" in change ? change.to : null;
+  const before = "from" in change ? change.from : null;
+  if (change.path === "/requires_any_card") {
+    const cards = (value: unknown) => (Array.isArray(value) ? (value as string[]) : []);
+    if (cards(after).length > 0) return `${words.subject} now need one of: ${cards(after).map((c) => named(dataset, c, today)).sort(byName).map((c) => c.name).join(", ")}`;
+    return cards(before).length > 0 ? `${words.subject} no longer need a specific card` : null;
+  }
+  if (change.path === "/ratio") return `${words.ratio} ${ratioText(before as Ratio | null) ?? "not recorded"} → ${ratioText(after as Ratio | null) ?? "not recorded"}`;
+  if (change.path === "/fee") return `${words.fee} ${feeText(before as TransferState["fee"]) ?? "not recorded"} → ${feeText(after as TransferState["fee"]) ?? "not recorded"}`;
+  if (change.path === "/status" && after === "ended") return words.ended;
+  if (change.path === "/status" && after === "active") return words.reopened;
+  if (change.path === "/ratio_by_card") return `${words.perCard} changed`;
+  return null;
+}
+
 export function transferEventText(dataset: Dataset, event: DatedEvent, programId: string, today: string): string {
   const state = stateOf(entityOf(dataset, event.entityId, programId)) as unknown as TransferState;
   const outgoing = state.from === programId;
   const direction = outgoing ? "to" : "from";
-  const other = named(dataset, outgoing ? state.to : state.from, today).name;
-  const subject = `Transfers ${direction} ${other}`;
-  if (firstRecording(event)) return `${subject}: ${listText(event.changes.map((c) => lower(fieldName(c.path))))} first recorded`;
-  return event.changes.map((change) => changeText(dataset, change, subject, `${direction} ${other}`, today)).join("; ");
-}
-
-function changeText(dataset: Dataset, change: Change, subject: string, toward: string, today: string): string {
-  const after = "to" in change ? change.to : null;
-  const before = "from" in change ? change.from : null;
-  if (change.path === "/requires_any_card") {
-    const cards = Array.isArray(after) ? (after as string[]) : [];
-    return cards.length > 0 ? `${subject} now need one of: ${cards.map((c) => named(dataset, c, today)).sort(byName).map((c) => c.name).join(", ")}` : `${subject} are open to any card`;
-  }
-  if (change.path === "/ratio") return `Transfer ratio ${toward}: ${ratioText(before as Ratio | null) ?? "not recorded"} → ${ratioText(after as Ratio | null) ?? "not recorded"}`;
-  if (change.path === "/status" && (after === "ended" || after === "active")) return `${subject} ${after === "ended" ? "ended" : "reopened"}`;
-  if (change.path === "/ratio_by_card") return `Per-card ratios for transfers ${toward} changed`;
-  return `${subject}: ${lower(fieldName(change.path))} changed`;
+  const words = sideWords(direction, named(dataset, outgoing ? state.to : state.from, today).name);
+  if (firstRecording(event)) return `${words.subject}: ${listText(event.changes.map((c) => lower(fieldName(c.path))))} first recorded`;
+  return event.changes.map((change) => transferChangeText(dataset, change, words, today) ?? `${words.subject}: ${lower(fieldName(change.path))} changed`).join("; ");
 }
