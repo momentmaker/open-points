@@ -89,6 +89,7 @@ export function standing(offers: OfferPoint[]): Standing {
   const current = history[history.length - 1].points;
   const count = history.length;
   const since = inEffectBy(history[0]);
+  if (history.every((h) => h.points === current)) return { kind: "usual", count, since };
   if (history.every((h) => h.points <= current)) return { kind: "highest", count, since };
   const values = history.map((h) => h.points);
   const tally = new Map<number, number>();

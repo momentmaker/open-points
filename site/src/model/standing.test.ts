@@ -96,3 +96,8 @@ test("the offer history marks up-to offers, and a ceiling of the same amount as 
   same.events.push({ ...same.events[2], key: "2026-11-offers-public", effective: "2026-11-01", changes: [{ op: "set", path: "/offers/public", from: latest, to: upTo(latest) }] });
   assert.deepEqual(offerHistory(same, "2026-12-09").map((h) => [h.points, h.upTo]), [[50000, false], [60000, false], [125000, false], [125000, true]]);
 });
+
+test("flat offers that were all the same amount set no record, so the current one is usual, not highest", () => {
+  assert.deepEqual(standing([on("2022-10-01", 85000), upToOn("2025-01-01", 135000), on("2026-05-01", 85000)]), { kind: "usual", count: 2, since: "2022-10-01" });
+  assert.deepEqual(standing([on("2019-01-01", 60000), on("2021-01-01", 60000), on("2026-01-01", 60000)]), { kind: "usual", count: 3, since: "2019-01-01" });
+});

@@ -292,6 +292,15 @@ test("an offer at its high keeps an earlier up-to offer in its sparkline, marked
   assert.deepEqual(row?.series, [{ points: 50000, upTo: false }, { points: 300000, upTo: true }, { points: 140000, upTo: false }]);
 });
 
+test("a flat offer that only matches earlier flat offers of the same amount isn't at its high", () => {
+  const same = simpleCard("same", "2019-01-01", 85000, [
+    ceilingChange("ceiling", "2024-01-01", 85000, 135000),
+    event("flat", "2026-05-01", [{ op: "set", path: "/offers/public", from: upTo(offer([pointsReward(135000)], 1, 1)), to: offer([pointsReward(85000)], 1, 1) }]),
+  ]);
+  const b = board(dataset([...boardDataset().entities.values(), same]), TODAY, TODAY, null);
+  assert.ok(!b.offersAtHigh.some((o) => o.id === "us/cards/test-bank/same"));
+});
+
 test("an offer at its high says when its points are a tiered total", () => {
   const tiered = offer([pointsReward(60000)], 300000, 3);
   (tiered.tiers as object[]).push({ months: 12, rewards: [pointsReward(40000)], spend: { amount: 1000000, currency: "USD" } });
