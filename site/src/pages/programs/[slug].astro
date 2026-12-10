@@ -154,7 +154,7 @@ const endedWhen = (line: TransferLine) => {
   {outFaq && (
     <section aria-labelledby="out">
       <h2 id="out">{outFaq.question}</h2>
-      <p>{outLead(v)}{gate && <> {gateLead()}<NameList items={gate} />.</>}</p>
+      <p>{outLead(v)}{gate && <> {gateLead()}<NameList items={gate} prose />.</>}</p>
       {v.transfersOut.length > 0 && (
         <TransferTable lines={v.transfersOut} side="to" caption={`Programs ${v.name} transfers to`} showCards={!gate && gated(v.transfersOut)} />
       )}

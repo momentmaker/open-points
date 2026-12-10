@@ -58,12 +58,13 @@ To force a redraw of everything, delete the folder (`rm -rf site/.cache/og`) and
 
 ## FAQ
 
-Card and program pages are the only pages with FAQ JSON-LD, because their `h2`s are questions. The questions and answers come from `site/src/model/faq.ts`, which the page, the JSON-LD and `llms-full.txt` all read. The rules:
+Card and program pages are the only pages with FAQ JSON-LD, because their `h2`s are questions. The questions and answers come from `site/src/model/faq.ts`, which the page and the JSON-LD both read. `llms-full.txt` doesn't read it; it uses the pages' summaries and `offerReading`. The rules:
 
 - Each answer is the first answer shown under its question (plain text, no HTML), so the structured data never says more than the page.
 - A question is only asked when the page can answer it from recorded data: no fee history question for a card whose fee never changed, no "where can the points go" claim of transfers that aren't recorded.
-- A card-gated transfer source is qualified in the answer, not listed as open to everyone.
+- A card-gated transfer source is qualified in the answer, not listed as open to everyone, and a source whose card rule isn't recorded says so.
 - An answer that returns to the first offer or fee says so in words.
+- The offer change answer adds the offers in between only when they went beyond the first and last: one amount is named ("Between them, it was …"), several are given as a range of those in-between offers only. A series with an "up to" offer gets neither.
 
 `site:check` fails when a FAQ question isn't an `h2`, an answer isn't in the page's text under its own question, or a page with answers in the model has no `FAQPage`.
 

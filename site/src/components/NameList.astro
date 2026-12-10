@@ -1,9 +1,11 @@
 ---
 interface Props {
   items: { id: string; name: string; path: string }[];
+  prose?: boolean;
 }
 
-const { items } = Astro.props;
+const { items, prose = false } = Astro.props;
+const separator = (i: number) => (prose && i === items.length - 1 ? " and " : ", ");
 ---
 
-{items.map((item, i) => <>{i > 0 && ", "}<a href={item.path}>{item.name}</a></>)}
+{items.map((item, i) => <>{i > 0 && separator(i)}<a href={item.path}>{item.name}</a></>)}

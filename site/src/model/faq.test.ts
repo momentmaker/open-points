@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { cardFaq, faqJsonLd, programFaq } from "./faq.js";
 import { programView } from "./program.js";
 import { baseEntities, boardDataset, BASIC, card, cardState, CLOSED, dataset, event, fee, fixtureDataset, knownCardView, offer, pointsReward, PREMIER, upTo } from "./fixtures.js";
-import { AIR, BANK, HOTEL_PROGRAM, SILENT_AIR, SOLO_AIR, chart, programDataset, transfer } from "./program-fixtures.js";
+import { AIR, BANK, HOTEL_PROGRAM, SILENT_AIR, SOLO_AIR, chart, programDataset, programEntities, transfer } from "./program-fixtures.js";
 
 const TODAY = "2026-12-09";
 const CATEGORIES = { dining: "Dining", other: "Other purchases" };
@@ -60,11 +60,39 @@ test("a closed card has no current offer and one recorded offer isn't a change",
   assert.equal("How has the welcome offer changed?" in faqs, false);
 });
 
-test("the change answer adds a range only when the series goes beyond its first and last offers", () => {
+function seriesChange(...offers: (number | { points: number; upTo: true })[]): string {
   const view = knownCardView(fixtureDataset(), PREMIER, TODAY, null);
-  const point = (points: number) => ({ ...view.offerSeries[0], points, upTo: false });
-  const dipped = { ...view, offerSeries: [point(80000), point(120000), point(60000), point(90000)] };
-  assert.match(answers(cardFaq(dipped, CATEGORIES))["How has the welcome offer changed?"]!, / In between, offers ranged from 60,000 to 120,000 points\.$/);
+  const point = (o: number | { points: number; upTo: true }) => ({ ...view.offerSeries[0]!, ...(typeof o === "number" ? { points: o, upTo: false } : o) });
+  return answers(cardFaq({ ...view, offerSeries: offers.map(point) }, CATEGORIES))["How has the welcome offer changed?"]!;
+}
+
+test("the change answer adds a range only when the offers in between go beyond the first and last", () => {
+  assert.match(seriesChange(80000, 120000, 60000, 90000), / In between, offers ranged from 60,000 to 120,000 points\.$/);
+});
+
+test("one offer in between is named, not given as a range", () => {
+  assert.match(seriesChange(75000, 100000, 75000), /\. Between them, it was 100,000 points\.$/);
+  assert.match(seriesChange(200000, 150000, 200000), /\. Between them, it was 150,000 points\.$/);
+});
+
+test("the range covers only the offers in between, never the first or last", () => {
+  assert.match(seriesChange(30000, 45000, 60000, 40000, 60000, 40000), / In between, offers ranged from 40,000 to 60,000 points\.$/);
+});
+
+test("offers in between that stay inside the first and last add nothing", () => {
+  assert.doesNotMatch(seriesChange(50000, 60000, 70000, 80000), /between/i);
+});
+
+test("several offers in between at one amount are named once", () => {
+  assert.match(seriesChange(30000, 60000, 60000, 40000), /\. Between them, it was 60,000 points\.$/);
+});
+
+test("two offers have nothing in between", () => {
+  assert.doesNotMatch(seriesChange(75000, 100000), /between/i);
+});
+
+test("an up-to offer in between leaves the in-between sentence out", () => {
+  assert.doesNotMatch(seriesChange(75000, { points: 150000, upTo: true }, 75000), /between/i);
 });
 
 test("a card with one fee has no fee question", () => {
@@ -141,6 +169,12 @@ test("transfers out gated by the same cards name those cards, led by 'Of the car
   assert.equal(answers(programFaq(view))["Where can Test Points points go?"], "Test Points transfers to Silent Air, Test Air and Test Hotel. The ratio is points sent to points received. Of the cards we track, only these can transfer: Test Bank Premier.");
 });
 
+test("several gating cards are listed as a sentence, as on the page", () => {
+  const gated = { requires_any_card: [PREMIER, BASIC] };
+  const view = program(BANK, [transfer(BANK, AIR, gated), transfer(BANK, HOTEL_PROGRAM, gated), transfer(BANK, SILENT_AIR, gated)]);
+  assert.match(answers(programFaq(view))["Where can Test Points points go?"]!, / Of the cards we track, only these can transfer: Test Bank Basic and Test Bank Premier\.$/);
+});
+
 test("a program with no transfer partners says it hasn't recorded any", () => {
   const lone = programView(dataset(baseEntities().filter((e) => e.kind !== "transfer")), "us/programs/test-points", TODAY);
   assert.equal(answers(programFaq(lone!))["Where can Test Points points go?"], "We haven't recorded any transfer partners for Test Points.");
@@ -151,6 +185,28 @@ test("an airline answers where its points come from and whether it has a chart",
   assert.equal(faqs["Where do Test Air points come from?"], "Test Hotel and Test Points transfer to Test Air; some only from certain cards (of the cards we track). The ratio is points sent to points received.");
   assert.equal(faqs["Does Test Air have an award chart?"], "Yes. Test Air prices awards by a published chart.");
   assert.equal(Object.keys(faqs).includes("Where can Test Air points go?"), false);
+});
+
+test("a source whose card rule isn't recorded says so", () => {
+  const unrecorded = transfer(BANK, AIR, { requires_any_card: null });
+  const answer = answers(programFaq(program(AIR, [unrecorded])))["Where do Test Air points come from?"];
+  assert.equal(answer, "Test Hotel and Test Points transfer to Test Air; for some, which cards can transfer isn't recorded. The ratio is points sent to points received.");
+});
+
+test("one source with an unrecorded card rule says so without \"some\"", () => {
+  const lone = programView(dataset([...programEntities().filter((e) => e.kind !== "transfer"), transfer(BANK, AIR, { requires_any_card: null })]), AIR, TODAY);
+  assert.equal(answers(programFaq(lone!))["Where do Test Air points come from?"], "Test Points transfers to Test Air; which cards can transfer isn't recorded. The ratio is points sent to points received.");
+});
+
+test("one gated source is qualified without \"some\"", () => {
+  const lone = programView(dataset([...programEntities().filter((e) => e.kind !== "transfer"), transfer(BANK, AIR, { requires_any_card: [PREMIER] })]), AIR, TODAY);
+  assert.equal(answers(programFaq(lone!))["Where do Test Air points come from?"], "Test Points transfers to Test Air; only from certain cards (of the cards we track). The ratio is points sent to points received.");
+});
+
+test("gated and unrecorded sources each get their qualifier", () => {
+  const unrecorded = transfer(HOTEL_PROGRAM, AIR, { requires_any_card: null, ratio: { from: 3, to: 1 } });
+  const answer = answers(programFaq(program(AIR, [unrecorded])))["Where do Test Air points come from?"];
+  assert.equal(answer, "Test Hotel and Test Points transfer to Test Air; some only from certain cards (of the cards we track); for some, which cards can transfer isn't recorded. The ratio is points sent to points received.");
 });
 
 test("sources open to every card carry no card qualifier", () => {
@@ -195,8 +251,8 @@ function backToStart() {
   return answers(cardFaq(knownCardView(dataset([...baseEntities(), premier]), PREMIER, TODAY, null), CATEGORIES));
 }
 
-test("an offer that is back where it started says so instead of repeating itself, and keeps the range", () => {
-  assert.equal(backToStart()["How has the welcome offer changed?"], "It's back at 100,000 points, since Jun 1, 2024, the same as it was from Jan 1, 2019. In between, offers ranged from 80,000 to 100,000 points.");
+test("an offer that is back where it started says so instead of repeating itself, and names the offer in between", () => {
+  assert.equal(backToStart()["How has the welcome offer changed?"], "It's back at 100,000 points, since Jun 1, 2024, the same as it was from Jan 1, 2019. Between them, it was 80,000 points.");
 });
 
 test("a fee that is back where it started says so", () => {
