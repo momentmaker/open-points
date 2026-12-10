@@ -30,6 +30,7 @@ export interface Route {
 
 export interface RouteOptions {
   asOf?: string;
+  /** Cards the traveler holds. A transfer whose card rule isn't recorded is left out, since we can't say these cards qualify. */
   holding?: string[];
   maxHops?: number;
 }
@@ -88,11 +89,11 @@ export function routes(dataset: Dataset, fromProgram: string, toCarrier: string,
     outgoing.set(state.from, list);
   }
 
-  const allowed = (hop: Hop): boolean =>
-    !opts.holding ||
-    hop.requires_any_card === null ||
-    hop.requires_any_card.length === 0 ||
-    hop.requires_any_card.some((card) => opts.holding?.includes(card));
+  const allowed = (hop: Hop): boolean => {
+    if (!opts.holding) return true;
+    if (hop.requires_any_card === null) return false;
+    return hop.requires_any_card.length === 0 || hop.requires_any_card.some((card) => opts.holding?.includes(card));
+  };
 
   const maxHops = opts.maxHops ?? 3;
   const found: Route[] = [];

@@ -15,6 +15,7 @@ export interface TransferLine {
   ratio: string | null;
   ratioByCard: { card: Named; ratio: string }[];
   requiresAnyCard: Named[] | null;
+  cardRuleRecorded: boolean;
   status: "active" | "ended";
   transferTime: string | null;
   minimum: number | "none" | null;
@@ -94,6 +95,7 @@ function lineOf(dataset: Dataset, entity: Entity, state: TransferState, today: s
       .map(([card, ratio]) => ({ card: named(dataset, card, today), ratio: ratioText(ratio) as string }))
       .sort((a, b) => byName(a.card, b.card)),
     requiresAnyCard: gate && gate.length > 0 ? gate.map((card) => named(dataset, card, today)).sort(byName) : null,
+    cardRuleRecorded: gate !== null,
     status: state.status,
     transferTime: durationText(state.transfer_time),
     minimum: minimumOf(state.minimum),
@@ -126,6 +128,7 @@ function readLines(dataset: Dataset, today: string): TransferLine[] {
 }
 
 export function opensTo(line: TransferLine, cardId: string): boolean {
+  if (!line.cardRuleRecorded) return false;
   return line.requiresAnyCard === null || line.requiresAnyCard.some((card) => card.id === cardId);
 }
 
@@ -178,6 +181,7 @@ export function transferChangeText(dataset: Dataset, change: Change, words: Tran
   const after = "to" in change ? change.to : null;
   const before = "from" in change ? change.from : null;
   if (change.path === "/requires_any_card") {
+    if (after === null) return null;
     const cards = (value: unknown) => (Array.isArray(value) ? (value as string[]) : []);
     if (cards(after).length > 0) return `${words.subject} now need one of: ${cards(after).map((c) => named(dataset, c, today)).sort(byName).map((c) => c.name).join(", ")}`;
     return cards(before).length > 0 ? `${words.subject} no longer need a specific card` : null;

@@ -92,7 +92,7 @@ const edge = (i: number) => (groupStarts.has(i) ? "start" : undefined);
           <section class="panel bank-list" aria-labelledby={`bank-${slugOf(row.bank.id)}`}>
             <h3 id={`bank-${slugOf(row.bank.id)}`}><a href={row.bank.path}>{row.bank.name}</a></h3>
             <p class="muted count">{row.transfers} {row.transfers === 1 ? "partner" : "partners"}</p>
-            {row.sharedGate && <p class="gate">Every transfer only with <NameList items={row.sharedGate.cards} /></p>}
+            {row.sharedGate && <p class="gate">Of the cards we track, only <NameList items={row.sharedGate.cards} /> can transfer</p>}
             {row.partners.map((group) => (
               <>
                 <h4 class="label">{group.label}</h4>

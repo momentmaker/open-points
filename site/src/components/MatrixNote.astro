@@ -9,6 +9,7 @@ interface Props {
 const { note } = Astro.props;
 ---
 
-{note.kind === "gate" && <>Only with <NameList items={note.cards} /></>}
+{note.kind === "gate" && <>Of the cards we track, only <NameList items={note.cards} /></>}
+{note.kind === "unrecorded" && <>Which cards can transfer: not recorded</>}
 {note.kind === "ratio" && <><span class="num">{note.ratio}</span> with <NameList items={note.cards} /></>}
 {note.kind === "fee" && <>Fee: {note.fee}</>}

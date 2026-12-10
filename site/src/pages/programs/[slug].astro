@@ -33,7 +33,7 @@ const KINDS: Record<string, string> = { bank: "Bank program", airline: "Airline 
 const earning = v.earnedBy.length + v.earnedByClosed.length;
 const earningSub = earning === 0 ? undefined : v.earnedByClosed.length === 0 ? "Open to new applicants" : v.earnedBy.length === 0 ? "Closed to new applicants" : `${v.earnedBy.length} open to new applicants, ${v.earnedByClosed.length} closed`;
 const outGate = v.type === "bank" ? sharedGate(v.transfersOut) : null;
-const gated = (lines: TransferLine[]) => lines.some((l) => l.requiresAnyCard !== null);
+const gated = (lines: TransferLine[]) => lines.some((l) => l.requiresAnyCard !== null || !l.cardRuleRecorded);
 const chartKind = v.type === "hotel" ? "a hotel chart" : "an award chart";
 const chartName = v.type === "hotel" ? "hotel chart" : "award chart";
 const outside = v.bookable ? outsidePartners(v.bookable) : null;
@@ -149,7 +149,7 @@ const endedWhen = (line: TransferLine) => {
         <>
           <p>
             {v.name} transfers to {plural(v.transfersOut.length, "program")}. The ratio is points sent to points received.
-            {outGate && <> Only these cards can transfer: <NameList items={outGate} />.</>}
+            {outGate && <> Of the cards we track, only these can transfer: <NameList items={outGate} />.</>}
           </p>
           <TransferTable lines={v.transfersOut} side="to" caption={`Programs ${v.name} transfers to`} showCards={!outGate && gated(v.transfersOut)} />
         </>

@@ -176,7 +176,7 @@ type Draft = Omit<ProgramView, "summary" | "basics">;
 
 function gateClause(lines: TransferLine[]): string {
   const shared = sharedGate(lines);
-  if (shared) return `, only from ${plural(shared.length, "card")}`;
+  if (shared) return `, only from ${shared.length} of the cards we track`;
   return lines.some((l) => l.requiresAnyCard) ? ", some only from certain cards" : "";
 }
 

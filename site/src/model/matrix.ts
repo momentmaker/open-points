@@ -4,7 +4,7 @@ import { entityBasics, named, type Named } from "./entity.js";
 import { byName, PROGRAM_GROUPS, slugOf, statesOf, type ProgramType } from "./program.js";
 import { cardsKey, NO_FEE, programType, ratioGroups, sharedGate, transferLines, type TransferLine } from "./transfers.js";
 
-type NoteBody = { kind: "gate"; cards: Named[] } | { kind: "ratio"; ratio: string; cards: Named[] } | { kind: "fee"; fee: string };
+type NoteBody = { kind: "gate"; cards: Named[] } | { kind: "unrecorded" } | { kind: "ratio"; ratio: string; cards: Named[] } | { kind: "fee"; fee: string };
 
 export type MatrixNote = NoteBody & { n: number; firstCell: string };
 
@@ -46,12 +46,13 @@ export const groupCount = (g: MatrixGroup) => plural(g.programs.length, NOUN[g.t
 
 function noteKey(note: NoteBody): string {
   if (note.kind === "gate") return `gate ${cardsKey(note.cards)}`;
+  if (note.kind === "unrecorded") return "unrecorded";
   if (note.kind === "ratio") return `ratio ${note.ratio} ${cardsKey(note.cards)}`;
   return `fee ${note.fee}`;
 }
 
 function notesOf(line: TransferLine): NoteBody[] {
-  const gate: NoteBody[] = line.requiresAnyCard ? [{ kind: "gate", cards: line.requiresAnyCard }] : [];
+  const gate: NoteBody[] = line.requiresAnyCard ? [{ kind: "gate", cards: line.requiresAnyCard }] : line.cardRuleRecorded ? [] : [{ kind: "unrecorded" }];
   const ratios: NoteBody[] = ratioGroups(line).map((g) => ({ kind: "ratio", ratio: g.ratio, cards: g.cards }));
   const fee: NoteBody[] = line.fee !== null && line.fee !== NO_FEE ? [{ kind: "fee", fee: line.fee }] : [];
   return [...gate, ...ratios, ...fee];
@@ -125,6 +126,7 @@ function cautionText(lines: TransferLine[]): string {
   const count = (test: (l: TransferLine) => boolean) => lines.filter(test).length;
   const parts = [
     [count((l) => l.requiresAnyCard !== null), "is open only to certain cards", "are open only to certain cards"],
+    [count((l) => !l.cardRuleRecorded), "has no card rule recorded", "have no card rule recorded"],
     [count((l) => ratioGroups(l).length > 0), "gives some cards a different ratio", "give some cards a different ratio"],
     [count((l) => l.fee !== null && l.fee !== NO_FEE), "charges a fee", "charge a fee"],
     [count((l) => l.ratio === null), "has no ratio recorded", "have no ratio recorded"],

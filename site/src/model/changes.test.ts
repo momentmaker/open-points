@@ -272,7 +272,7 @@ function transferChanges() {
     { op: "set", path: "/increment", from: null, to: 1000 },
   ], ALL);
   const ratio = event("2026-10-ratio", "2026-10-01", [{ op: "set", path: "/ratio", from: { from: 1, to: 1 }, to: { from: 2, to: 1 } }], ALL);
-  const open = event("2026-09-open", "2026-09-01", [{ op: "set", path: "/requires_any_card", from: [BASIC], to: null }], ALL);
+  const open = event("2026-09-open", "2026-09-01", [{ op: "set", path: "/requires_any_card", from: [BASIC], to: [] }], ALL);
   const fee = event("2026-08-fee", "2026-08-03", [{ op: "set", path: "/fee", from: "none", to: FEE_SET }], ALL);
   const perCard = event("2026-07-per-card", "2026-07-01", [{ op: "set", path: "/ratio_by_card", from: { [BASIC]: { from: 4, to: 3 } }, to: { [BASIC]: { from: 1, to: 1 } } }], ALL);
   const minimum = event("2026-07-minimum", "2026-07-15", [{ op: "set", path: "/minimum", from: 1000, to: 500 }], ALL);

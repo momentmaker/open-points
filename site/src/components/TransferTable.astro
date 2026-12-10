@@ -24,7 +24,7 @@ const showFee = lines.some((line) => line.fee !== null);
         <th scope="col">Time</th>
         <th scope="col" class="num">Minimum</th>
         {showFee && <th scope="col">Fee</th>}
-        {showCards && <th scope="col">Cards</th>}
+        {showCards && <th scope="col">Cards we track</th>}
       </tr>
     </thead>
     <tbody>
@@ -42,7 +42,7 @@ const showFee = lines.some((line) => line.fee !== null);
             {showFee && <td class="fee">{line.fee ?? "Not recorded"}</td>}
             {showCards && (
               <td class="cards">
-                {line.requiresAnyCard ? <>Only with <NameList items={line.requiresAnyCard} /></> : line.fromType === "bank" ? "Any card" : "Anyone"}
+                {!line.cardRuleRecorded ? "Not recorded" : line.requiresAnyCard ? <>Only <NameList items={line.requiresAnyCard} /></> : line.fromType === "bank" ? "Any card" : "Anyone"}
               </td>
             )}
           </tr>

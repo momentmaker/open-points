@@ -70,6 +70,16 @@ test("holding filters out transfers that need a card you don't have", () => {
   assert.deepEqual(unfiltered[0].hops[0].requires_any_card, ["us/cards/test-bank/premium-card"]);
 });
 
+test("holding leaves out a transfer whose card rule isn't recorded; without holding it stays", () => {
+  const world = smallWorld();
+  tl(world, "us/transfers/test-points/xa-miles").initial.state.requires_any_card = null;
+  const dataset = load(world);
+  assert.deepEqual(paths(routes(dataset, POINTS, "global/carriers/xa", { holding: ["us/cards/test-bank/test-card"] })), [
+    "us/transfers/test-points/hotel-points > global/transfers/hotel-points/xa-miles => global/programs/xa-miles",
+  ]);
+  assert.equal(routes(dataset, POINTS, "global/carriers/xa").length, 2);
+});
+
 test("asOf uses the transfers that were active on that date", () => {
   const world = smallWorld();
   tl(world, "us/transfers/test-points/xa-miles").events = [
