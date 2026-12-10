@@ -401,6 +401,14 @@ test("a tool data file that is not JSON is reported by name", () => {
 
 const withDescription = (content: string) => `<head><meta name="description" content="${content}"></head>`;
 
+test("a complete sentence may end on a word that would dangle in a cut one", () => {
+  const pages = new Map([
+    ["/airlines/tg/", withDescription("Thai Airways International (TG) is in Star Alliance. Its own program is Royal Orchid Plus.")],
+    ["/cards/cut/", withDescription("Its points transfer to Royal Orchid plus…")],
+  ]);
+  assert.deepEqual(descriptionProblems(pages), [`/cards/cut/: the description ends on "plus"`]);
+});
+
 test("a built description that is cut mid-clause is reported, a clean one is not", () => {
   const pages = new Map([
     ["/cards/open/", withDescription("Earn 60,000 points (after $4,000 in spend…")],

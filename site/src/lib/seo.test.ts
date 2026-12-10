@@ -16,7 +16,7 @@ import { issuerView } from "../model/issuer.js";
 import { awardChartView, hotelChartView } from "../model/chart.js";
 import { entity } from "../model/fixtures.js";
 import { transferMatrix } from "../model/matrix.js";
-import { DANGLING, allianceTitle, awardChartTitle, changesTitle, matrixDescription, matrixTitle, breadcrumbJsonLd, chartJsonLd, hotelChartTitle, cardDescription, cardJsonLd, cardTitle, carrierJsonLd, carrierTitle, datasetJsonLd, entityDescription, entityTitle, issuerTitle, monthDescription, programJsonLd, programTitle, webPageJsonLd } from "./seo.js";
+import { DANGLING, clipped, allianceTitle, awardChartTitle, changesTitle, matrixDescription, matrixTitle, breadcrumbJsonLd, chartJsonLd, hotelChartTitle, cardDescription, cardJsonLd, cardTitle, carrierJsonLd, carrierTitle, datasetJsonLd, entityDescription, entityTitle, issuerTitle, monthDescription, programJsonLd, programTitle, webPageJsonLd } from "./seo.js";
 
 const URL = "https://op.iexj.com/cards/test-bank/premier/";
 const cardView = knownCardView;
@@ -403,6 +403,13 @@ test("a trailing comparison clause is dropped whole, not left as 'the highest'",
   assert.doesNotMatch(d, /highest|, the/);
   assert.ok(d.endsWith("…"));
   assert.doesNotMatch(d, /[\d$]…$/);
+});
+
+test("a word cut that falls back to a sentence end keeps the sentence whole, even when it ends on a word like Plus", () => {
+  const lead = "Thai Airways International (TG) is in Star Alliance, with partners across Asia and Europe. Its own program is Royal Orchid Plus.";
+  assert.ok(lead.length < 150);
+  assert.equal(clipped(`${lead} 17 ${"x".repeat(200)}`, false), lead);
+  assert.equal(clipped(`${lead} ${"9".repeat(200)}`, false), lead);
 });
 
 test("Inc., No., Co., e.g. and i.e. are not sentence ends", () => {

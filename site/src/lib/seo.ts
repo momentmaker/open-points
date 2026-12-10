@@ -42,9 +42,15 @@ export const DANGLING = new Set(["and", "or", "after", "with", "for", "of", "to"
 const QUALIFIER_CLAUSE = /, (the (highest|lowest|usual)|above|below)\b[^,]*$/i;
 const ABBREVIATION_END = /(?<!\b[A-Z])(?<!\b(?:Inc|No|Co|e\.g|i\.e))[.!?](?=\s)/g;
 
+function endsSentence(text: string): boolean {
+  const ends = [...`${text} `.matchAll(ABBREVIATION_END)];
+  return ends.at(-1)?.index === text.length - 1;
+}
+
 function dropTrailingFragment(text: string): string {
   let kept = text;
   for (;;) {
+    if (endsSentence(kept)) return kept;
     const open = kept.lastIndexOf("(");
     const unclosed = open >= 0 && open > kept.lastIndexOf(")");
     const next = unclosed
@@ -53,13 +59,14 @@ function dropTrailingFragment(text: string): string {
         const last = tail.trim().replace(/[,;:.]+$/, "");
         return /\d$|%$/.test(last) || DANGLING.has(last.toLowerCase()) ? "" : tail;
       });
+    if (endsSentence(next.trimEnd())) return next.trimEnd();
     const trimmed = next.replace(/[\s,;:.]+$/, "");
     if (trimmed === kept || trimmed === "" || !/\s/.test(trimmed)) return trimmed === "" ? kept : trimmed;
     kept = trimmed;
   }
 }
 
-function clipped(text: string, atSentence = true): string {
+export function clipped(text: string, atSentence = true): string {
   if (text.length <= TEXT_MAX) return text;
   const room = text.slice(0, TEXT_MAX + 1);
   const sentenceEnd = Math.max(...[...room.matchAll(ABBREVIATION_END)].map((m) => m.index), -1);
@@ -67,7 +74,8 @@ function clipped(text: string, atSentence = true): string {
   const fitting = text.slice(0, TEXT_MAX);
   const space = fitting.lastIndexOf(" ");
   if (space <= 0) return `${fitting.slice(0, TEXT_MAX - 1)}…`;
-  return `${dropTrailingFragment(fitting.slice(0, space))}…`;
+  const cut = dropTrailingFragment(fitting.slice(0, space));
+  return endsSentence(cut) ? cut : `${cut}…`;
 }
 
 function nonEmpty(text: string, what: string): string {

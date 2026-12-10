@@ -419,7 +419,7 @@ export function descriptionProblems(pages: Map<string, string>): string[] {
     const last = body.split(" ").at(-1)!.replace(/[,;:]+$/, "").toLowerCase();
     if ((body.match(/\(/g) ?? []).length > (body.match(/\)/g) ?? []).length) problems.push(`${path}: the description has an unclosed "("`);
     if (/[\d$%]$/.test(body) && description.endsWith("…")) problems.push(`${path}: the description is cut off after a number`);
-    if (DANGLING.has(last)) problems.push(`${path}: the description ends on "${last}"`);
+    if (DANGLING.has(last) && description.endsWith("…")) problems.push(`${path}: the description ends on "${last}"`);
     if (COMPARISON_CLAUSE.test(body) && description.endsWith("…")) problems.push(`${path}: the description ends inside a comparison clause`);
   }
   return problems;
