@@ -41,7 +41,7 @@ A value the dataset doesn't record shows as "Not recorded", never a guess or a z
 - `/feed.xml` (Atom) and `/feed.json` (JSON Feed 1.1): the latest 50 changes across the site, newest first.
 - `<page>/feed.xml` and `<page>/feed.json` beside every card, program, airline, alliance, issuer and chart page: that entity's changes, plus related ones (a program's transfers, an airline's alliance moves, an issuer's cards).
 
-Each item's id is a `tag:` URI built from the entity id and its event keys, so it stays put across builds. Its date is the change's date, or the end of its window. Pages link their Atom feed in the head, and both feeds in the "What changed" section. The feed models are in `site/src/model/feed.ts`.
+Each item's id is a `tag:` URI built from the entity id, the change's dates, its kind and its audience (the same key that groups events into one item), so it stays put across builds and when a backfill adds another event to the same item. Its date is the change's date, or the end of its window. Pages link their Atom feed in the head, and both feeds in the "What changed" section. The feed models are in `site/src/model/feed.ts`.
 
 ## Search
 

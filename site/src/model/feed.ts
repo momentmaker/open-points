@@ -7,7 +7,7 @@ import { carrierRelated } from "./carrier.js";
 import { CHANGES_SHOWN } from "./changes.js";
 import { entityBasics, type RelatedEvents } from "./entity.js";
 import { datedEvents, type DatedEvent } from "./events.js";
-import { cardsById, cardViews, pastItems, type ListItem } from "./listable.js";
+import { cardsById, cardViews, groupKey, pastItems, type ListItem } from "./listable.js";
 import { SITE_URL } from "./paths.js";
 import { programRelated } from "./program.js";
 
@@ -81,7 +81,7 @@ function allPast(dataset: Dataset, today: string): ListItem[] {
 function feedItem(item: ListItem, url: string): FeedItem {
   const when = `Took effect ${whenText(item)}${item.exact ? "" : " (date uncertain)"}.`;
   const link = absolute(url);
-  return { id: `${TAG}${item.entityId}#${item.keys.join(",")}`, title: item.text, url: link, date: item.end, content: `${when}\nMore on its page: ${link}` };
+  return { id: `${TAG}${groupKey(item)}`, title: item.text, url: link, date: item.end, content: `${when}\nMore on its page: ${link}` };
 }
 
 const updatedOf = (items: FeedItem[], today: string, dataDate: string) => items[0]?.date ?? (isValidFullDate(dataDate) ? dataDate : today);

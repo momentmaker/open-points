@@ -110,10 +110,14 @@ interface Group {
   words: Words;
 }
 
+export type Grouped = Pick<ListItem, "entityId" | "start" | "end" | "kind" | "audience">;
+
+export const groupKey = (g: Grouped) => `${g.entityId}#${g.start}/${g.end}/${g.kind}/${g.audience}`;
+
 function groups(dataset: Dataset, cards: Cards, events: DatedEvent[], today: string): Group[] {
   const byKey = new Map<string, Group>();
   for (const e of events) {
-    const key = [e.entityId, e.start, e.end, e.kind, e.audience].join("|");
+    const key = groupKey(e);
     const card = cards.get(e.entityId);
     const group = byKey.get(key) ?? { first: e, keys: [], name: card ? cardName(card) : entityName(dataset, e.entityId, today, "board"), words: { partial: [], whole: [] } };
     const words = eventWords(dataset, e, today);

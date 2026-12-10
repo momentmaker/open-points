@@ -42,25 +42,34 @@ test("the site feed lists what /changes/ lists, in the same order and the same w
   const listed = changesIndex(ds, TODAY).days.flatMap((d) => d.items);
   assert.ok(listed.length > 3);
   assert.deepEqual(feed.items.map((i) => i.title), listed.map((i) => i.text));
-  assert.deepEqual(feed.items.map((i) => i.id), listed.map((i) => `tag:op.iexj.com,2026:${i.entityId}#${i.keys.join(",")}`));
+  assert.deepEqual(feed.items.map((i) => i.id), listed.map((i) => `tag:op.iexj.com,2026:${i.entityId}#${i.start}/${i.end}/${i.kind}/${i.audience}`));
 });
 
 test("the site feed keeps the latest 50, like /changes/", () => {
   const ds = manyChanges(CHANGES_SHOWN + 10);
   const feed = siteFeed(ds, TODAY, DATA_DATE);
   assert.equal(feed.items.length, CHANGES_SHOWN);
-  assert.equal(feed.items[0]!.id, `tag:op.iexj.com,2026:${PREMIER}#fee-59`);
+  assert.equal(feed.items[0]!.id, `tag:op.iexj.com,2026:${PREMIER}#2025-03-04/2025-03-04/fee/new`);
 });
 
 test("an item has a stable tag id, the entity page as its link and the window end as its date", () => {
-  const item = siteFeed(feedDataset(), TODAY, DATA_DATE).items.find((i) => i.id.endsWith(`${PREMIER}#2026-12-annual-fee`));
+  const item = siteFeed(feedDataset(), TODAY, DATA_DATE).items.find((i) => i.id.endsWith(`${PREMIER}#2026-12-05/2026-12-05/fee/new`));
   assert.deepEqual(item, {
-    id: `tag:op.iexj.com,2026:${PREMIER}#2026-12-annual-fee`,
+    id: `tag:op.iexj.com,2026:${PREMIER}#2026-12-05/2026-12-05/fee/new`,
     title: "Test Bank Premier: Annual fee: $795 → $895",
     url: "https://op.iexj.com/cards/test-bank/premier/",
     date: "2026-12-05",
     content: "Took effect on Dec 5, 2026.\nMore on its page: https://op.iexj.com/cards/test-bank/premier/",
   });
+});
+
+test("an item's id stays put when a backfill adds another event to its group", () => {
+  const before = siteFeed(manyChanges(1), TODAY, DATA_DATE).items;
+  const backfilled = dataset([...baseEntities(), card(PREMIER, cardState(), [feeEvent("fee-0", "2025-01-01", 50000, 50100), feeEvent("fee-0-backfill", "2025-01-01", 50100, 50200)])]);
+  const after = siteFeed(backfilled, TODAY, DATA_DATE).items;
+  assert.equal(after.length, before.length);
+  assert.equal(after[0]!.id, before[0]!.id);
+  assert.notEqual(after[0]!.title, before[0]!.title);
 });
 
 test("a change with an uncertain date carries its window in the text and dates to the window's end", () => {
@@ -177,7 +186,7 @@ test("an issuer's feed carries its own changes and its cards', newest first", ()
   const ds = dataset([...[...feedDataset().entities.values()].map((e) => (e.id === ISSUER ? withEvents(e, [renamed]) : e)), other, otherIssuer]);
   const site = siteFeed(ds, TODAY, DATA_DATE).items;
   const feed = entityFeed(ds, ISSUER, TODAY, DATA_DATE)!;
-  assert.ok(feed.items.some((i) => i.id === `tag:op.iexj.com,2026:${ISSUER}#2026-11-name`));
+  assert.ok(feed.items.some((i) => i.id === `tag:op.iexj.com,2026:${ISSUER}#2026-11-30/2026-11-30/other/all`));
   assert.ok(!feed.items.some((i) => i.id.includes("other-bank")));
   assert.deepEqual(feed.items.map((i) => i.id), site.filter((i) => i.id.includes("us/cards/test-bank/") || i.id.includes(`${ISSUER}#`)).map((i) => i.id));
   assert.equal(entityFeed(manyChanges(CHANGES_SHOWN + 10), ISSUER, TODAY, DATA_DATE)!.items.length, CHANGES_SHOWN);
