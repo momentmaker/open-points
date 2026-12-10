@@ -1,0 +1,54 @@
+import { date, money, points, pointsShort } from "../lib/format.js";
+import { displayName, type CardView } from "./card.js";
+
+function article(phrase: string): "a" | "an" {
+  const number = /^\$?(\d+)/.exec(phrase);
+  if (number) return number[1].startsWith("8") || number[1] === "11" || number[1] === "18" ? "an" : "a";
+  return /^[aeiou]/i.test(phrase) ? "an" : "a";
+}
+
+const withArticle = (phrase: string) => `${article(phrase)} ${phrase}`;
+const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? "" : "s"}`;
+
+const STATUS_FIRST: Partial<Record<CardView["status"], string>> = {
+  "closed-to-new": "is closed to new applicants",
+  "product-change-only": "is open only to product changes",
+  discontinued: "is discontinued",
+};
+
+function feeClause(fee: CardView["fee"]): string {
+  if (fee.cents === null) return "an annual fee we haven't recorded";
+  if (fee.cents === 0) return "no annual fee";
+  const waived = fee.firstYearWaived ? " (waived the first year)" : "";
+  return `${withArticle(money(fee.cents))} annual fee${waived}`;
+}
+
+function offerClause(offer: CardView["offer"]): string {
+  if (!offer) return " and no public welcome offer recorded";
+  const extras = offer.extras.map(withArticle).join(" and ");
+  let text: string;
+  if (offer.points === null) text = extras ? ` and a welcome offer of ${extras}` : " and a welcome offer";
+  else if (offer.upTo) text = ` and a welcome offer of up to ${points(offer.points)} points`;
+  else text = ` and ${withArticle(points(offer.points))}-point welcome offer`;
+  if (offer.spendCents !== null && offer.months !== null) text += ` after ${money(offer.spendCents)} in ${plural(offer.months, "month")}`;
+  if (offer.points !== null && extras) text += ` plus ${extras}`;
+  if (offer.ends) text += `, which ends ${date(offer.ends)}`;
+  return text;
+}
+
+function standingClause(s: CardView["standing"]): string {
+  if (!s) return "";
+  if (s.kind === "highest") return `, the highest of ${s.count} offers we've recorded since ${date(s.since)}`;
+  if (s.kind === "above-usual") return `, above the usual ${pointsShort(s.usual)}`;
+  if (s.kind === "below-usual") return `, below the usual ${pointsShort(s.usual)}`;
+  return "";
+}
+
+export function summarize(view: Omit<CardView, "summary">, today: string): string {
+  const name = displayName(view.issuerName, view.name);
+  const status = STATUS_FIRST[view.status];
+  const first = status ? `The ${name} ${status}. ` : "";
+  const terms = `As of ${date(today)}, the ${name} has ${feeClause(view.fee)}${offerClause(view.offer)}${standingClause(view.standing)}.`;
+  const reach = view.transfers.length > 0 ? `, which transfer to ${plural(view.transfers.length, "program")}` : "";
+  return `${first}${terms} Its points are ${view.programName}${reach}.`;
+}
