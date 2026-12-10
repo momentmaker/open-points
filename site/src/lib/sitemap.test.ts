@@ -11,5 +11,6 @@ test("robots.txt allows search and AI crawlers and names the sitemap", () => {
   const txt = robotsTxt("https://op.iexj.com");
   for (const bot of ["GPTBot", "ClaudeBot", "PerplexityBot", "Google-Extended"]) assert.match(txt, new RegExp(`User-agent: ${bot}\\nAllow: /`));
   assert.match(txt, /User-agent: \*\nAllow: \//);
+  assert.match(txt, /^# For language models: https:\/\/op\.iexj\.com\/llms\.txt\n/);
   assert.match(txt, /Sitemap: https:\/\/op\.iexj\.com\/sitemap\.xml/);
 });

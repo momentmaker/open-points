@@ -4,7 +4,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { gzipSync } from "node:zlib";
 import assert from "node:assert/strict";
-import { jsBudgetProblems, ogImageProblems, liveToolProblems, builtToolDate, toolDateProblems, brokenLinks, feedProblems, notFoundProblems, isNoindex, pagefindMetaProblems, expectedEntityPaths, missingEntityPages, pageProblems, searchProblems, sitemapProblems, strayFeeds } from "./check-lib.js";
+import { jsBudgetProblems, ogImageProblems, liveToolProblems, builtToolDate, toolDateProblems, brokenLinks, feedProblems, notFoundProblems, isNoindex, pagefindMetaProblems, expectedEntityPaths, llmsProblems, missingEntityPages, pageProblems, searchProblems, sitemapProblems, strayFeeds } from "./check-lib.js";
 import { entityPath, pagePath } from "../src/model/paths.js";
 import type { Kind } from "../../src/kinds.js";
 
@@ -319,4 +319,20 @@ test("a card page on the site image, or two entity pages sharing one image, is r
 test("a page that still says twitter:card summary is reported", () => {
   const html = ogPage("/og/site.png").replace("summary_large_image", "summary");
   assert.match(ogImageProblems(new Map([["/", html]]), new Map([["/og/site.png", okSize]]), new Set())[0]!, /summary_large_image/);
+});
+
+const llmsIndex = "# open-points\n\n> A summary.\n\n## Sections\n- [Cards](https://op.iexj.com/cards/): x\n\n## Optional\n- [llms-full.txt](https://op.iexj.com/llms-full.txt): y\n";
+const llmsFull = "# open-points: full text\n\n> s\n\n## A\nhttps://op.iexj.com/cards/a/b/\nSummary.\n\n## B\nhttps://op.iexj.com/airlines/nh/\nSummary.\n";
+
+test("llms files that list every entity page once and stay small have no problems", () => {
+  assert.deepEqual(llmsProblems(llmsIndex, llmsFull, ["/cards/a/b/", "/airlines/nh/"], 2 * 1024 * 1024), []);
+});
+
+test("a missing llms file, a missing or doubled entity, a placeholder and a big file are reported", () => {
+  assert.equal(llmsProblems(null, llmsFull, [], 1000).length, 1);
+  assert.equal(llmsProblems(llmsIndex, null, [], 1000).length, 1);
+  assert.deepEqual(llmsProblems(llmsIndex, llmsFull, ["/cards/a/b/", "/charts/x/"], 100).map((p) => p.replace(/\d+ bytes.*/, "N")), ["llms-full.txt has no block for /charts/x/", "llms-full.txt is N"]);
+  assert.match(llmsProblems(llmsIndex, `${llmsFull}${llmsFull}`, ["/cards/a/b/"], 1e6)[0], /\/cards\/a\/b\/ 2 times/);
+  assert.match(llmsProblems(llmsIndex, `${llmsFull}\nWelcome offer: undefined\n`, ["/cards/a/b/"], 1e6)[0], /undefined/);
+  assert.match(llmsProblems("# nope\n", llmsFull, [], 1e6)[0], /llms\.txt/);
 });

@@ -283,3 +283,28 @@ export function ogImageProblems(pages: Map<string, string>, sizes: Map<string, {
   for (const [image, paths] of users) if (paths.length > 1) problems.push(`${paths.join(", ")} share the image ${image}`);
   return problems;
 }
+
+const LLMS_PLACEHOLDER = /undefined|NaN|\[object Object\]|\bnull\b/;
+
+export function llmsProblems(index: string | null, full: string | null, entityPaths: string[], maxBytes: number): string[] {
+  const problems: string[] = [];
+  if (index === null) problems.push("llms.txt is missing");
+  else if (!index.startsWith("# open-points\n") || !index.includes("\n## Sections\n") || !index.includes(`](${SITE}/llms-full.txt)`)) problems.push("llms.txt isn't the index: it needs the # open-points title, a Sections list and a link to llms-full.txt");
+  if (full === null) {
+    problems.push("llms-full.txt is missing");
+    return problems;
+  }
+  const lines = full.split("\n");
+  for (const path of entityPaths) {
+    const times = lines.filter((line) => line === `${SITE}${path}`).length;
+    if (times === 0) problems.push(`llms-full.txt has no block for ${path}`);
+    else if (times > 1) problems.push(`llms-full.txt lists ${path} ${times} times`);
+  }
+  for (const [name, text] of [["llms.txt", index], ["llms-full.txt", full]] as const) {
+    const bad = text?.match(LLMS_PLACEHOLDER);
+    if (bad) problems.push(`${name} contains "${bad[0]}"`);
+  }
+  const size = Buffer.byteLength(full);
+  if (size > maxBytes) problems.push(`llms-full.txt is ${size} bytes, over the ${maxBytes} byte limit`);
+  return problems;
+}

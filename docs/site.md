@@ -44,6 +44,13 @@ A value the dataset doesn't record shows as "Not recorded", never a guess or a z
 
 Each item's id is a `tag:` URI built from the entity id, the change's dates, its kind and its audience (the same key that groups events into one item), so it stays put across builds and when a backfill adds another event to the same item. Its date is the change's date, or the end of its window. Pages link their Atom feed in the head, and both feeds in the "What changed" section. The feed models are in `site/src/model/feed.ts`.
 
+## llms.txt and llms-full.txt
+
+- `/llms.txt` follows the llms.txt convention: an `# open-points` title, a one-paragraph summary, a `## Sections` list of links (cards, programs, airlines, alliances, issuers, charts, transfers, changes, tools, data) and an `## Optional` list that includes `/llms-full.txt`.
+- `/llms-full.txt` has one block per entity page, sorted by path: the name, the absolute URL, the page's own answer-first summary, a "Welcome offer" line on card pages (the page's offer reading: "Up to …", "None recorded", "Ended …"), and an "As of" line with the page's last change and its raw data link. It reuses the view models' summaries, so it can't disagree with the pages, and holds no history.
+- Both are built from `site/src/model/llms.ts`, as of the build's `today`. `robots.txt` points to `/llms.txt` in a comment line.
+- `site:check` fails when `/llms.txt` isn't the index, `/llms-full.txt` lacks a block for an entity page or lists one twice, either file contains `undefined`, `NaN`, `[object Object]` or `null`, or `/llms-full.txt` is over 2 MB.
+
 ## Search
 
 `npm run site:build` runs Pagefind over `site/dist/` after Astro, writing the index to `site/dist/pagefind/`. It indexes each page's `main`, skipping breadcrumbs, source lists and footers (`data-pagefind-ignore`).
@@ -59,6 +66,7 @@ The ⌘K (or Ctrl+K, or `/`) palette and `/search/` share one search UI. Before 
 - an internal link is broken;
 - `sitemap.xml` misses a page, lists one twice or one that doesn't exist, or has a `lastmod` that is missing, not a date, or after the build date; `robots.txt` is missing;
 - a feed isn't valid Atom or JSON Feed 1.1, a page's feed pair is incomplete, or a feed has no page;
+- `llms.txt` or `llms-full.txt` is missing, incomplete or over its size limit (see above);
 - the Pagefind index or the alias index is missing, or an alias points to a page that doesn't exist.
 
 ## Tools

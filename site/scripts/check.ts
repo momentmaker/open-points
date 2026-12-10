@@ -13,10 +13,11 @@ import { programView } from "../src/model/program.js";
 import { liveTools } from "../src/lib/tools.js";
 import { readVerified } from "../src/lib/status.js";
 import sharp from "sharp";
-import { jsBudgetProblems, ogImagePath, ogImageProblems, liveToolProblems, builtToolDate, toolDateProblems, brokenLinks, feedProblems, notFoundProblems, isNoindex, pagefindMetaProblems, expectedEntityPaths, missingEntityPages, pageProblems, searchProblems, sitemapProblems, strayFeeds } from "./check-lib.js";
+import { jsBudgetProblems, ogImagePath, ogImageProblems, liveToolProblems, builtToolDate, toolDateProblems, brokenLinks, feedProblems, notFoundProblems, isNoindex, pagefindMetaProblems, expectedEntityPaths, llmsProblems, missingEntityPages, pageProblems, searchProblems, sitemapProblems, strayFeeds } from "./check-lib.js";
 
 const DIST = fileURLToPath(new URL("../dist/", import.meta.url));
 const JS_BUDGET_BYTES = 40 * 1024;
+const LLMS_FULL_MAX_BYTES = 2 * 1024 * 1024;
 const NOT_FOUND = "/404.html";
 const ALIASES = "/search/aliases.json";
 
@@ -89,6 +90,8 @@ for (const html of pages.values()) {
 }
 const ownImagePaths = new Set(entityPaths.filter((path) => ogPath(path) !== "/og/site.png"));
 problems.push(...ogImageProblems(pages, ogSizes, ownImagePaths));
+const builtText = (path: string) => (files.has(path) ? readFileSync(join(DIST, path), "utf8") : null);
+problems.push(...llmsProblems(builtText("/llms.txt"), builtText("/llms-full.txt"), entityPaths, LLMS_FULL_MAX_BYTES));
 problems.push(...searchProblems(files.has(ALIASES) ? readFileSync(join(DIST, ALIASES), "utf8") : null, files, indexable));
 
 if (problems.length > 0) {
