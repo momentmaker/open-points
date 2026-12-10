@@ -266,8 +266,8 @@
     },
     {
       "id": "us/cards/amex/marriott-bevy#2026-12-offers-public",
-      "title": "Marriott Bonvoy Bevy® American Express® Card: public welcome offer: 135,000 points after $7,000 in 6 months → 85,000 points after $5,000 in 6 months (new applicants)",
-      "content_text": "Marriott Bonvoy Bevy® American Express® Card: public welcome offer: 135,000 points after $7,000 in 6 months → 85,000 points after $5,000 in 6 months (new applicants)",
+      "title": "Marriott Bonvoy Bevy® American Express® Card: public welcome offer: up to 135,000 points after $7,000 in 6 months → 85,000 points after $5,000 in 6 months (new applicants)",
+      "content_text": "Marriott Bonvoy Bevy® American Express® Card: public welcome offer: up to 135,000 points after $7,000 in 6 months → 85,000 points after $5,000 in 6 months (new applicants)",
       "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/marriott-bevy.json",
       "date_published": "2026-12-07T00:00:00Z",
       "_open_points": {
@@ -276,8 +276,8 @@
     },
     {
       "id": "us/cards/amex/marriott-brilliant#2026-12-offers-public",
-      "title": "Marriott Bonvoy Brilliant® American Express® Card: public welcome offer: 150,000 points after $8,000 in 6 months → 100,000 points after $6,000 in 6 months (new applicants)",
-      "content_text": "Marriott Bonvoy Brilliant® American Express® Card: public welcome offer: 150,000 points after $8,000 in 6 months → 100,000 points after $6,000 in 6 months (new applicants)",
+      "title": "Marriott Bonvoy Brilliant® American Express® Card: public welcome offer: up to 150,000 points after $8,000 in 6 months → 100,000 points after $6,000 in 6 months (new applicants)",
+      "content_text": "Marriott Bonvoy Brilliant® American Express® Card: public welcome offer: up to 150,000 points after $8,000 in 6 months → 100,000 points after $6,000 in 6 months (new applicants)",
       "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/marriott-brilliant.json",
       "date_published": "2026-12-07T00:00:00Z",
       "_open_points": {
@@ -526,8 +526,8 @@
     },
     {
       "id": "us/cards/amex/delta-gold#2026-12-offers-public",
-      "title": "Delta SkyMiles® Gold American Express Card: public welcome offer: 50,000 points after $2,000 in 6 months → 80,000 points after $2,000 in 6 months (new applicants)",
-      "content_text": "Delta SkyMiles® Gold American Express Card: public welcome offer: 50,000 points after $2,000 in 6 months → 80,000 points after $2,000 in 6 months (new applicants)",
+      "title": "Delta SkyMiles® Gold American Express Card: public welcome offer: 50,000 points after $2,000 in 6 months → up to 80,000 points after $2,000 in 6 months (new applicants)",
+      "content_text": "Delta SkyMiles® Gold American Express Card: public welcome offer: 50,000 points after $2,000 in 6 months → up to 80,000 points after $2,000 in 6 months (new applicants)",
       "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/delta-gold.json",
       "date_published": "2026-12-05T00:00:00Z",
       "_open_points": {
@@ -536,8 +536,8 @@
     },
     {
       "id": "us/cards/amex/delta-platinum#2026-12-offers-public",
-      "title": "Delta SkyMiles® Platinum American Express Card: public welcome offer: 80,000 points after $3,000 in 6 months → 90,000 points after $3,000 in 6 months (new applicants)",
-      "content_text": "Delta SkyMiles® Platinum American Express Card: public welcome offer: 80,000 points after $3,000 in 6 months → 90,000 points after $3,000 in 6 months (new applicants)",
+      "title": "Delta SkyMiles® Platinum American Express Card: public welcome offer: 80,000 points after $3,000 in 6 months → up to 90,000 points after $3,000 in 6 months (new applicants)",
+      "content_text": "Delta SkyMiles® Platinum American Express Card: public welcome offer: 80,000 points after $3,000 in 6 months → up to 90,000 points after $3,000 in 6 months (new applicants)",
       "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/delta-platinum.json",
       "date_published": "2026-12-05T00:00:00Z",
       "_open_points": {
@@ -546,8 +546,8 @@
     },
     {
       "id": "us/cards/amex/delta-reserve#2026-12-offers-public",
-      "title": "Delta SkyMiles® Reserve American Express Card: public welcome offer: 100,000 points after $5,000 in 6 months → 125,000 points after $5,000 in 6 months (new applicants)",
-      "content_text": "Delta SkyMiles® Reserve American Express Card: public welcome offer: 100,000 points after $5,000 in 6 months → 125,000 points after $5,000 in 6 months (new applicants)",
+      "title": "Delta SkyMiles® Reserve American Express Card: public welcome offer: up to 100,000 points after $5,000 in 6 months → up to 125,000 points after $5,000 in 6 months (new applicants)",
+      "content_text": "Delta SkyMiles® Reserve American Express Card: public welcome offer: up to 100,000 points after $5,000 in 6 months → up to 125,000 points after $5,000 in 6 months (new applicants)",
       "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/delta-reserve.json",
       "date_published": "2026-12-05T00:00:00Z",
       "_open_points": {
@@ -606,8 +606,8 @@
     },
     {
       "id": "us/cards/amex/business-gold#2026-12-offers-public",
-      "title": "American Express Business Gold Card: public welcome offer: 50,000 points after $5,000 in 3 months → 200,000 points after $15,000 in 3 months (new applicants)",
-      "content_text": "American Express Business Gold Card: public welcome offer: 50,000 points after $5,000 in 3 months → 200,000 points after $15,000 in 3 months (new applicants)",
+      "title": "American Express Business Gold Card: public welcome offer: 50,000 points after $5,000 in 3 months → up to 200,000 points after $15,000 in 3 months (new applicants)",
+      "content_text": "American Express Business Gold Card: public welcome offer: 50,000 points after $5,000 in 3 months → up to 200,000 points after $15,000 in 3 months (new applicants)",
       "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/business-gold.json",
       "date_published": "2026-12-02T00:00:00Z",
       "_open_points": {
@@ -616,8 +616,8 @@
     },
     {
       "id": "us/cards/amex/business-platinum#2026-12-offers-public",
-      "title": "The Business Platinum Card from American Express: public welcome offer: 100,000 points after $15,000 in 3 months → 300,000 points after $20,000 in 3 months (new applicants)",
-      "content_text": "The Business Platinum Card from American Express: public welcome offer: 100,000 points after $15,000 in 3 months → 300,000 points after $20,000 in 3 months (new applicants)",
+      "title": "The Business Platinum Card from American Express: public welcome offer: up to 100,000 points after $15,000 in 3 months → up to 300,000 points after $20,000 in 3 months (new applicants)",
+      "content_text": "The Business Platinum Card from American Express: public welcome offer: up to 100,000 points after $15,000 in 3 months → up to 300,000 points after $20,000 in 3 months (new applicants)",
       "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/business-platinum.json",
       "date_published": "2026-12-02T00:00:00Z",
       "_open_points": {
@@ -1376,8 +1376,8 @@
     },
     {
       "id": "us/cards/amex/marriott-bevy#2026-05-offers-public",
-      "title": "Marriott Bonvoy Bevy® American Express® Card: public welcome offer: 85,000 points after $5,000 in 6 months → 135,000 points after $7,000 in 6 months (new applicants)",
-      "content_text": "Marriott Bonvoy Bevy® American Express® Card: public welcome offer: 85,000 points after $5,000 in 6 months → 135,000 points after $7,000 in 6 months (new applicants)",
+      "title": "Marriott Bonvoy Bevy® American Express® Card: public welcome offer: 85,000 points after $5,000 in 6 months → up to 135,000 points after $7,000 in 6 months (new applicants)",
+      "content_text": "Marriott Bonvoy Bevy® American Express® Card: public welcome offer: 85,000 points after $5,000 in 6 months → up to 135,000 points after $7,000 in 6 months (new applicants)",
       "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/marriott-bevy.json",
       "date_published": "2026-05-25T00:00:00Z",
       "_open_points": {
@@ -1406,8 +1406,8 @@
     },
     {
       "id": "us/cards/amex/marriott-brilliant#2026-06-offers-public",
-      "title": "Marriott Bonvoy Brilliant® American Express® Card: public welcome offer: 100,000 points after $6,000 in 6 months → 150,000 points after $8,000 in 6 months (new applicants)",
-      "content_text": "Marriott Bonvoy Brilliant® American Express® Card: public welcome offer: 100,000 points after $6,000 in 6 months → 150,000 points after $8,000 in 6 months (new applicants)",
+      "title": "Marriott Bonvoy Brilliant® American Express® Card: public welcome offer: 100,000 points after $6,000 in 6 months → up to 150,000 points after $8,000 in 6 months (new applicants)",
+      "content_text": "Marriott Bonvoy Brilliant® American Express® Card: public welcome offer: 100,000 points after $6,000 in 6 months → up to 150,000 points after $8,000 in 6 months (new applicants)",
       "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/marriott-brilliant.json",
       "date_published": "2026-05-14T00:00:00Z",
       "_open_points": {
@@ -1526,8 +1526,8 @@
     },
     {
       "id": "us/cards/amex/gold#2026-05-offers-public",
-      "title": "American Express Gold Card: public welcome offer: 100,000 points after $6,000 in 6 months → 100,000 points after $8,000 in 6 months (new applicants)",
-      "content_text": "American Express Gold Card: public welcome offer: 100,000 points after $6,000 in 6 months → 100,000 points after $8,000 in 6 months (new applicants)",
+      "title": "American Express Gold Card: public welcome offer: 100,000 points after $6,000 in 6 months → up to 100,000 points after $8,000 in 6 months (new applicants)",
+      "content_text": "American Express Gold Card: public welcome offer: 100,000 points after $6,000 in 6 months → up to 100,000 points after $8,000 in 6 months (new applicants)",
       "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/gold.json",
       "date_published": "2026-04-01T00:00:00Z",
       "_open_points": {
@@ -1626,8 +1626,8 @@
     },
     {
       "id": "us/cards/amex/platinum#2026-02-offers-public",
-      "title": "The Platinum Card from American Express: public welcome offer: 175,000 points after $8,000 in 6 months → 175,000 points after $12,000 in 6 months (new applicants)",
-      "content_text": "The Platinum Card from American Express: public welcome offer: 175,000 points after $8,000 in 6 months → 175,000 points after $12,000 in 6 months (new applicants)",
+      "title": "The Platinum Card from American Express: public welcome offer: up to 175,000 points after $8,000 in 6 months → up to 175,000 points after $12,000 in 6 months (new applicants)",
+      "content_text": "The Platinum Card from American Express: public welcome offer: up to 175,000 points after $8,000 in 6 months → up to 175,000 points after $12,000 in 6 months (new applicants)",
       "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/platinum.json",
       "date_published": "2026-02-05T00:00:00Z",
       "_open_points": {
@@ -1766,8 +1766,8 @@
     },
     {
       "id": "us/cards/amex/delta-reserve#2025-12-offers-public",
-      "title": "Delta SkyMiles® Reserve American Express Card: public welcome offer: 60,000 points after $5,000 in 6 months → 100,000 points after $5,000 in 6 months (new applicants)",
-      "content_text": "Delta SkyMiles® Reserve American Express Card: public welcome offer: 60,000 points after $5,000 in 6 months → 100,000 points after $5,000 in 6 months (new applicants)",
+      "title": "Delta SkyMiles® Reserve American Express Card: public welcome offer: 60,000 points after $5,000 in 6 months → up to 100,000 points after $5,000 in 6 months (new applicants)",
+      "content_text": "Delta SkyMiles® Reserve American Express Card: public welcome offer: 60,000 points after $5,000 in 6 months → up to 100,000 points after $5,000 in 6 months (new applicants)",
       "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/delta-reserve.json",
       "date_published": "2025-12-26T00:00:00Z",
       "_open_points": {
