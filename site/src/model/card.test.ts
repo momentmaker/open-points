@@ -138,7 +138,7 @@ test("current terms, series, earn and transfers come from the data", () => {
   assert.deepEqual(view.fee, { cents: 79500, firstYearWaived: false });
   assert.deepEqual(view.offer, { points: 125000, extras: [], spendCents: 600000, months: 3, upTo: false, ends: null, tiers: [{ points: 125000, spendCents: 600000, months: 3 }] });
   assert.deepEqual(view.standing, { kind: "highest", count: 3, since: "2019-01-01" });
-  assert.deepEqual(view.feeSeries, [{ date: "2019-01-01", cents: 55000 }, { date: "2025-06-23", cents: 79500 }]);
+  assert.deepEqual(view.feeSeries, [{ start: "2019-01-01", end: "2019-01-01", exact: true, cents: 55000 }, { start: "2025-06-23", end: "2025-06-23", exact: true, cents: 79500 }]);
   assert.deepEqual(view.earn.map((e) => [e.category, e.points, e.channel]), [["dining", 3, "any"], ["other", 1, "any"]]);
   assert.deepEqual(view.transfers, [{ programId: "global/programs/test-air", programName: "Test Air", ratio: "1:1" }]);
 });
@@ -187,4 +187,25 @@ test("an earn rate names its taxonomy category, not the key it's stored under", 
   const ds = dataset([...baseEntities(), card(PREMIER, cardState({ earn: { "hotels-portal": portal, other: earnRate("other", 1, "1x on everything else") } }))]);
   const view = cardView(ds, PREMIER, "2026-12-09", null);
   assert.deepEqual(view.earn.map((e) => [e.category, e.points, e.channel]), [["hotels", 10, "portal"], ["other", 1, "any"]]);
+});
+
+test("an uncertain first record states the day it was in effect by, never the start of its window", () => {
+  const view = cardView(fixtureDataset({ firstEffective: { not_before: "2009-10-08", not_after: "2018-12-31" } }), PREMIER, "2026-12-09", null);
+  assert.deepEqual(view.offerSeries[0], { start: "2009-10-08", end: "2018-12-31", exact: false, points: 50000 });
+  assert.deepEqual(view.feeSeries[0], { start: "2009-10-08", end: "2018-12-31", exact: false, cents: 55000 });
+  assert.deepEqual(view.standing, { kind: "highest", count: 3, since: "2018-12-31" });
+  assert.match(view.summary, /the highest of 3 offers we've recorded since Dec 31, 2018\./);
+  assert.doesNotMatch(view.summary, /2009/);
+});
+
+test("a name that starts with \"The\" doesn't get a second article", () => {
+  const open = cardView(fixtureDataset({ name: "The Premier Card from Test Bank" }), PREMIER, "2026-12-09", null);
+  assert.match(open.summary, /^As of Dec 9, 2026, The Premier Card from Test Bank has /);
+  const closed = cardView(fixtureDataset({ name: "The Premier Card from Test Bank", status: "closed-to-new" }), PREMIER, "2026-12-09", null);
+  assert.match(closed.summary, /^The Premier Card from Test Bank is closed to new applicants\. As of Dec 9, 2026, The Premier Card from Test Bank has /);
+});
+
+test("a transfer with an empty list of required cards is open to every card", () => {
+  const ds = dataset([...baseEntities().map((e) => (e.id === "us/transfers/test-points/test-air" ? entity(e.id, { ...(e.json as { initial: { state: Record<string, unknown> } }).initial.state, requires_any_card: [] }) : e)), premierCard()]);
+  assert.deepEqual(cardView(ds, PREMIER, "2026-12-09", null).transfers.map((t) => t.programName), ["Test Air"]);
 });

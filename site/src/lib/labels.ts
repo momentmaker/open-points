@@ -1,7 +1,7 @@
 import type { Board } from "../model/board.js";
-import type { Standing } from "../model/standing.js";
+import type { SeriesPoint, Standing } from "../model/standing.js";
 import type { CardStatus } from "../model/view.js";
-import { daysUntil, points, pointsShort } from "./format.js";
+import { date, daysUntil, points, pointsShort } from "./format.js";
 
 const FRESH_DAYS = 14;
 
@@ -93,4 +93,9 @@ export function atHighBadge(o: { points: number; upTo: boolean; standing: Standi
   if (o.standing?.kind === "below-usual") return { tone: "neutral", arrow: "▼", text: `${amount} below usual` };
   if (o.standing?.kind === "above-usual") return { tone: "signal", arrow: "▲", text: `${amount} above usual` };
   return { tone: "signal", arrow: "▲", text: `${amount} high` };
+}
+
+export function seriesWhen(p: SeriesPoint, current: boolean): { text: string; window: string | null } {
+  if (p.exact) return { text: `${current ? "Since" : "From"} ${date(p.start)}`, window: null };
+  return { text: `In effect by ${date(p.end)}`, window: `started between ${date(p.start)} and ${date(p.end)}` };
 }

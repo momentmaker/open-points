@@ -30,33 +30,42 @@ export function liveOffer(state: State, date: string): unknown {
   return offer?.ends != null && offer.ends < date ? null : offer;
 }
 
-export function valueHistory(timeline: Timeline, today: string, read: (state: State) => number | null): { date: string; value: number }[] {
+export interface SeriesPoint {
+  start: string;
+  end: string;
+  exact: boolean;
+}
+
+export const inEffectBy = (p: SeriesPoint) => (p.exact ? p.start : p.end);
+
+export function valueHistory(timeline: Timeline, today: string, read: (state: State) => number | null): (SeriesPoint & { value: number })[] {
   const initial = toWindow(timeline.initial.effective);
   if (initial.end > today) return [];
-  const starts = new Map([["initial", initial.start]]);
+  const windows = new Map([["initial", initial]]);
   const settled = timeline.events.filter((e) => {
     const window = toWindow(e.effective);
-    starts.set(e.key, window.start);
+    windows.set(e.key, window);
     return window.end <= today;
   });
-  const out: { date: string; value: number }[] = [];
+  const out: (SeriesPoint & { value: number })[] = [];
   for (const step of replaySteps({ ...timeline, events: settled }, "new").steps) {
     const value = read(step.state);
     if (value === null || out.at(-1)?.value === value) continue;
-    out.push({ date: starts.get(step.key) as string, value });
+    const { start, end } = windows.get(step.key) as { start: string; end: string };
+    out.push({ start, end, exact: start === end, value });
   }
   return out;
 }
 
-export function offerHistory(timeline: Timeline, today: string): { date: string; points: number }[] {
-  return valueHistory(timeline, today, (state) => offerPoints(publicOffer(state))).map(({ date, value }) => ({ date, points: value }));
+export function offerHistory(timeline: Timeline, today: string): (SeriesPoint & { points: number })[] {
+  return valueHistory(timeline, today, (state) => offerPoints(publicOffer(state))).map(({ value, ...when }) => ({ ...when, points: value }));
 }
 
-export function standing(history: { date: string; points: number }[]): Standing {
+export function standing(history: (SeriesPoint & { points: number })[]): Standing {
   if (history.length < 2) return null;
   const current = history[history.length - 1].points;
   const count = history.length;
-  const since = history[0].date;
+  const since = inEffectBy(history[0]);
   if (history.every((h) => h.points <= current)) return { kind: "highest", count, since };
   const values = history.map((h) => h.points);
   const tally = new Map<number, number>();

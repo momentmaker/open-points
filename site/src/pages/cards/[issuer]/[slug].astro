@@ -6,11 +6,12 @@ import Timeline from "../../../components/Timeline.astro";
 import Base from "../../../layouts/Base.astro";
 import { siteData } from "../../../lib/data";
 import { date, money, points, pointsShort } from "../../../lib/format";
-import { channelText, freshTone, fxText, offerAmount, standingBadge, statusText } from "../../../lib/labels";
+import { channelText, freshTone, fxText, offerAmount, seriesWhen, standingBadge, statusText } from "../../../lib/labels";
 import { breadcrumbJsonLd, cardDescription, cardJsonLd, cardTitle, spendText } from "../../../lib/seo";
 import { readVerified } from "../../../lib/status";
 import { cardView, displayName, type CardOffer, type CardView } from "../../../model/card";
 import { categoryNames } from "../../../model/names";
+import { inEffectBy, type SeriesPoint } from "../../../model/standing";
 import { dataUrl } from "../../../model/paths";
 
 export function getStaticPaths() {
@@ -68,16 +69,17 @@ const feeSub = v.fee.firstYearWaived ? "Waived the first year" : undefined;
 const offerFirst = v.offerSeries[0];
 const offerLast = v.offerSeries.at(-1);
 const offerLabel = offerFirst && offerLast
-  ? `Welcome offer, ${date(offerFirst.date)} to ${date(offerLast.date)}: ${v.offerSeries.map((o) => pointsShort(o.points)).join(", ")} points`
+  ? `Welcome offer, ${date(inEffectBy(offerFirst))} to ${date(inEffectBy(offerLast))}: ${v.offerSeries.map((o) => pointsShort(o.points)).join(", ")} points`
   : "";
 const feeFirst = v.feeSeries[0];
 const feeLast = v.feeSeries.at(-1);
 const feeLabel = feeFirst && feeLast
-  ? `Annual fee, ${date(feeFirst.date)} to ${date(feeLast.date)}: ${v.feeSeries.map((f) => money(f.cents)).join(", ")}`
+  ? `Annual fee, ${date(inEffectBy(feeFirst))} to ${date(inEffectBy(feeLast))}: ${v.feeSeries.map((f) => money(f.cents)).join(", ")}`
   : "";
 
-const offerRowLabel = (i: number) => (historical || i < v.offerSeries.length - 1 ? "From" : "Since");
-const feeRowLabel = (i: number) => (i < v.feeSeries.length - 1 ? "From" : "Since");
+const offerWhen = (o: SeriesPoint, i: number) => seriesWhen(o, !historical && i === v.offerSeries.length - 1);
+const feeWhen = (f: SeriesPoint, i: number) => seriesWhen(f, i === v.feeSeries.length - 1);
+const inSentence = (text: string) => text.charAt(0).toLowerCase() + text.slice(1);
 
 const rawJson = dataUrl(v.id);
 const jsonLd = [
@@ -136,23 +138,24 @@ const jsonLd = [
     <h2 id="offer-history">How has the welcome offer changed?</h2>
     {v.offerSeries.length === 0 && <p>We haven't recorded a public welcome offer for this card.</p>}
     {v.offerSeries.length === 1 && offerFirst && (historical ? (
-      <p>We recorded one public welcome offer for this card: {points(offerFirst.points)} points, from {date(offerFirst.date)}. It isn't current.</p>
+      <p>We recorded one public welcome offer for this card: {points(offerFirst.points)} points, {inSentence(seriesWhen(offerFirst, false).text)}. It isn't current.</p>
     ) : (
-      <p>We've recorded one public welcome offer: {points(offerFirst.points)} points, since {date(offerFirst.date)}.</p>
+      <p>We've recorded one public welcome offer: {points(offerFirst.points)} points, {inSentence(seriesWhen(offerFirst, true).text)}.</p>
     ))}
     {v.offerSeries.length > 1 && offerFirst && (
       <>
         {historical ? (
-          <p>We recorded {v.offerSeries.length} public welcome offers for this card, the first from {date(offerFirst.date)}. None of them is current.</p>
+          <p>We recorded {v.offerSeries.length} public welcome offers for this card, the first {inSentence(seriesWhen(offerFirst, false).text)}. None of them is current.</p>
         ) : (
-          <p>We've recorded {v.offerSeries.length} public welcome offers since {date(offerFirst.date)}; the last is today's.</p>
+          <p>We've recorded {v.offerSeries.length} public welcome offers since {date(inEffectBy(offerFirst))}; the last is today's.</p>
         )}
         <div class="panel history">
           <Sparkline values={v.offerSeries.map((o) => o.points)} width={320} height={56} label={offerLabel} />
           <ol class="series">
-            {v.offerSeries.map((o, i) => (
-              <li><span class="label">{offerRowLabel(i)} {date(o.date)}</span> <span class="num">{points(o.points)} points</span></li>
-            ))}
+            {v.offerSeries.map((o, i) => {
+              const when = offerWhen(o, i);
+              return <li><span class="label">{when.text}</span> <span class="num">{points(o.points)} points</span>{when.window && <span class="window">{when.window}</span>}</li>;
+            })}
           </ol>
         </div>
       </>
@@ -162,13 +165,14 @@ const jsonLd = [
   {v.feeSeries.length >= 2 && feeFirst && (
     <section aria-labelledby="fee-history">
       <h2 id="fee-history">How has the annual fee changed?</h2>
-      <p>We've recorded {v.feeSeries.length} annual fees for new applicants since {date(feeFirst.date)}.</p>
+      <p>We've recorded {v.feeSeries.length} annual fees for new applicants since {date(inEffectBy(feeFirst))}.</p>
       <div class="panel history">
         <Sparkline values={v.feeSeries.map((f) => f.cents)} width={320} height={56} label={feeLabel} />
         <ol class="series">
-          {v.feeSeries.map((f, i) => (
-            <li><span class="label">{feeRowLabel(i)} {date(f.date)}</span> <span class="num">{money(f.cents)}</span></li>
-          ))}
+          {v.feeSeries.map((f, i) => {
+            const when = feeWhen(f, i);
+            return <li><span class="label">{when.text}</span> <span class="num">{money(f.cents)}</span>{when.window && <span class="window">{when.window}</span>}</li>;
+          })}
         </ol>
       </div>
     </section>
@@ -254,7 +258,7 @@ const jsonLd = [
 
   <footer class="meta">
     {v.verified && (
-      <p class="fresh"><span class:list={["dot", `dot--${freshTone(v.verified, today)}`]} aria-hidden="true"></span><span>Checked against the issuer's page on <time datetime={v.verified}>{date(v.verified)}</time></span></p>
+      <p class="fresh"><span class:list={["dot", `dot--${freshTone(v.verified, today)}`]} aria-hidden="true"></span><span>Last read from the issuer's page on <time datetime={v.verified}>{date(v.verified)}</time></span></p>
     )}
     <p>Data: <a href={rawJson}>raw JSON</a></p>
   </footer>
@@ -298,6 +302,7 @@ const jsonLd = [
     gap: var(--s1);
     margin: var(--s2) 0 0;
   }
+  .chips :global(.badge) { white-space: normal; }
   .tiers {
     margin: var(--s2) 0 0;
     padding-left: 1.25em;
@@ -322,9 +327,15 @@ const jsonLd = [
     display: flex;
     flex-wrap: wrap;
     align-items: baseline;
-    gap: var(--s2);
+    gap: 0 var(--s2);
   }
+  .series li + li { margin-top: var(--s1); }
   .series .label { min-width: 8.5rem; }
+  .series .window {
+    flex-basis: 100%;
+    color: var(--ink-2);
+    font-size: 0.8125rem;
+  }
   .table-wrap { padding: 0; }
   .wording {
     display: block;

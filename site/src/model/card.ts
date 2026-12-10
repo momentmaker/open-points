@@ -59,7 +59,7 @@ function transfersOf(dataset: Dataset, cardId: string, programId: string, today:
     const state = stateOf(entity, { asOf: today }) as State | null;
     if (state?.from !== programId || state.status !== "active") continue;
     const requires = state.requires_any_card as string[] | null;
-    if (requires && !requires.includes(cardId)) continue;
+    if (requires && requires.length > 0 && !requires.includes(cardId)) continue;
     const ratio = ((state.ratio_by_card as Record<string, Ratio> | null)?.[cardId] ?? state.ratio) as Ratio | null;
     out.push({ programId: state.to, programName: entityName(dataset, state.to, today, cardId), ratio: ratio ? `${ratio.from}:${ratio.to}` : null });
   }
@@ -111,7 +111,7 @@ export function cardView(dataset: Dataset, id: string, today: string, verified: 
     offerEnded: offer ? null : (recorded?.ends ?? null),
     standing: offer?.points != null ? standing(offerSeries) : null,
     offerSeries,
-    feeSeries: valueHistory(timeline, today, (s) => (s as State).annual_fee?.amount ?? null).map(({ date, value }) => ({ date, cents: value })),
+    feeSeries: valueHistory(timeline, today, (s) => (s as State).annual_fee?.amount ?? null).map(({ value, ...when }) => ({ ...when, cents: value })),
     earn: earnOf(state),
     transfers: transfersOf(dataset, id, programId, today),
     rules: rulesOf(dataset, id, today),

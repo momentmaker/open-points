@@ -47,12 +47,14 @@ function standingClause(s: CardView["standing"]): string {
   return "";
 }
 
+const definite = (name: string, article: "the" | "The") => (/^The\s/.test(name) ? name : `${article} ${name}`);
+
 export function summarize(view: Omit<CardView, "summary">, today: string): string {
   const name = displayName(view.issuerName, view.name);
   const status = STATUS_FIRST[view.status];
-  const first = status ? `The ${name} ${status}. ` : "";
+  const first = status ? `${definite(name, "The")} ${status}. ` : "";
   const offer = status ? "" : `${offerClause(view.offer, view.offerEnded)}${standingClause(view.standing)}`;
-  const terms = `As of ${date(today)}, the ${name} has ${feeClause(view.fee)}${offer}.`;
+  const terms = `As of ${date(today)}, ${definite(name, "the")} has ${feeClause(view.fee)}${offer}.`;
   const reach = view.transfers.length > 0 ? `, which transfer to ${plural(view.transfers.length, "program")}` : "";
   return `${first}${terms} Its points are ${view.programName}${reach}.`;
 }

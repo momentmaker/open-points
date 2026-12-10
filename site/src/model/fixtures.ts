@@ -101,6 +101,8 @@ export interface FixtureOptions {
   status?: "active" | "closed-to-new" | "product-change-only" | "discontinued";
   pendingFee?: { not_before: string; not_after: string; cents: number };
   existingFee?: string;
+  firstEffective?: DateSpec;
+  latestOfferEffective?: DateSpec;
 }
 
 export function premierCard(opts: FixtureOptions = {}): Entity {
@@ -112,7 +114,7 @@ export function premierCard(opts: FixtureOptions = {}): Entity {
       { op: "set", path: "/offers/public", from: offer([pointsReward(50000)], 400000, 3), to: offer([pointsReward(60000)], 400000, 3) },
     ]),
     event("2025-06-annual-fee", "2025-06-23", [{ op: "set", path: "/annual_fee", from: fee(55000), to: fee(79500) }]),
-    event("2026-10-offers-public", "2026-10-01", [{ op: "set", path: "/offers/public", from: offer([pointsReward(60000)], 400000, 3), to: latest }]),
+    event("2026-10-offers-public", opts.latestOfferEffective ?? "2026-10-01", [{ op: "set", path: "/offers/public", from: offer([pointsReward(60000)], 400000, 3), to: latest }]),
   ];
   if (opts.offers === null) {
     events.push(event("2026-11-offers", "2026-11-01", [{ op: "set", path: "/offers", from: { public: latest }, to: null }]));
@@ -125,7 +127,7 @@ export function premierCard(opts: FixtureOptions = {}): Entity {
     events.push(event("annual-fee-existing", opts.existingFee, [{ op: "set", path: "/annual_fee", from: fee(55000), to: fee(99900) }], { audience: "existing" }));
   }
   const initial = cardState({ name: { en: opts.name ?? "Premier" }, status: opts.status ?? "active" });
-  return card(PREMIER, initial, events);
+  return entity(PREMIER, initial, events, opts.firstEffective ?? "2019-01-01");
 }
 
 export function fixtureDataset(opts: FixtureOptions = {}): Dataset {

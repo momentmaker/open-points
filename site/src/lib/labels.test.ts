@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { atHighBadge, changesSplit, channelText, freshTone, fxText, networkName, offerAmount, sourceKindText, standingBadge, statusText } from "./labels.js";
+import { atHighBadge, changesSplit, channelText, freshTone, fxText, networkName, offerAmount, seriesWhen, sourceKindText, standingBadge, statusText } from "./labels.js";
 
 test("networks read as their brand names, unknown as not recorded", () => {
   assert.equal(networkName("visa"), "Visa");
@@ -67,4 +67,13 @@ test("an offer at its high is badged with its points, saying up to and which way
   assert.deepEqual(atHighBadge({ points: 100000, upTo: true, standing: highest }), { tone: "signal", arrow: "▲", text: "up to 100K high" });
   assert.deepEqual(atHighBadge({ points: 120000, upTo: false, standing: { kind: "above-usual", usual: 100000, count: 3, since: "2020-01-01" } }), { tone: "signal", arrow: "▲", text: "120K above usual" });
   assert.deepEqual(atHighBadge({ points: 60000, upTo: false, standing: { kind: "below-usual", usual: 75000, count: 3, since: "2020-01-01" } }), { tone: "neutral", arrow: "▼", text: "60K below usual" });
+});
+
+test("a history row states an exact date as since or from, and an uncertain one as in effect by its window's end", () => {
+  const exact = { start: "2025-12-22", end: "2025-12-22", exact: true };
+  const uncertain = { start: "2025-12-22", end: "2026-12-02", exact: false };
+  assert.deepEqual(seriesWhen(exact, true), { text: "Since Dec 22, 2025", window: null });
+  assert.deepEqual(seriesWhen(exact, false), { text: "From Dec 22, 2025", window: null });
+  assert.deepEqual(seriesWhen(uncertain, true), { text: "In effect by Dec 2, 2026", window: "started between Dec 22, 2025 and Dec 2, 2026" });
+  assert.deepEqual(seriesWhen(uncertain, false), { text: "In effect by Dec 2, 2026", window: "started between Dec 22, 2025 and Dec 2, 2026" });
 });
