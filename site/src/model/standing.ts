@@ -24,6 +24,12 @@ export function publicOffer(state: State | null): unknown {
   return offers?.public ?? null;
 }
 
+export function liveOffer(state: State, date: string): unknown {
+  if (state.status !== "active") return null;
+  const offer = publicOffer(state) as { ends?: string | null } | null;
+  return offer?.ends != null && offer.ends < date ? null : offer;
+}
+
 export function valueHistory(timeline: Timeline, today: string, read: (state: State) => number | null): { date: string; value: number }[] {
   const initial = toWindow(timeline.initial.effective);
   if (initial.end > today) return [];

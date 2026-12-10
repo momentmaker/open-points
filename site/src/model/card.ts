@@ -4,7 +4,7 @@ import { asOf, type Timeline } from "../../../src/replay.js";
 import { rulesGoverning } from "../../../src/rules.js";
 import { money } from "../lib/format.js";
 import { datedEvents, happened, type DatedEvent } from "./events.js";
-import { offerHistory, offerPoints, publicOffer, standing, valueHistory } from "./standing.js";
+import { liveOffer, offerHistory, offerPoints, publicOffer, standing, valueHistory } from "./standing.js";
 import { summarize } from "./summary.js";
 import type { CardOffer, CardView } from "./view.js";
 
@@ -97,8 +97,7 @@ export function cardView(dataset: Dataset, id: string, today: string, verified: 
   const [, , issuer, slug] = id.split("/");
   const programId = state.program as string;
   const recorded = state.status === "active" ? offerOf(state) : null;
-  const ended = recorded?.ends != null && recorded.ends < today;
-  const offer = ended ? null : recorded;
+  const offer = liveOffer(state, today) ? recorded : null;
   const offerSeries = offerHistory(timeline, today);
   const events = datedEvents(dataset).filter((e) => e.entityId === id && e.start <= today).reverse();
   const lastHappened = events.find((e) => happened(e, today));
@@ -116,7 +115,7 @@ export function cardView(dataset: Dataset, id: string, today: string, verified: 
     fee: { cents: state.annual_fee?.amount ?? null, firstYearWaived: state.annual_fee?.first_year_waived ?? false },
     fxBps: state.fx_fee_bps ?? null,
     offer,
-    offerEnded: ended ? (recorded?.ends ?? null) : null,
+    offerEnded: offer ? null : (recorded?.ends ?? null),
     standing: offer?.points != null ? standing(offerSeries) : null,
     offerSeries,
     feeSeries: valueHistory(timeline, today, (s) => (s as State).annual_fee?.amount ?? null).map(({ date, value }) => ({ date, cents: value })),

@@ -130,3 +130,38 @@ export function premierCard(opts: FixtureOptions = {}): Entity {
 export function fixtureDataset(opts: FixtureOptions = {}): Dataset {
   return dataset([...baseEntities(), premierCard(opts)]);
 }
+
+export function withEvents(base: Entity, extra: TimelineEvent[]): Entity {
+  const json = base.json as Timeline;
+  return entity(base.id, json.initial.state, [...json.events, ...extra], json.initial.effective);
+}
+
+export const HOTEL = "us/cards/test-bank/hotel";
+export const CLOSED = "us/cards/test-bank/closed";
+export const BASIC = "us/cards/test-bank/basic";
+export const ALLIANCE = "global/alliances/test-alliance";
+
+export function boardDataset(): Dataset {
+  const premier = withEvents(premierCard(), [
+    event("2026-12-annual-fee", "2026-12-05", [{ op: "set", path: "/annual_fee", from: fee(79500), to: fee(89500) }]),
+  ]);
+
+  const hotelBefore = offer([pointsReward(100000)], 300000, 3);
+  const hotelNow = offer([pointsReward(130000), { type: "certificate", label: "Free Night Reward" }], 300000, 6, { ends: "2027-01-13" });
+  const hotel = entity(HOTEL, cardState({ name: { en: "Hotel" }, family: "hotel", offers: { public: hotelBefore } }), [
+    event("2026-12-offers-public", "2026-12-02", [{ op: "set", path: "/offers/public", from: hotelBefore, to: hotelNow }]),
+    event("2026-12-annual-fee", { not_before: "2026-12-01", not_after: "2026-12-31" }, [{ op: "set", path: "/annual_fee", from: fee(55000), to: fee(69500) }]),
+  ], "2020-01-01");
+
+  const closed = card(CLOSED, cardState({ name: { en: "Closed" }, family: "closed", offers: { public: offer([pointsReward(200000)], 1000000, 6) } }), [
+    event("2024-03-status", "2024-03-01", [{ op: "set", path: "/status", from: "active", to: "closed-to-new" }]),
+  ]);
+
+  const basic = card(BASIC, cardState({ name: { en: "Basic" }, family: "basic", offers: null }));
+
+  const alliance = entity(ALLIANCE, { members: { ta: true, tb: true }, members_complete: true, name: { en: "Test Alliance" } }, [
+    event("2026-12-members", "2026-12-16", [{ op: "remove", path: "/members/tb", from: true }], { audience: "all" }),
+  ]);
+
+  return dataset([...baseEntities(), premier, hotel, closed, basic, alliance]);
+}
