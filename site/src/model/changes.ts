@@ -1,5 +1,5 @@
 import type { Dataset } from "../../../src/dataset.js";
-import { date, inDays, monthYear, plural } from "../lib/format.js";
+import { date, inDays, listText, monthYear, plural } from "../lib/format.js";
 import { whenText } from "../lib/labels.js";
 import { datedEvents, type DatedEvent, type EventKind } from "./events.js";
 import {
@@ -131,13 +131,22 @@ export function changesIndex(dataset: Dataset, today: string): ChangesIndex {
   };
 }
 
+function upcomingWhen(item: UpcomingItem): string {
+  if (item.exact) return `${whenText(item)}, ${inDays(item.days)}`;
+  if (item.by) return `by ${date(item.end)} (date uncertain), ${inDays(item.days)} at the latest`;
+  return `${whenText(item)}, ${inDays(item.days)} at the earliest`;
+}
+
+function aheadParts(events: number, offerEnds: number): string[] {
+  return [...(events > 0 ? [plural(events, "dated change")] : []), ...(offerEnds > 0 ? [plural(offerEnds, "offer end date")] : [])];
+}
+
 function comingUpSummary(items: UpcomingItem[], also: UpcomingItem[], events: number, offerEnds: number, today: string): string {
   const next = items[0];
   if (next) {
-    const when = next.exact ? `${whenText(next)}, ${inDays(next.days)}` : `${whenText(next)}, ${inDays(next.days)} at the earliest`;
-    const ahead = `${plural(events, "dated change")} and ${plural(offerEnds, "offer end date")} ${events + offerEnds === 1 ? "is" : "are"} ahead`;
+    const ahead = `${listText(aheadParts(events, offerEnds))} ${events + offerEnds === 1 ? "is" : "are"} ahead`;
     const extra = also.length > 0 ? `, plus ${plural(also.length, "change")} listed at the end that this page doesn't yet put in words` : "";
-    return `Next: ${next.text}, ${when}. In all, ${ahead}${extra}.`;
+    return `Next: ${next.text}, ${upcomingWhen(next)}. In all, ${ahead}${extra}.`;
   }
   if (also.length > 0) {
     return `No dated change we can describe or offer end date is ahead, but ${plural(also.length, "change")} ${also.length === 1 ? "is" : "are"} scheduled; ${also.length === 1 ? "it's" : "they're"} listed below.`;

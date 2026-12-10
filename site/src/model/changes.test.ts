@@ -8,7 +8,7 @@ import { board } from "./board.js";
 import { BANK, HOTEL_PROGRAM, programDataset, transfer } from "./program-fixtures.js";
 import { changeMonths, changesIndex, comingUpView, filterKey } from "./changes.js";
 import {
-  ALLIANCE, BASIC, baseEntities, boardDataset, card, cardState, dataset, earnRate, entity, event, fee, offer, PREMIER, pointsReward, withEvents,
+  ALLIANCE, BASIC, baseEntities, boardDataset, card, cardState, carrier, dataset, earnRate, entity, event, fee, offer, PREMIER, pointsReward, withEvents,
 } from "./fixtures.js";
 
 const TODAY = "2026-12-09";
@@ -234,12 +234,30 @@ test("coming up keeps a window as a window, lists chart updates and names schedu
   ]) : e)));
   const view = comingUpView(late, TODAY);
   const march = view.months.find((m) => m.month === "2027-03")!.items[0];
-  assert.deepEqual([march.start, march.end, march.exact, march.days], ["2027-03-01", "2027-03-31", false, daysTo("2027-03-01")]);
+  assert.deepEqual([march.start, march.end, march.exact, march.by, march.days], ["2027-03-01", "2027-03-31", false, false, daysTo("2027-03-01")]);
   assert.deepEqual(view.months.find((m) => m.month === "2027-01")!.items.map((i) => [i.date, i.days, i.text]), [
     ["2027-01-05", 27, "Test Air award chart updated"],
     ["2027-01-13", 35, "Test Bank Hotel offer ends"],
   ]);
   assert.deepEqual(view.also.map((i) => [i.date, i.days, i.text]), [["2027-02-10", daysTo("2027-02-10"), "Test Air"]]);
+});
+
+test("coming up dates a window wider than a month by its end, since the start says little", () => {
+  const wide = dataset([...boardDataset().entities.values()].map((e) => (e.id === ALLIANCE ? withEvents(e, [
+    event("2027-ta-exit", { not_before: "2027-01-01", not_after: "2027-06-30" }, [{ op: "set", path: "/members", from: { ta: true, tb: true }, to: { tb: true } }], { audience: "all" }),
+  ]) : e)));
+  const view = comingUpView(wide, TODAY);
+  const item = view.months.flatMap((m) => m.items).find((i) => i.text === "Test Airways A leaves Test Alliance")!;
+  assert.deepEqual([item.by, item.date, item.days], [true, "2027-06-30", daysTo("2027-06-30")]);
+  assert.ok(view.months.find((m) => m.month === "2027-06")!.items.includes(item));
+});
+
+test("coming up says by when the next change's window is wider than a month", () => {
+  const alliance = entity(ALLIANCE, { members: { ta: true }, members_complete: true, name: { en: "Test Alliance" } }, [
+    event("2027-ta-exit", { not_before: "2026-12-20", not_after: "2027-03-31" }, [{ op: "set", path: "/members", from: { ta: true }, to: {} }], { audience: "all" }),
+  ]);
+  const wide = dataset([...baseEntities(), carrier("ta", "Test Airways A"), alliance]);
+  assert.match(comingUpView(wide, TODAY).summary, /^Next: Test Airways A leaves Test Alliance, by Mar 31, 2027 \(date uncertain\), in 112 days at the latest\. In all, 1 dated change is ahead\.$/);
 });
 
 const daysTo = (iso: string) => Math.round((Date.parse(iso) - Date.parse(TODAY)) / 86_400_000);

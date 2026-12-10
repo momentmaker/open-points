@@ -141,7 +141,9 @@ const whatChanged = withWindow(b.whatChanged);
             <ul class="rows">
               {comingUp.map((item) => (
                 <li class="row dated">
-                  {item.window === null ? (
+                  {item.by ? (
+                    <span class="when num">by <time datetime={item.end}>{boardDate(item.end, today)}</time></span>
+                  ) : item.window === null ? (
                     <time class="when num" datetime={item.date}>{boardDate(item.date, today)}</time>
                   ) : (
                     <span class="when num">

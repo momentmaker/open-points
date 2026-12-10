@@ -21,7 +21,7 @@ export interface ListItem {
   keys: string[];
 }
 
-export type UpcomingItem = ListItem & { days: number };
+export type UpcomingItem = ListItem & { days: number; by: boolean };
 
 export interface ChangeCounts {
   total: number;
@@ -162,14 +162,20 @@ export function offerEndItems(cards: Cards): ListItem[] {
   });
 }
 
+const WIDE_WINDOW_DAYS = 31;
+
+const datedByEnd = (w: { exact: boolean; start: string; end: string }) => !w.exact && daysUntil(w.start, w.end) > WIDE_WINDOW_DAYS;
+
+const upcomingDate = (e: DatedEvent) => (datedByEnd(e) ? e.end : e.start);
+
 const withDays = (items: ListItem[], today: string): UpcomingItem[] =>
-  [...items].sort((a, b) => order(a.date, b.date)).map((i) => ({ ...i, days: daysUntil(today, i.date) }));
+  [...items].sort((a, b) => order(a.date, b.date)).map((i) => ({ ...i, days: daysUntil(today, i.date), by: datedByEnd(i) }));
 
 export function upcomingItems(dataset: Dataset, cards: Cards, events: DatedEvent[], today: string): UpcomingItem[] {
-  const future = listItems(dataset, cards, events.filter((e) => upcomingListable(e, cards, today)), (e) => e.start, today);
+  const future = listItems(dataset, cards, events.filter((e) => upcomingListable(e, cards, today)), upcomingDate, today);
   return withDays([...future, ...offerEndItems(cards)], today);
 }
 
 export function upcomingUnworded(dataset: Dataset, cards: Cards, events: DatedEvent[], today: string): UpcomingItem[] {
-  return withDays(unwordedItems(dataset, cards, events.filter((e) => upcomingListable(e, cards, today)), (e) => e.start, today), today);
+  return withDays(unwordedItems(dataset, cards, events.filter((e) => upcomingListable(e, cards, today)), upcomingDate, today), today);
 }

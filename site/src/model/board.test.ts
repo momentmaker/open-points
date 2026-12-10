@@ -200,11 +200,11 @@ test("coming up names the change and links entities to their page, or to their d
   const b = board(boardDataset(), TODAY, TODAY, null);
   assert.deepEqual(b.comingUp, [
     {
-      date: "2026-12-16", start: "2026-12-16", end: "2026-12-16", exact: true, audience: "all", kind: "partner", days: 7,
+      date: "2026-12-16", start: "2026-12-16", end: "2026-12-16", exact: true, audience: "all", kind: "partner", days: 7, by: false,
       text: "Test Airways B leaves Test Alliance", path: "/alliances/test-alliance/", entityId: ALLIANCE, keys: ["2026-12-tb-exit"],
     },
     {
-      date: "2027-01-13", start: "2027-01-13", end: "2027-01-13", exact: true, audience: "new", kind: "offer", days: 35,
+      date: "2027-01-13", start: "2027-01-13", end: "2027-01-13", exact: true, audience: "new", kind: "offer", days: 35, by: false,
       text: "Test Bank Hotel offer ends", path: "/cards/test-bank/hotel/", entityId: HOTEL, keys: [],
     },
   ]);

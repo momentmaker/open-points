@@ -8,16 +8,16 @@ interface Props {
 }
 
 const { items } = Astro.props;
-const countdown = (i: UpcomingItem) => (i.exact ? inDays(i.days) : `${inDays(i.days)} at the earliest`);
+const countdown = (i: UpcomingItem) => (i.exact ? inDays(i.days) : `${inDays(i.days)} ${i.by ? "at the latest" : "at the earliest"}`);
 ---
 
 <ul class="panel items">
   {items.map((item) => (
     <li class="item">
       <span class="when num">
-        {item.exact
-          ? <time datetime={item.date}>{date(item.date)}</time>
-          : <span>{dateWindow(item.start, item.end)} <span class="uncertain">(date uncertain)</span></span>}
+        {item.exact && <time datetime={item.date}>{date(item.date)}</time>}
+        {item.by && <span>By <time datetime={item.end}>{date(item.end)}</time> <span class="uncertain">(date uncertain)</span></span>}
+        {!item.exact && !item.by && <span>{dateWindow(item.start, item.end)} <span class="uncertain">(date uncertain)</span></span>}
       </span>
       <span class="what">
         <span class="label">{eventKindText(item.kind)}</span>
