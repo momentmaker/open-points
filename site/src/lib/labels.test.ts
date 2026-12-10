@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { atHighBadge, changesSplit, channelText, eventKindText, filterText, whenText, freshTone, fxText, memberCount, minimumText, networkName, noneOrUnrecorded, offerAmount, offerUnit, seriesPoints, seriesShort, seriesWhen, poolingText, pricingText, sourceKindText, standingBadge, statusText } from "./labels.js";
+import { atHighBadge, cardCount, changesSplit, channelText, eventKindText, filterText, whenText, freshTone, fxText, memberCount, minimumText, networkName, noneOrUnrecorded, offerAmount, offerUnit, seriesPoints, seriesShort, seriesWhen, poolingText, pricingText, sourceKindText, standingBadge, statusText } from "./labels.js";
 
 test("networks read as their brand names, unknown as not recorded", () => {
   assert.equal(networkName("visa"), "Visa");
@@ -125,4 +125,8 @@ test("a member count says at least when the list may be incomplete", () => {
 test("a value recorded as none reads None, a missing one Not recorded, anything else as itself", () => {
   const program = { id: "global/programs/x", name: "X", path: "/programs/x/" };
   assert.deepEqual([noneOrUnrecorded("none"), noneOrUnrecorded(null), noneOrUnrecorded(program)], ["None", "Not recorded", program]);
+});
+
+test("a card count adds closed cards only when there are some, and drops a zero open count", () => {
+  assert.deepEqual([cardCount(3, 0), cardCount(3, 1), cardCount(0, 1), cardCount(0, 0)], ["3", "3 + 1 closed", "1 closed", "0"]);
 });

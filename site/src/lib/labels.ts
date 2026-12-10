@@ -178,3 +178,8 @@ export function memberCount(count: number, complete: boolean, word: string): str
 export function noneOrUnrecorded<T>(value: T | "none" | null): T | string {
   return value === "none" ? "None" : value === null ? "Not recorded" : value;
 }
+
+export function cardCount(open: number, closed: number): string {
+  if (closed === 0) return String(open);
+  return open === 0 ? `${closed} closed` : `${open} + ${closed} closed`;
+}

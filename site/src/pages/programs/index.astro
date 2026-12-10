@@ -1,8 +1,8 @@
 ---
 import Base from "../../layouts/Base.astro";
 import { siteData } from "../../lib/data";
-import { date, plural } from "../../lib/format";
-import { poolingText, pricingText } from "../../lib/labels";
+import { date, listText, plural } from "../../lib/format";
+import { cardCount, poolingText, pricingText } from "../../lib/labels";
 import { breadcrumbJsonLd, webPageJsonLd } from "../../lib/seo";
 import { programsIndex } from "../../model/program";
 
@@ -10,8 +10,7 @@ const { dataset, today, dataDate } = siteData();
 const groups = programsIndex(dataset, today);
 const total = groups.reduce((n, g) => n + g.programs.length, 0);
 const counts = groups.map((g) => `${g.programs.length} ${g.label.toLowerCase().replace(/ programs$/, "")}`);
-const countText = counts.length > 1 ? `${counts.slice(0, -1).join(", ")} and ${counts.at(-1)}` : counts.join("");
-const lede = `As of ${date(today)}, we track ${plural(total, "points program")}: ${countText}.`;
+const lede = `As of ${date(today)}, we track ${plural(total, "points program")}: ${listText(counts)}.`;
 const description = `${total} points programs: which cards earn each bank currency, where its points transfer and at what ratio, and which airlines each airline program can book.`;
 const url = new URL("/programs/", Astro.site).href;
 const jsonLd = [webPageJsonLd("Points programs", url, description, dataDate), breadcrumbJsonLd([{ name: "Programs", url }])];
@@ -45,7 +44,7 @@ const kindNote = (type: string) => (type === "bank" ? "Bank currencies earned wi
             {group.programs.map((p) => (
               <tr>
                 <td class="name"><a href={p.basics.path}>{p.name}</a></td>
-                {group.type === "bank" && <td class="num">{p.earnedBy.length}{p.earnedByClosed.length > 0 && ` + ${p.earnedByClosed.length} closed`}</td>}
+                {group.type === "bank" && <td class="num">{cardCount(p.earnedBy.length, p.earnedByClosed.length)}</td>}
                 {group.type === "airline" && <td>{p.operator?.name ?? "Not recorded"}</td>}
                 {group.type === "airline" && <td class="nowrap">{p.alliance?.name ?? "None recorded"}</td>}
                 {group.type !== "bank" && <td class="num">{p.transfersIn.length}</td>}
