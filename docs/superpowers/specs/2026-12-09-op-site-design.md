@@ -168,7 +168,9 @@ Each phase ends deployed at op.iexj.com.
 1. **Foundation:** design system and layout, favicons, home board readouts, card pages, cards index, about, SEO/AEO basics (titles, canonicals, sitemap, robots, JSON-LD for cards), Pages deploy with the custom domain.
 2. **Everything browsable:** programs, airlines, alliances, issuers, award charts, transfer matrix, changes, coming up, per-entity feeds, search and ⌘K.
 3. **Tools:** award price, points, compare, eligibility.
-4. **Polish:** preview images, `llms.txt` and `llms-full.txt`, the Data section and schema reference, Lighthouse and accessibility passes, FAQ JSON-LD.
+4. **Polish (done):** preview images, `llms.txt` and `llms-full.txt`, the Data section and schema reference, Lighthouse and accessibility passes, FAQ JSON-LD. Calls made:
+   - Lighthouse in CI blocks below 90 for performance (median of 3 runs, since CI scores vary) and below 95 for accessibility, best practices and SEO; `npm run site:lighthouse -- --strict` requires 95 everywhere and is run locally and recorded at review. This is a floor of 90 in CI, not the spec's 95.
+   - Zone keys on chart pages and in the award tool stay raw ("type-1", "us48-canada") until the data has zone names; naming them is a data change.
 
 ## 10. Relation to the rest of Stage 4
 

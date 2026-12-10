@@ -4,6 +4,7 @@ import { gzipSync } from "node:zlib";
 import type { Kind } from "../../src/kinds.js";
 import { isValidFullDate } from "../../src/dates.js";
 import { date } from "../src/lib/format.js";
+import { DANGLING } from "../src/lib/seo.js";
 import { OG_HEIGHT, OG_WIDTH, ogPath } from "../src/lib/og-card.js";
 import { xmlProblems } from "../src/lib/xml.js";
 
@@ -400,4 +401,26 @@ export function toolDataTextProblems(data: Record<string, string>): string[] {
       return [`${path}: is not valid JSON`];
     }
   });
+}
+
+export function metaDescription(html: string): string | null {
+  const raw = html.match(/<meta\s+name="description"\s+content="([^"]*)"/)?.[1];
+  return raw === undefined ? null : plainText(raw);
+}
+
+const COMPARISON_CLAUSE = /, (the (highest|lowest|usual)|above|below)\b[^,]*$/i;
+
+export function descriptionProblems(pages: Map<string, string>): string[] {
+  const problems: string[] = [];
+  for (const [path, html] of pages) {
+    const description = metaDescription(html);
+    if (description === null) continue;
+    const body = description.replace(/[….\s]+$/, "");
+    const last = body.split(" ").at(-1)!.replace(/[,;:]+$/, "").toLowerCase();
+    if ((body.match(/\(/g) ?? []).length > (body.match(/\)/g) ?? []).length) problems.push(`${path}: the description has an unclosed "("`);
+    if (/[\d$%]$/.test(body) && description.endsWith("…")) problems.push(`${path}: the description is cut off after a number`);
+    if (DANGLING.has(last)) problems.push(`${path}: the description ends on "${last}"`);
+    if (COMPARISON_CLAUSE.test(body) && description.endsWith("…")) problems.push(`${path}: the description ends inside a comparison clause`);
+  }
+  return problems;
 }

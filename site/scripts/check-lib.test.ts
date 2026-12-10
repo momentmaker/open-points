@@ -4,7 +4,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { gzipSync } from "node:zlib";
 import assert from "node:assert/strict";
-import { leakedTextProblems, toolDataTextProblems, faqProblems, jsBudgetProblems, ogImageProblems, liveToolProblems, builtToolDate, toolDateProblems, brokenLinks, feedProblems, notFoundProblems, isNoindex, pagefindMetaProblems, expectedEntityPaths, llmsProblems, missingEntityPages, pageProblems, searchProblems, sitemapProblems, strayFeeds } from "./check-lib.js";
+import { descriptionProblems, leakedTextProblems, toolDataTextProblems, faqProblems, jsBudgetProblems, ogImageProblems, liveToolProblems, builtToolDate, toolDateProblems, brokenLinks, feedProblems, notFoundProblems, isNoindex, pagefindMetaProblems, expectedEntityPaths, llmsProblems, missingEntityPages, pageProblems, searchProblems, sitemapProblems, strayFeeds } from "./check-lib.js";
 import { entityPath, pagePath } from "../src/model/paths.js";
 import type { Kind } from "../../src/kinds.js";
 
@@ -397,4 +397,25 @@ test("a tool data file with a string value that leaked is reported with its path
 
 test("a tool data file that is not JSON is reported by name", () => {
   assert.deepEqual(toolDataTextProblems({ "/tools/data/bad.json": "{nope" }), ["/tools/data/bad.json: is not valid JSON"]);
+});
+
+const withDescription = (content: string) => `<head><meta name="description" content="${content}"></head>`;
+
+test("a built description that is cut mid-clause is reported, a clean one is not", () => {
+  const pages = new Map([
+    ["/cards/open/", withDescription("Earn 60,000 points (after $4,000 in spend…")],
+    ["/cards/number/", withDescription("Earn points after spending $4,000…")],
+    ["/cards/dangling/", withDescription("A card with a fee of $95 and…")],
+    ["/cards/clause/", withDescription("Offer of 60,000 points, below the usual range…")],
+    ["/cards/ok/", withDescription("Earn 60,000 points (after $4,000 in spend). No annual fee.")],
+    ["/cards/plain/", withDescription("Earn 80,000 points after spending $4,000 &amp; more…")],
+    ["/cards/whole/", withDescription("A 90,000-point offer, above the usual 75K.")],
+    ["/cards/none/", "<head></head>"],
+  ]);
+  assert.deepEqual(descriptionProblems(pages), [
+    `/cards/open/: the description has an unclosed "("`,
+    `/cards/number/: the description is cut off after a number`,
+    `/cards/dangling/: the description ends on "and"`,
+    `/cards/clause/: the description ends inside a comparison clause`,
+  ]);
 });

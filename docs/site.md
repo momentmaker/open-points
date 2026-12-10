@@ -48,6 +48,25 @@ A value the dataset doesn't record shows as "Not recorded", never a guess or a z
 
 `/data/schema/<kind>/` is built from `schema/v0/` at build time by `site/src/model/schema-ref.ts`: one page for each entity kind's `*.state.schema.json`, one for each standalone file (`transfer-bonus`, `airports`, `categories`), `timeline` (the envelope, events and changes) and `common` (the shared definitions). The per-kind wrapper files (`card.schema.json` and the like) only point at the timeline, so they have no page of their own. A page has one table per object level (field, type, required) with an anchor per field, and links to the raw file. The schemas carry no prose descriptions, so the tables have no description column; the shared definitions show their patterns. A new schema file gets a page without a code change; a `$ref` the reference can't resolve fails the build.
 
+## Preview images
+
+Every card, program and chart page has its own 1200×630 preview image at `/og/<page path>.png`; every other page uses `/og/site.png`. `site/scripts/og.ts` draws them (satori to SVG, sharp to PNG) before each build, from the card model in `site/src/lib/og-card.ts`, which reads the same view models as the pages, so an "up to" offer, an ended offer and "no current public offer" say what the page says. A title that doesn't fit in two lines at 64 px is redrawn at 52, then 44 px; a draw that still overflows the frame is a warning in the build log.
+
+The cache is `site/.cache/og/` (git-ignored), one PNG per card, named by a SHA-256 of the card's content and `RENDERER_VERSION` (satori's version plus a hash of `og.ts`, `og-card.ts` and the fonts, so changing how images are drawn redraws them all). A data change that alters a card's content gives it a new name and redraws only that image; every other image is reused, and cache files no page uses any more are deleted. A cached file that is missing, cut off, or not a 1200×630 PNG is redrawn, never an error. CI restores the folder with `actions/cache`, keyed on `og.ts` and `og-card.ts`, so changing the drawing code starts a fresh cache.
+
+To force a redraw of everything, delete the folder (`rm -rf site/.cache/og`) and build; in CI, change the cache key or clear the cache in the repository's Actions settings. To redraw one image, delete its file in the cache (named by hash, so clearing the folder is usually simpler). `site:check` fails when a page's `og:image` or `twitter:image` isn't an image of the build at 1200×630, `twitter:card` isn't `summary_large_image`, a card, program or chart page uses the site image, or two pages share one.
+
+## FAQ
+
+Card and program pages are the only pages with FAQ JSON-LD, because their `h2`s are questions. The questions and answers come from `site/src/model/faq.ts`, which the page, the JSON-LD and `llms-full.txt` all read. The rules:
+
+- Each answer is the first answer shown under its question (plain text, no HTML), so the structured data never says more than the page.
+- A question is only asked when the page can answer it from recorded data: no fee history question for a card whose fee never changed, no "where can the points go" claim of transfers that aren't recorded.
+- A card-gated transfer source is qualified in the answer, not listed as open to everyone.
+- An answer that returns to the first offer or fee says so in words.
+
+`site:check` fails when a FAQ question isn't an `h2`, an answer isn't in the page's text under its own question, or a page with answers in the model has no `FAQPage`.
+
 ## Feeds
 
 - `/feed.xml` (Atom) and `/feed.json` (JSON Feed 1.1): the latest 50 changes across the site, newest first.
@@ -79,6 +98,9 @@ The ⌘K (or Ctrl+K, or `/`) palette and `/search/` share one search UI. Before 
 - `sitemap.xml` misses a page, lists one twice or one that doesn't exist, or has a `lastmod` that is missing, not a date, or after the build date; `robots.txt` is missing;
 - a feed isn't valid Atom or JSON Feed 1.1, a page's feed pair is incomplete, or a feed has no page;
 - `llms.txt` or `llms-full.txt` is missing, incomplete or over its size limit (see above);
+- a page's meta description has an unclosed "(", ends on a dangling word ("and", "the", "up"…, the `DANGLING` list in `site/src/lib/seo.ts`), is cut after a number, or is cut inside a ", above/below the usual…" comparison clause (every built page, not just cards);
+- a preview image problem (see Preview images);
+- a page's visible text or a tool data file shows `undefined`, `NaN` or `[object Object]`;
 - the Pagefind index or the alias index is missing, or an alias points to a page that doesn't exist.
 
 ## Tools

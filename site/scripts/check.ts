@@ -15,7 +15,7 @@ import { categoryNames } from "../src/model/names.js";
 import { liveTools } from "../src/lib/tools.js";
 import { readVerified } from "../src/lib/status.js";
 import sharp from "sharp";
-import { leakedTextProblems, toolDataTextProblems, faqProblems, jsBudgetProblems, ogImagePath, ogImageProblems, liveToolProblems, builtToolDate, toolDateProblems, brokenLinks, feedProblems, notFoundProblems, isNoindex, pagefindMetaProblems, expectedEntityPaths, llmsProblems, missingEntityPages, pageProblems, searchProblems, sitemapProblems, strayFeeds } from "./check-lib.js";
+import { descriptionProblems, leakedTextProblems, toolDataTextProblems, faqProblems, jsBudgetProblems, ogImagePath, ogImageProblems, liveToolProblems, builtToolDate, toolDateProblems, brokenLinks, feedProblems, notFoundProblems, isNoindex, pagefindMetaProblems, expectedEntityPaths, llmsProblems, missingEntityPages, pageProblems, searchProblems, sitemapProblems, strayFeeds } from "./check-lib.js";
 
 const DIST = fileURLToPath(new URL("../dist/", import.meta.url));
 const JS_BUDGET_BYTES = 40 * 1024;
@@ -92,7 +92,7 @@ problems.push(...jsBudgetProblems(DIST, JS_BUDGET_BYTES));
 const toolData = Object.fromEntries([...files].filter((path) => path.startsWith("/tools/data/") && path.endsWith(".json")).map((path) => [path, readFileSync(join(DIST, path), "utf8")]));
 if (Object.keys(toolData).length === 0) problems.push("no tool data files were built");
 problems.push(...toolDateProblems(pages, toolData, process.env.OP_TODAY ?? builtToolDate(toolData, today)));
-problems.push(...leakedTextProblems(pages), ...toolDataTextProblems(toolData));
+problems.push(...descriptionProblems(pages), ...leakedTextProblems(pages), ...toolDataTextProblems(toolData));
 const ogSizes = new Map<string, { width: number; height: number } | null>();
 for (const html of pages.values()) {
   const image = ogImagePath(html);
