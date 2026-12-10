@@ -4,7 +4,7 @@ import { asOf, type Timeline } from "../../../src/replay.js";
 import { canBook } from "../../../src/routes.js";
 import { entityBasics, entityOf, named, type EntityBasics, type Named, type RelatedEvents } from "./entity.js";
 import { withArticle } from "./summary.js";
-import { date, dateWindow, listText } from "../lib/format.js";
+import { date, dateWindow, listText, plural } from "../lib/format.js";
 import { entityPath } from "./paths.js";
 import { sharedGate, transferEventText, transferLines, type TransferLine } from "./transfers.js";
 
@@ -55,7 +55,6 @@ type ProgramState = {
 export const carrierId = (slug: string) => `global/carriers/${slug}`;
 export const slugOf = (id: string) => id.slice(id.lastIndexOf("/") + 1);
 export const byName = (a: { id: string; name: string }, b: { id: string; name: string }) => a.name.localeCompare(b.name, "en-US") || a.id.localeCompare(b.id);
-const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? "" : "s"}`;
 
 export function statesOf(dataset: Dataset, kind: string, today: string): [string, Record<string, any>][] {
   return [...dataset.entities.values()]
@@ -146,7 +145,7 @@ export function programsText(dataset: Dataset, ends: Named[], today: string): st
     const type = (stateOf(entityOf(dataset, end.id, end.id), { asOf: today }) as ProgramState | null)?.type ?? "retail";
     counts.set(type, (counts.get(type) ?? 0) + 1);
   }
-  const parts = TYPE_ORDER.filter((t) => counts.has(t)).map((t) => `${counts.get(t)} ${t} program${counts.get(t) === 1 ? "" : "s"}`);
+  const parts = TYPE_ORDER.filter((t) => counts.has(t)).map((t) => plural(counts.get(t) ?? 0, `${t} program`));
   return listText(parts);
 }
 

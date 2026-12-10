@@ -3,6 +3,7 @@ import Badge from "../../components/Badge.astro";
 import Base from "../../layouts/Base.astro";
 import { siteData } from "../../lib/data";
 import { date, plural } from "../../lib/format";
+import { memberCount, noneOrUnrecorded } from "../../lib/labels";
 import { breadcrumbJsonLd, webPageJsonLd } from "../../lib/seo";
 import { alliancesIndex } from "../../model/alliance";
 import { carriersIndex } from "../../model/carrier";
@@ -16,7 +17,6 @@ const lede = `As of ${date(today)}, we track ${plural(airlines.length, "airline"
 const description = `${airlines.length} airlines: each one's alliance, its frequent flyer program, and which points programs can book its flights.`;
 const url = new URL("/airlines/", Astro.site).href;
 const jsonLd = [webPageJsonLd("Airlines", url, description, dataDate), breadcrumbJsonLd([{ name: "Airlines", url }])];
-const programText = (p: (typeof airlines)[number]["program"]) => (p === "none" ? "None" : p === null ? "Not recorded" : p);
 ---
 
 <Base title="Airlines" description={description} path="/airlines/" jsonLd={jsonLd}>
@@ -29,7 +29,7 @@ const programText = (p: (typeof airlines)[number]["program"]) => (p === "none" ?
       {alliances.map((a) => (
         <li class="panel">
           <a href={a.basics.path}>{a.name}</a>
-          <span class="muted num">{plural(a.members.length, "member")}</span>
+          <span class="muted num">{memberCount(a.members.length, a.complete, "member")}</span>
         </li>
       ))}
     </ul>
@@ -52,7 +52,7 @@ const programText = (p: (typeof airlines)[number]["program"]) => (p === "none" ?
         </thead>
         <tbody>
           {airlines.map((a) => {
-            const program = programText(a.program);
+            const program = noneOrUnrecorded(a.program);
             return (
               <tr>
                 <td class="name"><a href={a.basics.path}>{a.name}</a></td>

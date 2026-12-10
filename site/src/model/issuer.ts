@@ -41,9 +41,11 @@ type Draft = Omit<IssuerView, "summary" | "basics">;
 
 function summarize(dataset: Dataset, v: Draft, today: string): string {
   if (v.cards.length + v.closed.length === 0) return `We haven't recorded any cards from ${v.name}.`;
+  const byType = programsText(dataset, v.programs, today);
+  const oneType = new Set(v.programs.map((p) => p.type)).size === 1;
   const programs = v.programs.length <= NAMED_PROGRAMS
     ? `Its cards earn ${listText(v.programs.map((p) => p.name))}.`
-    : `Its cards earn ${plural(v.programs.length, "points program")}: ${programsText(dataset, v.programs, today)}.`;
+    : oneType ? `Its cards earn ${byType}.` : `Its cards earn ${plural(v.programs.length, "points program")}: ${byType}.`;
   return `${v.name} issues ${cardsClause(v.cards.length, v.closed.length)}. ${programs}`;
 }
 

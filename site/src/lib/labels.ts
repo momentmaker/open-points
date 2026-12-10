@@ -3,7 +3,7 @@ import type { FilterKey } from "../model/changes.js";
 import type { EventKind } from "../model/events.js";
 import type { SeriesPoint, Standing } from "../model/standing.js";
 import type { CardStatus } from "../model/view.js";
-import { date, daysUntil, points, pointsShort } from "./format.js";
+import { date, daysUntil, plural, points, pointsShort } from "./format.js";
 
 const FRESH_DAYS = 14;
 
@@ -169,4 +169,12 @@ export function pricingText(chart: { pricing: string } | null): string {
 export function minimumText(minimum: number | "none" | null): string {
   if (minimum === null) return "Not recorded";
   return minimum === "none" ? "None" : points(minimum);
+}
+
+export function memberCount(count: number, complete: boolean, word: string): string {
+  return complete ? plural(count, word) : `at least ${plural(count, word)}`;
+}
+
+export function noneOrUnrecorded<T>(value: T | "none" | null): T | string {
+  return value === "none" ? "None" : value === null ? "Not recorded" : value;
 }

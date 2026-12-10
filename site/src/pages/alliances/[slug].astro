@@ -3,8 +3,9 @@ import Badge from "../../components/Badge.astro";
 import EntityPage from "../../components/EntityPage.astro";
 import Readout from "../../components/Readout.astro";
 import { siteData } from "../../lib/data";
+import { noneOrUnrecorded } from "../../lib/labels";
 import { allianceTitle, entityDescription, webPageJsonLd } from "../../lib/seo";
-import { allianceView, type AllianceView, type CarrierProgram } from "../../model/alliance";
+import { allianceView, type AllianceView } from "../../model/alliance";
 import { windowText } from "../../model/program";
 import { entityFeedLinks } from "../../model/feed";
 
@@ -27,7 +28,6 @@ const url = new URL(basics.path, Astro.site).href;
 const title = allianceTitle(v);
 const description = entityDescription(v.summary);
 const leaving = v.members.filter((m) => m.leaves !== null).length;
-const programText = (p: CarrierProgram) => (p === "none" ? "None" : p === null ? "Not recorded" : p);
 ---
 
 <EntityPage
@@ -66,7 +66,7 @@ const programText = (p: CarrierProgram) => (p === "none" ? "None" : p === null ?
           </thead>
           <tbody>
             {v.members.map((m) => {
-              const program = programText(m.program);
+              const program = noneOrUnrecorded(m.program);
               return (
                 <tr>
                   <td class="name">

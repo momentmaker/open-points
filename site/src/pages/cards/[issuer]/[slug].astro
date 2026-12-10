@@ -4,7 +4,7 @@ import EntityPage from "../../../components/EntityPage.astro";
 import Readout from "../../../components/Readout.astro";
 import Sparkline from "../../../components/Sparkline.astro";
 import { siteData } from "../../../lib/data";
-import { date, money, points } from "../../../lib/format";
+import { date, money, plural, points } from "../../../lib/format";
 import { channelText, fxText, offerAmount, offerUnit, seriesPoints, seriesShort, seriesWhen, standingBadge, statusText } from "../../../lib/labels";
 import { cardDescription, cardJsonLd, cardTitle, spendText } from "../../../lib/seo";
 import { readVerified } from "../../../lib/status";
@@ -40,7 +40,6 @@ const offer = v.offer;
 const tiered = offer !== null && offer.tiers.length > 1;
 const ends = offer?.ends ?? null;
 const historical = offer === null || offer.points === null;
-const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? "" : "s"}`;
 
 function offerValue(): string {
   if (status) return "None";

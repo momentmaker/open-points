@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { atHighBadge, changesSplit, channelText, eventKindText, filterText, whenText, freshTone, fxText, minimumText, networkName, offerAmount, offerUnit, seriesPoints, seriesShort, seriesWhen, poolingText, pricingText, sourceKindText, standingBadge, statusText } from "./labels.js";
+import { atHighBadge, changesSplit, channelText, eventKindText, filterText, whenText, freshTone, fxText, memberCount, minimumText, networkName, noneOrUnrecorded, offerAmount, offerUnit, seriesPoints, seriesShort, seriesWhen, poolingText, pricingText, sourceKindText, standingBadge, statusText } from "./labels.js";
 
 test("networks read as their brand names, unknown as not recorded", () => {
   assert.equal(networkName("visa"), "Visa");
@@ -114,4 +114,15 @@ test("a change's kind reads as one word, and each filter names what it shows", (
 test("a change's date reads as a day, or as a window when the record isn't exact", () => {
   assert.equal(whenText({ exact: true, start: "2026-12-09", end: "2026-12-09" }), "on Dec 9, 2026");
   assert.equal(whenText({ exact: false, start: "2026-11-01", end: "2026-11-30" }), "between Nov 1, 2026 and Nov 30, 2026");
+});
+
+test("a member count says at least when the list may be incomplete", () => {
+  assert.equal(memberCount(26, true, "member"), "26 members");
+  assert.equal(memberCount(1, true, "member airline"), "1 member airline");
+  assert.equal(memberCount(26, false, "member"), "at least 26 members");
+});
+
+test("a value recorded as none reads None, a missing one Not recorded, anything else as itself", () => {
+  const program = { id: "global/programs/x", name: "X", path: "/programs/x/" };
+  assert.deepEqual([noneOrUnrecorded("none"), noneOrUnrecorded(null), noneOrUnrecorded(program)], ["None", "Not recorded", program]);
 });

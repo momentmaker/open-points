@@ -55,6 +55,13 @@ test("an issuer whose cards earn more than three programs counts them by kind", 
   assert.match(v.summary, /Its cards earn 4 points programs: 1 bank program and 3 airline programs\.$/);
 });
 
+test("an issuer whose many programs are all one type names the type once", () => {
+  const cobrands = ["a", "b", "c", "d"].map((slug) => program(`global/programs/air-${slug}`, { type: "airline" }));
+  const cards = ["a", "b", "c", "d"].map((slug) => card(`us/cards/lonely-bank/air-${slug}`, cardState({ issuer: LONELY, name: { en: `Air ${slug}` }, family: `air-${slug}`, program: `global/programs/air-${slug}` })));
+  const v = issuerView(programDataset([issuer(LONELY, "Lonely Bank"), ...cobrands, ...cards]), LONELY, TODAY);
+  assert.match(v.summary, /Its cards earn 4 airline programs\.$/);
+});
+
 test("an issuer with no cards says we haven't recorded any", () => {
   const v = issuerView(programDataset([issuer(LONELY, "Lonely Bank")]), LONELY, TODAY);
   assert.deepEqual([v.cards, v.closed, v.programs], [[], [], []]);

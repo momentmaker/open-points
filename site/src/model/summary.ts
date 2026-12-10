@@ -1,4 +1,4 @@
-import { date, money, points, pointsShort } from "../lib/format.js";
+import { date, money, plural, points, pointsShort } from "../lib/format.js";
 import { VARIES } from "../lib/labels.js";
 import { displayName } from "./names.js";
 import type { CardView } from "./view.js";
@@ -10,7 +10,6 @@ function article(phrase: string): "a" | "an" {
 }
 
 export const withArticle = (phrase: string) => `${article(phrase)} ${phrase}`;
-const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? "" : "s"}`;
 
 const STATUS_FIRST: Partial<Record<CardView["status"], string>> = {
   "closed-to-new": "is closed to new applicants",

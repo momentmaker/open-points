@@ -1,7 +1,7 @@
 ---
 import Base from "../../layouts/Base.astro";
 import { siteData } from "../../lib/data";
-import { date } from "../../lib/format";
+import { date, plural } from "../../lib/format";
 import { poolingText, pricingText } from "../../lib/labels";
 import { breadcrumbJsonLd, webPageJsonLd } from "../../lib/seo";
 import { programsIndex } from "../../model/program";
@@ -9,7 +9,6 @@ import { programsIndex } from "../../model/program";
 const { dataset, today, dataDate } = siteData();
 const groups = programsIndex(dataset, today);
 const total = groups.reduce((n, g) => n + g.programs.length, 0);
-const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? "" : "s"}`;
 const counts = groups.map((g) => `${g.programs.length} ${g.label.toLowerCase().replace(/ programs$/, "")}`);
 const countText = counts.length > 1 ? `${counts.slice(0, -1).join(", ")} and ${counts.at(-1)}` : counts.join("");
 const lede = `As of ${date(today)}, we track ${plural(total, "points program")}: ${countText}.`;

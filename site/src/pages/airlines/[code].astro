@@ -4,7 +4,7 @@ import EntityPage from "../../components/EntityPage.astro";
 import Readout from "../../components/Readout.astro";
 import { siteData } from "../../lib/data";
 import { date, plural } from "../../lib/format";
-import { pricingText } from "../../lib/labels";
+import { noneOrUnrecorded, pricingText } from "../../lib/labels";
 import { carrierJsonLd, carrierTitle, entityDescription } from "../../lib/seo";
 import { carrierView, type CarrierView } from "../../model/carrier";
 import { windowText } from "../../model/program";
@@ -30,9 +30,11 @@ const url = new URL(basics.path, Astro.site).href;
 const { today } = siteData();
 const pricedBy = v.charts.filter((c) => c.bookable);
 const namedOnly = v.charts.filter((c) => !c.bookable);
-const programId = typeof v.program === "object" && v.program !== null ? v.program.id : null;
-const programValue = v.program === "none" ? "None" : v.program === null ? "Not recorded" : v.program.name;
-const programHref = typeof v.program === "object" && v.program !== null ? v.program.path : undefined;
+const program = noneOrUnrecorded(v.program);
+const own = typeof program === "string" ? null : program;
+const programId = own?.id ?? null;
+const programValue = typeof program === "string" ? program : program.name;
+const programHref = own?.path;
 
 function allianceSub(): string | undefined {
   if (v.alliance?.leaves) return `Leaves ${windowText(v.alliance.leaves)}`;

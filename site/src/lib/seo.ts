@@ -8,7 +8,7 @@ import type { ProgramView } from "../model/program.js";
 import { withArticle } from "../model/summary.js";
 import type { CardOffer, CardView } from "../model/view.js";
 import { dateWindow, listText, money, plural, points } from "./format.js";
-import { VARIES } from "./labels.js";
+import { memberCount, VARIES } from "./labels.js";
 
 const TEXT_MAX = 160;
 
@@ -149,7 +149,7 @@ export function carrierJsonLd(v: CarrierView, url: string): object {
 }
 
 export function allianceTitle(v: AllianceView): string {
-  return entityTitle(v.name, [plural(v.members.length, "member airline"), plural(v.programs.length, "program")]);
+  return entityTitle(v.name, [memberCount(v.members.length, v.complete, "member airline"), plural(v.programs.length, "program")]);
 }
 
 export function issuerTitle(v: IssuerView): string {

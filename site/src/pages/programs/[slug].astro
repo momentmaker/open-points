@@ -5,7 +5,7 @@ import NameList from "../../components/NameList.astro";
 import Readout from "../../components/Readout.astro";
 import TransferTable from "../../components/TransferTable.astro";
 import { siteData } from "../../lib/data";
-import { listText } from "../../lib/format";
+import { listText, plural } from "../../lib/format";
 import { poolingText, pricingText } from "../../lib/labels";
 import { entityDescription, programJsonLd, programTitle } from "../../lib/seo";
 import { outsidePartners, programView, windowText, type ProgramView } from "../../model/program";
@@ -28,7 +28,6 @@ interface Props {
 const { view: v } = Astro.props;
 const { basics } = v;
 const url = new URL(basics.path, Astro.site).href;
-const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? "" : "s"}`;
 
 const KINDS: Record<string, string> = { bank: "Bank program", airline: "Airline program", hotel: "Hotel program", retail: "Retail program" };
 const earning = v.earnedBy.length + v.earnedByClosed.length;

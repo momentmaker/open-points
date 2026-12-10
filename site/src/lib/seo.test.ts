@@ -256,6 +256,11 @@ test("alliance and issuer titles count what the page lists", () => {
   assert.equal(issuerTitle(known(issuerView(programDataset(), "us/issuers/test-bank", "2026-12-09"))), "Test Bank: 3 cards, 1 points program");
 });
 
+test("an alliance title doesn't claim the whole member count when the list may be incomplete", () => {
+  const incomplete = entity(ALLIANCE, { members: { ta: true, tb: true }, members_complete: false, name: { en: "Test Alliance" } });
+  assert.equal(allianceTitle(known(allianceView(programDataset([incomplete]), ALLIANCE, "2026-12-09"))), "Test Alliance: at least 2 member airlines, 2 programs");
+});
+
 const chartState = (overrides: Record<string, unknown>) => ({
   program: AIR, pricing: "chart", unit: { kind: "points" }, one_way: "allowed", distance_basis: "trip", seasons: null,
   zones: { asia: { countries: ["JP"], regions: [], regions_exclude: [], airports_include: [], airports_exclude: [] } },

@@ -31,12 +31,12 @@ export interface AllianceView {
 
 type AllianceState = { members: Record<string, true>; members_complete: boolean };
 
-const members = (value: unknown): string[] => (value && typeof value === "object" ? Object.keys(value).filter((k) => (value as Record<string, unknown>)[k]) : []);
+const memberSlugs = (value: unknown): string[] => (value && typeof value === "object" ? Object.keys(value).filter((k) => (value as Record<string, unknown>)[k]) : []);
 
 export function memberMoves(change: Change): { joins: string[]; leaves: string[] } {
   if (change.path === "/members") {
-    const before = members("from" in change ? change.from : null);
-    const after = members("to" in change ? change.to : null);
+    const before = memberSlugs("from" in change ? change.from : null);
+    const after = memberSlugs("to" in change ? change.to : null);
     return { joins: after.filter((m) => !before.includes(m)), leaves: before.filter((m) => !after.includes(m)) };
   }
   const slug = change.path.slice("/members/".length);
