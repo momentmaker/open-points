@@ -1,0 +1,125 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { baseEntities, card, cardState, dataset, fixtureDataset, knownCardView, offer, pointsReward, PREMIER } from "../model/fixtures.js";
+import { breadcrumbJsonLd, cardDescription, cardJsonLd, cardTitle, datasetJsonLd } from "./seo.js";
+
+const URL = "https://op.iexj.com/cards/test-bank/premier/";
+const cardView = knownCardView;
+
+test("a card's title and description come from its data", () => {
+  const v = cardView(fixtureDataset(), PREMIER, "2026-12-09", null);
+  assert.equal(cardTitle(v), "Test Bank Premier: $795 fee, 125,000-point offer");
+  assert.ok(cardDescription(v).length <= 160);
+  assert.ok(cardDescription(v).startsWith("As of Dec 9, 2026, the Test Bank Premier"));
+});
+
+test("the title doesn't repeat the issuer's name", () => {
+  const v = cardView(fixtureDataset({ name: "Test Bank Premier" }), PREMIER, "2026-12-09", null);
+  assert.equal(cardTitle(v), "Test Bank Premier: $795 fee, 125,000-point offer");
+});
+
+test("the title says when there's no offer, no fee, or the card is closed", () => {
+  assert.equal(cardTitle(cardView(fixtureDataset({ offers: null }), PREMIER, "2026-12-09", null)), "Test Bank Premier: $795 fee, no public offer");
+  const free = dataset([...baseEntities(), card(PREMIER, cardState({ annual_fee: { amount: 0, currency: "USD", first_year_waived: false, tax_included: null, waiver_condition: null } }))]);
+  assert.equal(cardTitle(cardView(free, PREMIER, "2026-12-09", null)), "Test Bank Premier: no annual fee, 50,000-point offer");
+  assert.equal(cardTitle(cardView(fixtureDataset({ status: "closed-to-new" }), PREMIER, "2026-12-09", null)), "Test Bank Premier: $795 fee, closed to new applicants");
+});
+
+test("an unrecorded fee isn't guessed in the title", () => {
+  const ds = dataset([...baseEntities(), card(PREMIER, cardState({ annual_fee: null }))]);
+  assert.equal(cardTitle(cardView(ds, PREMIER, "2026-12-09", null)), "Test Bank Premier: fee not recorded, 50,000-point offer");
+});
+
+test("a tiered offer is titled with its total", () => {
+  const tiered = offer([pointsReward(60000)], 300000, 3);
+  (tiered.tiers as object[]).push({ months: 12, rewards: [pointsReward(40000)], spend: { amount: 1000000, currency: "USD" } });
+  const ds = dataset([...baseEntities(), card(PREMIER, cardState({ offers: { public: tiered } }))]);
+  assert.equal(cardTitle(cardView(ds, PREMIER, "2026-12-09", null)), "Test Bank Premier: $550 fee, up to 100,000-point offer");
+});
+
+test("a long description is cut on a word boundary with an ellipsis", () => {
+  const v = cardView(fixtureDataset(), PREMIER, "2026-12-09", null);
+  const d = cardDescription(v);
+  assert.ok(v.summary.length > 160);
+  assert.ok(d.endsWith("…"));
+  assert.ok(v.summary.startsWith(d.slice(0, -1)));
+  assert.match(v.summary.slice(d.length - 1), /^[ ,.]/);
+});
+
+test("a short summary is the description as is", () => {
+  const v = { ...cardView(fixtureDataset(), PREMIER, "2026-12-09", null), summary: "Short." };
+  assert.equal(cardDescription(v), "Short.");
+});
+
+function graph(ld: object): { page: Record<string, any>; card: Record<string, any> } {
+  const nodes = (ld as { "@graph": Record<string, any>[] })["@graph"];
+  return { page: nodes.find((n) => n["@type"] === "WebPage") as Record<string, any>, card: nodes.find((n) => n["@type"] === "CreditCard") as Record<string, any> };
+}
+
+test("card JSON-LD is a WebPage about a CreditCard naming the issuer, fee and offer", () => {
+  const v = cardView(fixtureDataset(), PREMIER, "2026-12-09", null);
+  const ld = cardJsonLd(v, URL) as Record<string, any>;
+  assert.equal(ld["@context"], "https://schema.org");
+  const { page, card } = graph(ld);
+  assert.deepEqual(
+    [page.url, page.name, page.description, page.dateModified, page.mainEntity],
+    [URL, cardTitle(v), cardDescription(v), v.lastChanged, { "@id": card["@id"] }],
+  );
+  assert.equal(card.name, "Test Bank Premier");
+  assert.equal(card.url, URL);
+  assert.equal(card.provider.name, "Test Bank");
+  assert.equal(card.annualPercentageRate, undefined, "we don't record APRs, so we don't claim one");
+  assert.equal(card.feesAndCommissionsSpecification, "Annual fee $795");
+  assert.equal(card.offers.description, "125,000 points after $6,000 in 3 months");
+  assert.ok(!("dateModified" in card));
+  assert.ok(!("isAccessibleForFree" in card));
+});
+
+test("card JSON-LD leaves out what isn't known", () => {
+  const ds = dataset([...baseEntities(), card(PREMIER, cardState({ annual_fee: null, offers: null }))]);
+  const { card: node } = graph(cardJsonLd(cardView(ds, PREMIER, "2026-12-09", null), URL));
+  assert.ok(!("feesAndCommissionsSpecification" in node));
+  assert.ok(!("offers" in node));
+  assert.ok(!JSON.stringify(node).includes("Not recorded"));
+});
+
+test("a first-year waiver is part of the fee", () => {
+  const waived = { amount: 9500, currency: "USD", first_year_waived: true, tax_included: null, waiver_condition: null };
+  const ds = dataset([...baseEntities(), card(PREMIER, cardState({ annual_fee: waived }))]);
+  assert.equal(graph(cardJsonLd(cardView(ds, PREMIER, "2026-12-09", null), URL)).card.feesAndCommissionsSpecification, "Annual fee $95, first year waived");
+});
+
+test("an ended offer is left out of the title and JSON-LD", () => {
+  const v = cardView(fixtureDataset({ ends: "2026-12-01" }), PREMIER, "2026-12-09", null);
+  assert.equal(cardTitle(v), "Test Bank Premier: $795 fee");
+  assert.ok(!("offers" in graph(cardJsonLd(v, URL)).card));
+});
+
+test("CreditCard JSON-LD describes a tiered offer and its extras without inventing a spend", () => {
+  const tiered = offer([pointsReward(60000), { type: "certificate", label: "Free Night Reward" }], 300000, 3);
+  (tiered.tiers as object[]).push({ months: 12, rewards: [pointsReward(40000)], spend: { amount: 1000000, currency: "USD" } });
+  const ds = dataset([...baseEntities(), card(PREMIER, cardState({ offers: { public: tiered } }))]);
+  const { card: node } = graph(cardJsonLd(cardView(ds, PREMIER, "2026-12-09", null), URL));
+  assert.equal(node.offers.description, "Up to 100,000 points plus a Free Night Reward: 60,000 after $3,000 in 3 months; 40,000 after $10,000 in 12 months");
+});
+
+test("breadcrumbs are numbered from 1", () => {
+  const ld = breadcrumbJsonLd([{ name: "Cards", url: "https://op.iexj.com/cards/" }, { name: "Test Bank Premier", url: URL }]) as Record<string, any>;
+  assert.equal(ld["@type"], "BreadcrumbList");
+  assert.deepEqual(ld.itemListElement, [
+    { "@type": "ListItem", position: 1, name: "Cards", item: "https://op.iexj.com/cards/" },
+    { "@type": "ListItem", position: 2, name: "Test Bank Premier", item: URL },
+  ]);
+});
+
+test("the Dataset JSON-LD declares license, creator and where to get it", () => {
+  const ld = datasetJsonLd("2026-12-09", 97) as Record<string, any>;
+  assert.equal(ld["@type"], "Dataset");
+  assert.equal(ld.license, "https://opendatacommons.org/licenses/odbl/1-0/");
+  assert.equal(ld.creator.name, "iexj");
+  assert.deepEqual(ld.distribution, [
+    { "@type": "DataDownload", encodingFormat: "application/zip", contentUrl: "https://github.com/momentmaker/open-points/archive/refs/heads/main.zip" },
+  ]);
+  assert.equal(ld.dateModified, "2026-12-09");
+  assert.match(ld.description, /97 travel credit cards/);
+});

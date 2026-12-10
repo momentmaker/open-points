@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { sampleExtraction } from "./fixtures.js";
-import { verifyQuotes } from "./verify.js";
+import { statesDate, verifyQuotes } from "./verify.js";
 
 const PAGE = [
   "Chase Sapphire Reserve",
@@ -176,4 +176,35 @@ test("a bare multiplier quote for a different rate is dropped", () => {
   const extraction = sampleExtraction();
   extraction.earn = [{ ...extraction.earn[0], points: 1.5, quote: "1.5X" }];
   assert.deepEqual(verifyQuotes(extraction, page).extracted.earn, []);
+});
+
+const HILTON_QUOTE = "Earn 130,000 Hilton Honors Bonus Points after you spend $3,000 in the first 6 months.";
+
+function withEnds(quote: string) {
+  const extraction = sampleExtraction();
+  extraction.public_offer = {
+    value: { points: 130000, spend_minor: 300000, currency: "USD", months: 6, ends: "2027-01-13" },
+    quote,
+  };
+  return extraction;
+}
+
+test("an offer end date is kept when the quote states it", () => {
+  const quote = `${HILTON_QUOTE} Offer ends 1/13/2027.`;
+  const { extracted } = verifyQuotes(withEnds(quote), quote);
+  assert.equal(extracted.public_offer.value?.ends, "2027-01-13");
+});
+
+test("an offer end date the quote doesn't state is dropped, and the offer kept", () => {
+  const { extracted, dropped } = verifyQuotes(withEnds(HILTON_QUOTE), HILTON_QUOTE);
+  assert.equal(extracted.public_offer.value?.points, 130000);
+  assert.equal(extracted.public_offer.value?.ends, null);
+  assert.ok(dropped.includes("public_offer.ends"));
+});
+
+test("dates are recognized in the forms issuers print", () => {
+  for (const quote of ["Offer ends 1/13/2027.", "ends 01/13/27", "Apply by January 13, 2027", "through Jan. 13, 2027"]) {
+    assert.ok(statesDate(quote, "2027-01-13"), quote);
+  }
+  assert.ok(!statesDate("Offer ends 1/14/2027.", "2027-01-13"));
 });

@@ -20,6 +20,7 @@ export interface OfferState {
   tiers: { spend: Money; months: number; up_to?: true; rewards: { type: "points"; points: number; program: string }[] }[];
   eligibility_text: null;
   via: null;
+  ends?: string;
 }
 
 export interface CardFacts {
@@ -111,6 +112,7 @@ export function toCardFacts(e: ExtractedCard, programId: string, marketCurrency 
         ],
         eligibility_text: null,
         via: null,
+        ...(offer.ends ? { ends: offer.ends } : {}),
       },
     };
   }

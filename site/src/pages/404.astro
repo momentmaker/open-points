@@ -1,0 +1,26 @@
+---
+import Base from "../layouts/Base.astro";
+---
+
+<Base title="Page not found" description="We couldn't find that page on open-points." path="/404.html" noindex>
+  <p class="code label">404</p>
+  <h1>We couldn't find that page.</h1>
+  <p class="muted">The address may have a typo, or the page may have moved.</p>
+  <ul>
+    <li><a href="/">The home board</a></li>
+    <li><a href="/cards/">All cards</a></li>
+    <li><a href="/about/">About open-points</a></li>
+  </ul>
+</Base>
+
+<style>
+  .code { margin-bottom: var(--s2); }
+  ul {
+    margin: var(--s5) 0 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s2) var(--s5);
+  }
+</style>

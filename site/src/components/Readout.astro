@@ -1,0 +1,42 @@
+---
+interface Props {
+  label: string;
+  value: string;
+  sub?: string;
+}
+
+const { label, value, sub } = Astro.props;
+---
+
+<div class="panel readout">
+  <div class="head label">
+    <span>{label}</span>
+    <slot name="meta" />
+  </div>
+  <p class="value num">{value}</p>
+  {sub && <p class="sub">{sub}</p>}
+  <slot />
+</div>
+
+<style>
+  .head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: var(--s2);
+    margin-bottom: var(--s2);
+  }
+  .value {
+    margin: 0;
+    font-size: 1.5rem;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    overflow-wrap: anywhere;
+  }
+  .sub {
+    margin: var(--s1) 0 0;
+    color: var(--ink-2);
+    font-size: 0.8125rem;
+    line-height: 1.4;
+  }
+</style>

@@ -8,7 +8,7 @@
     "node": ">=22"
   },
   "scripts": {
-    "test": "node --import tsx --test \"src/**/*.test.ts\" \"pipelines/**/*.test.ts\"",
+    "test": "node --import tsx --test \"src/**/*.test.ts\" \"pipelines/**/*.test.ts\" \"site/src/**/*.test.ts\" \"site/scripts/**/*.test.ts\"",
     "typecheck": "tsc --noEmit",
     "validate": "tsx scripts/validate.ts",
     "format": "tsx scripts/format.ts",
@@ -29,7 +29,10 @@
     "watch:feeds": "tsx scripts/watch-feeds.ts",
     "watch:pages": "tsx scripts/watch-pages.ts",
     "build:feeds": "tsx scripts/build-feeds.ts",
-    "watch:report": "tsx scripts/watch-report.ts"
+    "watch:report": "tsx scripts/watch-report.ts",
+    "site:dev": "npm --prefix site run dev",
+    "site:build": "npm --prefix site run build",
+    "site:check": "npm --prefix site run check"
   },
   "devDependencies": {
     "@anthropic-ai/sdk": "^1.14.0",

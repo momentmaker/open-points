@@ -221,6 +221,7 @@
           "to": {
             "public": {
               "eligibility_text": null,
+              "ends": "2027-01-13",
               "tiers": [
                 {
                   "months": 6,
@@ -273,6 +274,14 @@
           "quote": null,
           "type": "secondary",
           "url": "https://onemileatatime.com/reviews/credit-cards/american-express/hilton-amex-card-bonus/"
+        },
+        {
+          "accessed": "2026-12-09",
+          "archive_url": null,
+          "kind": "official-page",
+          "quote": "Offer ends 1/13/27.",
+          "type": "primary",
+          "url": "https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/hilton-honors/"
         }
       ]
     },

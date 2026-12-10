@@ -1,0 +1,101 @@
+import type { Board } from "../model/board.js";
+import type { SeriesPoint, Standing } from "../model/standing.js";
+import type { CardStatus } from "../model/view.js";
+import { date, daysUntil, points, pointsShort } from "./format.js";
+
+const FRESH_DAYS = 14;
+
+const NETWORKS: Record<string, string> = {
+  visa: "Visa",
+  mastercard: "Mastercard",
+  amex: "American Express",
+  discover: "Discover",
+  jcb: "JCB",
+  diners: "Diners Club",
+};
+
+const STATUSES: Record<CardStatus, string | null> = {
+  active: null,
+  "closed-to-new": "Closed to new applicants",
+  "product-change-only": "Product change only",
+  discontinued: "Discontinued",
+};
+
+const CHANNELS: Record<string, string> = {
+  any: "Anywhere",
+  direct: "Booked direct",
+  portal: "Issuer's travel portal",
+};
+
+const SOURCE_KINDS: Record<string, string> = {
+  "official-page": "Official page",
+  terms: "Terms",
+  "cfpb-agreement": "CFPB card agreement",
+  "press-release": "Press release",
+  "program-announcement": "Program announcement",
+  blog: "Blog",
+  forum: "Forum",
+};
+
+export function networkName(network: string | null): string {
+  if (network === null) return "Not recorded";
+  return NETWORKS[network] ?? network;
+}
+
+export function statusText(status: CardStatus): string | null {
+  return STATUSES[status];
+}
+
+export function fxText(bps: number | null): string {
+  if (bps === null) return "Not recorded";
+  if (bps === 0) return "None";
+  return `${bps / 100}%`;
+}
+
+export function channelText(channel: string): string {
+  return CHANNELS[channel] ?? channel;
+}
+
+export function sourceKindText(kind: string): string {
+  return SOURCE_KINDS[kind] ?? kind;
+}
+
+export function standingBadge(standing: Standing): { tone: "signal" | "neutral"; text: string } | null {
+  if (!standing) return null;
+  if (standing.kind === "highest") return { tone: "signal", text: `Highest of ${standing.count} offers since ${standing.since.slice(0, 4)}` };
+  if (standing.kind === "above-usual") return { tone: "signal", text: `Above the usual ${pointsShort(standing.usual)}` };
+  if (standing.kind === "below-usual") return { tone: "neutral", text: `Below the usual ${pointsShort(standing.usual)}` };
+  return null;
+}
+
+export function offerAmount(offer: { points: number | null; upTo: boolean; extras: string[] }): string {
+  if (offer.points === null) return offer.extras.join(" + ") || "Not recorded";
+  return `${offer.upTo ? "Up to " : ""}${points(offer.points)}`;
+}
+
+export function freshTone(verified: string, today: string): "good" | "warn" {
+  return daysUntil(verified, today) <= FRESH_DAYS ? "good" : "warn";
+}
+
+export function changesSplit(c: Board["changesThisMonth"]): string | null {
+  const parts = [
+    [c.offers, c.offers === 1 ? "offer" : "offers"],
+    [c.fees, c.fees === 1 ? "fee" : "fees"],
+    [c.partnersAndCharts, c.partnersAndCharts === 1 ? "partner or chart" : "partners & charts"],
+    [c.other, "other"],
+  ] as const;
+  const named = parts.filter(([n]) => n > 0).map(([n, word]) => `${n} ${word}`);
+  return named.length > 0 ? named.join(" · ") : null;
+}
+
+export function atHighBadge(o: { points: number; upTo: boolean; standing: Standing }): { tone: "signal" | "neutral"; arrow: string; text: string } {
+  const amount = `${o.upTo ? "up to " : ""}${pointsShort(o.points)}`;
+  if (o.standing?.kind === "below-usual") return { tone: "neutral", arrow: "▼", text: `${amount} below usual` };
+  if (o.standing?.kind === "above-usual") return { tone: "signal", arrow: "▲", text: `${amount} above usual` };
+  return { tone: "signal", arrow: "▲", text: `${amount} high` };
+}
+
+export function seriesWhen(p: SeriesPoint, current: boolean): { text: string; window: string | null } {
+  if (p.exact) return { text: `${current ? "Since" : "From"} ${date(p.start)}`, window: null };
+  return { text: `In effect by ${date(p.end)}`, window: `started between ${date(p.start)} and ${date(p.end)}` };
+}

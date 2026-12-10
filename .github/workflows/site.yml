@@ -1,0 +1,65 @@
+name: site
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "0 8 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            site/package-lock.json
+      - run: npm ci
+      - run: npm ci --prefix site
+      - run: npm test
+      - run: npm run typecheck
+      - run: npm run validate
+      - name: Fetch the watcher's status file (optional)
+        run: |
+          mkdir -p "$RUNNER_TEMP/status"
+          if git fetch --depth=1 origin status; then
+            git show FETCH_HEAD:last-verified.json > "$RUNNER_TEMP/status/last-verified.json" || rm -f "$RUNNER_TEMP/status/last-verified.json"
+          fi
+          true
+      - name: Build
+        env:
+          OP_STATUS_DIR: ${{ runner.temp }}/status
+        run: |
+          export OP_COMMIT="$(git rev-parse --short HEAD)"
+          export OP_DATA_DATE="$(git log -1 --format=%cs -- data)"
+          npm run site:build
+          npm run site:check
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site/dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

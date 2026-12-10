@@ -33,6 +33,19 @@ function statesNumberNearby(context: string, value: number, notDollars = false):
   return new RegExp(`(^|${before})${number}(?!\\d|\\.\\d)`).test(digits);
 }
 
+const MONTHS = ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december"];
+
+export function statesDate(quote: string, isoDate: string): boolean {
+  const [year, month, day] = isoDate.split("-").map(Number);
+  const text = quote.toLowerCase().replace(/\s+/g, " ");
+  const yy = String(year).slice(2);
+  const numeric = new RegExp(`(^|\\D)0?${month}/0?${day}/(${year}|${yy})(\\D|$)`);
+  if (numeric.test(text)) return true;
+  const name = MONTHS[month - 1];
+  const named = new RegExp(`(^|\\W)(${name}|${name.slice(0, 3)}\\.?) ${day}(st|nd|rd|th)?,? ${year}(\\D|$)`);
+  return named.test(text);
+}
+
 export function statesFxFee(quote: string, bps: number): boolean {
   if (bps === 0) return /\bno\b|\bnone\b|(^|[^\d.])0\s*%|\$0(?!\d)/i.test(quote);
   return statesNumber(quote, bps / 100);
@@ -79,6 +92,14 @@ export function verifyQuotes(extracted: ExtractedCard, pageText: string): { extr
     const statesPoints = (quote: string) => statesNumber(quote, points, true) || statesNumberNearby(withContext(quote), points, true);
     const statesSpend = (quote: string) => statesNumber(quote, spend_minor / 100) || statesNumber(quote, spend_minor);
     check("public_offer", offer.quote, onPage(offer.quote) && statesPoints(offer.quote) && statesSpend(offer.quote), () => (offer.value = null));
+  }
+  if (offer.value !== null && offer.value.ends) {
+    const ends = offer.value.ends;
+    if (!(offer.quote && statesDate(offer.quote, ends))) {
+      offer.value.ends = null;
+      dropped.push("public_offer.ends");
+      rejected.push({ field: "public_offer.ends", quote: offer.quote });
+    }
   }
   result.earn = result.earn.filter((rate) => {
     if (onPage(rate.quote) && (statesNumber(rate.quote, rate.points) || statesNumberNearby(withContext(rate.quote), rate.points))) return true;

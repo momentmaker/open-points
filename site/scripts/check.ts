@@ -1,0 +1,49 @@
+import { readdirSync, readFileSync, statSync } from "node:fs";
+import { join, relative } from "node:path";
+import { fileURLToPath } from "node:url";
+import { siteData } from "../src/lib/data.js";
+import { readVerified } from "../src/lib/status.js";
+import { cardView } from "../src/model/card.js";
+import { brokenLinks, missingCardPages, pageProblems, sitemapGaps } from "./check-lib.js";
+
+const DIST = fileURLToPath(new URL("../dist/", import.meta.url));
+const NOT_FOUND = "/404.html";
+
+function walk(dir: string): string[] {
+  return readdirSync(dir).flatMap((name) => {
+    const full = join(dir, name);
+    return statSync(full).isDirectory() ? walk(full) : [full];
+  });
+}
+
+const pages = new Map<string, string>();
+const files = new Set<string>();
+for (const file of walk(DIST)) {
+  const path = `/${relative(DIST, file).split("\\").join("/")}`;
+  if (path.endsWith("/index.html")) pages.set(path.slice(0, -"index.html".length), readFileSync(file, "utf8"));
+  else if (path === NOT_FOUND) pages.set(path, readFileSync(file, "utf8"));
+  else files.add(path);
+}
+
+const indexable = new Set([...pages.keys()].filter((path) => path !== NOT_FOUND));
+const problems: string[] = [];
+
+for (const path of indexable) for (const p of pageProblems(pages.get(path)!, path)) problems.push(`${path}: ${p}`);
+problems.push(...brokenLinks(pages, files).map((p) => `broken link ${p}`));
+
+const { dataset, today } = siteData();
+const verified = readVerified(process.env.OP_STATUS_DIR);
+const cardIds = [...dataset.entities.values()]
+  .filter((e) => e.kind === "card" && cardView(dataset, e.id, today, verified) !== null)
+  .map((e) => e.id);
+const sitemap = files.has("/sitemap.xml") ? readFileSync(join(DIST, "sitemap.xml"), "utf8") : "";
+if (!sitemap) problems.push("sitemap.xml is missing");
+if (!files.has("/robots.txt")) problems.push("robots.txt is missing");
+problems.push(...sitemapGaps(sitemap, indexable).map((p) => `sitemap lacks ${p}`));
+problems.push(...missingCardPages(cardIds, indexable).map((id) => `no page for card ${id}`));
+
+if (problems.length > 0) {
+  console.error(problems.join("\n"));
+  process.exit(1);
+}
+console.log(`Site checks passed: ${indexable.size} pages`);

@@ -1,0 +1,50 @@
+/* Instrument panels on a light ledger ground; dark is the cockpit. */
+@import "@fontsource-variable/space-grotesk";
+@import "@fontsource/jetbrains-mono/400.css";
+@import "@fontsource/jetbrains-mono/500.css";
+
+:root {
+  color-scheme: light;
+  --ground: #f4f5f3;
+  --panel: #ffffff;
+  --line: #e0e3df;
+  --line-strong: #c9cec8;
+  --ink: #141a18;
+  --ink-2: #5e6864;
+  --signal: #b7791f;
+  --signal-ink: #8a5a12;
+  --signal-bg: #fbf1de;
+  --good: #1d6b4f;
+  --good-bg: #e7efe9;
+  --warn: #9a6514;
+  --bad: #a33a2a;
+  --focus: #2b54d6;
+  --flap: #141a18;
+  --flap-ink: #f4f5f3;
+  --f-text: "Space Grotesk Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-num: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px; --s8: 64px;
+  --r-panel: 8px; --r-chip: 4px;
+  --measure: 68ch;
+  --page: 1200px;
+  --gutter: max(16px, env(safe-area-inset-left, 0px));
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --ground: #0f1416; --panel: #141b1d; --line: #232c2f; --line-strong: #2c3639;
+    --ink: #e7ecea; --ink-2: #8d9a97;
+    --signal: #e8b45a; --signal-ink: #e8b45a; --signal-bg: rgba(232, 180, 90, 0.14);
+    --good: #5cc39a; --good-bg: rgba(92, 195, 154, 0.14); --warn: #e0a44a; --bad: #ef7d6b; --focus: #8fb0ff;
+    --flap: #0f1416; --flap-ink: #e7ecea;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --ground: #0f1416; --panel: #141b1d; --line: #232c2f; --line-strong: #2c3639;
+  --ink: #e7ecea; --ink-2: #8d9a97;
+  --signal: #e8b45a; --signal-ink: #e8b45a; --signal-bg: rgba(232, 180, 90, 0.14);
+  --good: #5cc39a; --good-bg: rgba(92, 195, 154, 0.14); --warn: #e0a44a; --bad: #ef7d6b; --focus: #8fb0ff;
+  --flap: #0f1416; --flap-ink: #e7ecea;
+}

@@ -1,0 +1,84 @@
+---
+import ThemeToggle from "./ThemeToggle.astro";
+
+interface Props {
+  path: string;
+}
+
+const { path } = Astro.props;
+const links = [
+  { href: "/cards/", text: "Cards" },
+  { href: "/about/", text: "About" },
+];
+---
+
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="mark" href="/" aria-current={path === "/" ? "page" : undefined}>open<b>/</b>points</a>
+    <nav aria-label="Main">
+      <ul>
+        {links.map((link) => (
+          <li>
+            <a href={link.href} aria-current={path.startsWith(link.href) ? "page" : undefined}>{link.text}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+    <ThemeToggle />
+  </div>
+</header>
+
+<style>
+  .skip {
+    position: absolute;
+    top: var(--s2);
+    left: var(--gutter);
+    z-index: 10;
+    padding: var(--s2) var(--s3);
+    border-radius: var(--r-chip);
+    background: var(--ink);
+    color: var(--ground);
+    transform: translateY(-200%);
+  }
+  .skip:focus { transform: none; }
+  .site-header { border-bottom: 1px solid var(--line); }
+  .bar {
+    display: flex;
+    align-items: center;
+    gap: var(--s4);
+    min-height: 56px;
+  }
+  .mark {
+    font-size: 1.0625rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .mark:hover { color: inherit; }
+  .mark b { color: var(--signal); font-weight: 600; }
+  nav { margin-inline-start: auto; }
+  ul {
+    display: flex;
+    gap: var(--s4);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  nav a {
+    display: inline-block;
+    padding-block: var(--s1);
+    color: var(--ink-2);
+    font-size: 0.9375rem;
+    text-decoration: none;
+  }
+  nav a:hover { color: var(--ink); }
+  nav a[aria-current="page"] {
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-color: var(--signal);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.35em;
+  }
+</style>

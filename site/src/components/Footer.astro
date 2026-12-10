@@ -1,0 +1,31 @@
+---
+import { isValidFullDate } from "../../../src/dates.js";
+import { siteData } from "../lib/data";
+import { date } from "../lib/format";
+
+const { commit, dataDate } = siteData();
+const asOf = isValidFullDate(dataDate) ? date(dataDate) : "Not recorded";
+---
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="num">
+      Data as of {asOf} · <a href={`https://github.com/momentmaker/open-points/commit/${commit}`}>commit {commit}</a>
+    </p>
+    <p>
+      Data: <a href="https://github.com/momentmaker/open-points">open-points</a> (<a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL</a>) · Code: MIT
+    </p>
+    <p>Made by <a href="https://iexj.com">iexj</a></p>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    border-top: 1px solid var(--line);
+    padding-block: var(--s5) calc(var(--s6) + env(safe-area-inset-bottom, 0px));
+    color: var(--ink-2);
+    font-size: 0.8125rem;
+  }
+  p { margin-bottom: var(--s1); }
+  .num { font-size: 0.75rem; }
+</style>

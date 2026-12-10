@@ -62,6 +62,12 @@ export function extractedCardSchema(categories: [string, ...string[]]) {
           currency: z.string(),
           months: z.number().int(),
           up_to: z.boolean().optional().describe("True when the page states the bonus as a ceiling: 'as high as 85,000' or 'up to 85,000'"),
+          ends: z
+            .string()
+            .regex(/^\d{4}-\d{2}-\d{2}$/)
+            .nullable()
+            .optional()
+            .describe("The last day to apply for this offer, YYYY-MM-DD, only when the page states it ('Offer ends 1/13/2027'); otherwise null"),
         })
         .nullable(),
       quote,
