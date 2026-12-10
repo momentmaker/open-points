@@ -45,12 +45,38 @@ export function dateWindow(start: string, end: string): string {
   return `${MONTHS[sm - 1]} ${sd}–${ed}, ${ey}`;
 }
 
-export function monthDayWindow(start: string, end: string): string {
-  if (start === end) return monthDay(start);
-  const [, sm, sd] = parts(start);
-  const [, em, ed] = parts(end);
-  if (sm === em) return `${MONTHS[sm - 1]} ${sd}–${ed}`;
-  return `${monthDay(start)} – ${monthDay(end)}`;
+const sameYear = (iso: string, today: string) => iso.slice(0, 4) === today.slice(0, 4);
+
+export function boardDate(iso: string, today: string): string {
+  return sameYear(iso, today) ? monthDay(iso) : date(iso);
+}
+
+export function boardWindow(start: string, end: string, today: string): { from: string; to: string; separator: string } {
+  const [sy, sm] = parts(start);
+  const [ey, em, ed] = parts(end);
+  if (sy !== ey) return { from: date(start), to: date(end), separator: " – " };
+  const year = sameYear(end, today) ? "" : `, ${ey}`;
+  if (sm !== em) return { from: monthDay(start), to: `${monthDay(end)}${year}`, separator: " – " };
+  return { from: monthDay(start), to: `${ed}${year}`, separator: "–" };
+}
+
+export function flapDate(iso: string): string {
+  const [, m, d] = parts(iso);
+  return `${MONTHS[m - 1]} ${String(d).padStart(2, "0")}`.toUpperCase();
+}
+
+export function monthYear(month: string): string {
+  const [y, m] = month.split("-").map(Number);
+  return `${MONTHS[m - 1]} ${y}`;
+}
+
+export function daysShort(days: number): string {
+  return days === 0 ? "today" : `${days}d`;
+}
+
+export function inDays(days: number): string {
+  if (days === 0) return "today";
+  return days === 1 ? "in 1 day" : `in ${days} days`;
 }
 
 export function percentChange(pct: number): string {

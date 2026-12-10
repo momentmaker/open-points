@@ -109,6 +109,6 @@ export function datasetJsonLd(dateModified: string, cards: number): object {
     creator: { "@type": "Organization", name: "iexj", url: "https://iexj.com" },
     isAccessibleForFree: true,
     dateModified,
-    distribution: [{ "@type": "DataDownload", encodingFormat: "application/json", contentUrl: "https://github.com/momentmaker/open-points/tree/main/data" }],
+    distribution: [{ "@type": "DataDownload", encodingFormat: "application/zip", contentUrl: "https://github.com/momentmaker/open-points/archive/refs/heads/main.zip" }],
   };
 }

@@ -87,3 +87,10 @@ export function changesSplit(c: Board["changesThisMonth"]): string | null {
   const named = parts.filter(([n]) => n > 0).map(([n, word]) => `${n} ${word}`);
   return named.length > 0 ? named.join(" · ") : null;
 }
+
+export function atHighBadge(o: { points: number; upTo: boolean; standing: Standing }): { tone: "signal" | "neutral"; arrow: string; text: string } {
+  const amount = `${o.upTo ? "up to " : ""}${pointsShort(o.points)}`;
+  if (o.standing?.kind === "below-usual") return { tone: "neutral", arrow: "▼", text: `${amount} below usual` };
+  if (o.standing?.kind === "above-usual") return { tone: "signal", arrow: "▲", text: `${amount} above usual` };
+  return { tone: "signal", arrow: "▲", text: `${amount} high` };
+}

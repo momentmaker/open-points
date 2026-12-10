@@ -117,7 +117,9 @@ test("the Dataset JSON-LD declares license, creator and where to get it", () => 
   assert.equal(ld["@type"], "Dataset");
   assert.equal(ld.license, "https://opendatacommons.org/licenses/odbl/1-0/");
   assert.equal(ld.creator.name, "iexj");
-  assert.ok(ld.distribution.some((d: any) => d.contentUrl.startsWith("https://github.com/momentmaker/open-points")));
+  assert.deepEqual(ld.distribution, [
+    { "@type": "DataDownload", encodingFormat: "application/zip", contentUrl: "https://github.com/momentmaker/open-points/archive/refs/heads/main.zip" },
+  ]);
   assert.equal(ld.dateModified, "2026-12-09");
   assert.match(ld.description, /97 travel credit cards/);
 });

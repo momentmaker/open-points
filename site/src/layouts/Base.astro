@@ -10,9 +10,10 @@ interface Props {
   description: string;
   path: string;
   jsonLd?: object[];
+  noindex?: boolean;
 }
 
-const { title, description, path, jsonLd = [] } = Astro.props;
+const { title, description, path, jsonLd = [], noindex = false } = Astro.props;
 const fullTitle = path === "/" ? title : `${title} · open-points`;
 const url = new URL(path, Astro.site).href;
 ---
@@ -24,7 +25,7 @@ const url = new URL(path, Astro.site).href;
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={url} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={url} />}
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={url} />

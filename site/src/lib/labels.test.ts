@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { changesSplit, channelText, freshTone, fxText, networkName, offerAmount, sourceKindText, standingBadge, statusText } from "./labels.js";
+import { atHighBadge, changesSplit, channelText, freshTone, fxText, networkName, offerAmount, sourceKindText, standingBadge, statusText } from "./labels.js";
 
 test("networks read as their brand names, unknown as not recorded", () => {
   assert.equal(networkName("visa"), "Visa");
@@ -59,4 +59,12 @@ test("the changes split names only the kinds that changed", () => {
   assert.equal(changesSplit({ total: 14, offers: 10, fees: 0, partnersAndCharts: 4, other: 0 }), "10 offers · 4 partners & charts");
   assert.equal(changesSplit({ total: 3, offers: 1, fees: 1, partnersAndCharts: 0, other: 1 }), "1 offer · 1 fee · 1 other");
   assert.equal(changesSplit({ total: 0, offers: 0, fees: 0, partnersAndCharts: 0, other: 0 }), null);
+});
+
+test("an offer at its high is badged with its points, saying up to and which way it stands", () => {
+  const highest = { kind: "highest", count: 4, since: "2013-11-07" } as const;
+  assert.deepEqual(atHighBadge({ points: 300000, upTo: false, standing: highest }), { tone: "signal", arrow: "▲", text: "300K high" });
+  assert.deepEqual(atHighBadge({ points: 100000, upTo: true, standing: highest }), { tone: "signal", arrow: "▲", text: "up to 100K high" });
+  assert.deepEqual(atHighBadge({ points: 120000, upTo: false, standing: { kind: "above-usual", usual: 100000, count: 3, since: "2020-01-01" } }), { tone: "signal", arrow: "▲", text: "120K above usual" });
+  assert.deepEqual(atHighBadge({ points: 60000, upTo: false, standing: { kind: "below-usual", usual: 75000, count: 3, since: "2020-01-01" } }), { tone: "neutral", arrow: "▼", text: "60K below usual" });
 });

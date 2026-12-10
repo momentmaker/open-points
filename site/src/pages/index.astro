@@ -7,8 +7,8 @@ import Readout from "../components/Readout.astro";
 import Sparkline from "../components/Sparkline.astro";
 import Base from "../layouts/Base.astro";
 import { siteData } from "../lib/data";
-import { date, monthDay, monthDayWindow, percentChange, pointsShort } from "../lib/format";
-import { changesSplit, standingBadge } from "../lib/labels";
+import { boardDate, boardWindow, date, daysShort, flapDate, inDays, monthYear, percentChange, pointsShort } from "../lib/format";
+import { atHighBadge, changesSplit, standingBadge } from "../lib/labels";
 import { datasetJsonLd } from "../lib/seo";
 import { readVerified } from "../lib/status";
 import { board, type Board, type BoardItem } from "../model/board";
@@ -23,14 +23,12 @@ const cards = count("card");
 const description = `An open dataset of ${cards} travel credit cards, ${count("program")} points programs, ${count("transfer")} transfer partnerships and ${count("award-chart", "hotel-chart")} award charts, with the dated history of every change.`;
 
 const dataDateKnown = isValidFullDate(dataDate);
-const flapText = dataDateKnown ? monthDay(dataDate).replace(/ (\d)$/, " 0$1").toUpperCase() : "";
 
 const index = b.bonusIndex;
 const indexSeries = index && index.series.length >= MIN_SERIES ? index.series : [];
-const monthName = (month: string) => date(`${month}-01`).replace(" 1,", "");
 const [seriesFirst, seriesLast] = [indexSeries[0], indexSeries[indexSeries.length - 1]];
 const indexSeriesLabel = indexSeries.length > 0
-  ? `Bonus index at each month-end, ${monthName(seriesFirst.month)} to ${monthName(seriesLast.month)}: from ${pointsShort(seriesFirst.average)} to ${pointsShort(seriesLast.average)} points`
+  ? `Bonus index at each month-end, ${monthYear(seriesFirst.month)} to ${monthYear(seriesLast.month)}: from ${pointsShort(seriesFirst.average)} to ${pointsShort(seriesLast.average)} points`
   : "";
 const change = index?.changePct ?? null;
 const changeTone = change === null || change === 0 ? "flat" : change > 0 ? "up" : "down";
@@ -40,26 +38,20 @@ const readoutGrid = b.verifiedThisWeek ? "grid-4" : "grid-3";
 
 type Offer = Board["offersAtHigh"][number];
 
-function offerBadge(o: Offer): { tone: "signal" | "neutral"; arrow: string; text: string } {
-  const amount = `${o.upTo ? "up to " : ""}${pointsShort(o.points)}`;
-  if (o.standing?.kind === "below-usual") return { tone: "neutral", arrow: "▼", text: `${amount} below usual` };
-  if (o.standing?.kind === "above-usual") return { tone: "signal", arrow: "▲", text: `${amount} above usual` };
-  return { tone: "signal", arrow: "▲", text: `${amount} high` };
-}
-
 const offerSeriesLabel = (o: Offer) => `${o.name}, welcome offers recorded: ${o.series.map(pointsShort).join(", ")} points`;
-const when = (item: BoardItem) => (item.exact ? monthDay(item.date) : monthDayWindow(item.start, item.end));
-const inDays = (days: number) => (days === 0 ? "today" : days === 1 ? "in 1 day" : `in ${days} days`);
-const daysShort = (days: number) => (days === 0 ? "today" : `${days}d`);
+const withWindow = <T extends BoardItem>(items: T[]) =>
+  items.map((item) => ({ ...item, window: item.exact || item.start === item.end ? null : boardWindow(item.start, item.end, today) }));
+const comingUp = withWindow(b.comingUp);
+const whatChanged = withWindow(b.whatChanged);
 ---
 
 <Base
-  title="open-points: travel credit cards, points and award charts, with every change dated"
+  title="open-points: travel cards, points and award charts"
   description={description}
   path="/"
   jsonLd={[datasetJsonLd(dataDateKnown ? dataDate : today, cards)]}
 >
-  <h1>Every travel card, points program and transfer, with the history of every change.</h1>
+  <h1>Travel cards, points programs and transfers, with the history of every change.</h1>
 
   <div class="board">
     <section class:list={["readouts", readoutGrid]} aria-labelledby="readouts-title">
@@ -95,7 +87,7 @@ const daysShort = (days: number) => (days === 0 ? "today" : `${days}d`);
 
       <Panel label="Last update">
         {dataDateKnown ? (
-          <time class="flap-time" datetime={dataDate}><Flap text={flapText} label={date(dataDate)} /></time>
+          <time class="flap-time" datetime={dataDate}><Flap text={flapDate(dataDate)} label={date(dataDate)} /></time>
         ) : (
           <p class="value num">Not recorded</p>
         )}
@@ -115,7 +107,7 @@ const daysShort = (days: number) => (days === 0 ? "today" : `${days}d`);
           {b.offersAtHigh.length > 0 ? (
             <ul class="rows">
               {b.offersAtHigh.map((o) => {
-                const badge = offerBadge(o);
+                const badge = atHighBadge(o);
                 return (
                   <li class="row offer">
                     <a class="name" href={o.path}>{o.name}</a>
@@ -142,11 +134,17 @@ const daysShort = (days: number) => (days === 0 ? "today" : `${days}d`);
             <h2 id="coming-title" class="label">Coming up</h2>
             <span class="label">dated changes ahead</span>
           </div>
-          {b.comingUp.length > 0 ? (
+          {comingUp.length > 0 ? (
             <ul class="rows">
-              {b.comingUp.map((item) => (
+              {comingUp.map((item) => (
                 <li class="row dated">
-                  {item.exact ? <time class="when num" datetime={item.date}>{when(item)}</time> : <span class="when num">{when(item)}</span>}
+                  {item.window === null ? (
+                    <time class="when num" datetime={item.date}>{boardDate(item.date, today)}</time>
+                  ) : (
+                    <span class="when num">
+                      <time datetime={item.start}>{item.window.from}</time>{item.window.separator}<time datetime={item.end}>{item.window.to}</time>
+                    </span>
+                  )}
                   <a class="text" href={item.path}>{item.text}</a>
                   <span class="days num">
                     <span aria-hidden="true">{daysShort(item.days)}</span>
@@ -167,11 +165,17 @@ const daysShort = (days: number) => (days === 0 ? "today" : `${days}d`);
             <h2 id="changed-title" class="label">What changed</h2>
             <span class="label">latest</span>
           </div>
-          {b.whatChanged.length > 0 ? (
+          {whatChanged.length > 0 ? (
             <ul class="rows">
-              {b.whatChanged.map((item) => (
+              {whatChanged.map((item) => (
                 <li class="row dated">
-                  {item.exact ? <time class="when num" datetime={item.date}>{when(item)}</time> : <span class="when num">{when(item)}</span>}
+                  {item.window === null ? (
+                    <time class="when num" datetime={item.date}>{boardDate(item.date, today)}</time>
+                  ) : (
+                    <span class="when num">
+                      <time datetime={item.start}>{item.window.from}</time>{item.window.separator}<time datetime={item.end}>{item.window.to}</time>
+                    </span>
+                  )}
                   <a class="text" href={item.path}>{item.text}</a>
                 </li>
               ))}
@@ -188,7 +192,7 @@ const daysShort = (days: number) => (days === 0 ? "today" : `${days}d`);
     <h2 id="about-title">What is open-points?</h2>
     <p>
       An open dataset of {cards} travel credit cards and the points programs, transfer partners, airline alliances and award charts around them.
-      Every record cites its sources, every change is a dated event, and anything we don't know is marked unknown rather than guessed.
+      Every card, program and chart cites its sources, every change is a dated event, and anything we don't know is marked unknown rather than guessed.
       The data is free to use under the ODbL. <a href="/about/">How it's sourced and checked</a> · <a href="/cards/">Browse the cards</a>
     </p>
   </section>
@@ -293,7 +297,7 @@ const daysShort = (days: number) => (days === 0 ? "today" : `${days}d`);
 
   .dated {
     display: grid;
-    grid-template-columns: 4.75rem minmax(0, 1fr) auto;
+    grid-template-columns: 6rem minmax(0, 1fr) auto;
     gap: var(--s3);
     align-items: baseline;
   }

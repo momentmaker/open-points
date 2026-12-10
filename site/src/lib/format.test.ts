@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { dateWindow, daysUntil, money, monthDay, monthDayWindow, percentChange, points, pointsShort, date } from "./format.js";
+import { boardDate, boardWindow, dateWindow, daysShort, daysUntil, flapDate, inDays, money, monthDay, monthYear, percentChange, points, pointsShort, date } from "./format.js";
 
 test("money formats cents as whole dollars and says when it's unknown", () => {
   assert.equal(money(79500), "$795");
@@ -29,10 +29,34 @@ test("a date window reads as one range, shortest form first", () => {
   assert.equal(dateWindow("2026-12-09", "2026-12-09"), "Dec 9, 2026");
 });
 
-test("a short date window leaves out the year", () => {
-  assert.equal(monthDayWindow("2026-12-09", "2026-12-09"), "Dec 9");
-  assert.equal(monthDayWindow("2026-12-01", "2026-12-07"), "Dec 1–7");
-  assert.equal(monthDayWindow("2026-11-28", "2026-12-03"), "Nov 28 – Dec 3");
+test("a board date leaves out the year only when it is this year", () => {
+  assert.equal(boardDate("2026-12-16", "2026-12-09"), "Dec 16");
+  assert.equal(boardDate("2027-01-13", "2026-12-09"), "Jan 13, 2027");
+  assert.equal(boardDate("2025-12-01", "2026-01-02"), "Dec 1, 2025");
+});
+
+test("a board window splits into its two ends, with the year when it isn't this year", () => {
+  const today = "2026-12-09";
+  assert.deepEqual(boardWindow("2026-12-01", "2026-12-07", today), { from: "Dec 1", to: "7", separator: "–" });
+  assert.deepEqual(boardWindow("2026-11-28", "2026-12-03", today), { from: "Nov 28", to: "Dec 3", separator: " – " });
+  assert.deepEqual(boardWindow("2027-01-04", "2027-01-10", today), { from: "Jan 4", to: "10, 2027", separator: "–" });
+  assert.deepEqual(boardWindow("2027-01-25", "2027-02-03", today), { from: "Jan 25", to: "Feb 3, 2027", separator: " – " });
+  assert.deepEqual(boardWindow("2026-12-28", "2027-01-03", today), { from: "Dec 28, 2026", to: "Jan 3, 2027", separator: " – " });
+});
+
+test("the flap date is the month and a two-digit day, upper-cased", () => {
+  assert.equal(flapDate("2026-12-09"), "DEC 09");
+  assert.equal(flapDate("2027-01-13"), "JAN 13");
+});
+
+test("a month reads as its name and year", () => {
+  assert.equal(monthYear("2020-01"), "Jan 2020");
+  assert.equal(monthYear("2026-11"), "Nov 2026");
+});
+
+test("days ahead read short on the board and in words aloud", () => {
+  assert.deepEqual([0, 1, 34].map(daysShort), ["today", "1d", "34d"]);
+  assert.deepEqual([0, 1, 34].map(inDays), ["today", "in 1 day", "in 34 days"]);
 });
 
 test("a percent change carries its sign, with a true minus", () => {
