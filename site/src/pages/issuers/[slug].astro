@@ -7,6 +7,7 @@ import { plural } from "../../lib/format";
 import { entityDescription, issuerTitle, webPageJsonLd } from "../../lib/seo";
 import { issuerView, type IssuerView } from "../../model/issuer";
 import { cardsIndex } from "../../model/cards-index";
+import { entityFeedLinks } from "../../model/feed";
 
 export function getStaticPaths() {
   const { dataset, today } = siteData();
@@ -39,6 +40,7 @@ const TYPES: Record<string, string> = { bank: "Bank program", airline: "Airline 
   answer={v.summary}
   jsonLd={[webPageJsonLd(title, url, description, basics.lastChanged)]}
   noChanges="We haven't recorded a change to this issuer since we started tracking it."
+  feed={entityFeedLinks(basics.path, basics.kind, basics.name)}
 >
   <Fragment slot="readouts">
     <Readout label="Open to new applicants" value={plural(v.cards.length, "card")} />

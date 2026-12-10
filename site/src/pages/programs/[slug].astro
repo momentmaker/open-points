@@ -10,6 +10,7 @@ import { poolingText, pricingText } from "../../lib/labels";
 import { entityDescription, programJsonLd, programTitle } from "../../lib/seo";
 import { outsidePartners, programView, windowText, type ProgramView } from "../../model/program";
 import { sharedGate, type TransferLine } from "../../model/transfers";
+import { entityFeedLinks } from "../../model/feed";
 
 export function getStaticPaths() {
   const { dataset, today } = siteData();
@@ -53,6 +54,7 @@ const endedWhen = (line: TransferLine) => {
   answer={v.summary}
   jsonLd={[programJsonLd(v, url)]}
   noChanges="We haven't recorded a change to this program since we started tracking it."
+  feed={entityFeedLinks(basics.path, basics.kind, basics.name)}
 >
   <Fragment slot="readouts">
     {v.type === "bank" && <Readout label="Earned by" value={plural(earning, "card")} sub={earningSub} />}

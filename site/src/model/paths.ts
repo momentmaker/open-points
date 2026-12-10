@@ -1,5 +1,6 @@
 import { kindOfId, type Kind } from "../../../src/kinds.js";
 
+export const SITE_URL = "https://op.iexj.com";
 const REPO_URL = "https://github.com/momentmaker/open-points";
 const DATA_URL = `${REPO_URL}/blob/main/data/`;
 

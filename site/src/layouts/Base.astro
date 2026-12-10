@@ -4,6 +4,7 @@ import "../styles/base.css";
 import Footer from "../components/Footer.astro";
 import Header from "../components/Header.astro";
 import JsonLd from "../components/JsonLd.astro";
+import type { FeedLinks } from "../model/feed";
 
 interface Props {
   title: string;
@@ -11,9 +12,10 @@ interface Props {
   path: string;
   jsonLd?: object[];
   noindex?: boolean;
+  feed?: FeedLinks;
 }
 
-const { title, description, path, jsonLd = [], noindex = false } = Astro.props;
+const { title, description, path, jsonLd = [], noindex = false, feed } = Astro.props;
 const fullTitle = path === "/" ? title : `${title} · open-points`;
 const url = new URL(path, Astro.site).href;
 ---
@@ -36,6 +38,8 @@ const url = new URL(path, Astro.site).href;
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
+    {feed && <link rel="alternate" type="application/atom+xml" title={feed.title} href={new URL(feed.atom, Astro.site).href} />}
+    {feed && <link rel="alternate" type="application/feed+json" title={feed.title} href={new URL(feed.json, Astro.site).href} />}
     <script is:inline>
       try {
         var stored = localStorage.getItem("op-theme");

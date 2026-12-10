@@ -1,3 +1,5 @@
+import { xmlProblems } from "../src/lib/xml.js";
+
 const SITE = "https://op.iexj.com";
 
 function count(html: string, pattern: RegExp): number {
@@ -45,4 +47,31 @@ export function missingCardPages(cardIds: string[], pages: Set<string>): string[
 
 export function sitemapGaps(sitemap: string, pages: Set<string>): string[] {
   return [...pages].filter((path) => !sitemap.includes(`<loc>${SITE}${path}</loc>`));
+}
+
+const FEED = /^(.*\/)feed\.(xml|json)$/;
+
+function jsonFeedProblems(text: string): string[] {
+  try {
+    const feed = JSON.parse(text);
+    if (feed?.version !== "https://jsonfeed.org/version/1.1") return ["not a JSON Feed 1.1"];
+    return Array.isArray(feed.items) ? [] : ["JSON Feed has no items array"];
+  } catch {
+    return ["JSON Feed does not parse"];
+  }
+}
+
+export function feedProblems(path: string, text: string): string[] {
+  if (path.endsWith(".json")) return jsonFeedProblems(text);
+  const problems = xmlProblems(text);
+  if (!/^<\?xml[^>]*\?>\s*<feed xmlns="http:\/\/www\.w3\.org\/2005\/Atom"/.test(text)) problems.push("not an Atom feed");
+  return problems;
+}
+
+export function strayFeeds(files: Set<string>, pages: Set<string>): string[] {
+  const dirs = new Set([...files].flatMap((file) => file.match(FEED)?.[1] ?? []));
+  return [...dirs].flatMap((dir) => [
+    ...["xml", "json"].filter((ext) => !files.has(`${dir}feed.${ext}`)).map((ext) => `${dir}feed.${ext} is missing`),
+    ...(pages.has(dir) ? [] : [`${dir} has feeds but no page`]),
+  ]);
 }

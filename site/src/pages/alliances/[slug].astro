@@ -6,6 +6,7 @@ import { siteData } from "../../lib/data";
 import { allianceTitle, entityDescription, webPageJsonLd } from "../../lib/seo";
 import { allianceView, type AllianceView, type CarrierProgram } from "../../model/alliance";
 import { windowText } from "../../model/program";
+import { entityFeedLinks } from "../../model/feed";
 
 export function getStaticPaths() {
   const { dataset, today } = siteData();
@@ -38,6 +39,7 @@ const programText = (p: CarrierProgram) => (p === "none" ? "None" : p === null ?
   answer={v.summary}
   jsonLd={[webPageJsonLd(title, url, description, basics.lastChanged)]}
   noChanges="We haven't recorded a change to this alliance since we started tracking it."
+  feed={entityFeedLinks(basics.path, basics.kind, basics.name)}
 >
   <Fragment slot="readouts">
     <Readout label="Members" value={v.complete ? String(v.members.length) : `${v.members.length}+`} sub={v.complete ? "As recorded" : "List may be incomplete"} />

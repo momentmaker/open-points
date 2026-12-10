@@ -2,7 +2,7 @@ import { stateOf, type Dataset, type Entity } from "../../../src/dataset.js";
 import { toWindow } from "../../../src/dates.js";
 import { asOf, type Timeline } from "../../../src/replay.js";
 import { canBook } from "../../../src/routes.js";
-import { entityBasics, entityOf, named, type EntityBasics, type Named } from "./entity.js";
+import { entityBasics, entityOf, named, type EntityBasics, type Named, type RelatedEvents } from "./entity.js";
 import { withArticle } from "./summary.js";
 import { date, dateWindow, listText } from "../lib/format.js";
 import { entityPath } from "./paths.js";
@@ -215,8 +215,12 @@ function transfersTouching(dataset: Dataset, id: string): Set<string> {
   return new Set(touching.map((e) => e.id));
 }
 
+export function programRelated(dataset: Dataset, id: string, today: string): RelatedEvents {
+  return { ids: transfersTouching(dataset, id), text: (event) => transferEventText(dataset, event, id, today) };
+}
+
 export function programBasics(dataset: Dataset, id: string, today: string): EntityBasics | null {
-  return entityBasics(dataset, id, today, { related: { ids: transfersTouching(dataset, id), text: (event) => transferEventText(dataset, event, id, today) } });
+  return entityBasics(dataset, id, today, { related: programRelated(dataset, id, today) });
 }
 
 export function programView(dataset: Dataset, id: string, today: string): ProgramView | null {

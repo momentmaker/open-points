@@ -8,6 +8,7 @@ import { pricingText } from "../../../lib/labels";
 import { chartJsonLd, entityDescription, hotelChartTitle } from "../../../lib/seo";
 import { hotelChartView, type HotelChartView } from "../../../model/chart";
 import { windowText } from "../../../model/program";
+import { entityFeedLinks } from "../../../model/feed";
 
 export function getStaticPaths() {
   const { dataset, today } = siteData();
@@ -42,6 +43,7 @@ const categories = plural(v.categories.length, "category", "categories");
   answer={v.summary}
   jsonLd={[jsonLd]}
   noChanges="We haven't recorded a change to this chart since we started tracking it."
+  feed={entityFeedLinks(basics.path, basics.kind, basics.name)}
   fresh={fresh}
 >
   <Fragment slot="readouts">

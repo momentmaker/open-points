@@ -12,6 +12,7 @@ import { cardView, displayName, type CardOffer, type CardView } from "../../../m
 import { categoryNames } from "../../../model/names";
 import { inEffectBy, type SeriesPoint } from "../../../model/standing";
 import { dataUrl, entityPath } from "../../../model/paths";
+import { entityFeedLinks } from "../../../model/feed";
 
 export function getStaticPaths() {
   const { dataset, today } = siteData();
@@ -97,6 +98,7 @@ const fresh = v.verified ? { date: v.verified, text: "Last read from the issuer'
   readoutsLabel="Current terms for new applicants"
   noChanges="We haven't recorded a change to this card since we started tracking it."
   fresh={fresh}
+  feed={entityFeedLinks(path, "card", name)}
 >
   {status && <Badge slot="badges" tone="neutral">{status}</Badge>}
 

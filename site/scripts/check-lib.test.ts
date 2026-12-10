@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { brokenLinks, missingCardPages, pageProblems, sitemapGaps } from "./check-lib.js";
+import { brokenLinks, feedProblems, missingCardPages, pageProblems, sitemapGaps, strayFeeds } from "./check-lib.js";
 
 const good = `<html><head><title>X · open-points</title><meta name="description" content="d"><link rel="canonical" href="https://op.iexj.com/cards/"><script type="application/ld+json">{"a":1}</script></head><body><h1>X</h1><a href="/about/">a</a></body></html>`;
 
@@ -21,4 +21,24 @@ test("internal links to missing pages are broken; assets and existing pages are 
 test("every card id needs a page, and the sitemap must list every page", () => {
   assert.deepEqual(missingCardPages(["us/cards/a/b", "us/cards/c/d"], new Set(["/cards/a/b/"])), ["us/cards/c/d"]);
   assert.deepEqual(sitemapGaps("<loc>https://op.iexj.com/</loc>", new Set(["/", "/about/"])), ["/about/"]);
+});
+
+const atom = `<?xml version="1.0" encoding="utf-8"?>\n<feed xmlns="http://www.w3.org/2005/Atom"><id>x</id><title>A &amp; B</title></feed>\n`;
+const jsonFeed = JSON.stringify({ version: "https://jsonfeed.org/version/1.1", title: "x", items: [] });
+
+test("a well-formed Atom feed and a JSON Feed with items have no problems", () => {
+  assert.deepEqual(feedProblems("/feed.xml", atom), []);
+  assert.deepEqual(feedProblems("/feed.json", jsonFeed), []);
+});
+
+test("a malformed Atom feed, a non-Atom root, bad JSON and a JSON Feed without items are reported", () => {
+  assert.notDeepEqual(feedProblems("/feed.xml", atom.replace("&amp;", "&")), []);
+  assert.notDeepEqual(feedProblems("/feed.xml", "<rss></rss>"), []);
+  assert.notDeepEqual(feedProblems("/feed.json", "{nope"), []);
+  assert.notDeepEqual(feedProblems("/feed.json", JSON.stringify({ version: "https://jsonfeed.org/version/1.1", title: "x" })), []);
+});
+
+test("every page's feed comes as a pair, and no feed lacks its page", () => {
+  const files = new Set(["/feed.xml", "/feed.json", "/cards/a/b/feed.xml", "/cards/a/b/feed.json", "/programs/x/feed.xml", "/gone/feed.xml", "/gone/feed.json"]);
+  assert.deepEqual(strayFeeds(files, new Set(["/", "/cards/a/b/", "/programs/x/"])), ["/programs/x/feed.json is missing", "/gone/ has feeds but no page"]);
 });

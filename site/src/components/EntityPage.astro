@@ -5,6 +5,7 @@ import { date } from "../lib/format";
 import { freshTone } from "../lib/labels";
 import { breadcrumbJsonLd } from "../lib/seo";
 import type { TimelineEntry } from "../model/entity";
+import type { FeedLinks } from "../model/feed";
 import EntityHeader from "./EntityHeader.astro";
 import Timeline from "./Timeline.astro";
 
@@ -23,15 +24,16 @@ interface Props {
   readoutsLabel?: string;
   noChanges?: string;
   fresh?: { date: string; text: string } | null;
+  feed?: FeedLinks;
 }
 
-const { title, description, path, name, rawUrl, timeline, crumbs, kicker, kickerHref, answer, jsonLd = [], readoutsLabel = "At a glance", noChanges, fresh = null } = Astro.props;
+const { title, description, path, name, rawUrl, timeline, crumbs, kicker, kickerHref, answer, jsonLd = [], readoutsLabel = "At a glance", noChanges, fresh = null, feed } = Astro.props;
 const { today } = siteData();
 const absolute = (href: string) => new URL(href, Astro.site).href;
 const breadcrumbs = breadcrumbJsonLd([...crumbs.map((crumb) => ({ name: crumb.name, url: absolute(crumb.href) })), { name, url: absolute(path) }]);
 ---
 
-<Base title={title} description={description} path={path} jsonLd={[...jsonLd, breadcrumbs]}>
+<Base title={title} description={description} path={path} jsonLd={[...jsonLd, breadcrumbs]} feed={feed}>
   <EntityHeader crumbs={crumbs} name={name} kicker={kicker} kickerHref={kickerHref}>
     <slot name="badges" />
   </EntityHeader>
@@ -49,6 +51,9 @@ const breadcrumbs = breadcrumbJsonLd([...crumbs.map((crumb) => ({ name: crumb.na
   {timeline && (
     <section aria-labelledby="changes">
       <h2 id="changes">What changed, and when?</h2>
+      {feed && (
+        <p class="follow"><a href={feed.atom} type="application/atom+xml">{feed.label}</a> <span class="muted">in a feed reader (Atom) or as <a href={feed.json} type="application/feed+json">JSON Feed</a></span></p>
+      )}
       {timeline.length === 0 ? <p>{noChanges}</p> : <Timeline entries={timeline} />}
     </section>
   )}
@@ -74,6 +79,10 @@ const breadcrumbs = breadcrumbJsonLd([...crumbs.map((crumb) => ({ name: crumb.na
     margin-bottom: var(--s6);
   }
   section { margin-bottom: var(--s6); }
+  .follow {
+    margin-bottom: var(--s4);
+    font-size: 0.875rem;
+  }
   .meta {
     padding-top: var(--s4);
     border-top: 1px solid var(--line);

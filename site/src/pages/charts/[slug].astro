@@ -10,6 +10,7 @@ import { pricingText } from "../../lib/labels";
 import { awardChartTitle, chartJsonLd, entityDescription } from "../../lib/seo";
 import { awardChartView, SEASONS_ENDED, type AwardChartView } from "../../model/chart";
 import { windowText } from "../../model/program";
+import { entityFeedLinks } from "../../model/feed";
 
 export function getStaticPaths() {
   const { dataset, today } = siteData();
@@ -53,6 +54,7 @@ const fresh = v.verified ? { date: v.verified, text: "Last read from the program
   answer={v.summary}
   jsonLd={[jsonLd]}
   noChanges="We haven't recorded a change to this chart since we started tracking it."
+  feed={entityFeedLinks(basics.path, basics.kind, basics.name)}
   fresh={fresh}
 >
   <Fragment slot="readouts">

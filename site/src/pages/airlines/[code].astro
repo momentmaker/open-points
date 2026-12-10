@@ -8,6 +8,7 @@ import { pricingText } from "../../lib/labels";
 import { carrierJsonLd, carrierTitle, entityDescription } from "../../lib/seo";
 import { carrierView, type CarrierView } from "../../model/carrier";
 import { windowText } from "../../model/program";
+import { entityFeedLinks } from "../../model/feed";
 
 export function getStaticPaths() {
   const { dataset, today } = siteData();
@@ -51,6 +52,7 @@ function allianceSub(): string | undefined {
   answer={v.summary}
   jsonLd={[carrierJsonLd(v, url)]}
   noChanges="We haven't recorded a change to this airline since we started tracking it."
+  feed={entityFeedLinks(basics.path, basics.kind, basics.name)}
 >
   <Fragment slot="readouts">
     <Readout label="IATA code" value={v.iata} />

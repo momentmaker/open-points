@@ -6,6 +6,7 @@ import { monthYear, plural } from "../../lib/format";
 import { filterText } from "../../lib/labels";
 import { changesTitle, entityDescription, webPageJsonLd } from "../../lib/seo";
 import { changesIndex } from "../../model/changes";
+import { SITE_FEED_LINKS } from "../../model/feed";
 import { dataDirUrl } from "../../model/paths";
 
 const { dataset, today, dataDate } = siteData();
@@ -32,8 +33,12 @@ const monthsOf = (year: string) => v.months.filter((m) => m.month.startsWith(yea
   crumbs={[]}
   answer={v.summary}
   jsonLd={[webPageJsonLd(title, url, description, v.latest?.date ?? dataDate)]}
+  feed={SITE_FEED_LINKS}
 >
   <p class="see"><a href="/coming-up/">Everything coming up</a> · <a href="#months">Changes by month</a></p>
+  <p class="follow">
+    <a href={SITE_FEED_LINKS.atom} type="application/atom+xml">{SITE_FEED_LINKS.label}</a> <span class="muted">in a feed reader (Atom) or as <a href={SITE_FEED_LINKS.json} type="application/feed+json">JSON Feed</a></span>
+  </p>
 
   {v.shown > 0 && (
     <section aria-labelledby="recent">
@@ -98,7 +103,11 @@ const monthsOf = (year: string) => v.months.filter((m) => m.month.startsWith(yea
 </script>
 
 <style>
-  .see { margin-bottom: var(--s5); }
+  .see { margin-bottom: var(--s2); }
+  .follow {
+    margin-bottom: var(--s5);
+    font-size: 0.875rem;
+  }
   .filters { margin-bottom: var(--s3); }
   .buttons {
     display: flex;

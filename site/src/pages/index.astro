@@ -12,6 +12,7 @@ import { atHighBadge, changesSplit, seriesShort, standingBadge } from "../lib/la
 import { datasetJsonLd } from "../lib/seo";
 import { readVerified } from "../lib/status";
 import { board, type Board, type BoardItem } from "../model/board";
+import { SITE_FEED_LINKS } from "../model/feed";
 
 const MIN_SERIES = 6;
 
@@ -50,6 +51,7 @@ const whatChanged = withWindow(b.whatChanged);
   description={description}
   path="/"
   jsonLd={[datasetJsonLd(dataDateKnown ? dataDate : today, cards)]}
+  feed={SITE_FEED_LINKS}
 >
   <h1>Travel cards, points programs and transfers, with the history of every change.</h1>
 
@@ -164,7 +166,7 @@ const whatChanged = withWindow(b.whatChanged);
         <Panel>
           <div class="list-head">
             <h2 id="changed-title" class="label">What changed</h2>
-            <span class="label">latest</span>
+            <a class="label" href={SITE_FEED_LINKS.atom} type="application/atom+xml">RSS<span class="visually-hidden"> feed of changes</span></a>
           </div>
           {whatChanged.length > 0 ? (
             <ul class="rows">
@@ -260,6 +262,11 @@ const whatChanged = withWindow(b.whatChanged);
   }
   .list-head h2 { margin: 0; }
   .list-head span { text-align: end; }
+  .list-head a {
+    display: inline-block;
+    padding: 5px 2px;
+    margin: -5px -2px;
+  }
 
   .rows {
     margin: 0;

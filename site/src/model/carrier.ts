@@ -2,7 +2,7 @@ import { stateOf, type Dataset } from "../../../src/dataset.js";
 import { canBook } from "../../../src/routes.js";
 import { plural } from "../lib/format.js";
 import { carrierProgram, isMember, joinsWhen, lastMove, memberChanges, membershipMoves, type CarrierProgram } from "./alliance.js";
-import { entityBasics, entityOf, named, type EntityBasics, type Named } from "./entity.js";
+import { entityBasics, entityOf, named, type EntityBasics, type Named, type RelatedEvents } from "./entity.js";
 import { firstRecording } from "./events.js";
 import { allianceOf, byName, slugOf, statesOf, upcomingWindows, windowText, type Pricing, type Window } from "./program.js";
 
@@ -38,21 +38,23 @@ function allianceIds(dataset: Dataset): string[] {
   return [...dataset.entities.values()].filter((e) => e.kind === "alliance").map((e) => e.id);
 }
 
-export function carrierBasics(dataset: Dataset, id: string, today: string): EntityBasics | null {
+export function carrierRelated(dataset: Dataset, id: string, today: string): RelatedEvents {
   const slug = slugOf(id);
   const allianceName = (allianceId: string) => named(dataset, allianceId, today).name;
-  return entityBasics(dataset, id, today, {
-    related: {
-      ids: new Set(allianceIds(dataset)),
-      text: (event) => {
-        if (firstRecording(event)) return null;
-        const { joined, left } = memberChanges(event);
-        if (joined.includes(slug)) return `Joined ${allianceName(event.entityId)}`;
-        if (left.includes(slug)) return `Left ${allianceName(event.entityId)}`;
-        return null;
-      },
+  return {
+    ids: new Set(allianceIds(dataset)),
+    text: (event) => {
+      if (firstRecording(event)) return null;
+      const { joined, left } = memberChanges(event);
+      if (joined.includes(slug)) return `Joined ${allianceName(event.entityId)}`;
+      if (left.includes(slug)) return `Left ${allianceName(event.entityId)}`;
+      return null;
     },
-  });
+  };
+}
+
+export function carrierBasics(dataset: Dataset, id: string, today: string): EntityBasics | null {
+  return entityBasics(dataset, id, today, { related: carrierRelated(dataset, id, today) });
 }
 
 function bookableUntil(dataset: Dataset, programId: string, carrierId: string, today: string): Window | null {
