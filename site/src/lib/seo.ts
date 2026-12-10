@@ -1,3 +1,6 @@
+import type { AllianceView } from "../model/alliance.js";
+import type { CarrierView } from "../model/carrier.js";
+import type { IssuerView } from "../model/issuer.js";
 import { displayName } from "../model/names.js";
 import type { ProgramView } from "../model/program.js";
 import { withArticle } from "../model/summary.js";
@@ -132,6 +135,24 @@ export function programJsonLd(v: ProgramView, url: string): object {
     hostingOrganization: v.operator ? { "@type": "Airline", name: v.operator.name } : undefined,
   });
   return webPageJsonLd(programTitle(v), url, entityDescription(v.summary), v.basics.lastChanged, membership);
+}
+
+export function carrierTitle(v: CarrierView): string {
+  const books = v.bookableBy.length > 0 ? `bookable with ${plural(v.bookableBy.length, "program")}` : "no program recorded to book it";
+  return entityTitle(v.name, [v.iata, ...(v.alliance ? [v.alliance.name] : []), books]);
+}
+
+export function carrierJsonLd(v: CarrierView, url: string): object {
+  const airline = { "@type": "Airline", "@id": `${url}#airline`, name: v.name, iataCode: v.iata, url };
+  return webPageJsonLd(carrierTitle(v), url, entityDescription(v.summary), v.basics.lastChanged, airline);
+}
+
+export function allianceTitle(v: AllianceView): string {
+  return entityTitle(v.name, [plural(v.members.length, "member airline"), plural(v.programs.length, "program")]);
+}
+
+export function issuerTitle(v: IssuerView): string {
+  return entityTitle(v.name, [plural(v.cards.length + v.closed.length, "card"), plural(v.programs.length, "points program")]);
 }
 
 export function breadcrumbJsonLd(items: { name: string; url: string }[]): object {

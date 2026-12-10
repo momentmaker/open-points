@@ -3,9 +3,10 @@ interface Props {
   label: string;
   value: string;
   sub?: string;
+  href?: string;
 }
 
-const { label, value, sub } = Astro.props;
+const { label, value, sub, href } = Astro.props;
 ---
 
 <div class="panel readout">
@@ -13,7 +14,7 @@ const { label, value, sub } = Astro.props;
     <span>{label}</span>
     <slot name="meta" />
   </div>
-  <p class="value num">{value}</p>
+  <p class="value num">{href ? <a href={href}>{value}</a> : value}</p>
   {sub && <p class="sub">{sub}</p>}
   <slot />
 </div>

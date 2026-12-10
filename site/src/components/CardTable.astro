@@ -1,0 +1,81 @@
+---
+import { date, money } from "../lib/format";
+import { networkName, offerAmount, standingBadge, statusText } from "../lib/labels";
+import type { CardsIndexRow } from "../model/cards-index";
+import { entityPath } from "../model/paths";
+import Badge from "./Badge.astro";
+
+interface Props {
+  rows: CardsIndexRow[];
+  caption: string;
+  closed?: boolean;
+  showIssuer?: boolean;
+  sortable?: boolean;
+}
+
+const { rows, caption, closed = false, showIssuer = true, sortable = false } = Astro.props;
+
+const sortKey = (n: number | null) => (n === null ? "" : String(n));
+
+function offerText(r: CardsIndexRow): string {
+  if (r.offerEnded) return `Ended ${date(r.offerEnded)}`;
+  if (r.offerPoints === null && r.extras.length === 0) return "None recorded";
+  return offerAmount({ points: r.offerPoints, upTo: r.upTo, extras: r.extras });
+}
+
+const offerExtras = (r: CardsIndexRow) => (r.offerPoints !== null && r.extras.length > 0 ? `+ ${r.extras.join(" + ")}` : null);
+---
+
+<div class="panel table-wrap">
+  <table data-sortable={sortable ? "" : undefined}>
+    <caption class="visually-hidden">{caption}</caption>
+    <thead>
+      <tr>
+        {showIssuer && <th scope="col" data-sort-type="text" aria-sort={sortable ? "ascending" : undefined}>Issuer</th>}
+        <th scope="col" data-sort-type="text">Card</th>
+        {closed && <th scope="col">Status</th>}
+        <th scope="col" class="num" data-sort-type="number">Annual fee</th>
+        {!closed && <th scope="col" class="num" data-sort-type="number">Welcome offer</th>}
+        <th scope="col" data-sort-type="text">Network</th>
+      </tr>
+    </thead>
+    <tbody>
+      {rows.map((r) => {
+        const badge = closed ? null : standingBadge(r.standing);
+        return (
+          <tr>
+            {showIssuer && <td class="nowrap" data-sort={r.issuerName}><a href={entityPath(r.issuerId)}>{r.issuerName}</a></td>}
+            <td class="card" data-sort={r.name}><a href={r.path}>{r.name}</a></td>
+            {closed && <td>{statusText(r.status)}</td>}
+            <td class="num" data-sort={sortKey(r.feeCents)}>
+              {money(r.feeCents)}
+              {r.feeFirstYearWaived && <span class="note">first year waived</span>}
+            </td>
+            {!closed && (
+              <td class="num offer" data-sort={sortKey(r.offerPoints)}>
+                {badge && <Badge tone={badge.tone}>{badge.text}</Badge>}
+                <span class:list={{ muted: r.offerEnded !== null }}>{offerText(r)}</span>
+                {offerExtras(r) && <span class="note">{offerExtras(r)}</span>}
+              </td>
+            )}
+            <td class="nowrap" data-sort={r.network === null ? "" : networkName(r.network)}>{networkName(r.network)}</td>
+          </tr>
+        );
+      })}
+    </tbody>
+  </table>
+</div>
+
+<style>
+  .table-wrap { padding: 0; }
+  td a { font-weight: 500; }
+  td.card { min-width: 16rem; }
+  td.num, td.nowrap { white-space: nowrap; }
+  .offer :global(.badge) { margin-inline-end: var(--s2); }
+  .note {
+    display: block;
+    color: var(--ink-2);
+    font-family: var(--f-text);
+    font-size: 0.75rem;
+  }
+</style>

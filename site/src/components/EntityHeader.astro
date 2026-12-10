@@ -3,9 +3,10 @@ interface Props {
   crumbs: { name: string; href: string }[];
   name: string;
   kicker?: string;
+  kickerHref?: string;
 }
 
-const { crumbs, name, kicker } = Astro.props;
+const { crumbs, name, kicker, kickerHref } = Astro.props;
 ---
 
 <nav class="crumbs label" aria-label="Breadcrumb">
@@ -15,7 +16,7 @@ const { crumbs, name, kicker } = Astro.props;
   </ol>
 </nav>
 
-{kicker && <p class="kicker label">{kicker}</p>}
+{kicker && <p class="kicker label">{kickerHref ? <a href={kickerHref}>{kicker}</a> : kicker}</p>}
 <header class="title">
   <h1>{name}</h1>
   <slot />

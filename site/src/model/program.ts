@@ -52,12 +52,12 @@ type ProgramState = {
   bookable: "none" | { default: "alliance" | "none"; include: Partners; exclude: Partners };
 };
 
-const carrierId = (slug: string) => `global/carriers/${slug}`;
-const slugOf = (id: string) => id.slice(id.lastIndexOf("/") + 1);
-const byName = (a: { id: string; name: string }, b: { id: string; name: string }) => a.name.localeCompare(b.name, "en-US") || a.id.localeCompare(b.id);
+export const carrierId = (slug: string) => `global/carriers/${slug}`;
+export const slugOf = (id: string) => id.slice(id.lastIndexOf("/") + 1);
+export const byName = (a: { id: string; name: string }, b: { id: string; name: string }) => a.name.localeCompare(b.name, "en-US") || a.id.localeCompare(b.id);
 const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? "" : "s"}`;
 
-function statesOf(dataset: Dataset, kind: string, today: string): [string, Record<string, any>][] {
+export function statesOf(dataset: Dataset, kind: string, today: string): [string, Record<string, any>][] {
   return [...dataset.entities.values()]
     .filter((e) => e.kind === kind)
     .map((e) => [e.id, stateOf(e, { asOf: today }) as Record<string, any> | null] as const)
@@ -66,16 +66,19 @@ function statesOf(dataset: Dataset, kind: string, today: string): [string, Recor
 
 type State = Record<string, any>;
 
-function endsWhen(entity: Entity, today: string, gone: (after: State) => boolean): Window | null {
+export function upcomingWindows(entity: Entity, today: string): Window[] {
+  return (entity.json as Timeline).events.map((e) => toWindow(e.effective)).filter((w) => w.start > today).sort((a, b) => (a.end < b.end ? -1 : 1));
+}
+
+export function endsWhen(entity: Entity, today: string, gone: (after: State) => boolean): Window | null {
   const timeline = entity.json as Timeline;
-  const upcoming = timeline.events.map((e) => toWindow(e.effective)).filter((w) => w.start > today).sort((a, b) => (a.end < b.end ? -1 : 1));
-  return upcoming.find((w) => {
+  return upcomingWindows(entity, today).find((w) => {
     const after = asOf(timeline, w.end, "new", { pending: "apply" }).state;
     return after !== null && gone(after);
   }) ?? null;
 }
 
-function memberEnds(entity: Entity, slug: string, today: string): Window | null {
+export function memberEnds(entity: Entity, slug: string, today: string): Window | null {
   return endsWhen(entity, today, (after) => !Object.hasOwn(after.members ?? {}, slug));
 }
 
@@ -83,7 +86,7 @@ function partnerEnds(entity: Entity, slug: string, today: string): Window | null
   return endsWhen(entity, today, (after) => after.bookable === "none" || (after.bookable.include !== null && !Object.hasOwn(after.bookable.include, slug)));
 }
 
-function allianceOf(dataset: Dataset, operator: string, today: string): Leaving | null {
+export function allianceOf(dataset: Dataset, operator: string, today: string): Leaving | null {
   const found = statesOf(dataset, "alliance", today)
     .filter(([, state]) => Object.hasOwn(state.members ?? {}, slugOf(operator)))
     .map(([id]) => ({ ...named(dataset, id, today), ends: memberEnds(entityOf(dataset, id, id), slugOf(operator), today) }))
@@ -135,9 +138,9 @@ function cardsEarning(dataset: Dataset, id: string, today: string, open: (status
     .sort(byName);
 }
 
-const TYPE_ORDER: ProgramType[] = ["bank", "airline", "hotel", "retail"];
+export const TYPE_ORDER: ProgramType[] = ["bank", "airline", "hotel", "retail"];
 
-function programsText(dataset: Dataset, ends: Named[], today: string): string {
+export function programsText(dataset: Dataset, ends: Named[], today: string): string {
   const counts = new Map<string, number>();
   for (const end of ends) {
     const type = (stateOf(entityOf(dataset, end.id, end.id), { asOf: today }) as ProgramState | null)?.type ?? "retail";
@@ -213,7 +216,7 @@ function transfersTouching(dataset: Dataset, id: string): Set<string> {
 }
 
 export function programBasics(dataset: Dataset, id: string, today: string): EntityBasics | null {
-  return entityBasics(dataset, id, today, { ids: transfersTouching(dataset, id), text: (event) => transferEventText(dataset, event, id, today) });
+  return entityBasics(dataset, id, today, { related: { ids: transfersTouching(dataset, id), text: (event) => transferEventText(dataset, event, id, today) } });
 }
 
 export function programView(dataset: Dataset, id: string, today: string): ProgramView | null {

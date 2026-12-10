@@ -9,7 +9,9 @@ export interface CardsIndexRow {
   id: string;
   path: string;
   name: string;
+  issuerId: string;
   issuerName: string;
+  programId: string;
   network: string | null;
   feeCents: number | null;
   feeFirstYearWaived: boolean;
@@ -33,7 +35,9 @@ export function cardsIndex(dataset: Dataset, today: string): CardsIndexRow[] {
       id: v.id,
       path: entityPath(v.id),
       name: displayName(v.issuerName, v.name),
+      issuerId: v.issuerId,
       issuerName: v.issuerName,
+      programId: v.programId,
       network: v.network,
       feeCents: v.fee.cents,
       feeFirstYearWaived: v.fee.firstYearWaived,

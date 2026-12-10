@@ -5,7 +5,10 @@ import { entityBasics } from "../model/entity.js";
 import { ALLIANCE, boardDataset } from "../model/fixtures.js";
 import { programView } from "../model/program.js";
 import { AIR, BANK, HOTEL_PROGRAM, program, programDataset } from "../model/program-fixtures.js";
-import { breadcrumbJsonLd, cardDescription, cardJsonLd, cardTitle, datasetJsonLd, entityDescription, entityTitle, programJsonLd, programTitle, webPageJsonLd } from "./seo.js";
+import { allianceView } from "../model/alliance.js";
+import { carrierView } from "../model/carrier.js";
+import { issuerView } from "../model/issuer.js";
+import { allianceTitle, breadcrumbJsonLd, cardDescription, cardJsonLd, cardTitle, carrierJsonLd, carrierTitle, datasetJsonLd, entityDescription, entityTitle, issuerTitle, programJsonLd, programTitle, webPageJsonLd } from "./seo.js";
 
 const URL = "https://op.iexj.com/cards/test-bank/premier/";
 const cardView = knownCardView;
@@ -221,4 +224,31 @@ test("an airline program's JSON-LD is a ProgramMembership hosted by its airline,
 test("a program without an operator has no hosting organization rather than a guessed one", () => {
   const graph = (programJsonLd(knownProgram(BANK), "https://op.iexj.com/programs/test-points/") as { "@graph": object[] })["@graph"];
   assert.equal("hostingOrganization" in graph[1], false);
+});
+
+function known<T>(v: T | null): T {
+  if (!v) throw new Error("no view");
+  return v;
+}
+
+test("an airline's title gives its code, alliance and how many programs book it", () => {
+  assert.equal(carrierTitle(known(carrierView(programDataset(), "global/carriers/ta", "2026-12-09"))), "Test Airways A: TA, Test Alliance, bookable with 2 programs");
+  assert.equal(carrierTitle(known(carrierView(programDataset(), "global/carriers/tc", "2026-12-09"))), "Test Airways C: TC, bookable with 1 program");
+});
+
+test("an airline's JSON-LD is an Airline with its IATA code, inside a WebPage", () => {
+  const url = "https://op.iexj.com/airlines/ta/";
+  const v = known(carrierView(programDataset(), "global/carriers/ta", "2026-12-09"));
+  assert.deepEqual(carrierJsonLd(v, url), {
+    "@context": "https://schema.org",
+    "@graph": [
+      { "@type": "WebPage", "@id": url, url, name: carrierTitle(v), description: v.summary, dateModified: v.basics.lastChanged, mainEntity: { "@id": `${url}#airline` } },
+      { "@type": "Airline", "@id": `${url}#airline`, name: "Test Airways A", iataCode: "TA", url },
+    ],
+  });
+});
+
+test("alliance and issuer titles count what the page lists", () => {
+  assert.equal(allianceTitle(known(allianceView(programDataset(), ALLIANCE, "2026-12-09"))), "Test Alliance: 2 member airlines, 2 programs");
+  assert.equal(issuerTitle(known(issuerView(programDataset(), "us/issuers/test-bank", "2026-12-09"))), "Test Bank: 3 cards, 1 points program");
 });

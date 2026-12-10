@@ -91,6 +91,7 @@ const fresh = v.verified ? { date: v.verified, text: "Last read from the issuer'
   timeline={v.timeline}
   crumbs={[{ name: "Cards", href: "/cards/" }]}
   kicker={v.issuerName}
+  kickerHref={entityPath(v.issuerId)}
   answer={v.summary}
   jsonLd={[cardJsonLd(v, url)]}
   readoutsLabel="Current terms for new applicants"

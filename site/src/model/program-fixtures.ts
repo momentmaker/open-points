@@ -29,12 +29,14 @@ export function transfer(from: string, to: string, overrides: State = {}, events
   }, events, effective);
 }
 
-function carrier(slug: string, name: string, programId: string): Entity {
+export function carrier(slug: string, name: string, programId: string | null): Entity {
   return entity(`global/carriers/${slug}`, { iata: slug.toUpperCase(), name: { en: name }, program: programId });
 }
 
-export function chart(id: string, programId: string, pricing: "chart" | "dynamic" | "unknown", dynamicCarriers: string[] = []): Entity {
-  return entity(id, { program: programId, pricing, dynamic_carriers: dynamicCarriers });
+export type CarrierSet = "own" | "partners" | "all" | { carriers: string[] };
+
+export function chart(id: string, programId: string, pricing: "chart" | "dynamic" | "unknown", dynamicCarriers: string[] = [], tables: CarrierSet[] = []): Entity {
+  return entity(id, { program: programId, pricing, dynamic_carriers: dynamicCarriers, tables: pricing === "chart" ? tables.map((carriers) => ({ carriers })) : null });
 }
 
 export function programEntities(): Entity[] {

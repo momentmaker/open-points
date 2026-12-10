@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { boardDate, boardWindow, dateWindow, daysShort, daysUntil, flapDate, inDays, money, monthDay, monthYear, percentChange, points, pointsShort, date } from "./format.js";
+import { boardDate, boardWindow, dateWindow, daysShort, daysUntil, flapDate, inDays, money, monthDay, monthYear, percentChange, plural, points, pointsShort, date } from "./format.js";
 
 test("money formats cents as whole dollars and says when it's unknown", () => {
   assert.equal(money(79500), "$795");
@@ -63,4 +63,8 @@ test("a percent change carries its sign, with a true minus", () => {
   assert.equal(percentChange(12), "+12%");
   assert.equal(percentChange(-3.5), "−3.5%");
   assert.equal(percentChange(0), "0%");
+});
+
+test("plural adds an s except for one", () => {
+  assert.deepEqual([plural(0, "card"), plural(1, "card"), plural(2, "member airline")], ["0 cards", "1 card", "2 member airlines"]);
 });

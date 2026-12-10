@@ -1,0 +1,103 @@
+---
+import Badge from "../../components/Badge.astro";
+import Base from "../../layouts/Base.astro";
+import { siteData } from "../../lib/data";
+import { date, plural } from "../../lib/format";
+import { breadcrumbJsonLd, webPageJsonLd } from "../../lib/seo";
+import { alliancesIndex } from "../../model/alliance";
+import { carriersIndex } from "../../model/carrier";
+import { windowText } from "../../model/program";
+
+const { dataset, today, dataDate } = siteData();
+const airlines = carriersIndex(dataset, today);
+const alliances = alliancesIndex(dataset, today);
+const inAlliance = airlines.filter((a) => a.alliance !== null).length;
+const lede = `As of ${date(today)}, we track ${plural(airlines.length, "airline")}, ${inAlliance} of them in one of ${plural(alliances.length, "alliance")}. For each one: its alliance, its own program and the programs whose partner rules let them book it.`;
+const description = `${airlines.length} airlines: each one's alliance, its frequent flyer program, and which points programs can book its flights.`;
+const url = new URL("/airlines/", Astro.site).href;
+const jsonLd = [webPageJsonLd("Airlines", url, description, dataDate), breadcrumbJsonLd([{ name: "Airlines", url }])];
+const programText = (p: (typeof airlines)[number]["program"]) => (p === "none" ? "None" : p === null ? "Not recorded" : p);
+---
+
+<Base title="Airlines" description={description} path="/airlines/" jsonLd={jsonLd}>
+  <h1>Airlines</h1>
+  <p class="lede">{lede}</p>
+
+  <section aria-labelledby="alliances">
+    <h2 id="alliances">Alliances</h2>
+    <ul class="alliances">
+      {alliances.map((a) => (
+        <li class="panel">
+          <a href={a.basics.path}>{a.name}</a>
+          <span class="muted num">{plural(a.members.length, "member")}</span>
+        </li>
+      ))}
+    </ul>
+    <p class="muted"><a href="/alliances/">All alliances</a></p>
+  </section>
+
+  <section aria-labelledby="all">
+    <h2 id="all">Every airline <span class="count num">{airlines.length}</span></h2>
+    <div class="panel table-wrap">
+      <table>
+        <caption class="visually-hidden">Airlines</caption>
+        <thead>
+          <tr>
+            <th scope="col">Airline</th>
+            <th scope="col">IATA</th>
+            <th scope="col">Alliance</th>
+            <th scope="col">Its program</th>
+            <th scope="col" class="num">Bookable with</th>
+          </tr>
+        </thead>
+        <tbody>
+          {airlines.map((a) => {
+            const program = programText(a.program);
+            return (
+              <tr>
+                <td class="name"><a href={a.basics.path}>{a.name}</a></td>
+                <td class="iata">{a.iata}</td>
+                <td class="nowrap">
+                  {a.alliance ? <a href={a.alliance.path}>{a.alliance.name}</a> : <span class="muted">None recorded</span>}
+                  {a.alliance?.leaves && <> <Badge tone="signal">Leaves {windowText(a.alliance.leaves)}</Badge></>}
+                </td>
+                <td>{typeof program === "string" ? <span class="muted">{program}</span> : <a href={program.path}>{program.name}</a>}</td>
+                <td class="num">{plural(a.bookableBy.length, "program")}</td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .lede { color: var(--ink-2); margin-bottom: var(--s5); }
+  section { margin-top: var(--s6); }
+  .alliances {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
+    gap: var(--s3);
+    margin: 0 0 var(--s3);
+    padding: 0;
+    list-style: none;
+  }
+  .alliances li {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: var(--s2);
+  }
+  .alliances a { font-weight: 500; }
+  .count {
+    color: var(--ink-2);
+    font-size: 0.875em;
+    font-weight: 400;
+  }
+  .table-wrap { padding: 0; }
+  td a { font-weight: 500; }
+  td.iata { font-family: var(--f-num); }
+  td.name { min-width: 12rem; }
+  td.num, td.nowrap { white-space: nowrap; }
+</style>

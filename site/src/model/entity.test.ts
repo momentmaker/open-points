@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { entityBasics } from "./entity.js";
 import { ALLIANCE, baseEntities, boardDataset, cardState, dataset, entity, fixtureDataset, knownCardView, PREMIER } from "./fixtures.js";
 import { dataUrl } from "./paths.js";
+import { programDataset } from "./program-fixtures.js";
 
 const TODAY = "2026-12-09";
 
@@ -42,7 +43,8 @@ test("an entity's timeline is newest first, without future events", () => {
 });
 
 test("a kind whose pages haven't shipped links to its raw JSON", () => {
-  assert.equal(basics(boardDataset(), ALLIANCE, TODAY).path, dataUrl(ALLIANCE));
+  const chartId = "global/award-charts/test-air";
+  assert.equal(basics(programDataset(), chartId, TODAY).path, dataUrl(chartId));
 });
 
 test("an entity that never changed was last changed when first recorded", () => {

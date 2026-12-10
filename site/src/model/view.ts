@@ -18,6 +18,7 @@ export interface CardView {
   issuer: string;
   slug: string;
   name: string;
+  issuerId: string;
   issuerName: string;
   network: string | null;
   programId: string;

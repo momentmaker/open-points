@@ -56,8 +56,8 @@ const endedWhen = (line: TransferLine) => {
 >
   <Fragment slot="readouts">
     {v.type === "bank" && <Readout label="Earned by" value={plural(earning, "card")} sub={earningSub} />}
-    {v.operator && <Readout label="Airline" value={v.operator.name} />}
-    {v.type === "airline" && <Readout label="Alliance" value={v.alliance?.name ?? "None recorded"} sub={v.alliance?.ends ? `Leaves ${windowText(v.alliance.ends)}` : undefined} />}
+    {v.operator && <Readout label="Airline" value={v.operator.name} href={v.operator.path} />}
+    {v.type === "airline" && <Readout label="Alliance" value={v.alliance?.name ?? "None recorded"} href={v.alliance?.path} sub={v.alliance?.ends ? `Leaves ${windowText(v.alliance.ends)}` : undefined} />}
     {v.type !== "bank" && <Readout label="Points from" value={plural(v.transfersIn.length, "program")} sub="Transfer partners" />}
     {(v.type === "bank" || v.transfersOut.length > 0) && <Readout label="Transfers to" value={plural(v.transfersOut.length, "program")} />}
     {(v.type === "airline" || v.type === "hotel") && <Readout label="Award pricing" value={pricingText(v.chart)} sub={dynamicSub} />}
@@ -95,7 +95,7 @@ const endedWhen = (line: TransferLine) => {
         </div>
         {v.bookable.alliance && (
           <div>
-            <dt class="label">{v.bookable.alliance.name} airlines</dt>
+            <dt class="label"><a href={v.bookable.alliance.path}>{v.bookable.alliance.name}</a> airlines</dt>
             <dd>
               {v.bookable.allianceAirlines.length === 0 ? "None recorded" : (
                 <ul class="inline">{v.bookable.allianceAirlines.map((a) => <li><a href={a.path}>{a.name}</a>{a.ends && <> <Badge tone="signal">Leaves {windowText(a.ends)}</Badge></>}</li>)}</ul>

@@ -80,6 +80,7 @@ export function cardView(dataset: Dataset, id: string, today: string, verified: 
     issuer,
     slug,
     name: state.name.en,
+    issuerId: state.issuer,
     issuerName: entityName(dataset, state.issuer, today, id),
     network: state.network ?? null,
     programId,

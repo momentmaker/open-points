@@ -1,0 +1,92 @@
+---
+import CardTable from "../../components/CardTable.astro";
+import EntityPage from "../../components/EntityPage.astro";
+import Readout from "../../components/Readout.astro";
+import { siteData } from "../../lib/data";
+import { plural } from "../../lib/format";
+import { entityDescription, issuerTitle, webPageJsonLd } from "../../lib/seo";
+import { issuerView, type IssuerView } from "../../model/issuer";
+import { cardsIndex } from "../../model/cards-index";
+
+export function getStaticPaths() {
+  const { dataset, today } = siteData();
+  const rows = cardsIndex(dataset, today);
+  return [...dataset.entities.values()]
+    .filter((entity) => entity.kind === "issuer")
+    .map((entity) => issuerView(dataset, entity.id, today, rows))
+    .filter((view): view is IssuerView => view !== null)
+    .map((view) => ({ params: { slug: view.slug }, props: { view } }));
+}
+
+interface Props {
+  view: IssuerView;
+}
+
+const { view: v } = Astro.props;
+const { basics } = v;
+const url = new URL(basics.path, Astro.site).href;
+const title = issuerTitle(v);
+const description = entityDescription(v.summary);
+const TYPES: Record<string, string> = { bank: "Bank program", airline: "Airline program", hotel: "Hotel program", retail: "Other program" };
+---
+
+<EntityPage
+  {...basics}
+  title={title}
+  description={description}
+  crumbs={[{ name: "Cards", href: "/cards/" }, { name: "Issuers", href: "/issuers/" }]}
+  kicker="Card issuer"
+  answer={v.summary}
+  jsonLd={[webPageJsonLd(title, url, description, basics.lastChanged)]}
+  noChanges="We haven't recorded a change to this issuer since we started tracking it."
+>
+  <Fragment slot="readouts">
+    <Readout label="Open to new applicants" value={plural(v.cards.length, "card")} />
+    <Readout label="Closed to new applicants" value={plural(v.closed.length, "card")} />
+    <Readout label="Points programs" value={String(v.programs.length)} sub="Earned by its cards" />
+  </Fragment>
+
+  {v.official && <p class="official">Official site: <a href={v.official}>{new URL(v.official).hostname}</a></p>}
+
+  <section aria-labelledby="cards">
+    <h2 id="cards">Which {v.name} cards can you apply for?</h2>
+    {v.cards.length === 0 ? (
+      <p>None of the {v.name} cards we track is open to new applicants.</p>
+    ) : (
+      <>
+        <p>Fees and offers are for new applicants; the badge shows how today's offer compares with the card's recorded history.</p>
+        <CardTable rows={v.cards} caption={`${v.name} cards open to new applicants`} showIssuer={false} />
+      </>
+    )}
+  </section>
+
+  {v.closed.length > 0 && (
+    <section aria-labelledby="closed">
+      <h2 id="closed">Which {v.name} cards are closed to new applicants?</h2>
+      <CardTable rows={v.closed} caption={`${v.name} cards no longer open to new applicants`} showIssuer={false} closed />
+    </section>
+  )}
+
+  {v.programs.length > 0 && (
+    <section aria-labelledby="programs">
+      <h2 id="programs">Which points programs do {v.name} cards earn?</h2>
+      <ul class="programs">
+        {v.programs.map((p) => <li><a href={p.path}>{p.name}</a> <span class="muted label">{TYPES[p.type] ?? "Program"}</span></li>)}
+      </ul>
+    </section>
+  )}
+</EntityPage>
+
+<style>
+  section { margin-bottom: var(--s6); }
+  .official { color: var(--ink-2); }
+  .programs {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+    gap: var(--s2) var(--s4);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .programs .label { margin-inline-start: var(--s1); }
+</style>

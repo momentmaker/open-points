@@ -196,10 +196,10 @@ test("coming up lists future events and offer end dates; pending events are in n
   assert.ok(!b.comingUp.some((c) => c.date === "2026-12-01"));
 });
 
-test("coming up names the change and links cards to their page and other entities to their data", () => {
+test("coming up names the change and links entities to their page, or to their data when they have none", () => {
   const b = board(boardDataset(), TODAY, TODAY, null);
   assert.deepEqual(b.comingUp, [
-    { date: "2026-12-16", start: "2026-12-16", end: "2026-12-16", exact: true, audience: "all", days: 7, text: "Test Airways B leaves Test Alliance", path: `${GITHUB}${ALLIANCE}.json` },
+    { date: "2026-12-16", start: "2026-12-16", end: "2026-12-16", exact: true, audience: "all", days: 7, text: "Test Airways B leaves Test Alliance", path: "/alliances/test-alliance/" },
     { date: "2027-01-13", start: "2027-01-13", end: "2027-01-13", exact: true, audience: "new", days: 35, text: "Test Bank Hotel offer ends", path: "/cards/test-bank/hotel/" },
   ]);
 });
@@ -256,7 +256,7 @@ test("the lists say who joins and leaves an alliance and when transfers start or
   const ds = dataset([...transfers, carrier("ta", "Test Airways A"), carrier("tb", "Test Airways B"), chart, alliance]);
   assert.deepEqual(board(ds, TODAY, TODAY, null).whatChanged.map((w) => [w.text, w.path]), [
     ["Test Points → Test Air transfers start", `${GITHUB}${TRANSFER}.json`],
-    ["Test Airways B joins Test Alliance", `${GITHUB}${ALLIANCE}.json`],
+    ["Test Airways B joins Test Alliance", "/alliances/test-alliance/"],
     ["Test Points → Test Air transfers end", `${GITHUB}${TRANSFER}.json`],
   ]);
 });

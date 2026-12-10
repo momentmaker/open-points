@@ -1,8 +1,8 @@
 import type { Dataset } from "../../../src/dataset.js";
 import { toWindow } from "../../../src/dates.js";
-import type { Change } from "../../../src/pointer.js";
 import { asOf, type Timeline } from "../../../src/replay.js";
 import { daysUntil } from "../lib/format.js";
+import { memberMoves } from "./alliance.js";
 import { cardView, type CardView } from "./card.js";
 import { specificChangeText } from "./change-text.js";
 import { datedEvents, firstRecording, happened, upcoming, type DatedEvent } from "./events.js";
@@ -146,20 +146,6 @@ function offersAtHigh(open: CardView[]): Board["offersAtHigh"] {
     standing: v.standing,
     series: v.offerSeries.map(({ points, upTo }) => ({ points, upTo })),
   }));
-}
-
-const members = (value: unknown): string[] => (value && typeof value === "object" ? Object.keys(value).filter((k) => (value as Record<string, unknown>)[k]) : []);
-
-function memberMoves(change: Change): { joins: string[]; leaves: string[] } {
-  if (change.path === "/members") {
-    const before = members("from" in change ? change.from : null);
-    const after = members("to" in change ? change.to : null);
-    return { joins: after.filter((m) => !before.includes(m)), leaves: before.filter((m) => !after.includes(m)) };
-  }
-  const slug = change.path.slice("/members/".length);
-  const was = "from" in change && Boolean(change.from);
-  const is = change.op !== "remove" && Boolean(change.to);
-  return { joins: !was && is ? [slug] : [], leaves: was && !is ? [slug] : [] };
 }
 
 interface Words {

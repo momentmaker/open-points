@@ -17,7 +17,7 @@ function programView(...args: Parameters<typeof maybeProgramView>): ProgramView 
 }
 
 const ids = (list: { id: string }[]) => list.map((x) => x.id);
-const carrierNamed = (slug: string, name: string) => ({ id: `global/carriers/${slug}`, name, path: dataUrl(`global/carriers/${slug}`) });
+const carrierNamed = (slug: string, name: string) => ({ id: `global/carriers/${slug}`, name, path: `/airlines/${slug}/` });
 
 test("a program with no record yet as of today has no view; a non-program is refused", () => {
   const ds = programDataset([program(BANK, {}, [])]);
@@ -57,9 +57,9 @@ test("an ended transfer doesn't reach the program it used to feed", () => {
 test("an airline program names its operator and alliance, and the airlines it can book", () => {
   const v = programView(programDataset(), AIR, TODAY);
   assert.deepEqual(v.operator, carrierNamed("ta", "Test Airways A"));
-  assert.deepEqual(v.alliance, { id: ALLIANCE, name: "Test Alliance", path: dataUrl(ALLIANCE), ends: null });
+  assert.deepEqual(v.alliance, { id: ALLIANCE, name: "Test Alliance", path: "/alliances/test-alliance/", ends: null });
   assert.deepEqual(v.bookable, {
-    alliance: { id: ALLIANCE, name: "Test Alliance", path: dataUrl(ALLIANCE) },
+    alliance: { id: ALLIANCE, name: "Test Alliance", path: "/alliances/test-alliance/" },
     allianceAirlines: [{ ...carrierNamed("tb", "Test Airways B"), ends: null }],
     partners: [{ ...carrierNamed("tc", "Test Airways C"), note: "Test Airways C is a partner, priced dynamically.", ends: null }],
     excluded: [],

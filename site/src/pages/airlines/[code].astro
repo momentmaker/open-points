@@ -1,0 +1,124 @@
+---
+import Badge from "../../components/Badge.astro";
+import EntityPage from "../../components/EntityPage.astro";
+import Readout from "../../components/Readout.astro";
+import { siteData } from "../../lib/data";
+import { plural } from "../../lib/format";
+import { pricingText } from "../../lib/labels";
+import { carrierJsonLd, carrierTitle, entityDescription } from "../../lib/seo";
+import { carrierView, type CarrierView } from "../../model/carrier";
+import { windowText } from "../../model/program";
+
+export function getStaticPaths() {
+  const { dataset, today } = siteData();
+  return [...dataset.entities.values()]
+    .filter((entity) => entity.kind === "carrier")
+    .map((entity) => carrierView(dataset, entity.id, today))
+    .filter((view): view is CarrierView => view !== null)
+    .map((view) => ({ params: { code: view.code }, props: { view } }));
+}
+
+interface Props {
+  view: CarrierView;
+}
+
+const { view: v } = Astro.props;
+const { basics } = v;
+const url = new URL(basics.path, Astro.site).href;
+
+const programId = typeof v.program === "object" && v.program !== null ? v.program.id : null;
+const programValue = v.program === "none" ? "None" : v.program === null ? "Not recorded" : v.program.name;
+const programHref = typeof v.program === "object" && v.program !== null ? v.program.path : undefined;
+
+function allianceSub(): string | undefined {
+  if (v.alliance?.leaves) return `Leaves ${windowText(v.alliance.leaves)}`;
+  if (v.alliance?.joined) return `Joined ${windowText(v.alliance.joined)}`;
+  if (v.joins) return `Joins ${v.joins.name} ${windowText(v.joins.joins)}`;
+  if (v.left) return `Left ${v.left.name} ${windowText(v.left.left)}`;
+  return undefined;
+}
+---
+
+<EntityPage
+  {...basics}
+  title={carrierTitle(v)}
+  description={entityDescription(v.summary)}
+  crumbs={[{ name: "Airlines", href: "/airlines/" }]}
+  kicker={`Airline · ${v.iata}`}
+  answer={v.summary}
+  jsonLd={[carrierJsonLd(v, url)]}
+  noChanges="We haven't recorded a change to this airline since we started tracking it."
+>
+  <Fragment slot="readouts">
+    <Readout label="IATA code" value={v.iata} />
+    <Readout label="Alliance" value={v.alliance?.name ?? "None recorded"} href={v.alliance?.path} sub={allianceSub()} />
+    <Readout label="Its program" value={programValue} href={programHref} />
+    <Readout label="Bookable with" value={plural(v.bookableBy.length, "program")} sub="By partner rules as recorded" />
+  </Fragment>
+
+  <section aria-labelledby="book">
+    <h2 id="book">Which programs can book {v.name} flights?</h2>
+    {v.bookableBy.length === 0 ? (
+      <p>We haven't recorded any program that can book {v.name} flights.</p>
+    ) : (
+      <>
+        <p>What each program's partner rules allow, as recorded; it doesn't mean award seats are available.</p>
+        <ul class="programs">
+          {v.bookableBy.map((p) => (
+            <li>
+              <a href={p.path}>{p.name}</a>
+              {p.id === programId && <> <Badge tone="neutral">Its own program</Badge></>}
+              {p.until && <> <Badge tone="signal">Until {windowText(p.until)}</Badge></>}
+            </li>
+          ))}
+        </ul>
+      </>
+    )}
+  </section>
+
+  <section aria-labelledby="charts">
+    <h2 id="charts">Which award charts price {v.name} flights?</h2>
+    {v.charts.length === 0 ? (
+      <p>No award chart we track names {v.name}{programId ? ", and we haven't recorded one for its own program" : ""}.</p>
+    ) : (
+      <>
+        <p>Its own program's chart, and charts with a table for {v.name}. Charts that price partner airlines as a group aren't listed here; see each program's page.</p>
+        <div class="panel table-wrap">
+          <table>
+            <caption class="visually-hidden">Award charts that price {v.name} flights</caption>
+            <thead>
+              <tr>
+                <th scope="col">Chart</th>
+                <th scope="col">Pricing</th>
+              </tr>
+            </thead>
+            <tbody>
+              {v.charts.map((c) => (
+                <tr>
+                  <td class="name"><a href={c.chart.path}>{c.chart.name}</a>{c.own && <> <Badge tone="neutral">Its own program</Badge></>}</td>
+                  <td class="nowrap">{pricingText(c)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </>
+    )}
+  </section>
+</EntityPage>
+
+<style>
+  section { margin-bottom: var(--s6); }
+  .programs {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+    gap: var(--s2) var(--s4);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .table-wrap { padding: 0; }
+  td a { font-weight: 500; }
+  td.name { min-width: 14rem; }
+  td.nowrap { white-space: nowrap; }
+</style>

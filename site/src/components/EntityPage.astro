@@ -17,6 +17,7 @@ interface Props {
   timeline: TimelineEntry[];
   crumbs: { name: string; href: string }[];
   kicker?: string;
+  kickerHref?: string;
   answer: string;
   jsonLd?: object[];
   readoutsLabel?: string;
@@ -24,14 +25,14 @@ interface Props {
   fresh?: { date: string; text: string } | null;
 }
 
-const { title, description, path, name, rawUrl, timeline, crumbs, kicker, answer, jsonLd = [], readoutsLabel = "At a glance", noChanges, fresh = null } = Astro.props;
+const { title, description, path, name, rawUrl, timeline, crumbs, kicker, kickerHref, answer, jsonLd = [], readoutsLabel = "At a glance", noChanges, fresh = null } = Astro.props;
 const { today } = siteData();
 const absolute = (href: string) => new URL(href, Astro.site).href;
 const breadcrumbs = breadcrumbJsonLd([...crumbs.map((crumb) => ({ name: crumb.name, url: absolute(crumb.href) })), { name, url: absolute(path) }]);
 ---
 
 <Base title={title} description={description} path={path} jsonLd={[...jsonLd, breadcrumbs]}>
-  <EntityHeader crumbs={crumbs} name={name} kicker={kicker}>
+  <EntityHeader crumbs={crumbs} name={name} kicker={kicker} kickerHref={kickerHref}>
     <slot name="badges" />
   </EntityHeader>
 

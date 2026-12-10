@@ -7,28 +7,51 @@ interface Props {
 
 const { path } = Astro.props;
 const links = [
-  { href: "/cards/", text: "Cards" },
-  { href: "/programs/", text: "Programs" },
-  { href: "/about/", text: "About" },
+  { href: "/cards/", text: "Cards", also: ["/issuers/"] },
+  { href: "/programs/", text: "Programs", also: [] },
+  { href: "/airlines/", text: "Airlines", also: ["/alliances/"] },
+  { href: "/about/", text: "About", also: [] },
 ];
+const current = (link: (typeof links)[number]) => [link.href, ...link.also].some((prefix) => path.startsWith(prefix));
 ---
 
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="wrap bar">
     <a class="mark" href="/" aria-current={path === "/" ? "page" : undefined}>open<b>/</b>points</a>
-    <nav aria-label="Main">
+    <nav aria-label="Main" data-nav-strip>
       <ul>
         {links.map((link) => (
           <li>
-            <a href={link.href} aria-current={path.startsWith(link.href) ? "page" : undefined}>{link.text}</a>
+            <a href={link.href} aria-current={current(link) ? "page" : undefined}>{link.text}</a>
           </li>
         ))}
       </ul>
     </nav>
-    <ThemeToggle />
+    <div class="tools"><ThemeToggle /></div>
   </div>
 </header>
+
+<script>
+  const EDGE = 32;
+
+  for (const nav of document.querySelectorAll<HTMLElement>("[data-nav-strip]")) {
+    const update = () => {
+      const more = [];
+      if (nav.scrollLeft > 1) more.push("start");
+      if (nav.scrollLeft + nav.clientWidth < nav.scrollWidth - 1) more.push("end");
+      nav.dataset.more = more.join(" ");
+    };
+    const current = nav.querySelector<HTMLElement>('[aria-current="page"]');
+    if (current) {
+      const overflow = current.getBoundingClientRect().right - nav.getBoundingClientRect().right;
+      if (overflow > 0) nav.scrollLeft += overflow + EDGE;
+    }
+    nav.addEventListener("scroll", update, { passive: true });
+    new ResizeObserver(update).observe(nav);
+    update();
+  }
+</script>
 
 <style>
   .skip {
@@ -73,9 +96,7 @@ const links = [
     color: var(--ink-2);
     font-size: 0.9375rem;
     text-decoration: none;
-  }
-  @media (max-width: 479.98px) {
-    .bar, ul { gap: var(--s3); }
+    white-space: nowrap;
   }
   nav a:hover { color: var(--ink); }
   nav a[aria-current="page"] {
@@ -84,5 +105,36 @@ const links = [
     text-decoration-color: var(--signal);
     text-decoration-thickness: 2px;
     text-underline-offset: 0.35em;
+  }
+
+  @media (max-width: 719.98px) {
+    .bar {
+      flex-wrap: wrap;
+      gap: 0 var(--s3);
+      min-height: 0;
+    }
+    .mark {
+      order: 0;
+      padding-block: var(--s3);
+    }
+    .tools {
+      order: 1;
+      margin-inline-start: auto;
+    }
+    nav {
+      order: 2;
+      flex: 0 0 calc(100% + 2 * var(--gutter));
+      margin-inline: calc(-1 * var(--gutter));
+      padding-inline: var(--gutter);
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+      scroll-padding-inline: 32px;
+      scrollbar-width: none;
+    }
+    nav::-webkit-scrollbar { display: none; }
+    nav[data-more="end"] { mask-image: linear-gradient(to right, #000 calc(100% - 32px), transparent); }
+    nav[data-more="start"] { mask-image: linear-gradient(to left, #000 calc(100% - 32px), transparent); }
+    nav[data-more="start end"] { mask-image: linear-gradient(to right, transparent, #000 32px, #000 calc(100% - 32px), transparent); }
+    nav a { padding-block: var(--s2) var(--s3); }
   }
 </style>

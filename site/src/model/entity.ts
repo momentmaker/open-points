@@ -53,34 +53,41 @@ export function named(dataset: Dataset, id: string, today: string): Named {
 
 const FIRST_RECORDED = "First recorded";
 
-function entryText(entity: Entity, event: DatedEvent): string {
-  return entity.kind !== "card" && firstRecording(event) ? FIRST_RECORDED : event.text;
-}
-
 export interface RelatedEvents {
   ids: ReadonlySet<string>;
-  text: (event: DatedEvent) => string;
+  text: (event: DatedEvent) => string | null;
 }
 
-export function entityBasics(dataset: Dataset, id: string, today: string, related: RelatedEvents | null = null): EntityBasics | null {
+export interface BasicsOptions {
+  related?: RelatedEvents;
+  ownText?: (event: DatedEvent) => string;
+}
+
+export function entityBasics(dataset: Dataset, id: string, today: string, { related, ownText }: BasicsOptions = {}): EntityBasics | null {
   const entity = entityOf(dataset, id, id);
   if (!TIMELINE_KINDS.has(entity.kind)) throw new Error(`"${id}" is a ${entity.kind}, which has no timeline`);
   const timeline = entity.json as Timeline;
   const state = asOf(timeline, today, "new").state;
   if (!state) return null;
 
-  const ours = (e: DatedEvent) => e.entityId === id || (related?.ids.has(e.entityId) ?? false);
-  const events = datedEvents(dataset).filter((e) => ours(e) && e.start <= today).reverse();
-  const lastHappened = events.find((e) => happened(e, today))?.end;
+  const textOf = (e: DatedEvent): string | null => {
+    if (e.entityId !== id) return related?.ids.has(e.entityId) ? related.text(e) : null;
+    return entity.kind !== "card" && firstRecording(e) ? FIRST_RECORDED : (ownText?.(e) ?? e.text);
+  };
+  const events = datedEvents(dataset)
+    .filter((e) => e.start <= today)
+    .map((e) => ({ e, text: textOf(e) }))
+    .filter((x): x is { e: DatedEvent; text: string } => x.text !== null)
+    .reverse();
+  const lastHappened = events.find(({ e }) => happened(e, today))?.e.end;
   const initial = toWindow(timeline.initial.effective).end;
-  const textOf = (e: DatedEvent) => (e.entityId === id || !related ? entryText(entity, e) : related.text(e));
   return {
     id,
     path: entityPath(id),
     name: nameOf(dataset, entity, state, today),
     kind: entity.kind,
     lastChanged: lastHappened && lastHappened > initial ? lastHappened : initial,
-    timeline: events.map((e) => ({ start: e.start, end: e.end, exact: e.exact, pending: !happened(e, today), audience: e.audience, kind: e.kind, text: textOf(e), sources: e.sources })),
+    timeline: events.map(({ e, text }) => ({ start: e.start, end: e.end, exact: e.exact, pending: !happened(e, today), audience: e.audience, kind: e.kind, text, sources: e.sources })),
     rawUrl: dataUrl(id),
   };
 }

@@ -1,0 +1,76 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { join } from "node:path";
+import { loadDataset } from "../../../src/dataset.js";
+import { REPO_ROOT } from "../lib/data.js";
+import { BASIC, card, cardState, CLOSED, entity, PREMIER } from "./fixtures.js";
+import { issuerView as maybeIssuerView, issuersIndex, type IssuerView } from "./issuer.js";
+import { AIR, BANK, program, programDataset } from "./program-fixtures.js";
+
+const TODAY = "2026-12-09";
+const ISSUER = "us/issuers/test-bank";
+const LONELY = "us/issuers/lonely-bank";
+
+function issuerView(...args: Parameters<typeof maybeIssuerView>): IssuerView {
+  const view = maybeIssuerView(...args);
+  if (!view) throw new Error(`${args[1]} has no record as of ${args[2]}`);
+  return view;
+}
+
+const issuer = (id: string, name: string) => entity(id, { links: { official: "https://example.com/bank" }, name: { en: name }, parent: "none" });
+const ids = (list: { id: string }[]) => list.map((x) => x.id);
+
+test("an issuer with no record yet has no view; a non-issuer is refused", () => {
+  const late = entity(LONELY, { links: { official: "https://example.com" }, name: { en: "Lonely Bank" }, parent: "none" }, [], "2027-01-01");
+  assert.equal(maybeIssuerView(programDataset([late]), LONELY, TODAY), null);
+  assert.throws(() => maybeIssuerView(programDataset(), BANK, TODAY), /is a program, not an issuer/);
+});
+
+test("an issuer lists its cards open to new applicants first and its closed cards apart", () => {
+  const v = issuerView(programDataset(), ISSUER, TODAY);
+  assert.deepEqual([v.slug, v.name, v.official], ["test-bank", "Test Bank", "https://example.com"]);
+  assert.deepEqual(ids(v.cards), [BASIC, PREMIER]);
+  assert.deepEqual(v.closed.map((c) => [c.id, c.status]), [[CLOSED, "closed-to-new"]]);
+  assert.equal(v.cards[0].path, "/cards/test-bank/basic/");
+});
+
+test("an issuer's points programs are the programs its cards earn, bank programs first", () => {
+  const cobrand = card("us/cards/test-bank/air", cardState({ name: { en: "Air" }, family: "air", program: AIR }));
+  const v = issuerView(programDataset([cobrand]), ISSUER, TODAY);
+  assert.deepEqual(v.programs.map((p) => [p.id, p.type, p.path]), [[BANK, "bank", "/programs/test-points/"], [AIR, "airline", "/programs/test-air/"]]);
+  assert.equal(v.summary, "Test Bank issues 4 cards we track: 3 open to new applicants and 1 closed to them. Its cards earn Test Points and Test Air.");
+});
+
+test("an issuer with only closed cards lists none as open and says so", () => {
+  const lonely = card("us/cards/lonely-bank/old", cardState({ issuer: LONELY, name: { en: "Old" }, family: "old", status: "closed-to-new" }));
+  const v = issuerView(programDataset([issuer(LONELY, "Lonely Bank"), lonely]), LONELY, TODAY);
+  assert.deepEqual([ids(v.cards), ids(v.closed)], [[], ["us/cards/lonely-bank/old"]]);
+  assert.equal(v.summary, "Lonely Bank issues 1 card we track, closed to new applicants. Its cards earn Test Points.");
+});
+
+test("an issuer whose cards earn more than three programs counts them by kind", () => {
+  const cobrands = ["a", "b", "c"].map((slug) => program(`global/programs/air-${slug}`, { type: "airline" }));
+  const cards = ["a", "b", "c"].map((slug) => card(`us/cards/test-bank/air-${slug}`, cardState({ name: { en: `Air ${slug}` }, family: `air-${slug}`, program: `global/programs/air-${slug}` })));
+  const v = issuerView(programDataset([...cobrands, ...cards]), ISSUER, TODAY);
+  assert.match(v.summary, /Its cards earn 4 points programs: 1 bank program and 3 airline programs\.$/);
+});
+
+test("an issuer with no cards says we haven't recorded any", () => {
+  const v = issuerView(programDataset([issuer(LONELY, "Lonely Bank")]), LONELY, TODAY);
+  assert.deepEqual([v.cards, v.closed, v.programs], [[], [], []]);
+  assert.equal(v.summary, "We haven't recorded any cards from Lonely Bank.");
+});
+
+test("the issuers index lists each issuer by name", () => {
+  assert.deepEqual(issuersIndex(programDataset([issuer(LONELY, "Lonely Bank")]), TODAY).map((v) => v.name), ["Lonely Bank", "Test Bank"]);
+});
+
+test("every real issuer has a view, and every card shows on exactly one issuer page", () => {
+  const real = loadDataset(join(REPO_ROOT, "data")).dataset;
+  const views = issuersIndex(real, TODAY);
+  assert.equal(views.length, [...real.entities.values()].filter((e) => e.kind === "issuer").length);
+  const shown = views.flatMap((v) => [...ids(v.cards), ...ids(v.closed)]).sort();
+  assert.equal(new Set(shown).size, shown.length);
+  assert.ok(shown.length > 90);
+  assert.ok(views.every((v) => v.closed.every((c) => c.status !== "active") && v.cards.every((c) => c.status === "active")));
+});

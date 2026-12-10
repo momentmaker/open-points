@@ -1,0 +1,55 @@
+---
+import EntityHeader from "../../components/EntityHeader.astro";
+import NameList from "../../components/NameList.astro";
+import Base from "../../layouts/Base.astro";
+import { siteData } from "../../lib/data";
+import { date, plural } from "../../lib/format";
+import { breadcrumbJsonLd, webPageJsonLd } from "../../lib/seo";
+import { issuersIndex } from "../../model/issuer";
+
+const { dataset, today, dataDate } = siteData();
+const issuers = issuersIndex(dataset, today);
+const cards = issuers.reduce((n, i) => n + i.cards.length + i.closed.length, 0);
+const lede = `As of ${date(today)}, we track ${plural(cards, "card")} from ${plural(issuers.length, "issuer")}.`;
+const description = `${issuers.length} card issuers: each one's travel credit cards, open and closed, and the points programs those cards earn.`;
+const cardsUrl = new URL("/cards/", Astro.site).href;
+const url = new URL("/issuers/", Astro.site).href;
+const jsonLd = [webPageJsonLd("Card issuers", url, description, dataDate), breadcrumbJsonLd([{ name: "Cards", url: cardsUrl }, { name: "Issuers", url }])];
+---
+
+<Base title="Card issuers" description={description} path="/issuers/" jsonLd={jsonLd}>
+  <EntityHeader crumbs={[{ name: "Cards", href: "/cards/" }]} name="Issuers" />
+  <p class="lede">{lede}</p>
+
+  <div class="panel table-wrap">
+    <table>
+      <caption class="visually-hidden">Card issuers</caption>
+      <thead>
+        <tr>
+          <th scope="col">Issuer</th>
+          <th scope="col" class="num">Open cards</th>
+          <th scope="col" class="num">Closed</th>
+          <th scope="col">Points programs</th>
+        </tr>
+      </thead>
+      <tbody>
+        {issuers.map((i) => (
+          <tr>
+            <td class="name"><a href={i.basics.path}>{i.name}</a></td>
+            <td class="num">{i.cards.length}</td>
+            <td class="num">{i.closed.length}</td>
+            <td>{i.programs.length === 0 ? <span class="muted">None recorded</span> : <NameList items={i.programs} />}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+</Base>
+
+<style>
+  .lede { color: var(--ink-2); margin-bottom: var(--s5); }
+  .table-wrap { padding: 0; }
+  td a { font-weight: 500; }
+  td.name { min-width: 10rem; }
+  td.num { white-space: nowrap; }
+</style>

@@ -1,0 +1,62 @@
+---
+import Badge from "../../components/Badge.astro";
+import EntityHeader from "../../components/EntityHeader.astro";
+import Base from "../../layouts/Base.astro";
+import { siteData } from "../../lib/data";
+import { date, plural } from "../../lib/format";
+import { breadcrumbJsonLd, webPageJsonLd } from "../../lib/seo";
+import { alliancesIndex, type AllianceView } from "../../model/alliance";
+import { windowText } from "../../model/program";
+
+const { dataset, today, dataDate } = siteData();
+const alliances = alliancesIndex(dataset, today);
+const lede = `As of ${date(today)}, we track ${plural(alliances.length, "airline alliance")}, with their member airlines and the programs those airlines run.`;
+const description = `${alliances.map((a) => a.name).join(", ")}: each alliance's member airlines, who is joining or leaving and when, and the programs its members run.`;
+const ahead = (a: AllianceView) => [
+  ...a.members.flatMap((m) => (m.leaves ? [`${m.name} leaves ${windowText(m.leaves)}`] : [])),
+  ...a.joining.map((m) => `${m.name} joins ${windowText(m.joins)}`),
+];
+const airlinesUrl = new URL("/airlines/", Astro.site).href;
+const url = new URL("/alliances/", Astro.site).href;
+const jsonLd = [webPageJsonLd("Airline alliances", url, description, dataDate), breadcrumbJsonLd([{ name: "Airlines", url: airlinesUrl }, { name: "Alliances", url }])];
+---
+
+<Base title="Airline alliances" description={description} path="/alliances/" jsonLd={jsonLd}>
+  <EntityHeader crumbs={[{ name: "Airlines", href: "/airlines/" }]} name="Alliances" />
+  <p class="lede">{lede}</p>
+
+  <div class="panel table-wrap">
+    <table>
+      <caption class="visually-hidden">Airline alliances</caption>
+      <thead>
+        <tr>
+          <th scope="col">Alliance</th>
+          <th scope="col" class="num">Members</th>
+          <th scope="col" class="num">Programs</th>
+          <th scope="col">Changes ahead</th>
+        </tr>
+      </thead>
+      <tbody>
+        {alliances.map((a) => {
+          const moves = ahead(a);
+          return (
+            <tr>
+              <td class="name"><a href={a.basics.path}>{a.name}</a>{!a.complete && <> <Badge tone="signal">List may be incomplete</Badge></>}</td>
+              <td class="num">{a.complete ? a.members.length : `${a.members.length}+`}</td>
+              <td class="num">{a.programs.length}</td>
+              <td>{moves.length === 0 ? <span class="muted">None recorded</span> : moves.join("; ")}</td>
+            </tr>
+          );
+        })}
+      </tbody>
+    </table>
+  </div>
+</Base>
+
+<style>
+  .lede { color: var(--ink-2); margin-bottom: var(--s5); }
+  .table-wrap { padding: 0; }
+  td a { font-weight: 500; }
+  td.name { min-width: 12rem; }
+  td.num { white-space: nowrap; }
+</style>
