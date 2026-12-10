@@ -1,11 +1,8 @@
 import type { APIRoute } from "astro";
 import { siteData } from "../../../lib/data";
-import { toRaw } from "../../../lib/tool-data";
-
-const KINDS = new Set(["rule", "card", "issuer"]);
+import { toolEndpointResponse } from "../../../lib/tool-endpoints";
 
 export const GET: APIRoute = () => {
   const { dataset, today } = siteData();
-  const entities = toRaw(dataset, (e) => KINDS.has(e.kind));
-  return new Response(JSON.stringify({ today, entities }), { headers: { "Content-Type": "application/json; charset=utf-8" } });
+  return toolEndpointResponse("rules", dataset, today);
 };
