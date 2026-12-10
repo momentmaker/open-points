@@ -24,7 +24,7 @@ export function transfer(from: string, to: string, overrides: State = {}, events
   const slug = (id: string) => id.split("/")[2];
   return entity(`us/transfers/${slug(from)}/${slug(to)}`, {
     annual_cap: null, block_bonus: null, fee: null, from, increment: null, minimum: 1000,
-    ratio: { from: 1, to: 1 }, ratio_by_card: null, requires_any_card: null, status: "active", to,
+    ratio: { from: 1, to: 1 }, ratio_by_card: null, requires_any_card: [], status: "active", to,
     transfer_time: { max_hours: 48, min_hours: 0 }, ...overrides,
   }, events, effective);
 }

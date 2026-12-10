@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { BASIC, PREMIER } from "./fixtures.js";
 import { AIR, BANK, ENDED_TRANSFER, HOTEL_PROGRAM, programDataset, SILENT_AIR, SOLO_AIR, transfer } from "./program-fixtures.js";
-import { cardsKey, cardRatio, durationText, opensTo, ratioGroups, sharedGate, transferLines, type TransferLine } from "./transfers.js";
+import { cardsKey, cardRatio, durationText, opensTo, pairWords, ratioGroups, sharedGate, transferChangeText, transferLines, type TransferLine } from "./transfers.js";
 
 const TODAY = "2026-12-09";
 
@@ -25,7 +25,19 @@ test("a transfer only some cards can make lists those cards, named as their page
 
 test("an empty list of required cards means any card can transfer", () => {
   const ds = programDataset([transfer(BANK, AIR, { requires_any_card: [] })]);
-  assert.equal(transferLines(ds, TODAY).find((l) => l.to.id === AIR && l.from.id === BANK)?.requiresAnyCard, null);
+  const l = transferLines(ds, TODAY).find((x) => x.to.id === AIR && x.from.id === BANK)!;
+  assert.deepEqual([l.requiresAnyCard, l.cardRuleRecorded, opensTo(l, BASIC)], [null, true, true]);
+});
+
+test("a transfer whose card rule isn't recorded says so, and no card is assumed to qualify", () => {
+  const ds = programDataset([transfer(BANK, AIR, { requires_any_card: null })]);
+  const l = transferLines(ds, TODAY).find((x) => x.to.id === AIR && x.from.id === BANK)!;
+  assert.deepEqual([l.requiresAnyCard, l.cardRuleRecorded, opensTo(l, PREMIER), sharedGate([l])], [null, false, false, null]);
+});
+
+test("a card rule that stops being recorded isn't worded as opening the transfer to every card", () => {
+  const change = { op: "set" as const, path: "/requires_any_card", from: [PREMIER], to: null };
+  assert.equal(transferChangeText(programDataset(), change, pairWords("Test Points → Test Air"), TODAY), null);
 });
 
 test("per-card ratios are listed per card, next to the default ratio", () => {

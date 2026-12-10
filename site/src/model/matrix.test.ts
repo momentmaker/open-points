@@ -103,6 +103,13 @@ test("a transfer that charges a fee carries a fee note; no fee or an unrecorded 
   assert.deepEqual(cell(free, OTHER_BANK, SOLO_AIR)?.notes, []);
 });
 
+test("a transfer whose card rule isn't recorded carries a note saying so, and the summary counts it", () => {
+  const m = matrix(matrixDataset([transfer(OTHER_BANK, SOLO_AIR, { ratio: { from: 2, to: 1 }, requires_any_card: null })]));
+  const unknown = cell(m, OTHER_BANK, SOLO_AIR)!;
+  assert.deepEqual(unknown.notes.map((n) => m.notes.find((x) => x.n === n)?.kind), ["unrecorded"]);
+  assert.match(m.summary, /1 has no card rule recorded/);
+});
+
 test("notes are numbered in reading order, and the same note is shared, not repeated", () => {
   const ds = matrixDataset([transfer(OTHER_BANK, HOTEL_PROGRAM, { requires_any_card: [PREMIER] })]);
   const m = transferMatrix(ds, TODAY);

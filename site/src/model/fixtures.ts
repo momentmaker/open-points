@@ -91,7 +91,7 @@ export function baseEntities(): Entity[] {
     entity("global/programs/test-air", { bookable: "none", links: { official: "https://example.com/air" }, name: { en: "Test Air" }, operator: "none", pooling: "none", type: "airline" }),
     entity("us/transfers/test-points/test-air", {
       annual_cap: null, block_bonus: null, fee: null, from: "us/programs/test-points", increment: null, minimum: 1000,
-      ratio: { from: 1, to: 1 }, ratio_by_card: null, requires_any_card: null, status: "active", to: "global/programs/test-air",
+      ratio: { from: 1, to: 1 }, ratio_by_card: null, requires_any_card: [], status: "active", to: "global/programs/test-air",
       transfer_time: { max_hours: 48, min_hours: 0 },
     }),
   ];

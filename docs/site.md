@@ -34,7 +34,7 @@ Each page is built from a view model in `site/src/model/`: a pure function of th
 
 Every entity and index page has its own title and description written from its data, a canonical link, one `h1`, `WebPage` and `BreadcrumbList` JSON-LD (cards add `CreditCard`, programs `ProgramMembership`, airlines `Airline`; the home page has `Dataset`), an answer-first summary, and a raw-JSON link. `sitemap.xml` lists every indexable page with its `lastmod`, the date of its newest change. `/search/` and `/404.html` are `noindex`.
 
-A value the dataset doesn't record shows as "Not recorded", never a guess or a zero. A change whose date is only known as a window reads as a window ("In effect by …", "(date uncertain)"); past windows wider than a month stay off the change lists, and upcoming ones read "By {end}".
+A value the dataset doesn't record shows as "Not recorded", never a guess or a zero. That includes a transfer's card rule: an unrecorded one reads "Not recorded" and the transfer stays off every card's page. A recorded card list names only the cards we track, so the pages word it "of the cards we track". A change whose date is only known as a window reads as a window ("In effect by …", "(date uncertain)"); past windows wider than a month stay off the change lists, and upcoming ones read "By {end}".
 
 ## Feeds
 

@@ -153,7 +153,7 @@ test("a bank program whose transfers all need one of the same cards says how man
     const state = (e.json as { initial: { state: Record<string, unknown> } }).initial.state;
     ds.entities.set(e.id, entity(e.id, { ...state, ...gate }, []));
   }
-  assert.match(programView(ds, BANK, TODAY).summary, /Its points transfer to 2 airline programs and 1 hotel program, only from 2 cards\.$/);
+  assert.match(programView(ds, BANK, TODAY).summary, /Its points transfer to 2 airline programs and 1 hotel program, only from 2 of the cards we track\.$/);
 });
 
 test("a bank program nothing earns and nothing leaves says both", () => {
@@ -229,7 +229,7 @@ test("a program's timeline includes its transfers' events, told from its side", 
     { op: "set", path: "/transfer_time", from: null, to: { max_hours: 0, min_hours: 0 } },
   ], { audience: "all" });
   const ratio = event("2026-10-ratio", "2026-10-01", [{ op: "set", path: "/ratio", from: { from: 1, to: 1 }, to: { from: 2, to: 1 } }], { audience: "all" });
-  const open = event("2026-09-open", "2026-09-01", [{ op: "set", path: "/requires_any_card", from: [BASIC], to: null }, { op: "set", path: "/minimum", from: 500, to: 1000 }], { audience: "all" });
+  const open = event("2026-09-open", "2026-09-01", [{ op: "set", path: "/requires_any_card", from: [BASIC], to: [] }, { op: "set", path: "/minimum", from: 500, to: 1000 }], { audience: "all" });
   const ds = programDataset([
     transfer(BANK, AIR, { requires_any_card: [PREMIER] }, [gate]),
     transfer(BANK, HOTEL_PROGRAM, {}, [first, ratio, open]),

@@ -191,7 +191,7 @@ test("a rule without an English summary fails loudly", () => {
 test("transfers use the card's own ratio and leave out partners that need another card", () => {
   const transfer = (to: string, extra: Record<string, unknown>) => entity(`us/transfers/test-points/${to}`, {
     annual_cap: null, block_bonus: null, fee: null, from: "us/programs/test-points", increment: null, minimum: 1000,
-    ratio: { from: 1, to: 1 }, ratio_by_card: null, requires_any_card: null, status: "active", to: `global/programs/${to}`,
+    ratio: { from: 1, to: 1 }, ratio_by_card: null, requires_any_card: [], status: "active", to: `global/programs/${to}`,
     transfer_time: null, ...extra,
   });
   const program = (slug: string, name: string) => entity(`global/programs/${slug}`, { name: { en: name } });
