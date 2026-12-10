@@ -34,7 +34,7 @@ export interface ChangeCounts {
 
 export type Cards = Map<string, CardView>;
 
-const EXISTING = " (existing cardholders)";
+export const EXISTING = " (existing cardholders)";
 
 const order = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0);
 const descending = (a: string, b: string) => order(b, a);

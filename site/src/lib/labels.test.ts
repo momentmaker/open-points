@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { atHighBadge, cardCount, changesSplit, channelText, eventKindText, filterText, whenText, freshTone, fxText, memberCount, minimumText, networkName, noneOrUnrecorded, offerAmount, offerUnit, seriesPoints, seriesShort, seriesWhen, poolingText, pricingText, sourceKindText, standingBadge, statusText } from "./labels.js";
+import { atHighBadge, cardCount, changesSplit, monthAnswer, channelText, eventKindText, filterText, whenText, freshTone, fxText, memberCount, minimumText, networkName, noneOrUnrecorded, offerAmount, offerUnit, seriesPoints, seriesShort, seriesWhen, poolingText, pricingText, sourceKindText, standingBadge, statusText } from "./labels.js";
 
 test("networks read as their brand names, unknown as not recorded", () => {
   assert.equal(networkName("visa"), "Visa");
@@ -74,6 +74,16 @@ test("the changes split names only the kinds that changed", () => {
   assert.equal(changesSplit({ total: 4, offers: 1, fees: 1, earn: 1, partnersAndCharts: 0, other: 1 }), "1 offer · 1 fee · 1 earn · 1 other");
   assert.equal(changesSplit({ total: 8, offers: 0, fees: 0, earn: 5, partnersAndCharts: 1, other: 2 }), "5 earn · 1 partner or chart · 2 other");
   assert.equal(changesSplit({ total: 0, offers: 0, fees: 0, earn: 0, partnersAndCharts: 0, other: 0 }), null);
+});
+
+test("a month's answer counts its changes and words a single existing-cardholder change in the singular", () => {
+  const counts = { total: 3, offers: 2, fees: 1, earn: 0, partnersAndCharts: 0, other: 0 };
+  const none = { total: 0, offers: 0, fees: 0, earn: 0, partnersAndCharts: 0, other: 0 };
+  assert.equal(monthAnswer({ counts, existing: 0 }, "March 2026", false), "In March 2026, 3 changes took effect (2 offers · 1 fee).");
+  assert.equal(monthAnswer({ counts, existing: 1 }, "March 2026", false), "In March 2026, 3 changes took effect (2 offers · 1 fee). One more change, only for existing cardholders, took effect too.");
+  assert.equal(monthAnswer({ counts, existing: 2 }, "March 2026", true), "So far in March 2026, 3 changes took effect (2 offers · 1 fee). Another 2 changes only for existing cardholders took effect too.");
+  assert.equal(monthAnswer({ counts: none, existing: 1 }, "March 2026", false), "In March 2026, 1 change only for existing cardholders took effect, and no other change is recorded.");
+  assert.equal(monthAnswer({ counts: none, existing: 0 }, "March 2026", true), "No change is recorded as taking effect in March 2026 so far.");
 });
 
 test("an offer at its high is badged with its points, saying up to and which way it stands", () => {

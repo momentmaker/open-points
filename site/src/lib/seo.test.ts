@@ -11,7 +11,7 @@ import { issuerView } from "../model/issuer.js";
 import { awardChartView, hotelChartView } from "../model/chart.js";
 import { entity } from "../model/fixtures.js";
 import { transferMatrix } from "../model/matrix.js";
-import { allianceTitle, awardChartTitle, changesTitle, matrixDescription, matrixTitle, breadcrumbJsonLd, chartJsonLd, hotelChartTitle, cardDescription, cardJsonLd, cardTitle, carrierJsonLd, carrierTitle, datasetJsonLd, entityDescription, entityTitle, issuerTitle, programJsonLd, programTitle, webPageJsonLd } from "./seo.js";
+import { allianceTitle, awardChartTitle, changesTitle, matrixDescription, matrixTitle, breadcrumbJsonLd, chartJsonLd, hotelChartTitle, cardDescription, cardJsonLd, cardTitle, carrierJsonLd, carrierTitle, datasetJsonLd, entityDescription, entityTitle, issuerTitle, monthDescription, programJsonLd, programTitle, webPageJsonLd } from "./seo.js";
 
 const URL = "https://op.iexj.com/cards/test-bank/premier/";
 const cardView = knownCardView;
@@ -312,4 +312,17 @@ test("the changes page title gives the newest change's day, or its window when i
   assert.equal(changesTitle(7, item), "Changes: the latest 7, newest Dec 5, 2026");
   assert.equal(changesTitle(1, { exact: false, start: "2026-11-01", end: "2026-11-30" }), "Changes: the latest 1, newest Nov 1–30, 2026");
   assert.equal(changesTitle(0, null), "Changes: none recorded yet");
+});
+
+test("a month's description adds its first change only in whole phrases, never stopping on a value", () => {
+  const answer = "In September 2020, 18 changes took effect (2 offers · 16 earn).";
+  assert.equal(monthDescription(answer, "Chase Freedom: Annual fee: $0 → $95"), `${answer} Chase Freedom: Annual fee: $0 → $95.`);
+  const long = "Chase Sapphire Preferred Card: Earn on dining: 2x → 3x; Earn on travel portal: 2x → 5x; Earn on streaming: 3x added";
+  const cut = monthDescription(answer, long);
+  assert.equal(cut, `${answer} Chase Sapphire Preferred Card: Earn on dining: 2x → 3x; and more.`);
+  assert.ok(cut.length <= 160);
+  const existing = monthDescription(answer, `${long} (existing cardholders)`);
+  assert.equal(existing, `${answer} Chase Sapphire Preferred Card: Earn on dining: 2x → 3x (existing cardholders); and more.`);
+  assert.equal(monthDescription(answer, `A very long card name that cannot fit in whole at all, not even its first phrase, ${"x".repeat(80)}: 1x → 2x`), answer);
+  assert.equal(monthDescription(answer, null), answer);
 });

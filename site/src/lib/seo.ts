@@ -2,6 +2,7 @@ import type { AllianceView } from "../model/alliance.js";
 import type { CarrierView } from "../model/carrier.js";
 import { zonesText, type AwardChartView, type HotelChartView } from "../model/chart.js";
 import type { IssuerView } from "../model/issuer.js";
+import { EXISTING } from "../model/listable.js";
 import { groupCount, type TransferMatrix } from "../model/matrix.js";
 import { displayName } from "../model/names.js";
 import type { ProgramView } from "../model/program.js";
@@ -59,6 +60,18 @@ export function entityTitle(name: string, facts: string[]): string {
 
 export function entityDescription(summary: string): string {
   return clipped(nonEmpty(summary, "An entity description's summary"));
+}
+
+export function monthDescription(answer: string, firstChange: string | null): string {
+  if (firstChange === null) return entityDescription(answer);
+  const suffix = firstChange.endsWith(EXISTING) ? EXISTING : "";
+  const phrases = firstChange.slice(0, firstChange.length - suffix.length).split("; ");
+  for (let n = phrases.length; n > 0; n--) {
+    const more = n < phrases.length ? "; and more" : "";
+    const text = `${answer} ${phrases.slice(0, n).join("; ")}${suffix}${more}.`;
+    if (text.length <= TEXT_MAX) return text;
+  }
+  return entityDescription(answer);
 }
 
 export function cardTitle(v: CardView): string {

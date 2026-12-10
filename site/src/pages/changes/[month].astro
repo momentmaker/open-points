@@ -3,8 +3,8 @@ import ChangeDays from "../../components/ChangeDays.astro";
 import EntityPage from "../../components/EntityPage.astro";
 import { siteData } from "../../lib/data";
 import { monthName, plural } from "../../lib/format";
-import { changesSplit } from "../../lib/labels";
-import { entityDescription, entityTitle, webPageJsonLd } from "../../lib/seo";
+import { monthAnswer } from "../../lib/labels";
+import { entityTitle, monthDescription, webPageJsonLd } from "../../lib/seo";
 import { byDay, changeMonths, type ChangesMonth } from "../../model/changes";
 import { dataDirUrl } from "../../model/paths";
 
@@ -25,20 +25,9 @@ const path = `/changes/${m.month}/`;
 const url = new URL(path, Astro.site).href;
 const listed = m.days.reduce((n, d) => n + d.items.length, 0);
 
-function countSentence(): string {
-  const when = current ? `So far in ${name}` : `In ${name}`;
-  const onlyExisting = `${plural(m.existing, "change")} only for existing cardholders`;
-  if (m.counts.total > 0) {
-    const another = m.existing > 0 ? ` Another ${onlyExisting} took effect too.` : "";
-    return `${when}, ${plural(m.counts.total, "change")} took effect (${changesSplit(m.counts)}).${another}`;
-  }
-  if (m.existing > 0) return `${when}, ${onlyExisting} took effect, and no other change is recorded.`;
-  return `No change is recorded as taking effect in ${name}${current ? " so far" : ""}.`;
-}
-
-const answer = countSentence();
+const answer = monthAnswer(m, name, current);
 const title = entityTitle(`Changes in ${name}`, [m.counts.total > 0 ? plural(m.counts.total, "change") : "none recorded"]);
-const description = entityDescription(listed > 0 ? `${answer} ${m.days[0].items[0].text}.` : answer);
+const description = monthDescription(answer, listed > 0 ? m.days[0].items[0].text : null);
 const lastChanged = m.lastChanged ?? dataDate;
 ---
 

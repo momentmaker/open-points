@@ -125,6 +125,18 @@ export function freshTone(verified: string, today: string): "good" | "warn" {
   return daysUntil(verified, today) <= FRESH_DAYS ? "good" : "warn";
 }
 
+export function monthAnswer(m: { counts: Board["changesThisMonth"]; existing: number }, name: string, current: boolean): string {
+  const when = current ? `So far in ${name}` : `In ${name}`;
+  if (m.counts.total > 0) {
+    const another = m.existing === 1
+      ? " One more change, only for existing cardholders, took effect too."
+      : m.existing > 1 ? ` Another ${m.existing} changes only for existing cardholders took effect too.` : "";
+    return `${when}, ${plural(m.counts.total, "change")} took effect (${changesSplit(m.counts)}).${another}`;
+  }
+  if (m.existing > 0) return `${when}, ${plural(m.existing, "change")} only for existing cardholders took effect, and no other change is recorded.`;
+  return `No change is recorded as taking effect in ${name}${current ? " so far" : ""}.`;
+}
+
 export function changesSplit(c: Board["changesThisMonth"]): string | null {
   const parts = [
     [c.offers, c.offers === 1 ? "offer" : "offers"],
