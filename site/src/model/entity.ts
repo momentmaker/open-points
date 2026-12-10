@@ -3,8 +3,10 @@ import { toWindow } from "../../../src/dates.js";
 import { TIMELINE_KINDS, type Kind } from "../../../src/kinds.js";
 import { asOf, type Source, type Timeline } from "../../../src/replay.js";
 import { datedEvents, firstRecording, happened, type DatedEvent, type EventKind } from "./events.js";
-import { displayName, entityName } from "./names.js";
+import { displayName, entityName, entityOf } from "./names.js";
 import { dataUrl, entityPath } from "./paths.js";
+
+export { entityOf };
 
 export interface TimelineEntry {
   start: string;
@@ -31,12 +33,6 @@ export interface Named {
   id: string;
   name: string;
   path: string;
-}
-
-export function entityOf(dataset: Dataset, id: string, from: string): Entity {
-  const entity = dataset.entities.get(id);
-  if (!entity) throw new Error(`${from}: "${id}" is not in the dataset`);
-  return entity;
 }
 
 function nameOf(dataset: Dataset, entity: Entity, state: Record<string, any>, today: string): string {

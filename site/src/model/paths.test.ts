@@ -94,6 +94,13 @@ test("no two entities in the real dataset share a site path, so program slugs ar
   assert.ok([...seen.values()].some((id) => id.startsWith("us/programs/")) && [...seen.values()].some((id) => id.startsWith("global/programs/")));
 });
 
+test("no award chart in the real dataset is slugged hotels, the folder hotel chart pages live under", () => {
+  const { dataset } = loadDataset(join(REPO_ROOT, "data"));
+  const awardCharts = [...dataset.entities.values()].filter((e) => e.kind === "award-chart");
+  assert.ok(awardCharts.length > 0);
+  for (const chart of awardCharts) assert.notEqual(pagePath(chart.id), "/charts/hotels/", chart.id);
+});
+
 test("a data folder links to its listing on GitHub", () => {
   assert.equal(dataDirUrl("us/transfers"), "https://github.com/momentmaker/open-points/tree/main/data/us/transfers");
 });
