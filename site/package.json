@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
-    "prebuild": "tsx scripts/favicons.ts",
+    "prebuild": "tsx scripts/favicons.ts && tsx scripts/og.ts",
     "build": "astro build",
     "postbuild": "pagefind --site dist",
     "check": "astro check && tsx scripts/check.ts",
@@ -18,8 +18,10 @@
   },
   "devDependencies": {
     "@astrojs/check": "0.9.12",
+    "@fontsource/space-grotesk": "5.3.0",
     "@playwright/test": "1.65.1",
     "pagefind": "1.6.0",
+    "satori": "0.63.2",
     "typescript": "6.0.3"
   }
 }

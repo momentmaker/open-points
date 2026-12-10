@@ -4,7 +4,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { gzipSync } from "node:zlib";
 import assert from "node:assert/strict";
-import { jsBudgetProblems, liveToolProblems, builtToolDate, toolDateProblems, brokenLinks, feedProblems, notFoundProblems, isNoindex, pagefindMetaProblems, expectedEntityPaths, missingEntityPages, pageProblems, searchProblems, sitemapProblems, strayFeeds } from "./check-lib.js";
+import { jsBudgetProblems, ogImageProblems, liveToolProblems, builtToolDate, toolDateProblems, brokenLinks, feedProblems, notFoundProblems, isNoindex, pagefindMetaProblems, expectedEntityPaths, missingEntityPages, pageProblems, searchProblems, sitemapProblems, strayFeeds } from "./check-lib.js";
 import { entityPath, pagePath } from "../src/model/paths.js";
 import type { Kind } from "../../src/kinds.js";
 
@@ -287,4 +287,36 @@ test("a data file that disagrees with the first one by name is still reported", 
 test("the check's own date stands in when no tool data can say", () => {
   assert.equal(builtToolDate({}, "2027-01-06"), "2027-01-06");
   assert.equal(builtToolDate({ "/tools/data/cards.json": "{}" }, "2027-01-06"), "2027-01-06");
+});
+
+const ogPage = (image: string) => `<meta property="og:image" content="https://op.iexj.com${image}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://op.iexj.com${image}">`;
+const okSize = { width: 1200, height: 630 };
+
+test("pages whose images exist at 1200x630 have no image problems", () => {
+  const pages = new Map([["/", ogPage("/og/site.png")], ["/cards/a/b/", ogPage("/og/cards/a/b.png")]]);
+  const sizes = new Map([["/og/site.png", okSize], ["/og/cards/a/b.png", okSize]]);
+  assert.deepEqual(ogImageProblems(pages, sizes, new Set(["/cards/a/b/"])), []);
+});
+
+test("a missing og:image, a missing file and a wrong size are reported", () => {
+  const pages = new Map([["/a/", "<head></head>"], ["/b/", ogPage("/og/gone.png")], ["/c/", ogPage("/og/small.png")]]);
+  const sizes = new Map([["/og/gone.png", null], ["/og/small.png", { width: 600, height: 315 }]]);
+  const problems = ogImageProblems(pages, sizes, new Set());
+  assert.equal(problems.length, 3);
+  assert.match(problems[0]!, /^\/a\/: og:image is missing/);
+  assert.match(problems[1]!, /not in the build/);
+  assert.match(problems[2]!, /600x315, not 1200x630/);
+});
+
+test("a card page on the site image, or two entity pages sharing one image, is reported", () => {
+  const sizes = new Map([["/og/site.png", okSize], ["/og/programs/x.png", okSize]]);
+  const onSite = ogImageProblems(new Map([["/programs/x/", ogPage("/og/site.png")]]), sizes, new Set(["/programs/x/"]));
+  assert.match(onSite[0]!, /should use its own image \/og\/programs\/x\.png/);
+  const shared = ogImageProblems(new Map([["/programs/x/", ogPage("/og/programs/x.png")], ["/programs/y/", ogPage("/og/programs/x.png")]]), sizes, new Set(["/programs/x/", "/programs/y/"]));
+  assert.ok(shared.some((p) => /share the image/.test(p)));
+});
+
+test("a page that still says twitter:card summary is reported", () => {
+  const html = ogPage("/og/site.png").replace("summary_large_image", "summary");
+  assert.match(ogImageProblems(new Map([["/", html]]), new Map([["/og/site.png", okSize]]), new Set())[0]!, /summary_large_image/);
 });

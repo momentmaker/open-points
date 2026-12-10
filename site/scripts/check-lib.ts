@@ -4,6 +4,7 @@ import { gzipSync } from "node:zlib";
 import type { Kind } from "../../src/kinds.js";
 import { isValidFullDate } from "../../src/dates.js";
 import { date } from "../src/lib/format.js";
+import { OG_HEIGHT, OG_WIDTH, ogPath } from "../src/lib/og-card.js";
 import { xmlProblems } from "../src/lib/xml.js";
 
 const SITE = "https://op.iexj.com";
@@ -253,5 +254,32 @@ export function toolDateProblems(pages: Map<string, string>, data: Record<string
     const asOf = (JSON.parse(text) as { today?: unknown }).today;
     if (asOf !== today) problems.push(`${path} is as of ${typeof asOf === "string" ? asOf : "nothing"}, not the build date ${today}`);
   }
+  return problems;
+}
+
+export function ogImagePath(html: string): string | null {
+  const url = html.match(/<meta\s+property="og:image"\s+content="([^"]*)"/)?.[1];
+  return url?.startsWith(SITE) ? url.slice(SITE.length) : null;
+}
+
+export function ogImageProblems(pages: Map<string, string>, sizes: Map<string, { width: number; height: number } | null>, ownImagePaths: Set<string>): string[] {
+  const problems: string[] = [];
+  const users = new Map<string, string[]>();
+  for (const [path, html] of pages) {
+    const image = ogImagePath(html);
+    if (image === null) {
+      problems.push(`${path}: og:image is missing or not on ${SITE}`);
+      continue;
+    }
+    const size = sizes.get(image);
+    if (!size) problems.push(`${path}: og:image ${image} is not in the build or is not an image`);
+    else if (size.width !== OG_WIDTH || size.height !== OG_HEIGHT) problems.push(`${path}: og:image ${image} is ${size.width}x${size.height}, not ${OG_WIDTH}x${OG_HEIGHT}`);
+    if (!/<meta\s+name="twitter:card"\s+content="summary_large_image"/.test(html) || !html.includes(`<meta name="twitter:image" content="${SITE}${image}"`)) problems.push(`${path}: twitter:card isn't summary_large_image with the same image`);
+    if (ownImagePaths.has(path)) {
+      if (image !== ogPath(path) || image === "/og/site.png") problems.push(`${path}: should use its own image ${ogPath(path)}, not ${image}`);
+      users.set(image, [...(users.get(image) ?? []), path]);
+    }
+  }
+  for (const [image, paths] of users) if (paths.length > 1) problems.push(`${paths.join(", ")} share the image ${image}`);
   return problems;
 }

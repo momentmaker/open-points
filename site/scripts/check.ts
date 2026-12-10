@@ -7,11 +7,13 @@ import { cardView } from "../src/model/card.js";
 import { carrierView } from "../src/model/carrier.js";
 import { awardChartView, hotelChartView } from "../src/model/chart.js";
 import { issuerView } from "../src/model/issuer.js";
+import { ogPath } from "../src/lib/og-card.js";
 import { INDEX_PAGES, PAGES_LIVE, pagePath } from "../src/model/paths.js";
 import { programView } from "../src/model/program.js";
 import { liveTools } from "../src/lib/tools.js";
 import { readVerified } from "../src/lib/status.js";
-import { jsBudgetProblems, liveToolProblems, builtToolDate, toolDateProblems, brokenLinks, feedProblems, notFoundProblems, isNoindex, pagefindMetaProblems, expectedEntityPaths, missingEntityPages, pageProblems, searchProblems, sitemapProblems, strayFeeds } from "./check-lib.js";
+import sharp from "sharp";
+import { jsBudgetProblems, ogImagePath, ogImageProblems, liveToolProblems, builtToolDate, toolDateProblems, brokenLinks, feedProblems, notFoundProblems, isNoindex, pagefindMetaProblems, expectedEntityPaths, missingEntityPages, pageProblems, searchProblems, sitemapProblems, strayFeeds } from "./check-lib.js";
 
 const DIST = fileURLToPath(new URL("../dist/", import.meta.url));
 const JS_BUDGET_BYTES = 40 * 1024;
@@ -78,6 +80,15 @@ problems.push(...jsBudgetProblems(DIST, JS_BUDGET_BYTES));
 const toolData = Object.fromEntries([...files].filter((path) => path.startsWith("/tools/data/") && path.endsWith(".json")).map((path) => [path, readFileSync(join(DIST, path), "utf8")]));
 if (Object.keys(toolData).length === 0) problems.push("no tool data files were built");
 problems.push(...toolDateProblems(pages, toolData, process.env.OP_TODAY ?? builtToolDate(toolData, today)));
+const ogSizes = new Map<string, { width: number; height: number } | null>();
+for (const html of pages.values()) {
+  const image = ogImagePath(html);
+  if (image === null || ogSizes.has(image)) continue;
+  const meta = files.has(image) ? await sharp(join(DIST, image)).metadata().catch(() => null) : null;
+  ogSizes.set(image, meta?.format === "png" && meta.width && meta.height ? { width: meta.width, height: meta.height } : null);
+}
+const ownImagePaths = new Set(entityPaths.filter((path) => ogPath(path) !== "/og/site.png"));
+problems.push(...ogImageProblems(pages, ogSizes, ownImagePaths));
 problems.push(...searchProblems(files.has(ALIASES) ? readFileSync(join(DIST, ALIASES), "utf8") : null, files, indexable));
 
 if (problems.length > 0) {
