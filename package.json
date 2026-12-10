@@ -49,7 +49,8 @@
     "site:dev": "npm --prefix site run dev",
     "site:build": "npm --prefix site run build",
     "site:check": "npm --prefix site run check",
-    "site:smoke": "npm --prefix site run smoke"
+    "site:smoke": "npm --prefix site run smoke",
+    "site:lighthouse": "npm --prefix site run lighthouse --"
   },
   "devDependencies": {
     "@anthropic-ai/sdk": "^1.14.0",

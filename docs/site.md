@@ -13,6 +13,7 @@ Run these from the repo root.
 - `npm run site:build` builds it into `site/dist/` (it makes the favicons first).
 - `npm run site:check` runs the Astro type check and the checks on the built pages. Build first.
 - `npm run site:smoke` runs the browser smoke tests against the built site. Build first. See "Tools" below.
+- `npm run site:lighthouse` runs Lighthouse against the built site and fails below the budgets. Build first. Add `-- --strict` for the performance 95 check. See "Lighthouse" below.
 
 ## Pages
 
@@ -130,6 +131,15 @@ To run them:
 3. `npm run site:smoke`.
 
 CI runs them after `site:check` and before deploy.
+
+### Lighthouse
+
+`site/scripts/lighthouse.ts` serves `site/dist/` with `serve-dist.ts` on a free port, then runs Lighthouse (`lighthouse`, pinned) three times on each of three pages with the mobile preset, its default throttling and Playwright's Chromium: the home page, `/cards/chase/sapphire-reserve/` and `/tools/award-price/?from=JFK&to=HND&cabin=business&carrier=JL`. It takes the median per category, prints a table and exits 1 when a median is under its budget (`site/scripts/lighthouse-lib.ts`).
+
+- Accessibility, best practices and SEO must each be at least 95.
+- Performance must be at least 90 in CI, where scores vary between runs. `npm run site:lighthouse -- --strict` requires 95; the review task runs it locally and records the result.
+
+CI runs it after the smoke tests and before deploy, so a failing score leaves the previous deploy live. A run takes about a minute.
 
 ## Build settings
 

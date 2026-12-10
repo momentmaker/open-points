@@ -63,6 +63,7 @@ jobs:
         run: npx playwright install --with-deps chromium
         working-directory: site
       - run: npm run site:smoke
+      - run: npm run site:lighthouse
       - uses: actions/upload-pages-artifact@v5
         with:
           path: site/dist
