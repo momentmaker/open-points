@@ -56,3 +56,12 @@ test("the search index must exist and every jump must land on a page", () => {
   assert.deepEqual(searchProblems(null, new Set(), pages), ["the Pagefind index is missing (run pagefind after astro build)", "the palette's alias index is missing"]);
   assert.deepEqual(searchProblems("{nope", new Set(["/pagefind/pagefind.js"]), pages), ["the palette's alias index does not parse"]);
 });
+
+const noindexPage = `<html><head><title>Search · open-points</title><meta name="description" content="d"><meta name="robots" content="noindex"></head><body><h1>Search</h1></body></html>`;
+
+test("a noindex page needs no canonical but still needs a title, a description, one h1 and parsable JSON-LD", () => {
+  assert.deepEqual(pageProblems(noindexPage, "/search/", { noindex: true }), []);
+  const bad = noindexPage.replace(/<title>[^<]*<\/title>/, "").replace("<h1>Search</h1>", "<h1>A</h1><h1>B</h1>").replace("</head>", `<script type="application/ld+json">{nope</script></head>`);
+  assert.deepEqual(pageProblems(bad, "/search/", { noindex: true }), ["missing <title>", "more than one <h1>", "JSON-LD does not parse"]);
+  assert.ok(pageProblems(noindexPage, "/search/").some((p) => p.startsWith("canonical is missing")));
+});

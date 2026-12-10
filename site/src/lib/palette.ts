@@ -125,7 +125,24 @@ export function groupResults(jumps: Target[], hits: Hit[]): Group[] {
   return groups;
 }
 
-export function countText(count: number, query: string): string {
-  if (count === 0) return `No results for “${query}”`;
-  return `${count} result${count === 1 ? "" : "s"}`;
+export function countResults(jumps: Target[], hits: Hit[], searchTotal: number): { shown: number; total: number } {
+  const hitPaths = new Set(hits.map((h) => h.path));
+  const jumpPaths = new Set(jumps.map((t) => t.path));
+  const shown = jumps.length + hits.filter((h) => !jumpPaths.has(h.path)).length;
+  return { shown, total: Math.max(shown, searchTotal + jumps.filter((t) => !hitPaths.has(t.path)).length) };
+}
+
+export function countText(count: number, query: string, total = count): string {
+  if (total === 0) return `No results for “${query}”`;
+  const results = `${total} result${total === 1 ? "" : "s"}`;
+  return count < total ? `${count} of ${results}` : results;
+}
+
+export function itemText(item: Target | Hit): { title: string; kind: ResultKind; excerpt: string | null } {
+  if ("title" in item) return { title: item.title, kind: item.kind, excerpt: item.excerpt || null };
+  return { title: item.name, kind: item.kind, excerpt: null };
+}
+
+export function queryFromUrl(search: string): string {
+  return (new URLSearchParams(search).get("q") ?? "").trim();
 }

@@ -6,7 +6,7 @@ function count(html: string, pattern: RegExp): number {
   return (html.match(pattern) ?? []).length;
 }
 
-export function pageProblems(html: string, path: string): string[] {
+export function pageProblems(html: string, path: string, { noindex = false }: { noindex?: boolean } = {}): string[] {
   const problems: string[] = [];
   const head = html.match(/<head[\s>][\s\S]*?<\/head>/)?.[0] ?? "";
   const titles = count(head, /<title[\s>]/g);
@@ -14,7 +14,7 @@ export function pageProblems(html: string, path: string): string[] {
   if (titles > 1) problems.push("more than one <title>");
   if (!/<meta\s+name="description"\s+content="[^"]+"/.test(html)) problems.push("missing meta description");
   const canonical = html.match(/<link\s+rel="canonical"\s+href="([^"]*)"/)?.[1];
-  if (canonical !== `${SITE}${path}`) problems.push(`canonical is ${canonical ?? "missing"}, expected ${SITE}${path}`);
+  if (!noindex && canonical !== `${SITE}${path}`) problems.push(`canonical is ${canonical ?? "missing"}, expected ${SITE}${path}`);
   if (count(html, /<h1[\s>]/g) > 1) problems.push("more than one <h1>");
   for (const [, json] of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
     try {

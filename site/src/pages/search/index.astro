@@ -1,4 +1,5 @@
 ---
+import SearchBox from "../../components/SearchBox.astro";
 import Base from "../../layouts/Base.astro";
 
 const INDEXES = [
@@ -20,8 +21,9 @@ const INDEXES = [
   noindex
 >
   <h1>Search</h1>
-  <link rel="stylesheet" href="/pagefind/pagefind-ui.css" />
-  <div class="search" id="search" data-search></div>
+  <div class="find">
+    <SearchBox id="page" hidden />
+  </div>
   <noscript>
     <p class="note">Search needs JavaScript. Every page can also be reached from these lists.</p>
   </noscript>
@@ -34,48 +36,30 @@ const INDEXES = [
   </section>
 </Base>
 
-<script is:inline src="/pagefind/pagefind-ui.js"></script>
-<script is:inline>
-  (function () {
-    var root = document.querySelector("[data-search]");
-    if (!root) return;
-    if (typeof PagefindUI !== "function") {
-      root.textContent = "Search didn't load. Check your connection, or browse the lists below.";
-      return;
-    }
-    var ui = new PagefindUI({
-      element: "#search",
-      bundlePath: "/pagefind/",
-      showSubResults: false,
-      showImages: false,
-      autofocus: true,
-      translations: { placeholder: "Cards, programs, airlines, codes…" },
+<script>
+  import { queryFromUrl } from "../../lib/palette";
+  import { start } from "../../scripts/palette-ui";
+
+  const box = document.querySelector<HTMLElement>('[data-search-id="page"]');
+  const input = box?.querySelector<HTMLInputElement>("[data-search-input]");
+  if (box && input) {
+    const query = queryFromUrl(location.search);
+    input.value = query;
+    box.hidden = false;
+    start(box, {
+      preload: query !== "",
+      maxHits: 50,
+      moreLink: false,
+      onQuery: (text) => history.replaceState(null, "", text ? `?q=${encodeURIComponent(text)}` : location.pathname),
     });
-    var query = new URLSearchParams(location.search).get("q");
-    if (query) ui.triggerSearch(query);
-  })();
+  }
 </script>
 
 <style>
-  .search {
-    --pagefind-ui-scale: 0.9;
-    --pagefind-ui-primary: var(--ink);
-    --pagefind-ui-text: var(--ink);
-    --pagefind-ui-background: var(--panel);
-    --pagefind-ui-border: var(--line-strong);
-    --pagefind-ui-tag: var(--ground);
-    --pagefind-ui-border-width: 1px;
-    --pagefind-ui-border-radius: var(--r-chip);
-    --pagefind-ui-font: var(--f-text);
-    min-height: 4rem;
+  .find {
+    max-width: 48rem;
     margin-bottom: var(--s6);
   }
-  .search :global(mark) {
-    background: var(--signal-bg);
-    color: var(--ink);
-  }
-  .search :global(a) { color: var(--ink); }
-  .search :global(a:hover) { color: var(--signal-ink); }
   .note { margin-bottom: var(--s5); }
   .browse h2 { font-size: 1rem; }
   .browse ul {

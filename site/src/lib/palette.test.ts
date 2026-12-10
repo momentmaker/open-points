@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { aliasIndex, countText, groupResults, metaKind, normalize, parseQuery, resultKind, type AliasEntry, type Hit, type Shortcut, type Target } from "./palette.js";
+import { aliasIndex, countResults, countText, groupResults, itemText, metaKind, normalize, queryFromUrl, parseQuery, resultKind, type AliasEntry, type Hit, type Shortcut, type Target } from "./palette.js";
 
 const ANA: Target = { name: "ANA", path: "/airlines/nh/", kind: "Airline" };
 const RESERVE: Target = { name: "Chase Sapphire Reserve", path: "/cards/chase/sapphire-reserve/", kind: "Card" };
@@ -114,4 +114,30 @@ test("the count reads as words, and says so when nothing matched", () => {
   assert.equal(countText(0, "zzz"), "No results for “zzz”");
   assert.equal(countText(1, "nh"), "1 result");
   assert.equal(countText(12, "chase"), "12 results");
+});
+
+test("when only some results are shown, the count says how many of how many", () => {
+  assert.equal(countText(20, "chase", 57), "20 of 57 results");
+  assert.equal(countText(12, "chase", 12), "12 results");
+});
+
+test("a result is named by its title and kind; the excerpt describes it", () => {
+  assert.deepEqual(itemText(ANA), { title: "ANA", kind: "Airline", excerpt: null });
+  const hit: Hit = { path: "/cards/x/y/", title: "Y", kind: "Card", excerpt: "the <mark>Y</mark> card" };
+  assert.deepEqual(itemText(hit), { title: "Y", kind: "Card", excerpt: "the <mark>Y</mark> card" });
+  assert.equal(itemText({ ...hit, excerpt: "" }).excerpt, null);
+});
+
+test("the search page reads its query from ?q=, trimmed", () => {
+  assert.equal(queryFromUrl("?q=%20world%20of%20hyatt%20"), "world of hyatt");
+  assert.equal(queryFromUrl("?q=NH&x=1"), "NH");
+  assert.equal(queryFromUrl(""), "");
+  assert.equal(queryFromUrl("?x=1"), "");
+});
+
+test("the count covers jumps and search results once each, and every result the search found", () => {
+  const hit = (path: string): Hit => ({ path, title: path, kind: "Page", excerpt: "" });
+  assert.deepEqual(countResults([ANA], [hit("/airlines/nh/"), hit("/a/")], 2), { shown: 2, total: 2 });
+  assert.deepEqual(countResults([ANA], [hit("/a/"), hit("/b/")], 9), { shown: 3, total: 10 });
+  assert.deepEqual(countResults([], [], 0), { shown: 0, total: 0 });
 });

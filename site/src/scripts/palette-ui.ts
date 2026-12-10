@@ -1,4 +1,4 @@
-import { countText, groupResults, metaKind, parseQuery, type AliasIndex, type Group, type Hit } from "../lib/palette";
+import { countResults, countText, groupResults, itemText, metaKind, parseQuery, type AliasIndex, type Group, type Hit } from "../lib/palette";
 
 interface PagefindData {
   url: string;
@@ -13,7 +13,6 @@ interface Pagefind {
 
 const PAGEFIND_URL = "/pagefind/pagefind.js";
 const ALIASES_URL = "/search/aliases.json";
-const MAX_HITS = 20;
 const DEBOUNCE_MS = 120;
 const FAILED = "Search didn't load. Check your connection, or use the search page.";
 
@@ -28,11 +27,12 @@ async function loadAliases(): Promise<AliasIndex | null> {
   return response.ok ? ((await response.json()) as AliasIndex) : null;
 }
 
-function excerptNode(html: string): HTMLElement {
+function excerptNode(html: string, id: string): HTMLElement {
   const template = document.createElement("template");
   template.innerHTML = html;
   const out = document.createElement("span");
   out.className = "option-excerpt";
+  out.id = id;
   for (const node of template.content.childNodes) {
     if (node.nodeName === "MARK") {
       const mark = document.createElement("mark");
@@ -52,80 +52,110 @@ function span(className: string, text: string): HTMLSpanElement {
   return el;
 }
 
-export function start(dialog: HTMLDialogElement): void {
-  const input = dialog.querySelector<HTMLInputElement>("[data-palette-input]")!;
-  const list = dialog.querySelector<HTMLElement>("[data-palette-results]")!;
-  const status = dialog.querySelector<HTMLElement>("[data-palette-status]")!;
+export interface SearchOptions {
+  preload: boolean;
+  maxHits: number;
+  moreLink?: boolean;
+  onQuery?: (text: string) => void;
+}
 
-  const pagefind = loadPagefind();
+export function start(box: HTMLElement, { preload, maxHits, moreLink = true, onQuery }: SearchOptions): void {
+  const prefix = box.dataset.searchId ?? "search";
+  const input = box.querySelector<HTMLInputElement>("[data-search-input]")!;
+  const list = box.querySelector<HTMLElement>("[data-search-results]")!;
+  const status = box.querySelector<HTMLElement>("[data-search-status]")!;
+
+  let pagefind: Promise<Pagefind> | null = null;
+  const loadedPagefind = () => {
+    pagefind ??= loadPagefind();
+    pagefind.catch(() => {
+      status.textContent = FAILED;
+    });
+    return pagefind;
+  };
   let aliases: AliasIndex | null = null;
   let options: HTMLAnchorElement[] = [];
   let active = -1;
   let latest = 0;
 
-  const setActive = (index: number) => {
+  const setActive = (index: number, scroll = true) => {
     options[active]?.setAttribute("aria-selected", "false");
     active = index;
     const option = options[active];
     if (option) {
       option.setAttribute("aria-selected", "true");
       input.setAttribute("aria-activedescendant", option.id);
-      option.scrollIntoView({ block: "nearest" });
+      if (scroll) option.scrollIntoView({ block: "nearest" });
     } else {
       input.removeAttribute("aria-activedescendant");
     }
   };
 
-  const option = (href: string, parts: Node[]) => {
-    const el = document.createElement("a");
+  const option = (href: string, title: string, kind: string | null, excerpt: string | null, showKind: boolean) => {
     const index = options.length;
+    const id = `${prefix}-option-${index}`;
+    const el = document.createElement("a");
     el.href = href;
-    el.id = `palette-option-${index}`;
+    el.id = id;
     el.className = "option";
     el.tabIndex = -1;
     el.setAttribute("role", "option");
     el.setAttribute("aria-selected", "false");
-    el.append(...parts);
+    const titleEl = span("option-title", title);
+    titleEl.id = `${id}-title`;
+    el.append(titleEl);
+    const labelledBy = [titleEl.id];
+    if (kind) {
+      const kindEl = span(showKind ? "option-kind label" : "visually-hidden", kind);
+      kindEl.id = `${id}-kind`;
+      el.append(kindEl);
+      labelledBy.push(kindEl.id);
+    }
+    el.setAttribute("aria-labelledby", labelledBy.join(" "));
+    if (excerpt) {
+      el.append(excerptNode(excerpt, `${id}-excerpt`));
+      el.setAttribute("aria-describedby", `${id}-excerpt`);
+    }
     el.addEventListener("pointermove", () => {
-      if (active !== index) setActive(index);
+      if (active !== index) setActive(index, false);
     });
     options.push(el);
     return el;
   };
 
-  const itemParts = (item: Group["items"][number]): Node[] =>
-    "title" in item
-      ? [span("option-title", item.title), ...(item.excerpt ? [excerptNode(item.excerpt)] : [])]
-      : [span("option-title", item.name), span("option-kind label", item.kind)];
-
   const render = (groups: Group[], more: string | null) => {
     options = [];
     active = -1;
     const boxes = groups.map((group, g) => {
-      const box = document.createElement("div");
+      const section = document.createElement("div");
       const heading = span("group label", group.label);
-      heading.id = `palette-group-${g}`;
+      heading.id = `${prefix}-group-${g}`;
       heading.setAttribute("role", "presentation");
-      box.setAttribute("role", "group");
-      box.setAttribute("aria-labelledby", heading.id);
-      box.append(heading, ...group.items.map((item) => option(item.path, itemParts(item))));
-      return box;
+      section.setAttribute("role", "group");
+      section.setAttribute("aria-labelledby", heading.id);
+      const jumps = g === 0 && group.label === "Go to";
+      section.append(heading, ...group.items.map((item) => {
+        const { title, kind, excerpt } = itemText(item);
+        return option(item.path, title, kind, excerpt, jumps);
+      }));
+      return section;
     });
     if (more) {
-      const box = document.createElement("div");
-      box.setAttribute("role", "group");
-      box.setAttribute("aria-label", "More");
-      box.append(option(`/search/?q=${encodeURIComponent(more)}`, [span("option-title", `See every result for “${more}”`)]));
-      boxes.push(box);
+      const section = document.createElement("div");
+      section.setAttribute("role", "group");
+      section.setAttribute("aria-label", "More");
+      section.append(option(`/search/?q=${encodeURIComponent(more)}`, `See every result for “${more}”`, null, null, false));
+      boxes.push(section);
     }
     list.replaceChildren(...boxes);
     input.setAttribute("aria-expanded", String(options.length > 0));
-    setActive(options.length > 0 ? 0 : -1);
+    setActive(options.length > 0 ? 0 : -1, false);
   };
 
   const run = async () => {
     const query = ++latest;
     const { text, jumps } = parseQuery(input.value, aliases);
+    onQuery?.(text);
     if (!text) {
       render([], null);
       status.textContent = "";
@@ -135,9 +165,9 @@ export function start(dialog: HTMLDialogElement): void {
     let hits: Hit[];
     let total: number;
     try {
-      const search = await (await pagefind).debouncedSearch(text, {}, DEBOUNCE_MS);
+      const search = await (await loadedPagefind()).debouncedSearch(text, {}, DEBOUNCE_MS);
       if (!search || query !== latest) return;
-      const data = await Promise.all(search.results.slice(0, MAX_HITS).map((result) => result.data()));
+      const data = await Promise.all(search.results.slice(0, maxHits).map((result) => result.data()));
       if (query !== latest) return;
       hits = data.map((d) => ({ path: d.url, title: d.meta.title ?? d.url, kind: metaKind(d.meta.kind), excerpt: d.excerpt }));
       total = search.results.length;
@@ -145,11 +175,12 @@ export function start(dialog: HTMLDialogElement): void {
       if (query === latest) status.textContent = FAILED;
       return;
     }
-    const groups = groupResults(jumps, hits);
-    render(groups, total > MAX_HITS ? text : null);
-    status.textContent = countText(groups.reduce((n, g) => n + g.items.length, 0), text);
+    const { shown, total: all } = countResults(jumps, hits, total);
+    render(groupResults(jumps, hits), moreLink && total > maxHits ? text : null);
+    status.textContent = countText(shown, text, all);
   };
 
+  input.addEventListener("focus", () => void loadedPagefind(), { once: true });
   input.addEventListener("input", run);
   input.addEventListener("keydown", (event) => {
     if (event.key === "ArrowDown" || event.key === "ArrowUp") {
@@ -165,6 +196,7 @@ export function start(dialog: HTMLDialogElement): void {
     }
   });
 
+  if (preload) void loadedPagefind();
   // Without the alias index, exact names don't jump, but search still works.
   loadAliases()
     .then((index) => {
@@ -174,7 +206,4 @@ export function start(dialog: HTMLDialogElement): void {
     .finally(() => {
       if (input.value.trim()) run();
     });
-  pagefind.catch(() => {
-    status.textContent = FAILED;
-  });
 }
