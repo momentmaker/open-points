@@ -369,7 +369,7 @@ test("heldSummary says when, the bonus and authorized use in words", () => {
 test("the card picker lists every card we track by issuer, marking those not open to new applicants", () => {
   assert.deepEqual(cardOptions(DATASET, TODAY), [
     { issuer: "Other Bank", options: [{ value: PLAIN, label: "Other Bank Plain" }] },
-    { issuer: "Test Bank", options: [{ value: AGATE, label: "Test Bank Agate" }, { value: GEM, label: "Test Bank Gem" }, { value: OLD, label: "Test Bank Old (not open to new applicants)" }] },
+    { issuer: "Test Bank", options: [{ value: AGATE, label: "Test Bank Agate" }, { value: GEM, label: "Test Bank Gem" }, { value: OLD, label: "Test Bank Old (closed to new applicants)" }] },
   ]);
 });
 

@@ -214,6 +214,27 @@ test("a chunk shared by a script and a modulepreload counts once per page", () =
   assert.equal(jsBudgetProblems(dist, gz(chunk) - 1).length, 1);
 });
 
+test("chunks a counted script imports count too, each file once per page", () => {
+  const [entry, shared, deep] = [`import{a}from"./shared.js";import"./deep.js";${noise(300)}`, `import"/_astro/deep.js";export const a=1;${noise(300)}`, noise(300)];
+  const lazy = noise(3000);
+  const dist = distWith({
+    "_astro/entry.js": `${entry}const later=()=>import("./lazy.js");`,
+    "_astro/shared.js": shared,
+    "_astro/deep.js": deep,
+    "_astro/lazy.js": lazy,
+    "index.html": page('<script type="module" src="/_astro/entry.js"></script>', '<script type="module">import "/_astro/shared.js";</script>'),
+  });
+  const inline = gz('import "/_astro/shared.js";');
+  const total = gz(`${entry}const later=()=>import("./lazy.js");`) + gz(shared) + gz(deep) + inline;
+  assert.deepEqual(jsBudgetProblems(dist, total), []);
+  assert.equal(jsBudgetProblems(dist, total - 1).length, 1);
+});
+
+test("an imported chunk that is not in dist is reported", () => {
+  const dist = distWith({ "_astro/a.js": 'import"./gone.js";', "index.html": page('<script type="module" src="/_astro/a.js"></script>') });
+  assert.match(jsBudgetProblems(dist, 1024)[0]!, /gone\.js/);
+});
+
 test("inline scripts count, and JSON-LD does not", () => {
   const inline = noise(600);
   const jsonLd = `{"data":"${noise(600)}"}`;

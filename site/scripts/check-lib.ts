@@ -181,29 +181,48 @@ function attribute(tag: string, name: string): string | undefined {
   return tag.match(new RegExp(`\\s${name}=["']([^"']*)["']`))?.[1];
 }
 
+const STATIC_IMPORT = /(?<![\w$.])(?:import\s*(?:[\w$*{},\s]+?\s*from\s*)?|export\s*[\w$*{},\s]*?\s*from\s*)["']([^"']+)["']/g;
+
+function staticImports(code: string, from: string): string[] {
+  return [...code.matchAll(STATIC_IMPORT)]
+    .map(([, spec]) => spec!)
+    .filter((spec) => spec.startsWith("/") || spec.startsWith("."))
+    .map((spec) => new URL(spec, new URL(from, "http://site")).pathname);
+}
+
 export function jsBudgetProblems(dist: string, limitBytes: number): string[] {
   const problems: string[] = [];
   for (const file of htmlFiles(dist)) {
     const html = readFileSync(file, "utf8");
     const path = `/${file.slice(dist.length).replace(/^[\\/]+/, "").split("\\").join("/")}`.replace(/index\.html$/, "");
-    const sources = new Set<string>();
+    const queue: string[] = [];
     for (const [tag] of html.matchAll(/<script\b[^>]*\bsrc=[^>]*>/g)) {
       const src = attribute(tag, "src");
-      if (src && JS_TYPES.has(attribute(tag, "type") ?? "")) sources.add(src);
+      if (src && JS_TYPES.has(attribute(tag, "type") ?? "")) queue.push(src.split(/[?#]/)[0]!);
     }
     for (const [tag] of html.matchAll(/<link\b[^>]*\brel=["']modulepreload["'][^>]*>/g)) {
       const href = attribute(tag, "href");
-      if (href) sources.add(href);
+      if (href) queue.push(href.split(/[?#]/)[0]!);
     }
     let bytes = 0;
-    for (const src of sources) {
-      const local = join(dist, src.split(/[?#]/)[0]!);
-      if (!existsSync(local)) problems.push(`${path} references ${src}, which is not in the build`);
-      else bytes += gzipSync(readFileSync(local)).length;
-    }
     for (const [, attrs, body] of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/g)) {
       if (/\bsrc=/.test(attrs!) || !JS_TYPES.has(attribute(attrs!, "type") ?? "")) continue;
       bytes += gzipSync(body!).length;
+      queue.push(...staticImports(body!, path));
+    }
+    const counted = new Set<string>();
+    while (queue.length > 0) {
+      const src = queue.shift()!;
+      if (counted.has(src)) continue;
+      counted.add(src);
+      const local = join(dist, src);
+      if (!existsSync(local)) {
+        problems.push(`${path} references ${src}, which is not in the build`);
+        continue;
+      }
+      const code = readFileSync(local);
+      bytes += gzipSync(code).length;
+      queue.push(...staticImports(code.toString("utf8"), src));
     }
     if (bytes > limitBytes) problems.push(`${path} uses ${bytes} gzipped bytes of JavaScript, over the limit of ${limitBytes}`);
   }

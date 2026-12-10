@@ -2,8 +2,10 @@ import { isValidFullDate } from "../../../src/dates.js";
 import { eligibility, rulesGoverning, type Eligibility, type HistoryEntry, type Status, type Verdict } from "../../../src/rules.js";
 import { stateOf, type Dataset, type Entity } from "../../../src/state.js";
 import { date, monthYear } from "../lib/format.js";
+import { statusText } from "../lib/labels.js";
 import { displayName, entityName } from "./names.js";
 import { dataUrl, entityPath } from "./paths.js";
+import type { CardStatus } from "./view.js";
 
 export const STORAGE_KEY = "op-eligibility-v1";
 export const NO_BLOCK = "No published rule we track blocks this";
@@ -431,15 +433,23 @@ export function heldSummary(held: HeldCard): string {
   return parts.join(" · ");
 }
 
+const NOT_OFFERED = "Not open to new applicants";
+
+function closedLabel(entity: Entity, today: string): string | null {
+  const current = stateOf(entity, { asOf: today }) as State | null;
+  if (current === null) return NOT_OFFERED;
+  return statusText(current.status as CardStatus);
+}
+
 export function cardOptions(dataset: Dataset, today: string): { issuer: string; options: { value: string; label: string }[] }[] {
-  const open = new Set(openCards(dataset, today).map((e) => e.id));
   const byIssuer = new Map<string, { value: string; label: string }[]>();
   for (const entity of dataset.entities.values()) {
     if (entity.kind !== "card") continue;
     const issuer = entityName(dataset, stateAt(entity, today)?.issuer, today, entity.id);
     const name = cardName(dataset, entity.id, today);
     const options = byIssuer.get(issuer) ?? [];
-    options.push({ value: entity.id, label: open.has(entity.id) ? name : `${name} (not open to new applicants)` });
+    const closed = closedLabel(entity, today);
+    options.push({ value: entity.id, label: closed ? `${name} (${closed.toLowerCase()})` : name });
     byIssuer.set(issuer, options);
   }
   return [...byIssuer].sort(([a], [b]) => byText(a, b)).map(([issuer, options]) => ({ issuer, options: options.sort((a, b) => byText(a.label, b.label)) }));

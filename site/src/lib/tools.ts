@@ -36,7 +36,7 @@ export const TOOLS: readonly Tool[] = [
     path: "/tools/compare/",
     name: "Compare cards",
     shortForms: ["compare"],
-    description: "Two or more cards side by side: fees, offers, earning and transfers.",
+    description: "Two or three cards side by side: fees, offers, earning and transfers.",
     example: "/tools/compare/?cards=chase/sapphire-reserve,capital-one/venture-x",
     live: true,
   },
