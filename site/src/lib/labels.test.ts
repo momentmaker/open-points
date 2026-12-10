@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { atHighBadge, cardCount, changesSplit, monthAnswer, channelText, eventKindText, filterText, whenText, freshTone, fxText, memberCount, minimumText, networkName, noneOrUnrecorded, offerAmount, offerUnit, seriesPoints, seriesShort, seriesWhen, poolingText, pricingText, sourceKindText, standingBadge, statusText } from "./labels.js";
+import { atHighBadge, cardCount, changesSplit, countdownText, monthAnswer, channelText, eventKindText, filterText, whenText, freshTone, fxText, memberCount, minimumText, networkName, noneOrUnrecorded, offerAmount, offerUnit, seriesPoints, seriesShort, seriesWhen, poolingText, pricingText, sourceKindText, standingBadge, statusText } from "./labels.js";
 
 test("networks read as their brand names, unknown as not recorded", () => {
   assert.equal(networkName("visa"), "Visa");
@@ -84,6 +84,12 @@ test("a month's answer counts its changes and words a single existing-cardholder
   assert.equal(monthAnswer({ counts, existing: 2 }, "March 2026", true), "So far in March 2026, 3 changes took effect (2 offers · 1 fee). Another 2 changes only for existing cardholders took effect too.");
   assert.equal(monthAnswer({ counts: none, existing: 1 }, "March 2026", false), "In March 2026, 1 change only for existing cardholders took effect, and no other change is recorded.");
   assert.equal(monthAnswer({ counts: none, existing: 0 }, "March 2026", true), "No change is recorded as taking effect in March 2026 so far.");
+});
+
+test("a countdown says at the latest for a change dated by its window's end, and at the earliest for one dated by its start", () => {
+  assert.equal(countdownText({ exact: true, by: false, days: 3 }), "in 3 days");
+  assert.equal(countdownText({ exact: false, by: true, days: 112 }), "in 112 days at the latest");
+  assert.equal(countdownText({ exact: false, by: false, days: 5 }), "in 5 days at the earliest");
 });
 
 test("an offer at its high is badged with its points, saying up to and which way it stands", () => {

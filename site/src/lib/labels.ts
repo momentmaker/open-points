@@ -3,7 +3,7 @@ import type { FilterKey } from "../model/changes.js";
 import type { EventKind } from "../model/events.js";
 import type { SeriesPoint, Standing } from "../model/standing.js";
 import type { CardStatus } from "../model/view.js";
-import { date, daysUntil, plural, points, pointsShort } from "./format.js";
+import { date, daysUntil, inDays, plural, points, pointsShort } from "./format.js";
 
 const FRESH_DAYS = 14;
 
@@ -123,6 +123,11 @@ export function seriesShort(p: { points: number; upTo: boolean }): string {
 
 export function freshTone(verified: string, today: string): "good" | "warn" {
   return daysUntil(verified, today) <= FRESH_DAYS ? "good" : "warn";
+}
+
+export function countdownText(i: { exact: boolean; by: boolean; days: number }): string {
+  if (i.exact) return inDays(i.days);
+  return `${inDays(i.days)} ${i.by ? "at the latest" : "at the earliest"}`;
 }
 
 export function monthAnswer(m: { counts: Board["changesThisMonth"]; existing: number }, name: string, current: boolean): string {

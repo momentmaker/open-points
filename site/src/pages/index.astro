@@ -7,8 +7,8 @@ import Readout from "../components/Readout.astro";
 import Sparkline from "../components/Sparkline.astro";
 import Base from "../layouts/Base.astro";
 import { siteData } from "../lib/data";
-import { boardDate, boardWindow, date, daysShort, flapDate, inDays, monthYear, percentChange, pointsShort } from "../lib/format";
-import { atHighBadge, changesSplit, seriesShort, standingBadge } from "../lib/labels";
+import { boardDate, boardWindow, date, daysShort, flapDate, monthYear, percentChange, pointsShort } from "../lib/format";
+import { atHighBadge, changesSplit, countdownText, seriesShort, standingBadge } from "../lib/labels";
 import { datasetJsonLd } from "../lib/seo";
 import { readVerified } from "../lib/status";
 import { board, type Board, type BoardItem } from "../model/board";
@@ -153,7 +153,7 @@ const whatChanged = withWindow(b.whatChanged);
                   <a class="text" href={item.path}>{item.text}</a>
                   <span class="days num">
                     <span aria-hidden="true">{daysShort(item.days)}</span>
-                    <span class="visually-hidden">{inDays(item.days)}</span>
+                    <span class="visually-hidden">{countdownText(item)}</span>
                   </span>
                 </li>
               ))}
