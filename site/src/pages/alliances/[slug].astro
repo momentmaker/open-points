@@ -3,7 +3,7 @@ import Badge from "../../components/Badge.astro";
 import EntityPage from "../../components/EntityPage.astro";
 import Readout from "../../components/Readout.astro";
 import { siteData } from "../../lib/data";
-import { noneOrUnrecorded } from "../../lib/labels";
+import { memberTotal, noneOrUnrecorded } from "../../lib/labels";
 import { allianceTitle, entityDescription, webPageJsonLd } from "../../lib/seo";
 import { allianceView, type AllianceView } from "../../model/alliance";
 import { windowText } from "../../model/program";
@@ -42,7 +42,7 @@ const leaving = v.members.filter((m) => m.leaves !== null).length;
   feed={entityFeedLinks(basics.path, basics.kind, basics.name)}
 >
   <Fragment slot="readouts">
-    <Readout label="Members" value={v.complete ? String(v.members.length) : `${v.members.length}+`} sub={v.complete ? "As recorded" : "List may be incomplete"} />
+    <Readout label="Members" value={memberTotal(v.members.length, v.complete)} sub={v.complete ? "As recorded" : "List may be incomplete"} />
     {leaving > 0 && <Readout label="Leaving" value={String(leaving)} sub="Members with a leave date" />}
     {v.joining.length > 0 && <Readout label="Joining" value={String(v.joining.length)} />}
     <Readout label="Programs" value={String(v.programs.length)} sub="Run by member airlines" />

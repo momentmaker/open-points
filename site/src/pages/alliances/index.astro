@@ -4,6 +4,7 @@ import EntityHeader from "../../components/EntityHeader.astro";
 import Base from "../../layouts/Base.astro";
 import { siteData } from "../../lib/data";
 import { date, plural } from "../../lib/format";
+import { memberTotal } from "../../lib/labels";
 import { breadcrumbJsonLd, webPageJsonLd } from "../../lib/seo";
 import { alliancesIndex, type AllianceView } from "../../model/alliance";
 import { windowText } from "../../model/program";
@@ -42,7 +43,7 @@ const jsonLd = [webPageJsonLd("Airline alliances", url, description, dataDate), 
           return (
             <tr>
               <td class="name"><a href={a.basics.path}>{a.name}</a>{!a.complete && <> <Badge tone="signal">List may be incomplete</Badge></>}</td>
-              <td class="num">{a.complete ? a.members.length : `${a.members.length}+`}</td>
+              <td class="num">{memberTotal(a.members.length, a.complete)}</td>
               <td class="num">{a.programs.length}</td>
               <td>{moves.length === 0 ? <span class="muted">None recorded</span> : moves.join("; ")}</td>
             </tr>

@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { atHighBadge, cardCount, changesSplit, countdownText, monthAnswer, channelText, eventKindText, filterText, whenText, freshTone, fxText, memberCount, minimumText, networkName, noneOrUnrecorded, offerAmount, offerUnit, seriesPoints, seriesShort, seriesWhen, poolingText, pricingText, sourceKindText, standingBadge, statusText } from "./labels.js";
+import { atHighBadge, cardCount, changesSplit, countdownText, memberTotal, monthAnswer, channelText, eventKindText, filterText, whenText, freshTone, fxText, memberCount, minimumText, networkName, noneOrUnrecorded, offerAmount, offerUnit, seriesPoints, seriesShort, seriesWhen, poolingText, pricingText, sourceKindText, standingBadge, statusText } from "./labels.js";
 
 test("networks read as their brand names, unknown as not recorded", () => {
   assert.equal(networkName("visa"), "Visa");
@@ -90,6 +90,11 @@ test("a countdown says at the latest for a change dated by its window's end, and
   assert.equal(countdownText({ exact: true, by: false, days: 3 }), "in 3 days");
   assert.equal(countdownText({ exact: false, by: true, days: 112 }), "in 112 days at the latest");
   assert.equal(countdownText({ exact: false, by: false, days: 5 }), "in 5 days at the earliest");
+});
+
+test("a member total standing alone says at least when the list may be incomplete, never N+", () => {
+  assert.equal(memberTotal(26, true), "26");
+  assert.equal(memberTotal(26, false), "At least 26");
 });
 
 test("an offer at its high is badged with its points, saying up to and which way it stands", () => {

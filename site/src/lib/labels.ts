@@ -188,6 +188,10 @@ export function minimumText(minimum: number | "none" | null): string {
   return minimum === "none" ? "None" : points(minimum);
 }
 
+export function memberTotal(count: number, complete: boolean): string {
+  return complete ? String(count) : `At least ${count}`;
+}
+
 export function memberCount(count: number, complete: boolean, word: string): string {
   return complete ? plural(count, word) : `at least ${plural(count, word)}`;
 }
