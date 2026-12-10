@@ -49,6 +49,7 @@
     "site:dev": "npm --prefix site run dev",
     "site:build": "npm --prefix site run build",
     "site:check": "npm --prefix site run check",
+    "site:test": "npm --prefix site test",
     "site:smoke": "npm --prefix site run smoke",
     "site:lighthouse": "npm --prefix site run lighthouse --"
   },

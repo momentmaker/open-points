@@ -37,6 +37,7 @@ jobs:
       - run: npm test
       - run: npm run typecheck
       - run: npm run validate
+      - run: npm run site:test
       - name: Fetch the watcher's status file (optional)
         run: |
           mkdir -p "$RUNNER_TEMP/status"

@@ -9,6 +9,7 @@
     "postbuild": "pagefind --site dist",
     "check": "astro check && tsx scripts/check.ts",
     "smoke": "playwright test",
+    "test": "node --import tsx --test \"scripts/*.site-test.ts\"",
     "lighthouse": "tsx scripts/lighthouse.ts"
   },
   "dependencies": {

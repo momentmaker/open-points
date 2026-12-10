@@ -12,6 +12,7 @@ Run these from the repo root.
 - `npm run site:dev` starts the site locally.
 - `npm run site:build` builds it into `site/dist/` (it makes the favicons first).
 - `npm run site:check` runs the Astro type check and the checks on the built pages. Build first.
+- `npm run site:test` runs the unit tests that need the site's dependencies (`site/scripts/*.site-test.ts`: preview images and fonts). The root `npm test` skips them so it runs with root dependencies only.
 - `npm run site:smoke` runs the browser smoke tests against the built site. Build first. See "Tools" below.
 - `npm run site:lighthouse` runs Lighthouse against the built site and fails below the budgets. Build first. Add `-- --strict` for the performance 95 check. See "Lighthouse" below.
 
