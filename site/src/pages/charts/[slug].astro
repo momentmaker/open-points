@@ -8,7 +8,7 @@ import { siteData } from "../../lib/data";
 import { listText, plural } from "../../lib/format";
 import { pricingText } from "../../lib/labels";
 import { awardChartTitle, chartJsonLd, entityDescription } from "../../lib/seo";
-import { awardChartView, SEASONS_ENDED, type AwardChartView } from "../../model/chart";
+import { awardChartView, SEASONS_ENDED, zonesText, type AwardChartView } from "../../model/chart";
 import { windowText } from "../../model/program";
 import { entityFeedLinks } from "../../model/feed";
 
@@ -36,7 +36,7 @@ const CABINS: Record<string, string> = { economy: "Economy", premium: "Premium e
 const cabinNames = (cabins: string[]) => listText(cabins.map((c) => CABINS[c]));
 const dynamicSub = v.dynamicCarriers.length > 0 ? `Except ${plural(v.dynamicCarriers.length, "airline")}, priced dynamically` : undefined;
 const unitText = v.unit === "Points" ? "points" : v.unit;
-const zoneSub = v.zoneCount > 0 ? `Over ${plural(v.zoneCount, "zone")}` : "Priced by distance";
+const zoneSub = v.zoneCount > 0 ? `Over ${zonesText(v)}` : "Priced by distance";
 const zoneMapTitle = (anchor: string) => {
   const title = v.zoneMaps.find((m) => m.anchor === anchor)?.title ?? "Zones";
   return title === "Zones" ? "the zone list" : title;

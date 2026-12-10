@@ -43,15 +43,15 @@ const dynamicNote = (r: ChartRow) => (r.pricing === "chart" && r.dynamicCarriers
             <tr>
               <th scope="col">Program</th>
               <th scope="col">Pricing</th>
-              <th scope="col" class="num">Last changed</th>
+              <th scope="col" class="num wide-only">Last changed</th>
             </tr>
           </thead>
           <tbody>
             {group.rows.map((r) => (
               <tr>
-                <td class="name"><a href={r.path}>{r.program.name}</a></td>
+                <td class="name"><a href={r.path}>{r.program.name}</a><span class="sub narrow-only">Changed <time datetime={r.lastChanged}>{date(r.lastChanged)}</time></span></td>
                 <td>{pricingText(r)}{dynamicNote(r) && <span class="sub">{dynamicNote(r)}</span>}</td>
-                <td class="num"><time datetime={r.lastChanged}>{date(r.lastChanged)}</time></td>
+                <td class="num wide-only"><time datetime={r.lastChanged}>{date(r.lastChanged)}</time></td>
               </tr>
             ))}
           </tbody>
@@ -78,4 +78,9 @@ const dynamicNote = (r: ChartRow) => (r.pricing === "chart" && r.dynamicCarriers
     font-size: 0.8125rem;
   }
   td.num { white-space: nowrap; }
+  .narrow-only { display: none; }
+  @media (max-width: 479.98px) {
+    .wide-only { display: none; }
+    .narrow-only { display: block; }
+  }
 </style>

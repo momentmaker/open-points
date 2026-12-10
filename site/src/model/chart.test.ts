@@ -5,7 +5,7 @@ import type { Entity } from "../../../src/dataset.js";
 import { loadDataset } from "../../../src/dataset.js";
 import { AIRPORTS_ID } from "../../../src/kinds.js";
 import { REPO_ROOT } from "../lib/data.js";
-import { awardChartView as maybeAwardView, chartsIndex, hotelChartView as maybeHotelView, priceCell, type AwardChartView, type HotelChartView } from "./chart.js";
+import { awardChartView as maybeAwardView, chartsIndex, hotelChartView as maybeHotelView, priceCell, zonesText, type AwardChartView, type HotelChartView } from "./chart.js";
 import { entity, event } from "./fixtures.js";
 import { AIR, HOTEL_PROGRAM, programDataset } from "./program-fixtures.js";
 
@@ -303,12 +303,19 @@ test("the chart's rules read in words: unit, one-way, distance basis, surcharges
   assert.deepEqual(awardView().surcharges, { default: "Not recorded", byCarrier: [] });
 });
 
-test("a chart with several zone maps says how many", () => {
+test("a chart with several zone maps counts the maps, not a sum of zones that may repeat across them", () => {
   const tables = [
     { carriers: "partners", trip: "one-way", season: null, rows: [] },
     { carriers: { carriers: [TB] }, trip: "one-way", season: null, zones: { asia: listed({ countries: ["JP"] }) }, rows: [] },
   ];
-  assert.match(awardView({ tables }).summary, /: 2 price tables over 3 zones in 2 zone maps, in points\./);
+  const v = awardView({ tables });
+  assert.match(v.summary, /: 2 price tables over 2 zone maps, in points\./);
+  assert.equal(zonesText(v), "2 zone maps");
+});
+
+test("a chart's zones read as a count for one map, or priced by distance for none", () => {
+  assert.equal(zonesText(awardView()), "2 zones");
+  assert.equal(zonesText(awardView({ zones: null })), "priced by distance");
 });
 
 test("the summary answers first: what prices the chart has and over what", () => {

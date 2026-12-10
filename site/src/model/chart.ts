@@ -349,12 +349,16 @@ function chartEntity(dataset: Dataset, id: string, kind: "award-chart" | "hotel-
 
 export const SEASONS_ENDED = "This chart's recorded seasons have all ended, so prices for future dates aren't recorded.";
 
+export function zonesText(v: { zoneMaps: ZoneMap[]; zoneCount: number }): string {
+  if (v.zoneMaps.length > 1) return plural(v.zoneMaps.length, "zone map");
+  return v.zoneCount > 0 ? plural(v.zoneCount, "zone") : "priced by distance";
+}
+
 function awardSummary(v: Omit<AwardChartView, "summary" | "basics">, oneWay: string | null, today: string): string {
   const who = v.program.name;
   if (v.pricing === "dynamic") return `${who} prices awards dynamically, with no published chart.`;
   if (v.pricing === "unknown") return `How ${who} prices awards isn't recorded.`;
-  const maps = v.zoneMaps.length > 1 ? ` in ${v.zoneMaps.length} zone maps` : "";
-  const over = v.zoneCount > 0 ? `over ${plural(v.zoneCount, "zone")}${maps}` : "priced by distance";
+  const over = v.zoneCount > 0 ? `over ${zonesText(v)}` : "priced by distance";
   const unit = v.unit === "Points" ? "points" : v.unit;
   const sentences = [`${who} prices awards from a published chart: ${plural(v.tables.length, "price table")} ${over}, in ${unit}.`];
   sentences.push(oneWay === null ? "Whether one-way awards are allowed isn't recorded." : (ONE_WAY[oneWay]?.sentence ?? `One-way awards: ${oneWay}.`));

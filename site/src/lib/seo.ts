@@ -1,6 +1,6 @@
 import type { AllianceView } from "../model/alliance.js";
 import type { CarrierView } from "../model/carrier.js";
-import type { AwardChartView, HotelChartView } from "../model/chart.js";
+import { zonesText, type AwardChartView, type HotelChartView } from "../model/chart.js";
 import type { IssuerView } from "../model/issuer.js";
 import { groupCount, type TransferMatrix } from "../model/matrix.js";
 import { displayName } from "../model/names.js";
@@ -161,7 +161,7 @@ const PRICED_OTHERWISE: Record<string, string> = { dynamic: "priced dynamically,
 export function awardChartTitle(v: AwardChartView): string {
   if (v.pricing !== "chart") return entityTitle(v.name, [PRICED_OTHERWISE[v.pricing]]);
   const dynamic = v.dynamicCarriers.length > 0 ? [`${plural(v.dynamicCarriers.length, "airline")} priced dynamically`] : [];
-  return entityTitle(v.name, [plural(v.tables.length, "price table"), v.zoneCount > 0 ? plural(v.zoneCount, "zone") : "priced by distance", ...dynamic]);
+  return entityTitle(v.name, [plural(v.tables.length, "price table"), zonesText(v), ...dynamic]);
 }
 
 export function hotelChartTitle(v: HotelChartView): string {
