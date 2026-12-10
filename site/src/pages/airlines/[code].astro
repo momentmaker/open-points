@@ -82,7 +82,10 @@ function allianceSub(): string | undefined {
   <section aria-labelledby="charts">
     <h2 id="charts">Which award charts price {v.name} flights?</h2>
     {pricedBy.length === 0 ? (
-      <p>No award chart we track prices {v.name} flights{programId ? ", and we haven't recorded one for its own program" : ""}.</p>
+      <p>
+        {namedOnly.length === 0 ? `No chart we track names ${v.name}` : `No chart whose program can book ${v.name} today names it`}{programId ? ", and we haven't recorded a chart for its own program" : ""}.
+        Charts that price partner airlines as a group aren't listed here; see each program's page.
+      </p>
     ) : (
       <>
         <p>Its own program's chart, and charts with a table for {v.name}. Charts that price partner airlines as a group aren't listed here; see each program's page.</p>
@@ -99,7 +102,7 @@ function allianceSub(): string | undefined {
               {pricedBy.map((c) => (
                 <tr>
                   <td class="name"><a href={c.chart.path}>{c.chart.name}</a>{c.own && <> <Badge tone="neutral">Its own program</Badge></>}</td>
-                  <td class:list={{ nowrap: c.pricing !== "not-covered" }}>{pricingText(c)}</td>
+                  <td class:list={{ nowrap: c.pricing !== "no-own-table" }}>{pricingText(c)}</td>
                 </tr>
               ))}
             </tbody>

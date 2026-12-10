@@ -8,7 +8,7 @@ import { allianceOf, byName, slugOf, statesOf, upcomingWindows, windowText, type
 
 export interface ChartPricing {
   chart: Named;
-  pricing: Pricing | "not-covered";
+  pricing: Pricing | "no-own-table";
   own: boolean;
   bookable: boolean;
 }
@@ -78,7 +78,7 @@ function covers(carriers: CarrierSet, carrierId: string, operator: string | null
 function ownPricing(dataset: Dataset, chart: ChartState, carrierId: string, today: string): ChartPricing["pricing"] {
   if (chart.pricing !== "chart") return chart.pricing;
   const operator = (stateOf(entityOf(dataset, chart.program, carrierId), { asOf: today }) as { operator?: string } | null)?.operator ?? null;
-  return (chart.tables ?? []).some((t) => covers(t.carriers, carrierId, operator)) ? "chart" : "not-covered";
+  return (chart.tables ?? []).some((t) => covers(t.carriers, carrierId, operator)) ? "chart" : "no-own-table";
 }
 
 function chartsPricing(dataset: Dataset, carrierId: string, programId: string | null, today: string): ChartPricing[] {

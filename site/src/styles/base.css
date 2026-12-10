@@ -81,6 +81,10 @@ th { font-family: var(--f-num); font-size: 10px; font-weight: 400; text-transfor
 tbody tr:last-child td { border-bottom: none; }
 th.num, td.num { text-align: right; }
 
+.facts { display: grid; gap: var(--s3); max-width: var(--measure); margin: 0; }
+.facts dt { margin-bottom: var(--s1); }
+.facts dd { margin: 0; }
+
 .grid-4, .grid-3, .grid-2 { display: grid; gap: var(--s3); }
 .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }

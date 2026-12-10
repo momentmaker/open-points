@@ -89,6 +89,7 @@ export interface AwardChartView extends Provenance {
   zoneMaps: ZoneMap[];
   zoneCount: number;
   tables: TableView[];
+  seasonsEnded: boolean;
   summary: string;
   basics: EntityBasics;
 }
@@ -129,7 +130,14 @@ const regionNames = new Intl.DisplayNames(["en"], { type: "region" });
 const byText = (a: string, b: string) => a.localeCompare(b, "en-US");
 const countryNames = (codes: string[]) => codes.map((code) => regionNames.of(code) ?? code).sort(byText);
 const capitalized = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
-const keyLabel = (key: string) => capitalized(key.replace(/-/g, " "));
+
+const ISO_CODES = Array.from({ length: 26 * 26 }, (_, i) => String.fromCharCode(65 + Math.floor(i / 26), 65 + (i % 26)));
+const PLACE_WORDS = new Set([
+  ...ISO_CODES.map((code) => regionNames.of(code) ?? code).filter((name, i) => name !== ISO_CODES[i]).flatMap((name) => name.toLowerCase().split(/[\s&,.()-]+/)),
+  "africa", "america", "americas", "asia", "atlantic", "caribbean", "europe", "mediterranean", "oceania", "pacific",
+].filter((word) => word.length > 2 && !["and", "the", "islands", "island", "republic", "north", "south", "east", "west", "central", "new"].includes(word)));
+
+const keyLabel = (key: string) => capitalized(key.split("-").map((word) => (PLACE_WORDS.has(word) ? capitalized(word) : word)).join(" "));
 
 const CHART_FIELDS: Record<string, string> = {
   tables: "Price tables",
@@ -238,22 +246,36 @@ function distanceText(band: Band | null): string | null {
 const LISTED_IN_HEADING = 3;
 
 function withinText(within: string | Area): { full: string; short: string } {
-  if (within === SAME_COUNTRY) return { full: "Only within one country", short: "Only within one country" };
+  if (within === SAME_COUNTRY) return { full: "Only for trips inside a single country (any country)", short: "Only for trips inside a single country (any country)" };
   if (typeof within === "string") return { full: `Only within zone ${within}`, short: `Only within zone ${within}` };
   const places = [...countryNames(within.countries), ...within.regions, ...within.airports];
   const full = `Only within ${listText(places)}`;
   return { full, short: places.length > LISTED_IN_HEADING ? `Only within ${plural(places.length, "listed place")}` : full };
 }
 
-function rangeText(range: SeasonRange): string {
+const ended = (range: SeasonRange, today: string) => !("recurring" in range) && range.end < today;
+
+function rangeText(range: SeasonRange, today: string): string {
   if ("recurring" in range) return `${monthDay(`2000-${range.start}`)} – ${monthDay(`2000-${range.end}`)}, every year`;
-  return dateWindow(range.start, range.end);
+  return `${dateWindow(range.start, range.end)}${ended(range, today) ? " (ended)" : ""}`;
 }
 
-function seasonsOf(state: AwardChartState): SeasonView[] {
+function seasonKeys(state: AwardChartState): string[] {
   const keys = new Set([...Object.keys(state.seasons ?? {}), ...(state.tables ?? []).flatMap((t) => (t.season === null ? [] : [t.season]))]);
-  return [...keys].sort().map((key) => ({ key, label: keyLabel(key), ranges: (state.seasons?.[key] ?? []).map(rangeText) }));
+  return [...keys].sort();
 }
+
+function seasonsOf(state: AwardChartState, today: string): SeasonView[] {
+  return seasonKeys(state).map((key) => ({ key, label: keyLabel(key), ranges: (state.seasons?.[key] ?? []).map((range) => rangeText(range, today)) }));
+}
+
+function allSeasonsEnded(state: AwardChartState, tables: Table[], today: string): boolean {
+  if (tables.length === 0 || tables.some((t) => t.season === null)) return false;
+  const ranges = seasonKeys(state).flatMap((key) => state.seasons?.[key] ?? []);
+  return ranges.length > 0 && ranges.every((range) => ended(range, today));
+}
+
+const pricingGroup = (t: Table) => JSON.stringify([t.carriers, t.within ?? null, t.tier?.rank ?? null]);
 
 interface TableContext {
   dataset: Dataset;
@@ -262,6 +284,7 @@ interface TableContext {
   operator: string | null;
   dynamic: Set<string>;
   seasonal: boolean;
+  seasonalGroups: Set<string>;
   chartBasis: AwardChartState["distance_basis"];
 }
 
@@ -285,13 +308,12 @@ function dynamicExcept(table: Table, ctx: TableContext): string[] {
   if (table.carriers === "all") return dynamic;
   if (table.carriers === "own") return dynamic.filter((id) => id === ctx.operator);
   if (table.carriers === "partners") return dynamic.filter((id) => id !== ctx.operator);
-  const listed = table.carriers.carriers;
-  return dynamic.filter((id) => listed.includes(id));
+  return [];
 }
 
 function tableView(table: Table, index: number, zoneMap: string | null, ctx: TableContext): TableView {
   const carriers = carriersOf(table, ctx);
-  const season = table.season !== null ? `${keyLabel(table.season)} season` : ctx.seasonal ? "Other dates" : null;
+  const season = table.season !== null ? `${keyLabel(table.season)} season` : !ctx.seasonal ? null : ctx.seasonalGroups.has(pricingGroup(table)) ? "Other dates" : "All dates";
   const tier = table.tier ? `${table.tier.name} (tier ${table.tier.rank})` : null;
   const within = table.within === undefined ? null : withinText(table.within);
   const heading = [carriers.text, table.trip === "one-way" ? "One-way" : "Round-trip", season, tier, within?.short ?? null].filter((part): part is string => part !== null).join(" · ");
@@ -306,7 +328,7 @@ function tableView(table: Table, index: number, zoneMap: string | null, ctx: Tab
     trip: table.trip,
     distanceBasis: basis,
     connectionsChangePrice: table.connections_change_price === true,
-    zoneMap,
+    zoneMap: table.rows.some((r) => r.from !== null) || (typeof table.within === "string" && table.within !== SAME_COUNTRY) ? zoneMap : null,
     hasRoute: table.rows.some((r) => r.from !== null),
     hasDistance: table.rows.some((r) => r.distance !== null),
     cabins,
@@ -325,6 +347,8 @@ function chartEntity(dataset: Dataset, id: string, kind: "award-chart" | "hotel-
   return entity;
 }
 
+export const SEASONS_ENDED = "This chart's recorded seasons have all ended, so prices for future dates aren't recorded.";
+
 function awardSummary(v: Omit<AwardChartView, "summary" | "basics">, oneWay: string | null, today: string): string {
   const who = v.program.name;
   if (v.pricing === "dynamic") return `${who} prices awards dynamically, with no published chart.`;
@@ -337,6 +361,7 @@ function awardSummary(v: Omit<AwardChartView, "summary" | "basics">, oneWay: str
   if (v.dynamicCarriers.length > 0) sentences.push(`${listText(v.dynamicCarriers.map((c) => c.name))} ${v.dynamicCarriers.length === 1 ? "is" : "are"} priced dynamically, not from the chart.`);
   const unbookable = new Set(v.tables.flatMap((t) => (t.carriers.listed ?? []).filter((c) => c.note?.startsWith("Not bookable")).map((c) => c.id)));
   if (unbookable.size > 0) sentences.push(`Its tables name ${plural(unbookable.size, "airline")} ${who} can't book as of ${date(today)}, by its partner rules as recorded.`);
+  if (v.seasonsEnded) sentences.push(SEASONS_ENDED);
   return sentences.join(" ");
 }
 
@@ -350,7 +375,7 @@ export function awardChartView(dataset: Dataset, id: string, today: string): Awa
   const programState = stateOf(entityOf(dataset, state.program, id), { asOf: today }) as { operator?: string } | null;
   const operator = typeof programState?.operator === "string" && dataset.entities.has(programState.operator) ? programState.operator : null;
   const tables = state.pricing === "chart" ? (state.tables ?? []) : [];
-  const ctx: TableContext = { dataset, today, program, operator, dynamic: new Set(state.dynamic_carriers), seasonal: tables.some((t) => t.season !== null), chartBasis: state.distance_basis };
+  const ctx: TableContext = { dataset, today, program, operator, dynamic: new Set(state.dynamic_carriers), seasonal: tables.some((t) => t.season !== null), seasonalGroups: new Set(tables.filter((t) => t.season !== null).map(pricingGroup)), chartBasis: state.distance_basis };
   const zones = state.pricing === "chart" ? zoneMapsOf(dataset, state) : { maps: [], byTable: [] };
   const range = state.pricing === "dynamic" && state.dynamic && (state.dynamic.floor || state.dynamic.cap) ? state.dynamic : null;
   const draft = {
@@ -371,7 +396,8 @@ export function awardChartView(dataset: Dataset, id: string, today: string): Awa
         .sort((a, b) => byName(a.carrier, b.carrier)),
     },
     notes: notesOf(state.notes as unknown as Record<string, string | null>, AWARD_NOTES),
-    seasons: state.pricing === "chart" ? seasonsOf(state) : [],
+    seasons: state.pricing === "chart" ? seasonsOf(state, today) : [],
+    seasonsEnded: allSeasonsEnded(state, tables, today),
     zoneMaps: zones.maps,
     zoneCount: zones.maps.reduce((n, m) => n + m.zones.length, 0),
     tables: tables.map((table, i) => tableView(table, i, zones.byTable[i] ?? null, ctx)),
@@ -404,7 +430,7 @@ function hotelSummary(name: string, state: HotelChartState, categories: number, 
   }
   const values = Object.values(state.categories ?? {}).flatMap((levels) => Object.values(levels)).filter((v): v is number => typeof v === "number");
   const range = values.length > 0 ? `, from ${points(Math.min(...values))} to ${points(Math.max(...values))} points` : "";
-  return `${name} prices free nights from a published chart: ${categories} ${categories === 1 ? "category" : "categories"} at ${plural(levels, "price level")}${range}.`;
+  return `${name} prices free nights from a published chart: ${plural(categories, "category", "categories")} at ${plural(levels, "price level")}${range}.`;
 }
 
 export function hotelChartView(dataset: Dataset, id: string, today: string): HotelChartView | null {

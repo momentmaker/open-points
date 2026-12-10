@@ -6,7 +6,7 @@ import { displayName } from "../model/names.js";
 import type { ProgramView } from "../model/program.js";
 import { withArticle } from "../model/summary.js";
 import type { CardOffer, CardView } from "../model/view.js";
-import { money, points } from "./format.js";
+import { money, plural, points } from "./format.js";
 import { VARIES } from "./labels.js";
 
 const TEXT_MAX = 160;
@@ -17,7 +17,6 @@ const CLOSED_TITLE: Partial<Record<CardView["status"], string>> = {
   discontinued: "discontinued",
 };
 
-const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? "" : "s"}`;
 
 function feeTitle(cents: number | null): string {
   if (cents === null) return "fee not recorded";
@@ -166,8 +165,7 @@ export function awardChartTitle(v: AwardChartView): string {
 
 export function hotelChartTitle(v: HotelChartView): string {
   if (v.pricing !== "chart") return entityTitle(v.name, [PRICED_OTHERWISE[v.pricing]]);
-  const categories = `${v.categories.length} ${v.categories.length === 1 ? "category" : "categories"}`;
-  return entityTitle(v.name, [categories, plural(v.levels.length, "price level")]);
+  return entityTitle(v.name, [plural(v.categories.length, "category", "categories"), plural(v.levels.length, "price level")]);
 }
 
 export function chartJsonLd(title: string, url: string, description: string, dateModified: string, program: { name: string; url: string }): object {

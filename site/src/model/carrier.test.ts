@@ -116,13 +116,13 @@ test("award charts that price an airline: its own program's chart, and charts th
   const shown = (id: string) => carrierView(ds, id, TODAY).charts.map((c) => [c.chart.name, c.pricing, c.own]);
   assert.deepEqual(shown(TA), [["Test Air award chart", "dynamic", true], ["Silent Air award chart", "chart", false]]);
   assert.deepEqual(shown(TB), [["Silent Air award chart", "chart", true]]);
-  assert.deepEqual(shown(TD), [["Solo Air award chart", "not-covered", true]]);
+  assert.deepEqual(shown(TD), [["Solo Air award chart", "no-own-table", true]]);
   assert.deepEqual(shown("global/carriers/tc"), [["Test Air award chart", "chart", true]]);
 });
 
-test("an own chart with only partner tables doesn't cover the airline's own flights; one with a table for them does", () => {
+test("an own chart with only partner tables has no recorded table for the airline's own flights; one with a table for them does", () => {
   const partnersOnly = programDataset([chart("global/award-charts/test-air", AIR, "chart", [], ["partners", { carriers: [TB] }])]);
-  assert.deepEqual(carrierView(partnersOnly, TA, TODAY).charts.map((c) => [c.pricing, c.own]), [["not-covered", true]]);
+  assert.deepEqual(carrierView(partnersOnly, TA, TODAY).charts.map((c) => [c.pricing, c.own]), [["no-own-table", true]]);
   const ownTable = programDataset([chart("global/award-charts/test-air", AIR, "chart", [], ["partners", "own"])]);
   assert.deepEqual(carrierView(ownTable, TA, TODAY).charts.map((c) => c.pricing), ["chart"]);
 });

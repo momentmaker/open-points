@@ -11,11 +11,11 @@ const { award, hotel } = chartsIndex(dataset, today);
 function split(rows: ChartRow[], kind: string): string {
   const count = (pricing: string) => rows.filter((r) => r.pricing === pricing).length;
   const parts = [
-    [count("chart"), "publish a chart"],
-    [count("dynamic"), "price dynamically"],
-    [count("unknown"), "price in a way we haven't recorded"],
+    [count("chart"), "publishes a chart", "publish a chart"],
+    [count("dynamic"), "prices dynamically", "price dynamically"],
+    [count("unknown"), "prices in a way we haven't recorded", "price in a way we haven't recorded"],
   ] as const;
-  return `Of the ${kind} programs, ${listText(parts.filter(([n]) => n > 0).map(([n, text]) => `${n} ${text}`))}.`;
+  return `Of the ${kind} programs, ${listText(parts.filter(([n]) => n > 0).map(([n, one, many]) => `${n} ${n === 1 ? one : many}`))}.`;
 }
 const lede = `As of ${date(today)}, we track ${plural(award.length, "award chart")} and ${plural(hotel.length, "hotel chart")}. ${split(award, "airline")} ${split(hotel, "hotel")}`;
 const description = `${award.length} airline award charts and ${hotel.length} hotel charts as readable tables: zones, seasons, price tiers and the airlines each one prices, with every change dated.`;

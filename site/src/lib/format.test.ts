@@ -67,4 +67,5 @@ test("a percent change carries its sign, with a true minus", () => {
 
 test("plural adds an s except for one", () => {
   assert.deepEqual([plural(0, "card"), plural(1, "card"), plural(2, "member airline")], ["0 cards", "1 card", "2 member airlines"]);
+  assert.deepEqual([plural(1, "category", "categories"), plural(14, "category", "categories")], ["1 category", "14 categories"]);
 });

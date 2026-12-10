@@ -111,6 +111,7 @@ test("table headings name the carriers, trip, season and tier", () => {
   const tables = [
     { carriers: "own", trip: "one-way", season: "peak", tier: { name: "Saver", rank: 1 }, rows: [] },
     { carriers: "own", trip: "one-way", season: "peak", tier: { name: "Standard", rank: 2 }, rows: [] },
+    { carriers: "partners", trip: "round-trip", season: "peak", rows: [] },
     { carriers: "partners", trip: "round-trip", season: null, rows: [] },
     { carriers: "all", trip: "one-way", season: null, within: { countries: ["JP"], regions: [], airports: [] }, rows: [] },
     { carriers: "all", trip: "one-way", season: null, within: "same-country", distance_basis: "segment", connections_change_price: true, rows: [] },
@@ -120,17 +121,34 @@ test("table headings name the carriers, trip, season and tier", () => {
   assert.deepEqual(v.tables.map((t) => t.heading), [
     "Test Airways A flights · One-way · Peak season · Saver (tier 1)",
     "Test Airways A flights · One-way · Peak season · Standard (tier 2)",
+    "Partner airlines · Round-trip · Peak season",
     "Partner airlines · Round-trip · Other dates",
-    "All airlines · One-way · Other dates · Only within Japan",
-    "All airlines · One-way · Other dates · Only within one country",
-    "All airlines · One-way · Other dates · Only within zone asia",
+    "All airlines · One-way · All dates · Only within Japan",
+    "All airlines · One-way · All dates · Only for trips inside a single country (any country)",
+    "All airlines · One-way · All dates · Only within zone asia",
   ]);
-  assert.deepEqual(v.tables.map((t) => t.anchor), ["table-1", "table-2", "table-3", "table-4", "table-5", "table-6"]);
-  assert.equal(v.tables[3].within, "Only within Japan");
+  assert.deepEqual(v.tables.map((t) => t.anchor), ["table-1", "table-2", "table-3", "table-4", "table-5", "table-6", "table-7"]);
+  assert.equal(v.tables[4].within, "Only within Japan");
   assert.equal(v.tables[0].within, null);
-  assert.equal(v.tables[4].distanceBasis, "Each flight is priced on its own and the prices are added");
-  assert.equal(v.tables[4].connectionsChangePrice, true);
+  assert.equal(v.tables[5].distanceBasis, "Each flight is priced on its own and the prices are added");
+  assert.equal(v.tables[5].connectionsChangePrice, true);
   assert.equal(v.tables[0].distanceBasis, null);
+});
+
+test("a season-less table reads 'Other dates' only beside a seasonal table for the same airlines, area and tier; otherwise 'All dates'", () => {
+  const seasons = { peak: [{ start: "12-20", end: "01-05", recurring: true }] };
+  const japan = { countries: ["JP"], regions: [], airports: [] };
+  const tables = [
+    { carriers: "own", trip: "one-way", season: "peak", tier: { name: "Saver", rank: 1 }, rows: [] },
+    { carriers: "own", trip: "one-way", season: null, tier: { name: "Saver", rank: 1 }, rows: [] },
+    { carriers: "own", trip: "one-way", season: null, tier: { name: "Standard", rank: 2 }, rows: [] },
+    { carriers: "partners", trip: "one-way", season: "peak", rows: [] },
+    { carriers: "partners", trip: "one-way", season: null, within: japan, rows: [] },
+    { carriers: { carriers: [TB] }, trip: "one-way", season: null, rows: [] },
+  ];
+  assert.deepEqual(awardView({ tables, seasons }).tables.map((t) => t.heading.split(" · ").filter((part) => /dates|season/.test(part))), [
+    ["Peak season"], ["Other dates"], ["All dates"], ["Peak season"], ["All dates"], ["All dates"],
+  ]);
 });
 
 test("a table limited to a long list of places counts them in its heading and lists them in full", () => {
@@ -144,12 +162,31 @@ test("a chart without seasons doesn't mention seasons in its headings", () => {
   assert.equal(awardView().tables[0].heading, "Partner airlines · One-way");
 });
 
-test("seasons list their dates, recurring ones every year, and a season without dates says so", () => {
-  const seasons = { peak: [{ start: "12-20", end: "01-05", recurring: true }, { start: "2027-06-01", end: "2027-08-31" }], "off-peak": [] };
-  assert.deepEqual(awardView({ seasons }).seasons, [
+test("seasons list their dates, recurring ones every year, ended ones marked, and a season without dates says so", () => {
+  const seasons = {
+    peak: [{ start: "12-20", end: "01-05", recurring: true }, { start: "2025-06-01", end: "2025-08-31" }, { start: "2027-06-01", end: "2027-08-31" }],
+    "off-peak": [],
+    "caribbean-maldives-peak": [{ start: "2026-12-01", end: "2027-03-01" }],
+  };
+  const v = awardView({ seasons });
+  assert.deepEqual(v.seasons, [
+    { key: "caribbean-maldives-peak", label: "Caribbean Maldives peak", ranges: ["Dec 1, 2026 – Mar 1, 2027"] },
     { key: "off-peak", label: "Off peak", ranges: [] },
-    { key: "peak", label: "Peak", ranges: ["Dec 20 – Jan 5, every year", "Jun 1 – Aug 31, 2027"] },
+    { key: "peak", label: "Peak", ranges: ["Dec 20 – Jan 5, every year", "Jun 1 – Aug 31, 2025 (ended)", "Jun 1 – Aug 31, 2027"] },
   ]);
+  assert.equal(v.seasonsEnded, false);
+});
+
+test("a chart whose every table is seasonal and whose recorded seasons have all ended says future prices aren't recorded", () => {
+  const seasons = { peak: [{ start: "2025-06-01", end: "2025-08-31" }], "off-peak": [{ start: "2025-09-01", end: "2025-12-31" }] };
+  const seasonal = (season: string) => ({ carriers: "all", trip: "one-way", season, rows: [] });
+  const ended = awardView({ seasons, tables: [seasonal("peak"), seasonal("off-peak")] });
+  assert.equal(ended.seasonsEnded, true);
+  assert.match(ended.summary, / This chart's recorded seasons have all ended, so prices for future dates aren't recorded\.$/);
+  const withRegular = awardView({ seasons, tables: [seasonal("peak"), { carriers: "all", trip: "one-way", season: null, rows: [] }] });
+  assert.equal(withRegular.seasonsEnded, false);
+  const recurring = awardView({ seasons: { ...seasons, peak: [{ start: "06-01", end: "08-31", recurring: true }] }, tables: [seasonal("peak"), seasonal("off-peak")] });
+  assert.equal(recurring.seasonsEnded, false);
 });
 
 test("zones list member countries by name, plus regions and airports included or left out", () => {
@@ -178,9 +215,9 @@ test("a catch-all zone reads 'Everywhere else', naming the countries it leaves o
 test("tables with their own zones get their own zone map; tables with the same map share it", () => {
   const own = { asia: listed({ countries: ["JP"] }) };
   const tables = [
-    { carriers: "partners", trip: "one-way", season: null, rows: [] },
-    { carriers: { carriers: [TB] }, trip: "one-way", season: null, zones: own, rows: [] },
-    { carriers: { carriers: [TC] }, trip: "one-way", season: null, zones: own, rows: [] },
+    { carriers: "partners", trip: "one-way", season: null, rows: [row("asia", "asia", prices(1, 1, 1, 1))] },
+    { carriers: { carriers: [TB] }, trip: "one-way", season: null, zones: own, rows: [row("asia", "asia", prices(1, 1, 1, 1))] },
+    { carriers: { carriers: [TC] }, trip: "one-way", season: null, zones: own, rows: [row("asia", "asia", prices(1, 1, 1, 1))] },
   ];
   const v = awardView({ tables });
   assert.deepEqual(v.zoneMaps.map((m) => [m.anchor, m.title, m.tables]), [
@@ -188,6 +225,15 @@ test("tables with their own zones get their own zone map; tables with the same m
     ["zones-2", "Zones for tables 2 and 3", [2, 3]],
   ]);
   assert.deepEqual(v.tables.map((t) => t.zoneMap), ["zones", "zones-2", "zones-2"]);
+});
+
+test("a distance-only table links a zone map only when it's limited to one of its zones", () => {
+  const band = [row(null, null, prices(1, 1, 1, 1), { distance: { min: 0, max: 100 } })];
+  const tables = [
+    { carriers: "own", trip: "one-way", season: null, within: "asia", rows: band },
+    { carriers: "partners", trip: "one-way", season: null, rows: band },
+  ];
+  assert.deepEqual(awardView({ tables }).tables.map((t) => t.zoneMap), ["zones", null]);
 });
 
 test("a listed carrier its program can't book today is marked, rather than shown as bookable", () => {
@@ -214,7 +260,7 @@ test("airlines priced dynamically are named, and no table claims them", () => {
   ];
   const v = awardView({ tables, dynamic_carriers: [TA, TC] });
   assert.deepEqual(v.dynamicCarriers.map((c) => c.name), ["Test Airways A", "Test Airways C"]);
-  assert.deepEqual(v.tables.map((t) => t.dynamicExcept.map((c) => c.name)), [["Test Airways A"], ["Test Airways C"], ["Test Airways C"]]);
+  assert.deepEqual(v.tables.map((t) => t.dynamicExcept.map((c) => c.name)), [["Test Airways A"], ["Test Airways C"], []]);
   assert.deepEqual(v.tables[2].carriers.listed?.map((c) => c.note), [null, "Priced dynamically"]);
   assert.match(v.summary, /Test Airways A and Test Airways C are priced dynamically, not from the chart\./);
 });

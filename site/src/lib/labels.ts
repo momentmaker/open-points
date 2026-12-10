@@ -128,7 +128,7 @@ export function poolingText(pooling: string | null): string {
   return pooling === null ? "Not recorded" : (POOLING[pooling] ?? pooling);
 }
 
-const PRICING: Record<string, string> = { chart: "Published chart", dynamic: "Dynamic", unknown: "Not recorded", "not-covered": "Its program's chart doesn't cover its own flights" };
+const PRICING: Record<string, string> = { chart: "Published chart", dynamic: "Dynamic", unknown: "Not recorded", "no-own-table": "No table for its own flights recorded" };
 
 export function pricingText(chart: { pricing: string } | null): string {
   return chart === null ? "No chart recorded" : (PRICING[chart.pricing] ?? chart.pricing);

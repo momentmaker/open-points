@@ -8,7 +8,7 @@ import { siteData } from "../../lib/data";
 import { listText, plural } from "../../lib/format";
 import { pricingText } from "../../lib/labels";
 import { awardChartTitle, chartJsonLd, entityDescription } from "../../lib/seo";
-import { awardChartView, type AwardChartView } from "../../model/chart";
+import { awardChartView, SEASONS_ENDED, type AwardChartView } from "../../model/chart";
 import { windowText } from "../../model/program";
 
 export function getStaticPaths() {
@@ -145,7 +145,7 @@ const fresh = v.verified ? { date: v.verified, text: "Last read from the program
             {t.dynamicExcept.length > 0 && <li>Except <NameList items={t.dynamicExcept} />, priced dynamically.</li>}
             {t.distanceBasis && <li>{t.distanceBasis}.</li>}
             {t.connectionsChangePrice && <li>For nonstop trips: a connection changes the price, so a trip with one isn't priced from this table.</li>}
-            {t.hasRoute && t.zoneMap && <li>Which countries are in each zone: <a href={`#${t.zoneMap}`}>{zoneMapTitle(t.zoneMap)}</a></li>}
+            {t.zoneMap && <li>Which countries are in each zone: <a href={`#${t.zoneMap}`}>{zoneMapTitle(t.zoneMap)}</a></li>}
             {t.notOffered.length > 0 && <li>Not offered in {cabinNames(t.notOffered)}.</li>}
           </ul>
           {t.rows.length === 0 ? (
@@ -200,7 +200,8 @@ const fresh = v.verified ? { date: v.verified, text: "Last read from the program
   {v.seasons.length > 0 && (
     <section aria-labelledby="seasons">
       <h2 id="seasons">When are the seasons?</h2>
-      <p>Travel dates in a season use that season's tables; other dates use the tables without a season.</p>
+      <p>A table for a season prices travel dates in that season. A table marked “Other dates” prices the dates outside the seasons of the tables for the same airlines, area and tier; one marked “All dates” has no seasonal counterpart and prices every date. Ranges marked “(ended)” are past.</p>
+      {v.seasonsEnded && <p><strong>{SEASONS_ENDED}</strong></p>}
       <dl class="facts">
         {v.seasons.map((s) => (
           <div>
@@ -239,14 +240,6 @@ const fresh = v.verified ? { date: v.verified, text: "Last read from the program
 
 <style>
   section { margin-bottom: var(--s6); }
-  .facts {
-    display: grid;
-    gap: var(--s3);
-    max-width: var(--measure);
-    margin: 0;
-  }
-  .facts dt { margin-bottom: var(--s1); }
-  .facts dd { margin: 0; }
   .plain {
     margin: 0;
     padding: 0;

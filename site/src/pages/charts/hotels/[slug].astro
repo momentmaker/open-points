@@ -29,7 +29,7 @@ const title = hotelChartTitle(v);
 const description = entityDescription(v.summary);
 const jsonLd = chartJsonLd(title, absolute(basics.path), description, basics.lastChanged, { name: v.program.name, url: absolute(v.program.path) });
 const fresh = v.verified ? { date: v.verified, text: "Last read from the program's own pages on" } : null;
-const categories = `${v.categories.length} ${v.categories.length === 1 ? "category" : "categories"}`;
+const categories = plural(v.categories.length, "category", "categories");
 ---
 
 <EntityPage
@@ -107,14 +107,6 @@ const categories = `${v.categories.length} ${v.categories.length === 1 ? "catego
 
 <style>
   section { margin-bottom: var(--s6); }
-  .facts {
-    display: grid;
-    gap: var(--s3);
-    max-width: var(--measure);
-    margin: 0;
-  }
-  .facts dt { margin-bottom: var(--s1); }
-  .facts dd { margin: 0; }
   .table-wrap { padding: 0; }
   th.category {
     position: sticky;
