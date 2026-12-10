@@ -119,13 +119,13 @@ export function offerUnit(offer: { upTo: boolean; extras: string[] }): string {
   return offer.upTo ? `${unit} ${VARIES}` : unit;
 }
 
-export function offerReading(v: CardView): { value: string; sub: string | undefined } {
+export function offerReading(v: CardView): { value: string; sub: string | undefined; current: boolean } {
   const { offer } = v;
-  if (statusText(v.status)) return { value: "None", sub: "Not open to new applicants" };
-  if (v.offerEnded) return { value: `Ended ${date(v.offerEnded)}`, sub: "Not rechecked since" };
-  if (!offer) return { value: "None recorded", sub: "No public offer recorded" };
+  if (statusText(v.status)) return { value: "None", sub: "Not open to new applicants", current: false };
+  if (v.offerEnded) return { value: `Ended ${date(v.offerEnded)}`, sub: "Not rechecked since", current: false };
+  if (!offer) return { value: "None recorded", sub: "No public offer recorded", current: false };
   const value = offerAmount({ points: offer.points, upTo: offer.upTo || offer.tiers.length > 1, extras: offer.extras });
-  return { value, sub: offer.points === null ? undefined : offerUnit(offer) };
+  return { value, sub: offer.points === null ? undefined : offerUnit(offer), current: true };
 }
 
 const upToPrefix = (p: { upTo: boolean }) => (p.upTo ? "up to " : "");

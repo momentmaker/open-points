@@ -37,7 +37,7 @@ test("an up-to offer says so, with the page's wording, and has no badge", () => 
 test("a card with no offer says what its page says", () => {
   const og = cardOg(view({ offers: null }));
   const reading = offerReading(view({ offers: null }));
-  assert.deepEqual(reading, { value: "None recorded", sub: "No public offer recorded" });
+  assert.deepEqual(reading, { value: "None recorded", sub: "No public offer recorded", current: false });
   assert.deepEqual(og.lines, ["Annual fee $795", reading.value, reading.sub]);
   assert.equal(og.badge, null);
 });
@@ -45,7 +45,7 @@ test("a card with no offer says what its page says", () => {
 test("an ended offer is not shown as current", () => {
   const og = cardOg(view({ ends: "2026-12-01" }));
   const reading = offerReading(view({ ends: "2026-12-01" }));
-  assert.deepEqual(reading, { value: "Ended Dec 1, 2026", sub: "Not rechecked since" });
+  assert.deepEqual(reading, { value: "Ended Dec 1, 2026", sub: "Not rechecked since", current: false });
   assert.deepEqual(og.lines, ["Annual fee $795", reading.value, reading.sub]);
   assert.equal(og.badge, null);
 });
@@ -139,4 +139,12 @@ test("the hash is stable and changes with any field or the renderer version", ()
 test("a page's image alt describes the preview of its title, and the site image has its own", () => {
   assert.equal(ogAlt("/cards/a/b/", "Name: $95 fee · open-points"), "Preview of Name: $95 fee · open-points");
   assert.match(ogAlt("/about/", "About · open-points"), /^open-points: an open dataset/);
+});
+
+test("an offer reading is current only for an open card with a live offer", () => {
+  assert.equal(offerReading(view()).current, true);
+  assert.equal(offerReading(view({ latestUpTo: true })).current, true);
+  assert.equal(offerReading(view({ offers: null })).current, false);
+  assert.equal(offerReading(view({ ends: "2026-12-01" })).current, false);
+  assert.equal(offerReading(view({ status: "closed-to-new" })).current, false);
 });

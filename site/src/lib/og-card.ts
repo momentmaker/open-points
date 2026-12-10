@@ -5,7 +5,7 @@ import { entityPath } from "../model/paths.js";
 import type { ProgramView } from "../model/program.js";
 import type { CardView } from "../model/view.js";
 import { date, money, plural } from "./format.js";
-import { offerReading, pricingText, standingBadge, statusText } from "./labels.js";
+import { offerReading, pricingText, standingBadge } from "./labels.js";
 
 export const OG_WIDTH = 1200;
 export const OG_HEIGHT = 630;
@@ -22,8 +22,7 @@ export interface OgCard {
 const PROGRAM_KINDS: Record<string, string> = { bank: "Bank program", airline: "Airline program", hotel: "Hotel program", retail: "Retail program" };
 
 function offerLines(v: CardView): string[] {
-  const { value, sub } = offerReading(v);
-  const current = v.offer !== null && !statusText(v.status) && !v.offerEnded;
+  const { value, sub, current } = offerReading(v);
   if (current) return [[value, sub].filter(Boolean).join(" "), ...(v.offer?.ends ? [`Ends ${date(v.offer.ends)}`] : [])];
   return sub ? [value, sub] : [value];
 }

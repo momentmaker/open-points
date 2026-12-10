@@ -1,7 +1,7 @@
 import type { Dataset } from "../../../src/dataset.js";
 import type { Kind } from "../../../src/kinds.js";
 import { date, plural } from "../lib/format.js";
-import { offerReading, statusText } from "../lib/labels.js";
+import { offerReading } from "../lib/labels.js";
 import { matrixDescription } from "../lib/seo.js";
 import { liveTools } from "../lib/tools.js";
 import { allianceView } from "./alliance.js";
@@ -36,8 +36,7 @@ function summaryOf(dataset: Dataset, page: EntityBasics, today: string): { summa
   };
   if (page.kind === "card") {
     const view = known(cardView(dataset, page.id, today, null));
-    const { value, sub } = offerReading(view);
-    const current = !statusText(view.status) && !view.offerEnded && view.offer !== null;
+    const { value, sub, current } = offerReading(view);
     const detail = sub ? (current ? ` ${sub}` : ` (${sub})`) : "";
     return { summary: view.summary, extra: [`Welcome offer: ${value}${detail}`] };
   }
