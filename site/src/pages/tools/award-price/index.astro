@@ -5,8 +5,8 @@ import { TOOLS } from "../../../lib/tools";
 import { carrierOptions } from "../../../model/award-tool";
 
 const tool = TOOLS.find((t) => t.id === "award-price")!;
-const { dataset, dataDate } = siteData();
-const carriers = carrierOptions(dataset, dataDate);
+const { dataset, today } = siteData();
+const carriers = carrierOptions(dataset, today);
 
 const title = "Award price";
 const description = "Enter a flight's airports, cabin and airline and see what each program we track charges for it in points, from its published award chart.";

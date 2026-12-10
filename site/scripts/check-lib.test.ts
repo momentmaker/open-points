@@ -4,7 +4,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { gzipSync } from "node:zlib";
 import assert from "node:assert/strict";
-import { jsBudgetProblems, liveToolProblems, brokenLinks, feedProblems, notFoundProblems, isNoindex, pagefindMetaProblems, expectedEntityPaths, missingEntityPages, pageProblems, searchProblems, sitemapProblems, strayFeeds } from "./check-lib.js";
+import { jsBudgetProblems, liveToolProblems, toolDateProblems, brokenLinks, feedProblems, notFoundProblems, isNoindex, pagefindMetaProblems, expectedEntityPaths, missingEntityPages, pageProblems, searchProblems, sitemapProblems, strayFeeds } from "./check-lib.js";
 import { entityPath, pagePath } from "../src/model/paths.js";
 import type { Kind } from "../../src/kinds.js";
 
@@ -230,4 +230,22 @@ test("a referenced script that is not in dist is reported", () => {
 test("every live tool needs its built page", () => {
   assert.deepEqual(liveToolProblems(["/tools/points/", "/tools/compare/"], new Set(["/tools/points/"])), ["the live tool /tools/compare/ has no built page"]);
   assert.deepEqual(liveToolProblems([], new Set()), []);
+});
+
+const asOfPage = (text: string) => `<p class="as-of">As of <span id="tool-as-of">${text}</span></p>`;
+
+test("tool pages and tool data agree on the build date", () => {
+  const pages = new Map([["/tools/points/", asOfPage("Jan 5, 2027")], ["/tools/", "<p>no tool date here</p>"]]);
+  const data = { "/tools/data/points.json": `{"today":"2027-01-05"}` };
+  assert.deepEqual(toolDateProblems(pages, data, "2027-01-05"), []);
+});
+
+test("a tool page or data file that shows another date is reported", () => {
+  const pages = new Map([["/tools/points/", asOfPage("Dec 10, 2026")]]);
+  const data = { "/tools/data/cards.json": `{"today":"2026-12-10"}`, "/tools/data/reach.json": `{"dataDate":"2026-12-10"}` };
+  assert.deepEqual(toolDateProblems(pages, data, "2027-01-05"), [
+    "/tools/points/ shows As of Dec 10, 2026, not the build date Jan 5, 2027",
+    "/tools/data/cards.json is as of 2026-12-10, not the build date 2027-01-05",
+    "/tools/data/reach.json is as of nothing, not the build date 2027-01-05",
+  ]);
 });

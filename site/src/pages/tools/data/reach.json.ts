@@ -3,6 +3,6 @@ import { siteData } from "../../../lib/data";
 import { reachIndex } from "../../../model/points-index";
 
 export const GET: APIRoute = () => {
-  const { dataset, dataDate } = siteData();
-  return new Response(JSON.stringify({ dataDate, reach: reachIndex(dataset, dataDate) }), { headers: { "Content-Type": "application/json; charset=utf-8" } });
+  const { dataset, today } = siteData();
+  return new Response(JSON.stringify({ today, reach: reachIndex(dataset, today) }), { headers: { "Content-Type": "application/json; charset=utf-8" } });
 };

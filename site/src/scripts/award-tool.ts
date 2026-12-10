@@ -12,7 +12,7 @@ const PROMPT = "Enter a trip and pick the airline that operates it to see what i
 const FIX_INPUTS = "Fix the inputs above to see prices.";
 
 interface AwardData {
-  dataDate: string;
+  today: string;
   entities: RawEntity[];
 }
 
@@ -185,7 +185,7 @@ if (!award || !reachData) {
   fail("The award charts didn't load. Check your connection and reload, or use the chart pages.");
 } else {
   try {
-    start(fromRaw(award.entities), toolToday(award.dataDate, new Date()), reachData.reach);
+    start(fromRaw(award.entities), toolToday(award.today, new Date()), reachData.reach);
   } catch (error) {
     console.error("award tool: starting failed", error);
     fail("Something went wrong setting up this tool. Reload to try again, or use the chart pages.");

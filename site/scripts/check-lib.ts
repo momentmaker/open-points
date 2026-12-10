@@ -3,6 +3,7 @@ import { join } from "node:path";
 import { gzipSync } from "node:zlib";
 import type { Kind } from "../../src/kinds.js";
 import { isValidFullDate } from "../../src/dates.js";
+import { date } from "../src/lib/format.js";
 import { xmlProblems } from "../src/lib/xml.js";
 
 const SITE = "https://op.iexj.com";
@@ -211,4 +212,19 @@ export function jsBudgetProblems(dist: string, limitBytes: number): string[] {
 
 export function liveToolProblems(livePaths: string[], pages: Set<string>): string[] {
   return livePaths.filter((path) => !pages.has(path)).map((path) => `the live tool ${path} has no built page`);
+}
+
+const TOOL_AS_OF = /id="tool-as-of"[^>]*>([^<]*)</;
+
+export function toolDateProblems(pages: Map<string, string>, data: Record<string, string>, today: string): string[] {
+  const problems: string[] = [];
+  for (const [path, html] of pages) {
+    const shown = TOOL_AS_OF.exec(html)?.[1]?.trim();
+    if (shown !== undefined && shown !== date(today)) problems.push(`${path} shows As of ${shown}, not the build date ${date(today)}`);
+  }
+  for (const [path, text] of Object.entries(data)) {
+    const asOf = (JSON.parse(text) as { today?: unknown }).today;
+    if (asOf !== today) problems.push(`${path} is as of ${typeof asOf === "string" ? asOf : "nothing"}, not the build date ${today}`);
+  }
+  return problems;
 }

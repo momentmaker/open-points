@@ -4,7 +4,7 @@ import { readVerified } from "../../../lib/status";
 import { compareCards } from "../../../model/compare";
 
 export const GET: APIRoute = () => {
-  const { dataset, today, dataDate } = siteData();
+  const { dataset, today } = siteData();
   const cards = compareCards(dataset, today, readVerified(process.env.OP_STATUS_DIR));
-  return new Response(JSON.stringify({ dataDate, cards }), { headers: { "Content-Type": "application/json; charset=utf-8" } });
+  return new Response(JSON.stringify({ today, cards }), { headers: { "Content-Type": "application/json; charset=utf-8" } });
 };

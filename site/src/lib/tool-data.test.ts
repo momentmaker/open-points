@@ -26,7 +26,7 @@ test("an id whose kind is unknown throws and names the id", () => {
   assert.throws(() => fromRaw([{ id: "nowhere/odd/thing", json: {} }]), /nowhere\/odd\/thing/);
 });
 
-test("the tool date is the data date when the visitor's day is earlier", () => {
+test("the tool date is the build date when the visitor's day is earlier", () => {
   assert.equal(toolToday("2026-12-10", new Date(2026, 11, 9, 23, 59)), "2026-12-10");
 });
 

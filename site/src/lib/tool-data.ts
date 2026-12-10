@@ -23,8 +23,8 @@ export function fromRaw(raw: RawEntity[]): Dataset {
   return { entities };
 }
 
-export function toolToday(dataDate: string, local: Date): string {
+export function toolToday(buildDay: string, local: Date): string {
   const pad = (n: number) => String(n).padStart(2, "0");
   const visitorDay = `${local.getFullYear()}-${pad(local.getMonth() + 1)}-${pad(local.getDate())}`;
-  return visitorDay > dataDate ? visitorDay : dataDate;
+  return visitorDay > buildDay ? visitorDay : buildDay;
 }

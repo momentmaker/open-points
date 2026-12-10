@@ -7,13 +7,13 @@ import { pointsIndex } from "../../../model/points-index";
 import { startGroups } from "../../../model/points-view";
 
 const tool = TOOLS.find((t) => t.id === "points")!;
-const { dataset, dataDate } = siteData();
-const index = pointsIndex(dataset, dataDate);
+const { dataset, today } = siteData();
+const index = pointsIndex(dataset, today);
 const byName = (a: { name: string }, b: { name: string }) => a.name.localeCompare(b.name, "en-US");
 
 const groups = startGroups(index);
 const banks = Object.entries(index.programs).filter(([, p]) => p.type === "bank").map(([slug, p]) => ({ slug, name: p.name, path: p.path })).sort(byName);
-const issuerLabel = (slug: string) => `${dataset.entities.has(`us/issuers/${slug}`) ? entityName(dataset, `us/issuers/${slug}`, dataDate, "points tool") : slug} cards`;
+const issuerLabel = (slug: string) => `${dataset.entities.has(`us/issuers/${slug}`) ? entityName(dataset, `us/issuers/${slug}`, today, "points tool") : slug} cards`;
 const cardGroups = groups.cards.map((g) => ({ label: issuerLabel(g.issuer), options: g.options })).sort((a, b) => a.label.localeCompare(b.label, "en-US"));
 const alliances = Object.entries(index.alliances).map(([slug, a]) => ({ slug, name: a.name })).sort(byName);
 

@@ -10,7 +10,7 @@ const FIX_INPUTS = "Fix the cards above to see the comparison.";
 type Child = Node | string | null;
 
 interface CardsData {
-  dataDate: string;
+  today: string;
   cards: CompareCard[];
 }
 

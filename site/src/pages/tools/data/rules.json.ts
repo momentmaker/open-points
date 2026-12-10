@@ -5,7 +5,7 @@ import { toRaw } from "../../../lib/tool-data";
 const KINDS = new Set(["rule", "card", "issuer"]);
 
 export const GET: APIRoute = () => {
-  const { dataset, today, dataDate } = siteData();
+  const { dataset, today } = siteData();
   const entities = toRaw(dataset, (e) => KINDS.has(e.kind));
-  return new Response(JSON.stringify({ today, dataDate, entities }), { headers: { "Content-Type": "application/json; charset=utf-8" } });
+  return new Response(JSON.stringify({ today, entities }), { headers: { "Content-Type": "application/json; charset=utf-8" } });
 };

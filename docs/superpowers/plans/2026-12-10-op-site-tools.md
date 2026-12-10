@@ -15,7 +15,7 @@
 - A wrong answer is worse than "unknown". Every tool says "unknown" with the reason instead of guessing. An unknown card rule, partner list, ratio or price is never shown as open, none or zero.
 - Rules from earlier phases still apply. "Up to" offers get no standing badge. An unrecorded card rule means the transfer isn't open to the card (#393). Card lists read "of the cards we track". An ended offer or transfer isn't current.
 - Models are pure functions, unit-tested with `node:test`, tests first. Build-time models take `today`. Browser-run models take the date they're given.
-- **As-of date.** Tools that run the library in the browser (award price, can I get it?) use the visitor's local date, or the build's data date if that's later. Precomputed tools (points, compare) use the build's data date. Every result shows its date ("As of Dec 10, 2026").
+- **As-of date.** Every tool computes as of the build date; tools that run in the browser use the visitor's local date when it's later. Every result shows the date it used ("As of Dec 10, 2026").
 - **URL state.** Every input is in the query string, and the page reads it on load. Unknown or malformed parameters give a plain message next to the form, never an exception. The canonical URL is the tool path without a query.
 - **Privacy.** "Can I get it?" keeps the visitor's cards in `localStorage` only, wrapped in try/catch; the tool works with storage blocked. Nothing a visitor types is sent anywhere. The site has no analytics.
 - **Rendering.** Scripts build results with DOM APIs and `textContent`. Data is never put into `innerHTML`.

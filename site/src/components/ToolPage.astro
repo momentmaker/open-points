@@ -14,7 +14,7 @@ interface Props {
 }
 
 const { tool, title, description, liveResults = true } = Astro.props;
-const { dataDate } = siteData();
+const { today, dataDate } = siteData();
 const url = new URL(tool.path, Astro.site).href;
 const jsonLd = [
   webPageJsonLd(title, url, description, dataDate),
@@ -35,7 +35,7 @@ const jsonLd = [
   <section class="results" aria-label="Result" aria-live={liveResults ? "polite" : undefined} data-tool-results>
     <slot />
   </section>
-  <p class="as-of num muted">As of <span id="tool-as-of">{date(dataDate)}</span></p>
+  <p class="as-of num muted">As of <span id="tool-as-of">{date(today)}</span></p>
   <noscript>
     <div class="panel nojs"><slot name="noscript" /></div>
   </noscript>

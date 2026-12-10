@@ -5,9 +5,9 @@ import { TOOLS } from "../../../lib/tools";
 import { cardOptions, issuerOptions, RESULT_LABEL } from "../../../model/eligibility-tool";
 
 const tool = TOOLS.find((t) => t.id === "eligibility")!;
-const { dataset, dataDate } = siteData();
-const cardGroups = cardOptions(dataset, dataDate);
-const issuers = issuerOptions(dataset, dataDate);
+const { dataset, today } = siteData();
+const cardGroups = cardOptions(dataset, today);
+const issuers = issuerOptions(dataset, today);
 
 const title = "Can I get it?";
 const description = "List the cards you've opened and see, for every card open to new applicants, whether a published issuer rule we track would block your approval or the welcome bonus.";

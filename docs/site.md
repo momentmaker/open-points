@@ -76,7 +76,7 @@ The award price asks which airline operates the flight, because the dataset has 
 
 ### The as-of rule
 
-Every result shows its date ("As of Dec 10, 2026"). Tools that run the library in the browser (award price, Can I get it?) use the visitor's local date, or the build's data date if that's later. Precomputed tools (points, compare) use the data date.
+Every tool computes as of the build date; tools that run in the browser (award price, Can I get it?) use the visitor's local date when it's later. The build date is the day the site was built, not the date of the last data commit, so the daily rebuild puts scheduled changes into effect even when no data changed. Every result shows the date it used ("As of Dec 10, 2026"), and the site check fails if a tool page or data file shows another date.
 
 ### Data endpoints
 

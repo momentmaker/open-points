@@ -36,7 +36,7 @@ const DAY_FIELDS: readonly DateField[] = ["opened", "closed", "bonus"];
 const DAY_NAME: Record<DateField, string> = { opened: "The day opened", closed: "The day closed", bonus: "The day you got the bonus" };
 
 interface RulesData {
-  dataDate: string;
+  today: string;
   entities: RawEntity[];
 }
 
@@ -381,7 +381,7 @@ if (!data) {
   fail("The issuer rules didn't load. Check your connection and reload, or use the card pages.");
 } else {
   try {
-    start(fromRaw(data.entities), toolToday(data.dataDate, new Date()));
+    start(fromRaw(data.entities), toolToday(data.today, new Date()));
   } catch (error) {
     console.error("eligibility tool: starting failed", error);
     fail("Something went wrong setting up this tool. Reload to try again, or use the card pages.");
