@@ -1,3 +1,4 @@
+import { isValidFullDate } from "../../src/dates.js";
 import { xmlProblems } from "../src/lib/xml.js";
 
 const SITE = "https://op.iexj.com";
@@ -6,22 +7,46 @@ function count(html: string, pattern: RegExp): number {
   return (html.match(pattern) ?? []).length;
 }
 
-export function pageProblems(html: string, path: string, { noindex = false }: { noindex?: boolean } = {}): string[] {
+const JSON_LD = /<script\b[^>]*\btype=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/g;
+
+function jsonLdTypes(blocks: unknown[]): Set<string> {
+  const types = new Set<string>();
+  const visit = (node: unknown): void => {
+    if (Array.isArray(node)) return node.forEach(visit);
+    if (typeof node !== "object" || node === null) return;
+    const { "@type": type, "@graph": graph } = node as Record<string, unknown>;
+    for (const t of [type].flat()) if (typeof t === "string") types.add(t);
+    visit(graph);
+  };
+  blocks.forEach(visit);
+  return types;
+}
+
+export function pageProblems(html: string, path: string, { noindex = false, entity = false }: { noindex?: boolean; entity?: boolean } = {}): string[] {
   const problems: string[] = [];
   const head = html.match(/<head[\s>][\s\S]*?<\/head>/)?.[0] ?? "";
   const titles = count(head, /<title[\s>]/g);
   if (titles === 0) problems.push("missing <title>");
   if (titles > 1) problems.push("more than one <title>");
+  if (titles === 1 && !/<title[^>]*>\s*[^\s<][^<]*<\/title>/.test(head)) problems.push("empty <title>");
   if (!/<meta\s+name="description"\s+content="[^"]+"/.test(html)) problems.push("missing meta description");
   const canonical = html.match(/<link\s+rel="canonical"\s+href="([^"]*)"/)?.[1];
   if (!noindex && canonical !== `${SITE}${path}`) problems.push(`canonical is ${canonical ?? "missing"}, expected ${SITE}${path}`);
-  if (count(html, /<h1[\s>]/g) > 1) problems.push("more than one <h1>");
-  for (const [, json] of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
+  const h1s = count(html, /<h1[\s>]/g);
+  if (h1s === 0) problems.push("missing <h1>");
+  if (h1s > 1) problems.push("more than one <h1>");
+  const blocks: unknown[] = [];
+  for (const [, json] of html.matchAll(JSON_LD)) {
     try {
-      JSON.parse(json!);
+      blocks.push(JSON.parse(json!));
     } catch {
       problems.push("JSON-LD does not parse");
     }
+  }
+  if (entity) {
+    const types = jsonLdTypes(blocks);
+    if (!types.has("WebPage")) problems.push("no WebPage JSON-LD");
+    if (!types.has("BreadcrumbList")) problems.push("no BreadcrumbList JSON-LD");
   }
   return problems;
 }
@@ -63,15 +88,27 @@ export function brokenLinks(pages: Map<string, string>, files: Set<string>): str
   return broken;
 }
 
-export function missingCardPages(cardIds: string[], pages: Set<string>): string[] {
-  return cardIds.filter((id) => {
-    const [, , issuer, slug] = id.split("/");
-    return !pages.has(`/cards/${issuer}/${slug}/`);
-  });
+export function missingEntityPages(expectedPaths: string[], pages: Set<string>): string[] {
+  return expectedPaths.filter((path) => !pages.has(path));
 }
 
-export function sitemapGaps(sitemap: string, pages: Set<string>): string[] {
-  return [...pages].filter((path) => !sitemap.includes(`<loc>${SITE}${path}</loc>`));
+const LASTMOD_DATE = /^\d{4}-\d{2}-\d{2}$/;
+
+export function sitemapProblems(sitemap: string, pages: Set<string>, buildDate: string): string[] {
+  const problems: string[] = [];
+  const listed = new Map<string, string | undefined>();
+  for (const [, body] of sitemap.matchAll(/<url>([\s\S]*?)<\/url>/g)) {
+    const loc = body!.match(/<loc>([^<]*)<\/loc>/)?.[1];
+    if (loc?.startsWith(SITE)) listed.set(loc.slice(SITE.length), body!.match(/<lastmod>([^<]*)<\/lastmod>/)?.[1]);
+  }
+  for (const path of pages) if (!listed.has(path)) problems.push(`sitemap lacks ${path}`);
+  for (const [path, lastmod] of listed) {
+    if (!pages.has(path)) problems.push(`sitemap lists ${path}, which has no page`);
+    if (lastmod === undefined) problems.push(`sitemap has no lastmod for ${path}`);
+    else if (!LASTMOD_DATE.test(lastmod) || !isValidFullDate(lastmod)) problems.push(`sitemap lastmod ${lastmod} for ${path} is not a YYYY-MM-DD date`);
+    else if (lastmod > buildDate) problems.push(`sitemap lastmod ${lastmod} for ${path} is after the build date ${buildDate}`);
+  }
+  return problems;
 }
 
 const FEED = /^(.*\/)feed\.(xml|json)$/;

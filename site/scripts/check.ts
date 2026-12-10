@@ -2,9 +2,8 @@ import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 import { siteData } from "../src/lib/data.js";
-import { readVerified } from "../src/lib/status.js";
-import { cardView } from "../src/model/card.js";
-import { brokenLinks, feedProblems, isNoindex, pagefindMetaProblems, missingCardPages, pageProblems, searchProblems, sitemapGaps, strayFeeds } from "./check-lib.js";
+import { entityPages } from "../src/model/pages.js";
+import { brokenLinks, feedProblems, isNoindex, pagefindMetaProblems, missingEntityPages, pageProblems, searchProblems, sitemapProblems, strayFeeds } from "./check-lib.js";
 
 const DIST = fileURLToPath(new URL("../dist/", import.meta.url));
 const NOT_FOUND = "/404.html";
@@ -29,21 +28,20 @@ for (const file of walk(DIST)) {
 const indexable = new Set([...pages.keys()].filter((path) => path !== NOT_FOUND && !isNoindex(pages.get(path)!)));
 const problems: string[] = [];
 
+const { dataset, today } = siteData();
+const entityPaths = entityPages(dataset, today).map((page) => page.path);
+const entityPathSet = new Set(entityPaths);
+
 for (const [path, html] of pages) {
-  for (const p of [...pageProblems(html, path, { noindex: !indexable.has(path) }), ...pagefindMetaProblems(html)]) problems.push(`${path}: ${p}`);
+  for (const p of [...pageProblems(html, path, { noindex: !indexable.has(path), entity: entityPathSet.has(path) }), ...pagefindMetaProblems(html)]) problems.push(`${path}: ${p}`);
 }
 problems.push(...brokenLinks(pages, files).map((p) => `broken link ${p}`));
 
-const { dataset, today } = siteData();
-const verified = readVerified(process.env.OP_STATUS_DIR);
-const cardIds = [...dataset.entities.values()]
-  .filter((e) => e.kind === "card" && cardView(dataset, e.id, today, verified) !== null)
-  .map((e) => e.id);
 const sitemap = files.has("/sitemap.xml") ? readFileSync(join(DIST, "sitemap.xml"), "utf8") : "";
 if (!sitemap) problems.push("sitemap.xml is missing");
 if (!files.has("/robots.txt")) problems.push("robots.txt is missing");
-problems.push(...sitemapGaps(sitemap, indexable).map((p) => `sitemap lacks ${p}`));
-problems.push(...missingCardPages(cardIds, indexable).map((id) => `no page for card ${id}`));
+problems.push(...sitemapProblems(sitemap, indexable, today));
+problems.push(...missingEntityPages(entityPaths, indexable).map((path) => `no page for entity ${path}`));
 const feeds = [...files].filter((path) => /\/feed\.(xml|json)$/.test(path));
 for (const path of feeds) for (const p of feedProblems(path, readFileSync(join(DIST, path), "utf8"))) problems.push(`${path}: ${p}`);
 if (!files.has("/feed.xml") || !files.has("/feed.json")) problems.push("the site-wide feeds are missing");
