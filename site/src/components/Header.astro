@@ -31,7 +31,14 @@ const current = (link: (typeof links)[number]) => [link.href, ...link.also].some
         ))}
       </ul>
     </nav>
-    <div class="tools"><ThemeToggle /></div>
+    <div class="tools">
+      <a class="search" href="/search/" aria-keyshortcuts="Control+K Meta+K /" data-palette-open>
+        <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><circle cx="7" cy="7" r="4.75" fill="none" stroke="currentColor" stroke-width="1.5" /><path d="M10.5 10.5 14 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" /></svg>
+        <span class="search-label">Search</span>
+        <kbd class="search-key" aria-hidden="true">/</kbd>
+      </a>
+      <ThemeToggle />
+    </div>
   </div>
 </header>
 
@@ -87,6 +94,37 @@ const current = (link: (typeof links)[number]) => [link.href, ...link.also].some
   .mark:hover { color: inherit; }
   .mark b { color: var(--signal); font-weight: 600; }
   nav { margin-inline-start: auto; }
+  .tools {
+    display: flex;
+    align-items: center;
+    gap: var(--s2);
+  }
+  .search {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s2);
+    min-width: 32px;
+    min-height: 32px;
+    padding: var(--s1) var(--s2);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--r-chip);
+    background: var(--panel);
+    color: var(--ink);
+    font-family: var(--f-num);
+    font-size: 0.75rem;
+    line-height: 1.6;
+    text-decoration: none;
+  }
+  .search:hover { color: var(--ink); border-color: var(--ink-2); }
+  .search svg { flex: none; }
+  .search-key {
+    padding: 0 5px;
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    color: var(--ink-2);
+    font: inherit;
+    line-height: 1.4;
+  }
   ul {
     display: flex;
     gap: var(--s4);
@@ -125,6 +163,7 @@ const current = (link: (typeof links)[number]) => [link.href, ...link.also].some
       order: 1;
       margin-inline-start: auto;
     }
+    .search-key { display: none; }
     nav {
       order: 2;
       flex: 0 0 calc(100% + 2 * var(--gutter));
@@ -141,5 +180,16 @@ const current = (link: (typeof links)[number]) => [link.href, ...link.also].some
     nav[data-more="start"] { mask-image: linear-gradient(to left, #000 calc(100% - 32px), transparent); }
     nav[data-more="start end"] { mask-image: linear-gradient(to right, transparent, #000 32px, #000 calc(100% - 32px), transparent); }
     nav a { padding-block: var(--s2) var(--s3); }
+  }
+  @media (max-width: 479.98px) {
+    .search { justify-content: center; }
+    .search-label {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+    }
   }
 </style>

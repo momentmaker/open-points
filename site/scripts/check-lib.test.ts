@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { brokenLinks, feedProblems, missingCardPages, pageProblems, sitemapGaps, strayFeeds } from "./check-lib.js";
+import { brokenLinks, feedProblems, isNoindex, missingCardPages, pageProblems, searchProblems, sitemapGaps, strayFeeds } from "./check-lib.js";
 
 const good = `<html><head><title>X · open-points</title><meta name="description" content="d"><link rel="canonical" href="https://op.iexj.com/cards/"><script type="application/ld+json">{"a":1}</script></head><body><h1>X</h1><a href="/about/">a</a></body></html>`;
 
@@ -41,4 +41,18 @@ test("a malformed Atom feed, a non-Atom root, bad JSON and a JSON Feed without i
 test("every page's feed comes as a pair, and no feed lacks its page", () => {
   const files = new Set(["/feed.xml", "/feed.json", "/cards/a/b/feed.xml", "/cards/a/b/feed.json", "/programs/x/feed.xml", "/gone/feed.xml", "/gone/feed.json"]);
   assert.deepEqual(strayFeeds(files, new Set(["/", "/cards/a/b/", "/programs/x/"])), ["/programs/x/feed.json is missing", "/gone/ has feeds but no page"]);
+});
+
+test("a page marked noindex is told apart from an indexable one", () => {
+  assert.equal(isNoindex(`<head><meta name="robots" content="noindex"></head>`), true);
+  assert.equal(isNoindex(good), false);
+});
+
+const aliases = JSON.stringify({ targets: [{ name: "ANA", path: "/airlines/nh/", kind: "Airline" }, { name: "Gone", path: "/cards/x/gone/", kind: "Card" }], aliases: { nh: [0] } });
+
+test("the search index must exist and every jump must land on a page", () => {
+  const pages = new Set(["/airlines/nh/"]);
+  assert.deepEqual(searchProblems(aliases, new Set(["/pagefind/pagefind.js"]), pages), ["the palette jumps to /cards/x/gone/, which has no page"]);
+  assert.deepEqual(searchProblems(null, new Set(), pages), ["the Pagefind index is missing (run pagefind after astro build)", "the palette's alias index is missing"]);
+  assert.deepEqual(searchProblems("{nope", new Set(["/pagefind/pagefind.js"]), pages), ["the palette's alias index does not parse"]);
 });

@@ -30,6 +30,17 @@ export function pagePath(id: string): string | null {
   return prefix === undefined ? null : `${prefix}${id.split("/").slice(2).join("/")}/`;
 }
 
+const BY_LONGEST_PREFIX = (Object.entries(PAGE_PREFIX) as [Kind, string][]).sort(([, a], [, b]) => b.length - a.length);
+
+export function kindOfPagePath(path: string): Kind | null {
+  const match = BY_LONGEST_PREFIX.find(([, prefix]) => path.startsWith(prefix));
+  if (!match) return null;
+  const [kind, prefix] = match;
+  const segments = path.slice(prefix.length).split("/");
+  const wanted = kind === "card" ? 2 : 1;
+  return segments.length === wanted + 1 && segments.at(-1) === "" && segments.slice(0, wanted).every(Boolean) ? kind : null;
+}
+
 export function hasPage(id: string): boolean {
   return PAGES_LIVE.has(kindOf(id));
 }

@@ -4,10 +4,11 @@ import { fileURLToPath } from "node:url";
 import { siteData } from "../src/lib/data.js";
 import { readVerified } from "../src/lib/status.js";
 import { cardView } from "../src/model/card.js";
-import { brokenLinks, feedProblems, missingCardPages, pageProblems, sitemapGaps, strayFeeds } from "./check-lib.js";
+import { brokenLinks, feedProblems, isNoindex, missingCardPages, pageProblems, searchProblems, sitemapGaps, strayFeeds } from "./check-lib.js";
 
 const DIST = fileURLToPath(new URL("../dist/", import.meta.url));
 const NOT_FOUND = "/404.html";
+const ALIASES = "/search/aliases.json";
 
 function walk(dir: string): string[] {
   return readdirSync(dir).flatMap((name) => {
@@ -25,7 +26,7 @@ for (const file of walk(DIST)) {
   else files.add(path);
 }
 
-const indexable = new Set([...pages.keys()].filter((path) => path !== NOT_FOUND));
+const indexable = new Set([...pages.keys()].filter((path) => path !== NOT_FOUND && !isNoindex(pages.get(path)!)));
 const problems: string[] = [];
 
 for (const path of indexable) for (const p of pageProblems(pages.get(path)!, path)) problems.push(`${path}: ${p}`);
@@ -45,6 +46,7 @@ const feeds = [...files].filter((path) => /\/feed\.(xml|json)$/.test(path));
 for (const path of feeds) for (const p of feedProblems(path, readFileSync(join(DIST, path), "utf8"))) problems.push(`${path}: ${p}`);
 if (!files.has("/feed.xml") || !files.has("/feed.json")) problems.push("the site-wide feeds are missing");
 problems.push(...strayFeeds(files, indexable));
+problems.push(...searchProblems(files.has(ALIASES) ? readFileSync(join(DIST, ALIASES), "utf8") : null, files, indexable));
 
 if (problems.length > 0) {
   console.error(problems.join("\n"));

@@ -52,7 +52,7 @@ const lastChanged = m.lastChanged ?? dataDate;
   answer={answer}
   jsonLd={[webPageJsonLd(title, url, description, lastChanged)]}
 >
-  <nav class="pager" aria-label="Months">
+  <nav class="pager" aria-label="Months" data-pagefind-ignore>
     {m.prev && <a rel="prev" href={`/changes/${m.prev}/`}><span aria-hidden="true">←</span> {monthName(m.prev)}</a>}
     {m.next && <a class="next" rel="next" href={`/changes/${m.next}/`}>{monthName(m.next)} <span aria-hidden="true">→</span></a>}
   </nav>

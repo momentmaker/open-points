@@ -26,6 +26,24 @@ export function pageProblems(html: string, path: string): string[] {
   return problems;
 }
 
+export function isNoindex(html: string): boolean {
+  return /<meta\s+name="robots"\s+content="[^"]*noindex/.test(html);
+}
+
+export function searchProblems(aliasJson: string | null, files: Set<string>, pages: Set<string>): string[] {
+  const problems: string[] = [];
+  if (!files.has("/pagefind/pagefind.js")) problems.push("the Pagefind index is missing (run pagefind after astro build)");
+  if (aliasJson === null) return [...problems, "the palette's alias index is missing"];
+  let targets: { path: string }[];
+  try {
+    targets = JSON.parse(aliasJson).targets;
+  } catch {
+    return [...problems, "the palette's alias index does not parse"];
+  }
+  for (const { path } of targets) if (!pages.has(path)) problems.push(`the palette jumps to ${path}, which has no page`);
+  return problems;
+}
+
 export function brokenLinks(pages: Map<string, string>, files: Set<string>): string[] {
   const broken: string[] = [];
   for (const [page, html] of pages) {

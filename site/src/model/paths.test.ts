@@ -6,7 +6,7 @@ import { fileURLToPath } from "node:url";
 import { loadDataset } from "../../../src/dataset.js";
 import type { Kind } from "../../../src/kinds.js";
 import { REPO_ROOT } from "../lib/data.js";
-import { dataDirUrl, dataUrl, entityPath, hasPage, PAGE_KINDS, pagePath, PAGES_LIVE } from "./paths.js";
+import { dataDirUrl, dataUrl, entityPath, hasPage, kindOfPagePath, PAGE_KINDS, pagePath, PAGES_LIVE } from "./paths.js";
 
 const SAMPLES: { kind: Kind; id: string; path: string }[] = [
   { kind: "card", id: "us/cards/amex/platinum", path: "/cards/amex/platinum/" },
@@ -37,6 +37,16 @@ test("each page kind has its own site path", () => {
 
 test("the page kinds are cards, programs, airlines, alliances, issuers and charts", () => {
   assert.deepEqual([...PAGE_KINDS].sort(), ["alliance", "award-chart", "card", "carrier", "hotel-chart", "issuer", "program"]);
+});
+
+test("an entity page's path gives back its kind", () => {
+  for (const { kind, path } of SAMPLES) assert.equal(kindOfPagePath(path), kind, path);
+});
+
+test("index pages, month pages and other paths have no entity kind", () => {
+  for (const path of ["/", "/cards/", "/cards/chase/", "/charts/", "/charts/hotels/", "/changes/2026-11/", "/about/", "/search/", "/404.html"]) {
+    assert.equal(kindOfPagePath(path), null, path);
+  }
 });
 
 test("a kind without pages links to its raw JSON on GitHub", () => {

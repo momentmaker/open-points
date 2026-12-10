@@ -123,7 +123,7 @@ const fresh = v.verified ? { date: v.verified, text: "Last read from the program
         A route marked <span aria-hidden="true">↔</span><span class="visually-hidden">with a two-way arrow</span> is priced the same in both directions; <span aria-hidden="true">→</span><span class="visually-hidden">a one-way arrow</span> means that direction only.
       </p>
       {v.tables.length > 1 && (
-        <nav class="toc" aria-label="Price tables">
+        <nav class="toc" aria-label="Price tables" data-pagefind-ignore>
           <ol>
             {v.tables.map((t) => <li><a href={`#${t.anchor}`}>{t.heading}</a></li>)}
           </ol>

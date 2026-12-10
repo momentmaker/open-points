@@ -10,7 +10,7 @@ const { crumbs, name, kicker, kickerHref } = Astro.props;
 ---
 
 {crumbs.length > 0 && (
-  <nav class="crumbs label" aria-label="Breadcrumb">
+  <nav class="crumbs label" aria-label="Breadcrumb" data-pagefind-ignore>
     <ol>
       {crumbs.map((crumb) => <li><a href={crumb.href}>{crumb.name}</a></li>)}
       <li aria-current="page">{name}</li>

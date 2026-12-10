@@ -14,7 +14,7 @@ function host(url: string): string {
 }
 ---
 
-<ul class="sources">
+<ul class="sources" data-pagefind-ignore>
   {sources.map((source) => (
     <li>
       <a href={source.url}>{host(source.url)}</a>
