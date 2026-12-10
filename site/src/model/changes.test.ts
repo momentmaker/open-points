@@ -44,11 +44,42 @@ test("the changes page lists the latest listable changes newest first, the board
   assert.deepEqual(items.map((i) => i.date), ["2026-12-05", "2026-12-03", "2026-12-02", "2026-10-01", "2025-06-23", "2024-03-01", "2021-01-01"]);
 });
 
-test("the changes page shows at most 50 changes and says how many there are in all", () => {
+test("the changes page shows at most 50 changes and counts all of them as the month pages do", () => {
   const view = changesIndex(manyChanges(60), TODAY);
   assert.equal(view.days.flatMap((d) => d.items).length, 50);
   assert.equal(view.shown, 50);
-  assert.equal(view.total, 60);
+  assert.equal(view.counted, 60);
+  const board = changesIndex(boardDataset(), TODAY);
+  assert.equal(board.counted, board.months.reduce((n, m) => n + m.count, 0));
+  assert.equal(board.counted, 6, "the existing-cardholder fee change is listed but not counted");
+});
+
+test("the changes page says when the latest change took effect", () => {
+  assert.equal(changesIndex(boardDataset(), TODAY).summary,
+    "The latest change took effect on Dec 5, 2026: Test Bank Premier: Annual fee: $795 → $895. Below are the 7 most recent, newest first. Since Jan 2021, 6 changes have taken effect for new applicants or everyone; each month's count is below.");
+});
+
+test("when the latest change is known only to the month, the changes page gives its window, not its last day", () => {
+  const ds = dataset([...baseEntities(), withEvents(card(PREMIER, cardState()), [
+    event("fee", "2026-11", [{ op: "set", path: "/annual_fee", from: fee(55000), to: fee(65000) }]),
+  ])]);
+  const view = changesIndex(ds, TODAY);
+  assert.match(view.summary, /^The latest change took effect between Nov 1, 2026 and Nov 30, 2026: Test Bank Premier: Annual fee: \$550 → \$650\./);
+});
+
+test("the changes page has nothing to say but that when nothing is recorded", () => {
+  assert.equal(changesIndex(dataset(baseEntities()), TODAY).summary, "No change is recorded yet.");
+});
+
+test("the board's list is the head of the changes page even when a window and a day end together", () => {
+  const windowed = event("offer-window", { not_before: "2026-12-01", not_after: "2026-12-05" }, [
+    { op: "set", path: "/earn/dining", from: (cardState().earn as Record<string, object>).dining, to: earnRate("dining", 4, "4X") },
+  ]);
+  const ds = dataset([...boardDataset().entities.values()].map((e) => (e.id === PREMIER ? withEvents(e, [windowed]) : e)));
+  const head = changesIndex(ds, TODAY).days.flatMap((d) => d.items);
+  const b = board(ds, TODAY, TODAY, null);
+  assert.deepEqual(head.slice(0, b.whatChanged.length), b.whatChanged);
+  assert.deepEqual(head.slice(0, 2).map((i) => [i.start, i.end]), [["2026-12-05", "2026-12-05"], ["2026-12-01", "2026-12-05"]]);
 });
 
 test("the changes page leaves out first recordings, wide windows and changes it can't put in words", () => {
@@ -178,6 +209,13 @@ test("coming up lists every upcoming event and offer end date with a countdown, 
   ]);
   assert.deepEqual([view.events, view.offerEnds], [1, 1]);
   assert.equal(view.next?.text, "Test Airways B leaves Test Alliance");
+  assert.equal(view.summary, "Next: Test Airways B leaves Test Alliance, on Dec 16, 2026, in 7 days. In all, 1 dated change and 1 offer end date are ahead.");
+});
+
+test("coming up says nothing is scheduled only when nothing at all is", () => {
+  assert.equal(comingUpView(dataset(baseEntities()), TODAY).summary, "Nothing is scheduled: no dated change or offer end date is ahead as of Dec 9, 2026.");
+  const onlyUnworded = withProgramEvents(dataset(baseEntities()), [linksEvent("2027-02-links", "2027-02-10")]);
+  assert.equal(comingUpView(onlyUnworded, TODAY).summary, "No dated change we can describe or offer end date is ahead, but 1 change is scheduled; it's listed below.");
 });
 
 test("coming up isn't cut to the board's six", () => {

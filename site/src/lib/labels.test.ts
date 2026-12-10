@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { atHighBadge, changesSplit, channelText, eventKindText, filterText, freshTone, fxText, minimumText, networkName, offerAmount, offerUnit, seriesPoints, seriesShort, seriesWhen, poolingText, pricingText, sourceKindText, standingBadge, statusText } from "./labels.js";
+import { atHighBadge, changesSplit, channelText, eventKindText, filterText, whenText, freshTone, fxText, minimumText, networkName, offerAmount, offerUnit, seriesPoints, seriesShort, seriesWhen, poolingText, pricingText, sourceKindText, standingBadge, statusText } from "./labels.js";
 
 test("networks read as their brand names, unknown as not recorded", () => {
   assert.equal(networkName("visa"), "Visa");
@@ -70,9 +70,10 @@ test("a freshness mark is green within 14 days and amber after", () => {
 });
 
 test("the changes split names only the kinds that changed", () => {
-  assert.equal(changesSplit({ total: 14, offers: 10, fees: 0, partnersAndCharts: 4, other: 0 }), "10 offers · 4 partners & charts");
-  assert.equal(changesSplit({ total: 3, offers: 1, fees: 1, partnersAndCharts: 0, other: 1 }), "1 offer · 1 fee · 1 other");
-  assert.equal(changesSplit({ total: 0, offers: 0, fees: 0, partnersAndCharts: 0, other: 0 }), null);
+  assert.equal(changesSplit({ total: 14, offers: 10, fees: 0, earn: 0, partnersAndCharts: 4, other: 0 }), "10 offers · 4 partners & charts");
+  assert.equal(changesSplit({ total: 4, offers: 1, fees: 1, earn: 1, partnersAndCharts: 0, other: 1 }), "1 offer · 1 fee · 1 earn · 1 other");
+  assert.equal(changesSplit({ total: 8, offers: 0, fees: 0, earn: 5, partnersAndCharts: 1, other: 2 }), "5 earn · 1 partner or chart · 2 other");
+  assert.equal(changesSplit({ total: 0, offers: 0, fees: 0, earn: 0, partnersAndCharts: 0, other: 0 }), null);
 });
 
 test("an offer at its high is badged with its points, saying up to and which way it stands", () => {
@@ -108,4 +109,9 @@ test("a transfer minimum reads in points, none, or not recorded", () => {
 test("a change's kind reads as one word, and each filter names what it shows", () => {
   assert.deepEqual((["offer", "fee", "earn", "partner", "chart", "other"] as const).map(eventKindText), ["Offer", "Fee", "Earn", "Partner", "Chart", "Terms"]);
   assert.deepEqual((["offers", "fees", "earn", "partners", "other"] as const).map(filterText), ["Offers", "Fees", "Earn", "Partners & charts", "Other"]);
+});
+
+test("a change's date reads as a day, or as a window when the record isn't exact", () => {
+  assert.equal(whenText({ exact: true, start: "2026-12-09", end: "2026-12-09" }), "on Dec 9, 2026");
+  assert.equal(whenText({ exact: false, start: "2026-11-01", end: "2026-11-30" }), "between Nov 1, 2026 and Nov 30, 2026");
 });

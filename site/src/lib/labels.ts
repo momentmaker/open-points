@@ -66,6 +66,10 @@ export function filterText(key: FilterKey): string {
   return FILTERS[key];
 }
 
+export function whenText(item: { exact: boolean; start: string; end: string }): string {
+  return item.exact ? `on ${date(item.end)}` : `between ${date(item.start)} and ${date(item.end)}`;
+}
+
 export function networkName(network: string | null): string {
   if (network === null) return "Not recorded";
   return NETWORKS[network] ?? network;
@@ -125,6 +129,7 @@ export function changesSplit(c: Board["changesThisMonth"]): string | null {
   const parts = [
     [c.offers, c.offers === 1 ? "offer" : "offers"],
     [c.fees, c.fees === 1 ? "fee" : "fees"],
+    [c.earn, "earn"],
     [c.partnersAndCharts, c.partnersAndCharts === 1 ? "partner or chart" : "partners & charts"],
     [c.other, "other"],
   ] as const;

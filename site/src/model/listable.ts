@@ -26,6 +26,7 @@ export interface ChangeCounts {
   total: number;
   offers: number;
   fees: number;
+  earn: number;
   partnersAndCharts: number;
   other: number;
 }
@@ -35,6 +36,7 @@ export type Cards = Map<string, CardView>;
 const EXISTING = " (existing cardholders)";
 
 const order = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0);
+const descending = (a: string, b: string) => order(b, a);
 
 export const touches = (a: string, b: string) => a === b || a.startsWith(`${b}/`) || b.startsWith(`${a}/`);
 export const cardName = (v: CardView) => displayName(v.issuerName, v.name);
@@ -58,7 +60,7 @@ export function monthEvents(events: DatedEvent[], month: string, today: string):
 export function countChanges(events: DatedEvent[], month: string, today: string): ChangeCounts {
   const counted = monthEvents(events, month, today).filter((e) => e.audience !== "existing");
   const count = (...kinds: EventKind[]) => counted.filter((e) => kinds.includes(e.kind)).length;
-  return { total: counted.length, offers: count("offer"), fees: count("fee"), partnersAndCharts: count("partner", "chart"), other: count("earn", "other") };
+  return { total: counted.length, offers: count("offer"), fees: count("fee"), earn: count("earn"), partnersAndCharts: count("partner", "chart"), other: count("other") };
 }
 
 export function pastListable(e: DatedEvent, cards: Cards, today: string): boolean {
@@ -143,8 +145,12 @@ export function unwordedItems(dataset: Dataset, cards: Cards, events: DatedEvent
   return groups(dataset, cards, events, today).filter((g) => !worded(g)).map((g) => item(g, g.name, dateOf));
 }
 
+export function newestFirst(items: ListItem[]): ListItem[] {
+  return [...items].reverse().sort((a, b) => descending(a.end, b.end) || descending(a.start, b.start));
+}
+
 export function pastItems(dataset: Dataset, cards: Cards, events: DatedEvent[], today: string): ListItem[] {
-  return listItems(dataset, cards, events.filter((e) => pastListable(e, cards, today)), (e) => e.end, today).reverse();
+  return newestFirst(listItems(dataset, cards, events.filter((e) => pastListable(e, cards, today)), (e) => e.end, today));
 }
 
 export function offerEndItems(cards: Cards): ListItem[] {
@@ -156,7 +162,7 @@ export function offerEndItems(cards: Cards): ListItem[] {
 }
 
 const withDays = (items: ListItem[], today: string): UpcomingItem[] =>
-  items.sort((a, b) => order(a.date, b.date)).map((i) => ({ ...i, days: daysUntil(today, i.date) }));
+  [...items].sort((a, b) => order(a.date, b.date)).map((i) => ({ ...i, days: daysUntil(today, i.date) }));
 
 export function upcomingItems(dataset: Dataset, cards: Cards, events: DatedEvent[], today: string): UpcomingItem[] {
   const future = listItems(dataset, cards, events.filter((e) => upcomingListable(e, cards, today)), (e) => e.start, today);

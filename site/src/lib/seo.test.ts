@@ -11,7 +11,7 @@ import { issuerView } from "../model/issuer.js";
 import { awardChartView, hotelChartView } from "../model/chart.js";
 import { entity } from "../model/fixtures.js";
 import { transferMatrix } from "../model/matrix.js";
-import { allianceTitle, awardChartTitle, matrixDescription, matrixTitle, breadcrumbJsonLd, chartJsonLd, hotelChartTitle, cardDescription, cardJsonLd, cardTitle, carrierJsonLd, carrierTitle, datasetJsonLd, entityDescription, entityTitle, issuerTitle, programJsonLd, programTitle, webPageJsonLd } from "./seo.js";
+import { allianceTitle, awardChartTitle, changesTitle, matrixDescription, matrixTitle, breadcrumbJsonLd, chartJsonLd, hotelChartTitle, cardDescription, cardJsonLd, cardTitle, carrierJsonLd, carrierTitle, datasetJsonLd, entityDescription, entityTitle, issuerTitle, programJsonLd, programTitle, webPageJsonLd } from "./seo.js";
 
 const URL = "https://op.iexj.com/cards/test-bank/premier/";
 const cardView = knownCardView;
@@ -300,4 +300,11 @@ test("the transfer matrix's title and description count its bank currencies and 
   const m = transferMatrix(programDataset(), "2026-12-09");
   assert.equal(matrixTitle(m), "Transfer partners: 1 bank currency, 3 partner programs");
   assert.equal(matrixDescription(m), "Transfer ratios from 1 bank currency to 2 airline programs and 1 hotel program, with card limits, per-card ratios and fees.");
+});
+
+test("the changes page title gives the newest change's day, or its window when it isn't exact", () => {
+  const item = { exact: true, start: "2026-12-05", end: "2026-12-05" };
+  assert.equal(changesTitle(7, item), "Changes: the latest 7, newest Dec 5, 2026");
+  assert.equal(changesTitle(1, { exact: false, start: "2026-11-01", end: "2026-11-30" }), "Changes: the latest 1, newest Nov 1–30, 2026");
+  assert.equal(changesTitle(0, null), "Changes: none recorded yet");
 });

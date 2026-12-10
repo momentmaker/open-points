@@ -137,7 +137,7 @@ test("a card with no record yet as of today is skipped, not an error", () => {
 
 test("changes this month count happened events by kind", () => {
   const b = board(boardDataset(), TODAY, TODAY, null);
-  assert.deepEqual(b.changesThisMonth, { total: 2, offers: 1, fees: 1, partnersAndCharts: 0, other: 0 });
+  assert.deepEqual(b.changesThisMonth, { total: 2, offers: 1, fees: 1, earn: 0, partnersAndCharts: 0, other: 0 });
 });
 
 function onlyThisEvent(e: TimelineEvent, id = PREMIER): ReturnType<typeof dataset> {
@@ -179,7 +179,7 @@ test("changes this month split every kind, so the parts add up to the total", ()
     event("2026-12-join", "2026-12-07", [{ op: "add", path: "/members/tb", to: true }], { audience: "all" }),
   ]);
   const ds = dataset([...baseEntities(), carrier("ta", "Test Airways A"), carrier("tb", "Test Airways B"), chart, earner, alliance]);
-  assert.deepEqual(board(ds, TODAY, TODAY, null).changesThisMonth, { total: 3, offers: 0, fees: 0, partnersAndCharts: 2, other: 1 });
+  assert.deepEqual(board(ds, TODAY, TODAY, null).changesThisMonth, { total: 3, offers: 0, fees: 0, earn: 1, partnersAndCharts: 2, other: 0 });
 });
 
 test("verified this week is left off when status is unavailable", () => {

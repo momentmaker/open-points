@@ -7,7 +7,7 @@ import { displayName } from "../model/names.js";
 import type { ProgramView } from "../model/program.js";
 import { withArticle } from "../model/summary.js";
 import type { CardOffer, CardView } from "../model/view.js";
-import { listText, money, plural, points } from "./format.js";
+import { dateWindow, listText, money, plural, points } from "./format.js";
 import { VARIES } from "./labels.js";
 
 const TEXT_MAX = 160;
@@ -182,6 +182,11 @@ export function matrixTitle(m: TransferMatrix): string {
 
 export function matrixDescription(m: TransferMatrix): string {
   return entityDescription(`Transfer ratios from ${banksText(m)} to ${listText(m.groups.map(groupCount))}, with card limits, per-card ratios and fees.`);
+}
+
+export function changesTitle(shown: number, newest: { exact: boolean; start: string; end: string } | null): string {
+  if (!newest) return entityTitle("Changes", ["none recorded yet"]);
+  return entityTitle("Changes", [`the latest ${shown}`, `newest ${dateWindow(newest.start, newest.end)}`]);
 }
 
 export function breadcrumbJsonLd(items: { name: string; url: string }[]): object {
