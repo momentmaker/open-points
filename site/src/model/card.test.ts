@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { cardView, displayName } from "./card.js";
-import { baseEntities, card, cardState, dataset, entity, fixtureDataset, offer, pointsReward, PREMIER, premierCard } from "./fixtures.js";
+import { baseEntities, card, cardState, dataset, earnRate, entity, fixtureDataset, offer, pointsReward, PREMIER, premierCard } from "./fixtures.js";
 
 test("the summary states fee and offer with the date, answer first", () => {
   const view = cardView(fixtureDataset(), "us/cards/test-bank/premier", "2026-12-09", null);
@@ -164,4 +164,11 @@ test("transfers use the card's own ratio and leave out partners that need anothe
 
 test("an unknown card id fails loudly", () => {
   assert.throws(() => cardView(fixtureDataset(), "us/cards/test-bank/nope", "2026-12-09", null), /us\/cards\/test-bank\/nope/);
+});
+
+test("an earn rate names its taxonomy category, not the key it's stored under", () => {
+  const portal = { ...earnRate("hotels", 10, "10x on hotels booked through the portal"), channel: "portal" };
+  const ds = dataset([...baseEntities(), card(PREMIER, cardState({ earn: { "hotels-portal": portal, other: earnRate("other", 1, "1x on everything else") } }))]);
+  const view = cardView(ds, PREMIER, "2026-12-09", null);
+  assert.deepEqual(view.earn.map((e) => [e.category, e.points, e.channel]), [["hotels", 10, "portal"], ["other", 1, "any"]]);
 });

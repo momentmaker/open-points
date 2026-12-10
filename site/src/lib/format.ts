@@ -35,3 +35,12 @@ export function monthDay(iso: string): string {
 export function daysUntil(fromIso: string, toIso: string): number {
   return Math.round((Date.parse(`${toIso}T00:00:00Z`) - Date.parse(`${fromIso}T00:00:00Z`)) / 86_400_000);
 }
+
+export function dateWindow(start: string, end: string): string {
+  if (start === end) return date(start);
+  const [sy, sm, sd] = parts(start);
+  const [ey, em, ed] = parts(end);
+  if (sy !== ey) return `${date(start)} – ${date(end)}`;
+  if (sm !== em) return `${monthDay(start)} – ${monthDay(end)}, ${ey}`;
+  return `${MONTHS[sm - 1]} ${sd}–${ed}, ${ey}`;
+}

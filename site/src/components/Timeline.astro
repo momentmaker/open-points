@@ -1,0 +1,119 @@
+---
+import { date, dateWindow } from "../lib/format";
+import { sourceKindText } from "../lib/labels";
+import type { CardView } from "../model/view";
+import Badge from "./Badge.astro";
+
+interface Props {
+  entries: CardView["timeline"];
+}
+
+const { entries } = Astro.props;
+
+const KIND_LABELS: Record<CardView["timeline"][number]["kind"], string> = {
+  offer: "Offer",
+  fee: "Fee",
+  earn: "Earn",
+  partner: "Partner",
+  chart: "Chart",
+  other: "Terms",
+};
+
+function host(url: string): string {
+  return new URL(url).hostname.replace(/^www\./, "");
+}
+---
+
+<ol class="timeline">
+  {entries.map((entry) => (
+    <li class:list={["entry", { pending: entry.pending }]}>
+      <div class="when">
+        {entry.exact
+          ? <time class="num" datetime={entry.end}>{date(entry.end)}</time>
+          : <span class="num">{dateWindow(entry.start, entry.end)}</span>}
+        <span class="label">{KIND_LABELS[entry.kind]}</span>
+      </div>
+      <div class="what">
+        <p class="text">
+          {entry.text}
+          {entry.pending && <Badge tone="signal">Date uncertain</Badge>}
+          {entry.audience === "existing" && <Badge tone="neutral">Existing cardholders</Badge>}
+        </p>
+        <ul class="sources">
+          {entry.sources.map((source) => (
+            <li>
+              <a href={source.url}>{host(source.url)}</a>
+              <span class="muted"> · {sourceKindText(source.kind)}, accessed <span class="num">{date(source.accessed)}</span></span>
+              {source.archive_url && <span class="muted"> · <a href={source.archive_url}>archived copy</a></span>}
+              {source.type === "primary" && source.quote && <blockquote>“{source.quote}”</blockquote>}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </li>
+  ))}
+</ol>
+
+<style>
+  .timeline {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-left: 1px solid var(--line-strong);
+  }
+  .entry {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 12rem) minmax(0, 1fr);
+    gap: var(--s1) var(--s4);
+    padding: var(--s3) 0 var(--s3) var(--s4);
+    border-bottom: 1px solid var(--line);
+  }
+  .entry:last-child { border-bottom: none; }
+  .entry::before {
+    content: "";
+    position: absolute;
+    left: -4px;
+    top: calc(var(--s3) + 0.45em);
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--ink-2);
+  }
+  .entry.pending::before {
+    background: var(--panel);
+    box-shadow: inset 0 0 0 1.5px var(--signal);
+  }
+  .when {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .when .num { font-size: 0.8125rem; }
+  .text {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--s1) var(--s2);
+    margin-bottom: var(--s1);
+  }
+  .sources {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 0.8125rem;
+  }
+  .sources li + li { margin-top: var(--s1); }
+  .sources a { overflow-wrap: anywhere; }
+  blockquote {
+    max-width: var(--measure);
+    margin: var(--s1) 0 0;
+    padding-left: var(--s3);
+    border-left: 2px solid var(--line-strong);
+    color: var(--ink-2);
+  }
+  @media (max-width: 559.98px) {
+    .entry { grid-template-columns: minmax(0, 1fr); }
+    .when { flex-direction: row; flex-wrap: wrap; gap: var(--s2); align-items: baseline; }
+  }
+</style>

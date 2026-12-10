@@ -1,0 +1,148 @@
+---
+import Badge from "../../components/Badge.astro";
+import Base from "../../layouts/Base.astro";
+import { siteData } from "../../lib/data";
+import { date, money, points } from "../../lib/format";
+import { networkName, standingBadge, statusText } from "../../lib/labels";
+import { breadcrumbJsonLd } from "../../lib/seo";
+import { cardsIndex, type CardsIndexRow } from "../../model/cards-index";
+
+const { dataset, today } = siteData();
+const rows = cardsIndex(dataset, today);
+const open = rows.filter((r) => r.status === "active");
+const closed = rows.filter((r) => r.status !== "active");
+const description = `${open.length} travel credit cards open to new applicants, with each one's annual fee, welcome offer and how that offer compares with its history.${closed.length > 0 ? ` Plus ${closed.length} no longer open.` : ""}`;
+const jsonLd = [breadcrumbJsonLd([{ name: "Cards", url: new URL("/cards/", Astro.site).href }])];
+
+const sortKey = (n: number | null) => (n === null ? "" : String(n));
+const offerText = (r: CardsIndexRow) => (r.offerPoints === null ? "None recorded" : points(r.offerPoints));
+---
+
+<Base title="Travel credit cards" description={description} path="/cards/" jsonLd={jsonLd}>
+  <h1>Cards</h1>
+  <p class="lede">
+    As of {date(today)}, we track {open.length} travel credit cards open to new applicants. Fees and offers are for new applicants;
+    the badge shows how today's offer compares with the card's recorded history.
+  </p>
+
+  <div class="panel table-wrap">
+    <table data-sortable>
+      <caption class="visually-hidden">Cards open to new applicants</caption>
+      <thead>
+        <tr>
+          <th scope="col" data-sort-type="text">Issuer</th>
+          <th scope="col" data-sort-type="text">Card</th>
+          <th scope="col" class="num" data-sort-type="number">Annual fee</th>
+          <th scope="col" class="num" data-sort-type="number">Welcome offer</th>
+          <th scope="col" data-sort-type="text">Network</th>
+        </tr>
+      </thead>
+      <tbody>
+        {open.map((r) => {
+          const badge = standingBadge(r.standing);
+          return (
+            <tr>
+              <td data-sort={r.issuerName}>{r.issuerName}</td>
+              <td class="card" data-sort={r.name}><a href={r.path}>{r.name}</a></td>
+              <td class="num" data-sort={sortKey(r.feeCents)}>{money(r.feeCents)}</td>
+              <td class="num offer" data-sort={sortKey(r.offerPoints)}>
+                {badge && <Badge tone={badge.tone}>{badge.text}</Badge>}
+                <span>{offerText(r)}</span>
+              </td>
+              <td class="nowrap" data-sort={networkName(r.network)}>{networkName(r.network)}</td>
+            </tr>
+          );
+        })}
+      </tbody>
+    </table>
+  </div>
+
+  {closed.length > 0 && (
+    <section aria-labelledby="closed">
+      <h2 id="closed">No longer open to new applicants</h2>
+      <div class="panel table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Issuer</th>
+              <th scope="col">Card</th>
+              <th scope="col">Status</th>
+              <th scope="col" class="num">Annual fee</th>
+              <th scope="col">Network</th>
+            </tr>
+          </thead>
+          <tbody>
+            {closed.map((r) => (
+              <tr>
+                <td>{r.issuerName}</td>
+                <td class="card"><a href={r.path}>{r.name}</a></td>
+                <td>{statusText(r.status)}</td>
+                <td class="num">{money(r.feeCents)}</td>
+                <td class="nowrap">{networkName(r.network)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  )}
+</Base>
+
+<script>
+  type Direction = "ascending" | "descending";
+
+  function compare(a: string, b: string, type: string | undefined): number {
+    if (a === "" || b === "") return a === b ? 0 : a === "" ? 1 : -1;
+    if (type === "number") return Number(a) - Number(b);
+    return a.localeCompare(b, "en-US");
+  }
+
+  for (const table of document.querySelectorAll<HTMLTableElement>("table[data-sortable]")) {
+    const headers = [...table.querySelectorAll<HTMLTableCellElement>("thead th")];
+    const body = table.tBodies[0];
+    headers.forEach((th, column) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "sort";
+      button.append(...th.childNodes);
+      th.append(button);
+      button.addEventListener("click", () => {
+        const direction: Direction = th.getAttribute("aria-sort") === "ascending" ? "descending" : "ascending";
+        headers.forEach((other) => other.removeAttribute("aria-sort"));
+        th.setAttribute("aria-sort", direction);
+        const sign = direction === "ascending" ? 1 : -1;
+        const key = (row: HTMLTableRowElement) => row.cells[column].dataset.sort ?? "";
+        const rows = [...body.rows].sort((a, b) => {
+          const ka = key(a);
+          const kb = key(b);
+          if (ka === "" || kb === "") return compare(ka, kb, th.dataset.sortType);
+          return sign * compare(ka, kb, th.dataset.sortType);
+        });
+        body.append(...rows);
+      });
+    });
+  }
+</script>
+
+<style>
+  .lede { color: var(--ink-2); margin-bottom: var(--s5); }
+  .table-wrap { padding: 0; }
+  section { margin-top: var(--s6); }
+  td a { font-weight: 500; }
+  td.card { min-width: 16rem; }
+  td.num, td.nowrap { white-space: nowrap; }
+  .offer :global(.badge) { margin-inline-end: var(--s2); }
+  :global(button.sort) {
+    all: unset;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  :global(button.sort:focus-visible) { outline: 2px solid var(--focus); outline-offset: 2px; }
+  :global(button.sort::after) {
+    content: "↕";
+    margin-inline-start: 4px;
+    opacity: 0.5;
+  }
+  :global(th[aria-sort="ascending"] button.sort::after) { content: "↑"; opacity: 1; }
+  :global(th[aria-sort="descending"] button.sort::after) { content: "↓"; opacity: 1; }
+</style>

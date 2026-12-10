@@ -1,0 +1,38 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { cardsIndex } from "./cards-index.js";
+import { baseEntities, card, cardState, dataset, entity, fixtureDataset, premierCard } from "./fixtures.js";
+
+test("the cards index lists every card with its path and terms", () => {
+  const rows = cardsIndex(fixtureDataset(), "2026-12-09");
+  assert.deepEqual(rows.map((r) => [r.path, r.feeCents, r.offerPoints]), [["/cards/test-bank/premier/", 79500, 125000]]);
+  assert.deepEqual(rows[0].standing, { kind: "highest", count: 3, since: "2019-01-01" });
+  assert.deepEqual([rows[0].id, rows[0].name, rows[0].issuerName, rows[0].network, rows[0].status], ["us/cards/test-bank/premier", "Test Bank Premier", "Test Bank", "visa", "active"]);
+});
+
+test("the cards index is sorted by issuer, then name", () => {
+  const ds = dataset([
+    ...baseEntities(),
+    entity("us/issuers/acme", { links: { official: "https://example.com/acme" }, name: { en: "Acme" }, parent: "none" }),
+    premierCard(),
+    card("us/cards/test-bank/basic", cardState({ name: { en: "Basic" } })),
+    card("us/cards/acme/zeta", cardState({ name: { en: "Zeta" }, issuer: "us/issuers/acme" })),
+  ]);
+  assert.deepEqual(cardsIndex(ds, "2026-12-09").map((r) => r.id), ["us/cards/acme/zeta", "us/cards/test-bank/basic", "us/cards/test-bank/premier"]);
+});
+
+test("issuers sort as people read them, not by character code", () => {
+  const ds = dataset([
+    ...baseEntities(),
+    entity("us/issuers/fnbo", { links: { official: "https://example.com/fnbo" }, name: { en: "FNBO" }, parent: "none" }),
+    entity("us/issuers/first", { links: { official: "https://example.com/first" }, name: { en: "First Electronic Bank" }, parent: "none" }),
+    card("us/cards/fnbo/one", cardState({ issuer: "us/issuers/fnbo" })),
+    card("us/cards/first/one", cardState({ issuer: "us/issuers/first" })),
+  ]);
+  assert.deepEqual(cardsIndex(ds, "2026-12-09").map((r) => r.issuerName), ["First Electronic Bank", "FNBO"]);
+});
+
+test("a closed card is listed with its status and no offer", () => {
+  const [row] = cardsIndex(fixtureDataset({ status: "closed-to-new" }), "2026-12-09");
+  assert.deepEqual([row.status, row.offerPoints, row.standing], ["closed-to-new", null, null]);
+});

@@ -1,0 +1,84 @@
+import { displayName } from "../model/names.js";
+import { withArticle } from "../model/summary.js";
+import type { CardOffer, CardView } from "../model/view.js";
+import { money, points } from "./format.js";
+
+const DESCRIPTION_MAX = 160;
+
+const CLOSED_TITLE: Partial<Record<CardView["status"], string>> = {
+  "closed-to-new": "closed to new applicants",
+  "product-change-only": "product changes only",
+  discontinued: "discontinued",
+};
+
+const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? "" : "s"}`;
+
+function feeTitle(cents: number | null): string {
+  if (cents === null) return "fee not recorded";
+  if (cents === 0) return "no annual fee";
+  return `${money(cents)} fee`;
+}
+
+function offerTitle(v: CardView): string {
+  const closed = CLOSED_TITLE[v.status];
+  if (closed) return closed;
+  if (!v.offer) return "no public offer";
+  if (v.offer.points === null) return "welcome offer";
+  const upTo = v.offer.upTo || v.offer.tiers.length > 1 ? "up to " : "";
+  return `${upTo}${points(v.offer.points)}-point offer`;
+}
+
+export function cardTitle(v: CardView): string {
+  return `${displayName(v.issuerName, v.name)}: ${feeTitle(v.fee.cents)}, ${offerTitle(v)}`;
+}
+
+export function cardDescription(v: CardView): string {
+  if (v.summary.length <= DESCRIPTION_MAX) return v.summary;
+  const room = v.summary.slice(0, DESCRIPTION_MAX);
+  const cut = room.slice(0, room.lastIndexOf(" ")).replace(/[,;:.]+$/, "");
+  return `${cut}…`;
+}
+
+export function spendText(spendCents: number | null, months: number | null): string | null {
+  if (spendCents === null || months === null) return null;
+  return `${money(spendCents)} in ${plural(months, "month")}`;
+}
+
+function offerDescription(offer: CardOffer): string {
+  const extras = offer.extras.map(withArticle).join(" and ");
+  if (offer.tiers.length > 1) {
+    const tiers = offer.tiers.map((t) => [t.points === null ? null : points(t.points), spendText(t.spendCents, t.months)].filter(Boolean).join(" after "));
+    const head = offer.points === null ? "Welcome offer" : `Up to ${points(offer.points)} points`;
+    return `${head}${extras ? ` plus ${extras}` : ""}: ${tiers.join("; ")}`;
+  }
+  const what = offer.points === null ? extras : `${offer.upTo ? "Up to " : ""}${points(offer.points)} points${extras ? ` plus ${extras}` : ""}`;
+  const spend = spendText(offer.spendCents, offer.months);
+  return spend ? `${what} after ${spend}` : what;
+}
+
+function withoutUndefined(o: Record<string, unknown>): Record<string, unknown> {
+  return Object.fromEntries(Object.entries(o).filter(([, value]) => value !== undefined));
+}
+
+export function creditCardJsonLd(v: CardView, url: string): object {
+  const description = v.offer ? offerDescription(v.offer) : "";
+  return withoutUndefined({
+    "@context": "https://schema.org",
+    "@type": "CreditCard",
+    name: displayName(v.issuerName, v.name),
+    url,
+    provider: { "@type": "BankOrCreditUnion", name: v.issuerName },
+    feesAndCommissionsSpecification: v.fee.cents === null ? undefined : `Annual fee ${money(v.fee.cents)}`,
+    offers: description ? { "@type": "Offer", description } : undefined,
+    dateModified: v.lastChanged,
+    isAccessibleForFree: true,
+  });
+}
+
+export function breadcrumbJsonLd(items: { name: string; url: string }[]): object {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: items.map((item, i) => ({ "@type": "ListItem", position: i + 1, name: item.name, item: item.url })),
+  };
+}

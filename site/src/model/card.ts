@@ -52,8 +52,9 @@ function offerOf(state: State): CardOffer | null {
 
 function earnOf(state: State): CardView["earn"] {
   return Object.entries((state.earn ?? {}) as Record<string, State>)
-    .map(([category, rate]) => ({ category, label: rate.label as string, points: rate.points as number, channel: rate.channel as string }))
-    .sort((a, b) => b.points - a.points || (a.category < b.category ? -1 : 1));
+    .sort(([a], [b]) => (a < b ? -1 : 1))
+    .map(([, rate]) => ({ category: rate.category as string, label: rate.label as string, points: rate.points as number, channel: rate.channel as string }))
+    .sort((a, b) => b.points - a.points);
 }
 
 type Ratio = { from: number; to: number };

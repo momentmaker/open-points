@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { daysUntil, money, monthDay, points, pointsShort, date } from "./format.js";
+import { dateWindow, daysUntil, money, monthDay, points, pointsShort, date } from "./format.js";
 
 test("money formats cents as whole dollars and says when it's unknown", () => {
   assert.equal(money(79500), "$795");
@@ -20,4 +20,11 @@ test("dates read the US way, in UTC", () => {
   assert.equal(date("2026-12-09"), "Dec 9, 2026");
   assert.equal(monthDay("2027-01-13"), "Jan 13");
   assert.equal(daysUntil("2026-12-09", "2026-12-16"), 7);
+});
+
+test("a date window reads as one range, shortest form first", () => {
+  assert.equal(dateWindow("2026-12-01", "2026-12-31"), "Dec 1–31, 2026");
+  assert.equal(dateWindow("2026-11-15", "2026-12-31"), "Nov 15 – Dec 31, 2026");
+  assert.equal(dateWindow("2025-12-15", "2026-01-15"), "Dec 15, 2025 – Jan 15, 2026");
+  assert.equal(dateWindow("2026-12-09", "2026-12-09"), "Dec 9, 2026");
 });

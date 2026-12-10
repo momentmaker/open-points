@@ -1,0 +1,44 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { channelText, fxText, networkName, sourceKindText, standingBadge, statusText } from "./labels.js";
+
+test("networks read as their brand names, unknown as not recorded", () => {
+  assert.equal(networkName("visa"), "Visa");
+  assert.equal(networkName("mastercard"), "Mastercard");
+  assert.equal(networkName("amex"), "American Express");
+  assert.equal(networkName(null), "Not recorded");
+});
+
+test("a card's status reads in words; active has none", () => {
+  assert.equal(statusText("active"), null);
+  assert.equal(statusText("closed-to-new"), "Closed to new applicants");
+  assert.equal(statusText("product-change-only"), "Product change only");
+  assert.equal(statusText("discontinued"), "Discontinued");
+});
+
+test("the foreign transaction fee says none, a percentage or not recorded", () => {
+  assert.equal(fxText(0), "None");
+  assert.equal(fxText(300), "3%");
+  assert.equal(fxText(270), "2.7%");
+  assert.equal(fxText(null), "Not recorded");
+});
+
+test("an earn channel says where the purchase must be made", () => {
+  assert.equal(channelText("any"), "Anywhere");
+  assert.equal(channelText("direct"), "Booked direct");
+  assert.equal(channelText("portal"), "Issuer's travel portal");
+});
+
+test("source kinds read in words", () => {
+  assert.equal(sourceKindText("official-page"), "Official page");
+  assert.equal(sourceKindText("cfpb-agreement"), "CFPB card agreement");
+  assert.equal(sourceKindText("blog"), "Blog");
+});
+
+test("the standing badge names its basis; the usual offer gets none", () => {
+  assert.deepEqual(standingBadge({ kind: "highest", count: 9, since: "2019-01-01" }), { tone: "signal", text: "Highest of 9 offers since 2019" });
+  assert.deepEqual(standingBadge({ kind: "above-usual", usual: 60000, count: 5, since: "2019-01-01" }), { tone: "signal", text: "Above the usual 60K" });
+  assert.deepEqual(standingBadge({ kind: "below-usual", usual: 60000, count: 5, since: "2019-01-01" }), { tone: "neutral", text: "Below the usual 60K" });
+  assert.equal(standingBadge({ kind: "usual", count: 5, since: "2019-01-01" }), null);
+  assert.equal(standingBadge(null), null);
+});

@@ -1,0 +1,345 @@
+---
+import Badge from "../../../components/Badge.astro";
+import Readout from "../../../components/Readout.astro";
+import Sparkline from "../../../components/Sparkline.astro";
+import Timeline from "../../../components/Timeline.astro";
+import Base from "../../../layouts/Base.astro";
+import { siteData } from "../../../lib/data";
+import { date, money, monthDay, points, pointsShort } from "../../../lib/format";
+import { channelText, fxText, standingBadge, statusText } from "../../../lib/labels";
+import { breadcrumbJsonLd, cardDescription, cardTitle, creditCardJsonLd, spendText } from "../../../lib/seo";
+import { readVerified } from "../../../lib/status";
+import { cardView, displayName, type CardOffer, type CardView } from "../../../model/card";
+import { categoryNames } from "../../../model/names";
+
+export function getStaticPaths() {
+  const { dataset, today } = siteData();
+  const verified = readVerified(process.env.OP_STATUS_DIR);
+  return [...dataset.entities.values()]
+    .filter((entity) => entity.kind === "card")
+    .map((entity) => {
+      const view = cardView(dataset, entity.id, today, verified);
+      return { params: { issuer: view.issuer, slug: view.slug }, props: { view } };
+    });
+}
+
+interface Props {
+  view: CardView;
+}
+
+const { view: v } = Astro.props;
+const { dataset, today } = siteData();
+const categories = categoryNames(dataset);
+const name = displayName(v.issuerName, v.name);
+const path = `/cards/${v.issuer}/${v.slug}/`;
+const url = new URL(path, Astro.site).href;
+const cardsUrl = new URL("/cards/", Astro.site).href;
+const status = statusText(v.status);
+const badge = standingBadge(v.standing);
+const offer = v.offer;
+const tiered = offer !== null && offer.tiers.length > 1;
+const endsSoon = offer?.ends && offer.ends >= today ? offer.ends : null;
+const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? "" : "s"}`;
+
+function offerValue(): string {
+  if (status) return "None";
+  if (!offer) return "None recorded";
+  if (offer.points === null) return offer.extras.join(" + ") || "Not recorded";
+  return `${offer.upTo || tiered ? "Up to " : ""}${points(offer.points)}`;
+}
+
+function offerSub(): string | undefined {
+  if (status) return "Not open to new applicants";
+  if (!offer) return "No public offer recorded";
+  if (offer.points === null) return undefined;
+  return ["points", ...offer.extras].join(" + ");
+}
+
+function spendValue(o: CardOffer): string {
+  if (tiered) return plural(o.tiers.length, "tier");
+  return o.spendCents === null ? "Not recorded" : money(o.spendCents);
+}
+
+const spendSub = offer && !tiered && offer.months !== null ? `in ${plural(offer.months, "month")}` : undefined;
+const feeSub = v.fee.firstYearWaived ? "Waived the first year" : undefined;
+
+const offerFirst = v.offerSeries[0];
+const offerLast = v.offerSeries.at(-1);
+const offerLabel = offerFirst && offerLast
+  ? `Welcome offer, ${date(offerFirst.date)} to ${date(offerLast.date)}: ${v.offerSeries.map((o) => pointsShort(o.points)).join(", ")} points`
+  : "";
+const feeFirst = v.feeSeries[0];
+const feeLast = v.feeSeries.at(-1);
+const feeLabel = feeFirst && feeLast
+  ? `Annual fee, ${date(feeFirst.date)} to ${date(feeLast.date)}: ${v.feeSeries.map((f) => money(f.cents)).join(", ")}`
+  : "";
+
+const rawJson = `https://github.com/momentmaker/open-points/blob/main/data/${v.id}.json`;
+const jsonLd = [
+  creditCardJsonLd(v, url),
+  breadcrumbJsonLd([
+    { name: "Cards", url: cardsUrl },
+    { name, url },
+  ]),
+];
+---
+
+<Base title={cardTitle(v)} description={cardDescription(v)} path={path} jsonLd={jsonLd}>
+  <nav class="crumbs label" aria-label="Breadcrumb">
+    <ol>
+      <li><a href="/cards/">Cards</a></li>
+      <li>{v.issuerName}</li>
+    </ol>
+  </nav>
+
+  <header class="title">
+    <h1>{name}</h1>
+    {status && <Badge tone="neutral">{status}</Badge>}
+  </header>
+
+  <p class="answer">{v.summary}</p>
+
+  <section class="readouts" aria-label="Current terms for new applicants">
+    <Readout label="Annual fee" value={money(v.fee.cents)} sub={feeSub} />
+    <Readout label="Welcome offer" value={offerValue()} sub={offerSub()}>
+      {(badge || endsSoon) && (
+        <p class="chips">
+          {badge && <Badge tone={badge.tone}>{badge.text}</Badge>}
+          {endsSoon && <Badge tone="signal">Ends <time datetime={endsSoon}>{monthDay(endsSoon)}</time></Badge>}
+        </p>
+      )}
+    </Readout>
+    {offer && (
+      <Readout label="Spend · months" value={spendValue(offer)} sub={spendSub}>
+        {tiered && (
+          <ol class="tiers">
+            {offer.tiers.map((tier) => (
+              <li>
+                <span class="num">{tier.points === null ? "Not recorded" : points(tier.points)}</span> after{" "}
+                <span class="num">{spendText(tier.spendCents, tier.months) ?? "Not recorded"}</span>
+              </li>
+            ))}
+          </ol>
+        )}
+      </Readout>
+    )}
+    <Readout label="Foreign transaction fee" value={fxText(v.fxBps)} />
+  </section>
+
+  <section aria-labelledby="offer-history">
+    <h2 id="offer-history">How has the welcome offer changed?</h2>
+    {v.offerSeries.length === 0 && <p>We haven't recorded a public welcome offer for this card.</p>}
+    {v.offerSeries.length === 1 && offerFirst && (
+      <p>We've recorded one public welcome offer: {points(offerFirst.points)} points, since {date(offerFirst.date)}.</p>
+    )}
+    {v.offerSeries.length > 1 && offerFirst && (
+      <>
+        <p>We've recorded {v.offerSeries.length} public welcome offers since {date(offerFirst.date)}.</p>
+        <div class="panel history">
+          <Sparkline values={v.offerSeries.map((o) => o.points)} width={320} height={56} label={offerLabel} />
+          <ol class="series">
+            {v.offerSeries.map((o) => (
+              <li><span class="label">Since {date(o.date)}</span> <span class="num">{points(o.points)} points</span></li>
+            ))}
+          </ol>
+        </div>
+      </>
+    )}
+  </section>
+
+  {v.feeSeries.length >= 2 && feeFirst && (
+    <section aria-labelledby="fee-history">
+      <h2 id="fee-history">How has the annual fee changed?</h2>
+      <p>We've recorded {v.feeSeries.length} annual fees for new applicants since {date(feeFirst.date)}.</p>
+      <div class="panel history">
+        <Sparkline values={v.feeSeries.map((f) => f.cents)} width={320} height={56} label={feeLabel} />
+        <ol class="series">
+          {v.feeSeries.map((f) => (
+            <li><span class="label">Since {date(f.date)}</span> <span class="num">{money(f.cents)}</span></li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  )}
+
+  <section aria-labelledby="earn">
+    <h2 id="earn">What does it earn?</h2>
+    {v.earn.length === 0 ? (
+      <p>Not recorded.</p>
+    ) : (
+      <div class="panel table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Category</th>
+              <th scope="col" class="num">Points per $1</th>
+              <th scope="col">Where</th>
+            </tr>
+          </thead>
+          <tbody>
+            {v.earn.map((rate) => (
+              <tr>
+                <td>
+                  {categories[rate.category] ?? rate.label}
+                  {categories[rate.category] && <span class="wording">{rate.label}</span>}
+                </td>
+                <td class="num">{points(rate.points)}</td>
+                <td>{channelText(rate.channel)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    )}
+  </section>
+
+  <section aria-labelledby="transfers">
+    <h2 id="transfers">Where can the points go?</h2>
+    {v.transfers.length === 0 ? (
+      <p>Its points are {v.programName}. We haven't recorded any transfer partners for this card.</p>
+    ) : (
+      <>
+        <p>Its points are {v.programName}, which transfer to {plural(v.transfers.length, "program")} from this card.</p>
+        <div class="panel table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Program</th>
+                <th scope="col" class="num">Ratio</th>
+              </tr>
+            </thead>
+            <tbody>
+              {v.transfers.map((t) => (
+                <tr>
+                  <td>{t.programName}</td>
+                  <td class="num">{t.ratio ?? "Not recorded"}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </>
+    )}
+  </section>
+
+  {v.rules.length > 0 && (
+    <section aria-labelledby="rules">
+      <h2 id="rules">Which application rules apply?</h2>
+      <ul class="rules">
+        {v.rules.map((rule) => <li>{rule.summary}</li>)}
+      </ul>
+    </section>
+  )}
+
+  <section aria-labelledby="changes">
+    <h2 id="changes">What changed, and when?</h2>
+    {v.timeline.length === 0 ? (
+      <p>We haven't recorded a change to this card since we started tracking it.</p>
+    ) : (
+      <Timeline entries={v.timeline} />
+    )}
+  </section>
+
+  <footer class="meta">
+    {v.verified && (
+      <p class="fresh"><span class="dot" aria-hidden="true"></span><span>Checked against the issuer's page on <time datetime={v.verified}>{date(v.verified)}</time></span></p>
+    )}
+    <p>Data: <a href={rawJson}>raw JSON</a></p>
+  </footer>
+</Base>
+
+<style>
+  .crumbs ol {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s2);
+    margin: 0 0 var(--s2);
+    padding: 0;
+    list-style: none;
+  }
+  .crumbs li + li::before {
+    content: "›";
+    margin-inline-end: var(--s2);
+  }
+  .title {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--s2) var(--s3);
+    margin-bottom: var(--s3);
+  }
+  .title h1 { margin: 0; }
+  .answer {
+    font-size: 1.0625rem;
+    line-height: 1.55;
+    margin-bottom: var(--s5);
+  }
+  .readouts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+    gap: var(--s3);
+    margin-bottom: var(--s6);
+  }
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s1);
+    margin: var(--s2) 0 0;
+  }
+  .tiers {
+    margin: var(--s2) 0 0;
+    padding-left: 1.25em;
+    font-size: 0.8125rem;
+    color: var(--ink-2);
+  }
+  section { margin-bottom: var(--s6); }
+  .history {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--s3) var(--s5);
+  }
+  .history :global(.sparkline) { flex: 0 1 320px; }
+  .series {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 0.875rem;
+  }
+  .series li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--s2);
+  }
+  .series .label { min-width: 8.5rem; }
+  .table-wrap { padding: 0; }
+  .wording {
+    display: block;
+    color: var(--ink-2);
+    font-size: 0.8125rem;
+  }
+  .rules {
+    max-width: var(--measure);
+    margin: 0;
+    padding-left: 1.25em;
+  }
+  .rules li + li { margin-top: var(--s2); }
+  .meta {
+    padding-top: var(--s4);
+    border-top: 1px solid var(--line);
+    color: var(--ink-2);
+    font-size: 0.875rem;
+  }
+  .fresh {
+    display: flex;
+    align-items: center;
+    gap: var(--s2);
+  }
+  .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--good);
+  }
+</style>

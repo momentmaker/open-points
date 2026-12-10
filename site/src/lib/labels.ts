@@ -1,0 +1,66 @@
+import type { Standing } from "../model/standing.js";
+import type { CardStatus } from "../model/view.js";
+import { pointsShort } from "./format.js";
+
+const NETWORKS: Record<string, string> = {
+  visa: "Visa",
+  mastercard: "Mastercard",
+  amex: "American Express",
+  discover: "Discover",
+  jcb: "JCB",
+  diners: "Diners Club",
+};
+
+const STATUSES: Record<CardStatus, string | null> = {
+  active: null,
+  "closed-to-new": "Closed to new applicants",
+  "product-change-only": "Product change only",
+  discontinued: "Discontinued",
+};
+
+const CHANNELS: Record<string, string> = {
+  any: "Anywhere",
+  direct: "Booked direct",
+  portal: "Issuer's travel portal",
+};
+
+const SOURCE_KINDS: Record<string, string> = {
+  "official-page": "Official page",
+  terms: "Terms",
+  "cfpb-agreement": "CFPB card agreement",
+  "press-release": "Press release",
+  "program-announcement": "Program announcement",
+  blog: "Blog",
+  forum: "Forum",
+};
+
+export function networkName(network: string | null): string {
+  if (network === null) return "Not recorded";
+  return NETWORKS[network] ?? network;
+}
+
+export function statusText(status: CardStatus): string | null {
+  return STATUSES[status];
+}
+
+export function fxText(bps: number | null): string {
+  if (bps === null) return "Not recorded";
+  if (bps === 0) return "None";
+  return `${bps / 100}%`;
+}
+
+export function channelText(channel: string): string {
+  return CHANNELS[channel] ?? channel;
+}
+
+export function sourceKindText(kind: string): string {
+  return SOURCE_KINDS[kind] ?? kind;
+}
+
+export function standingBadge(standing: Standing): { tone: "signal" | "neutral"; text: string } | null {
+  if (!standing) return null;
+  if (standing.kind === "highest") return { tone: "signal", text: `Highest of ${standing.count} offers since ${standing.since.slice(0, 4)}` };
+  if (standing.kind === "above-usual") return { tone: "signal", text: `Above the usual ${pointsShort(standing.usual)}` };
+  if (standing.kind === "below-usual") return { tone: "neutral", text: `Below the usual ${pointsShort(standing.usual)}` };
+  return null;
+}

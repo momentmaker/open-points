@@ -8,7 +8,7 @@ function article(phrase: string): "a" | "an" {
   return /^[aeiou]/i.test(phrase) ? "an" : "a";
 }
 
-const withArticle = (phrase: string) => `${article(phrase)} ${phrase}`;
+export const withArticle = (phrase: string) => `${article(phrase)} ${phrase}`;
 const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? "" : "s"}`;
 
 const STATUS_FIRST: Partial<Record<CardView["status"], string>> = {
