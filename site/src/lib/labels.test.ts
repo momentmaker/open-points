@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { channelText, fxText, networkName, sourceKindText, standingBadge, statusText } from "./labels.js";
+import { channelText, freshTone, fxText, networkName, offerAmount, sourceKindText, standingBadge, statusText } from "./labels.js";
 
 test("networks read as their brand names, unknown as not recorded", () => {
   assert.equal(networkName("visa"), "Visa");
@@ -41,4 +41,16 @@ test("the standing badge names its basis; the usual offer gets none", () => {
   assert.deepEqual(standingBadge({ kind: "below-usual", usual: 60000, count: 5, since: "2019-01-01" }), { tone: "neutral", text: "Below the usual 60K" });
   assert.equal(standingBadge({ kind: "usual", count: 5, since: "2019-01-01" }), null);
   assert.equal(standingBadge(null), null);
+});
+
+test("an offer amount says up to, or names its extras when it has no points", () => {
+  assert.equal(offerAmount({ points: 125000, upTo: false, extras: [] }), "125,000");
+  assert.equal(offerAmount({ points: 85000, upTo: true, extras: [] }), "Up to 85,000");
+  assert.equal(offerAmount({ points: null, upTo: false, extras: ["Free Night Reward"] }), "Free Night Reward");
+  assert.equal(offerAmount({ points: null, upTo: false, extras: [] }), "Not recorded");
+});
+
+test("a freshness mark is green within 14 days and amber after", () => {
+  assert.equal(freshTone("2026-11-25", "2026-12-09"), "good");
+  assert.equal(freshTone("2026-11-24", "2026-12-09"), "warn");
 });

@@ -24,7 +24,8 @@ function feeClause(fee: CardView["fee"]): string {
   return `${withArticle(money(fee.cents))} annual fee${waived}`;
 }
 
-function offerClause(offer: CardView["offer"], today: string): string {
+function offerClause(offer: CardView["offer"], offerEnded: string | null): string {
+  if (offerEnded) return `; its last recorded welcome offer ended ${date(offerEnded)}`;
   if (!offer) return " and no public welcome offer recorded";
   const extras = offer.extras.map(withArticle).join(" and ");
   let text: string;
@@ -34,7 +35,7 @@ function offerClause(offer: CardView["offer"], today: string): string {
   else text = ` and ${withArticle(points(offer.points))}-point welcome offer`;
   if (offer.spendCents !== null && offer.months !== null) text += ` after ${money(offer.spendCents)} in ${plural(offer.months, "month")}`;
   if (offer.points !== null && extras) text += ` plus ${extras}`;
-  if (offer.ends && offer.ends >= today) text += `, which ends ${date(offer.ends)}`;
+  if (offer.ends) text += `, which ends ${date(offer.ends)}`;
   return text;
 }
 
@@ -50,7 +51,7 @@ export function summarize(view: Omit<CardView, "summary">, today: string): strin
   const name = displayName(view.issuerName, view.name);
   const status = STATUS_FIRST[view.status];
   const first = status ? `The ${name} ${status}. ` : "";
-  const offer = status ? "" : `${offerClause(view.offer, today)}${standingClause(view.standing)}`;
+  const offer = status ? "" : `${offerClause(view.offer, view.offerEnded)}${standingClause(view.standing)}`;
   const terms = `As of ${date(today)}, the ${name} has ${feeClause(view.fee)}${offer}.`;
   const reach = view.transfers.length > 0 ? `, which transfer to ${plural(view.transfers.length, "program")}` : "";
   return `${first}${terms} Its points are ${view.programName}${reach}.`;

@@ -19,9 +19,10 @@ function feeTitle(cents: number | null): string {
   return `${money(cents)} fee`;
 }
 
-function offerTitle(v: CardView): string {
+function offerTitle(v: CardView): string | null {
   const closed = CLOSED_TITLE[v.status];
   if (closed) return closed;
+  if (v.offerEnded) return null;
   if (!v.offer) return "no public offer";
   if (v.offer.points === null) return "welcome offer";
   const upTo = v.offer.upTo || v.offer.tiers.length > 1 ? "up to " : "";
@@ -29,7 +30,7 @@ function offerTitle(v: CardView): string {
 }
 
 export function cardTitle(v: CardView): string {
-  return `${displayName(v.issuerName, v.name)}: ${feeTitle(v.fee.cents)}, ${offerTitle(v)}`;
+  return `${displayName(v.issuerName, v.name)}: ${[feeTitle(v.fee.cents), offerTitle(v)].filter(Boolean).join(", ")}`;
 }
 
 export function cardDescription(v: CardView): string {
@@ -60,19 +61,33 @@ function withoutUndefined(o: Record<string, unknown>): Record<string, unknown> {
   return Object.fromEntries(Object.entries(o).filter(([, value]) => value !== undefined));
 }
 
-export function creditCardJsonLd(v: CardView, url: string): object {
+function feeSpecification(fee: CardView["fee"]): string | undefined {
+  if (fee.cents === null) return undefined;
+  return `Annual fee ${money(fee.cents)}${fee.firstYearWaived ? ", first year waived" : ""}`;
+}
+
+export function cardJsonLd(v: CardView, url: string): object {
+  const cardId = `${url}#card`;
   const description = v.offer ? offerDescription(v.offer) : "";
-  return withoutUndefined({
-    "@context": "https://schema.org",
+  const card = withoutUndefined({
     "@type": "CreditCard",
+    "@id": cardId,
     name: displayName(v.issuerName, v.name),
     url,
     provider: { "@type": "BankOrCreditUnion", name: v.issuerName },
-    feesAndCommissionsSpecification: v.fee.cents === null ? undefined : `Annual fee ${money(v.fee.cents)}`,
+    feesAndCommissionsSpecification: feeSpecification(v.fee),
     offers: description ? { "@type": "Offer", description } : undefined,
-    dateModified: v.lastChanged,
-    isAccessibleForFree: true,
   });
+  const page = {
+    "@type": "WebPage",
+    "@id": url,
+    url,
+    name: cardTitle(v),
+    description: cardDescription(v),
+    dateModified: v.lastChanged,
+    mainEntity: { "@id": cardId },
+  };
+  return { "@context": "https://schema.org", "@graph": [page, card] };
 }
 
 export function breadcrumbJsonLd(items: { name: string; url: string }[]): object {

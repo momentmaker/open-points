@@ -11,7 +11,11 @@ export interface CardsIndexRow {
   issuerName: string;
   network: string | null;
   feeCents: number | null;
+  feeFirstYearWaived: boolean;
   offerPoints: number | null;
+  upTo: boolean;
+  extras: string[];
+  offerEnded: string | null;
   standing: Standing;
   status: CardStatus;
 }
@@ -30,7 +34,11 @@ export function cardsIndex(dataset: Dataset, today: string): CardsIndexRow[] {
       issuerName: v.issuerName,
       network: v.network,
       feeCents: v.fee.cents,
+      feeFirstYearWaived: v.fee.firstYearWaived,
       offerPoints: v.offer?.points ?? null,
+      upTo: v.offer !== null && (v.offer.upTo || v.offer.tiers.length > 1),
+      extras: v.offer?.extras ?? [],
+      offerEnded: v.offerEnded,
       standing: v.standing,
       status: v.status,
     });

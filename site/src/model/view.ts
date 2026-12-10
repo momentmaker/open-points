@@ -27,6 +27,7 @@ export interface CardView {
   fee: { cents: number | null; firstYearWaived: boolean };
   fxBps: number | null;
   offer: CardOffer | null;
+  offerEnded: string | null;
   standing: Standing;
   offerSeries: { date: string; points: number }[];
   feeSeries: { date: string; cents: number }[];

@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { cardView } from "../model/card.js";
 import { baseEntities, card, cardState, dataset, fixtureDataset, offer, pointsReward, PREMIER } from "../model/fixtures.js";
-import { breadcrumbJsonLd, cardDescription, cardTitle, creditCardJsonLd } from "./seo.js";
+import { breadcrumbJsonLd, cardDescription, cardJsonLd, cardTitle } from "./seo.js";
 
 const URL = "https://op.iexj.com/cards/test-bank/premier/";
 
@@ -51,33 +51,56 @@ test("a short summary is the description as is", () => {
   assert.equal(cardDescription(v), "Short.");
 });
 
-test("CreditCard JSON-LD names the issuer, fee and offer", () => {
+function graph(ld: object): { page: Record<string, any>; card: Record<string, any> } {
+  const nodes = (ld as { "@graph": Record<string, any>[] })["@graph"];
+  return { page: nodes.find((n) => n["@type"] === "WebPage") as Record<string, any>, card: nodes.find((n) => n["@type"] === "CreditCard") as Record<string, any> };
+}
+
+test("card JSON-LD is a WebPage about a CreditCard naming the issuer, fee and offer", () => {
   const v = cardView(fixtureDataset(), PREMIER, "2026-12-09", null);
-  const ld = creditCardJsonLd(v, URL) as Record<string, any>;
-  assert.equal(ld["@type"], "CreditCard");
-  assert.equal(ld.name, "Test Bank Premier");
-  assert.equal(ld.url, URL);
-  assert.equal(ld.provider.name, "Test Bank");
-  assert.equal(ld.annualPercentageRate, undefined, "we don't record APRs, so we don't claim one");
-  assert.deepEqual(ld.feesAndCommissionsSpecification, "Annual fee $795");
-  assert.equal(ld.offers.description, "125,000 points after $6,000 in 3 months");
-  assert.equal(ld.dateModified, v.lastChanged);
+  const ld = cardJsonLd(v, URL) as Record<string, any>;
+  assert.equal(ld["@context"], "https://schema.org");
+  const { page, card } = graph(ld);
+  assert.deepEqual(
+    [page.url, page.name, page.description, page.dateModified, page.mainEntity],
+    [URL, cardTitle(v), cardDescription(v), v.lastChanged, { "@id": card["@id"] }],
+  );
+  assert.equal(card.name, "Test Bank Premier");
+  assert.equal(card.url, URL);
+  assert.equal(card.provider.name, "Test Bank");
+  assert.equal(card.annualPercentageRate, undefined, "we don't record APRs, so we don't claim one");
+  assert.equal(card.feesAndCommissionsSpecification, "Annual fee $795");
+  assert.equal(card.offers.description, "125,000 points after $6,000 in 3 months");
+  assert.ok(!("dateModified" in card));
+  assert.ok(!("isAccessibleForFree" in card));
 });
 
-test("CreditCard JSON-LD leaves out what isn't known", () => {
+test("card JSON-LD leaves out what isn't known", () => {
   const ds = dataset([...baseEntities(), card(PREMIER, cardState({ annual_fee: null, offers: null }))]);
-  const ld = creditCardJsonLd(cardView(ds, PREMIER, "2026-12-09", null), URL) as Record<string, any>;
-  assert.ok(!("feesAndCommissionsSpecification" in ld));
-  assert.ok(!("offers" in ld));
-  assert.ok(!JSON.stringify(ld).includes("Not recorded"));
+  const { card: node } = graph(cardJsonLd(cardView(ds, PREMIER, "2026-12-09", null), URL));
+  assert.ok(!("feesAndCommissionsSpecification" in node));
+  assert.ok(!("offers" in node));
+  assert.ok(!JSON.stringify(node).includes("Not recorded"));
+});
+
+test("a first-year waiver is part of the fee", () => {
+  const waived = { amount: 9500, currency: "USD", first_year_waived: true, tax_included: null, waiver_condition: null };
+  const ds = dataset([...baseEntities(), card(PREMIER, cardState({ annual_fee: waived }))]);
+  assert.equal(graph(cardJsonLd(cardView(ds, PREMIER, "2026-12-09", null), URL)).card.feesAndCommissionsSpecification, "Annual fee $95, first year waived");
+});
+
+test("an ended offer is left out of the title and JSON-LD", () => {
+  const v = cardView(fixtureDataset({ ends: "2026-12-01" }), PREMIER, "2026-12-09", null);
+  assert.equal(cardTitle(v), "Test Bank Premier: $795 fee");
+  assert.ok(!("offers" in graph(cardJsonLd(v, URL)).card));
 });
 
 test("CreditCard JSON-LD describes a tiered offer and its extras without inventing a spend", () => {
   const tiered = offer([pointsReward(60000), { type: "certificate", label: "Free Night Reward" }], 300000, 3);
   (tiered.tiers as object[]).push({ months: 12, rewards: [pointsReward(40000)], spend: { amount: 1000000, currency: "USD" } });
   const ds = dataset([...baseEntities(), card(PREMIER, cardState({ offers: { public: tiered } }))]);
-  const ld = creditCardJsonLd(cardView(ds, PREMIER, "2026-12-09", null), URL) as Record<string, any>;
-  assert.equal(ld.offers.description, "Up to 100,000 points plus a Free Night Reward: 60,000 after $3,000 in 3 months; 40,000 after $10,000 in 12 months");
+  const { card: node } = graph(cardJsonLd(cardView(ds, PREMIER, "2026-12-09", null), URL));
+  assert.equal(node.offers.description, "Up to 100,000 points plus a Free Night Reward: 60,000 after $3,000 in 3 months; 40,000 after $10,000 in 12 months");
 });
 
 test("breadcrumbs are numbered from 1", () => {

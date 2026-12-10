@@ -1,6 +1,8 @@
 import type { Standing } from "../model/standing.js";
 import type { CardStatus } from "../model/view.js";
-import { pointsShort } from "./format.js";
+import { daysUntil, points, pointsShort } from "./format.js";
+
+const FRESH_DAYS = 14;
 
 const NETWORKS: Record<string, string> = {
   visa: "Visa",
@@ -63,4 +65,13 @@ export function standingBadge(standing: Standing): { tone: "signal" | "neutral";
   if (standing.kind === "above-usual") return { tone: "signal", text: `Above the usual ${pointsShort(standing.usual)}` };
   if (standing.kind === "below-usual") return { tone: "neutral", text: `Below the usual ${pointsShort(standing.usual)}` };
   return null;
+}
+
+export function offerAmount(offer: { points: number | null; upTo: boolean; extras: string[] }): string {
+  if (offer.points === null) return offer.extras.join(" + ") || "Not recorded";
+  return `${offer.upTo ? "Up to " : ""}${points(offer.points)}`;
+}
+
+export function freshTone(verified: string, today: string): "good" | "warn" {
+  return daysUntil(verified, today) <= FRESH_DAYS ? "good" : "warn";
 }

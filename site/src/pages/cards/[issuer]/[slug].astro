@@ -5,9 +5,9 @@ import Sparkline from "../../../components/Sparkline.astro";
 import Timeline from "../../../components/Timeline.astro";
 import Base from "../../../layouts/Base.astro";
 import { siteData } from "../../../lib/data";
-import { date, money, monthDay, points, pointsShort } from "../../../lib/format";
-import { channelText, fxText, standingBadge, statusText } from "../../../lib/labels";
-import { breadcrumbJsonLd, cardDescription, cardTitle, creditCardJsonLd, spendText } from "../../../lib/seo";
+import { date, money, points, pointsShort } from "../../../lib/format";
+import { channelText, freshTone, fxText, offerAmount, standingBadge, statusText } from "../../../lib/labels";
+import { breadcrumbJsonLd, cardDescription, cardJsonLd, cardTitle, spendText } from "../../../lib/seo";
 import { readVerified } from "../../../lib/status";
 import { cardView, displayName, type CardOffer, type CardView } from "../../../model/card";
 import { categoryNames } from "../../../model/names";
@@ -38,18 +38,20 @@ const status = statusText(v.status);
 const badge = standingBadge(v.standing);
 const offer = v.offer;
 const tiered = offer !== null && offer.tiers.length > 1;
-const endsSoon = offer?.ends && offer.ends >= today ? offer.ends : null;
+const ends = offer?.ends ?? null;
+const historical = offer === null || offer.points === null;
 const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? "" : "s"}`;
 
 function offerValue(): string {
   if (status) return "None";
+  if (v.offerEnded) return `Ended ${date(v.offerEnded)}`;
   if (!offer) return "None recorded";
-  if (offer.points === null) return offer.extras.join(" + ") || "Not recorded";
-  return `${offer.upTo || tiered ? "Up to " : ""}${points(offer.points)}`;
+  return offerAmount({ points: offer.points, upTo: offer.upTo || tiered, extras: offer.extras });
 }
 
 function offerSub(): string | undefined {
   if (status) return "Not open to new applicants";
+  if (v.offerEnded) return "Not rechecked since";
   if (!offer) return "No public offer recorded";
   if (offer.points === null) return undefined;
   return ["points", ...offer.extras].join(" + ");
@@ -74,9 +76,12 @@ const feeLabel = feeFirst && feeLast
   ? `Annual fee, ${date(feeFirst.date)} to ${date(feeLast.date)}: ${v.feeSeries.map((f) => money(f.cents)).join(", ")}`
   : "";
 
+const offerRowLabel = (i: number) => (historical || i < v.offerSeries.length - 1 ? "From" : "Since");
+const feeRowLabel = (i: number) => (i < v.feeSeries.length - 1 ? "From" : "Since");
+
 const rawJson = `https://github.com/momentmaker/open-points/blob/main/data/${v.id}.json`;
 const jsonLd = [
-  creditCardJsonLd(v, url),
+  cardJsonLd(v, url),
   breadcrumbJsonLd([
     { name: "Cards", url: cardsUrl },
     { name, url },
@@ -88,10 +93,11 @@ const jsonLd = [
   <nav class="crumbs label" aria-label="Breadcrumb">
     <ol>
       <li><a href="/cards/">Cards</a></li>
-      <li>{v.issuerName}</li>
+      <li aria-current="page">{name}</li>
     </ol>
   </nav>
 
+  <p class="issuer label">{v.issuerName}</p>
   <header class="title">
     <h1>{name}</h1>
     {status && <Badge tone="neutral">{status}</Badge>}
@@ -102,10 +108,10 @@ const jsonLd = [
   <section class="readouts" aria-label="Current terms for new applicants">
     <Readout label="Annual fee" value={money(v.fee.cents)} sub={feeSub} />
     <Readout label="Welcome offer" value={offerValue()} sub={offerSub()}>
-      {(badge || endsSoon) && (
+      {(badge || ends) && (
         <p class="chips">
           {badge && <Badge tone={badge.tone}>{badge.text}</Badge>}
-          {endsSoon && <Badge tone="signal">Ends <time datetime={endsSoon}>{monthDay(endsSoon)}</time></Badge>}
+          {ends && <Badge tone="signal">Ends <time datetime={ends}>{date(ends)}</time></Badge>}
         </p>
       )}
     </Readout>
@@ -129,17 +135,23 @@ const jsonLd = [
   <section aria-labelledby="offer-history">
     <h2 id="offer-history">How has the welcome offer changed?</h2>
     {v.offerSeries.length === 0 && <p>We haven't recorded a public welcome offer for this card.</p>}
-    {v.offerSeries.length === 1 && offerFirst && (
+    {v.offerSeries.length === 1 && offerFirst && (historical ? (
+      <p>We recorded one public welcome offer for this card: {points(offerFirst.points)} points, from {date(offerFirst.date)}. It isn't current.</p>
+    ) : (
       <p>We've recorded one public welcome offer: {points(offerFirst.points)} points, since {date(offerFirst.date)}.</p>
-    )}
+    ))}
     {v.offerSeries.length > 1 && offerFirst && (
       <>
-        <p>We've recorded {v.offerSeries.length} public welcome offers since {date(offerFirst.date)}.</p>
+        {historical ? (
+          <p>We recorded {v.offerSeries.length} public welcome offers for this card, the first from {date(offerFirst.date)}. None of them is current.</p>
+        ) : (
+          <p>We've recorded {v.offerSeries.length} public welcome offers since {date(offerFirst.date)}; the last is today's.</p>
+        )}
         <div class="panel history">
           <Sparkline values={v.offerSeries.map((o) => o.points)} width={320} height={56} label={offerLabel} />
           <ol class="series">
-            {v.offerSeries.map((o) => (
-              <li><span class="label">Since {date(o.date)}</span> <span class="num">{points(o.points)} points</span></li>
+            {v.offerSeries.map((o, i) => (
+              <li><span class="label">{offerRowLabel(i)} {date(o.date)}</span> <span class="num">{points(o.points)} points</span></li>
             ))}
           </ol>
         </div>
@@ -154,8 +166,8 @@ const jsonLd = [
       <div class="panel history">
         <Sparkline values={v.feeSeries.map((f) => f.cents)} width={320} height={56} label={feeLabel} />
         <ol class="series">
-          {v.feeSeries.map((f) => (
-            <li><span class="label">Since {date(f.date)}</span> <span class="num">{money(f.cents)}</span></li>
+          {v.feeSeries.map((f, i) => (
+            <li><span class="label">{feeRowLabel(i)} {date(f.date)}</span> <span class="num">{money(f.cents)}</span></li>
           ))}
         </ol>
       </div>
@@ -242,7 +254,7 @@ const jsonLd = [
 
   <footer class="meta">
     {v.verified && (
-      <p class="fresh"><span class="dot" aria-hidden="true"></span><span>Checked against the issuer's page on <time datetime={v.verified}>{date(v.verified)}</time></span></p>
+      <p class="fresh"><span class:list={["dot", `dot--${freshTone(v.verified, today)}`]} aria-hidden="true"></span><span>Checked against the issuer's page on <time datetime={v.verified}>{date(v.verified)}</time></span></p>
     )}
     <p>Data: <a href={rawJson}>raw JSON</a></p>
   </footer>
@@ -340,6 +352,8 @@ const jsonLd = [
     width: 8px;
     height: 8px;
     border-radius: 50%;
-    background: var(--good);
   }
+  .dot--good { background: var(--good); }
+  .dot--warn { background: var(--warn); }
+  .issuer { margin-bottom: var(--s1); }
 </style>

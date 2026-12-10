@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { cardsIndex } from "./cards-index.js";
-import { baseEntities, card, cardState, dataset, entity, fixtureDataset, premierCard } from "./fixtures.js";
+import { baseEntities, card, cardState, dataset, entity, fixtureDataset, offer, pointsReward, PREMIER, premierCard } from "./fixtures.js";
 
 test("the cards index lists every card with its path and terms", () => {
   const rows = cardsIndex(fixtureDataset(), "2026-12-09");
@@ -35,4 +35,29 @@ test("issuers sort as people read them, not by character code", () => {
 test("a closed card is listed with its status and no offer", () => {
   const [row] = cardsIndex(fixtureDataset({ status: "closed-to-new" }), "2026-12-09");
   assert.deepEqual([row.status, row.offerPoints, row.standing], ["closed-to-new", null, null]);
+});
+
+test("an up-to or tiered offer is marked up to", () => {
+  const tiered = offer([pointsReward(60000)], 300000, 3);
+  (tiered.tiers as object[]).push({ months: 12, rewards: [pointsReward(40000)], spend: { amount: 1000000, currency: "USD" } });
+  const [tieredRow] = cardsIndex(dataset([...baseEntities(), card(PREMIER, cardState({ offers: { public: tiered } }))]), "2026-12-09");
+  assert.deepEqual([tieredRow.offerPoints, tieredRow.upTo], [100000, true]);
+  const upTo = offer([pointsReward(85000)], 300000, 3);
+  (upTo.tiers as Record<string, unknown>[])[0].up_to = true;
+  const [upToRow] = cardsIndex(dataset([...baseEntities(), card(PREMIER, cardState({ offers: { public: upTo } }))]), "2026-12-09");
+  assert.deepEqual([upToRow.offerPoints, upToRow.upTo], [85000, true]);
+  assert.equal(cardsIndex(fixtureDataset(), "2026-12-09")[0].upTo, false);
+});
+
+test("an offer of only an extra reward lists the extra", () => {
+  const extrasOnly = offer([{ type: "certificate", label: "Free Night Reward" }], 300000, 3);
+  const [row] = cardsIndex(dataset([...baseEntities(), card(PREMIER, cardState({ offers: { public: extrasOnly } }))]), "2026-12-09");
+  assert.deepEqual([row.offerPoints, row.extras], [null, ["Free Night Reward"]]);
+});
+
+test("an index row carries the first-year waiver and an ended offer's date", () => {
+  const waived = { amount: 9500, currency: "USD", first_year_waived: true, tax_included: null, waiver_condition: null };
+  assert.equal(cardsIndex(dataset([...baseEntities(), card(PREMIER, cardState({ annual_fee: waived }))]), "2026-12-09")[0].feeFirstYearWaived, true);
+  const [ended] = cardsIndex(fixtureDataset({ ends: "2026-12-01" }), "2026-12-09");
+  assert.deepEqual([ended.offerPoints, ended.offerEnded], [null, "2026-12-01"]);
 });

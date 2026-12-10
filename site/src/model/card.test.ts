@@ -30,10 +30,19 @@ test("extra rewards and an end date appear on the offer", () => {
   assert.match(view.summary, /ends Jan 13, 2027/);
 });
 
-test("an end date that has passed isn't in the summary", () => {
-  const view = cardView(fixtureDataset({ ends: "2026-12-01" }), "us/cards/test-bank/premier", "2026-12-09", null);
-  assert.doesNotMatch(view.summary, /ends/);
-  assert.match(cardView(fixtureDataset({ ends: "2026-12-09" }), "us/cards/test-bank/premier", "2026-12-09", null).summary, /which ends Dec 9, 2026/);
+test("an offer whose end date has passed is treated as ended, not current", () => {
+  const view = cardView(fixtureDataset({ ends: "2026-12-01" }), PREMIER, "2026-12-09", null);
+  assert.equal(view.offer, null);
+  assert.equal(view.standing, null);
+  assert.equal(view.offerEnded, "2026-12-01");
+  assert.equal(view.summary, "As of Dec 9, 2026, the Test Bank Premier has a $795 annual fee; its last recorded welcome offer ended Dec 1, 2026. Its points are Test Points, which transfer to 1 program.");
+});
+
+test("an offer that ends today is still current", () => {
+  const view = cardView(fixtureDataset({ ends: "2026-12-09" }), PREMIER, "2026-12-09", null);
+  assert.equal(view.offer?.ends, "2026-12-09");
+  assert.equal(view.offerEnded, null);
+  assert.match(view.summary, /which ends Dec 9, 2026/);
 });
 
 test("an offer with several spend tiers totals its points and lists the tiers", () => {

@@ -2,9 +2,8 @@
 import Badge from "../../components/Badge.astro";
 import Base from "../../layouts/Base.astro";
 import { siteData } from "../../lib/data";
-import { date, money, points } from "../../lib/format";
-import { networkName, standingBadge, statusText } from "../../lib/labels";
-import { breadcrumbJsonLd } from "../../lib/seo";
+import { date, money } from "../../lib/format";
+import { networkName, offerAmount, standingBadge, statusText } from "../../lib/labels";
 import { cardsIndex, type CardsIndexRow } from "../../model/cards-index";
 
 const { dataset, today } = siteData();
@@ -12,13 +11,19 @@ const rows = cardsIndex(dataset, today);
 const open = rows.filter((r) => r.status === "active");
 const closed = rows.filter((r) => r.status !== "active");
 const description = `${open.length} travel credit cards open to new applicants, with each one's annual fee, welcome offer and how that offer compares with its history.${closed.length > 0 ? ` Plus ${closed.length} no longer open.` : ""}`;
-const jsonLd = [breadcrumbJsonLd([{ name: "Cards", url: new URL("/cards/", Astro.site).href }])];
 
 const sortKey = (n: number | null) => (n === null ? "" : String(n));
-const offerText = (r: CardsIndexRow) => (r.offerPoints === null ? "None recorded" : points(r.offerPoints));
+
+function offerText(r: CardsIndexRow): string {
+  if (r.offerEnded) return `Ended ${date(r.offerEnded)}`;
+  if (r.offerPoints === null && r.extras.length === 0) return "None recorded";
+  return offerAmount({ points: r.offerPoints, upTo: r.upTo, extras: r.extras });
+}
+
+const offerExtras = (r: CardsIndexRow) => (r.offerPoints !== null && r.extras.length > 0 ? `+ ${r.extras.join(" + ")}` : null);
 ---
 
-<Base title="Travel credit cards" description={description} path="/cards/" jsonLd={jsonLd}>
+<Base title="Travel credit cards" description={description} path="/cards/">
   <h1>Cards</h1>
   <p class="lede">
     As of {date(today)}, we track {open.length} travel credit cards open to new applicants. Fees and offers are for new applicants;
@@ -30,7 +35,7 @@ const offerText = (r: CardsIndexRow) => (r.offerPoints === null ? "None recorded
       <caption class="visually-hidden">Cards open to new applicants</caption>
       <thead>
         <tr>
-          <th scope="col" data-sort-type="text">Issuer</th>
+          <th scope="col" data-sort-type="text" aria-sort="ascending">Issuer</th>
           <th scope="col" data-sort-type="text">Card</th>
           <th scope="col" class="num" data-sort-type="number">Annual fee</th>
           <th scope="col" class="num" data-sort-type="number">Welcome offer</th>
@@ -42,14 +47,18 @@ const offerText = (r: CardsIndexRow) => (r.offerPoints === null ? "None recorded
           const badge = standingBadge(r.standing);
           return (
             <tr>
-              <td data-sort={r.issuerName}>{r.issuerName}</td>
+              <td class="nowrap" data-sort={r.issuerName}>{r.issuerName}</td>
               <td class="card" data-sort={r.name}><a href={r.path}>{r.name}</a></td>
-              <td class="num" data-sort={sortKey(r.feeCents)}>{money(r.feeCents)}</td>
+              <td class="num" data-sort={sortKey(r.feeCents)}>
+                {money(r.feeCents)}
+                {r.feeFirstYearWaived && <span class="note">first year waived</span>}
+              </td>
               <td class="num offer" data-sort={sortKey(r.offerPoints)}>
                 {badge && <Badge tone={badge.tone}>{badge.text}</Badge>}
-                <span>{offerText(r)}</span>
+                <span class:list={{ muted: r.offerEnded !== null }}>{offerText(r)}</span>
+                {offerExtras(r) && <span class="note">{offerExtras(r)}</span>}
               </td>
-              <td class="nowrap" data-sort={networkName(r.network)}>{networkName(r.network)}</td>
+              <td class="nowrap" data-sort={r.network === null ? "" : networkName(r.network)}>{networkName(r.network)}</td>
             </tr>
           );
         })}
@@ -74,10 +83,13 @@ const offerText = (r: CardsIndexRow) => (r.offerPoints === null ? "None recorded
           <tbody>
             {closed.map((r) => (
               <tr>
-                <td>{r.issuerName}</td>
+                <td class="nowrap">{r.issuerName}</td>
                 <td class="card"><a href={r.path}>{r.name}</a></td>
                 <td>{statusText(r.status)}</td>
-                <td class="num">{money(r.feeCents)}</td>
+                <td class="num">
+                  {money(r.feeCents)}
+                  {r.feeFirstYearWaived && <span class="note">first year waived</span>}
+                </td>
                 <td class="nowrap">{networkName(r.network)}</td>
               </tr>
             ))}
@@ -139,10 +151,16 @@ const offerText = (r: CardsIndexRow) => (r.offerPoints === null ? "None recorded
   }
   :global(button.sort:focus-visible) { outline: 2px solid var(--focus); outline-offset: 2px; }
   :global(button.sort::after) {
-    content: "↕";
+    content: "↕" / "";
     margin-inline-start: 4px;
     opacity: 0.5;
   }
-  :global(th[aria-sort="ascending"] button.sort::after) { content: "↑"; opacity: 1; }
-  :global(th[aria-sort="descending"] button.sort::after) { content: "↓"; opacity: 1; }
+  :global(th[aria-sort="ascending"] button.sort::after) { content: "↑" / ""; opacity: 1; }
+  :global(th[aria-sort="descending"] button.sort::after) { content: "↓" / ""; opacity: 1; }
+  .note {
+    display: block;
+    color: var(--ink-2);
+    font-family: var(--f-text);
+    font-size: 0.75rem;
+  }
 </style>

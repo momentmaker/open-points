@@ -30,13 +30,13 @@ function host(url: string): string {
       <div class="when">
         {entry.exact
           ? <time class="num" datetime={entry.end}>{date(entry.end)}</time>
-          : <span class="num">{dateWindow(entry.start, entry.end)}</span>}
+          : <span class="num">{dateWindow(entry.start, entry.end)} <span class="uncertain">(date uncertain)</span></span>}
         <span class="label">{KIND_LABELS[entry.kind]}</span>
       </div>
       <div class="what">
         <p class="text">
           {entry.text}
-          {entry.pending && <Badge tone="signal">Date uncertain</Badge>}
+          {entry.pending && <Badge tone="signal">Not yet confirmed · by {date(entry.end)}</Badge>}
           {entry.audience === "existing" && <Badge tone="neutral">Existing cardholders</Badge>}
         </p>
         <ul class="sources">
@@ -80,6 +80,10 @@ function host(url: string): string {
     border-radius: 50%;
     background: var(--ink-2);
   }
+  .entry.pending {
+    background: var(--panel);
+    box-shadow: inset 2px 0 0 var(--signal);
+  }
   .entry.pending::before {
     background: var(--panel);
     box-shadow: inset 0 0 0 1.5px var(--signal);
@@ -90,6 +94,7 @@ function host(url: string): string {
     gap: 2px;
   }
   .when .num { font-size: 0.8125rem; }
+  .uncertain { color: var(--ink-2); white-space: nowrap; }
   .text {
     display: flex;
     flex-wrap: wrap;
