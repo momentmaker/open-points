@@ -1,23 +1,13 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join, sep } from "node:path";
-import { KIND_BY_FOLDER, kindOfId, TIMELINE_KINDS, type Kind } from "./kinds.js";
-import { asOf, replay, type Audience, type Timeline } from "./replay.js";
+import { KIND_BY_FOLDER, kindOfId } from "./kinds.js";
+import type { Dataset, Entity } from "./state.js";
+
+export { stateOf, type Dataset, type Entity } from "./state.js";
 
 export interface Issue {
   file: string;
   message: string;
-}
-
-export interface Entity {
-  id: string;
-  kind: Kind;
-  file: string;
-  text: string;
-  json: unknown;
-}
-
-export interface Dataset {
-  entities: Map<string, Entity>;
 }
 
 export function loadDataset(dataDir: string): { dataset: Dataset; issues: Issue[] } {
@@ -47,14 +37,4 @@ export function loadDataset(dataDir: string): { dataset: Dataset; issues: Issue[
     }
   }
   return { dataset: { entities }, issues };
-}
-
-export function stateOf(
-  entity: Entity,
-  opts: { asOf?: string; audience?: Audience } = {},
-): Record<string, unknown> | null {
-  if (!TIMELINE_KINDS.has(entity.kind)) return entity.json as Record<string, unknown>;
-  const timeline = entity.json as Timeline;
-  const audience = opts.audience ?? "new";
-  return opts.asOf ? asOf(timeline, opts.asOf, audience).state : replay(timeline, audience).state;
 }

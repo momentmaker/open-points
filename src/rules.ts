@@ -1,5 +1,5 @@
 import { isValidFullDate } from "./dates.js";
-import { stateOf, type Dataset, type Entity } from "./dataset.js";
+import { stateOf, type Dataset, type Entity } from "./state.js";
 import { asOf as replayAsOf, isVerifiedAsOf, type Timeline } from "./replay.js";
 
 export interface HistoryEntry {
