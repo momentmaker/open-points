@@ -103,6 +103,14 @@
     "okStreak": 3,
     "saved": null
   },
+  "https://creditcards.chase.com/travel-credit-cards/aircanada/aeroplan": {
+    "changed": "2026-12-10",
+    "checked": "2026-12-10",
+    "failing": false,
+    "hash": "48a29b1f60c2f2ca0a84bdec9cef83d505bd477673e339c1ed93d25f46c12b3d",
+    "okStreak": 1,
+    "saved": null
+  },
   "https://creditcards.chase.com/travel-credit-cards/avios/aer-lingus": {
     "changed": "2026-12-07",
     "checked": "2026-12-07",
@@ -381,14 +389,6 @@
     "okStreak": 2,
     "saved": null
   },
-  "https://www.americanexpress.com/us/credit-cards/card/green/": {
-    "changed": null,
-    "checked": null,
-    "failing": true,
-    "hash": null,
-    "okStreak": 0,
-    "saved": null
-  },
   "https://www.americanexpress.com/us/credit-cards/card/hilton-honors-aspire/": {
     "changed": "2026-12-07",
     "checked": "2026-12-07",
@@ -501,22 +501,6 @@
     "okStreak": 2,
     "saved": null
   },
-  "https://www.capitalone.com/small-business/credit-cards/spark-miles-select/": {
-    "changed": null,
-    "checked": null,
-    "failing": true,
-    "hash": null,
-    "okStreak": 0,
-    "saved": "2026-12-02"
-  },
-  "https://www.capitalone.com/small-business/credit-cards/spark-miles/": {
-    "changed": null,
-    "checked": null,
-    "failing": true,
-    "hash": null,
-    "okStreak": 0,
-    "saved": "2026-12-02"
-  },
   "https://www.capitalone.com/small-business/credit-cards/venture-business/": {
     "changed": "2026-12-07",
     "checked": "2026-12-07",
@@ -588,22 +572,6 @@
     "hash": "d2d3ff4831615efa5faa5d61ce5d2293407c4f0b916eedad2a15eb5a9e7a72be",
     "okStreak": 1,
     "saved": "2026-12-07"
-  },
-  "https://www.thankyou.com/": {
-    "changed": null,
-    "checked": null,
-    "failing": true,
-    "hash": null,
-    "okStreak": 0,
-    "saved": null
-  },
-  "https://www.united.com/en/us/fly/mileageplus.html": {
-    "changed": null,
-    "checked": null,
-    "failing": true,
-    "hash": null,
-    "okStreak": 0,
-    "saved": null
   },
   "https://www.wellsfargo.com/rewards/": {
     "changed": "2026-12-07",
