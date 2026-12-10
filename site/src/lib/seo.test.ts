@@ -3,7 +3,9 @@ import assert from "node:assert/strict";
 import { baseEntities, card, cardState, dataset, fixtureDataset, knownCardView, offer, pointsReward, PREMIER, upTo } from "../model/fixtures.js";
 import { entityBasics } from "../model/entity.js";
 import { ALLIANCE, boardDataset } from "../model/fixtures.js";
-import { breadcrumbJsonLd, cardDescription, cardJsonLd, cardTitle, datasetJsonLd, entityDescription, entityTitle, webPageJsonLd } from "./seo.js";
+import { programView } from "../model/program.js";
+import { AIR, BANK, HOTEL_PROGRAM, programDataset } from "../model/program-fixtures.js";
+import { breadcrumbJsonLd, cardDescription, cardJsonLd, cardTitle, datasetJsonLd, entityDescription, entityTitle, programJsonLd, programTitle, webPageJsonLd } from "./seo.js";
 
 const URL = "https://op.iexj.com/cards/test-bank/premier/";
 const cardView = knownCardView;
@@ -188,4 +190,33 @@ test("a WebPage JSON-LD with a main entity is a graph pointing at it", () => {
     { "@type": "WebPage", "@id": URL, url: URL, name: "Test Air", description: "About Test Air.", dateModified: "2026-12-01", mainEntity: { "@id": `${URL}#airline` } },
     airline,
   ]);
+});
+
+function knownProgram(id: string) {
+  const v = programView(programDataset(), id, "2026-12-09");
+  if (!v) throw new Error(`${id} has no view`);
+  return v;
+}
+
+test("a program's title states its kind and its transfers", () => {
+  assert.equal(programTitle(knownProgram(BANK)), "Test Points: bank program, transfers to 3 programs, earned by 2 cards");
+  assert.equal(programTitle(knownProgram(AIR)), "Test Air: Test Airways A, Test Alliance, points from 2 programs");
+  assert.equal(programTitle(knownProgram(HOTEL_PROGRAM)), "Test Hotel: hotel program, points from 1 program, transfers to 1 program");
+});
+
+test("an airline program's JSON-LD is a ProgramMembership hosted by its airline, inside a WebPage", () => {
+  const url = "https://op.iexj.com/programs/test-air/";
+  const v = knownProgram(AIR);
+  assert.deepEqual(programJsonLd(v, url), {
+    "@context": "https://schema.org",
+    "@graph": [
+      { "@type": "WebPage", "@id": url, url, name: programTitle(v), description: v.summary, dateModified: v.basics.lastChanged, mainEntity: { "@id": `${url}#program` } },
+      { "@type": "ProgramMembership", "@id": `${url}#program`, programName: "Test Air", url, hostingOrganization: { "@type": "Airline", name: "Test Airways A" } },
+    ],
+  });
+});
+
+test("a program without an operator has no hosting organization rather than a guessed one", () => {
+  const graph = (programJsonLd(knownProgram(BANK), "https://op.iexj.com/programs/test-points/") as { "@graph": object[] })["@graph"];
+  assert.equal("hostingOrganization" in graph[1], false);
 });

@@ -196,7 +196,7 @@ test("transfers use the card's own ratio and leave out partners that need anothe
   });
   const program = (slug: string, name: string) => entity(`global/programs/${slug}`, { name: { en: name } });
   const ds = dataset([
-    ...baseEntities(), premierCard(),
+    ...baseEntities(), premierCard(), card("us/cards/test-bank/other", cardState({ name: { en: "Other" }, family: "other" })),
     program("test-hotel", "Test Hotel"), program("test-gated", "Test Gated"), program("test-open-to-us", "Test Open To Us"),
     transfer("test-hotel", { ratio_by_card: { [PREMIER]: { from: 4, to: 3 }, "us/cards/test-bank/other": { from: 1, to: 1 } } }),
     transfer("test-gated", { requires_any_card: ["us/cards/test-bank/other"] }),

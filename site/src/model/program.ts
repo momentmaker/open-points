@@ -1,0 +1,230 @@
+import { stateOf, type Dataset, type Entity } from "../../../src/dataset.js";
+import { toWindow } from "../../../src/dates.js";
+import { asOf, type Timeline } from "../../../src/replay.js";
+import { canBook } from "../../../src/routes.js";
+import { entityBasics, entityOf, named, type EntityBasics, type Named } from "./entity.js";
+import { entityPath } from "./paths.js";
+import { sharedGate, transferLines, type TransferLine } from "./transfers.js";
+
+export type { Named } from "./entity.js";
+export type { TransferLine } from "./transfers.js";
+
+export type ProgramType = "bank" | "airline" | "hotel" | "retail";
+export type Pricing = "chart" | "dynamic" | "unknown";
+
+export type Window = { start: string; end: string };
+
+export interface Bookable {
+  alliance: Named | null;
+  allianceAirlines: Named[];
+  partners: (Named & { note: string | null; ends: Window | null })[] | null;
+  excluded: Named[];
+}
+
+export interface ProgramView {
+  id: string;
+  slug: string;
+  name: string;
+  type: ProgramType;
+  pooling: string | null;
+  operator: Named | null;
+  alliance: Named | null;
+  earnedBy: Named[];
+  transfersOut: TransferLine[];
+  transfersIn: TransferLine[];
+  ended: TransferLine[];
+  bookable: Bookable | null;
+  chart: { id: string; path: string; pricing: Pricing; dynamicCarriers: Named[] } | null;
+  summary: string;
+  basics: EntityBasics;
+}
+
+type Partners = Record<string, { note: string | null }> | null;
+type ProgramState = {
+  type: ProgramType;
+  operator: string;
+  pooling: string | null;
+  bookable: "none" | { default: "alliance" | "none"; include: Partners; exclude: Partners };
+};
+
+const carrierId = (slug: string) => `global/carriers/${slug}`;
+const slugOf = (id: string) => id.slice(id.lastIndexOf("/") + 1);
+const byName = (a: { id: string; name: string }, b: { id: string; name: string }) => a.name.localeCompare(b.name, "en-US") || a.id.localeCompare(b.id);
+const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? "" : "s"}`;
+
+function statesOf(dataset: Dataset, kind: string, today: string): [string, Record<string, any>][] {
+  return [...dataset.entities.values()]
+    .filter((e) => e.kind === kind)
+    .map((e) => [e.id, stateOf(e, { asOf: today }) as Record<string, any> | null] as const)
+    .filter((pair): pair is [string, Record<string, any>] => pair[1] !== null);
+}
+
+function allianceOf(dataset: Dataset, operator: string, today: string): Named | null {
+  const found = statesOf(dataset, "alliance", today)
+    .filter(([, state]) => Object.hasOwn(state.members ?? {}, slugOf(operator)))
+    .map(([id]) => named(dataset, id, today))
+    .sort(byName);
+  return found[0] ?? null;
+}
+
+function includedAfter(timeline: Timeline, date: string): Partners {
+  const state = asOf(timeline, date, "new", { pending: "apply" }).state as ProgramState | null;
+  return state && state.bookable !== "none" ? state.bookable.include : null;
+}
+
+function partnerEnds(entity: Entity, today: string): (slug: string) => Window | null {
+  const timeline = entity.json as Timeline;
+  const upcoming = timeline.events.map((e) => toWindow(e.effective)).filter((w) => w.start > today).sort((a, b) => (a.end < b.end ? -1 : 1));
+  const gone = (slug: string, w: Window) => {
+    const after = includedAfter(timeline, w.end);
+    return after !== null && !Object.hasOwn(after, slug);
+  };
+  return (slug) => upcoming.find((w) => gone(slug, w)) ?? null;
+}
+
+function bookableOf(dataset: Dataset, id: string, state: ProgramState, alliance: Named | null, today: string): Bookable | null {
+  if (state.type !== "airline" || state.bookable === "none") return null;
+  const { include, exclude } = state.bookable;
+  const listed = new Set([state.operator, ...Object.keys(include ?? {}).map(carrierId)]);
+  const ends = partnerEnds(entityOf(dataset, id, id), today);
+  const allianceAirlines = statesOf(dataset, "carrier", today)
+    .map(([carrier]) => carrier)
+    .filter((carrier) => !listed.has(carrier) && canBook(dataset, id, carrier, { asOf: today }))
+    .map((carrier) => named(dataset, carrier, today))
+    .sort(byName);
+  return {
+    alliance: state.bookable.default === "alliance" ? alliance : null,
+    allianceAirlines,
+    partners: include === null ? null : Object.entries(include).map(([slug, { note }]) => ({ ...named(dataset, carrierId(slug), today), note, ends: ends(slug) })).sort(byName),
+    excluded: Object.keys(exclude ?? {}).map((slug) => named(dataset, carrierId(slug), today)).sort(byName),
+  };
+}
+
+export function outsidePartners(bookable: Bookable): { label: string; missing: "not recorded" | "none recorded" | null } {
+  const label = bookable.alliance ? `Partners outside ${bookable.alliance.name}` : "Partner airlines";
+  if (bookable.partners === null) return { label, missing: "not recorded" };
+  return { label, missing: bookable.partners.length === 0 ? "none recorded" : null };
+}
+
+function chartOf(dataset: Dataset, id: string, type: ProgramType, today: string): ProgramView["chart"] {
+  const kind = type === "hotel" ? "hotel-chart" : type === "airline" ? "award-chart" : null;
+  if (!kind) return null;
+  const found = statesOf(dataset, kind, today).find(([, state]) => state.program === id);
+  if (!found) return null;
+  const [chartId, state] = found;
+  const dynamicCarriers = ((state.dynamic_carriers ?? []) as string[]).map((carrier) => named(dataset, carrier, today)).sort(byName);
+  return { id: chartId, path: entityPath(chartId), pricing: state.pricing as Pricing, dynamicCarriers };
+}
+
+function earnedByOf(dataset: Dataset, id: string, today: string): Named[] {
+  return statesOf(dataset, "card", today)
+    .filter(([, state]) => state.program === id && state.status === "active")
+    .map(([card]) => named(dataset, card, today))
+    .sort(byName);
+}
+
+export function listText(parts: string[]): string {
+  return parts.length <= 1 ? parts.join("") : `${parts.slice(0, -1).join(", ")} and ${parts.at(-1)}`;
+}
+
+const TYPE_ORDER: ProgramType[] = ["bank", "airline", "hotel", "retail"];
+
+function programsText(dataset: Dataset, ends: Named[], today: string): string {
+  const counts = new Map<string, number>();
+  for (const end of ends) {
+    const type = (stateOf(entityOf(dataset, end.id, end.id), { asOf: today }) as ProgramState | null)?.type ?? "retail";
+    counts.set(type, (counts.get(type) ?? 0) + 1);
+  }
+  const parts = TYPE_ORDER.filter((t) => counts.has(t)).map((t) => `${counts.get(t)} ${t} program${counts.get(t) === 1 ? "" : "s"}`);
+  return listText(parts);
+}
+
+const possessive = (name: string) => (name.endsWith("s") ? `${name}'` : `${name}'s`);
+
+const CHART_SENTENCES: Record<Pricing | "none", string> = {
+  chart: "Its awards are priced by a published chart.",
+  dynamic: "It prices awards dynamically, with no published chart.",
+  unknown: "How it prices awards isn't recorded.",
+  none: "We haven't recorded an award chart for it.",
+};
+
+type Draft = Omit<ProgramView, "summary" | "basics">;
+
+function gateClause(lines: TransferLine[]): string {
+  const shared = sharedGate(lines);
+  if (shared) return `, only from ${plural(shared.length, "card")}`;
+  return lines.some((l) => l.requiresAnyCard) ? ", some only from certain cards" : "";
+}
+
+function identity(v: Draft): string {
+  if (v.type === "bank") {
+    const earned = v.earnedBy.length > 0 ? `, earned by ${plural(v.earnedBy.length, "card")} we track` : "; no card we track earns it";
+    return `${v.name} is a bank points program${earned}.`;
+  }
+  if (v.type === "airline" && v.operator) return `${v.name} is ${possessive(v.operator.name)} program${v.alliance ? ` in ${v.alliance.name}` : ""}.`;
+  return `${v.name} is a ${v.type === "hotel" ? "hotel" : "retail"} program.`;
+}
+
+function transfersSentence(dataset: Dataset, v: Draft, today: string): string {
+  const out = programsText(dataset, v.transfersOut.map((t) => t.to), today);
+  const into = programsText(dataset, v.transfersIn.map((t) => t.from), today);
+  if (into) return `Points transfer in from ${into}${out ? `, and out to ${out}` : ""}.`;
+  if (out) return `Its points transfer to ${out}${gateClause(v.transfersOut)}.`;
+  return v.type === "bank" ? "We haven't recorded any transfer partners for it." : "We haven't recorded any program that transfers to it.";
+}
+
+function chartSentence(chart: ProgramView["chart"]): string {
+  const dynamic = chart?.pricing === "chart" ? chart.dynamicCarriers : [];
+  if (dynamic.length === 0) return CHART_SENTENCES[chart?.pricing ?? "none"];
+  return `Its awards are priced by a published chart, except on ${listText(dynamic.map((c) => c.name))}, which ${dynamic.length === 1 ? "is" : "are"} priced dynamically.`;
+}
+
+function summarize(dataset: Dataset, v: Draft, today: string): string {
+  const chart = v.type === "airline" || v.type === "hotel" ? chartSentence(v.chart) : null;
+  return [identity(v), transfersSentence(dataset, v, today), chart].filter(Boolean).join(" ");
+}
+
+export function programView(dataset: Dataset, id: string, today: string): ProgramView | null {
+  const entity = entityOf(dataset, id, id);
+  if (entity.kind !== "program") throw new Error(`"${id}" is a ${entity.kind}, not a program`);
+  const state = stateOf(entity, { asOf: today }) as ProgramState | null;
+  const basics = entityBasics(dataset, id, today);
+  if (!state || !basics) return null;
+
+  const lines = transferLines(dataset, today);
+  const operator = state.type === "airline" ? named(dataset, state.operator, today) : null;
+  const alliance = operator ? allianceOf(dataset, operator.id, today) : null;
+  const touches = (t: TransferLine) => t.from.id === id || t.to.id === id;
+  const draft: Draft = {
+    id,
+    slug: slugOf(id),
+    name: basics.name,
+    type: state.type,
+    pooling: state.pooling,
+    operator,
+    alliance,
+    earnedBy: earnedByOf(dataset, id, today),
+    transfersOut: lines.filter((t) => t.status === "active" && t.from.id === id).sort((a, b) => byName(a.to, b.to)),
+    transfersIn: lines.filter((t) => t.status === "active" && t.to.id === id).sort((a, b) => byName(a.from, b.from)),
+    ended: lines.filter((t) => t.status === "ended" && touches(t)),
+    bookable: bookableOf(dataset, id, state, alliance, today),
+    chart: chartOf(dataset, id, state.type, today),
+  };
+  return { ...draft, summary: summarize(dataset, draft, today), basics };
+}
+
+const GROUPS: { type: ProgramType; label: string }[] = [
+  { type: "bank", label: "Bank programs" },
+  { type: "airline", label: "Airline programs" },
+  { type: "hotel", label: "Hotel programs" },
+  { type: "retail", label: "Other programs" },
+];
+
+export function programsIndex(dataset: Dataset, today: string): { type: ProgramType; label: string; programs: ProgramView[] }[] {
+  const views = [...dataset.entities.values()]
+    .filter((e) => e.kind === "program")
+    .map((e) => programView(dataset, e.id, today))
+    .filter((v): v is ProgramView => v !== null)
+    .sort(byName);
+  return GROUPS.map((g) => ({ ...g, programs: views.filter((v) => v.type === g.type) })).filter((g) => g.programs.length > 0);
+}

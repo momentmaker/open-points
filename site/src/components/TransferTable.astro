@@ -1,0 +1,72 @@
+---
+import { minimumText } from "../lib/labels";
+import { ratioGroups, type TransferLine } from "../model/transfers";
+
+interface Props {
+  lines: TransferLine[];
+  side: "to" | "from";
+  caption: string;
+  showCards: boolean;
+}
+
+const { lines, side, caption, showCards } = Astro.props;
+const names = (cards: { name: string }[]) => cards.map((c) => c.name).join(", ");
+---
+
+<div class="panel table-wrap">
+  <table>
+    <caption class="visually-hidden">{caption}</caption>
+    <thead>
+      <tr>
+        <th scope="col">{side === "to" ? "To" : "From"}</th>
+        <th scope="col" class="num">Ratio</th>
+        <th scope="col">Time</th>
+        <th scope="col" class="num">Minimum</th>
+        {showCards && <th scope="col">Cards</th>}
+      </tr>
+    </thead>
+    <tbody>
+      {lines.map((line) => {
+        const other = side === "to" ? line.to : line.from;
+        return (
+          <tr>
+            <th scope="row" class="program"><a href={other.path}>{other.name}</a></th>
+            <td class="num">
+              {line.ratio ?? "Not recorded"}
+              {ratioGroups(line).map((g) => <span class="note">{g.ratio} with {names(g.cards)}</span>)}
+            </td>
+            <td class="nowrap">{line.transferTime ?? "Not recorded"}</td>
+            <td class="num">{minimumText(line.minimum)}</td>
+            {showCards && <td class="cards">{line.requiresAnyCard ? `Only with ${names(line.requiresAnyCard)}` : "Any card"}</td>}
+          </tr>
+        );
+      })}
+    </tbody>
+  </table>
+</div>
+
+<style>
+  .table-wrap { padding: 0; }
+  th.program {
+    font-family: inherit;
+    font-size: inherit;
+    text-transform: none;
+    letter-spacing: normal;
+    color: inherit;
+    white-space: normal;
+    border-bottom-color: var(--line);
+    min-width: 10rem;
+  }
+  tbody tr:last-child th { border-bottom: none; }
+  th.program a { font-weight: 500; }
+  td.num, td.nowrap { white-space: nowrap; }
+  td.cards { min-width: 14rem; }
+  .note {
+    display: block;
+    color: var(--ink-2);
+    font-family: var(--f-text);
+    font-size: 0.75rem;
+    white-space: normal;
+    min-width: 10rem;
+  }
+</style>

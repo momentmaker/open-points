@@ -1,4 +1,4 @@
-import { stateOf, type Dataset } from "../../../src/dataset.js";
+import type { Dataset } from "../../../src/dataset.js";
 import { asOf, type Timeline } from "../../../src/replay.js";
 import { rulesGoverning } from "../../../src/rules.js";
 import { money } from "../lib/format.js";
@@ -6,6 +6,7 @@ import { entityBasics, entityOf } from "./entity.js";
 import { entityName } from "./names.js";
 import { isUpTo, liveOffer, offerHistory, offerPoints, publicOffer, standing, valueHistory } from "./standing.js";
 import { summarize } from "./summary.js";
+import { cardRatio, opensTo, transferLines } from "./transfers.js";
 import type { CardOffer, CardView } from "./view.js";
 
 export type { CardOffer, CardStatus, CardView } from "./view.js";
@@ -43,20 +44,11 @@ function earnOf(state: State): CardView["earn"] {
     .sort((a, b) => b.points - a.points);
 }
 
-type Ratio = { from: number; to: number };
-
 function transfersOf(dataset: Dataset, cardId: string, programId: string, today: string): CardView["transfers"] {
-  const out: CardView["transfers"] = [];
-  for (const entity of dataset.entities.values()) {
-    if (entity.kind !== "transfer") continue;
-    const state = stateOf(entity, { asOf: today }) as State | null;
-    if (state?.from !== programId || state.status !== "active") continue;
-    const requires = state.requires_any_card as string[] | null;
-    if (requires && requires.length > 0 && !requires.includes(cardId)) continue;
-    const ratio = ((state.ratio_by_card as Record<string, Ratio> | null)?.[cardId] ?? state.ratio) as Ratio | null;
-    out.push({ programId: state.to, programName: entityName(dataset, state.to, today, cardId), ratio: ratio ? `${ratio.from}:${ratio.to}` : null });
-  }
-  return out.sort((a, b) => (a.programName < b.programName ? -1 : a.programName > b.programName ? 1 : 0));
+  return transferLines(dataset, today)
+    .filter((line) => line.from.id === programId && line.status === "active" && opensTo(line, cardId))
+    .map((line) => ({ programId: line.to.id, programName: line.to.name, ratio: cardRatio(line, cardId) }))
+    .sort((a, b) => (a.programName < b.programName ? -1 : a.programName > b.programName ? 1 : 0));
 }
 
 function rulesOf(dataset: Dataset, id: string, today: string): CardView["rules"] {

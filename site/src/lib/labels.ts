@@ -116,3 +116,25 @@ export function seriesWhen(p: SeriesPoint, current: boolean): { text: string; wi
   if (p.exact) return { text: `${current ? "Since" : "From"} ${date(p.start)}`, window: null };
   return { text: `In effect by ${date(p.end)}`, window: `started between ${date(p.start)} and ${date(p.end)}` };
 }
+
+const POOLING: Record<string, string> = {
+  "own-cards": "Between your own cards",
+  household: "Within a household",
+  anyone: "With anyone",
+  none: "Not allowed",
+};
+
+export function poolingText(pooling: string | null): string {
+  return pooling === null ? "Not recorded" : (POOLING[pooling] ?? pooling);
+}
+
+const PRICING: Record<string, string> = { chart: "Published chart", dynamic: "Dynamic", unknown: "Not recorded" };
+
+export function pricingText(chart: { pricing: string } | null): string {
+  return chart === null ? "No chart recorded" : (PRICING[chart.pricing] ?? chart.pricing);
+}
+
+export function minimumText(minimum: number | "none" | null): string {
+  if (minimum === null) return "Not recorded";
+  return minimum === "none" ? "None" : points(minimum);
+}

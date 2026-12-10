@@ -1,8 +1,8 @@
-import type { Dataset, Entity } from "../../../src/dataset.js";
+import { stateOf, type Dataset, type Entity } from "../../../src/dataset.js";
 import { toWindow } from "../../../src/dates.js";
 import { TIMELINE_KINDS, type Kind } from "../../../src/kinds.js";
 import { asOf, type Source, type Timeline } from "../../../src/replay.js";
-import { datedEvents, happened, type DatedEvent, type EventKind } from "./events.js";
+import { datedEvents, firstRecording, happened, type DatedEvent, type EventKind } from "./events.js";
 import { displayName, entityName } from "./names.js";
 import { dataUrl, entityPath } from "./paths.js";
 
@@ -27,6 +27,12 @@ export interface EntityBasics {
   rawUrl: string;
 }
 
+export interface Named {
+  id: string;
+  name: string;
+  path: string;
+}
+
 export function entityOf(dataset: Dataset, id: string, from: string): Entity {
   const entity = dataset.entities.get(id);
   if (!entity) throw new Error(`${from}: "${id}" is not in the dataset`);
@@ -36,6 +42,19 @@ export function entityOf(dataset: Dataset, id: string, from: string): Entity {
 function nameOf(dataset: Dataset, entity: Entity, state: Record<string, any>, today: string): string {
   if (entity.kind !== "card") return entityName(dataset, entity.id, today, entity.id);
   return displayName(entityName(dataset, state.issuer, today, entity.id), state.name.en);
+}
+
+export function named(dataset: Dataset, id: string, today: string): Named {
+  const entity = entityOf(dataset, id, id);
+  const state = (stateOf(entity, { asOf: today }) ?? stateOf(entity)) as Record<string, any> | null;
+  if (!state) throw new Error(`"${id}" has no recorded state`);
+  return { id, name: nameOf(dataset, entity, state, today), path: entityPath(id) };
+}
+
+const FIRST_RECORDED = "First recorded";
+
+function entryText(entity: Entity, event: DatedEvent): string {
+  return entity.kind !== "card" && firstRecording(event) ? FIRST_RECORDED : event.text;
 }
 
 export function entityBasics(dataset: Dataset, id: string, today: string): EntityBasics | null {
@@ -53,7 +72,7 @@ export function entityBasics(dataset: Dataset, id: string, today: string): Entit
     name: nameOf(dataset, entity, state, today),
     kind: entity.kind,
     lastChanged: lastHappened?.end ?? toWindow(timeline.initial.effective).end,
-    timeline: events.map((e) => ({ start: e.start, end: e.end, exact: e.exact, pending: !happened(e, today), audience: e.audience, kind: e.kind, text: e.text, sources: e.sources })),
+    timeline: events.map((e) => ({ start: e.start, end: e.end, exact: e.exact, pending: !happened(e, today), audience: e.audience, kind: e.kind, text: entryText(entity, e), sources: e.sources })),
     rawUrl: dataUrl(id),
   };
 }

@@ -204,10 +204,10 @@ const fresh = v.verified ? { date: v.verified, text: "Last read from the issuer'
   <section aria-labelledby="transfers">
     <h2 id="transfers">Where can the points go?</h2>
     {v.transfers.length === 0 ? (
-      <p>Its points are {v.programName}. We haven't recorded any transfer partners for this card.</p>
+      <p>Its points are <a href={entityPath(v.programId)}>{v.programName}</a>. We haven't recorded any transfer partners for this card.</p>
     ) : (
       <>
-        <p>Its points are {v.programName}, which transfer to {plural(v.transfers.length, "program")} from this card.</p>
+        <p>Its points are <a href={entityPath(v.programId)}>{v.programName}</a>, which transfer to {plural(v.transfers.length, "program")} from this card.</p>
         <div class="panel table-wrap">
           <table>
             <thead>
@@ -219,7 +219,7 @@ const fresh = v.verified ? { date: v.verified, text: "Last read from the issuer'
             <tbody>
               {v.transfers.map((t) => (
                 <tr>
-                  <td>{t.programName}</td>
+                  <td><a href={entityPath(t.programId)}>{t.programName}</a></td>
                   <td class="num">{t.ratio ?? "Not recorded"}</td>
                 </tr>
               ))}

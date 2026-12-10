@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { atHighBadge, changesSplit, channelText, freshTone, fxText, networkName, offerAmount, offerUnit, seriesPoints, seriesShort, seriesWhen, sourceKindText, standingBadge, statusText } from "./labels.js";
+import { atHighBadge, changesSplit, channelText, freshTone, fxText, minimumText, networkName, offerAmount, offerUnit, seriesPoints, seriesShort, seriesWhen, poolingText, pricingText, sourceKindText, standingBadge, statusText } from "./labels.js";
 
 test("networks read as their brand names, unknown as not recorded", () => {
   assert.equal(networkName("visa"), "Visa");
@@ -90,4 +90,16 @@ test("a history row states an exact date as since or from, and an uncertain one 
   assert.deepEqual(seriesWhen(exact, false), { text: "From Dec 22, 2025", window: null });
   assert.deepEqual(seriesWhen(uncertain, true), { text: "In effect by Dec 2, 2026", window: "started between Dec 22, 2025 and Dec 2, 2026" });
   assert.deepEqual(seriesWhen(uncertain, false), { text: "In effect by Dec 2, 2026", window: "started between Dec 22, 2025 and Dec 2, 2026" });
+});
+
+test("pooling reads as who can share points; unknown as not recorded", () => {
+  assert.deepEqual(["own-cards", "household", "anyone", "none", null].map(poolingText), ["Between your own cards", "Within a household", "With anyone", "Not allowed", "Not recorded"]);
+});
+
+test("award pricing reads as chart, dynamic, not recorded, or no chart", () => {
+  assert.deepEqual([pricingText({ pricing: "chart" }), pricingText({ pricing: "dynamic" }), pricingText({ pricing: "unknown" }), pricingText(null)], ["Published chart", "Dynamic", "Not recorded", "No chart recorded"]);
+});
+
+test("a transfer minimum reads in points, none, or not recorded", () => {
+  assert.deepEqual([minimumText(1000), minimumText("none"), minimumText(null)], ["1,000", "None", "Not recorded"]);
 });

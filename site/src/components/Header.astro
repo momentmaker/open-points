@@ -8,6 +8,7 @@ interface Props {
 const { path } = Astro.props;
 const links = [
   { href: "/cards/", text: "Cards" },
+  { href: "/programs/", text: "Programs" },
   { href: "/about/", text: "About" },
 ];
 ---
@@ -72,6 +73,9 @@ const links = [
     color: var(--ink-2);
     font-size: 0.9375rem;
     text-decoration: none;
+  }
+  @media (max-width: 479.98px) {
+    .bar, ul { gap: var(--s3); }
   }
   nav a:hover { color: var(--ink); }
   nav a[aria-current="page"] {

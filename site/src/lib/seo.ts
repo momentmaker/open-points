@@ -1,4 +1,5 @@
 import { displayName } from "../model/names.js";
+import type { ProgramView } from "../model/program.js";
 import { withArticle } from "../model/summary.js";
 import type { CardOffer, CardView } from "../model/view.js";
 import { money, points } from "./format.js";
@@ -110,6 +111,26 @@ export function cardJsonLd(v: CardView, url: string): object {
     offers: description ? { "@type": "Offer", description } : undefined,
   });
   return webPageJsonLd(cardTitle(v), url, cardDescription(v), v.lastChanged, card);
+}
+
+export function programTitle(v: ProgramView): string {
+  const counted = (n: number, text: string) => (n > 0 ? [`${text} ${plural(n, "program")}`] : []);
+  const from = counted(v.transfersIn.length, "points from");
+  const to = counted(v.transfersOut.length, "transfers to");
+  if (v.type === "bank") return entityTitle(v.name, ["bank program", ...to, ...(v.earnedBy.length > 0 ? [`earned by ${plural(v.earnedBy.length, "card")}`] : [])]);
+  if (v.type === "airline" && v.operator) return entityTitle(v.name, [v.operator.name, ...(v.alliance ? [v.alliance.name] : []), ...from, ...to]);
+  return entityTitle(v.name, [`${v.type === "hotel" ? "hotel" : "retail"} program`, ...from, ...to]);
+}
+
+export function programJsonLd(v: ProgramView, url: string): object {
+  const membership = withoutUndefined({
+    "@type": "ProgramMembership",
+    "@id": `${url}#program`,
+    programName: v.name,
+    url,
+    hostingOrganization: v.operator ? { "@type": "Airline", name: v.operator.name } : undefined,
+  });
+  return webPageJsonLd(programTitle(v), url, entityDescription(v.summary), v.basics.lastChanged, membership);
 }
 
 export function breadcrumbJsonLd(items: { name: string; url: string }[]): object {
