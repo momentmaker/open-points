@@ -4,8 +4,8 @@ import { mkdtempSync, readdirSync, readFileSync, statSync, writeFileSync } from 
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import sharp from "sharp";
-import { ogHash, SITE_OG, type OgCard } from "../src/lib/og-card.js";
-import { HEIGHT, RENDERER_VERSION, renderOg, rendererVersion, WIDTH, writeImages, type OgRender } from "./og.js";
+import { ogHash, ogVersion, SITE_OG, type OgCard } from "../src/lib/og-card.js";
+import { HEIGHT, missingGlyphs, RENDERER_VERSION, renderOg, rendererVersion, WIDTH, writeImages, type OgRender } from "./og.js";
 
 const card: OgCard = { kind: "card", title: "Chase Sapphire Reserve", eyebrow: "Chase", lines: ["Annual fee $795", "125,000 points"], badge: "Highest of 3 offers since 2019", path: "/cards/chase/sapphire-reserve/" };
 const other: OgCard = { ...card, title: "Chase Freedom", path: "/cards/chase/freedom/" };
@@ -59,6 +59,31 @@ test("a title with a trademark sign draws inside the frame", async () => {
   assert.deepEqual(r.outOfFrame, []);
 });
 
+test("a service mark draws as a raised SM, inside the frame, never as a missing glyph", async () => {
+  const r = await renderOg({ ...card, title: "United Club℠ Infinite Card", eyebrow: "Chase", lines: ["Annual fee $525", "Welcome offer: None"] });
+  assert.deepEqual([r.titleSize, r.titleLines], [64, 1]);
+  assert.deepEqual(r.outOfFrame, []);
+  assert.match(r.drawnText, /SM/);
+  assert.doesNotMatch(r.drawnText, /℠/);
+  const long = await renderOg({ ...card, title: "Wells Fargo Signify Business Cash℠ Card from a Bank With a Long Name" });
+  assert.equal(long.titleLines, 2);
+  assert.deepEqual(long.outOfFrame, []);
+});
+
+test("every character of every image's text has a glyph in its font or a stand-in", () => {
+  assert.deepEqual(missingGlyphs([card, { ...card, title: "United℠ Explorer Card", lines: ["Hilton Honors™ · AAdvantage®"] }]), []);
+  assert.deepEqual(missingGlyphs([{ ...card, title: "A → B", lines: ["≥ 2"] }]), [
+    `/cards/chase/sapphire-reserve/: the title's "→" (U+2192) has no glyph in Space Grotesk`,
+    `/cards/chase/sapphire-reserve/: a line's "≥" (U+2265) has no glyph in JetBrains Mono`,
+  ]);
+});
+
+test("an image with a character no font draws stops the run before anything is written", async () => {
+  const { cacheDir, outDir } = dirs();
+  await assert.rejects(writeImages([card, { ...other, badge: "Up ↗" }], { cacheDir, outDir }), /"↗" \(U\+2197\)/);
+  assert.deepEqual(readdirSync(outDir), []);
+});
+
 test("the site image, with two long lines and no badge, fits", async () => {
   const r = await renderOg(SITE_OG);
   assert.deepEqual(r.outOfFrame, []);
@@ -70,13 +95,25 @@ test("the first run draws and writes every image, the second writes nothing", as
   const a = await writeImages([card, other], { cacheDir, outDir, render: first.render });
   assert.deepEqual([a.drawn, a.reused, a.written], [2, 0, 2]);
   const target = join(outDir, "cards/chase/sapphire-reserve.png");
-  const before = [statSync(target).mtimeMs, ...readdirSync(cacheDir).map((f) => statSync(join(cacheDir, f)).mtimeMs)];
+  const manifest = join(outDir, "manifest.json");
+  const before = [statSync(target).mtimeMs, statSync(manifest).mtimeMs, ...readdirSync(cacheDir).map((f) => statSync(join(cacheDir, f)).mtimeMs)];
   await new Promise((r) => setTimeout(r, 20));
   const second = countingRender();
   const b = await writeImages([card, other], { cacheDir, outDir, render: second.render });
   assert.deepEqual([b.drawn, b.reused, b.written], [0, 2, 0]);
   assert.deepEqual(second.drawn, []);
-  assert.deepEqual([statSync(target).mtimeMs, ...readdirSync(cacheDir).map((f) => statSync(join(cacheDir, f)).mtimeMs)], before);
+  assert.deepEqual([statSync(target).mtimeMs, statSync(manifest).mtimeMs, ...readdirSync(cacheDir).map((f) => statSync(join(cacheDir, f)).mtimeMs)], before);
+});
+
+test("the manifest maps each image to its version, and a changed image gets a new one", async () => {
+  const { cacheDir, outDir } = dirs();
+  await writeImages([SITE_OG, card], { cacheDir, outDir });
+  const read = () => JSON.parse(readFileSync(join(outDir, "manifest.json"), "utf8"));
+  assert.deepEqual(read(), { "/og/cards/chase/sapphire-reserve.png": ogVersion(ogHash(card, RENDERER_VERSION)), "/og/site.png": ogVersion(ogHash(SITE_OG, RENDERER_VERSION)) });
+  const changed = { ...card, lines: ["Annual fee $795", "150,000 points"] };
+  await writeImages([SITE_OG, changed], { cacheDir, outDir });
+  assert.equal(read()["/og/cards/chase/sapphire-reserve.png"], ogVersion(ogHash(changed, RENDERER_VERSION)));
+  assert.notEqual(ogVersion(ogHash(changed, RENDERER_VERSION)), ogVersion(ogHash(card, RENDERER_VERSION)));
 });
 
 test("an image whose inputs changed is redrawn and the stale one is never served", async () => {
@@ -129,18 +166,19 @@ test("two cards for one image path are refused", async () => {
 test("pages with no image of their own share site.png", async () => {
   const { cacheDir, outDir } = dirs();
   await writeImages([SITE_OG], { cacheDir, outDir });
-  assert.deepEqual(readdirSync(outDir), ["site.png"]);
+  assert.deepEqual(readdirSync(outDir).sort(), ["manifest.json", "site.png"]);
 });
 
-test("the renderer version changes with the satori version, any source text or any font byte", () => {
-  const base = rendererVersion("0.63.2", ["layout", "card"], [Buffer.from("font")]);
-  assert.equal(base, rendererVersion("0.63.2", ["layout", "card"], [Buffer.from("font")]));
+test("the renderer version changes with the satori or sharp version, any source text or any font byte", () => {
+  const base = rendererVersion("0.63.2", "0.35.5", ["layout", "card"], [Buffer.from("font")]);
+  assert.equal(base, rendererVersion("0.63.2", "0.35.5", ["layout", "card"], [Buffer.from("font")]));
   const others = [
-    rendererVersion("0.64.0", ["layout", "card"], [Buffer.from("font")]),
-    rendererVersion("0.63.2", ["layout2", "card"], [Buffer.from("font")]),
-    rendererVersion("0.63.2", ["layout", "card2"], [Buffer.from("font")]),
-    rendererVersion("0.63.2", ["layout", "card"], [Buffer.from("fonT")]),
+    rendererVersion("0.64.0", "0.35.5", ["layout", "card"], [Buffer.from("font")]),
+    rendererVersion("0.63.2", "0.35.6", ["layout", "card"], [Buffer.from("font")]),
+    rendererVersion("0.63.2", "0.35.5", ["layout2", "card"], [Buffer.from("font")]),
+    rendererVersion("0.63.2", "0.35.5", ["layout", "card2"], [Buffer.from("font")]),
+    rendererVersion("0.63.2", "0.35.5", ["layout", "card"], [Buffer.from("fonT")]),
   ];
-  assert.equal(new Set([base, ...others]).size, 5);
-  assert.match(RENDERER_VERSION, /^satori-[\d.]+-[0-9a-f]{16}$/);
+  assert.equal(new Set([base, ...others]).size, 6);
+  assert.match(RENDERER_VERSION, /^satori-[\d.]+-sharp-[\d.]+-[0-9a-f]{16}$/);
 });

@@ -7,7 +7,7 @@ import { cardView } from "../src/model/card.js";
 import { carrierView } from "../src/model/carrier.js";
 import { awardChartView, hotelChartView } from "../src/model/chart.js";
 import { issuerView } from "../src/model/issuer.js";
-import { ogPath } from "../src/lib/og-card.js";
+import { OG_MANIFEST, ogPath, readOgManifest } from "../src/lib/og-card.js";
 import { INDEX_PAGES, PAGES_LIVE, pagePath } from "../src/model/paths.js";
 import { programView } from "../src/model/program.js";
 import { cardFaq, faqJsonLd, programFaq } from "../src/model/faq.js";
@@ -101,7 +101,7 @@ for (const html of pages.values()) {
   ogSizes.set(image, meta?.format === "png" && meta.width && meta.height ? { width: meta.width, height: meta.height } : null);
 }
 const ownImagePaths = new Set(entityPaths.filter((path) => ogPath(path) !== "/og/site.png"));
-problems.push(...ogImageProblems(pages, ogSizes, ownImagePaths));
+problems.push(...ogImageProblems(pages, ogSizes, ownImagePaths, readOgManifest(join(DIST, "og", OG_MANIFEST))));
 const builtText = (path: string) => (files.has(path) ? readFileSync(join(DIST, path), "utf8") : null);
 problems.push(...llmsProblems(builtText("/llms.txt"), builtText("/llms-full.txt"), entityPaths, LLMS_FULL_MAX_BYTES));
 problems.push(...searchProblems(files.has(ALIASES) ? readFileSync(join(DIST, ALIASES), "utf8") : null, files, indexable));

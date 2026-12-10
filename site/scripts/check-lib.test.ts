@@ -289,19 +289,23 @@ test("the check's own date stands in when no tool data can say", () => {
   assert.equal(builtToolDate({ "/tools/data/cards.json": "{}" }, "2027-01-06"), "2027-01-06");
 });
 
-const ogPage = (image: string) => `<meta property="og:image" content="https://op.iexj.com${image}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://op.iexj.com${image}">`;
+const VERSIONS: Record<string, string> = { "/og/site.png": "11111111", "/og/cards/a/b.png": "22222222", "/og/programs/x.png": "33333333", "/og/gone.png": "44444444", "/og/small.png": "55555555" };
+const ogPage = (image: string, version = VERSIONS[image]) => {
+  const url = `https://op.iexj.com${image}${version ? `?v=${version}` : ""}`;
+  return `<meta property="og:image" content="${url}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="${url}">`;
+};
 const okSize = { width: 1200, height: 630 };
 
 test("pages whose images exist at 1200x630 have no image problems", () => {
   const pages = new Map([["/", ogPage("/og/site.png")], ["/cards/a/b/", ogPage("/og/cards/a/b.png")]]);
   const sizes = new Map([["/og/site.png", okSize], ["/og/cards/a/b.png", okSize]]);
-  assert.deepEqual(ogImageProblems(pages, sizes, new Set(["/cards/a/b/"])), []);
+  assert.deepEqual(ogImageProblems(pages, sizes, new Set(["/cards/a/b/"]), VERSIONS), []);
 });
 
 test("a missing og:image, a missing file and a wrong size are reported", () => {
   const pages = new Map([["/a/", "<head></head>"], ["/b/", ogPage("/og/gone.png")], ["/c/", ogPage("/og/small.png")]]);
   const sizes = new Map([["/og/gone.png", null], ["/og/small.png", { width: 600, height: 315 }]]);
-  const problems = ogImageProblems(pages, sizes, new Set());
+  const problems = ogImageProblems(pages, sizes, new Set(), VERSIONS);
   assert.equal(problems.length, 3);
   assert.match(problems[0]!, /^\/a\/: og:image is missing/);
   assert.match(problems[1]!, /not in the build/);
@@ -310,15 +314,25 @@ test("a missing og:image, a missing file and a wrong size are reported", () => {
 
 test("a card page on the site image, or two entity pages sharing one image, is reported", () => {
   const sizes = new Map([["/og/site.png", okSize], ["/og/programs/x.png", okSize]]);
-  const onSite = ogImageProblems(new Map([["/programs/x/", ogPage("/og/site.png")]]), sizes, new Set(["/programs/x/"]));
+  const onSite = ogImageProblems(new Map([["/programs/x/", ogPage("/og/site.png")]]), sizes, new Set(["/programs/x/"]), VERSIONS);
   assert.match(onSite[0]!, /should use its own image \/og\/programs\/x\.png/);
-  const shared = ogImageProblems(new Map([["/programs/x/", ogPage("/og/programs/x.png")], ["/programs/y/", ogPage("/og/programs/x.png")]]), sizes, new Set(["/programs/x/", "/programs/y/"]));
+  const shared = ogImageProblems(new Map([["/programs/x/", ogPage("/og/programs/x.png")], ["/programs/y/", ogPage("/og/programs/x.png")]]), sizes, new Set(["/programs/x/", "/programs/y/"]), VERSIONS);
   assert.ok(shared.some((p) => /share the image/.test(p)));
 });
 
 test("a page that still says twitter:card summary is reported", () => {
   const html = ogPage("/og/site.png").replace("summary_large_image", "summary");
-  assert.match(ogImageProblems(new Map([["/", html]]), new Map([["/og/site.png", okSize]]), new Set())[0]!, /summary_large_image/);
+  assert.match(ogImageProblems(new Map([["/", html]]), new Map([["/og/site.png", okSize]]), new Set(), VERSIONS)[0]!, /summary_large_image/);
+});
+
+test("an image URL without a version, or with a stale one, is reported", () => {
+  const sizes = new Map([["/og/site.png", okSize]]);
+  const unversioned = ogImageProblems(new Map([["/", ogPage("/og/site.png", "")]]), sizes, new Set(), VERSIONS);
+  assert.deepEqual(unversioned, ["/: og:image /og/site.png has version none, not the image's current 11111111"]);
+  const stale = ogImageProblems(new Map([["/", ogPage("/og/site.png", "99999999")]]), sizes, new Set(), VERSIONS);
+  assert.deepEqual(stale, ["/: og:image /og/site.png has version 99999999, not the image's current 11111111"]);
+  const twitterStale = ogPage("/og/site.png").replace(/(twitter:image" content="[^"]*v=)11111111/, "$199999999");
+  assert.match(ogImageProblems(new Map([["/", twitterStale]]), sizes, new Set(), VERSIONS)[0]!, /same image/);
 });
 
 const llmsIndex = "# open-points\n\n> A summary.\n\n## Sections\n- [Cards](https://op.iexj.com/cards/): x\n\n## Optional\n- [llms-full.txt](https://op.iexj.com/llms-full.txt): y\n";

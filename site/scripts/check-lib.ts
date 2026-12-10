@@ -5,7 +5,7 @@ import type { Kind } from "../../src/kinds.js";
 import { isValidFullDate } from "../../src/dates.js";
 import { date } from "../src/lib/format.js";
 import { DANGLING } from "../src/lib/seo.js";
-import { OG_HEIGHT, OG_WIDTH, ogPath } from "../src/lib/og-card.js";
+import { OG_HEIGHT, OG_WIDTH, ogPath, type OgManifest } from "../src/lib/og-card.js";
 import { xmlProblems } from "../src/lib/xml.js";
 
 const SITE = "https://op.iexj.com";
@@ -322,12 +322,21 @@ export function toolDateProblems(pages: Map<string, string>, data: Record<string
   return problems;
 }
 
-export function ogImagePath(html: string): string | null {
+function ogImageUrl(html: string): string | null {
   const url = html.match(/<meta\s+property="og:image"\s+content="([^"]*)"/)?.[1];
   return url?.startsWith(SITE) ? url.slice(SITE.length) : null;
 }
 
-export function ogImageProblems(pages: Map<string, string>, sizes: Map<string, { width: number; height: number } | null>, ownImagePaths: Set<string>): string[] {
+export function ogImagePath(html: string): string | null {
+  return ogImageUrl(html)?.split("?")[0] ?? null;
+}
+
+function ogImageVersion(html: string): string | null {
+  const query = ogImageUrl(html)?.split("?")[1];
+  return query === undefined ? null : new URLSearchParams(query).get("v");
+}
+
+export function ogImageProblems(pages: Map<string, string>, sizes: Map<string, { width: number; height: number } | null>, ownImagePaths: Set<string>, versions: OgManifest): string[] {
   const problems: string[] = [];
   const users = new Map<string, string[]>();
   for (const [path, html] of pages) {
@@ -339,7 +348,9 @@ export function ogImageProblems(pages: Map<string, string>, sizes: Map<string, {
     const size = sizes.get(image);
     if (!size) problems.push(`${path}: og:image ${image} is not in the build or is not an image`);
     else if (size.width !== OG_WIDTH || size.height !== OG_HEIGHT) problems.push(`${path}: og:image ${image} is ${size.width}x${size.height}, not ${OG_WIDTH}x${OG_HEIGHT}`);
-    if (!/<meta\s+name="twitter:card"\s+content="summary_large_image"/.test(html) || !html.includes(`<meta name="twitter:image" content="${SITE}${image}"`)) problems.push(`${path}: twitter:card isn't summary_large_image with the same image`);
+    const version = ogImageVersion(html);
+    if (version !== versions[image]) problems.push(`${path}: og:image ${image} has version ${version || "none"}, not the image's current ${versions[image] ?? "(not in the manifest)"}`);
+    if (!/<meta\s+name="twitter:card"\s+content="summary_large_image"/.test(html) || !html.includes(`<meta name="twitter:image" content="${SITE}${ogImageUrl(html)}"`)) problems.push(`${path}: twitter:card isn't summary_large_image with the same image`);
     if (ownImagePaths.has(path)) {
       if (image !== ogPath(path) || image === "/og/site.png") problems.push(`${path}: should use its own image ${ogPath(path)}, not ${image}`);
       users.set(image, [...(users.get(image) ?? []), path]);

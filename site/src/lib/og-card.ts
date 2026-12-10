@@ -1,4 +1,5 @@
 import { createHash } from "node:crypto";
+import { readFileSync } from "node:fs";
 import { zonesText, type AwardChartView, type HotelChartView } from "../model/chart.js";
 import { displayName } from "../model/names.js";
 import { entityPath } from "../model/paths.js";
@@ -24,7 +25,8 @@ const PROGRAM_KINDS: Record<string, string> = { bank: "Bank program", airline: "
 function offerLines(v: CardView): string[] {
   const { value, sub, current } = offerReading(v);
   if (current) return [[value, sub].filter(Boolean).join(" "), ...(v.offer?.ends ? [`Ends ${date(v.offer.ends)}`] : [])];
-  return sub ? [value, sub] : [value];
+  const reading = `Welcome offer: ${value}`;
+  return sub ? [reading, sub] : [reading];
 }
 
 export function cardOg(v: CardView): OgCard {
@@ -96,4 +98,35 @@ export function ogAlt(path: string, pageTitle: string): string {
 
 export function ogHash(card: OgCard, rendererVersion: string): string {
   return createHash("sha256").update(JSON.stringify(card)).update("\0").update(rendererVersion).digest("hex");
+}
+
+export type OgManifest = Record<string, string>;
+
+export const OG_MANIFEST = "manifest.json";
+
+export function ogVersion(hash: string): string {
+  return hash.slice(0, 8);
+}
+
+export function ogImageUrl(path: string, manifest: OgManifest): string {
+  const image = ogPath(path);
+  const version = manifest[image];
+  if (!version) throw new Error(`The preview image manifest has no version for ${image}; the og step must run before the build`);
+  return `${image}?v=${version}`;
+}
+
+const manifests = new Map<string, OgManifest>();
+
+export function readOgManifest(file: string): OgManifest {
+  const cached = manifests.get(file);
+  if (cached) return cached;
+  let text: string;
+  try {
+    text = readFileSync(file, "utf8");
+  } catch {
+    throw new Error(`${file} is missing; the og step (tsx scripts/og.ts) writes it before the build`);
+  }
+  const manifest = JSON.parse(text) as OgManifest;
+  manifests.set(file, manifest);
+  return manifest;
 }

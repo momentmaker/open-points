@@ -5,7 +5,9 @@ import CommandPalette from "../components/CommandPalette.astro";
 import Footer from "../components/Footer.astro";
 import Header from "../components/Header.astro";
 import JsonLd from "../components/JsonLd.astro";
-import { OG_HEIGHT, OG_WIDTH, ogAlt, ogPath } from "../lib/og-card";
+import { join } from "node:path";
+import { REPO_ROOT } from "../lib/data";
+import { OG_HEIGHT, OG_MANIFEST, OG_WIDTH, ogAlt, ogImageUrl, ogPath, readOgManifest } from "../lib/og-card";
 import { resultKind } from "../lib/palette";
 import type { FeedLinks } from "../model/feed";
 import { kindOfPagePath } from "../model/paths";
@@ -24,7 +26,8 @@ const { title, description, path, jsonLd = [], noindex = false, feed, searchTitl
 const searchKind = resultKind(kindOfPagePath(path));
 const fullTitle = path === "/" ? title : `${title} · open-points`;
 const url = new URL(path, Astro.site).href;
-const image = new URL(ogPath(path), Astro.site).href;
+const imagePath = import.meta.env.DEV ? ogPath(path) : ogImageUrl(path, readOgManifest(join(REPO_ROOT, "site", "public", "og", OG_MANIFEST)));
+const image = new URL(imagePath, Astro.site).href;
 ---
 
 <!doctype html>

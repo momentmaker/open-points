@@ -8,7 +8,7 @@ import { programView } from "../model/program.js";
 import { AIR, BANK, HOTEL_PROGRAM, programDataset } from "../model/program-fixtures.js";
 import { REPO_ROOT } from "./data.js";
 import { offerReading } from "./labels.js";
-import { cardOg, chartOg, ogAlt, ogHash, ogPath, programOg, SITE_OG, type OgCard } from "./og-card.js";
+import { cardOg, chartOg, ogAlt, ogHash, ogImageUrl, ogPath, ogVersion, programOg, SITE_OG, type OgCard } from "./og-card.js";
 
 const TODAY = "2026-12-09";
 const view = (options: Parameters<typeof fixtureDataset>[0] = {}) => knownCardView(fixtureDataset(options), PREMIER, TODAY, null);
@@ -38,7 +38,7 @@ test("a card with no offer says what its page says", () => {
   const og = cardOg(view({ offers: null }));
   const reading = offerReading(view({ offers: null }));
   assert.deepEqual(reading, { value: "None recorded", sub: "No public offer recorded", current: false });
-  assert.deepEqual(og.lines, ["Annual fee $795", reading.value, reading.sub]);
+  assert.deepEqual(og.lines, ["Annual fee $795", "Welcome offer: None recorded", "No public offer recorded"]);
   assert.equal(og.badge, null);
 });
 
@@ -46,12 +46,12 @@ test("an ended offer is not shown as current", () => {
   const og = cardOg(view({ ends: "2026-12-01" }));
   const reading = offerReading(view({ ends: "2026-12-01" }));
   assert.deepEqual(reading, { value: "Ended Dec 1, 2026", sub: "Not rechecked since", current: false });
-  assert.deepEqual(og.lines, ["Annual fee $795", reading.value, reading.sub]);
+  assert.deepEqual(og.lines, ["Annual fee $795", "Welcome offer: Ended Dec 1, 2026", "Not rechecked since"]);
   assert.equal(og.badge, null);
 });
 
 test("a card closed to new applicants says so instead of an offer", () => {
-  assert.deepEqual(cardOg(view({ status: "closed-to-new" })).lines, ["Annual fee $795", "None", "Not open to new applicants"]);
+  assert.deepEqual(cardOg(view({ status: "closed-to-new" })).lines, ["Annual fee $795", "Welcome offer: None", "Not open to new applicants"]);
 });
 
 test("a card name that repeats its issuer isn't doubled in the title", () => {
@@ -134,6 +134,15 @@ test("the hash is stable and changes with any field or the renderer version", ()
   const hashes = new Set([ogHash(base, "1"), ogHash(base, "2"), ...changed.map((c) => ogHash(c, "1"))]);
   assert.equal(hashes.size, changed.length + 2);
   assert.match(ogHash(base, "1"), /^[0-9a-f]{64}$/);
+});
+
+test("an image URL carries the first 8 hex characters of its hash, so a changed image gets a new URL", () => {
+  const hash = "0123456789abcdef".repeat(4);
+  assert.equal(ogVersion(hash), "01234567");
+  const manifest = { "/og/site.png": "aaaaaaaa", "/og/cards/a/b.png": "bbbbbbbb" };
+  assert.equal(ogImageUrl("/cards/a/b/", manifest), "/og/cards/a/b.png?v=bbbbbbbb");
+  assert.equal(ogImageUrl("/about/", manifest), "/og/site.png?v=aaaaaaaa");
+  assert.throws(() => ogImageUrl("/cards/a/c/", manifest), /\/og\/cards\/a\/c\.png/);
 });
 
 test("a page's image alt describes the preview of its title, and the site image has its own", () => {

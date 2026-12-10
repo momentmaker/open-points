@@ -48,9 +48,9 @@ jobs:
         uses: actions/cache@v4
         with:
           path: site/.cache/og
-          key: og-${{ hashFiles('site/scripts/og.ts', 'site/src/lib/og-card.ts') }}-${{ github.run_id }}
+          key: og-${{ hashFiles('site/scripts/og.ts', 'site/scripts/woff.ts', 'site/src/lib/og-card.ts') }}-${{ github.run_id }}
           restore-keys: |
-            og-${{ hashFiles('site/scripts/og.ts', 'site/src/lib/og-card.ts') }}-
+            og-${{ hashFiles('site/scripts/og.ts', 'site/scripts/woff.ts', 'site/src/lib/og-card.ts') }}-
       - name: Build
         env:
           OP_STATUS_DIR: ${{ runner.temp }}/status
