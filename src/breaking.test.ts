@@ -1,5 +1,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { readdirSync, readFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
 import { compareTrees, parseKindByFolder, reportText, treeFrom, type BreakingReport, type Tree } from "./breaking.js";
 
 const COMMON = "schema/v0/common.schema.json";
@@ -167,6 +170,57 @@ test("a new property added as required is a minor change", () => {
   );
   assertChange(report, `${STATE}#/required`, "minor", /new required property "added"/);
   assert.equal(report.minimum, "minor");
+});
+
+function requiring(edit: (state: Json) => void): BreakingReport {
+  return compare(changed((t) => edit(t.schemas[STATE])));
+}
+
+test("an existing optional property required by a then branch is breaking", () => {
+  const report = requiring((state) => {
+    state.allOf[0].then.properties.extra = { type: ["string", "null"] };
+    state.allOf[0].then.required = ["extra"];
+  });
+  assertChange(report, `${STATE}#/allOf/0/then/required`, "major", /new required property "extra"/);
+});
+
+test("a property required by a definition a then branch reaches through $ref is breaking", () => {
+  const withThenRef = (extra: Json) =>
+    changed((t) => {
+      t.schemas[STATE].$defs.extra = extra;
+      t.schemas[STATE].allOf[0].then = { $ref: "#/$defs/extra" };
+    });
+  const before = withThenRef({ additionalProperties: false, properties: { business: { type: "null" } } });
+  const after = withThenRef({ additionalProperties: false, properties: { business: { type: "null" }, extra: { type: "string" } }, required: ["extra"] });
+  assertChange(compareTrees(before, after, "1.0.0"), `${STATE}#/$defs/extra/required`, "major", /new required property "extra"/);
+});
+
+test("an overlay requiring a property of its $ref base is breaking", () => {
+  const OVERLAY = "schema/v0/thing.schema.json";
+  const overlay = (extra: Json) =>
+    changed((t) => (t.schemas[OVERLAY] = { $ref: "thing.state.schema.json", properties: { name: { type: "string" } }, ...extra }));
+  const report = compareTrees(overlay({}), overlay({ properties: { name: { type: "string" }, extra: { type: "string" } }, required: ["extra"] }), "1.0.0");
+  assertChange(report, `${OVERLAY}#/required`, "major", /new required property "extra"/);
+});
+
+test("a new required property on an open object is breaking", () => {
+  const report = requiring((state) => {
+    state.$defs.money.properties.note = { type: "string" };
+    state.$defs.money.required = ["note"];
+  });
+  assertChange(report, `${STATE}#/$defs/money/required`, "major", /new required property "note"/);
+});
+
+test("a new required, nullable field on the real card state schema is a minor change", () => {
+  const dir = join(dirname(fileURLToPath(import.meta.url)), "..", "schema", "v0");
+  const schemas = (): Record<string, Json> =>
+    Object.fromEntries(readdirSync(dir).map((file) => [`schema/v0/${file}`, JSON.parse(readFileSync(join(dir, file), "utf-8"))]));
+  const after = schemas();
+  const card = after["schema/v0/card.state.schema.json"];
+  card.properties.new_field = { type: ["string", "null"] };
+  card.required.push("new_field");
+  const report = compareTrees({ ...baseTree(), schemas: schemas() }, { ...baseTree(), schemas: after }, "1.0.0");
+  assert.deepEqual(report.changes, [{ pointer: "schema/v0/card.state.schema.json#/required", what: 'new required property "new_field"', minimum: "minor" }]);
 });
 
 test("a name required without a property schema is breaking", () => {
@@ -548,7 +602,7 @@ test("treeFrom builds ids from data files and parses the rest", () => {
 });
 
 test("treeFrom reads a missing redirects file as empty", () => {
-  const tree = treeFrom({ schemas: {}, kinds: `export type Kind = never;\nexport const KIND_BY_FOLDER = {};`, redirects: null, dataFiles: new Map() });
+  const tree = treeFrom({ schemas: {}, kinds: `export type Kind = "card";\nexport const KIND_BY_FOLDER = {};`, redirects: null, dataFiles: new Map() });
   assert.deepEqual(tree.redirects, {});
 });
 
@@ -567,6 +621,11 @@ test("treeFrom throws when kinds.ts has two Kind types", () => {
   assert.throws(() => treeFrom({ schemas: {}, kinds, redirects: null, dataFiles: new Map() }), /Kind type/);
 });
 
+test("treeFrom throws on a kinds.ts without semicolons instead of hiding its rules", () => {
+  const kinds = `export type Kind = "card" | "program"\nexport const KIND_BY_FOLDER = { cards: "card", programs: "program" }\nexport function kindOfId(id: string) {\n  const segments = id.split("/");\n  return KIND_BY_FOLDER[segments[1]] ?? null\n}\n`;
+  assert.throws(() => treeFrom({ schemas: {}, kinds, redirects: null, dataFiles: new Map() }), /Kind type/);
+});
+
 test("treeFrom reads a missing src/kinds.ts as no folders and an empty path rule", () => {
   const tree = treeFrom({ schemas: {}, kinds: null, redirects: null, dataFiles: new Map() });
   assert.deepEqual([tree.folders, tree.pathRule], [{}, ""]);
@@ -574,7 +633,7 @@ test("treeFrom reads a missing src/kinds.ts as no folders and an empty path rule
 
 test("treeFrom names a schema file it cannot parse", () => {
   assert.throws(
-    () => treeFrom({ schemas: { [STATE]: "{" }, kinds: `export type Kind = never;\nexport const KIND_BY_FOLDER = {};`, redirects: null, dataFiles: new Map() }),
+    () => treeFrom({ schemas: { [STATE]: "{" }, kinds: `export type Kind = "card";\nexport const KIND_BY_FOLDER = {};`, redirects: null, dataFiles: new Map() }),
     /thing\.state\.schema\.json/,
   );
 });
