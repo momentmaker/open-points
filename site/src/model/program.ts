@@ -249,7 +249,7 @@ export function programView(dataset: Dataset, id: string, today: string): Progra
   return { ...draft, summary: summarize(dataset, draft, today), basics };
 }
 
-const GROUPS: { type: ProgramType; label: string }[] = [
+export const PROGRAM_GROUPS: { type: ProgramType; label: string }[] = [
   { type: "bank", label: "Bank programs" },
   { type: "airline", label: "Airline programs" },
   { type: "hotel", label: "Hotel programs" },
@@ -262,5 +262,5 @@ export function programsIndex(dataset: Dataset, today: string): { type: ProgramT
     .map((e) => programView(dataset, e.id, today))
     .filter((v): v is ProgramView => v !== null)
     .sort(byName);
-  return GROUPS.map((g) => ({ ...g, programs: views.filter((v) => v.type === g.type) })).filter((g) => g.programs.length > 0);
+  return PROGRAM_GROUPS.map((g) => ({ ...g, programs: views.filter((v) => v.type === g.type) })).filter((g) => g.programs.length > 0);
 }

@@ -6,7 +6,7 @@ import { fileURLToPath } from "node:url";
 import { loadDataset } from "../../../src/dataset.js";
 import type { Kind } from "../../../src/kinds.js";
 import { REPO_ROOT } from "../lib/data.js";
-import { dataUrl, entityPath, hasPage, PAGE_KINDS, pagePath, PAGES_LIVE } from "./paths.js";
+import { dataDirUrl, dataUrl, entityPath, hasPage, PAGE_KINDS, pagePath, PAGES_LIVE } from "./paths.js";
 
 const SAMPLES: { kind: Kind; id: string; path: string }[] = [
   { kind: "card", id: "us/cards/amex/platinum", path: "/cards/amex/platinum/" },
@@ -82,4 +82,8 @@ test("no two entities in the real dataset share a site path, so program slugs ar
     seen.set(path, id);
   }
   assert.ok([...seen.values()].some((id) => id.startsWith("us/programs/")) && [...seen.values()].some((id) => id.startsWith("global/programs/")));
+});
+
+test("a data folder links to its listing on GitHub", () => {
+  assert.equal(dataDirUrl("us/transfers"), "https://github.com/momentmaker/open-points/tree/main/data/us/transfers");
 });

@@ -66,15 +66,17 @@ function moneyText(m: Money): string {
   return m.currency === "USD" ? money(m.amount) : `${(m.amount / 100).toLocaleString("en-US", { maximumFractionDigits: 2 })} ${m.currency}`;
 }
 
+export const NO_FEE = "None";
+
 function feeText(fee: TransferState["fee"]): string | null {
   if (fee === null) return null;
-  if (fee === "none") return "None";
+  if (fee === "none") return NO_FEE;
   if ("annual" in fee) return `${moneyText(fee.annual)} a year`;
   const cap = fee.cap === null ? ", cap not recorded" : fee.cap === "none" ? ", no cap" : `, up to ${moneyText(fee.cap)}`;
   return `${moneyText(fee.amount)} per ${points(fee.per_points)} points${cap}`;
 }
 
-function programType(dataset: Dataset, id: string, today: string): string {
+export function programType(dataset: Dataset, id: string, today: string): string {
   const entity = entityOf(dataset, id, id);
   const state = (stateOf(entity, { asOf: today }) ?? stateOf(entity)) as { type?: string } | null;
   if (typeof state?.type !== "string") throw new Error(`"${id}" has no program type`);

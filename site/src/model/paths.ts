@@ -1,6 +1,7 @@
 import { kindOfId, type Kind } from "../../../src/kinds.js";
 
-const DATA_URL = "https://github.com/momentmaker/open-points/blob/main/data/";
+const REPO_URL = "https://github.com/momentmaker/open-points";
+const DATA_URL = `${REPO_URL}/blob/main/data/`;
 
 const PAGE_PREFIX: Readonly<Partial<Record<Kind, string>>> = {
   card: "/cards/",
@@ -34,6 +35,10 @@ export function hasPage(id: string): boolean {
 
 export function dataUrl(id: string): string {
   return `${DATA_URL}${id}.json`;
+}
+
+export function dataDirUrl(dir: string): string {
+  return `${REPO_URL}/tree/main/data/${dir}`;
 }
 
 export function entityPath(id: string): string {

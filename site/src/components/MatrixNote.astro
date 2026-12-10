@@ -1,0 +1,14 @@
+---
+import type { MatrixNote } from "../model/matrix";
+import NameList from "./NameList.astro";
+
+interface Props {
+  note: MatrixNote;
+}
+
+const { note } = Astro.props;
+---
+
+{note.kind === "gate" && <>Only with <NameList items={note.cards} /></>}
+{note.kind === "ratio" && <><span class="num">{note.ratio}</span> with <NameList items={note.cards} /></>}
+{note.kind === "fee" && <>Fee: {note.fee}</>}

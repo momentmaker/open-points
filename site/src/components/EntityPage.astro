@@ -14,14 +14,14 @@ interface Props {
   path: string;
   name: string;
   rawUrl: string;
-  timeline: TimelineEntry[];
+  timeline?: TimelineEntry[];
   crumbs: { name: string; href: string }[];
   kicker?: string;
   kickerHref?: string;
   answer: string;
   jsonLd?: object[];
   readoutsLabel?: string;
-  noChanges: string;
+  noChanges?: string;
   fresh?: { date: string; text: string } | null;
 }
 
@@ -46,10 +46,12 @@ const breadcrumbs = breadcrumbJsonLd([...crumbs.map((crumb) => ({ name: crumb.na
 
   <slot />
 
-  <section aria-labelledby="changes">
-    <h2 id="changes">What changed, and when?</h2>
-    {timeline.length === 0 ? <p>{noChanges}</p> : <Timeline entries={timeline} />}
-  </section>
+  {timeline && (
+    <section aria-labelledby="changes">
+      <h2 id="changes">What changed, and when?</h2>
+      {timeline.length === 0 ? <p>{noChanges}</p> : <Timeline entries={timeline} />}
+    </section>
+  )}
 
   <footer class="meta">
     {fresh && (

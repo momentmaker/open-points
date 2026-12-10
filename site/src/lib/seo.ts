@@ -2,11 +2,12 @@ import type { AllianceView } from "../model/alliance.js";
 import type { CarrierView } from "../model/carrier.js";
 import type { AwardChartView, HotelChartView } from "../model/chart.js";
 import type { IssuerView } from "../model/issuer.js";
+import { groupCount, type TransferMatrix } from "../model/matrix.js";
 import { displayName } from "../model/names.js";
 import type { ProgramView } from "../model/program.js";
 import { withArticle } from "../model/summary.js";
 import type { CardOffer, CardView } from "../model/view.js";
-import { money, plural, points } from "./format.js";
+import { listText, money, plural, points } from "./format.js";
 import { VARIES } from "./labels.js";
 
 const TEXT_MAX = 160;
@@ -171,6 +172,16 @@ export function hotelChartTitle(v: HotelChartView): string {
 export function chartJsonLd(title: string, url: string, description: string, dateModified: string, program: { name: string; url: string }): object {
   const about = { "@type": "ProgramMembership", "@id": `${program.url}#program`, programName: program.name, url: program.url };
   return { "@context": "https://schema.org", "@type": "WebPage", "@id": url, url, name: title, description, dateModified, about };
+}
+
+const banksText = (m: TransferMatrix) => plural(m.rows.length, "bank currency", "bank currencies");
+
+export function matrixTitle(m: TransferMatrix): string {
+  return entityTitle("Transfer partners", [banksText(m), plural(m.columns.length, "partner program")]);
+}
+
+export function matrixDescription(m: TransferMatrix): string {
+  return entityDescription(`Transfer ratios from ${banksText(m)} to ${listText(m.groups.map(groupCount))}, with card limits, per-card ratios and fees.`);
 }
 
 export function breadcrumbJsonLd(items: { name: string; url: string }[]): object {

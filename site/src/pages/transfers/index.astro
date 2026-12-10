@@ -1,0 +1,258 @@
+---
+import EntityPage from "../../components/EntityPage.astro";
+import MatrixNote from "../../components/MatrixNote.astro";
+import NameList from "../../components/NameList.astro";
+import { siteData } from "../../lib/data";
+import { matrixDescription, matrixTitle, webPageJsonLd } from "../../lib/seo";
+import { transferMatrix, type MatrixNote as Note } from "../../model/matrix";
+import { dataDirUrl } from "../../model/paths";
+import { slugOf } from "../../model/program";
+
+const { dataset, today, dataDate } = siteData();
+const m = transferMatrix(dataset, today);
+const title = matrixTitle(m);
+const description = matrixDescription(m);
+const path = "/transfers/";
+const url = new URL(path, Astro.site).href;
+const noteOf = new Map(m.notes.map((note) => [note.n, note]));
+const noteFor = (n: number) => noteOf.get(n) as Note;
+const groupStarts = new Set(m.groups.slice(1).map((g) => m.columns.indexOf(g.programs[0])));
+const edge = (i: number) => (groupStarts.has(i) ? "start" : undefined);
+---
+
+<EntityPage
+  title={title}
+  description={description}
+  path={path}
+  name="Transfer partners"
+  rawUrl={dataDirUrl("us/transfers")}
+  crumbs={[{ name: "Programs", href: "/programs/" }]}
+  answer={m.summary}
+  jsonLd={[webPageJsonLd(title, url, description, m.lastChanged ?? dataDate)]}
+>
+  {m.rows.length > 0 && (
+    <section aria-labelledby="where">
+      <h2 id="where">Which bank points transfer where?</h2>
+      <p class="muted">
+        Each ratio reads bank points to partner points: 5:4 means 5 bank points become 4 miles or points.
+      </p>
+
+      <div class="grid-view">
+        <p class="muted">A small number after a ratio points to a note below the table. An empty cell means no transfer.</p>
+        <div class="panel matrix-wrap" role="region" aria-labelledby="matrix-caption" tabindex="0">
+          <table class="matrix">
+            <caption id="matrix-caption" class="visually-hidden">Transfer ratios, bank currencies by row and partner programs by column</caption>
+            <colgroup><col /></colgroup>
+            {m.groups.map((g) => <colgroup span={g.programs.length} />)}
+            <thead>
+              <tr>
+                <th scope="col" rowspan="2" class="corner">Bank currency</th>
+                {m.groups.map((g, i) => <th scope="colgroup" colspan={g.programs.length} class:list={["group", i > 0 && "start"]}><span>{g.label}</span></th>)}
+              </tr>
+              <tr>
+                {m.columns.map((program, i) => <th scope="col" class:list={["program", edge(i)]}><a href={program.path}>{program.name}</a></th>)}
+              </tr>
+            </thead>
+            <tbody>
+              {m.rows.map((row) => (
+                <tr>
+                  <th scope="row" class="bank"><a href={row.bank.path}>{row.bank.name}</a></th>
+                  {row.cells.map((cell, i) =>
+                    cell ? (
+                      <td class:list={["num", edge(i)]}>
+                        {cell.text}
+                        {cell.notes.length > 0 && (
+                          <sup class="refs">{cell.notes.map((n, k) => <>{k > 0 && ","}<a href={`#transfer-note-${n}`}><span class="visually-hidden">note </span>{n}</a></>)}</sup>
+                        )}
+                      </td>
+                    ) : (
+                      <td class:list={["none", edge(i)]}><span class="visually-hidden">No transfer</span></td>
+                    ),
+                  )}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+        {m.notes.length > 0 && (
+          <>
+            <h3 id="notes">Notes</h3>
+            <ol class="notes" aria-labelledby="notes">
+              {m.notes.map((note) => (
+                <li id={`transfer-note-${note.n}`}><MatrixNote note={note} /></li>
+              ))}
+            </ol>
+          </>
+        )}
+      </div>
+
+      <div class="list-view">
+        {m.rows.map((row) => (
+          <section class="panel bank-list" aria-labelledby={`bank-${slugOf(row.bank.id)}`}>
+            <h3 id={`bank-${slugOf(row.bank.id)}`}><a href={row.bank.path}>{row.bank.name}</a></h3>
+            <p class="muted count">{row.transfers} {row.transfers === 1 ? "partner" : "partners"}</p>
+            {row.sharedGate && <p class="gate">Every transfer only with <NameList items={row.sharedGate.cards} /></p>}
+            {row.partners.map((group) => (
+              <>
+                <h4 class="label">{group.label}</h4>
+                <ul class="partners">
+                  {group.items.map((item) => (
+                    <li>
+                      <span class="partner"><a href={item.program.path}>{item.program.name}</a></span>
+                      <span class="ratio num">{item.cell.text}</span>
+                      {item.cell.notes.filter((n) => n !== row.sharedGate?.n).map((n) => <span class="note"><MatrixNote note={noteFor(n)} /></span>)}
+                    </li>
+                  ))}
+                </ul>
+              </>
+            ))}
+          </section>
+        ))}
+      </div>
+
+      <p class="muted after">
+        Ended transfers aren't shown; each program's page lists the ones it has lost. Hotel and other programs that transfer to airlines are on their <a href="/programs/">program pages</a>.
+      </p>
+    </section>
+  )}
+
+  {m.noTransfers.length > 0 && (
+    <p>No open transfer recorded from <NameList items={m.noTransfers} />.</p>
+  )}
+</EntityPage>
+
+<style>
+  .grid-view { margin-block: var(--s4); }
+  .matrix-wrap {
+    position: relative;
+    padding: 0;
+    overflow: auto;
+    max-height: 85vh;
+    overscroll-behavior-x: contain;
+    scroll-padding-inline-start: 12rem;
+  }
+  .matrix {
+    width: auto;
+    border-collapse: separate;
+    border-spacing: 0;
+  }
+  .matrix thead {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+  }
+  .matrix th, .matrix td {
+    background: var(--panel);
+  }
+  .matrix th.corner {
+    position: sticky;
+    left: 0;
+    z-index: 3;
+    vertical-align: bottom;
+    border-right: 1px solid var(--line-strong);
+  }
+  .matrix th.group {
+    text-align: left;
+    border-bottom-color: var(--line);
+  }
+  .matrix th.group span {
+    position: sticky;
+    left: calc(12rem + var(--s3));
+  }
+  .matrix th.program {
+    vertical-align: bottom;
+    padding: var(--s2) var(--s1);
+    font-family: var(--f-text);
+    font-size: 0.8125rem;
+    text-transform: none;
+    letter-spacing: normal;
+    color: inherit;
+    text-align: center;
+  }
+  .matrix th.program a {
+    display: inline-block;
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    max-height: 9.5rem;
+    white-space: normal;
+    line-height: 1.2;
+    text-align: left;
+    font-weight: 500;
+    text-decoration: none;
+  }
+  .matrix th.program a:hover, .matrix th.program a:focus-visible { text-decoration: underline; }
+  .matrix .start { border-left: 1px solid var(--line-strong); }
+  .matrix th.bank {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    width: 12rem;
+    min-width: 12rem;
+    max-width: 12rem;
+    white-space: normal;
+    font-family: var(--f-text);
+    font-size: 0.875rem;
+    text-transform: none;
+    letter-spacing: normal;
+    color: inherit;
+    border-right: 1px solid var(--line-strong);
+    border-bottom-color: var(--line);
+  }
+  .matrix th.bank a { font-weight: 500; }
+  .matrix tbody tr:last-child th { border-bottom: none; }
+  .matrix td {
+    text-align: center;
+    white-space: nowrap;
+    padding-inline: var(--s2);
+  }
+  .refs {
+    margin-inline-start: 1px;
+    font-size: 0.6875rem;
+    line-height: 0;
+  }
+  .refs a {
+    color: var(--signal-ink);
+    text-decoration: none;
+    padding-inline: 1px;
+  }
+  .refs a:hover { text-decoration: underline; }
+  #notes { margin-top: var(--s5); }
+  .notes {
+    margin: 0;
+    padding-inline-start: var(--s5);
+    max-width: var(--measure);
+    font-size: 0.875rem;
+  }
+  .notes li { padding: 2px var(--s1); border-radius: var(--r-chip); }
+  .notes li:target { background: var(--signal-bg); }
+
+  .list-view { display: none; }
+  .bank-list { margin-block: var(--s3); padding: var(--s3) var(--s3) var(--s2); }
+  .bank-list h3 { margin-bottom: 0; }
+  .bank-list .count { margin-bottom: var(--s2); font-size: 0.875rem; }
+  .bank-list h4 { margin: var(--s3) 0 var(--s1); }
+  .gate { font-size: 0.875rem; }
+  .partners { margin: 0; padding: 0; list-style: none; }
+  .partners li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0 var(--s3);
+    padding-block: var(--s2);
+    border-top: 1px solid var(--line);
+    font-size: 0.9375rem;
+  }
+  .partners li:first-child { border-top: none; }
+  .partners .ratio { text-align: right; }
+  .partners .note {
+    grid-column: 1 / -1;
+    color: var(--ink-2);
+    font-size: 0.8125rem;
+  }
+  .after { margin-top: var(--s4); font-size: 0.875rem; }
+
+  @media (max-width: 719.98px) {
+    .grid-view { display: none; }
+    .list-view { display: block; }
+  }
+</style>
