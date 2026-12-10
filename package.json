@@ -27,6 +27,7 @@
     "test": "node --import tsx --test \"src/**/*.test.ts\" \"pipelines/**/*.test.ts\" \"site/src/**/*.test.ts\" \"site/scripts/**/*.test.ts\"",
     "typecheck": "tsc --noEmit",
     "validate": "tsx scripts/validate.ts",
+    "check-breaking": "tsx scripts/check-breaking.ts",
     "format": "tsx scripts/format.ts",
     "build": "tsx scripts/build.ts",
     "snapshot": "tsx scripts/snapshot.ts",

@@ -7,9 +7,19 @@ export type Redirects = Readonly<Record<string, string>>;
 const FILE = "redirects.json";
 
 export function loadRedirects(root: string): Redirects {
+  let text: string;
+  try {
+    text = readFileSync(join(root, FILE), "utf-8");
+  } catch (e) {
+    throw new Error(`${FILE}: ${(e as Error).message}`);
+  }
+  return parseRedirects(text);
+}
+
+export function parseRedirects(text: string): Redirects {
   let parsed: unknown;
   try {
-    parsed = JSON.parse(readFileSync(join(root, FILE), "utf-8"));
+    parsed = JSON.parse(text);
   } catch (e) {
     throw new Error(`${FILE}: ${(e as Error).message}`);
   }
