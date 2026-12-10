@@ -21,7 +21,6 @@ interface Props {
 
 const { title, description, path, jsonLd = [], noindex = false, feed, searchTitle } = Astro.props;
 const searchKind = resultKind(kindOfPagePath(path));
-const searchMeta = searchTitle ? `kind:${searchKind}, title:${searchTitle}` : `kind:${searchKind}`;
 const fullTitle = path === "/" ? title : `${title} · open-points`;
 const url = new URL(path, Astro.site).href;
 ---
@@ -44,6 +43,7 @@ const url = new URL(path, Astro.site).href;
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
+    {searchTitle && !noindex && <meta name="op:search-title" content={searchTitle} data-pagefind-meta="title[content]" />}
     {feed && <link rel="alternate" type="application/atom+xml" title={feed.title} href={new URL(feed.atom, Astro.site).href} />}
     {feed && <link rel="alternate" type="application/feed+json" title={feed.title} href={new URL(feed.json, Astro.site).href} />}
     <script is:inline>
@@ -56,7 +56,7 @@ const url = new URL(path, Astro.site).href;
   </head>
   <body>
     <Header path={path} />
-    <main id="main" data-pagefind-body={noindex ? undefined : ""} data-pagefind-meta={noindex ? undefined : searchMeta} data-pagefind-filter={noindex ? undefined : `kind:${searchKind}`}>
+    <main id="main" data-pagefind-body={noindex ? undefined : ""} data-pagefind-meta={noindex ? undefined : `kind:${searchKind}`} data-pagefind-filter={noindex ? undefined : `kind:${searchKind}`}>
       <div class="wrap">
         <slot />
       </div>

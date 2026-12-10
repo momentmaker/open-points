@@ -42,10 +42,11 @@ import SearchBox from "./SearchBox.astro";
         event.preventDefault();
         dialog.close();
       } else if (event.key === "Tab" && close) {
-        const edge = event.shiftKey ? input : close;
-        if (document.activeElement !== edge) return;
+        const order = [input, close];
+        const at = order.findIndex((el) => el === document.activeElement);
+        const next = at === -1 ? (event.shiftKey ? close : input) : order[(at + (event.shiftKey ? -1 : 1) + order.length) % order.length]!;
         event.preventDefault();
-        (event.shiftKey ? close : input).focus();
+        next.focus();
       }
     });
     addEventListener("pageshow", (event) => {

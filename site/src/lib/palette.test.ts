@@ -13,7 +13,7 @@ const AEROPLAN: Target = { name: "Aeroplan", path: "/programs/aeroplan/", kind: 
 const AEROPLAN_CARD: Target = { name: "Chase Aeroplan® Card", path: "/cards/chase/aeroplan/", kind: "Card" };
 
 const ENTRIES: AliasEntry[] = [
-  { target: ANA, names: ["ANA", "NH"], ids: ["nh"] },
+  { target: ANA, names: ["ANA"], ids: [], codes: ["NH"] },
   { target: RESERVE, names: ["Chase Sapphire Reserve®", "Sapphire Reserve®"], ids: ["chase sapphire-reserve", "sapphire-reserve"] },
   { target: UR, names: ["Chase Ultimate Rewards"], ids: ["chase-ur"] },
   { target: CHASE, names: ["Chase"], ids: ["chase"] },
@@ -35,10 +35,11 @@ test("normalizing ignores case, marks, accents, punctuation and extra spaces, an
   assert.equal(normalize("Business℠"), "business");
 });
 
-test("an IATA code jumps to its airline, whatever the case", () => {
+test("an IATA code jumps to its airline only when typed in capitals, so short words still search", () => {
   assert.deepEqual(jumps("NH"), ["/airlines/nh/"]);
-  assert.deepEqual(jumps("nh"), ["/airlines/nh/"]);
-  assert.deepEqual(jumps(" Nh "), ["/airlines/nh/"]);
+  assert.deepEqual(jumps(" NH "), ["/airlines/nh/"]);
+  assert.deepEqual(jumps("nh"), []);
+  assert.deepEqual(jumps("Nh"), []);
 });
 
 test("an exact name or recorded id jumps to its page", () => {

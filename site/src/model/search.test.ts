@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { join } from "node:path";
 import { loadDataset } from "../../../src/dataset.js";
 import { REPO_ROOT } from "../lib/data.js";
-import { aliasIndex, normalize, parseQuery } from "../lib/palette.js";
+import { aliasIndex, parseQuery } from "../lib/palette.js";
 import { entityPages } from "./pages.js";
 import { card, cardState } from "./fixtures.js";
 import { programDataset } from "./program-fixtures.js";
@@ -25,13 +25,28 @@ test("a card jumps by its full name, its own name and its id", () => {
   assert.deepEqual(jump("test-bank premier"), ["Card /cards/test-bank/premier/"]);
 });
 
-test("a card whose name starts with its issuer's also jumps by the rest of its name, and by its own id", () => {
-  const gold = card("us/cards/test-bank/gold-card", cardState({ name: { en: "Test Bank Gold®" }, family: "gold" }));
+test("a card whose name starts with its issuer's also jumps by the rest of its name and by issuer and id, but not by a bare id word", () => {
+  const gold = card("us/cards/test-bank/gold", cardState({ name: { en: "Test Bank Gold Rewards®" }, family: "gold" }));
   const ds = programDataset([gold]);
   const goldIndex = aliasIndex(searchEntries(ds, TODAY, entityPages(ds, TODAY)));
-  for (const query of ["Test Bank Gold", "gold", "gold card"]) {
-    assert.deepEqual(parseQuery(query, goldIndex).jumps.map((t) => t.path), ["/cards/test-bank/gold-card/"], query);
+  for (const query of ["Test Bank Gold Rewards", "gold rewards", "test-bank gold"]) {
+    assert.deepEqual(parseQuery(query, goldIndex).jumps.map((t) => t.path), ["/cards/test-bank/gold/"], query);
   }
+  assert.deepEqual(parseQuery("gold", goldIndex).jumps, []);
+});
+
+test("in the real dataset, common card words search instead of jumping, and issuer plus id jumps", () => {
+  const { dataset: real } = loadDataset(join(REPO_ROOT, "data"));
+  const pages = entityPages(real, TODAY);
+  const realIndex = aliasIndex(searchEntries(real, TODAY, pages));
+  for (const word of ["platinum", "gold", "blue", "green", "frontier", "venture"]) assert.deepEqual(parseQuery(word, realIndex).jumps, [], word);
+  assert.deepEqual(parseQuery("amex platinum", realIndex).jumps.map((t) => t.path), ["/cards/amex/platinum/"]);
+});
+
+test("an airline's code jumps only when typed in capitals", () => {
+  assert.deepEqual(jump("TA"), ["Airline /airlines/ta/"]);
+  assert.deepEqual(jump("ta"), []);
+  assert.deepEqual(jump("Ta"), []);
 });
 
 test("a program jumps by name and by its id; its chart only by the chart's own name", () => {
@@ -54,5 +69,5 @@ test("every page in the real dataset can be reached by its name", () => {
   for (const page of pages) {
     assert.ok(parseQuery(page.name, realIndex).jumps.some((t) => t.path === page.path), `${page.name} (${page.id})`);
   }
-  for (const code of ["NH", "BA", "UA"]) assert.ok(realIndex.aliases[normalize(code)], code);
+  for (const code of ["NH", "BA", "UA", "AS"]) assert.equal(realIndex.codes[code]?.length, 1, code);
 });

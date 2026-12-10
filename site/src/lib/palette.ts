@@ -35,11 +35,14 @@ export interface AliasEntry {
   target: Target;
   names: string[];
   ids: string[];
+  /** Matched exactly as written, so "AS" jumps to an airline and "as" is just a word. */
+  codes?: string[];
 }
 
 export interface AliasIndex {
   targets: Target[];
   aliases: Record<string, number[]>;
+  codes: Record<string, number[]>;
 }
 
 export interface Hit {
@@ -95,22 +98,26 @@ export function aliasIndex(entries: AliasEntry[]): AliasIndex {
     if (!tiers.has(key)) tiers.set(key, { names: new Set(), ids: new Set() });
     tiers.get(key)![tier].add(i);
   };
-  for (const { target, names, ids } of entries) {
+  const codes: Record<string, number[]> = {};
+  for (const { target, names, ids, codes: own = [] } of entries) {
     const i = position.get(target)!;
     for (const name of names) add(name, "names", i);
     for (const id of ids) add(id, "ids", i);
+    for (const code of own) if (!(codes[code] ??= []).includes(i)) codes[code]!.push(i);
   }
   const ascending = (set: Set<number>) => [...set].sort((a, b) => a - b);
   const aliases: Record<string, number[]> = {};
   for (const [key, { names, ids }] of tiers) aliases[key] = [...ascending(names), ...ascending(ids).filter((i) => !names.has(i))];
-  return { targets, aliases };
+  for (const list of Object.values(codes)) list.sort((a, b) => a - b);
+  return { targets, aliases, codes };
 }
 
 export function parseQuery(query: string, index: AliasIndex | null, shortcuts: readonly Shortcut[] = SHORTCUTS): ParsedQuery {
   const text = query.trim();
   const key = normalize(text);
   if (!key) return { text: "", jumps: [] };
-  const found = [...shortcuts.flatMap((shortcut) => shortcut(key)), ...(index?.aliases[key] ?? []).map((i) => index!.targets[i]!)];
+  const matches = [...(index?.codes[text] ?? []), ...(index?.aliases[key] ?? [])];
+  const found = [...shortcuts.flatMap((shortcut) => shortcut(key)), ...matches.map((i) => index!.targets[i]!)];
   const jumps = found.filter((t, i) => found.findIndex((u) => u.path === t.path) === i);
   return { text, jumps };
 }

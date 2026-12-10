@@ -30,6 +30,13 @@ export function isNoindex(html: string): boolean {
   return /<meta\s+name="robots"\s+content="[^"]*noindex/.test(html);
 }
 
+export function pagefindMetaProblems(html: string): string[] {
+  return [...html.matchAll(/data-pagefind-meta="([^"]*)"/g)]
+    .map(([, value]) => value!)
+    .filter((value) => value.includes(","))
+    .map((value) => `Pagefind meta "${value}" has a comma; Pagefind would split it`);
+}
+
 export function searchProblems(aliasJson: string | null, files: Set<string>, pages: Set<string>): string[] {
   const problems: string[] = [];
   if (!files.has("/pagefind/pagefind.js")) problems.push("the Pagefind index is missing (run pagefind after astro build)");

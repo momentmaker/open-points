@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { brokenLinks, feedProblems, isNoindex, missingCardPages, pageProblems, searchProblems, sitemapGaps, strayFeeds } from "./check-lib.js";
+import { brokenLinks, feedProblems, isNoindex, pagefindMetaProblems, missingCardPages, pageProblems, searchProblems, sitemapGaps, strayFeeds } from "./check-lib.js";
 
 const good = `<html><head><title>X · open-points</title><meta name="description" content="d"><link rel="canonical" href="https://op.iexj.com/cards/"><script type="application/ld+json">{"a":1}</script></head><body><h1>X</h1><a href="/about/">a</a></body></html>`;
 
@@ -64,4 +64,9 @@ test("a noindex page needs no canonical but still needs a title, a description, 
   const bad = noindexPage.replace(/<title>[^<]*<\/title>/, "").replace("<h1>Search</h1>", "<h1>A</h1><h1>B</h1>").replace("</head>", `<script type="application/ld+json">{nope</script></head>`);
   assert.deepEqual(pageProblems(bad, "/search/", { noindex: true }), ["missing <title>", "more than one <h1>", "JSON-LD does not parse"]);
   assert.ok(pageProblems(noindexPage, "/search/").some((p) => p.startsWith("canonical is missing")));
+});
+
+test("inline Pagefind meta is one key:value without commas; values with commas go through an attribute", () => {
+  assert.deepEqual(pagefindMetaProblems(`<main data-pagefind-meta="kind:Card"><meta data-pagefind-meta="title[content]" content="Cards, points and more">`), []);
+  assert.deepEqual(pagefindMetaProblems(`<main data-pagefind-meta="kind:Page, title:Cards, points">`), ["Pagefind meta \"kind:Page, title:Cards, points\" has a comma; Pagefind would split it"]);
 });

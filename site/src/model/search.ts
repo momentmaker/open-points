@@ -10,18 +10,14 @@ function withoutIssuer(name: unknown, issuerName: string): string | null {
   return name.slice(issuerName.length + 1);
 }
 
-function recorded(dataset: Dataset, today: string, page: EntityBasics, state: State): Pick<AliasEntry, "names" | "ids"> {
-  const segments = page.id.split("/").slice(2);
-  const id = segments.join(" ");
+function recorded(dataset: Dataset, today: string, page: EntityBasics, state: State): Omit<AliasEntry, "target"> {
+  const id = page.id.split("/").slice(2).join(" ");
   const strings = (list: unknown[]) => list.filter((a): a is string => typeof a === "string");
   switch (page.kind) {
     case "card":
-      return {
-        names: strings([page.name, state.name?.en, withoutIssuer(state.name?.en, entityName(dataset, state.issuer, today, page.id))]),
-        ids: [id, segments.at(-1)!],
-      };
+      return { names: strings([page.name, state.name?.en, withoutIssuer(state.name?.en, entityName(dataset, state.issuer, today, page.id))]), ids: [id] };
     case "carrier":
-      return { names: strings([page.name, state.iata]), ids: [] };
+      return { names: [page.name], ids: [], codes: strings([state.iata]) };
     case "program":
     case "alliance":
     case "issuer":
@@ -31,7 +27,7 @@ function recorded(dataset: Dataset, today: string, page: EntityBasics, state: St
   }
 }
 
-/** A page can be jumped to by its name and by names, codes and ids recorded for it; nothing here is invented. Chart ids are left out because they repeat their program's. */
+/** A page can be jumped to by its name and by names, codes and ids recorded for it; nothing here is invented. A card's id only counts with its issuer ("amex platinum", not "platinum"), and chart ids are left out because they repeat their program's. */
 export function searchEntries(dataset: Dataset, today: string, pages: EntityBasics[]): AliasEntry[] {
   return pages.map((page) => {
     const entity = entityOf(dataset, page.id, page.id);
