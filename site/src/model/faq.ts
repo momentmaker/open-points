@@ -46,16 +46,27 @@ function offerAmount(p: { points: number; upTo: boolean }): string {
   return `${seriesPoints(p)}${p.upTo ? ` ${VARIES}` : ""}`;
 }
 
+type SeriesStamp = Parameters<typeof seriesWhen>[0];
+
+const backAt = (amount: string, last: SeriesStamp, first: SeriesStamp) =>
+  `It's back at ${amount}, ${lowerFirst(seriesWhen(last, true).text)}, the same as it was ${lowerFirst(seriesWhen(first, false).text)}.`;
+
+function changedFrom(firstAmount: string, first: SeriesStamp, lastAmount: string, last: SeriesStamp, historical: boolean): string {
+  const was = `It was ${firstAmount}, ${lowerFirst(seriesWhen(first, false).text)}`;
+  const now = historical
+    ? `the last one we recorded was ${lastAmount}, ${lowerFirst(seriesWhen(last, false).text)}. None of them is current.`
+    : `it's ${lastAmount} now, ${lowerFirst(seriesWhen(last, true).text)}.`;
+  return `${was}; ${now}`;
+}
+
 function offerChangeAnswer(v: CardView): string | null {
   const [first] = v.offerSeries;
   const last = v.offerSeries.at(-1);
   if (v.offerSeries.length < 2 || !first || !last) return null;
   const historical = isHistorical(v);
-  const was = `It was ${offerAmount(first)}, ${lowerFirst(seriesWhen(first, false).text)}`;
-  const now = historical
-    ? `the last one we recorded was ${offerAmount(last)}, ${lowerFirst(seriesWhen(last, false).text)}. None of them is current.`
-    : `it's ${offerAmount(last)} now, ${lowerFirst(seriesWhen(last, true).text)}.`;
-  const sentence = `${was}; ${now}`;
+  const sentence = !historical && first.points === last.points && first.upTo === last.upTo
+    ? backAt(offerAmount(last), last, first)
+    : changedFrom(offerAmount(first), first, offerAmount(last), last, historical);
   const allPoints = v.offerSeries.map((o) => o.points);
   const [low, high] = [Math.min(...allPoints), Math.max(...allPoints)];
   const between = !v.offerSeries.some((o) => o.upTo) && (low < Math.min(first.points, last.points) || high > Math.max(first.points, last.points));
@@ -66,7 +77,8 @@ function feeChangeAnswer(v: CardView): string | null {
   const [first] = v.feeSeries;
   const last = v.feeSeries.at(-1);
   if (v.feeSeries.length < 2 || !first || !last) return null;
-  return `It was ${money(first.cents)}, ${lowerFirst(seriesWhen(first, false).text)}; it's ${money(last.cents)} now, ${lowerFirst(seriesWhen(last, true).text)}.`;
+  if (first.cents === last.cents) return backAt(money(last.cents), last, first);
+  return changedFrom(money(first.cents), first, money(last.cents), last, false);
 }
 
 export function feeHistoryLead(v: CardView): string | null {
@@ -139,7 +151,8 @@ function earnedAnswer(v: ProgramView): string {
 function inAnswer(v: ProgramView): string {
   if (v.transfersIn.length === 0) return `We haven't recorded any program that transfers to ${v.name}.`;
   const names = listText(v.transfersIn.map((l) => l.from.name));
-  return `${names} ${v.transfersIn.length === 1 ? "transfers" : "transfer"} to ${v.name}. The ratio is points sent to points received.`;
+  const gate = v.transfersIn.some((l) => l.requiresAnyCard !== null) ? "; some only from certain cards (of the cards we track)" : "";
+  return `${names} ${v.transfersIn.length === 1 ? "transfers" : "transfer"} to ${v.name}${gate}. The ratio is points sent to points received.`;
 }
 
 export const outGate = (v: ProgramView) => (v.type === "bank" ? sharedGate(v.transfersOut) : null);

@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { cardFaq, faqJsonLd, programFaq } from "./faq.js";
 import { programView } from "./program.js";
-import { baseEntities, boardDataset, BASIC, card, cardState, CLOSED, dataset, fixtureDataset, knownCardView, offer, pointsReward, PREMIER, upTo } from "./fixtures.js";
+import { baseEntities, boardDataset, BASIC, card, cardState, CLOSED, dataset, event, fee, fixtureDataset, knownCardView, offer, pointsReward, PREMIER, upTo } from "./fixtures.js";
 import { AIR, BANK, HOTEL_PROGRAM, SILENT_AIR, SOLO_AIR, chart, programDataset, transfer } from "./program-fixtures.js";
 
 const TODAY = "2026-12-09";
@@ -148,9 +148,15 @@ test("a program with no transfer partners says it hasn't recorded any", () => {
 
 test("an airline answers where its points come from and whether it has a chart", () => {
   const faqs = answers(programFaq(program(AIR)));
-  assert.equal(faqs["Where do Test Air points come from?"], "Test Hotel and Test Points transfer to Test Air. The ratio is points sent to points received.");
+  assert.equal(faqs["Where do Test Air points come from?"], "Test Hotel and Test Points transfer to Test Air; some only from certain cards (of the cards we track). The ratio is points sent to points received.");
   assert.equal(faqs["Does Test Air have an award chart?"], "Yes. Test Air prices awards by a published chart.");
   assert.equal(Object.keys(faqs).includes("Where can Test Air points go?"), false);
+});
+
+test("sources open to every card carry no card qualifier", () => {
+  const open = transfer(BANK, AIR, { requires_any_card: [] });
+  const answer = answers(programFaq(program(AIR, [open])))["Where do Test Air points come from?"];
+  assert.equal(answer, "Test Hotel and Test Points transfer to Test Air. The ratio is points sent to points received.");
 });
 
 test("a dynamic or unrecorded chart is answered as the page answers it", () => {
@@ -173,4 +179,26 @@ test("faqJsonLd is null for no questions and a FAQPage otherwise", () => {
     "@type": "FAQPage",
     mainEntity: [{ "@type": "Question", name: "Q?", acceptedAnswer: { "@type": "Answer", text: "A." } }],
   });
+});
+
+function backToStart() {
+  const o = (points: number) => offer([pointsReward(points)], 400000, 3);
+  const offers = (key: string, effective: string, from: number, to: number) => event(key, effective, [{ op: "set", path: "/offers/public", from: o(from), to: o(to) }]);
+  const fees = (key: string, effective: string, from: number, to: number) => event(key, effective, [{ op: "set", path: "/annual_fee", from: fee(from), to: fee(to) }]);
+  const events = [
+    offers("2021-01-offers-public", "2021-01-01", 100000, 80000),
+    offers("2024-06-offers-public", "2024-06-01", 80000, 100000),
+    fees("2022-01-annual-fee", "2022-01-01", 55000, 79500),
+    fees("2025-06-annual-fee", "2025-06-23", 79500, 55000),
+  ];
+  const premier = card(PREMIER, cardState({ offers: { public: o(100000) } }), events);
+  return answers(cardFaq(knownCardView(dataset([...baseEntities(), premier]), PREMIER, TODAY, null), CATEGORIES));
+}
+
+test("an offer that is back where it started says so instead of repeating itself, and keeps the range", () => {
+  assert.equal(backToStart()["How has the welcome offer changed?"], "It's back at 100,000 points, since Jun 1, 2024, the same as it was from Jan 1, 2019. In between, offers ranged from 80,000 to 100,000 points.");
+});
+
+test("a fee that is back where it started says so", () => {
+  assert.equal(backToStart()["How has the annual fee changed?"], "It's back at $550, since Jun 23, 2025, the same as it was from Jan 1, 2019.");
 });
