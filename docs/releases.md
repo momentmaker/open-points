@@ -42,7 +42,7 @@ The npm package (`open-points`) carries the same data. See "The npm package" bel
 npm i open-points
 ```
 
-It needs Node 22.13 or newer. The package is built from the release tag, so version `X.Y.Z` of the package holds the data of release `vX.Y.Z`. The first npm version is 0.2.0; v0.1.0 has no package.
+It needs Node 22.13 or newer. The package is built from the release tag, so version `X.Y.Z` of the package holds the data of release `vX.Y.Z`. The first npm version is 0.2.1. v0.1.0 has no package, and 0.2.0 was published and then withdrawn (see "The first npm publish").
 
 **In Node.** The functions answer from the bundled data, for today's local date and for new applicants:
 
@@ -61,7 +61,7 @@ Other exports are `program`, `entity`, `list`, `search`, `changes`, `routes`, `e
 ```js
 import { createOpenPoints } from "open-points/core";
 
-const response = await fetch("https://cdn.jsdelivr.net/npm/open-points@0.2.0/build/dataset.json");
+const response = await fetch("https://cdn.jsdelivr.net/npm/open-points@0.2.1/build/dataset.json");
 const op = createOpenPoints(await response.json());
 op.card("us/cards/chase/sapphire-reserve");
 ```
@@ -228,6 +228,7 @@ Publishing is off until the repository variable `NPM_PUBLISH` is `on`. When it i
 - After the GitHub Release, the run publishes from the release worktree with `npm publish --access public`. Provenance is attached automatically.
 - A version already on npm (`npm view open-points@<version> version`) is logged and skipped.
 - A tag whose worktree has no package build, such as v0.1.0, logs "<tag> predates the npm package; not published." and moves on.
+- Never retry v0.2.0 with publishing on. It was unpublished, and npm refuses a version number that was ever published, so that publish fails.
 - A dry run with `--npm` also runs `npm publish --dry-run` and writes `release-dry-run/package-files.txt`. Without it, a dry run does neither.
 - `repository.url` in `package.json` must stay `git+https://github.com/momentmaker/open-points.git`, because trusted publishing matches it to the repository. A test pins it.
 
@@ -237,13 +238,15 @@ Publishing is off until the repository variable `NPM_PUBLISH` is `on`. When it i
 
 ### The first npm publish
 
-v0.1.0 has no package build, so v0.2.0 is the first npm version, a minor bump because it adds the library. npm's trusted publishing can't be set up for a package that doesn't exist yet, so the first publish is by hand. Do this once.
+npm's trusted publishing can't be set up for a package that doesn't exist yet, so the first publish is by hand.
 
-1. **Cut v0.2.0** with `NPM_PUBLISH` unset. Run the release workflow with `bump: minor` as a dry run first (`gh workflow run release.yml -f bump=minor -f dry_run=true`), read the summary, then for real (`-f dry_run=false`). It tags v0.2.0 and makes the GitHub Release; the npm step logs that publishing is off. If a weekly release runs between the merge and this step, it cuts v0.1.x with the package but doesn't publish it; this step still cuts v0.2.0, and "predates the npm package" then applies only to v0.1.0.
-2. **Publish it from a clean worktree of the tag**, not from your working checkout. A checkout keeps ignored files from other builds (`build/current/`, `dist/`), and they would ship. Make the worktree and look at what would be published:
+v0.1.0 has no package build. v0.2.0 was the first release with one: it was published by hand on Dec 11, 2026 and unpublished the same day, to move the package to the `momentmaker` npm account. npm never reuses a version number and blocks a fully unpublished name for 24 hours, so the first npm version is 0.2.1, cut after the block lifted. The v0.2.0 tag and GitHub Release stay as they are.
+
+1. **Cut v0.2.1** with `NPM_PUBLISH` unset. Run the release workflow with `bump: patch` as a dry run first (`gh workflow run release.yml -f bump=patch -f dry_run=true`), read the summary, then for real (`-f dry_run=false`). It tags v0.2.1 and makes the GitHub Release; the npm step logs that publishing is off. Merge the v0.2.0 changelog PR first, or the v0.2.1 one conflicts with it.
+2. **Publish it from a clean worktree of the tag**, signed in to npm as `momentmaker`, not from your working checkout. A checkout keeps ignored files from other builds (`build/current/`, `dist/`), and they would ship. Make the worktree and look at what would be published:
 
    ```
-   git fetch --tags && git worktree add /tmp/op-v0.2.0 v0.2.0 && cd /tmp/op-v0.2.0
+   git fetch --tags && git worktree add /tmp/op-v0.2.1 v0.2.1 && cd /tmp/op-v0.2.1
    npm publish --dry-run
    ```
 
@@ -251,12 +254,14 @@ v0.1.0 has no package build, so v0.2.0 is the first npm version, a minor bump be
 
    ```
    npm publish --access public
-   cd - && git worktree remove /tmp/op-v0.2.0
+   cd - && git worktree remove /tmp/op-v0.2.1
    ```
+
+   A new package takes about 10 minutes to process. Until then the registry shows only a `0.0.0-stage` placeholder; that is normal, and nothing needs approving.
 3. **Add the trusted publisher** on npmjs.com, in the package's settings: GitHub Actions, owner `momentmaker`, repository `open-points`, workflow `release.yml`, no environment, and allow direct `npm publish`. A new trusted publisher expires after 2 days unless a publish goes through it, so do this on a Saturday or Sunday, before Monday's weekly release. If that week has no release, delete the setting and add it again before the next one.
 4. **Set `NPM_PUBLISH` to `on`:** Settings, Secrets and variables, Actions, Variables.
 
-Then check it: `npm view open-points version` prints `0.2.0`, and in a scratch folder `npm i open-points && npx open-points card us/cards/chase/sapphire-reserve` answers. The next release publishes itself and shows the provenance badge; v0.2.0, published by hand, has none.
+Then check it: `npm view open-points version` prints `0.2.1`, and in a scratch folder `npm i open-points && npx open-points card us/cards/chase/sapphire-reserve` answers. The next release publishes itself and shows the provenance badge; v0.2.1, published by hand, has none.
 
 ### Owner settings and caveats
 
