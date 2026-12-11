@@ -354,3 +354,24 @@ test("USD prints as the site does and other currencies in their own digits", () 
   assert.match(fee(79550, "USD"), /^\/annual_fee\/amount: \$795\.50$/m);
   assert.match(fee(30000, "JPY"), /^\/annual_fee\/amount: ¥30,000$/m);
 });
+
+const BEFORE_DATA = ["--as-of", "2019-06-01"];
+const UNKNOWN_TOOLS: Array<[string, string[], string]> = [
+  ["routes", ["routes", "us/programs/test-points", "XA"], "some of the programs, transfers, airlines and alliances"],
+  ["award", ["award", XA_PROGRAM, "JFK", "HND", "--cabin", "business", "--carrier", "XA"], "the program, the airline, its award chart or an alliance"],
+  ["eligibility", ["eligibility", CARD, "--history", "history.json"], "some of the rules, issuers and cards"],
+];
+
+for (const [name, argv, what] of UNKNOWN_TOOLS) {
+  test(`${name} before the data's first record prints the unknown line and exits 0`, () => {
+    const out = run(...argv, ...BEFORE_DATA);
+    assert.equal(out.code, 0, out.stderr);
+    assert.equal(out.stdout, `Unknown on Jun 1, 2019: open-points has no record of ${what} on this date.\n`);
+  });
+
+  test(`${name} --json before the data's first record prints null`, () => {
+    const out = run(...argv, ...BEFORE_DATA, "--json");
+    assert.equal(out.code, 0, out.stderr);
+    assert.equal(out.stdout, "null\n");
+  });
+}

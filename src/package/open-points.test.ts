@@ -120,7 +120,7 @@ test("routes follow redirects for the program, the carrier and the cards held", 
   const forCard = transferState("us/programs/test-points", "global/programs/xa-miles", { requires_any_card: [CARD] });
   const op = createOpenPoints(file({ ...smallWorld(), [transfer]: timeline("transfer", transfer, forCard) }, redirects), { today: TODAY });
   const direct = op.routes("us/programs/test-points", "global/carriers/xa", { holding: [CARD] });
-  assert.ok(direct.length > 0);
+  assert.ok((direct?.length ?? 0) > 0);
   assert.deepEqual(op.routes("us/programs/old-points", "global/carriers/old-xa", { holding: [OLD_CARD] }), direct);
 });
 
@@ -128,7 +128,7 @@ test("awardPrice follows a redirected program", () => {
   const op = createOpenPoints(file(chartWorld(), { "global/programs/old-miles": "global/programs/xa-miles" }), { today: TODAY });
   const request = { from: "JFK", to: "NRT", cabin: "business" as const, carrier: "global/carriers/xb" };
   const direct = op.awardPrice({ ...request, program: "global/programs/xa-miles" });
-  assert.equal(direct.status, "priced");
+  assert.equal(direct?.status, "priced");
   assert.deepEqual(op.awardPrice({ ...request, program: "global/programs/old-miles" }), direct);
 });
 
@@ -179,4 +179,82 @@ test("search and changes need a positive whole-number limit", () => {
     assert.throws(() => op.changes({ limit }), message);
   }
   assert.equal(op.search("test", { limit: 1 }).length, 1);
+});
+
+const LATE = "2026-08-01";
+const BEFORE = "2026-06-15";
+const AFTER = "2026-09-01";
+const RULE = "us/rules/test-bank/five-24";
+const OTHER_CARD = "us/cards/test-bank/other-card";
+
+function startingLate(world: Record<string, unknown>, id: string): Record<string, unknown> {
+  const entity = structuredClone(world[id]) as { initial: { effective: unknown } };
+  if (!entity) throw new Error(`no fixture entity "${id}"`);
+  entity.initial.effective = LATE;
+  return { ...world, [id]: entity };
+}
+
+const AWARD = { program: "global/programs/xa-miles", from: "JFK", to: "NRT", cabin: "business" as const, carrier: "global/carriers/xb" };
+
+function eligibilityWorld(): Record<string, unknown> {
+  return {
+    ...smallWorld(),
+    [RULE]: timeline("rule", RULE, ruleState()),
+    [OTHER_CARD]: timeline("card", OTHER_CARD, cardState({ name: { en: "Other Card" } })),
+  };
+}
+const ELIGIBILITY_HISTORY = [{ card: OTHER_CARD, opened: "2026-01-01", closed: null, bonus_received: null, authorized_user: false }];
+
+test("routes answer null when a program, transfer, carrier or alliance has no state on the view date", () => {
+  for (const id of ["global/programs/hotel-points", "us/transfers/test-points/hotel-points", "global/carriers/xc", "global/alliances/test-alliance"]) {
+    const op = createOpenPoints(file(startingLate(smallWorld(), id)), { asOf: BEFORE });
+    assert.equal(op.routes("us/programs/test-points", "global/carriers/xa"), null, id);
+    assert.ok((op.asOf(AFTER).routes("us/programs/test-points", "global/carriers/xa")?.length ?? 0) > 0, id);
+  }
+});
+
+test("routes still answer when only an entity they don't read starts later", () => {
+  const op = createOpenPoints(file(startingLate(smallWorld(), CARD)), { asOf: BEFORE });
+  assert.ok((op.routes("us/programs/test-points", "global/carriers/xa")?.length ?? 0) > 0);
+});
+
+test("awardPrice answers null when the program, the carrier, the program's chart or an alliance has no state on the view date", () => {
+  for (const id of ["global/programs/xa-miles", "global/carriers/xb", "global/award-charts/xa-miles", "global/alliances/test-alliance"]) {
+    const op = createOpenPoints(file(startingLate(chartWorld(), id)), { asOf: BEFORE });
+    assert.equal(op.awardPrice(AWARD), null, id);
+    assert.equal(op.asOf(AFTER).awardPrice(AWARD)?.status, "priced", id);
+  }
+});
+
+test("awardPrice still answers when only another carrier starts later", () => {
+  const op = createOpenPoints(file(startingLate(chartWorld(), "global/carriers/xc")), { asOf: BEFORE });
+  assert.equal(op.awardPrice(AWARD)?.status, "priced");
+});
+
+test("awardPrice follows redirects before it checks what has a state", () => {
+  const world = startingLate(chartWorld(), "global/carriers/xb");
+  const op = createOpenPoints(file(world, { "global/carriers/old-xb": "global/carriers/xb" }), { asOf: BEFORE });
+  assert.equal(op.awardPrice({ ...AWARD, carrier: "global/carriers/old-xb" }), null);
+});
+
+test("eligibility answers null when a rule, an issuer, the card or a card in the history has no state on the view date", () => {
+  for (const id of [RULE, "us/issuers/test-bank", CARD, OTHER_CARD]) {
+    const op = createOpenPoints(file(startingLate(eligibilityWorld(), id)), { asOf: BEFORE });
+    assert.equal(op.eligibility(CARD, ELIGIBILITY_HISTORY), null, id);
+    assert.equal(op.asOf(AFTER).eligibility(CARD, ELIGIBILITY_HISTORY)?.approval.status, "likely", id);
+  }
+});
+
+test("eligibility still answers when only a program starts later", () => {
+  const op = createOpenPoints(file(startingLate(eligibilityWorld(), "global/programs/xa-miles")), { asOf: BEFORE });
+  assert.equal(op.eligibility(CARD, ELIGIBILITY_HISTORY)?.approval.status, "likely");
+});
+
+test("the real dataset answers unknown before its programs, transfers and rules were recorded", () => {
+  const root = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
+  const op = createOpenPoints(readDatasetFile(root), { asOf: "2026-06-01" });
+  const history = Array.from({ length: 5 }, () => ({ card: "us/cards/chase/freedom-unlimited", opened: "2026-01-01", closed: null, bonus_received: null, authorized_user: false }));
+  assert.equal(op.routes("us/programs/amex-mr", "global/carriers/nh"), null);
+  assert.equal(op.awardPrice({ program: "global/programs/ana-mileage-club", from: "NRT", to: "JFK", cabin: "business", carrier: "global/carriers/nh" }), null);
+  assert.equal(op.eligibility("us/cards/chase/sapphire-reserve", history), null);
 });

@@ -4,7 +4,7 @@ import type { Dataset } from "../../state.js";
 import { quoteRow } from "../../../site/src/model/award-tool.js";
 import { createOpenPoints, type Found, type OpenPoints } from "../open-points.js";
 import { parseCliArgs, USAGE, type CliArgs } from "./args.js";
-import { awardLines, changeLines, eligibilityLines, foundLines, routeLines, searchLines } from "./format.js";
+import { awardLines, changeLines, eligibilityLines, foundLines, routeLines, searchLines, unknownToolLine } from "./format.js";
 import { parseHistory } from "./history.js";
 
 export interface CliDeps {
@@ -82,7 +82,9 @@ function routesCommand(ctx: Context): string {
   const holding = list(args.flags.holding)?.map((card) => known(op, card));
   const maxHops = typeof args.flags["max-hops"] === "string" ? Number(args.flags["max-hops"]) : undefined;
   const found = op.routes(known(op, from), carrierId(ctx, to), { holding, maxHops });
-  return args.flags.json ? json(found) : printed(routeLines(dataset, found, op.asOfDate));
+  if (args.flags.json) return json(found);
+  if (found === null) return printed([unknownToolLine(op.asOfDate, "some of the programs, transfers, airlines and alliances")]);
+  return printed(routeLines(dataset, found, op.asOfDate));
 }
 
 function awardCommand(ctx: Context): string {
@@ -99,7 +101,9 @@ function awardCommand(ctx: Context): string {
     ...(via ? { via } : {}),
     ...(date ? { date } : {}),
   });
-  return args.flags.json ? json(quote) : printed(awardLines(quoteRow(dataset, quote, op.asOfDate, {}), quote));
+  if (args.flags.json) return json(quote);
+  if (quote === null) return printed([unknownToolLine(op.asOfDate, "the program, the airline, its award chart or an alliance")]);
+  return printed(awardLines(quoteRow(dataset, quote, op.asOfDate, {}), quote));
 }
 
 function eligibilityCommand({ op, dataset, args, deps }: Context): string {
@@ -113,7 +117,9 @@ function eligibilityCommand({ op, dataset, args, deps }: Context): string {
   const history = parseHistory(text);
   if ("error" in history) throw new Failure(history.error);
   const result = op.eligibility(known(op, args.positionals[0]), history.entries);
-  return args.flags.json ? json(result) : printed(eligibilityLines(dataset, result, op.asOfDate));
+  if (args.flags.json) return json(result);
+  if (result === null) return printed([unknownToolLine(op.asOfDate, "some of the rules, issuers and cards")]);
+  return printed(eligibilityLines(dataset, result, op.asOfDate));
 }
 
 function searchCommand({ op, args }: Context): string {

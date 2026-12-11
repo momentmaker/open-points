@@ -76,6 +76,10 @@ export function foundLines(dataset: Dataset, found: Found<unknown>): string[] {
   return [...head, found.verified ? "Verified" : "Not verified", ...moved, ...stateLines(found.state, found.uncertain)];
 }
 
+export function unknownToolLine(asOf: string, what: string): string {
+  return `Unknown on ${date(asOf)}: open-points has no record of ${what} on this date.`;
+}
+
 export function routeLines(dataset: Dataset, routes: Route[], asOf: string): string[] {
   if (routes.length === 0) return [`No routes found on ${date(asOf)}.`];
   const name = (id: string) => entityName(dataset, id, asOf, id);

@@ -75,6 +75,7 @@ Pin the version in the URL. The same file ships in the package as `open-points/d
 - `card()` on an id of another kind throws, naming the real kind.
 - `list(kind)` returns `{ id, name }` for kinds with names. It throws for `categories`, `airports` and `transfer-bonus`; use `entity(id)` for those.
 - `asOf(date, { audience })` returns a new view and leaves the old one alone.
+- `routes`, `awardPrice` and `eligibility` return `null` (unknown) when something they depend on has no recorded state on the view's date, rather than answer as if it didn't exist. Programs, transfers, airlines, alliances, issuers and issuer rules are recorded from late 2026 (cards and award charts go back further), so for an earlier date these return `null`, and the CLI prints `Unknown on <date>: open-points has no record of … on this date.`
 
 **CLI.** `npx open-points <command>` never touches the network. Every command takes `--as-of YYYY-MM-DD`, `--audience new|existing`, `--json`, `--dataset <file.json>` (answer from a newer `dataset.json`), `--help` and `--version`. Exit code 0 means answered (even "unknown"), 1 means not found or a bad input file, 2 means usage.
 

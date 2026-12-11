@@ -60,9 +60,9 @@ interface OpenPoints {
   card(id: string): Found<CardState> | null;
   program(id: string): Found<ProgramState> | null;
   list(kind: ListableKind): Array<{ id: string; name: string }>;
-  routes(fromProgram: string, toCarrier: string, opts?: { holding?: string[]; maxHops?: number }): Route[];
-  awardPrice(request: AwardRequest): AwardQuote;
-  eligibility(card: string, history: HistoryEntry[]): Eligibility;
+  routes(fromProgram: string, toCarrier: string, opts?: { holding?: string[]; maxHops?: number }): Route[] | null;
+  awardPrice(request: AwardRequest): AwardQuote | null;
+  eligibility(card: string, history: HistoryEntry[]): Eligibility | null;
   search(text: string, opts?: { limit?: number }): Array<{ id: string; kind: Kind; name: string }>;
   changes(opts?: { since?: string; limit?: number }): ChangeItem[];
 }
@@ -86,6 +86,7 @@ interface Found<S> {
   - `card()` or `program()` on an id of another kind throws, naming its real kind.
   - Non-timeline kinds (`categories`, `airports`, `transfer-bonus`) return their file's JSON as `state` with `uncertain: []`.
 - **The tools** (`routes`, `awardPrice`, `eligibility`) are the existing functions in `src/routes.ts`, `src/awards.ts` and `src/rules.ts`, called with the view's dataset and date. Every id argument follows `redirects.json` first.
+  - The tools answer `null` (unknown) when something they depend on has no recorded state on the view's date, rather than a confident wrong answer. `routes` depends on every program, transfer, carrier and alliance; `awardPrice` on the program, the carrier, the program's award chart (when it has one) and every alliance; `eligibility` on every rule, every issuer, the card asked about and each card id in the history. The CLI prints `Unknown on <date>: open-points has no record of <what> on this date.` and exits 0 (`--json` prints `null`).
 - **`search`** reuses the site's alias index (`site/src/lib/palette.ts`, `site/src/model/search.ts`) over the entities that have pages; site-only results (tools) are left out. Matching is on the normalized query: exact names, ids and codes first, then names and ids that start with it, then ones that contain it. Results are ids with kinds and English names, at most `limit` (default 10).
 - **`changes`** lists dated changes that have happened by the view's date, newest first, in the site's wording (`site/src/model/listable.ts`), as `{ date, id, name, kind, audience, text, url }`, where `url` is the entity's op.iexj.com page (which lists the sources). `since` must be a real date.
 - `list()` covers kinds with names; `categories`, `airports` and `transfer-bonus` have none, so `list()` throws for them (use `entity(id)`).

@@ -6,7 +6,7 @@ import { resolveId, type Redirects } from "../redirect-ids.js";
 import { asOf as replayAsOf, isVerifiedAsOf, type Audience, type Timeline } from "../replay.js";
 import { routes, type Route } from "../routes.js";
 import { eligibility, type Eligibility, type HistoryEntry } from "../rules.js";
-import type { Dataset } from "../state.js";
+import { stateOf, type Dataset } from "../state.js";
 import type {
   AllianceState,
   Airports,
@@ -83,9 +83,9 @@ export interface OpenPoints {
   card(id: string): Found<CardState> | null;
   program(id: string): Found<ProgramState> | null;
   list(kind: ListableKind): Array<{ id: string; name: string }>;
-  routes(fromProgram: string, toCarrier: string, opts?: { holding?: string[]; maxHops?: number }): Route[];
-  awardPrice(request: AwardRequest): AwardQuote;
-  eligibility(card: string, history: HistoryEntry[]): Eligibility;
+  routes(fromProgram: string, toCarrier: string, opts?: { holding?: string[]; maxHops?: number }): Route[] | null;
+  awardPrice(request: AwardRequest): AwardQuote | null;
+  eligibility(card: string, history: HistoryEntry[]): Eligibility | null;
   search(text: string, opts?: { limit?: number }): SearchResult[];
   changes(opts?: { since?: string; limit?: number }): ChangeItem[];
 }
@@ -146,10 +146,31 @@ function resolvedHistory(redirects: Redirects, history: HistoryEntry[]): History
   );
 }
 
+const slugOf = (id: string) => id.slice(id.lastIndexOf("/") + 1);
+
+// A tool's answer is only as good as the states it reads: when one of them isn't recorded on the
+// date, the tool would answer as if that entity didn't exist, so the view answers unknown instead.
+function recordedOn(dataset: Dataset, date: string) {
+  const hasState = (id: string) => {
+    const entity = dataset.entities.get(id);
+    return entity === undefined || stateOf(entity, { asOf: date }) !== null;
+  };
+  const byKind = new Map<Kind, boolean>();
+  const allOf = (...kinds: Kind[]) =>
+    kinds.every((kind) => {
+      if (!byKind.has(kind)) byKind.set(kind, [...dataset.entities.values()].every((e) => e.kind !== kind || hasState(e.id)));
+      return byKind.get(kind)!;
+    });
+  return { hasState, allOf };
+}
+
+const known = <T>(answer: T, recorded: boolean): T | null => (recorded ? structuredClone(answer) : null);
+
 function view(data: Data, date: string, audience: Audience): OpenPoints {
   const { dataset, redirects } = data;
   const resolve = (id: string) => resolveId(redirects, id);
   const at = { asOf: date };
+  const recorded = recordedOn(dataset, date);
   return {
     version: data.version,
     asOfDate: date,
@@ -159,10 +180,22 @@ function view(data: Data, date: string, audience: Audience): OpenPoints {
     card: (id) => ofKind(find(data, id, date, audience), id, "card"),
     program: (id) => ofKind(find(data, id, date, audience), id, "program"),
     list: (kind) => listed(dataset, kind, date),
-    routes: (fromProgram, toCarrier, opts = {}) =>
-      routes(dataset, resolve(fromProgram), resolve(toCarrier), { ...opts, holding: opts.holding?.map(resolve), ...at }),
-    awardPrice: (request) => awardPrice(dataset, { ...request, program: resolve(request.program), carrier: resolve(request.carrier) }, at),
-    eligibility: (card, history) => eligibility(dataset, resolve(card), resolvedHistory(redirects, history), at),
+    routes: (fromProgram, toCarrier, opts = {}) => {
+      const found = routes(dataset, resolve(fromProgram), resolve(toCarrier), { ...opts, holding: opts.holding?.map(resolve), ...at });
+      return known(found, recorded.allOf("program", "transfer", "carrier", "alliance"));
+    },
+    awardPrice: (request) => {
+      const [program, carrier] = [resolve(request.program), resolve(request.carrier)];
+      const quote = awardPrice(dataset, { ...request, program, carrier }, at);
+      const needed = [program, carrier, `global/award-charts/${slugOf(program)}`];
+      return known(quote, needed.every(recorded.hasState) && recorded.allOf("alliance"));
+    },
+    eligibility: (card, history) => {
+      const [target, entries] = [resolve(card), resolvedHistory(redirects, history)];
+      const result = eligibility(dataset, target, entries, at);
+      const cards = entries.flatMap((entry) => (typeof entry.card === "string" ? [entry.card] : []));
+      return known(result, [target, ...cards].every(recorded.hasState) && recorded.allOf("rule", "issuer"));
+    },
     search: (text, opts = {}) => searchEntities(dataset, date, text, positiveLimit(opts.limit) ?? 10),
     changes: (opts = {}) => changeItems(dataset, date, { ...opts, limit: positiveLimit(opts.limit) }),
   };
