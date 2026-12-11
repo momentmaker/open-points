@@ -13,6 +13,7 @@ function input(over: Partial<ReleaseInput> = {}): ReleaseInput {
     packageVersion: "0.1.0",
     dataChanged: true,
     schemaChanged: false,
+    codeChanged: false,
     report: report("patch"),
     trigger: { kind: "weekly" },
     ...over,
@@ -54,10 +55,7 @@ test("weekly refuses and opens an issue when the schema changed", () => {
   assert.equal(d.action, "refuse");
   if (d.action !== "refuse") return;
   assert.equal(d.openIssue, true);
-  assert.equal(
-    d.reason,
-    "The schema changed (check-breaking found no breaking change), so this needs a manual release: patch if only descriptions or formatting changed, minor for a new field.",
-  );
+  assert.equal(d.reason, "The schema changed; run a manual release with the bump check-breaking reports.");
 });
 
 test("weekly refuses on a schema change even when no data changed", () => {
@@ -157,6 +155,18 @@ test("manual refuses when nothing changed since the tag", () => {
     input({ dataChanged: false, schemaChanged: false, trigger: { kind: "manual", bump: "patch" }, report: report("none") }),
   );
   assert.deepEqual(d, { action: "refuse", reason: "Nothing changed since v0.1.0, so there is nothing to release.", openIssue: false });
+});
+
+test("manual releases a change that is only code, such as a build fix", () => {
+  const d = decideRelease(
+    input({ dataChanged: false, schemaChanged: false, codeChanged: true, trigger: { kind: "manual", bump: "patch" }, report: report("none") }),
+  );
+  assert.deepEqual(d, { action: "release", version: "0.1.1", tag: "v0.1.1" });
+});
+
+test("weekly still skips a change that is only code", () => {
+  const d = decideRelease(input({ dataChanged: false, codeChanged: true, report: report("none") }));
+  assert.equal(d.action, "skip");
 });
 
 test("retry always retries the given tag", () => {

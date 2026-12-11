@@ -24,16 +24,41 @@ export function run(cmd: string, args: string[], options: RunOptions): string {
   return result.stdout;
 }
 
-export function changedPaths(cwd: string, fromTag: string): string[] {
-  return run("git", ["diff", "--name-only", `${fromTag}^`, "HEAD"], { cwd })
-    .split("\n")
-    .filter((line) => line !== "");
+const VERSION_FILES = new Set(["package.json", "package-lock.json"]);
+const SHIPS_NOTHING = [".github/", "docs/", "site/"];
+
+function withoutVersion(text: string): string {
+  const json = JSON.parse(text) as { version?: unknown; packages?: Record<string, { version?: unknown }> };
+  delete json.version;
+  if (json.packages?.[""] !== undefined) delete json.packages[""].version;
+  return JSON.stringify(json);
 }
 
-export function classifyPaths(paths: string[]): { dataChanged: boolean; schemaChanged: boolean } {
+function onlyVersionChanged(cwd: string, from: string, path: string): boolean {
+  const at = (ref: string) => run("git", ["show", `${ref}:${path}`], { cwd });
+  return withoutVersion(at(from)) === withoutVersion(at("HEAD"));
+}
+
+export function changedPaths(cwd: string, fromTag: string): string[] {
+  const from = `${fromTag}^`;
+  const fields = run("git", ["diff", "--name-status", "--no-renames", "-z", from, "HEAD"], { cwd }).split("\0");
+  const paths: string[] = [];
+  for (let i = 0; i + 1 < fields.length; i += 2) {
+    const [status, path] = [fields[i], fields[i + 1]];
+    if (status === "M" && VERSION_FILES.has(path) && onlyVersionChanged(cwd, from, path)) continue;
+    paths.push(path);
+  }
+  return paths;
+}
+
+export function classifyPaths(paths: string[]): { dataChanged: boolean; schemaChanged: boolean; codeChanged: boolean } {
+  const isData = (path: string) => path.startsWith("data/") || path === "redirects.json";
+  const isSchema = (path: string) => path.startsWith("schema/") || path === "src/kinds.ts";
+  const shipsNothing = (path: string) => path.endsWith(".md") || SHIPS_NOTHING.some((dir) => path.startsWith(dir));
   return {
-    dataChanged: paths.some((path) => path.startsWith("data/") || path === "redirects.json"),
-    schemaChanged: paths.some((path) => path.startsWith("schema/") || path === "src/kinds.ts"),
+    dataChanged: paths.some(isData),
+    schemaChanged: paths.some(isSchema),
+    codeChanged: paths.some((path) => !isData(path) && !isSchema(path) && !shipsNothing(path)),
   };
 }
 

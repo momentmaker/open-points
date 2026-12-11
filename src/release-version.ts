@@ -10,6 +10,7 @@ export interface ReleaseInput {
   packageVersion: string;
   dataChanged: boolean;
   schemaChanged: boolean;
+  codeChanged: boolean;
   report: BreakingReport;
   trigger: Trigger;
 }
@@ -57,7 +58,7 @@ function weekly(input: ReleaseInput, latest: string): ReleaseDecision {
 
 function weeklyRefusal(input: ReleaseInput, latest: string, breaking: boolean): string {
   if (!breaking) {
-    return "The schema changed (check-breaking found no breaking change), so this needs a manual release: patch if only descriptions or formatting changed, minor for a new field.";
+    return "The schema changed; run a manual release with the bump check-breaking reports.";
   }
   const schemaNote = input.schemaChanged ? " The schema changed too." : "";
   return `Needs a ${input.report.minimum} release: check-breaking found a breaking change since v${latest}.${schemaNote} A weekly run only releases data-only patches.`;
@@ -71,7 +72,7 @@ function manual(input: ReleaseInput, latest: string, bump: "patch" | "minor" | "
       openIssue: false,
     };
   }
-  if (!input.dataChanged && !input.schemaChanged && input.report.minimum === "none") {
+  if (!input.dataChanged && !input.schemaChanged && !input.codeChanged && input.report.minimum === "none") {
     return { action: "refuse", reason: `Nothing changed since v${latest}, so there is nothing to release.`, openIssue: false };
   }
   return released(nextVersion(latest, bump));

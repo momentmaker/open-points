@@ -8,30 +8,34 @@ import { treeFrom, type Tree } from "../../src/breaking.js";
 import { changedEntityIds, changedPaths, classifyPaths, latestTag, run, treeAt, utcDate } from "./git.js";
 
 test("a change under data/ is a data change and nothing else", () => {
-  assert.deepEqual(classifyPaths(["data/us/cards/chase/sapphire.json"]), { dataChanged: true, schemaChanged: false });
+  assert.deepEqual(classifyPaths(["data/us/cards/chase/sapphire.json"]), { dataChanged: true, schemaChanged: false, codeChanged: false });
 });
 
 test("a change to redirects.json is a data change, since it ships in the SQLite file", () => {
-  assert.deepEqual(classifyPaths(["redirects.json"]), { dataChanged: true, schemaChanged: false });
+  assert.deepEqual(classifyPaths(["redirects.json"]), { dataChanged: true, schemaChanged: false, codeChanged: false });
 });
 
 test("a change under schema/ is a schema change", () => {
-  assert.deepEqual(classifyPaths(["schema/card.schema.json"]), { dataChanged: false, schemaChanged: true });
+  assert.deepEqual(classifyPaths(["schema/card.schema.json"]), { dataChanged: false, schemaChanged: true, codeChanged: false });
 });
 
 test("a change to src/kinds.ts is a schema change", () => {
-  assert.deepEqual(classifyPaths(["src/kinds.ts"]), { dataChanged: false, schemaChanged: true });
+  assert.deepEqual(classifyPaths(["src/kinds.ts"]), { dataChanged: false, schemaChanged: true, codeChanged: false });
 });
 
-test("build/, package.json and code outside data/ and schema/ change neither", () => {
-  assert.deepEqual(classifyPaths(["build/index.json", "package.json", "src/replay.ts", "site/src/pages/index.astro", "feeds/changes.xml"]), {
-    dataChanged: false,
-    schemaChanged: false,
-  });
+test("a change to code or files that can change build/ output is a code change", () => {
+  for (const path of ["src/build.ts", "scripts/build.ts", "feeds/changes.xml", "package.json", "tsconfig.json"]) {
+    assert.deepEqual(classifyPaths([path]), { dataChanged: false, schemaChanged: false, codeChanged: true }, path);
+  }
+});
+
+test("workflows, docs, the site and Markdown files change nothing a release ships", () => {
+  const paths = [".github/workflows/release.yml", "docs/releases.md", "site/src/pages/index.astro", "README.md", "CHANGELOG.md", "scripts/NOTES.md"];
+  assert.deepEqual(classifyPaths(paths), { dataChanged: false, schemaChanged: false, codeChanged: false });
 });
 
 test("a path that only starts like data/ is not a data change", () => {
-  assert.deepEqual(classifyPaths(["database.md", "schemas.md"]), { dataChanged: false, schemaChanged: false });
+  assert.deepEqual(classifyPaths(["database.md", "schemas.md"]), { dataChanged: false, schemaChanged: false, codeChanged: false });
 });
 
 function tree(files: Record<string, string>): Tree {
@@ -111,4 +115,41 @@ test("treeAt reads a ref from git and the working tree when the ref is null", ()
   assert.deepEqual([...treeAt(root, "v0.1.0^").ids].sort(), ["us/a"]);
   assert.deepEqual([...treeAt(root, "HEAD").ids].sort(), ["us/a", "us/b"]);
   assert.deepEqual([...treeAt(root, null).ids].sort(), ["us/a", "us/b", "us/c"]);
+});
+
+function repoWithPackage(): string {
+  const root = mkdtempSync(join(tmpdir(), "open-points-release-pkg-"));
+  git(root, "init", "-q", "-b", "main");
+  write(root, "package.json", '{\n  "name": "p",\n  "version": "0.1.0",\n  "dependencies": { "a": "1.0.0" }\n}\n');
+  write(root, "package-lock.json", '{\n  "name": "p",\n  "version": "0.1.0",\n  "packages": { "": { "name": "p", "version": "0.1.0" } }\n}\n');
+  git(root, "add", ".");
+  git(root, "commit", "-q", "-m", "start");
+  git(root, "checkout", "-q", "--detach");
+  git(root, "commit", "-q", "--allow-empty", "-m", "release v0.1.0");
+  git(root, "tag", "-a", "v0.1.0", "-m", "notes");
+  git(root, "checkout", "-q", "main");
+  return root;
+}
+
+test("changedPaths leaves out package.json and package-lock.json when only their version changed", () => {
+  const root = repoWithPackage();
+  write(root, "package.json", '{\n  "name": "p",\n  "version": "0.1.1",\n  "dependencies": { "a": "1.0.0" }\n}\n');
+  write(root, "package-lock.json", '{\n  "name": "p",\n  "version": "0.1.1",\n  "packages": { "": { "name": "p", "version": "0.1.1" } }\n}\n');
+  git(root, "commit", "-q", "-am", "Changelog for v0.1.0");
+  assert.deepEqual(changedPaths(root, "v0.1.0"), []);
+});
+
+test("changedPaths keeps package.json when more than its version changed", () => {
+  const root = repoWithPackage();
+  write(root, "package.json", '{\n  "name": "p",\n  "version": "0.1.1",\n  "dependencies": { "a": "2.0.0" }\n}\n');
+  git(root, "commit", "-q", "-am", "bump a");
+  assert.deepEqual(changedPaths(root, "v0.1.0"), ["package.json"]);
+});
+
+test("changedPaths lists both sides of a rename", () => {
+  const root = repoWithRelease();
+  mkdirSync(join(root, "docs"));
+  git(root, "mv", "data/us/a.json", "docs/a.json");
+  git(root, "commit", "-q", "-m", "move");
+  assert.deepEqual(changedPaths(root, "v0.1.0").sort(), ["data/us/a.json", "data/us/b.json", "docs/a.json"]);
 });

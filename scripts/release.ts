@@ -67,7 +67,7 @@ function main(): number {
   const before = previousTag === null ? null : treeAt(root, `${previousTag}^`);
   const after = treeAt(root, "HEAD");
   const report = compareTrees(before, after, previousTag);
-  const changed = previousTag === null ? { dataChanged: false, schemaChanged: false } : classifyPaths(changedPaths(root, previousTag));
+  const changed = previousTag === null ? { dataChanged: false, schemaChanged: false, codeChanged: false } : classifyPaths(changedPaths(root, previousTag));
   const decision = decideRelease({ latestTag: previousTag, packageVersion: packageVersion(), ...changed, report, trigger: args.trigger });
   const reportMarkdown = reportText(report);
   console.log(`\n${reportMarkdown}\nDecision: ${decisionLine(decision)}${args.dryRun ? " (dry run)" : ""}`);
