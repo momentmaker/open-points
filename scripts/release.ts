@@ -61,6 +61,7 @@ function main(): number {
   }
   const outDir = args.dryRun ? DRY_RUN_DIR : mkdtempSync(join(tmpdir(), "open-points-release-files-"));
   const plan: string[] = [];
+  const packageFiles: string[] = [];
   const now = new Date();
   const real = gitHubEffects({
     root,
@@ -76,14 +77,14 @@ function main(): number {
     repository: process.env.GITHUB_REPOSITORY ?? null,
     trace: (line) => (args.dryRun ? plan.push(`ran: ${line}`) : console.log(`$ ${line}`)),
   });
-  const fx = args.dryRun ? dryRunEffects(real, plan) : real;
+  const fx = args.dryRun ? dryRunEffects(real, plan, packageFiles) : real;
   const body = decision.action === "refuse" ? issueBody(decision.reason, reportMarkdown, runUrl()) : "";
 
   let exitCode = 1;
   const errors: string[] = [];
   try {
     exitCode = runFlow(
-      { decision, trigger: args.trigger, issueBody: body, previousTag },
+      { decision, trigger: args.trigger, issueBody: body, previousTag, npm: args.npm },
       fx,
       (line) => console.log(line),
       (line) => {
@@ -101,11 +102,12 @@ function main(): number {
     if (args.dryRun) {
       if (body !== "") writeFileSync(join(DRY_RUN_DIR, "issue.md"), body);
       writeFileSync(join(DRY_RUN_DIR, "plan.txt"), `${plan.join("\n")}\n`);
+      if (packageFiles.length > 0) writeFileSync(join(DRY_RUN_DIR, "package-files.txt"), `${packageFiles.join("\n")}\n`);
       writeFileSync(
         join(DRY_RUN_DIR, "decision.json"),
         `${JSON.stringify({ decision, trigger: args.trigger, previousTag, ...changed, report, exitCode: exitCode }, null, 2)}\n`,
       );
-      console.log(`\nDry run: nothing was tagged or pushed, and gh was never called. See release-dry-run/ (plan.txt lists every git and gh step).`);
+      console.log(`\nDry run: nothing was tagged, pushed or published, and gh was never called. See release-dry-run/ (plan.txt lists every git and gh step).`);
     } else {
       rmSync(outDir, { recursive: true, force: true });
     }

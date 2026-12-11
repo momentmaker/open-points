@@ -26,6 +26,10 @@ export interface ReleaseContext {
 
 type Runner = (cmd: string, args: string[], cwd: string) => string;
 
+export interface ReleaseEffects extends Effects {
+  publishDryRun(prepared: Prepared): string[];
+}
+
 type Command = readonly [cmd: string, args: readonly string[]];
 
 const BOT_NAME = "github-actions[bot]";
@@ -33,6 +37,7 @@ const BOT_EMAIL = "41898282+github-actions[bot]@users.noreply.github.com";
 const AS_BOT = ["-c", `user.name=${BOT_NAME}`, "-c", `user.email=${BOT_EMAIL}`, "-c", "commit.gpgsign=false", "-c", "tag.gpgSign=false"];
 const VERSION_FILES = ["package.json", "package-lock.json"];
 const RELEASE_LABEL = "release";
+const PACKAGE = "open-points";
 
 export const changelogBranch = (tag: string) => `changelog/${tag}`;
 
@@ -40,8 +45,10 @@ export const commands = {
   worktreeAdd: (dir: string, ref: string): Command => ["git", ["worktree", "add", "--detach", dir, ref]],
   worktreeRemove: (dir: string): Command => ["git", ["worktree", "remove", "--force", dir]],
   build: (today: string): Command => ["npm", ["run", "--silent", "build", "--", "--today", today]],
+  buildPackage: (): Command => ["npm", ["run", "--silent", "build:package"]],
+  checkPackage: (): Command => ["npm", ["run", "--silent", "check:package"]],
   setVersion: (version: string): Command => ["npm", ["version", version, "--no-git-tag-version", "--allow-same-version"]],
-  addRelease: (): Command => ["git", ["add", "-f", "build/", ...VERSION_FILES]],
+  addRelease: (): Command => ["git", ["add", "-f", "build/", "dist/", ...VERSION_FILES]],
   commitRelease: (tag: string): Command => ["git", [...AS_BOT, "commit", "-q", "-m", `release ${tag}`]],
   tag: (tag: string, notesFile: string): Command => ["git", [...AS_BOT, "tag", "-a", tag, "--cleanup=verbatim", "-F", notesFile, "HEAD"]],
   tagNotes: (tag: string): Command => ["git", ["tag", "--list", "--format=%(contents)", tag]],
@@ -67,7 +74,21 @@ export const commands = {
   issueEdit: (issue: number | string, bodyFile: string): Command => ["gh", ["issue", "edit", String(issue), "--body-file", bodyFile]],
   issueClose: (issue: number | string, tag: string): Command => ["gh", ["issue", "close", String(issue), "--comment", `Released ${tag}.`]],
   siteRun: (): Command => ["gh", ["workflow", "run", "site.yml", "--ref", "main"]],
+  npmView: (version: string): Command => ["npm", ["view", `${PACKAGE}@${version}`, "version"]],
+  npmPublish: (): Command => ["npm", ["publish", "--access", "public"]],
+  npmPublishDryRun: (): Command => ["npm", ["publish", "--access", "public", "--dry-run", "--json"]],
 };
+
+interface PublishedPackage {
+  files?: { path: string }[];
+}
+
+export function packedPaths(publishJson: string): string[] {
+  const parsed = JSON.parse(publishJson) as PublishedPackage & { [PACKAGE]?: PublishedPackage };
+  const files = parsed.files ?? parsed[PACKAGE]?.files;
+  if (files === undefined) throw new Error(`npm publish --dry-run --json printed no file list:\n${publishJson.slice(0, 500)}`);
+  return files.map((file) => file.path);
+}
 
 export function formatCommand([cmd, args]: Command): string {
   const quote = (arg: string) => (/^[\w@%+=:,./-]+$/.test(arg) ? arg : `'${arg.replace(/'/g, `'\\''`)}'`);
@@ -84,7 +105,7 @@ function changelogPrBody(prepared: Prepared, repository: string | null): string 
   return `${lines.join("\n")}\n`;
 }
 
-export function gitHubEffects(ctx: ReleaseContext): Effects {
+export function gitHubEffects(ctx: ReleaseContext): ReleaseEffects {
   const worktrees: string[] = [];
   let releaseDir: string | null = null;
 
@@ -146,8 +167,13 @@ export function gitHubEffects(ctx: ReleaseContext): Effects {
       releaseDir = dir;
       const modules = join(dir, "node_modules");
       symlinkSync(join(ctx.root, "node_modules"), modules);
+      runCommand(commands.setVersion(version), dir);
       runCommand(commands.build(ctx.today), dir);
+      runCommand(commands.buildPackage(), dir);
+      runCommand(commands.checkPackage(), dir);
       rmSync(modules);
+      runCommand(commands.addRelease(), dir);
+      runCommand(commands.commitRelease(tag), dir);
       const notes = releaseNotes(loadDataset(join(dir, "data")).dataset, {
         version,
         date: ctx.today,
@@ -158,10 +184,7 @@ export function gitHubEffects(ctx: ReleaseContext): Effects {
       });
       const meta = { version, dataDate: ctx.dataDate, commit: ctx.commit, builtAt: ctx.builtAt, today: ctx.today };
       const { notesFile, files } = writeReleaseFiles(ctx.outDir, dir, meta, notes);
-      runCommand(commands.setVersion(version), dir);
-      runCommand(commands.addRelease(), dir);
-      runCommand(commands.commitRelease(tag), dir);
-      return { tag, version, notes, notesFile, files };
+      return { tag, version, notes, notesFile, files, worktree: dir };
     },
 
     prepareRetry(tag) {
@@ -176,7 +199,7 @@ export function gitHubEffects(ctx: ReleaseContext): Effects {
         today: committerDate(ctx.root, tag),
       };
       const { notesFile, files } = writeReleaseFiles(ctx.outDir, dir, meta, notes);
-      return { tag, version, notes, notesFile, files };
+      return { tag, version, notes, notesFile, files, worktree: dir };
     },
 
     tagRelease(prepared) {
@@ -231,11 +254,24 @@ export function gitHubEffects(ctx: ReleaseContext): Effects {
 
     runSiteWorkflow: () => void runCommand(commands.siteRun(), ctx.root),
 
+    npmHasVersion(version) {
+      try {
+        return runCommand(commands.npmView(version), ctx.root).trim() === version;
+      } catch (e) {
+        if (/E404|is not in this registry/.test((e as Error).message)) return false;
+        throw e;
+      }
+    },
+
+    publishPackage: (prepared) => void runCommand(commands.npmPublish(), prepared.worktree),
+
+    publishDryRun: (prepared) => packedPaths(runCommand(commands.npmPublishDryRun(), prepared.worktree)),
+
     cleanUp,
   };
 }
 
-export function dryRunEffects(real: Effects, plan: string[]): Effects {
+export function dryRunEffects(real: ReleaseEffects, plan: string[], packageFiles: string[]): Effects {
   const would = (command: Command | string, note = "") => {
     plan.push(`would run: ${typeof command === "string" ? command : formatCommand(command)}${note}`);
   };
@@ -284,6 +320,14 @@ export function dryRunEffects(real: Effects, plan: string[]): Effects {
       would(commands.issueCreate("<issue.md>"), "   # otherwise");
     },
     runSiteWorkflow: () => would(commands.siteRun()),
+    npmHasVersion(version) {
+      would(commands.npmView(version));
+      return false;
+    },
+    publishPackage(prepared) {
+      packageFiles.push(...real.publishDryRun(prepared));
+      would(commands.npmPublish(), "   # in the release worktree");
+    },
     cleanUp: () => real.cleanUp(),
   };
 }

@@ -9,6 +9,7 @@ export interface Prepared {
   notes: string;
   notesFile: string;
   files: string[];
+  worktree: string;
 }
 
 export interface ReleaseAsset {
@@ -37,6 +38,8 @@ export interface Effects {
   closeReleaseIssue(tag: string): void;
   updateReleaseIssue(body: string): void;
   runSiteWorkflow(): void;
+  npmHasVersion(version: string): boolean;
+  publishPackage(prepared: Prepared): void;
   cleanUp(): void;
 }
 
@@ -45,6 +48,7 @@ export interface FlowInput {
   trigger: Trigger;
   issueBody: string;
   previousTag: string | null;
+  npm: boolean;
 }
 
 type Log = (line: string) => void;
@@ -111,10 +115,17 @@ function ensureRelease(prepared: Prepared, fx: Effects, logs: Logs): void {
   logs.info(`The GitHub Release for ${tag} already exists with all its files.`);
 }
 
-function finish(prepared: Prepared, fx: Effects, logs: Logs): number {
+function publishToNpm(prepared: Prepared, npm: boolean, fx: Effects, logs: Logs): void {
+  if (!npm) logs.info("npm publishing is off (NPM_PUBLISH isn't on); skipped.");
+  else if (fx.npmHasVersion(prepared.version)) logs.info(`open-points@${prepared.version} is already on npm.`);
+  else fx.publishPackage(prepared);
+}
+
+function finish(prepared: Prepared, npm: boolean, fx: Effects, logs: Logs): number {
   const { tag } = prepared;
   try {
     ensureRelease(prepared, fx, logs);
+    publishToNpm(prepared, npm, fx, logs);
     if (fx.changelogPrExists(tag)) logs.info(`The changelog PR for ${tag} already exists.`);
     else fx.openChangelogPr(prepared);
     fx.closeReleaseIssue(tag);
@@ -134,12 +145,12 @@ function unfinishedPrevious(previousTag: string | null, fx: Effects): string | n
   return state === null || state.isDraft ? previousTag : null;
 }
 
-function release(tag: string, version: string, previousTag: string | null, fx: Effects, logs: Logs): number {
+function release(tag: string, version: string, input: FlowInput, fx: Effects, logs: Logs): number {
   if (fx.tagExists(tag)) {
     logs.error(`${tag} already exists, so this run stops. To finish its Release or changelog PR, use retry. ${retryHint(tag)}`);
     return 1;
   }
-  const unfinished = unfinishedPrevious(previousTag, fx);
+  const unfinished = unfinishedPrevious(input.previousTag, fx);
   if (unfinished !== null) {
     logs.error(`${unfinished} was tagged but its Release isn't finished; run the release workflow with retry: ${unfinished} first.\n${retryHint(unfinished)}`);
     return 1;
@@ -159,10 +170,10 @@ function release(tag: string, version: string, previousTag: string | null, fx: E
     }
     return 1;
   }
-  return finish(prepared, fx, logs);
+  return finish(prepared, input.npm, fx, logs);
 }
 
-function retry(tag: string, fx: Effects, logs: Logs): number {
+function retry(tag: string, npm: boolean, fx: Effects, logs: Logs): number {
   if (!fx.tagExists(tag)) {
     logs.error(`There is no tag ${tag} to retry. A retry only finishes a release whose tag was pushed.`);
     return 1;
@@ -175,7 +186,7 @@ function retry(tag: string, fx: Effects, logs: Logs): number {
     logs.error(`Could not rebuild the release files for ${tag}:\n${message(e)}`);
     return 1;
   }
-  return finish(prepared, fx, logs);
+  return finish(prepared, npm, fx, logs);
 }
 
 function decide(input: FlowInput, fx: Effects, logs: Logs): number {
@@ -191,9 +202,9 @@ function decide(input: FlowInput, fx: Effects, logs: Logs): number {
       return manual ? 1 : 0;
     }
     case "release":
-      return release(decision.tag, decision.version, input.previousTag, fx, logs);
+      return release(decision.tag, decision.version, input, fx, logs);
     case "retry":
-      return retry(decision.tag, fx, logs);
+      return retry(decision.tag, input.npm, fx, logs);
   }
 }
 

@@ -1,10 +1,10 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
-import { mkdtempSync, writeFileSync } from "node:fs";
+import { lstatSync, mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { commands, formatCommand, gitHubEffects } from "./effects.js";
+import { commands, dryRunEffects, formatCommand, gitHubEffects, packedPaths, type ReleaseEffects } from "./effects.js";
 import { runFlow, type Effects, type Prepared } from "./flow.js";
 import { run } from "./git.js";
 
@@ -24,8 +24,9 @@ test("a release tag keeps the notes' markdown headings, which git's default clea
 
 type Reply = string | Error;
 
-function scripted(replies: (cmd: string, args: readonly string[]) => Reply): { fx: Effects; ran: string[] } {
+function scripted(replies: (cmd: string, args: readonly string[], cwd: string) => Reply): { fx: ReleaseEffects; ran: string[]; dirs: string[] } {
   const ran: string[] = [];
+  const dirs: string[] = [];
   const fx = gitHubEffects({
     root: tmpdir(),
     outDir: mkdtempSync(join(tmpdir(), "open-points-release-effects-")),
@@ -39,14 +40,15 @@ function scripted(replies: (cmd: string, args: readonly string[]) => Reply): { f
     previousIds: null,
     repository: null,
     trace: () => undefined,
-    runner: (cmd, args) => {
+    runner: (cmd, args, cwd) => {
       ran.push(formatCommand([cmd, args]));
-      const reply = replies(cmd, args);
+      dirs.push(cwd);
+      const reply = replies(cmd, args, cwd);
       if (reply instanceof Error) throw reply;
       return reply;
     },
   });
-  return { fx, ran };
+  return { fx, ran, dirs };
 }
 
 function issueReplies(labels: string) {
@@ -96,6 +98,7 @@ const PREPARED: Prepared = {
   notes: "## v0.1.1\n",
   notesFile: "/out/notes.md",
   files: ["/out/open-points.sqlite", "/out/open-points-build.tar.gz", "/out/SHA256SUMS"],
+  worktree: "/work/v0.1.1",
 };
 
 function retryOver(view: string): { code: number; ran: string[] } {
@@ -109,7 +112,7 @@ function retryOver(view: string): { code: number; ran: string[] } {
     runSiteWorkflow: () => undefined,
     cleanUp: () => undefined,
   };
-  const code = runFlow({ decision: { action: "retry", tag: "v0.1.1" }, trigger: { kind: "retry", tag: "v0.1.1" }, issueBody: "", previousTag: "v0.1.1" }, fx, () => undefined);
+  const code = runFlow({ decision: { action: "retry", tag: "v0.1.1" }, trigger: { kind: "retry", tag: "v0.1.1" }, issueBody: "", previousTag: "v0.1.1", npm: false }, fx, () => undefined);
   return { code, ran };
 }
 
@@ -155,4 +158,75 @@ test("the previous Release's state is read with gh release view, and a missing R
   assert.deepEqual(draft.ran, ["gh release view v0.1.0 --json isDraft,assets"]);
   const missing = scripted(() => new Error("gh release view failed:\nrelease not found"));
   assert.equal(missing.fx.previousReleaseState("v0.1.0"), null);
+});
+
+function hasModules(dir: string): boolean {
+  try {
+    return lstatSync(join(dir, "node_modules")).isSymbolicLink();
+  } catch {
+    return false;
+  }
+}
+
+test("a release sets the version, then builds and checks the package with node_modules, then commits build/ and dist/ without it", () => {
+  const withModules: string[] = [];
+  const { fx, ran } = scripted((cmd, args, cwd) => {
+    if (hasModules(cwd)) withModules.push(formatCommand([cmd, args]));
+    return args.includes("commit") ? new Error("stop after the commit") : "";
+  });
+  assert.throws(() => fx.prepareRelease("v0.2.0", "0.2.0"), /stop after the commit/);
+  fx.cleanUp();
+  assert.deepEqual(ran.slice(1, 7), [
+    "npm version 0.2.0 --no-git-tag-version --allow-same-version",
+    "npm run --silent build -- --today 2026-12-14",
+    "npm run --silent build:package",
+    "npm run --silent check:package",
+    "git add -f build/ dist/ package.json package-lock.json",
+    "git -c 'user.name=github-actions[bot]' -c 'user.email=41898282+github-actions[bot]@users.noreply.github.com' -c commit.gpgsign=false -c tag.gpgSign=false commit -q -m 'release v0.2.0'",
+  ]);
+  assert.deepEqual(withModules, ran.slice(1, 5));
+});
+
+test("npmHasVersion asks npm for exactly that version", () => {
+  const { fx, ran } = scripted(() => "0.2.0\n");
+  assert.equal(fx.npmHasVersion("0.2.0"), true);
+  assert.deepEqual(ran, ["npm view open-points@0.2.0 version"]);
+});
+
+test("npmHasVersion is false when npm prints nothing for that version", () => {
+  assert.equal(scripted(() => "").fx.npmHasVersion("0.2.0"), false);
+});
+
+test("npmHasVersion reads npm's not-found errors as false and rethrows any other error", () => {
+  assert.equal(scripted(() => new Error("npm view failed with exit 1:\nnpm error code E404\nnpm error 404 Not Found")).fx.npmHasVersion("0.2.0"), false);
+  assert.equal(scripted(() => new Error("npm error 404  'open-points@0.2.0' is not in this registry.")).fx.npmHasVersion("0.2.0"), false);
+  assert.throws(() => scripted(() => new Error("npm error code ETIMEDOUT")).fx.npmHasVersion("0.2.0"), /ETIMEDOUT/);
+});
+
+test("publishPackage runs npm publish in the release worktree", () => {
+  const { fx, ran, dirs } = scripted(() => "");
+  fx.publishPackage(PREPARED);
+  assert.deepEqual(ran, ["npm publish --access public"]);
+  assert.deepEqual(dirs, ["/work/v0.1.1"]);
+});
+
+const PUBLISH_JSON = JSON.stringify({ "open-points": { id: "open-points@0.1.1", files: [{ path: "LICENSE" }, { path: "dist/src/package/node.js" }] } });
+
+test("a dry-run publish packs with --dry-run in the release worktree and never runs a real npm publish", () => {
+  const { fx: real, ran, dirs } = scripted((_cmd, args) => (args[0] === "publish" ? PUBLISH_JSON : ""));
+  const plan: string[] = [];
+  const packed: string[] = [];
+  const fx = dryRunEffects(real, plan, packed);
+  assert.equal(fx.npmHasVersion("0.1.1"), false);
+  fx.publishPackage(PREPARED);
+  assert.deepEqual(ran, ["npm publish --access public --dry-run --json"]);
+  assert.deepEqual(dirs, ["/work/v0.1.1"]);
+  assert.deepEqual(packed, ["LICENSE", "dist/src/package/node.js"]);
+  assert.deepEqual(plan, ["would run: npm view open-points@0.1.1 version", "would run: npm publish --access public   # in the release worktree"]);
+});
+
+test("packedPaths reads npm publish --json output keyed by package name, or bare", () => {
+  assert.deepEqual(packedPaths(PUBLISH_JSON), ["LICENSE", "dist/src/package/node.js"]);
+  assert.deepEqual(packedPaths(JSON.stringify({ id: "open-points@0.1.1", files: [{ path: "LICENSE" }] })), ["LICENSE"]);
+  assert.throws(() => packedPaths("{}"), /no file list/);
 });
