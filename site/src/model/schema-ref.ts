@@ -108,6 +108,15 @@ function objectLike(node: Node, defs: Defs): boolean {
   return alternatives.length > 0 && alternatives.every((member) => objectLike(member, defs));
 }
 
+function objectTyped(node: unknown, defs: Defs): boolean {
+  if (!isNode(node)) return false;
+  if (typeof node.$ref === "string") {
+    const target = resolve(node.$ref, defs);
+    return objectTyped(target.node, target.defs);
+  }
+  return node.type === "object" || isNode(node.properties);
+}
+
 interface Parts {
   parts: string[];
   nullable: boolean;
@@ -285,7 +294,8 @@ function childVariants(name: string, having: Variant[], conditionals: Conditiona
   if (!narrowed.some(({ found }) => found.length > 0)) return joined(plain);
   const conditional = narrowed.flatMap(({ c, found }) => {
     const when = scoped(c.when, base);
-    return found.length > 0 ? found.map((f) => ({ ...f, when })) : [{ node: { properties: {} }, suffix: "", when }];
+    if (found.length > 0) return found.map((f) => ({ ...f, when }));
+    return objectTyped(c.properties[name], defs) ? [{ node: { properties: {} }, suffix: "", when }] : [];
   });
   return joined([...plain, ...conditional]);
 }
