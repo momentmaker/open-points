@@ -3,7 +3,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import type { BreakingReport } from "../../src/breaking.js";
 import { loadDataset } from "../../src/dataset.js";
-import { prependChangelog, writeReleaseFiles } from "./files.js";
+import { prependChangelog, tagMessageNotes, writeReleaseFiles } from "./files.js";
 import { ISSUE_TITLE, type Effects, type Prepared } from "./flow.js";
 import { commitOf, committerDate, run, tagExists } from "./git.js";
 import { releaseNotes } from "./notes.js";
@@ -148,7 +148,7 @@ export function gitHubEffects(ctx: ReleaseContext): Effects {
     prepareRetry(tag) {
       const dir = newWorktree(tag);
       const version = tag.slice(1);
-      const notes = `${runCommand(commands.tagNotes(tag), ctx.root).trimEnd()}\n`;
+      const notes = tagMessageNotes(runCommand(commands.tagNotes(tag), ctx.root), tag);
       const meta = {
         version,
         dataDate: committerDate(ctx.root, `${tag}^`, "data/"),

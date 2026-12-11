@@ -19,6 +19,12 @@ export function prependChangelog(current: string | null, notes: string): string 
   return `${text.slice(0, first)}${notes}\n${text.slice(first)}`;
 }
 
+export function tagMessageNotes(message: string, tag: string): string {
+  const notes = message.trim();
+  if (notes === "") throw new Error(`${tag} has no release notes in its message, so a retry would publish a blank Release`);
+  return `${notes}\n`;
+}
+
 export function sha256sums(files: { name: string; bytes: Buffer }[]): string {
   return [...files]
     .sort((a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0))

@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
-import { CHANGELOG_HEADER, prependChangelog, sha256sums } from "./files.js";
+import { CHANGELOG_HEADER, prependChangelog, sha256sums, tagMessageNotes } from "./files.js";
 
 const NOTES = "## v0.1.1 — Dec 14, 2026\n\nData only\n";
 const OLDER = "## v0.1.0 — Dec 10, 2026\n\nData only\n";
@@ -30,4 +30,12 @@ test("SHA256SUMS lists each file's sha256 and name in shasum's format, sorted by
   ]);
   const hex = (s: string) => createHash("sha256").update(s).digest("hex");
   assert.equal(sums, `${hex("tar")}  open-points-build.tar.gz\n${hex("db")}  open-points.sqlite\n`);
+});
+
+test("notes read back from a tag keep their text and end with one newline", () => {
+  assert.equal(tagMessageNotes("## v0.1.0 — Dec 10, 2026\n\nData only\n\n", "v0.1.0"), "## v0.1.0 — Dec 10, 2026\n\nData only\n");
+});
+
+test("a tag with no notes in its message is refused rather than published blank", () => {
+  assert.throws(() => tagMessageNotes("\n", "v0.1.0"), /v0\.1\.0 has no release notes in its message/);
 });
