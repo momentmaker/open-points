@@ -28,6 +28,7 @@
     "typecheck": "tsc --noEmit",
     "validate": "tsx scripts/validate.ts",
     "check-breaking": "tsx scripts/check-breaking.ts",
+    "release": "tsx scripts/release.ts",
     "format": "tsx scripts/format.ts",
     "build": "tsx scripts/build.ts",
     "snapshot": "tsx scripts/snapshot.ts",

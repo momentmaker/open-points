@@ -1,0 +1,78 @@
+name: release
+
+on:
+  schedule:
+    - cron: "0 9 * * 1"
+  workflow_dispatch:
+    inputs:
+      bump:
+        description: "Version bump"
+        type: choice
+        options: [patch, minor, major]
+        default: patch
+      dry_run:
+        description: "Dry run: build and plan, but tag, push and publish nothing"
+        type: boolean
+        default: true
+      retry:
+        description: "Retry an existing tag (vX.Y.Z): finish its Release, changelog PR and site run"
+        type: string
+        default: ""
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+  actions: write
+
+concurrency: release
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Release only from main
+        if: github.ref != 'refs/heads/main' && !(github.event_name == 'workflow_dispatch' && inputs.dry_run)
+        run: |
+          echo "A release runs only from main (this run is on $GITHUB_REF). A dry run can run from any branch."
+          exit 1
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+          fetch-tags: true
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Git identity
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+      - name: Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT: ${{ github.event_name }}
+          BUMP: ${{ inputs.bump }}
+          DRY_RUN: ${{ inputs.dry_run }}
+          RETRY: ${{ inputs.retry }}
+        run: |
+          args=()
+          if [ "$EVENT" = "schedule" ]; then
+            args+=(--weekly)
+          elif [ -n "$RETRY" ]; then
+            args+=(--retry "$RETRY")
+          else
+            args+=(--bump "$BUMP")
+          fi
+          if [ "$EVENT" = "workflow_dispatch" ] && [ "$DRY_RUN" = "true" ]; then
+            args+=(--dry-run)
+          fi
+          npm run release -- "${args[@]}"
+      - name: Keep the dry run's files
+        if: always() && github.event_name == 'workflow_dispatch' && inputs.dry_run
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-dry-run
+          path: release-dry-run/
+          if-no-files-found: ignore
