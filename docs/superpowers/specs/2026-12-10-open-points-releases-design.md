@@ -23,7 +23,7 @@ The dataset's rule carries over: a wrong answer is worse than "unknown". Release
 - **0.x:** a breaking change needs at least a minor bump. From 1.0.0 it needs a major.
 - **The first release is `v0.1.0`**, the version already in `package.json`. It's cut by hand. Until it exists, the weekly run only logs "No release yet; cut v<version> by hand first." and opens no issue.
 - **Weekly patch (owner decision, 2026-12-10).** Every Monday at 09:00 UTC, the release workflow compares `main` with the latest tag:
-  - **No change under `data/`:** skip, with a line in the run summary.
+  - **No change under `data/` or `redirects.json`:** skip, with a line in the run summary.
   - **`data/` changed and nothing under `schema/` did, and `check-breaking` (§4) allows a patch:** release the next patch automatically.
   - **`schema/` changed, or `check-breaking` needs more than a patch:** don't release. Open or update one GitHub issue, labeled `release`, titled "Release needs a minor or major bump", with the `check-breaking` report. The issue closes itself on the next successful release.
 - **Manual releases:** `workflow_dispatch` takes `bump` (`patch` | `minor` | `major`). The job refuses if `check-breaking` needs more than the chosen bump. When no tag exists yet, the first release uses `package.json`'s version as is.
@@ -132,7 +132,7 @@ Attached to each GitHub Release, built in the job, never committed:
   - redirect validation;
   - release-notes building: a known week of events, a corrections-only week;
   - the SQLite builder: the real-dataset round trip.
-- **Dry run:** `npm run release -- --dry-run --bump <bump>` does steps 2–6 and the notes in a temporary clone. It prints the version, notes and file list, writes the files to `release-dry-run/` (git-ignored), and tags and pushes nothing. The workflow's first run is a dry run by hand.
+- **Dry run:** `npm run release -- --dry-run --bump <bump>` does steps 2–6 and the notes in a temporary worktree. It prints the version, notes and file list, writes the files to `release-dry-run/` (git-ignored), and tags and pushes nothing. The workflow's first run is a dry run by hand.
 - **First release:** the owner runs `workflow_dispatch` for `v0.1.0`. Afterwards, the jsDelivr URL serves `build/index.json`, and the Release has the three files with matching checksums.
 
 ## 10. Not in this spec

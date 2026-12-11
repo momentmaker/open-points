@@ -63,12 +63,12 @@ Before 1.0.0, a breaking change needs only a minor bump (`v0.2.0`); from 1.0.0 i
 
 `.github/workflows/release.yml` runs on Mondays at 09:00 UTC (`0 9 * * 1`). It compares `main` with the latest release tag and does one of these:
 
-- **No change under `data/` or in `redirects.json`:** skips and says so in the run summary. The run is green.
-- **Data changed, nothing in `schema/` or `src/kinds.ts` did, and `check-breaking` needs no more than a patch:** releases the next patch version. This is the whole weekly path.
-- **The schema changed, or `check-breaking` needs more than a patch:** releases nothing, opens or updates one GitHub issue, and the run is green. This holds with or without data changes.
+- **The schema changed, or `check-breaking` needs more than a patch:** releases nothing, opens or updates one GitHub issue, and the run is green. This is checked first and holds with or without data changes.
+- **Otherwise, no change under `data/` or in `redirects.json`:** skips and says so in the run summary. The run is green.
+- **Otherwise (data changed, the schema didn't, and a patch is enough):** releases the next patch version. This is the whole weekly path.
 - **No release yet:** logs `No release yet; cut v<version> by hand first.` and opens no issue. See "The first release" below.
 
-The issue is titled "Release needs a minor or major bump" and carries the label `release`. The runner creates the label if it's missing. The issue holds the reason, the `check-breaking` report and a link to the run. A later weekly refusal edits the same issue instead of opening another. The next successful release closes it with the comment "Released vX.Y.Z".
+The issue is titled "Release needs a minor or major bump" and carries the label `release`. The runner creates the label if it's missing. The issue holds the reason, the `check-breaking` report and a link to the run. A later weekly refusal edits the same issue instead of opening another. The next successful release closes it with the comment `Released vX.Y.Z.`
 
 The latest tag is found with `git tag --list 'v*' --sort=-v:refname`, never `git describe`, because release tags sit on commits outside `main`. "What changed" and the breaking check compare against `<tag>^`, the `main` commit the tag was cut from.
 
@@ -88,7 +88,7 @@ A manual run refuses, and the run goes red (exit 1), when:
 
 Weekly skips and weekly refusals exit 0. A real release runs only from `main`; the workflow stops on any other branch, except for a dry run.
 
-To see what `check-breaking` says without releasing, run `npm run check-breaking -- [--summary] [--against vX.Y.Z]`. It compares the working tree with the latest tag, or with the tag after `--against`. `--summary` prints a one-line message and exits 1 if the check can't run. `validate.yml` runs `npm run --silent check-breaking -- --summary` on every push and pull request and writes the report to the job summary. It never fails the job.
+To see what `check-breaking` says without releasing, run `npm run check-breaking -- [--summary] [--against vX.Y.Z]`. It compares the working tree with the latest tag, or with the tag after `--against`. `--summary` prints a one-line message and exits 1 if the check can't run. `validate.yml` runs `npm run --silent check-breaking -- --summary` on pushes to `main`, on pull requests and by hand, and writes the report to the job summary. It never fails the job.
 
 What `check-breaking` counts (`src/breaking.ts`). A change it can't classify counts as breaking.
 
@@ -111,7 +111,7 @@ npm run release -- --dry-run --bump patch
 A dry run runs the gate (`npm test`, `npm run typecheck`, `npm run validate`), the breaking check and the version decision, and really builds the release files and notes in a temporary worktree. It creates no tag, pushes nothing and calls `gh` never. It writes `release-dry-run/` (git-ignored):
 
 - `notes.md`, `open-points.sqlite`, `open-points-build.tar.gz` and `SHA256SUMS`: what would be published;
-- `plan.txt`: every git and `gh` step the real run would make, as `would run: ...` lines;
+- `plan.txt`: the steps of the run. `ran: ...` lines are steps that really ran in the temporary worktree (worktree add, build, `npm version`, `git add`, commit). `would run: ...` lines are the tag, push, `gh` and changelog steps that were skipped, some with a `# assumed ...` note where the run assumed what `gh` would have answered (no Release, no changelog PR). `would edit: ...` is the `CHANGELOG.md` change;
 - `decision.json`: the decision, the trigger, the previous tag and the report;
 - `issue.md`: the issue text, only when the decision is to refuse.
 
@@ -163,8 +163,9 @@ For a real release (`npm run release -- --bump <bump>` or `--weekly`, which the 
 
 No tag exists yet, so the first release is `package.json`'s version, `v0.1.0`, whichever `bump` you choose. The weekly job does nothing until then. Do this once.
 
+0. **Merge the release workflow to `main` first**, so it can be dispatched from there.
 1. **Check the owner setting** above: "Allow GitHub Actions to create and approve pull requests".
-2. **Run a dry run.** Actions, release, Run workflow, `bump: patch`, `dry_run: true`. Or `gh workflow run release.yml -f bump=patch -f dry_run=true`. When it finishes, read the run summary (the decision should read `release v0.1.0`, with the notes) and download the `release-dry-run` artifact. Check `notes.md` and `plan.txt`.
+2. **Run a dry run.** Actions, release, Run workflow, `bump: patch`, `dry_run: true`. Or `gh workflow run release.yml -f bump=patch -f dry_run=true`. When it finishes, read the run summary (the decision should read `release v0.1.0`, with the notes) and download the `release-dry-run` artifact. Check `notes.md` and `plan.txt`. The dry run still runs the full gate and a real build, so it takes a few minutes.
 3. **Run it for real**, from `main`: `bump: patch`, `dry_run: false`, or `gh workflow run release.yml -f bump=patch -f dry_run=false`. With no tag, it releases `package.json`'s version, `v0.1.0`.
 4. **Check the result:**
    - the tag `v0.1.0` exists (`git ls-remote --tags origin v0.1.0`);
