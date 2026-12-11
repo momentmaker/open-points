@@ -17,6 +17,7 @@ export interface ReleaseContext {
   dataDate: string;
   previousDate: string | null;
   report: BreakingReport;
+  codeChanged: boolean;
   changedEntityIds: string[];
   previousIds: ReadonlySet<string> | null;
   repository: string | null;
@@ -180,6 +181,7 @@ export function gitHubEffects(ctx: ReleaseContext): ReleaseEffects {
         date: ctx.today,
         previousDate: ctx.previousDate,
         report: ctx.report,
+        codeChanged: ctx.codeChanged,
         changedEntityIds: ctx.changedEntityIds,
         previousIds: ctx.previousIds,
       });
