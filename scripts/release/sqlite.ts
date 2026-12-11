@@ -39,6 +39,14 @@ function dateText(effective: unknown): string {
   return typeof effective === "string" ? effective : JSON.stringify(effective);
 }
 
+function closeQuietly(db: DatabaseSync): void {
+  try {
+    db.close();
+  } catch {
+    return;
+  }
+}
+
 export function writeSqlite(
   path: string,
   dataset: Dataset,
@@ -70,13 +78,13 @@ export function writeSqlite(
     for (const entry of index) {
       const entity = dataset.entities.get(entry.id)!;
       const currentPath = `current/${entry.id}.json`;
-      putEntity.run(entry.id, entry.kind, entry.country, entry.name, entry.status, currentPath, files.get(currentPath)!);
+      putEntity.run(entry.id, entry.kind, entry.country, entry.name, entry.status, entity.file, files.get(currentPath)!);
       entities++;
       if (!TIMELINE_KINDS.has(entity.kind)) continue;
 
       const timeline = entity.json as Timeline;
       const { initial } = timeline;
-      putEvent.run(entry.id, 0, dateText(initial.effective), "all", JSON.stringify(initial.state), JSON.stringify(initial.sources));
+      putEvent.run(entry.id, 0, dateText(initial.effective), null, JSON.stringify(initial.state), JSON.stringify(initial.sources));
       events++;
       timeline.events.forEach((event, i) => {
         putEvent.run(entry.id, i + 1, dateText(event.effective), event.audience, JSON.stringify(event.changes), JSON.stringify(event.sources));
@@ -89,11 +97,7 @@ export function writeSqlite(
     db.close();
     renameSync(tempPath, path);
   } catch (error) {
-    try {
-      db.close();
-    } catch {
-      // already closed
-    }
+    closeQuietly(db);
     rmSync(tempPath, { force: true });
     throw error;
   }

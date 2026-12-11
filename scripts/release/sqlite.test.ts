@@ -49,6 +49,7 @@ test("a fixture dataset round-trips: counts, one entity's current, one event's c
     assert.equal(row.name, "Test Card");
     assert.equal(row.status, "active");
     assert.equal(row.current, buildOutputs(dataset, TODAY).get(`current/${CARD}.json`));
+    assert.equal(row.path, `data/${CARD}.json`);
 
     const change = db.prepare("SELECT * FROM events WHERE entity_id = ? AND seq = 1").get(CARD) as Record<string, string>;
     assert.equal(change.effective, "2025-03-01");
@@ -68,10 +69,25 @@ test("seq 0 is the initial state, and window dates are stored as JSON text", () 
   try {
     const initial = db.prepare("SELECT * FROM events WHERE entity_id = ? AND seq = 0").get(CARD) as Record<string, string>;
     assert.equal(initial.effective, "2020-01-01");
-    assert.equal(initial.audience, "all");
+    assert.equal(initial.audience, null);
     assert.equal(JSON.parse(initial.changes).annual_fee.amount, 9500);
     const windowed = db.prepare("SELECT effective FROM events WHERE entity_id = ? AND seq = 2").get(CARD) as { effective: string };
     assert.deepEqual(JSON.parse(windowed.effective), { from: "2026-06-01", to: "2026-06-30" });
+  } finally {
+    db.close();
+  }
+});
+
+test("a partial date is stored as written", () => {
+  const world = smallWorld();
+  tl(world, CARD).events = [event("partial", "2016-10", [{ op: "set", path: "/annual_fee/amount", from: 9500, to: 12500 }])];
+  const dataset = loadDataset(writeData(world)).dataset;
+  const path = tempPath();
+  writeSqlite(path, dataset, {}, META);
+  const db = open(path);
+  try {
+    const row = db.prepare("SELECT effective FROM events WHERE entity_id = ? AND seq = 1").get(CARD) as { effective: string };
+    assert.equal(row.effective, "2016-10");
   } finally {
     db.close();
   }
@@ -83,8 +99,9 @@ test("non-timeline entities get a row and no events", () => {
   writeSqlite(path, dataset, {}, META);
   const db = open(path);
   try {
-    const row = db.prepare("SELECT current FROM entities WHERE id = 'global/taxonomy/categories'").get() as { current: string };
-    assert.ok(row);
+    const row = db.prepare("SELECT current, path FROM entities WHERE id = 'global/taxonomy/categories'").get() as { current: string; path: string };
+    assert.ok(row.current);
+    assert.equal(row.path, "data/global/taxonomy/categories.json");
     const count = (db.prepare("SELECT COUNT(*) AS n FROM events WHERE entity_id = 'global/taxonomy/categories'").get() as { n: number }).n;
     assert.equal(count, 0);
   } finally {
@@ -162,7 +179,7 @@ test("the real dataset: entity count, event count and one card's current match t
     assert.equal((db.prepare("SELECT COUNT(*) AS n FROM events").get() as { n: number }).n, expectedEvents);
     assert.equal(counts.events, expectedEvents);
 
-    const id = "us/cards/chase/sapphire-reserve";
+    const id = (JSON.parse(files.get("index.json")!) as { entities: { id: string; kind: string }[] }).entities.find((e) => e.kind === "card")!.id;
     const row = db.prepare("SELECT current FROM entities WHERE id = ?").get(id) as { current: string };
     assert.equal(row.current, files.get(`current/${id}.json`));
   } finally {
