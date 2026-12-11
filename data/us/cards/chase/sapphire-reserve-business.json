@@ -51,10 +51,7 @@
           }
         }
       ],
-      "effective": {
-        "not_after": "2026-02-08",
-        "not_before": "2025-12-16"
-      },
+      "effective": "2026-01",
       "key": "2026-02-offers-public",
       "note": "First shown in the Wayback snapshot of 20260208121638; the snapshot of 20251216153149 still showed the previous value.",
       "sources": [
@@ -65,6 +62,14 @@
           "quote": "150,000 Bonus Points After You Spend $20,000 On Purchases In The First 3 Months From Account Opening",
           "type": "primary",
           "url": "https://creditcards.chase.com/business-credit-cards/sapphire/reserve"
+        },
+        {
+          "accessed": "2026-12-11",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://onemileatatime.com/reviews/credit-cards/chase/chase-sapphire-reserve-business-bonus/"
         }
       ]
     },
