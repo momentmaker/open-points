@@ -23,6 +23,9 @@
   "engines": {
     "node": ">=22.13"
   },
+  "bin": {
+    "open-points": "dist/src/package/cli.js"
+  },
   "files": [
     "dist/",
     "build/",

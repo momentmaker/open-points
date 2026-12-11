@@ -39,9 +39,11 @@ function reach(entry: string): { files: Set<string>; bare: Set<string> } {
 
 const node = reach(join(here, "node.ts"));
 const core = reach(join(here, "core.ts"));
+const cli = reach(join(here, "cli.ts"));
+const cliRun = reach(join(here, "cli", "run.ts"));
 
 test("everything the package reaches lies in src/ or the site's model and lib", () => {
-  const outside = [...new Set([...node.files, ...core.files])].filter(
+  const outside = [...new Set([...node.files, ...core.files, ...cli.files])].filter(
     (file) => !allowedRoots.some((dir) => file.startsWith(dir + "/")),
   );
   assert.deepEqual(outside.map((file) => relative(root, file)), []);
@@ -50,13 +52,18 @@ test("everything the package reaches lies in src/ or the site's model and lib", 
 test("only files the Node entry alone reaches import node: modules", () => {
   assert.deepEqual([...core.bare], []);
   assert.deepEqual([...node.bare].filter((spec) => !spec.startsWith("node:")), []);
+  assert.deepEqual([...cli.bare].filter((spec) => !spec.startsWith("node:")), []);
+});
+
+test("the CLI's runner reaches no node: module, so tests can run it in process", () => {
+  assert.deepEqual([...cliRun.bare], []);
 });
 
 test("the build compiles both entries with declarations", { skip: process.env.SKIP_TSC_BUILD === "1" }, () => {
   const out = mkdtempSync(join(tmpdir(), "op-tsc-"));
   const run = spawnSync("npx", ["tsc", "-p", "tsconfig.build.json", "--outDir", out], { cwd: root, encoding: "utf-8" });
   assert.equal(run.status, 0, run.stdout + run.stderr);
-  for (const entry of ["node", "core"]) {
+  for (const entry of ["node", "core", "cli"]) {
     for (const ext of ["js", "d.ts"]) {
       assert.ok(existsSync(join(out, "src", "package", `${entry}.${ext}`)), `${entry}.${ext}`);
     }
