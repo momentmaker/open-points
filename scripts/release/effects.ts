@@ -21,7 +21,10 @@ export interface ReleaseContext {
   previousIds: ReadonlySet<string> | null;
   repository: string | null;
   trace: (line: string) => void;
+  runner?: Runner;
 }
+
+type Runner = (cmd: string, args: string[], cwd: string) => string;
 
 type Command = readonly [cmd: string, args: readonly string[]];
 
@@ -29,6 +32,7 @@ const BOT_NAME = "github-actions[bot]";
 const BOT_EMAIL = "41898282+github-actions[bot]@users.noreply.github.com";
 const AS_BOT = ["-c", `user.name=${BOT_NAME}`, "-c", `user.email=${BOT_EMAIL}`, "-c", "commit.gpgsign=false", "-c", "tag.gpgSign=false"];
 const VERSION_FILES = ["package.json", "package-lock.json"];
+const RELEASE_LABEL = "release";
 
 export const changelogBranch = (tag: string) => `changelog/${tag}`;
 
@@ -43,7 +47,9 @@ export const commands = {
   tagNotes: (tag: string): Command => ["git", ["tag", "--list", "--format=%(contents)", tag]],
   deleteTag: (tag: string): Command => ["git", ["tag", "-d", tag]],
   pushTag: (tag: string): Command => ["git", ["push", "origin", `refs/tags/${tag}:refs/tags/${tag}`]],
-  releaseView: (tag: string): Command => ["gh", ["release", "view", tag, "--json", "tagName"]],
+  releaseView: (tag: string): Command => ["gh", ["release", "view", tag, "--json", "isDraft,assets"]],
+  releaseUpload: (tag: string, files: string[]): Command => ["gh", ["release", "upload", tag, ...files]],
+  releasePublish: (tag: string): Command => ["gh", ["release", "edit", tag, "--draft=false"]],
   releaseCreate: (p: Prepared): Command => ["gh", ["release", "create", p.tag, "--verify-tag", "--title", p.tag, "--notes-file", p.notesFile, ...p.files]],
   fetchMain: (): Command => ["git", ["fetch", "--no-tags", "origin", "+refs/heads/main:refs/remotes/origin/main"]],
   remoteBranch: (tag: string): Command => ["git", ["ls-remote", "--heads", "origin", `refs/heads/${changelogBranch(tag)}`]],
@@ -55,7 +61,8 @@ export const commands = {
     "gh",
     ["pr", "create", "--base", "main", "--head", changelogBranch(tag), "--title", `Changelog for ${tag}`, "--body-file", bodyFile],
   ],
-  labelCreate: (): Command => ["gh", ["label", "create", "release", "--force", "--color", "B60205", "--description", "A release that needs a person"]],
+  labelList: (): Command => ["gh", ["label", "list", "--search", RELEASE_LABEL, "--json", "name"]],
+  labelCreate: (): Command => ["gh", ["label", "create", RELEASE_LABEL, "--color", "B60205", "--description", "A release that needs a person"]],
   issueList: (): Command => ["gh", ["issue", "list", "--label", "release", "--state", "open", "--search", `in:title "${ISSUE_TITLE}"`, "--json", "number,title"]],
   issueCreate: (bodyFile: string): Command => ["gh", ["issue", "create", "--title", ISSUE_TITLE, "--label", "release", "--body-file", bodyFile]],
   issueEdit: (issue: number | string, bodyFile: string): Command => ["gh", ["issue", "edit", String(issue), "--body-file", bodyFile]],
@@ -82,9 +89,10 @@ export function gitHubEffects(ctx: ReleaseContext): Effects {
   const worktrees: string[] = [];
   let releaseDir: string | null = null;
 
+  const runner: Runner = ctx.runner ?? ((cmd, args, cwd) => run(cmd, args, { cwd }));
   const runCommand = (command: Command, cwd: string): string => {
     ctx.trace(formatCommand(command));
-    return run(command[0], [...command[1]], { cwd });
+    return runner(command[0], [...command[1]], cwd);
   };
 
   const newWorktree = (ref: string): string => {
@@ -172,17 +180,23 @@ export function gitHubEffects(ctx: ReleaseContext): Effects {
       cleanUp();
     },
 
-    releaseExists(tag) {
+    releaseState(tag) {
+      let text: string;
       try {
-        runCommand(commands.releaseView(tag), ctx.root);
-        return true;
+        text = runCommand(commands.releaseView(tag), ctx.root);
       } catch (e) {
-        if (/release not found/i.test((e as Error).message)) return false;
+        if (/release not found/i.test((e as Error).message)) return null;
         throw e;
       }
+      const view = JSON.parse(text) as { isDraft: boolean; assets: { name: string }[] };
+      return { isDraft: view.isDraft, assets: view.assets.map((asset) => asset.name) };
     },
 
     createRelease: (prepared) => void runCommand(commands.releaseCreate(prepared), ctx.root),
+
+    uploadReleaseFiles: (tag, files) => void runCommand(commands.releaseUpload(tag, files), ctx.root),
+
+    publishRelease: (tag) => void runCommand(commands.releasePublish(tag), ctx.root),
 
     changelogPrExists: (tag) => (JSON.parse(runCommand(commands.prList(tag), ctx.root)) as unknown[]).length > 0,
 
@@ -208,7 +222,8 @@ export function gitHubEffects(ctx: ReleaseContext): Effects {
 
     updateReleaseIssue(body) {
       const bodyFile = writeOut("issue.md", body);
-      runCommand(commands.labelCreate(), ctx.root);
+      const labels = JSON.parse(runCommand(commands.labelList(), ctx.root)) as { name: string }[];
+      if (!labels.some((label) => label.name === RELEASE_LABEL)) runCommand(commands.labelCreate(), ctx.root);
       const issue = findIssue();
       runCommand(issue === null ? commands.issueCreate(bodyFile) : commands.issueEdit(issue, bodyFile), ctx.root);
     },
@@ -231,11 +246,13 @@ export function dryRunEffects(real: Effects, plan: string[]): Effects {
     tagRelease: (prepared) => would(commands.tag(prepared.tag, prepared.notesFile), "   # in the release worktree"),
     pushTag: (tag) => would(commands.pushTag(tag)),
     abandon: () => real.cleanUp(),
-    releaseExists(tag) {
-      would(commands.releaseView(tag), "   # assumed missing");
-      return false;
+    releaseState(tag) {
+      would(commands.releaseView(tag), "   # assumed missing; a draft gets its missing files uploaded and is published");
+      return null;
     },
     createRelease: (prepared) => would(commands.releaseCreate(prepared)),
+    uploadReleaseFiles: (tag, files) => would(commands.releaseUpload(tag, files)),
+    publishRelease: (tag) => would(commands.releasePublish(tag)),
     changelogPrExists(tag) {
       would(commands.prList(tag), "   # assumed none");
       return false;
@@ -256,7 +273,8 @@ export function dryRunEffects(real: Effects, plan: string[]): Effects {
       would(commands.issueClose("<number>", tag), "   # only when an open issue has the exact title");
     },
     updateReleaseIssue() {
-      would(commands.labelCreate());
+      would(commands.labelList());
+      would(commands.labelCreate(), "   # only when no label is named exactly release");
       would(commands.issueList());
       would(commands.issueEdit("<number>", "<issue.md>"), "   # when the issue is open");
       would(commands.issueCreate("<issue.md>"), "   # otherwise");

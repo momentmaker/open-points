@@ -91,8 +91,8 @@ export function decideRelease(input: ReleaseInput): ReleaseDecision {
     if (trigger.kind === "weekly") {
       return {
         action: "refuse",
-        reason: `No release exists yet: cut v${input.packageVersion} by hand first.`,
-        openIssue: true,
+        reason: `No release yet; cut v${input.packageVersion} by hand first.`,
+        openIssue: false,
       };
     }
     return released(input.packageVersion);

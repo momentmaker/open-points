@@ -90,9 +90,9 @@ test("weekly refusal names a major release when the report needs major", () => {
   assert.match(d.reason, /needs a major release/i);
 });
 
-test("weekly with no tag refuses and asks for a hand-cut first release", () => {
+test("weekly with no tag refuses, asks for a hand-cut first release and opens no issue", () => {
   const d = decideRelease(input({ latestTag: null, packageVersion: "0.1.0" }));
-  assert.deepEqual(d, { action: "refuse", reason: "No release exists yet: cut v0.1.0 by hand first.", openIssue: true });
+  assert.deepEqual(d, { action: "refuse", reason: "No release yet; cut v0.1.0 by hand first.", openIssue: false });
 });
 
 test("weekly with no tag uses the real package version in the reason", () => {

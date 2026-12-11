@@ -97,7 +97,7 @@ function main(): number {
 
   let exitCode = 1;
   try {
-    exitCode = runFlow({ decision, issueBody: body }, fx, (line) => console.log(line));
+    exitCode = runFlow({ decision, trigger: args.trigger, issueBody: body }, fx, (line) => console.log(line));
     if (exitCode === 0 && (decision.action === "release" || decision.action === "retry")) {
       console.log(args.dryRun ? `Dry run of ${decision.tag} finished.` : `${decision.action === "release" ? "Released" : "Finished"} ${decision.tag}.`);
     }

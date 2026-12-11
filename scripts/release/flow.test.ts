@@ -1,12 +1,12 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import type { ReleaseDecision } from "../../src/release-version.js";
+import type { ReleaseDecision, Trigger } from "../../src/release-version.js";
 import { dryRunEffects } from "./effects.js";
-import { issueBody, runFlow, ISSUE_TITLE, type Effects, type Prepared } from "./flow.js";
+import { issueBody, runFlow, ISSUE_TITLE, type Effects, type Prepared, type ReleaseState } from "./flow.js";
 
 interface FakeOptions {
   tagExists?: boolean;
-  releaseExists?: boolean;
+  release?: ReleaseState | null;
   prExists?: boolean;
   failOn?: keyof Effects;
 }
@@ -14,8 +14,10 @@ interface FakeOptions {
 const OUTWARD: ReadonlySet<keyof Effects> = new Set([
   "tagRelease",
   "pushTag",
-  "releaseExists",
+  "releaseState",
   "createRelease",
+  "uploadReleaseFiles",
+  "publishRelease",
   "changelogPrExists",
   "openChangelogPr",
   "closeReleaseIssue",
@@ -23,9 +25,12 @@ const OUTWARD: ReadonlySet<keyof Effects> = new Set([
   "runSiteWorkflow",
 ]);
 
-function fake(options: FakeOptions = {}): { fx: Effects; calls: string[] } {
+const FILES = ["/tmp/out/open-points.sqlite", "/tmp/out/open-points-build.tar.gz", "/tmp/out/SHA256SUMS"];
+
+function fake(options: FakeOptions = {}): { fx: Effects; calls: string[]; uploads: string[][] } {
   const calls: string[] = [];
-  const prepared = (tag: string): Prepared => ({ tag, version: tag.slice(1), notes: `## ${tag}\n`, notesFile: "/tmp/notes.md", files: ["/tmp/a", "/tmp/b"] });
+  const uploads: string[][] = [];
+  const prepared = (tag: string): Prepared => ({ tag, version: tag.slice(1), notes: `## ${tag}\n`, notesFile: "/tmp/out/notes.md", files: FILES });
   const call = <T>(name: keyof Effects, value: T): T => {
     calls.push(name);
     if (options.failOn === name) throw new Error(`${name} failed`);
@@ -38,8 +43,13 @@ function fake(options: FakeOptions = {}): { fx: Effects; calls: string[] } {
     tagRelease: () => call("tagRelease", undefined),
     pushTag: () => call("pushTag", undefined),
     abandon: () => call("abandon", undefined),
-    releaseExists: () => call("releaseExists", options.releaseExists ?? false),
+    releaseState: () => call("releaseState", options.release ?? null),
     createRelease: () => call("createRelease", undefined),
+    uploadReleaseFiles: (_tag, files) => {
+      uploads.push(files);
+      return call("uploadReleaseFiles", undefined);
+    },
+    publishRelease: () => call("publishRelease", undefined),
     changelogPrExists: () => call("changelogPrExists", options.prExists ?? false),
     openChangelogPr: () => call("openChangelogPr", undefined),
     closeReleaseIssue: () => call("closeReleaseIssue", undefined),
@@ -47,36 +57,47 @@ function fake(options: FakeOptions = {}): { fx: Effects; calls: string[] } {
     runSiteWorkflow: () => call("runSiteWorkflow", undefined),
     cleanUp: () => call("cleanUp", undefined),
   };
-  return { fx, calls };
+  return { fx, calls, uploads };
 }
 
 const RELEASE: ReleaseDecision = { action: "release", version: "0.1.1", tag: "v0.1.1" };
 const RETRY: ReleaseDecision = { action: "retry", tag: "v0.1.1" };
 
-function flow(decision: ReleaseDecision, fx: Effects): { code: number; log: string[] } {
+const WEEKLY: Trigger = { kind: "weekly" };
+const MANUAL: Trigger = { kind: "manual", bump: "patch" };
+
+function flow(decision: ReleaseDecision, fx: Effects, trigger: Trigger = decision.action === "retry" ? { kind: "retry", tag: decision.tag } : MANUAL): { code: number; log: string[] } {
   const log: string[] = [];
-  const code = runFlow({ decision, issueBody: "body" }, fx, (line) => log.push(line));
+  const code = runFlow({ decision, trigger, issueBody: "body" }, fx, (line) => log.push(line));
   return { code, log };
 }
 
 test("a weekly skip makes no calls and exits 0", () => {
   const { fx, calls } = fake();
-  const { code, log } = flow({ action: "skip", reason: "No data changed since v0.1.0." }, fx);
+  const { code, log } = flow({ action: "skip", reason: "No data changed since v0.1.0." }, fx, WEEKLY);
   assert.equal(code, 0);
   assert.deepEqual(calls, []);
   assert.match(log.join("\n"), /No data changed/);
 });
 
-test("a weekly refusal opens or updates the release issue and nothing else", () => {
+test("a weekly refusal opens or updates the release issue and nothing else, and exits 0", () => {
   const { fx, calls } = fake();
-  const { code } = flow({ action: "refuse", reason: "Needs a minor release.", openIssue: true }, fx);
+  const { code } = flow({ action: "refuse", reason: "Needs a minor release.", openIssue: true }, fx, WEEKLY);
   assert.equal(code, 0);
   assert.deepEqual(calls, ["updateReleaseIssue"]);
 });
 
-test("a manual refusal touches no issue", () => {
+test("a manual refusal touches no issue and exits 1, so the run shows as failed", () => {
   const { fx, calls } = fake();
-  flow({ action: "refuse", reason: "Needs a minor release.", openIssue: false }, fx);
+  const { code } = flow({ action: "refuse", reason: "Needs a minor release.", openIssue: false }, fx, MANUAL);
+  assert.equal(code, 1);
+  assert.deepEqual(calls, []);
+});
+
+test("a weekly refusal before the first release opens no issue and exits 0", () => {
+  const { fx, calls } = fake();
+  const { code } = flow({ action: "refuse", reason: "No release yet; cut v0.1.0 by hand first.", openIssue: false }, fx, WEEKLY);
+  assert.equal(code, 0);
   assert.deepEqual(calls, []);
 });
 
@@ -85,7 +106,7 @@ test("a release tags, pushes, publishes, opens the changelog PR, closes the issu
   const { code } = flow(RELEASE, fx);
   assert.equal(code, 0);
   assert.deepEqual(
-    calls.filter((c) => !["tagExists", "releaseExists", "changelogPrExists"].includes(c)),
+    calls.filter((c) => !["tagExists", "releaseState", "changelogPrExists"].includes(c)),
     ["prepareRelease", "tagRelease", "pushTag", "createRelease", "openChangelogPr", "closeReleaseIssue", "runSiteWorkflow", "cleanUp"],
   );
 });
@@ -121,7 +142,7 @@ test("a failure after the push keeps the tag and names the retry command", () =>
 });
 
 test("a retry for an existing tag skips tagging and finishes what is missing", () => {
-  const { fx, calls } = fake({ tagExists: true, releaseExists: true });
+  const { fx, calls } = fake({ tagExists: true, release: { isDraft: false, assets: ["open-points.sqlite", "open-points-build.tar.gz", "SHA256SUMS"] } });
   const { code } = flow(RETRY, fx);
   assert.equal(code, 0);
   assert.ok(!calls.includes("tagRelease"));
@@ -131,6 +152,26 @@ test("a retry for an existing tag skips tagging and finishes what is missing", (
     calls.filter((c) => ["prepareRetry", "openChangelogPr", "closeReleaseIssue", "runSiteWorkflow"].includes(c)),
     ["prepareRetry", "openChangelogPr", "closeReleaseIssue", "runSiteWorkflow"],
   );
+});
+
+test("a retry uploads only the missing files to a draft Release, then publishes it", () => {
+  const { fx, calls, uploads } = fake({ tagExists: true, release: { isDraft: true, assets: ["open-points.sqlite"] } });
+  const { code } = flow(RETRY, fx);
+  assert.equal(code, 0);
+  assert.ok(!calls.includes("createRelease"));
+  assert.deepEqual(uploads, [["/tmp/out/open-points-build.tar.gz", "/tmp/out/SHA256SUMS"]]);
+  assert.deepEqual(
+    calls.filter((c) => ["uploadReleaseFiles", "publishRelease", "openChangelogPr"].includes(c)),
+    ["uploadReleaseFiles", "publishRelease", "openChangelogPr"],
+  );
+});
+
+test("a retry leaves a complete, published Release alone", () => {
+  const { fx, calls } = fake({ tagExists: true, release: { isDraft: false, assets: ["SHA256SUMS", "open-points-build.tar.gz", "open-points.sqlite"] } });
+  flow(RETRY, fx);
+  assert.ok(!calls.includes("createRelease"));
+  assert.ok(!calls.includes("uploadReleaseFiles"));
+  assert.ok(!calls.includes("publishRelease"));
 });
 
 test("a retry leaves an existing changelog PR alone", () => {
@@ -168,7 +209,7 @@ test("a dry run builds for real but makes no tag, push or gh call, and plans eac
 test("a dry-run refusal plans the issue update without calling gh", () => {
   const { fx: real, calls } = fake();
   const plan: string[] = [];
-  flow({ action: "refuse", reason: "Needs a minor release.", openIssue: true }, dryRunEffects(real, plan));
+  flow({ action: "refuse", reason: "Needs a minor release.", openIssue: true }, dryRunEffects(real, plan), WEEKLY);
   assert.deepEqual(calls, []);
   assert.match(plan.join("\n"), /gh issue (create|edit)/);
 });

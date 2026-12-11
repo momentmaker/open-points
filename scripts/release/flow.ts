@@ -1,4 +1,5 @@
-import type { ReleaseDecision } from "../../src/release-version.js";
+import { basename } from "node:path";
+import type { ReleaseDecision, Trigger } from "../../src/release-version.js";
 
 export const ISSUE_TITLE = "Release needs a minor or major bump";
 
@@ -10,6 +11,11 @@ export interface Prepared {
   files: string[];
 }
 
+export interface ReleaseState {
+  isDraft: boolean;
+  assets: string[];
+}
+
 export interface Effects {
   tagExists(tag: string): boolean;
   prepareRelease(tag: string, version: string): Prepared;
@@ -17,8 +23,10 @@ export interface Effects {
   tagRelease(prepared: Prepared): void;
   pushTag(tag: string): void;
   abandon(tag: string): void;
-  releaseExists(tag: string): boolean;
+  releaseState(tag: string): ReleaseState | null;
   createRelease(prepared: Prepared): void;
+  uploadReleaseFiles(tag: string, files: string[]): void;
+  publishRelease(tag: string): void;
   changelogPrExists(tag: string): boolean;
   openChangelogPr(prepared: Prepared): void;
   closeReleaseIssue(tag: string): void;
@@ -29,6 +37,7 @@ export interface Effects {
 
 export interface FlowInput {
   decision: ReleaseDecision;
+  trigger: Trigger;
   issueBody: string;
 }
 
@@ -59,11 +68,23 @@ function cleanUp(fx: Effects, log: Log): boolean {
   }
 }
 
+function publishRelease(prepared: Prepared, fx: Effects, log: Log): void {
+  const { tag } = prepared;
+  const state = fx.releaseState(tag);
+  if (state === null) {
+    fx.createRelease(prepared);
+    return;
+  }
+  const missing = prepared.files.filter((file) => !state.assets.includes(basename(file)));
+  if (missing.length > 0) fx.uploadReleaseFiles(tag, missing);
+  if (state.isDraft) fx.publishRelease(tag);
+  if (missing.length === 0 && !state.isDraft) log(`The GitHub Release for ${tag} already exists with all its files.`);
+}
+
 function finish(prepared: Prepared, fx: Effects, log: Log): number {
   const { tag } = prepared;
   try {
-    if (fx.releaseExists(tag)) log(`The GitHub Release for ${tag} already exists.`);
-    else fx.createRelease(prepared);
+    publishRelease(prepared, fx, log);
     if (fx.changelogPrExists(tag)) log(`The changelog PR for ${tag} already exists.`);
     else fx.openChangelogPr(prepared);
     fx.closeReleaseIssue(tag);
@@ -124,7 +145,7 @@ export function runFlow(input: FlowInput, fx: Effects, log: Log): number {
     case "refuse":
       log(decision.reason);
       if (decision.openIssue) fx.updateReleaseIssue(input.issueBody);
-      return 0;
+      return input.trigger.kind === "manual" ? 1 : 0;
     case "release":
       return release(decision.tag, decision.version, fx, log);
     case "retry":

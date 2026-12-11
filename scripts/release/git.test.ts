@@ -11,6 +11,10 @@ test("a change under data/ is a data change and nothing else", () => {
   assert.deepEqual(classifyPaths(["data/us/cards/chase/sapphire.json"]), { dataChanged: true, schemaChanged: false });
 });
 
+test("a change to redirects.json is a data change, since it ships in the SQLite file", () => {
+  assert.deepEqual(classifyPaths(["redirects.json"]), { dataChanged: true, schemaChanged: false });
+});
+
 test("a change under schema/ is a schema change", () => {
   assert.deepEqual(classifyPaths(["schema/card.schema.json"]), { dataChanged: false, schemaChanged: true });
 });

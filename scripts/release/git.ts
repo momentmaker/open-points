@@ -32,7 +32,7 @@ export function changedPaths(cwd: string, fromTag: string): string[] {
 
 export function classifyPaths(paths: string[]): { dataChanged: boolean; schemaChanged: boolean } {
   return {
-    dataChanged: paths.some((path) => path.startsWith("data/")),
+    dataChanged: paths.some((path) => path.startsWith("data/") || path === "redirects.json"),
     schemaChanged: paths.some((path) => path.startsWith("schema/") || path === "src/kinds.ts"),
   };
 }
