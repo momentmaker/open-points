@@ -1,0 +1,6 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": { "noEmit": false, "declaration": true, "outDir": "dist", "rootDir": ".", "sourceMap": false, "types": ["node"] },
+  "include": [],
+  "files": ["src/package/core.ts", "src/package/node.ts"]
+}

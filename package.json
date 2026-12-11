@@ -23,6 +23,27 @@
   "engines": {
     "node": ">=22.13"
   },
+  "files": [
+    "dist/",
+    "build/",
+    "data/",
+    "schema/",
+    "redirects.json",
+    "LICENSE",
+    "LICENSE-DATA"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/src/package/node.d.ts",
+      "default": "./dist/src/package/node.js"
+    },
+    "./core": {
+      "types": "./dist/src/package/core.d.ts",
+      "default": "./dist/src/package/core.js"
+    },
+    "./dataset.json": "./build/dataset.json",
+    "./package.json": "./package.json"
+  },
   "scripts": {
     "test": "node --import tsx --test \"src/**/*.test.ts\" \"pipelines/**/*.test.ts\" \"site/src/**/*.test.ts\" \"site/scripts/**/*.test.ts\" \"scripts/release/**/*.test.ts\"",
     "typecheck": "tsc --noEmit",
@@ -54,7 +75,8 @@
     "site:test": "npm --prefix site test",
     "site:smoke": "npm --prefix site run smoke",
     "site:lighthouse": "npm --prefix site run lighthouse --",
-    "types": "tsx scripts/types.ts"
+    "types": "tsx scripts/types.ts",
+    "build:package": "tsc -p tsconfig.build.json"
   },
   "devDependencies": {
     "@anthropic-ai/sdk": "^1.14.0",
