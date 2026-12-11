@@ -1,0 +1,22 @@
+{
+  "id": "us/rules/chase/sapphire-bonus-once-per-card",
+  "as_of": "2026-12-11",
+  "state": {
+    "applies_to": {
+      "family": "sapphire"
+    },
+    "effect": "no-bonus",
+    "issuer": "us/issuers/chase",
+    "params": {
+      "lookback": "lifetime",
+      "on": "this-card",
+      "trigger": "held"
+    },
+    "status": "active",
+    "summary": {
+      "en": "The new cardmember bonus may not be available if you previously held this Sapphire card or received its bonus."
+    },
+    "type": "bonus-lookback"
+  },
+  "verified": true
+}

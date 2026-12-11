@@ -1,0 +1,192 @@
+{
+  "id": "global/award-charts/iberia-club",
+  "as_of": "2026-12-11",
+  "state": {
+    "distance_basis": "trip",
+    "dynamic": null,
+    "dynamic_carriers": [],
+    "notes": {
+      "mixed_cabin": null,
+      "open_jaw": null,
+      "stopovers": null
+    },
+    "one_way": "allowed",
+    "pricing": "chart",
+    "program": "global/programs/iberia-club",
+    "seasons": null,
+    "surcharges": {
+      "by_carrier": {
+        "global/carriers/aa": {
+          "level": "none",
+          "typical_usd": null
+        },
+        "global/carriers/ba": {
+          "level": "high",
+          "typical_usd": null
+        },
+        "global/carriers/ib": {
+          "level": "low",
+          "typical_usd": null
+        },
+        "global/carriers/mh": {
+          "level": "high",
+          "typical_usd": null
+        },
+        "global/carriers/qr": {
+          "level": "high",
+          "typical_usd": null
+        }
+      },
+      "default": null
+    },
+    "tables": [
+      {
+        "carriers": "partners",
+        "rows": [
+          {
+            "distance": {
+              "max": 651,
+              "min": 0
+            },
+            "from": null,
+            "prices": {
+              "business": 12500,
+              "economy": 6000,
+              "first": 24000,
+              "premium": 9000
+            },
+            "symmetric": true,
+            "to": null
+          },
+          {
+            "distance": {
+              "max": 1152,
+              "min": 651
+            },
+            "from": null,
+            "prices": {
+              "business": 16500,
+              "economy": 9000,
+              "first": 33000,
+              "premium": 12500
+            },
+            "symmetric": true,
+            "to": null
+          },
+          {
+            "distance": {
+              "max": 2001,
+              "min": 1152
+            },
+            "from": null,
+            "prices": {
+              "business": 22000,
+              "economy": 11000,
+              "first": 44000,
+              "premium": 16500
+            },
+            "symmetric": true,
+            "to": null
+          },
+          {
+            "distance": {
+              "max": 3001,
+              "min": 2001
+            },
+            "from": null,
+            "prices": {
+              "business": 38750,
+              "economy": 13000,
+              "first": 51500,
+              "premium": null
+            },
+            "symmetric": true,
+            "to": null
+          },
+          {
+            "distance": {
+              "max": 4001,
+              "min": 3001
+            },
+            "from": null,
+            "prices": {
+              "business": 62000,
+              "economy": 20750,
+              "first": 82500,
+              "premium": 41250
+            },
+            "symmetric": true,
+            "to": null
+          },
+          {
+            "distance": {
+              "max": 5501,
+              "min": 4001
+            },
+            "from": null,
+            "prices": {
+              "business": 77250,
+              "economy": 25750,
+              "first": 103000,
+              "premium": 51500
+            },
+            "symmetric": true,
+            "to": null
+          },
+          {
+            "distance": {
+              "max": 6501,
+              "min": 5501
+            },
+            "from": null,
+            "prices": {
+              "business": 92750,
+              "economy": 31000,
+              "first": 123750,
+              "premium": 62000
+            },
+            "symmetric": true,
+            "to": null
+          },
+          {
+            "distance": {
+              "max": 7001,
+              "min": 6501
+            },
+            "from": null,
+            "prices": {
+              "business": 108250,
+              "economy": 36250,
+              "first": 144250,
+              "premium": 72250
+            },
+            "symmetric": true,
+            "to": null
+          },
+          {
+            "distance": {
+              "max": null,
+              "min": 7001
+            },
+            "from": null,
+            "prices": {
+              "business": 154500,
+              "economy": 51500,
+              "first": 206000,
+              "premium": 103000
+            },
+            "symmetric": true,
+            "to": null
+          }
+        ],
+        "season": null,
+        "trip": "one-way"
+      }
+    ],
+    "unit": {
+      "kind": "points"
+    },
+    "zones": null
+  },
+  "verified": false
+}

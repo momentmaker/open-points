@@ -1,0 +1,25 @@
+{
+  "id": "global/programs/air-china-phoenixmiles",
+  "as_of": "2026-12-11",
+  "state": {
+    "bookable": {
+      "default": "alliance",
+      "exclude": null,
+      "include": {
+        "cx": {
+          "note": null
+        }
+      }
+    },
+    "links": {
+      "official": null
+    },
+    "name": {
+      "en": "PhoenixMiles"
+    },
+    "operator": "global/carriers/ca",
+    "pooling": null,
+    "type": "airline"
+  },
+  "verified": true
+}

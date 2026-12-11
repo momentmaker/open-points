@@ -1,0 +1,39 @@
+{
+  "id": "us/transfers/citi-thankyou/jal-mileage-bank",
+  "as_of": "2026-12-11",
+  "state": {
+    "annual_cap": null,
+    "block_bonus": null,
+    "fee": null,
+    "from": "us/programs/citi-thankyou",
+    "increment": null,
+    "minimum": 1000,
+    "ratio": {
+      "from": 1,
+      "to": 1
+    },
+    "ratio_by_card": {
+      "us/cards/citi/double-cash": {
+        "from": 10,
+        "to": 7
+      },
+      "us/cards/citi/strata": {
+        "from": 10,
+        "to": 7
+      }
+    },
+    "requires_any_card": [
+      "us/cards/citi/double-cash",
+      "us/cards/citi/strata",
+      "us/cards/citi/strata-elite",
+      "us/cards/citi/strata-premier"
+    ],
+    "status": "active",
+    "to": "global/programs/jal-mileage-bank",
+    "transfer_time": {
+      "max_hours": 0,
+      "min_hours": 0
+    }
+  },
+  "verified": true
+}

@@ -1,0 +1,29 @@
+{
+  "id": "us/rules/amex/marriott-bevy-bonus-once-bevy-brilliant",
+  "as_of": "2026-12-11",
+  "state": {
+    "applies_to": {
+      "cards": [
+        "us/cards/amex/marriott-bevy"
+      ]
+    },
+    "effect": "no-bonus",
+    "issuer": "us/issuers/amex",
+    "params": {
+      "lookback": "lifetime",
+      "on": {
+        "cards": [
+          "us/cards/amex/marriott-bevy",
+          "us/cards/amex/marriott-brilliant"
+        ]
+      },
+      "trigger": "held"
+    },
+    "status": "active",
+    "summary": {
+      "en": "No Marriott Bonvoy Bevy welcome offer if you have or have had the Bevy or the Brilliant."
+    },
+    "type": "bonus-lookback"
+  },
+  "verified": true
+}

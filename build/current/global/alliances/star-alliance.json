@@ -1,0 +1,39 @@
+{
+  "id": "global/alliances/star-alliance",
+  "as_of": "2026-12-11",
+  "state": {
+    "members": {
+      "a3": true,
+      "ac": true,
+      "ai": true,
+      "av": true,
+      "az": true,
+      "br": true,
+      "ca": true,
+      "cm": true,
+      "et": true,
+      "lh": true,
+      "lo": true,
+      "lx": true,
+      "ms": true,
+      "nh": true,
+      "nz": true,
+      "os": true,
+      "ou": true,
+      "oz": true,
+      "sa": true,
+      "sn": true,
+      "sq": true,
+      "tg": true,
+      "tk": true,
+      "tp": true,
+      "ua": true,
+      "zh": true
+    },
+    "members_complete": true,
+    "name": {
+      "en": "Star Alliance"
+    }
+  },
+  "verified": true
+}

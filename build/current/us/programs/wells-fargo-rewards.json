@@ -1,0 +1,17 @@
+{
+  "id": "us/programs/wells-fargo-rewards",
+  "as_of": "2026-12-11",
+  "state": {
+    "bookable": "none",
+    "links": {
+      "official": "https://www.wellsfargo.com/rewards/"
+    },
+    "name": {
+      "en": "Wells Fargo Rewards"
+    },
+    "operator": "none",
+    "pooling": "own-cards",
+    "type": "bank"
+  },
+  "verified": true
+}

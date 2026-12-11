@@ -1,0 +1,21 @@
+{
+  "id": "global/programs/gulf-air-falconflyer",
+  "as_of": "2026-12-11",
+  "state": {
+    "bookable": {
+      "default": "alliance",
+      "exclude": null,
+      "include": null
+    },
+    "links": {
+      "official": null
+    },
+    "name": {
+      "en": "Falconflyer"
+    },
+    "operator": "global/carriers/gf",
+    "pooling": null,
+    "type": "airline"
+  },
+  "verified": false
+}

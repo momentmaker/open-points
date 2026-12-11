@@ -1,0 +1,79 @@
+{
+  "id": "global/programs/etihad-guest",
+  "as_of": "2026-12-11",
+  "state": {
+    "bookable": {
+      "default": "alliance",
+      "exclude": null,
+      "include": {
+        "aa": {
+          "note": null
+        },
+        "ac": {
+          "note": null
+        },
+        "af": {
+          "note": null
+        },
+        "at": {
+          "note": null
+        },
+        "b6": {
+          "note": null
+        },
+        "ga": {
+          "note": null
+        },
+        "gf": {
+          "note": null
+        },
+        "hu": {
+          "note": null
+        },
+        "kl": {
+          "note": null
+        },
+        "mh": {
+          "note": null
+        },
+        "mu": {
+          "note": null
+        },
+        "nh": {
+          "note": null
+        },
+        "nz": {
+          "note": null
+        },
+        "sk": {
+          "note": null
+        },
+        "sn": {
+          "note": null
+        },
+        "tp": {
+          "note": null
+        },
+        "ul": {
+          "note": null
+        },
+        "ux": {
+          "note": null
+        },
+        "wy": {
+          "note": null
+        }
+      }
+    },
+    "links": {
+      "official": null
+    },
+    "name": {
+      "en": "Etihad Guest"
+    },
+    "operator": "global/carriers/ey",
+    "pooling": null,
+    "type": "airline"
+  },
+  "verified": true
+}

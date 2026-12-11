@@ -1,0 +1,364 @@
+{
+  "id": "global/award-charts/ethiopian-shebamiles",
+  "as_of": "2026-12-11",
+  "state": {
+    "distance_basis": "trip",
+    "dynamic": null,
+    "dynamic_carriers": [],
+    "notes": {
+      "mixed_cabin": null,
+      "open_jaw": null,
+      "stopovers": "A stopover is permitted for one-way and round-trip awards with extra miles; onward connections within 24 hours are not stopovers."
+    },
+    "one_way": "allowed",
+    "pricing": "chart",
+    "program": "global/programs/ethiopian-shebamiles",
+    "seasons": null,
+    "surcharges": {
+      "by_carrier": {},
+      "default": null
+    },
+    "tables": [
+      {
+        "carriers": "own",
+        "rows": [
+          {
+            "distance": null,
+            "from": "east-africa",
+            "prices": {
+              "business": null,
+              "economy": 22000,
+              "first": "none",
+              "premium": null
+            },
+            "symmetric": true,
+            "to": "east-africa"
+          },
+          {
+            "distance": null,
+            "from": "east-africa",
+            "prices": {
+              "business": null,
+              "economy": null,
+              "first": "none",
+              "premium": null
+            },
+            "symmetric": true,
+            "to": "europe"
+          },
+          {
+            "distance": null,
+            "from": "east-africa",
+            "prices": {
+              "business": 152000,
+              "economy": null,
+              "first": "none",
+              "premium": null
+            },
+            "symmetric": true,
+            "to": "north-america"
+          }
+        ],
+        "season": null,
+        "trip": "round-trip"
+      }
+    ],
+    "unit": {
+      "kind": "points"
+    },
+    "zones": {
+      "australia-new-zealand-and-oceania": {
+        "airports_exclude": [],
+        "airports_include": [],
+        "countries": [
+          "AU",
+          "CK",
+          "FJ",
+          "FM",
+          "MH",
+          "MV",
+          "NC",
+          "NF",
+          "NZ",
+          "PG",
+          "PW",
+          "ST",
+          "TO",
+          "VU",
+          "WS"
+        ],
+        "regions": [],
+        "regions_exclude": []
+      },
+      "central-america-and-caribbean": {
+        "airports_exclude": [],
+        "airports_include": [],
+        "countries": [
+          "AG",
+          "AW",
+          "BB",
+          "BM",
+          "BS",
+          "BZ",
+          "CU",
+          "DM",
+          "DO",
+          "EC",
+          "GD",
+          "GP",
+          "HN",
+          "HT",
+          "JM",
+          "KN",
+          "KY",
+          "LC",
+          "MQ",
+          "MX",
+          "PA",
+          "PR",
+          "SV",
+          "TC",
+          "TT"
+        ],
+        "regions": [],
+        "regions_exclude": []
+      },
+      "central-asia": {
+        "airports_exclude": [],
+        "airports_include": [],
+        "countries": [
+          "AF",
+          "AZ",
+          "BD",
+          "IN",
+          "KG",
+          "LK",
+          "MN",
+          "NP",
+          "PK",
+          "TJ"
+        ],
+        "regions": [],
+        "regions_exclude": []
+      },
+      "east-africa": {
+        "airports_exclude": [],
+        "airports_include": [],
+        "countries": [
+          "BI",
+          "DJ",
+          "ER",
+          "ET",
+          "KE",
+          "RW",
+          "SD",
+          "TZ",
+          "UG"
+        ],
+        "regions": [],
+        "regions_exclude": []
+      },
+      "europe": {
+        "airports_exclude": [],
+        "airports_include": [],
+        "countries": [
+          "AL",
+          "AM",
+          "AT",
+          "BA",
+          "BE",
+          "BG",
+          "BY",
+          "CH",
+          "CZ",
+          "DE",
+          "DK",
+          "EE",
+          "ES",
+          "FI",
+          "FR",
+          "GB",
+          "GE",
+          "GR",
+          "HR",
+          "HU",
+          "IE",
+          "IS",
+          "IT",
+          "KZ",
+          "LT",
+          "LU",
+          "LV",
+          "MD",
+          "ME",
+          "MT",
+          "NL",
+          "NO",
+          "PL",
+          "PT",
+          "RO",
+          "RS",
+          "RU",
+          "SE",
+          "SI",
+          "SK",
+          "TM",
+          "TR",
+          "UA",
+          "UZ"
+        ],
+        "regions": [],
+        "regions_exclude": []
+      },
+      "far-east": {
+        "airports_exclude": [],
+        "airports_include": [],
+        "countries": [
+          "CN",
+          "HK",
+          "JP",
+          "KR",
+          "MO",
+          "MP",
+          "TW"
+        ],
+        "regions": [],
+        "regions_exclude": []
+      },
+      "middle-east": {
+        "airports_exclude": [],
+        "airports_include": [],
+        "countries": [
+          "AE",
+          "BH",
+          "IL",
+          "IQ",
+          "IR",
+          "JO",
+          "KW",
+          "LB",
+          "OM",
+          "QA",
+          "SA",
+          "SY",
+          "YE"
+        ],
+        "regions": [],
+        "regions_exclude": []
+      },
+      "north-africa": {
+        "airports_exclude": [],
+        "airports_include": [],
+        "countries": [
+          "CY",
+          "DZ",
+          "EG",
+          "LY",
+          "MA",
+          "TN"
+        ],
+        "regions": [],
+        "regions_exclude": []
+      },
+      "north-america": {
+        "airports_exclude": [],
+        "airports_include": [],
+        "countries": [
+          "CA",
+          "US"
+        ],
+        "regions": [],
+        "regions_exclude": []
+      },
+      "south-america": {
+        "airports_exclude": [],
+        "airports_include": [],
+        "countries": [
+          "AR",
+          "BO",
+          "BR",
+          "CL",
+          "CO",
+          "CR",
+          "GT",
+          "GU",
+          "NI",
+          "NU",
+          "PE",
+          "PY",
+          "UY",
+          "VE"
+        ],
+        "regions": [],
+        "regions_exclude": []
+      },
+      "south-east-asia": {
+        "airports_exclude": [],
+        "airports_include": [],
+        "countries": [
+          "BN",
+          "ID",
+          "KH",
+          "LA",
+          "MM",
+          "MY",
+          "PH",
+          "SG",
+          "TH",
+          "VN"
+        ],
+        "regions": [],
+        "regions_exclude": []
+      },
+      "southern-africa": {
+        "airports_exclude": [],
+        "airports_include": [],
+        "countries": [
+          "AO",
+          "BW",
+          "CD",
+          "CG",
+          "LS",
+          "MG",
+          "MU",
+          "MW",
+          "MZ",
+          "NA",
+          "SZ",
+          "ZA",
+          "ZM",
+          "ZW"
+        ],
+        "regions": [],
+        "regions_exclude": []
+      },
+      "west-africa": {
+        "airports_exclude": [],
+        "airports_include": [],
+        "countries": [
+          "BF",
+          "BJ",
+          "CF",
+          "CI",
+          "CM",
+          "CV",
+          "GA",
+          "GH",
+          "GM",
+          "GN",
+          "GQ",
+          "LR",
+          "ML",
+          "NG",
+          "SL",
+          "SN",
+          "TD",
+          "TG"
+        ],
+        "regions": [],
+        "regions_exclude": []
+      }
+    }
+  },
+  "verified": true
+}

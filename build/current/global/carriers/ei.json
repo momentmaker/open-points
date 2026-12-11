@@ -1,0 +1,12 @@
+{
+  "id": "global/carriers/ei",
+  "as_of": "2026-12-11",
+  "state": {
+    "iata": "EI",
+    "name": {
+      "en": "Aer Lingus"
+    },
+    "program": "global/programs/aerclub"
+  },
+  "verified": false
+}

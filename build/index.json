@@ -1,0 +1,4907 @@
+{
+  "entities": [
+    {
+      "id": "global/alliances/oneworld",
+      "country": "global",
+      "kind": "alliance",
+      "name": "oneworld",
+      "status": null,
+      "verified": true
+    },
+    {
+      "id": "global/alliances/skyteam",
+      "country": "global",
+      "kind": "alliance",
+      "name": "SkyTeam",
+      "status": null,
+      "verified": true
+    },
+    {
+      "id": "global/alliances/star-alliance",
+      "country": "global",
+      "kind": "alliance",
+      "name": "Star Alliance",
+      "status": null,
+      "verified": true
+    },
+    {
+      "id": "global/award-charts/aadvantage",
+      "country": "global",
+      "kind": "award-chart",
+      "name": "AAdvantage award chart",
+      "status": null,
+      "verified": false
+    },
+    {
+      "id": "global/award-charts/aegean-miles-bonus",
+      "country": "global",
+      "kind": "award-chart",
+      "name": "Miles+Bonus award chart",
+      "status": null,
+      "verified": false
+    },
+    {
+      "id": "global/award-charts/aerclub",
+      "country": "global",
+      "kind": "award-chart",
+      "name": "AerClub award chart",
+      "status": null,
+      "verified": false
+    },
+    {
+      "id": "global/award-charts/aeromexico-rewards",
+      "country": "global",
+      "kind": "award-chart",
+      "name": "Aeromexico Rewards award chart",
+      "status": null,
+      "verified": true
+    },
+    {
+      "id": "global/award-charts/aeroplan",
+      "country": "global",
+      "kind": "award-chart",
+      "name": "Aeroplan award chart",
+      "status": null,
+      "verified": true
+    },
+    {
+      "id": "global/award-charts/air-china-phoenixmiles",
+      "country": "global",
+      "kind": "award-chart",
+      "name": "PhoenixMiles award chart",
+      "status": null,
+      "verified": true
+    },
+    {
+      "id": "global/award-charts/air-new-zealand-airpoints",
+      "country": "global",
+      "kind": "award-chart",
+      "name": "Airpoints award chart",
+      "status": null,
+      "verified": true
+    },
+    {
+      "id": "global/award-charts/airasia-big",
+      "country": "global",
+      "kind": "award-chart",
+      "name": "AirAsia BIG award chart",
+      "status": null,
+      "verified": true
+    },
+    {
+      "id": "global/award-charts/ana-mileage-club",
+      "country": "global",
+      "kind": "award-chart",
+      "name": "ANA Mileage Club award chart",
+      "status": null,
+      "verified": true
+    },
+    {
+      "id": "global/award-charts/asiana-club",
+      "country": "global",
+      "kind": "award-chart",
+      "name": "Asiana Club award chart",
+      "status": null,
+      "verified": false
+    },
+    {
+      "id": "global/award-charts/atmos-rewards",
+      "country": "global",
+      "kind": "award-chart",
+      "name": "Atmos Rewards award chart",
+      "status": null,
+      "verified": true
+    },
+    {
+      "id": "global/award-charts/avianca-lifemiles",
+      "country": "global",
+      "kind": "award-chart",
+      "name": "LifeMiles award chart",
+      "status": null,
+      "verified": false
+    },
+    {
+      "id": "global/award-charts/ba-executive-club",
+      "country": "global",
+      "kind": "award-chart",
+      "name": "Executive Club award chart",
+      "status": null,
+      "verified": false
+    },
+    {
+      "id": "global/award-charts/cathay-asia-miles",
+      "country": "global",
+      "kind": "award-chart",
+      "name": "Asia Miles award chart",
+      "status": null,
+      "verified": false
+    },
+    {
+      "id": "global/award-charts/china-airlines-dynasty-flyer",
+      "country": "global",
+      "kind": "award-chart",
+      "name": "Dynasty Flyer award chart",
+      "status": null,
+      "verified": true
+    },
+    {
+      "id": "global/award-charts/china-eastern-eastern-miles",
+      "country": "global",
+      "kind": "award-chart",
+      "name": "Eastern Miles award chart",
+      "status": null,
+      "verified": true
+    },
+    {
+      "id": "global/award-charts/china-southern-sky-pearl-club",
+      "country": "global",
+      "kind": "award-chart",
+      "name": "Sky Pearl Club award chart",
+      "status": null,
+      "verified": true
+    },
+    {
+      "id": "global/award-charts/copa-connectmiles",
+      "country": "global",
+      "kind": "award-chart",
+      "name": "ConnectMiles award chart",
+      "status": null,
+      "verified": false
+    },
+    {
+      "id": "global/award-charts/delta-skymiles",
+      "country": "global",
+      "kind": "award-chart",
+      "name": "SkyMiles award chart",
+      "status": null,
+      "verified": false
+    },
+    {
+      "id": "global/award-charts/emirates-skywards",
+      "country": "global",
+      "kind": "award-chart",
+      "name": "Emirates Skywards award chart",
+      "status": null,
+      "verified": false
+    },
+    {
+      "id": "global/award-charts/ethiopian-shebamiles",
+      "country": "global",
+      "kind": "award-chart",
+      "name": "ShebaMiles award chart",
+      "status": null,
+      "verified": true
+    },
+    {
+      "id": "global/award-charts/etihad-guest",
+      "country": "global",
+      "kind": "award-chart",
+      "name": "Etihad Guest award chart",
+      "status": null,
+      "verified": false
+    },
+    {
+      "id": "global/award-charts/eva-air-infinity-mileage-lands",
+      "country": "global",
+      "kind": "award-chart",
+      "name": "Infinity MileageLands award chart",
+      "status": null,
+      "verified": false
+    },
+    {
+      "id": "global/award-charts/finnair-plus",
+      "country": "global",
+      "kind": "award-chart",
+      "name": "Finnair Plus award chart",
+      "status": null,
+      "verified": true
+    },
+    {
+      "id": "global/award-charts/flying-blue",
+      "country": "global",
+      "kind": "award-chart",
+      "name": "Flying Blue award chart",
+      "status": null,
+      "verified": false
+    },
+    {
+      "id": "global/award-charts/frontier-miles",
+      "country": "global",
+      "kind": "award-chart",
+      "name": "FRONTIER Miles award chart",
+      "status": null,
+      "verified": true
+    },
+    {
+      "id": "global/award-charts/gulf-air-falconflyer",
+      "country": "global",
+      "kind": "award-chart",
+      "name": "Falconflyer award chart",
+      "status": null,
+      "verified": true
+    },
+    {
+      "id": "global/award-charts/hainan-fortune-wings-club",
+      "country": "global",
+      "kind": "award-chart",
+      "name": "Fortune Wings Club award chart",
+      "status": null,
+      "verified": true
+    },
+    {
+      "id": "global/award-charts/iberia-club",
+      "country": "global",
+      "kind": "award-chart",
+      "name": "Iberia Club award chart",
+      "status": null,
+      "verified": false
+    },
+    {
+      "id": "global/award-charts/jal-mileage-bank",
+      "country": "global",
+      "kind": "award-chart",
+      "name": "JAL Mileage Bank award chart",
+      "status": null,
+      "verified": false
+    },
+    {
+      "id": "global/award-charts/jetblue-trueblue",
+      "country": "global",
+      "kind": "award-chart",
+      "name": "TrueBlue award chart",
+      "status": null,
+      "verified": true
+    },
+    {
+      "id": "global/award-charts/korean-air-skypass",
+      "country": "global",
+      "kind": "award-chart",
+      "name": "SKYPASS award chart",
+      "status": null,
+      "verified": false
+    },
+    {
+      "id": "global/award-charts/latam-pass",
+      "country": "global",
+      "kind": "award-chart",
+      "name": "LATAM Pass award chart",
+      "status": null,
+      "verified": false
+    },
+    {
+      "id": "global/award-charts/malaysia-airlines-enrich",
+      "country": "global",
+      "kind": "award-chart",
+      "name": "Enrich award chart",
+      "status": null,
+      "verified": true
+    },
+    {
+      "id": "global/award-charts/qantas-frequent-flyer",
+      "country": "global",
+      "kind": "award-chart",
+      "name": "Qantas Frequent Flyer award chart",
+      "status": null,
+      "verified": false
+    },
+    {
+      "id": "global/award-charts/qatar-privilege-club",
+      "country": "global",
+      "kind": "award-chart",
+      "name": "Qatar Airways Privilege Club award chart",
+      "status": null,
+      "verified": false
+    },
+    {
+      "id": "global/award-charts/royal-brunei-royal-skies",
+      "country": "global",
+      "kind": "award-chart",
+      "name": "Royal Skies award chart",
+      "status": null,
+      "verified": true
+    },
+    {
+      "id": "global/award-charts/royal-orchid-plus",
+      "country": "global",
+      "kind": "award-chart",
+      "name": "Royal Orchid Plus award chart",
+      "status": null,
+      "verified": true
+    },
+    {
+      "id": "global/award-charts/saa-voyager",
+      "country": "global",
+      "kind": "award-chart",
+      "name": "Voyager award chart",
+      "status": null,
+      "verified": true
+    },
+    {
+      "id": "global/award-charts/saudia-alfursan",
+      "country": "global",
+      "kind": "award-chart",
+      "name": "Alfursan award chart",
+      "status": null,
+      "verified": false
+    },
+    {
+      "id": "global/award-charts/singapore-airlines-krisflyer",
+      "country": "global",
+      "kind": "award-chart",
+      "name": "KrisFlyer award chart",
+      "status": null,
+      "verified": true
+    },
+    {
+      "id": "global/award-charts/southwest-rapid-rewards",
+      "country": "global",
+      "kind": "award-chart",
+      "name": "Rapid Rewards award chart",
+      "status": null,
+      "verified": true
+    },
+    {
+      "id": "global/award-charts/tap-miles-and-go",
+      "country": "global",
+      "kind": "award-chart",
+      "name": "TAP Miles&Go award chart",
+      "status": null,
+      "verified": true
+    },
+    {
+      "id": "global/award-charts/turkish-airlines-miles-and-smiles",
+      "country": "global",
+      "kind": "award-chart",
+      "name": "Miles&Smiles award chart",
+      "status": null,
+      "verified": false
+    },
+    {
+      "id": "global/award-charts/united-mileageplus",
+      "country": "global",
+      "kind": "award-chart",
+      "name": "MileagePlus award chart",
+      "status": null,
+      "verified": false
+    },
+    {
+      "id": "global/award-charts/velocity-frequent-flyer",
+      "country": "global",
+      "kind": "award-chart",
+      "name": "Velocity Frequent Flyer award chart",
+      "status": null,
+      "verified": true
+    },
+    {
+      "id": "global/award-charts/virgin-atlantic-flying-club",
+      "country": "global",
+      "kind": "award-chart",
+      "name": "Flying Club award chart",
+      "status": null,
+      "verified": true
+    },
+    {
+      "id": "global/award-charts/vueling-club",
+      "country": "global",
+      "kind": "award-chart",
+      "name": "Vueling Club award chart",
+      "status": null,
+      "verified": false
+    },
+    {
+      "id": "global/carriers/4z",
+      "country": "global",
+      "kind": "carrier",
+      "name": "Airlink",
+      "status": null,
+      "verified": false
+    },
+    {
+      "id": "global/carriers/a3",
+      "country": "global",
+      "kind": "carrier",
+      "name": "Aegean Airlines",
+      "status": null,
+      "verified": true
+    },
+    {
+      "id": "global/carriers/aa",
+      "country": "global",
+      "kind": "carrier",
+      "name": "American Airlines",
+      "status": null,
+      "verified": true
+    },
+    {
+      "id": "global/carriers/ac",
+      "country": "global",
+      "kind": "carrier",
+      "name": "Air Canada",
+      "status": null,
+      "verified": true
+    },
+    {
+      "id": "global/carriers/ad",
+      "country": "global",
+      "kind": "carrier",
+      "name": "Azul",
+      "status": null,
+      "verified": true
+    },
+    {
+      "id": "global/carriers/af",
+      "country": "global",
+      "kind": "carrier",
+      "name": "Air France",
+      "status": null,
+      "verified": true
+    },
+    {
+      "id": "global/carriers/ai",
+      "country": "global",
+      "kind": "carrier",
+      "name": "Air India",
+      "status": null,
+      "verified": true
+    },
+    {
+      "id": "global/carriers/ak",
+      "country": "global",
+      "kind": "carrier",
+      "name": "AirAsia",
+      "status": null,
+      "verified": false
+    },
+    {
+      "id": "global/carriers/am",
+      "country": "global",
+      "kind": "carrier",
+      "name": "Aeromexico",
+      "status": null,
+      "verified": true
+    },
+    {
+      "id": "global/carriers/ar",
+      "country": "global",
+      "kind": "carrier",
+      "name": "Aerolíneas Argentinas",
+      "status": null,
+      "verified": true
+    },
+    {
+      "id": "global/carriers/as",
+      "country": "global",
+      "kind": "carrier",
+      "name": "Alaska Airlines",
+      "status": null,
+      "verified": true
+    },
+    {
+      "id": "global/carriers/at",
+      "country": "global",
+      "kind": "carrier",
+      "name": "Royal Air Maroc",
+      "status": null,
+      "verified": true
+    },
+    {
+      "id": "global/carriers/av",
+      "country": "global",
+      "kind": "carrier",
+      "name": "Avianca",
+      "status": null,
+      "verified": true
+    },
+    {
+      "id": "global/carriers/ay",
+      "country": "global",
+      "kind": "carrier",
+      "name": "Finnair",
+      "status": null,
+      "verified": true
+    },
+    {
+      "id": "global/carriers/az",
+      "country": "global",
+      "kind": "carrier",
+      "name": "ITA Airways",
+      "status": null,
+      "verified": true
+    },
+    {
+      "id": "global/carriers/b6",
+      "country": "global",
+      "kind": "carrier",
+      "name": "JetBlue Airways",
+      "status": null,
+      "verified": true
+    },
+    {
+      "id": "global/carriers/ba",
+      "country": "global",
+      "kind": "carrier",
+      "name": "British Airways",
+      "status": null,
+      "verified": true
+    },
+    {
+      "id": "global/carriers/bi",
+      "country": "global",
+      "kind": "carrier",
+      "name": "Royal Brunei Airlines",
+      "status": null,
+      "verified": false
+    },
+    {
+      "id": "global/carriers/br",
+      "country": "global",
+      "kind": "carrier",
+      "name": "EVA Air",
+      "status": null,
+      "verified": true
+    },
+    {
+      "id": "global/carriers/ca",
+      "country": "global",
+      "kind": "carrier",
+      "name": "Air China",
+      "status": null,
+      "verified": true
+    },
+    {
+      "id": "global/carriers/ci",
+      "country": "global",
+      "kind": "carrier",
+      "name": "China Airlines",
+      "status": null,
+      "verified": false
+    },
+    {
+      "id": "global/carriers/cm",
+      "country": "global",
+      "kind": "carrier",
+      "name": "Copa Airlines",
+      "status": null,
+      "verified": true
+    },
+    {
+      "id": "global/carriers/cx",
+      "country": "global",
+      "kind": "carrier",
+      "name": "Cathay Pacific",
+      "status": null,
+      "verified": true
+    },
+    {
+      "id": "global/carriers/cz",
+      "country": "global",
+      "kind": "carrier",
+      "name": "China Southern Airlines",
+      "status": null,
+      "verified": true
+    },
+    {
+      "id": "global/carriers/de",
+      "country": "global",
+      "kind": "carrier",
+      "name": "Condor",
+      "status": null,
+      "verified": true
+    },
+    {
+      "id": "global/carriers/dl",
+      "country": "global",
+      "kind": "carrier",
+      "name": "Delta Air Lines",
+      "status": null,
+      "verified": false
+    },
+    {
+      "id": "global/carriers/ei",
+      "country": "global",
+      "kind": "carrier",
+      "name": "Aer Lingus",
+      "status": null,
+      "verified": false
+    },
+    {
+      "id": "global/carriers/ek",
+      "country": "global",
+      "kind": "carrier",
+      "name": "Emirates",
+      "status": null,
+      "verified": true
+    },
+    {
+      "id": "global/carriers/et",
+      "country": "global",
+      "kind": "carrier",
+      "name": "Ethiopian Airlines",
+      "status": null,
+      "verified": true
+    },
+    {
+      "id": "global/carriers/ey",
+      "country": "global",
+      "kind": "carrier",
+      "name": "Etihad Airways",
+      "status": null,
+      "verified": true
+    },
+    {
+      "id": "global/carriers/f9",
+      "country": "global",
+      "kind": "carrier",
+      "name": "Frontier Airlines",
+      "status": null,
+      "verified": true
+    },
+    {
+      "id": "global/carriers/fi",
+      "country": "global",
+      "kind": "carrier",
+      "name": "Icelandair",
+      "status": null,
+      "verified": true
+    },
+    {
+      "id": "global/carriers/fj",
+      "country": "global",
+      "kind": "carrier",
+      "name": "Fiji Airways",
+      "status": null,
+      "verified": true
+    },
+    {
+      "id": "global/carriers/fy",
+      "country": "global",
+      "kind": "carrier",
+      "name": "Firefly",
+      "status": null,
+      "verified": true
+    },
+    {
+      "id": "global/carriers/g3",
+      "country": "global",
+      "kind": "carrier",
+      "name": "GOL",
+      "status": null,
+      "verified": true
+    },
+    {
+      "id": "global/carriers/ga",
+      "country": "global",
+      "kind": "carrier",
+      "name": "Garuda Indonesia",
+      "status": null,
+      "verified": true
+    },
+    {
+      "id": "global/carriers/gf",
+      "country": "global",
+      "kind": "carrier",
+      "name": "Gulf Air",
+      "status": null,
+      "verified": false
+    },
+    {
+      "id": "global/carriers/ha",
+      "country": "global",
+      "kind": "carrier",
+      "name": "Hawaiian Airlines",
+      "status": null,
+      "verified": true
+    },
+    {
+      "id": "global/carriers/ho",
+      "country": "global",
+      "kind": "carrier",
+      "name": "Juneyao Airlines",
+      "status": null,
+      "verified": true
+    },
+    {
+      "id": "global/carriers/hu",
+      "country": "global",
+      "kind": "carrier",
+      "name": "Hainan Airlines",
+      "status": null,
+      "verified": true
+    },
+    {
+      "id": "global/carriers/ib",
+      "country": "global",
+      "kind": "carrier",
+      "name": "Iberia",
+      "status": null,
+      "verified": false
+    },
+    {
+      "id": "global/carriers/jl",
+      "country": "global",
+      "kind": "carrier",
+      "name": "Japan Airlines",
+      "status": null,
+      "verified": true
+    },
+    {
+      "id": "global/carriers/jx",
+      "country": "global",
+      "kind": "carrier",
+      "name": "STARLUX Airlines",
+      "status": null,
+      "verified": true
+    },
+    {
+      "id": "global/carriers/ke",
+      "country": "global",
+      "kind": "carrier",
+      "name": "Korean Air",
+      "status": null,
+      "verified": false
+    },
+    {
+      "id": "global/carriers/kl",
+      "country": "global",
+      "kind": "carrier",
+      "name": "KLM",
+      "status": null,
+      "verified": true
+    },
+    {
+      "id": "global/carriers/kq",
+      "country": "global",
+      "kind": "carrier",
+      "name": "Kenya Airways",
+      "status": null,
+      "verified": true
+    },
+    {
+      "id": "global/carriers/la",
+      "country": "global",
+      "kind": "carrier",
+      "name": "LATAM Airlines",
+      "status": null,
+      "verified": true
+    },
+    {
+      "id": "global/carriers/lh",
+      "country": "global",
+      "kind": "carrier",
+      "name": "Lufthansa",
+      "status": null,
+      "verified": true
+    },
+    {
+      "id": "global/carriers/lo",
+      "country": "global",
+      "kind": "carrier",
+      "name": "LOT Polish Airlines",
+      "status": null,
+      "verified": true
+    },
+    {
+      "id": "global/carriers/lx",
+      "country": "global",
+      "kind": "carrier",
+      "name": "SWISS",
+      "status": null,
+      "verified": true
+    },
+    {
+      "id": "global/carriers/ly",
+      "country": "global",
+      "kind": "carrier",
+      "name": "EL AL",
+      "status": null,
+      "verified": true
+    },
+    {
+      "id": "global/carriers/me",
+      "country": "global",
+      "kind": "carrier",
+      "name": "MEA",
+      "status": null,
+      "verified": true
+    },
+    {
+      "id": "global/carriers/mf",
+      "country": "global",
+      "kind": "carrier",
+      "name": "Xiamen Air",
+      "status": null,
+      "verified": true
+    },
+    {
+      "id": "global/carriers/mh",
+      "country": "global",
+      "kind": "carrier",
+      "name": "Malaysia Airlines",
+      "status": null,
+      "verified": false
+    },
+    {
+      "id": "global/carriers/ms",
+      "country": "global",
+      "kind": "carrier",
+      "name": "EGYPTAIR",
+      "status": null,
+      "verified": true
+    },
+    {
+      "id": "global/carriers/mu",
+      "country": "global",
+      "kind": "carrier",
+      "name": "China Eastern Airlines",
+      "status": null,
+      "verified": false
+    },
+    {
+      "id": "global/carriers/nh",
+      "country": "global",
+      "kind": "carrier",
+      "name": "All Nippon Airways",
+      "status": null,
+      "verified": true
+    },
+    {
+      "id": "global/carriers/nz",
+      "country": "global",
+      "kind": "carrier",
+      "name": "Air New Zealand",
+      "status": null,
+      "verified": true
+    },
+    {
+      "id": "global/carriers/os",
+      "country": "global",
+      "kind": "carrier",
+      "name": "Austrian Airlines",
+      "status": null,
+      "verified": true
+    },
+    {
+      "id": "global/carriers/ou",
+      "country": "global",
+      "kind": "carrier",
+      "name": "Croatia Airlines",
+      "status": null,
+      "verified": true
+    },
+    {
+      "id": "global/carriers/oz",
+      "country": "global",
+      "kind": "carrier",
+      "name": "Asiana Airlines",
+      "status": null,
+      "verified": false
+    },
+    {
+      "id": "global/carriers/pg",
+      "country": "global",
+      "kind": "carrier",
+      "name": "Bangkok Airways",
+      "status": null,
+      "verified": true
+    },
+    {
+      "id": "global/carriers/pr",
+      "country": "global",
+      "kind": "carrier",
+      "name": "Philippine Airlines",
+      "status": null,
+      "verified": true
+    },
+    {
+      "id": "global/carriers/qf",
+      "country": "global",
+      "kind": "carrier",
+      "name": "Qantas Airways",
+      "status": null,
+      "verified": true
+    },
+    {
+      "id": "global/carriers/qr",
+      "country": "global",
+      "kind": "carrier",
+      "name": "Qatar Airways",
+      "status": null,
+      "verified": true
+    },
+    {
+      "id": "global/carriers/rj",
+      "country": "global",
+      "kind": "carrier",
+      "name": "Royal Jordanian",
+      "status": null,
+      "verified": true
+    },
+    {
+      "id": "global/carriers/ro",
+      "country": "global",
+      "kind": "carrier",
+      "name": "Tarom",
+      "status": null,
+      "verified": true
+    },
+    {
+      "id": "global/carriers/s4",
+      "country": "global",
+      "kind": "carrier",
+      "name": "SATA Azores Airlines",
+      "status": null,
+      "verified": true
+    },
+    {
+      "id": "global/carriers/sa",
+      "country": "global",
+      "kind": "carrier",
+      "name": "South African Airways",
+      "status": null,
+      "verified": false
+    },
+    {
+      "id": "global/carriers/sk",
+      "country": "global",
+      "kind": "carrier",
+      "name": "Scandinavian Airlines",
+      "status": null,
+      "verified": true
+    },
+    {
+      "id": "global/carriers/sn",
+      "country": "global",
+      "kind": "carrier",
+      "name": "Brussels Airlines",
+      "status": null,
+      "verified": true
+    },
+    {
+      "id": "global/carriers/sq",
+      "country": "global",
+      "kind": "carrier",
+      "name": "Singapore Airlines",
+      "status": null,
+      "verified": true
+    },
+    {
+      "id": "global/carriers/sv",
+      "country": "global",
+      "kind": "carrier",
+      "name": "Saudia",
+      "status": null,
+      "verified": true
+    },
+    {
+      "id": "global/carriers/tg",
+      "country": "global",
+      "kind": "carrier",
+      "name": "Thai Airways International",
+      "status": null,
+      "verified": true
+    },
+    {
+      "id": "global/carriers/tk",
+      "country": "global",
+      "kind": "carrier",
+      "name": "Turkish Airlines",
+      "status": null,
+      "verified": true
+    },
+    {
+      "id": "global/carriers/tn",
+      "country": "global",
+      "kind": "carrier",
+      "name": "Air Tahiti Nui",
+      "status": null,
+      "verified": true
+    },
+    {
+      "id": "global/carriers/tp",
+      "country": "global",
+      "kind": "carrier",
+      "name": "TAP Air Portugal",
+      "status": null,
+      "verified": true
+    },
+    {
+      "id": "global/carriers/ua",
+      "country": "global",
+      "kind": "carrier",
+      "name": "United Airlines",
+      "status": null,
+      "verified": true
+    },
+    {
+      "id": "global/carriers/ul",
+      "country": "global",
+      "kind": "carrier",
+      "name": "SriLankan Airlines",
+      "status": null,
+      "verified": true
+    },
+    {
+      "id": "global/carriers/ux",
+      "country": "global",
+      "kind": "carrier",
+      "name": "Air Europa",
+      "status": null,
+      "verified": true
+    },
+    {
+      "id": "global/carriers/va",
+      "country": "global",
+      "kind": "carrier",
+      "name": "Virgin Australia",
+      "status": null,
+      "verified": true
+    },
+    {
+      "id": "global/carriers/vn",
+      "country": "global",
+      "kind": "carrier",
+      "name": "Vietnam Airlines",
+      "status": null,
+      "verified": true
+    },
+    {
+      "id": "global/carriers/vs",
+      "country": "global",
+      "kind": "carrier",
+      "name": "Virgin Atlantic",
+      "status": null,
+      "verified": true
+    },
+    {
+      "id": "global/carriers/vy",
+      "country": "global",
+      "kind": "carrier",
+      "name": "Vueling Airlines",
+      "status": null,
+      "verified": true
+    },
+    {
+      "id": "global/carriers/wb",
+      "country": "global",
+      "kind": "carrier",
+      "name": "RwandAir",
+      "status": null,
+      "verified": false
+    },
+    {
+      "id": "global/carriers/wn",
+      "country": "global",
+      "kind": "carrier",
+      "name": "Southwest Airlines",
+      "status": null,
+      "verified": false
+    },
+    {
+      "id": "global/carriers/ws",
+      "country": "global",
+      "kind": "carrier",
+      "name": "WestJet",
+      "status": null,
+      "verified": true
+    },
+    {
+      "id": "global/carriers/wy",
+      "country": "global",
+      "kind": "carrier",
+      "name": "Oman Air",
+      "status": null,
+      "verified": true
+    },
+    {
+      "id": "global/carriers/zh",
+      "country": "global",
+      "kind": "carrier",
+      "name": "Shenzhen Airlines",
+      "status": null,
+      "verified": true
+    },
+    {
+      "id": "global/geo/airports",
+      "country": "global",
+      "kind": "airports",
+      "name": "Airports",
+      "status": null
+    },
+    {
+      "id": "global/hotel-charts/accor-live-limitless",
+      "country": "global",
+      "kind": "hotel-chart",
+      "name": "Accor Live Limitless award chart",
+      "status": null,
+      "verified": true
+    },
+    {
+      "id": "global/hotel-charts/choice-privileges",
+      "country": "global",
+      "kind": "hotel-chart",
+      "name": "Choice Privileges award chart",
+      "status": null,
+      "verified": false
+    },
+    {
+      "id": "global/hotel-charts/hilton-honors",
+      "country": "global",
+      "kind": "hotel-chart",
+      "name": "Hilton Honors award chart",
+      "status": null,
+      "verified": false
+    },
+    {
+      "id": "global/hotel-charts/i-prefer-hotel-rewards",
+      "country": "global",
+      "kind": "hotel-chart",
+      "name": "I Prefer Hotel Rewards award chart",
+      "status": null,
+      "verified": true
+    },
+    {
+      "id": "global/hotel-charts/ihg-one-rewards",
+      "country": "global",
+      "kind": "hotel-chart",
+      "name": "IHG One Rewards award chart",
+      "status": null,
+      "verified": true
+    },
+    {
+      "id": "global/hotel-charts/leading-hotels-of-the-world-leaders-club",
+      "country": "global",
+      "kind": "hotel-chart",
+      "name": "Leading Hotels of the World Leaders Club award chart",
+      "status": null,
+      "verified": false
+    },
+    {
+      "id": "global/hotel-charts/marriott-bonvoy",
+      "country": "global",
+      "kind": "hotel-chart",
+      "name": "Marriott Bonvoy award chart",
+      "status": null,
+      "verified": false
+    },
+    {
+      "id": "global/hotel-charts/world-of-hyatt",
+      "country": "global",
+      "kind": "hotel-chart",
+      "name": "World of Hyatt award chart",
+      "status": null,
+      "verified": false
+    },
+    {
+      "id": "global/hotel-charts/wyndham-rewards",
+      "country": "global",
+      "kind": "hotel-chart",
+      "name": "Wyndham Rewards award chart",
+      "status": null,
+      "verified": true
+    },
+    {
+      "id": "global/programs/aadvantage",
+      "country": "global",
+      "kind": "program",
+      "name": "AAdvantage",
+      "status": null,
+      "verified": true
+    },
+    {
+      "id": "global/programs/accor-live-limitless",
+      "country": "global",
+      "kind": "program",
+      "name": "Accor Live Limitless",
+      "status": null,
+      "verified": true
+    },
+    {
+      "id": "global/programs/aegean-miles-bonus",
+      "country": "global",
+      "kind": "program",
+      "name": "Miles+Bonus",
+      "status": null,
+      "verified": true
+    },
+    {
+      "id": "global/programs/aerclub",
+      "country": "global",
+      "kind": "program",
+      "name": "AerClub",
+      "status": null,
+      "verified": false
+    },
+    {
+      "id": "global/programs/aeromexico-rewards",
+      "country": "global",
+      "kind": "program",
+      "name": "Aeromexico Rewards",
+      "status": null,
+      "verified": true
+    },
+    {
+      "id": "global/programs/aeroplan",
+      "country": "global",
+      "kind": "program",
+      "name": "Aeroplan",
+      "status": null,
+      "verified": true
+    },
+    {
+      "id": "global/programs/air-china-phoenixmiles",
+      "country": "global",
+      "kind": "program",
+      "name": "PhoenixMiles",
+      "status": null,
+      "verified": true
+    },
+    {
+      "id": "global/programs/air-miles",
+      "country": "global",
+      "kind": "program",
+      "name": "AIR MILES Reward Program",
+      "status": null,
+      "verified": false
+    },
+    {
+      "id": "global/programs/air-new-zealand-airpoints",
+      "country": "global",
+      "kind": "program",
+      "name": "Airpoints",
+      "status": null,
+      "verified": true
+    },
+    {
+      "id": "global/programs/airasia-big",
+      "country": "global",
+      "kind": "program",
+      "name": "AirAsia BIG",
+      "status": null,
+      "verified": false
+    },
+    {
+      "id": "global/programs/ana-mileage-club",
+      "country": "global",
+      "kind": "program",
+      "name": "ANA Mileage Club",
+      "status": null,
+      "verified": true
+    },
+    {
+      "id": "global/programs/asiana-club",
+      "country": "global",
+      "kind": "program",
+      "name": "Asiana Club",
+      "status": null,
+      "verified": false
+    },
+    {
+      "id": "global/programs/atmos-rewards",
+      "country": "global",
+      "kind": "program",
+      "name": "Atmos Rewards",
+      "status": null,
+      "verified": true
+    },
+    {
+      "id": "global/programs/avianca-lifemiles",
+      "country": "global",
+      "kind": "program",
+      "name": "LifeMiles",
+      "status": null,
+      "verified": true
+    },
+    {
+      "id": "global/programs/ba-executive-club",
+      "country": "global",
+      "kind": "program",
+      "name": "Executive Club",
+      "status": null,
+      "verified": true
+    },
+    {
+      "id": "global/programs/cathay-asia-miles",
+      "country": "global",
+      "kind": "program",
+      "name": "Asia Miles",
+      "status": null,
+      "verified": true
+    },
+    {
+      "id": "global/programs/china-airlines-dynasty-flyer",
+      "country": "global",
+      "kind": "program",
+      "name": "Dynasty Flyer",
+      "status": null,
+      "verified": true
+    },
+    {
+      "id": "global/programs/china-eastern-eastern-miles",
+      "country": "global",
+      "kind": "program",
+      "name": "Eastern Miles",
+      "status": null,
+      "verified": false
+    },
+    {
+      "id": "global/programs/china-southern-sky-pearl-club",
+      "country": "global",
+      "kind": "program",
+      "name": "Sky Pearl Club",
+      "status": null,
+      "verified": true
+    },
+    {
+      "id": "global/programs/choice-privileges",
+      "country": "global",
+      "kind": "program",
+      "name": "Choice Privileges",
+      "status": null,
+      "verified": true
+    },
+    {
+      "id": "global/programs/copa-connectmiles",
+      "country": "global",
+      "kind": "program",
+      "name": "ConnectMiles",
+      "status": null,
+      "verified": true
+    },
+    {
+      "id": "global/programs/delta-skymiles",
+      "country": "global",
+      "kind": "program",
+      "name": "SkyMiles",
+      "status": null,
+      "verified": true
+    },
+    {
+      "id": "global/programs/emirates-skywards",
+      "country": "global",
+      "kind": "program",
+      "name": "Emirates Skywards",
+      "status": null,
+      "verified": true
+    },
+    {
+      "id": "global/programs/ethiopian-shebamiles",
+      "country": "global",
+      "kind": "program",
+      "name": "ShebaMiles",
+      "status": null,
+      "verified": true
+    },
+    {
+      "id": "global/programs/etihad-guest",
+      "country": "global",
+      "kind": "program",
+      "name": "Etihad Guest",
+      "status": null,
+      "verified": true
+    },
+    {
+      "id": "global/programs/eva-air-infinity-mileage-lands",
+      "country": "global",
+      "kind": "program",
+      "name": "Infinity MileageLands",
+      "status": null,
+      "verified": true
+    },
+    {
+      "id": "global/programs/finnair-plus",
+      "country": "global",
+      "kind": "program",
+      "name": "Finnair Plus",
+      "status": null,
+      "verified": true
+    },
+    {
+      "id": "global/programs/flying-blue",
+      "country": "global",
+      "kind": "program",
+      "name": "Flying Blue",
+      "status": null,
+      "verified": true
+    },
+    {
+      "id": "global/programs/frontier-miles",
+      "country": "global",
+      "kind": "program",
+      "name": "FRONTIER Miles",
+      "status": null,
+      "verified": true
+    },
+    {
+      "id": "global/programs/gulf-air-falconflyer",
+      "country": "global",
+      "kind": "program",
+      "name": "Falconflyer",
+      "status": null,
+      "verified": false
+    },
+    {
+      "id": "global/programs/hainan-fortune-wings-club",
+      "country": "global",
+      "kind": "program",
+      "name": "Fortune Wings Club",
+      "status": null,
+      "verified": true
+    },
+    {
+      "id": "global/programs/hilton-honors",
+      "country": "global",
+      "kind": "program",
+      "name": "Hilton Honors",
+      "status": null,
+      "verified": false
+    },
+    {
+      "id": "global/programs/i-prefer-hotel-rewards",
+      "country": "global",
+      "kind": "program",
+      "name": "I Prefer Hotel Rewards",
+      "status": null,
+      "verified": true
+    },
+    {
+      "id": "global/programs/iberia-club",
+      "country": "global",
+      "kind": "program",
+      "name": "Iberia Club",
+      "status": null,
+      "verified": false
+    },
+    {
+      "id": "global/programs/ihg-one-rewards",
+      "country": "global",
+      "kind": "program",
+      "name": "IHG One Rewards",
+      "status": null,
+      "verified": false
+    },
+    {
+      "id": "global/programs/intermiles",
+      "country": "global",
+      "kind": "program",
+      "name": "InterMiles",
+      "status": null,
+      "verified": false
+    },
+    {
+      "id": "global/programs/jal-mileage-bank",
+      "country": "global",
+      "kind": "program",
+      "name": "JAL Mileage Bank",
+      "status": null,
+      "verified": true
+    },
+    {
+      "id": "global/programs/jetblue-trueblue",
+      "country": "global",
+      "kind": "program",
+      "name": "TrueBlue",
+      "status": null,
+      "verified": true
+    },
+    {
+      "id": "global/programs/korean-air-skypass",
+      "country": "global",
+      "kind": "program",
+      "name": "SKYPASS",
+      "status": null,
+      "verified": false
+    },
+    {
+      "id": "global/programs/latam-pass",
+      "country": "global",
+      "kind": "program",
+      "name": "LATAM Pass",
+      "status": null,
+      "verified": true
+    },
+    {
+      "id": "global/programs/leading-hotels-of-the-world-leaders-club",
+      "country": "global",
+      "kind": "program",
+      "name": "Leading Hotels of the World Leaders Club",
+      "status": null,
+      "verified": false
+    },
+    {
+      "id": "global/programs/malaysia-airlines-enrich",
+      "country": "global",
+      "kind": "program",
+      "name": "Enrich",
+      "status": null,
+      "verified": true
+    },
+    {
+      "id": "global/programs/marriott-bonvoy",
+      "country": "global",
+      "kind": "program",
+      "name": "Marriott Bonvoy",
+      "status": null,
+      "verified": false
+    },
+    {
+      "id": "global/programs/miles-and-more",
+      "country": "global",
+      "kind": "program",
+      "name": "Miles & More",
+      "status": null,
+      "verified": true
+    },
+    {
+      "id": "global/programs/qantas-frequent-flyer",
+      "country": "global",
+      "kind": "program",
+      "name": "Qantas Frequent Flyer",
+      "status": null,
+      "verified": true
+    },
+    {
+      "id": "global/programs/qatar-privilege-club",
+      "country": "global",
+      "kind": "program",
+      "name": "Qatar Airways Privilege Club",
+      "status": null,
+      "verified": true
+    },
+    {
+      "id": "global/programs/royal-brunei-royal-skies",
+      "country": "global",
+      "kind": "program",
+      "name": "Royal Skies",
+      "status": null,
+      "verified": true
+    },
+    {
+      "id": "global/programs/royal-orchid-plus",
+      "country": "global",
+      "kind": "program",
+      "name": "Royal Orchid Plus",
+      "status": null,
+      "verified": true
+    },
+    {
+      "id": "global/programs/saa-voyager",
+      "country": "global",
+      "kind": "program",
+      "name": "Voyager",
+      "status": null,
+      "verified": true
+    },
+    {
+      "id": "global/programs/saudia-alfursan",
+      "country": "global",
+      "kind": "program",
+      "name": "Alfursan",
+      "status": null,
+      "verified": true
+    },
+    {
+      "id": "global/programs/singapore-airlines-krisflyer",
+      "country": "global",
+      "kind": "program",
+      "name": "KrisFlyer",
+      "status": null,
+      "verified": true
+    },
+    {
+      "id": "global/programs/southwest-rapid-rewards",
+      "country": "global",
+      "kind": "program",
+      "name": "Rapid Rewards",
+      "status": null,
+      "verified": false
+    },
+    {
+      "id": "global/programs/tap-miles-and-go",
+      "country": "global",
+      "kind": "program",
+      "name": "TAP Miles&Go",
+      "status": null,
+      "verified": true
+    },
+    {
+      "id": "global/programs/turkish-airlines-miles-and-smiles",
+      "country": "global",
+      "kind": "program",
+      "name": "Miles&Smiles",
+      "status": null,
+      "verified": true
+    },
+    {
+      "id": "global/programs/united-mileageplus",
+      "country": "global",
+      "kind": "program",
+      "name": "MileagePlus",
+      "status": null,
+      "verified": true
+    },
+    {
+      "id": "global/programs/velocity-frequent-flyer",
+      "country": "global",
+      "kind": "program",
+      "name": "Velocity Frequent Flyer",
+      "status": null,
+      "verified": true
+    },
+    {
+      "id": "global/programs/virgin-atlantic-flying-club",
+      "country": "global",
+      "kind": "program",
+      "name": "Flying Club",
+      "status": null,
+      "verified": true
+    },
+    {
+      "id": "global/programs/virgin-red",
+      "country": "global",
+      "kind": "program",
+      "name": "Virgin Red",
+      "status": null,
+      "verified": true
+    },
+    {
+      "id": "global/programs/vueling-club",
+      "country": "global",
+      "kind": "program",
+      "name": "Vueling Club",
+      "status": null,
+      "verified": true
+    },
+    {
+      "id": "global/programs/world-of-hyatt",
+      "country": "global",
+      "kind": "program",
+      "name": "World of Hyatt",
+      "status": null,
+      "verified": false
+    },
+    {
+      "id": "global/programs/wyndham-rewards",
+      "country": "global",
+      "kind": "program",
+      "name": "Wyndham Rewards",
+      "status": null,
+      "verified": true
+    },
+    {
+      "id": "global/taxonomy/categories",
+      "country": "global",
+      "kind": "categories",
+      "name": null,
+      "status": null
+    },
+    {
+      "id": "global/transfers/hilton-honors/aeromexico-rewards",
+      "country": "global",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": false
+    },
+    {
+      "id": "global/transfers/hilton-honors/aeroplan",
+      "country": "global",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": false
+    },
+    {
+      "id": "global/transfers/hilton-honors/airasia-big",
+      "country": "global",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": false
+    },
+    {
+      "id": "global/transfers/hilton-honors/ana-mileage-club",
+      "country": "global",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": false
+    },
+    {
+      "id": "global/transfers/hilton-honors/ba-executive-club",
+      "country": "global",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": false
+    },
+    {
+      "id": "global/transfers/hilton-honors/cathay-asia-miles",
+      "country": "global",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": false
+    },
+    {
+      "id": "global/transfers/hilton-honors/china-eastern-eastern-miles",
+      "country": "global",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": false
+    },
+    {
+      "id": "global/transfers/hilton-honors/delta-skymiles",
+      "country": "global",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": false
+    },
+    {
+      "id": "global/transfers/hilton-honors/emirates-skywards",
+      "country": "global",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": false
+    },
+    {
+      "id": "global/transfers/hilton-honors/ethiopian-shebamiles",
+      "country": "global",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": false
+    },
+    {
+      "id": "global/transfers/hilton-honors/etihad-guest",
+      "country": "global",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": false
+    },
+    {
+      "id": "global/transfers/hilton-honors/eva-air-infinity-mileage-lands",
+      "country": "global",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": false
+    },
+    {
+      "id": "global/transfers/hilton-honors/flying-blue",
+      "country": "global",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": false
+    },
+    {
+      "id": "global/transfers/hilton-honors/hainan-fortune-wings-club",
+      "country": "global",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": false
+    },
+    {
+      "id": "global/transfers/hilton-honors/intermiles",
+      "country": "global",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": false
+    },
+    {
+      "id": "global/transfers/hilton-honors/jal-mileage-bank",
+      "country": "global",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": false
+    },
+    {
+      "id": "global/transfers/hilton-honors/malaysia-airlines-enrich",
+      "country": "global",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": false
+    },
+    {
+      "id": "global/transfers/hilton-honors/qantas-frequent-flyer",
+      "country": "global",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": false
+    },
+    {
+      "id": "global/transfers/hilton-honors/qatar-privilege-club",
+      "country": "global",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": false
+    },
+    {
+      "id": "global/transfers/hilton-honors/saudia-alfursan",
+      "country": "global",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": false
+    },
+    {
+      "id": "global/transfers/hilton-honors/singapore-airlines-krisflyer",
+      "country": "global",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": false
+    },
+    {
+      "id": "global/transfers/hilton-honors/turkish-airlines-miles-and-smiles",
+      "country": "global",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": false
+    },
+    {
+      "id": "global/transfers/hilton-honors/united-mileageplus",
+      "country": "global",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": false
+    },
+    {
+      "id": "global/transfers/hilton-honors/velocity-frequent-flyer",
+      "country": "global",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": false
+    },
+    {
+      "id": "global/transfers/hilton-honors/virgin-atlantic-flying-club",
+      "country": "global",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": false
+    },
+    {
+      "id": "global/transfers/ihg-one-rewards/aadvantage",
+      "country": "global",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": false
+    },
+    {
+      "id": "global/transfers/ihg-one-rewards/aeromexico-rewards",
+      "country": "global",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": false
+    },
+    {
+      "id": "global/transfers/ihg-one-rewards/aeroplan",
+      "country": "global",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": false
+    },
+    {
+      "id": "global/transfers/ihg-one-rewards/air-china-phoenixmiles",
+      "country": "global",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": false
+    },
+    {
+      "id": "global/transfers/ihg-one-rewards/air-miles",
+      "country": "global",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": false
+    },
+    {
+      "id": "global/transfers/ihg-one-rewards/air-new-zealand-airpoints",
+      "country": "global",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": false
+    },
+    {
+      "id": "global/transfers/ihg-one-rewards/ana-mileage-club",
+      "country": "global",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": false
+    },
+    {
+      "id": "global/transfers/ihg-one-rewards/atmos-rewards",
+      "country": "global",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": false
+    },
+    {
+      "id": "global/transfers/ihg-one-rewards/avianca-lifemiles",
+      "country": "global",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": false
+    },
+    {
+      "id": "global/transfers/ihg-one-rewards/ba-executive-club",
+      "country": "global",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": false
+    },
+    {
+      "id": "global/transfers/ihg-one-rewards/cathay-asia-miles",
+      "country": "global",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": false
+    },
+    {
+      "id": "global/transfers/ihg-one-rewards/china-southern-sky-pearl-club",
+      "country": "global",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": false
+    },
+    {
+      "id": "global/transfers/ihg-one-rewards/delta-skymiles",
+      "country": "global",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": false
+    },
+    {
+      "id": "global/transfers/ihg-one-rewards/emirates-skywards",
+      "country": "global",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": false
+    },
+    {
+      "id": "global/transfers/ihg-one-rewards/etihad-guest",
+      "country": "global",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": false
+    },
+    {
+      "id": "global/transfers/ihg-one-rewards/flying-blue",
+      "country": "global",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": false
+    },
+    {
+      "id": "global/transfers/ihg-one-rewards/gulf-air-falconflyer",
+      "country": "global",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": false
+    },
+    {
+      "id": "global/transfers/ihg-one-rewards/hainan-fortune-wings-club",
+      "country": "global",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": false
+    },
+    {
+      "id": "global/transfers/ihg-one-rewards/iberia-club",
+      "country": "global",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": false
+    },
+    {
+      "id": "global/transfers/ihg-one-rewards/intermiles",
+      "country": "global",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": false
+    },
+    {
+      "id": "global/transfers/ihg-one-rewards/jal-mileage-bank",
+      "country": "global",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": false
+    },
+    {
+      "id": "global/transfers/ihg-one-rewards/jetblue-trueblue",
+      "country": "global",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": false
+    },
+    {
+      "id": "global/transfers/ihg-one-rewards/korean-air-skypass",
+      "country": "global",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": false
+    },
+    {
+      "id": "global/transfers/ihg-one-rewards/malaysia-airlines-enrich",
+      "country": "global",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": false
+    },
+    {
+      "id": "global/transfers/ihg-one-rewards/qantas-frequent-flyer",
+      "country": "global",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": false
+    },
+    {
+      "id": "global/transfers/ihg-one-rewards/qatar-privilege-club",
+      "country": "global",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": false
+    },
+    {
+      "id": "global/transfers/ihg-one-rewards/royal-orchid-plus",
+      "country": "global",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": false
+    },
+    {
+      "id": "global/transfers/ihg-one-rewards/saa-voyager",
+      "country": "global",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": false
+    },
+    {
+      "id": "global/transfers/ihg-one-rewards/saudia-alfursan",
+      "country": "global",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": false
+    },
+    {
+      "id": "global/transfers/ihg-one-rewards/singapore-airlines-krisflyer",
+      "country": "global",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": false
+    },
+    {
+      "id": "global/transfers/ihg-one-rewards/tap-miles-and-go",
+      "country": "global",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": false
+    },
+    {
+      "id": "global/transfers/ihg-one-rewards/united-mileageplus",
+      "country": "global",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": false
+    },
+    {
+      "id": "global/transfers/ihg-one-rewards/velocity-frequent-flyer",
+      "country": "global",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": false
+    },
+    {
+      "id": "global/transfers/ihg-one-rewards/virgin-atlantic-flying-club",
+      "country": "global",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": false
+    },
+    {
+      "id": "global/transfers/marriott-bonvoy/aadvantage",
+      "country": "global",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "global/transfers/marriott-bonvoy/aegean-miles-bonus",
+      "country": "global",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "global/transfers/marriott-bonvoy/aerclub",
+      "country": "global",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "global/transfers/marriott-bonvoy/aeromexico-rewards",
+      "country": "global",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "global/transfers/marriott-bonvoy/aeroplan",
+      "country": "global",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "global/transfers/marriott-bonvoy/air-china-phoenixmiles",
+      "country": "global",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "global/transfers/marriott-bonvoy/air-new-zealand-airpoints",
+      "country": "global",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "global/transfers/marriott-bonvoy/ana-mileage-club",
+      "country": "global",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "global/transfers/marriott-bonvoy/atmos-rewards",
+      "country": "global",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "global/transfers/marriott-bonvoy/avianca-lifemiles",
+      "country": "global",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "global/transfers/marriott-bonvoy/ba-executive-club",
+      "country": "global",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "global/transfers/marriott-bonvoy/cathay-asia-miles",
+      "country": "global",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "global/transfers/marriott-bonvoy/china-southern-sky-pearl-club",
+      "country": "global",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "global/transfers/marriott-bonvoy/copa-connectmiles",
+      "country": "global",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "global/transfers/marriott-bonvoy/delta-skymiles",
+      "country": "global",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "global/transfers/marriott-bonvoy/emirates-skywards",
+      "country": "global",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "global/transfers/marriott-bonvoy/ethiopian-shebamiles",
+      "country": "global",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "global/transfers/marriott-bonvoy/etihad-guest",
+      "country": "global",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "global/transfers/marriott-bonvoy/flying-blue",
+      "country": "global",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "global/transfers/marriott-bonvoy/frontier-miles",
+      "country": "global",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "global/transfers/marriott-bonvoy/hainan-fortune-wings-club",
+      "country": "global",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "global/transfers/marriott-bonvoy/iberia-club",
+      "country": "global",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "global/transfers/marriott-bonvoy/jal-mileage-bank",
+      "country": "global",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "global/transfers/marriott-bonvoy/latam-pass",
+      "country": "global",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "global/transfers/marriott-bonvoy/qantas-frequent-flyer",
+      "country": "global",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "global/transfers/marriott-bonvoy/qatar-privilege-club",
+      "country": "global",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "global/transfers/marriott-bonvoy/royal-orchid-plus",
+      "country": "global",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "global/transfers/marriott-bonvoy/saudia-alfursan",
+      "country": "global",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "global/transfers/marriott-bonvoy/singapore-airlines-krisflyer",
+      "country": "global",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "global/transfers/marriott-bonvoy/southwest-rapid-rewards",
+      "country": "global",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "global/transfers/marriott-bonvoy/tap-miles-and-go",
+      "country": "global",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "global/transfers/marriott-bonvoy/turkish-airlines-miles-and-smiles",
+      "country": "global",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "global/transfers/marriott-bonvoy/united-mileageplus",
+      "country": "global",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "global/transfers/marriott-bonvoy/velocity-frequent-flyer",
+      "country": "global",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "global/transfers/marriott-bonvoy/virgin-atlantic-flying-club",
+      "country": "global",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "global/transfers/marriott-bonvoy/vueling-club",
+      "country": "global",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "global/transfers/virgin-red/virgin-atlantic-flying-club",
+      "country": "global",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "global/transfers/world-of-hyatt/aadvantage",
+      "country": "global",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": false
+    },
+    {
+      "id": "global/transfers/world-of-hyatt/aeromexico-rewards",
+      "country": "global",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": false
+    },
+    {
+      "id": "global/transfers/world-of-hyatt/aeroplan",
+      "country": "global",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "global/transfers/world-of-hyatt/air-china-phoenixmiles",
+      "country": "global",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": false
+    },
+    {
+      "id": "global/transfers/world-of-hyatt/ana-mileage-club",
+      "country": "global",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": false
+    },
+    {
+      "id": "global/transfers/world-of-hyatt/asiana-club",
+      "country": "global",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": false
+    },
+    {
+      "id": "global/transfers/world-of-hyatt/ba-executive-club",
+      "country": "global",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": false
+    },
+    {
+      "id": "global/transfers/world-of-hyatt/cathay-asia-miles",
+      "country": "global",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": false
+    },
+    {
+      "id": "global/transfers/world-of-hyatt/china-airlines-dynasty-flyer",
+      "country": "global",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": false
+    },
+    {
+      "id": "global/transfers/world-of-hyatt/china-eastern-eastern-miles",
+      "country": "global",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": false
+    },
+    {
+      "id": "global/transfers/world-of-hyatt/china-southern-sky-pearl-club",
+      "country": "global",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": false
+    },
+    {
+      "id": "global/transfers/world-of-hyatt/delta-skymiles",
+      "country": "global",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": false
+    },
+    {
+      "id": "global/transfers/world-of-hyatt/emirates-skywards",
+      "country": "global",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": false
+    },
+    {
+      "id": "global/transfers/world-of-hyatt/etihad-guest",
+      "country": "global",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": false
+    },
+    {
+      "id": "global/transfers/world-of-hyatt/flying-blue",
+      "country": "global",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": false
+    },
+    {
+      "id": "global/transfers/world-of-hyatt/jal-mileage-bank",
+      "country": "global",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": false
+    },
+    {
+      "id": "global/transfers/world-of-hyatt/korean-air-skypass",
+      "country": "global",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": false
+    },
+    {
+      "id": "global/transfers/world-of-hyatt/latam-pass",
+      "country": "global",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": false
+    },
+    {
+      "id": "global/transfers/world-of-hyatt/qantas-frequent-flyer",
+      "country": "global",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": false
+    },
+    {
+      "id": "global/transfers/world-of-hyatt/qatar-privilege-club",
+      "country": "global",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": false
+    },
+    {
+      "id": "global/transfers/world-of-hyatt/royal-brunei-royal-skies",
+      "country": "global",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": false
+    },
+    {
+      "id": "global/transfers/world-of-hyatt/royal-orchid-plus",
+      "country": "global",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": false
+    },
+    {
+      "id": "global/transfers/world-of-hyatt/singapore-airlines-krisflyer",
+      "country": "global",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": false
+    },
+    {
+      "id": "global/transfers/world-of-hyatt/southwest-rapid-rewards",
+      "country": "global",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": false
+    },
+    {
+      "id": "global/transfers/world-of-hyatt/united-mileageplus",
+      "country": "global",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": false
+    },
+    {
+      "id": "global/transfers/world-of-hyatt/virgin-atlantic-flying-club",
+      "country": "global",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": false
+    },
+    {
+      "id": "us/cards/amex/blue-business-plus",
+      "country": "us",
+      "kind": "card",
+      "name": "The Blue Business Plus Credit Card from American Express",
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "us/cards/amex/business-gold",
+      "country": "us",
+      "kind": "card",
+      "name": "American Express Business Gold Card",
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "us/cards/amex/business-platinum",
+      "country": "us",
+      "kind": "card",
+      "name": "The Business Platinum Card from American Express",
+      "status": "active",
+      "verified": false
+    },
+    {
+      "id": "us/cards/amex/delta-blue",
+      "country": "us",
+      "kind": "card",
+      "name": "Delta SkyMiles® Blue American Express Card",
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "us/cards/amex/delta-gold",
+      "country": "us",
+      "kind": "card",
+      "name": "Delta SkyMiles® Gold American Express Card",
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "us/cards/amex/delta-gold-business",
+      "country": "us",
+      "kind": "card",
+      "name": "Delta SkyMiles Gold Business American Express Card",
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "us/cards/amex/delta-platinum",
+      "country": "us",
+      "kind": "card",
+      "name": "Delta SkyMiles® Platinum American Express Card",
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "us/cards/amex/delta-platinum-business",
+      "country": "us",
+      "kind": "card",
+      "name": "Delta SkyMiles Platinum Business American Express Card",
+      "status": "active",
+      "verified": false
+    },
+    {
+      "id": "us/cards/amex/delta-reserve",
+      "country": "us",
+      "kind": "card",
+      "name": "Delta SkyMiles® Reserve American Express Card",
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "us/cards/amex/delta-reserve-business",
+      "country": "us",
+      "kind": "card",
+      "name": "Delta SkyMiles Reserve Business American Express Card",
+      "status": "active",
+      "verified": false
+    },
+    {
+      "id": "us/cards/amex/gold",
+      "country": "us",
+      "kind": "card",
+      "name": "American Express Gold Card",
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "us/cards/amex/green",
+      "country": "us",
+      "kind": "card",
+      "name": "American Express Classic Green Card",
+      "status": "closed-to-new",
+      "verified": false
+    },
+    {
+      "id": "us/cards/amex/hilton-aspire",
+      "country": "us",
+      "kind": "card",
+      "name": "Hilton Honors American Express Aspire Card",
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "us/cards/amex/hilton-honors",
+      "country": "us",
+      "kind": "card",
+      "name": "Hilton Honors American Express Card",
+      "status": "active",
+      "verified": false
+    },
+    {
+      "id": "us/cards/amex/hilton-honors-business",
+      "country": "us",
+      "kind": "card",
+      "name": "Hilton Honors American Express Business Card",
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "us/cards/amex/hilton-surpass",
+      "country": "us",
+      "kind": "card",
+      "name": "Hilton Honors American Express Surpass® Card",
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "us/cards/amex/marriott-bevy",
+      "country": "us",
+      "kind": "card",
+      "name": "Marriott Bonvoy Bevy® American Express® Card",
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "us/cards/amex/marriott-brilliant",
+      "country": "us",
+      "kind": "card",
+      "name": "Marriott Bonvoy Brilliant® American Express® Card",
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "us/cards/amex/marriott-business",
+      "country": "us",
+      "kind": "card",
+      "name": "Marriott Bonvoy Business® American Express® Card",
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "us/cards/amex/platinum",
+      "country": "us",
+      "kind": "card",
+      "name": "The Platinum Card from American Express",
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "us/cards/bank-of-america/air-france-klm",
+      "country": "us",
+      "kind": "card",
+      "name": "Air France KLM Visa Signature Credit Card",
+      "status": "active",
+      "verified": false
+    },
+    {
+      "id": "us/cards/bank-of-america/atmos-rewards-ascent",
+      "country": "us",
+      "kind": "card",
+      "name": "Atmos Rewards Ascent Visa Signature Credit Card",
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "us/cards/bank-of-america/atmos-rewards-business",
+      "country": "us",
+      "kind": "card",
+      "name": "Atmos Rewards Visa Signature Business Card",
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "us/cards/bank-of-america/atmos-rewards-summit",
+      "country": "us",
+      "kind": "card",
+      "name": "Atmos Rewards Summit Visa Infinite Credit Card",
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "us/cards/barclays/emirates-skywards-premium",
+      "country": "us",
+      "kind": "card",
+      "name": "Emirates Skywards Premium World Elite Mastercard",
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "us/cards/barclays/emirates-skywards-rewards",
+      "country": "us",
+      "kind": "card",
+      "name": "Emirates Skywards Rewards World Elite Mastercard",
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "us/cards/barclays/frontier",
+      "country": "us",
+      "kind": "card",
+      "name": "Frontier Airlines World Mastercard",
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "us/cards/barclays/jetblue-business",
+      "country": "us",
+      "kind": "card",
+      "name": "JetBlue Business Card",
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "us/cards/barclays/jetblue-plus",
+      "country": "us",
+      "kind": "card",
+      "name": "JetBlue Plus Card",
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "us/cards/barclays/jetblue-premier",
+      "country": "us",
+      "kind": "card",
+      "name": "JetBlue Premier Card",
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "us/cards/barclays/miles-and-more",
+      "country": "us",
+      "kind": "card",
+      "name": "Miles & More World Elite Mastercard",
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "us/cards/bilt/blue",
+      "country": "us",
+      "kind": "card",
+      "name": "Bilt Blue Card",
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "us/cards/bilt/obsidian",
+      "country": "us",
+      "kind": "card",
+      "name": "Bilt Obsidian Card",
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "us/cards/bilt/palladium",
+      "country": "us",
+      "kind": "card",
+      "name": "Bilt Palladium Card",
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "us/cards/capital-one/spark-miles",
+      "country": "us",
+      "kind": "card",
+      "name": "Capital One Venture Business",
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "us/cards/capital-one/spark-miles-select",
+      "country": "us",
+      "kind": "card",
+      "name": "Capital One VentureOne Business",
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "us/cards/capital-one/venture",
+      "country": "us",
+      "kind": "card",
+      "name": "Capital One Venture Rewards Credit Card",
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "us/cards/capital-one/venture-x",
+      "country": "us",
+      "kind": "card",
+      "name": "Capital One Venture X Rewards Credit Card",
+      "status": "active",
+      "verified": false
+    },
+    {
+      "id": "us/cards/capital-one/venture-x-business",
+      "country": "us",
+      "kind": "card",
+      "name": "Capital One Venture X Business",
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "us/cards/capital-one/ventureone",
+      "country": "us",
+      "kind": "card",
+      "name": "Capital One VentureOne Rewards Credit Card",
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "us/cards/cardless/avianca-lifemiles",
+      "country": "us",
+      "kind": "card",
+      "name": "avianca lifemiles American Express Card",
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "us/cards/cardless/avianca-lifemiles-elite",
+      "country": "us",
+      "kind": "card",
+      "name": "avianca lifemiles American Express Elite Card",
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "us/cards/cardless/latam-world-elite",
+      "country": "us",
+      "kind": "card",
+      "name": "LATAM Airlines World Elite Mastercard",
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "us/cards/cardless/qatar-infinite",
+      "country": "us",
+      "kind": "card",
+      "name": "Qatar Airways Privilege Club Infinite Credit Card",
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "us/cards/cardless/qatar-signature",
+      "country": "us",
+      "kind": "card",
+      "name": "Qatar Airways Privilege Club Signature Credit Card",
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "us/cards/cardless/tap-miles-and-go",
+      "country": "us",
+      "kind": "card",
+      "name": "TAP Miles&Go American Express Credit Card",
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "us/cards/chase/aer-lingus",
+      "country": "us",
+      "kind": "card",
+      "name": "Aer Lingus Visa Signature® Credit Card",
+      "status": "active",
+      "verified": false
+    },
+    {
+      "id": "us/cards/chase/aeroplan",
+      "country": "us",
+      "kind": "card",
+      "name": "Chase Air Canada Aeroplan Card",
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "us/cards/chase/british-airways",
+      "country": "us",
+      "kind": "card",
+      "name": "British Airways Visa Signature® Credit Card",
+      "status": "active",
+      "verified": false
+    },
+    {
+      "id": "us/cards/chase/freedom-flex",
+      "country": "us",
+      "kind": "card",
+      "name": "Chase Freedom Flex",
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "us/cards/chase/freedom-unlimited",
+      "country": "us",
+      "kind": "card",
+      "name": "Chase Freedom Unlimited",
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "us/cards/chase/iberia",
+      "country": "us",
+      "kind": "card",
+      "name": "Iberia Visa Signature® Credit Card",
+      "status": "active",
+      "verified": false
+    },
+    {
+      "id": "us/cards/chase/ihg-business",
+      "country": "us",
+      "kind": "card",
+      "name": "IHG One Rewards Business Credit Card",
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "us/cards/chase/ihg-one-rewards",
+      "country": "us",
+      "kind": "card",
+      "name": "IHG One Rewards Credit Card",
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "us/cards/chase/ihg-premier",
+      "country": "us",
+      "kind": "card",
+      "name": "IHG One Rewards Premier Credit Card",
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "us/cards/chase/ihg-premier-select",
+      "country": "us",
+      "kind": "card",
+      "name": "IHG One Rewards Premier Select Credit Card",
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "us/cards/chase/ink-business-cash",
+      "country": "us",
+      "kind": "card",
+      "name": "Ink Business Cash",
+      "status": "active",
+      "verified": false
+    },
+    {
+      "id": "us/cards/chase/ink-business-preferred",
+      "country": "us",
+      "kind": "card",
+      "name": "Ink Business Preferred",
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "us/cards/chase/ink-business-unlimited",
+      "country": "us",
+      "kind": "card",
+      "name": "Ink Business Unlimited",
+      "status": "active",
+      "verified": false
+    },
+    {
+      "id": "us/cards/chase/marriott-bold",
+      "country": "us",
+      "kind": "card",
+      "name": "Marriott Bonvoy Bold® Credit Card",
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "us/cards/chase/marriott-boundless",
+      "country": "us",
+      "kind": "card",
+      "name": "Marriott Bonvoy Boundless® Credit Card",
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "us/cards/chase/marriott-bountiful",
+      "country": "us",
+      "kind": "card",
+      "name": "Marriott Bonvoy Bountiful® Credit Card",
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "us/cards/chase/sapphire-preferred",
+      "country": "us",
+      "kind": "card",
+      "name": "Chase Sapphire Preferred",
+      "status": "active",
+      "verified": false
+    },
+    {
+      "id": "us/cards/chase/sapphire-reserve",
+      "country": "us",
+      "kind": "card",
+      "name": "Chase Sapphire Reserve",
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "us/cards/chase/sapphire-reserve-business",
+      "country": "us",
+      "kind": "card",
+      "name": "Chase Sapphire Reserve for Business",
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "us/cards/chase/southwest-performance-business",
+      "country": "us",
+      "kind": "card",
+      "name": "Southwest Rapid Rewards® Performance Business Credit Card",
+      "status": "active",
+      "verified": false
+    },
+    {
+      "id": "us/cards/chase/southwest-plus",
+      "country": "us",
+      "kind": "card",
+      "name": "Southwest Rapid Rewards® Plus Credit Card",
+      "status": "active",
+      "verified": false
+    },
+    {
+      "id": "us/cards/chase/southwest-premier",
+      "country": "us",
+      "kind": "card",
+      "name": "Southwest Rapid Rewards® Premier Credit Card",
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "us/cards/chase/southwest-premier-business",
+      "country": "us",
+      "kind": "card",
+      "name": "Southwest Rapid Rewards® Premier Business Credit Card",
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "us/cards/chase/southwest-priority",
+      "country": "us",
+      "kind": "card",
+      "name": "Southwest Rapid Rewards® Priority Credit Card",
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "us/cards/chase/united-business",
+      "country": "us",
+      "kind": "card",
+      "name": "United℠ Business Card",
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "us/cards/chase/united-club",
+      "country": "us",
+      "kind": "card",
+      "name": "United Club℠ Card",
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "us/cards/chase/united-club-business",
+      "country": "us",
+      "kind": "card",
+      "name": "United Club℠ Business Card",
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "us/cards/chase/united-explorer",
+      "country": "us",
+      "kind": "card",
+      "name": "United℠ Explorer Card",
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "us/cards/chase/united-gateway",
+      "country": "us",
+      "kind": "card",
+      "name": "United Gateway℠ Card",
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "us/cards/chase/united-quest",
+      "country": "us",
+      "kind": "card",
+      "name": "United Quest℠ Card",
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "us/cards/chase/world-of-hyatt",
+      "country": "us",
+      "kind": "card",
+      "name": "World of Hyatt Credit Card",
+      "status": "active",
+      "verified": false
+    },
+    {
+      "id": "us/cards/chase/world-of-hyatt-business",
+      "country": "us",
+      "kind": "card",
+      "name": "World of Hyatt Business Credit Card",
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "us/cards/citi/aadvantage-business",
+      "country": "us",
+      "kind": "card",
+      "name": "Citi / AAdvantage Business World Elite Mastercard",
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "us/cards/citi/aadvantage-executive",
+      "country": "us",
+      "kind": "card",
+      "name": "Citi / AAdvantage Executive World Legend Mastercard",
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "us/cards/citi/aadvantage-globe",
+      "country": "us",
+      "kind": "card",
+      "name": "Citi / AAdvantage Globe Mastercard",
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "us/cards/citi/aadvantage-platinum-select",
+      "country": "us",
+      "kind": "card",
+      "name": "Citi / AAdvantage Platinum Select World Elite Mastercard",
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "us/cards/citi/double-cash",
+      "country": "us",
+      "kind": "card",
+      "name": "Citi Double Cash® Card",
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "us/cards/citi/strata",
+      "country": "us",
+      "kind": "card",
+      "name": "Citi Strata® Card",
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "us/cards/citi/strata-elite",
+      "country": "us",
+      "kind": "card",
+      "name": "Citi Strata Elite® Card",
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "us/cards/citi/strata-premier",
+      "country": "us",
+      "kind": "card",
+      "name": "Citi Strata Premier® Card",
+      "status": "active",
+      "verified": false
+    },
+    {
+      "id": "us/cards/fnbo/etihad-guest",
+      "country": "us",
+      "kind": "card",
+      "name": "Etihad Guest Visa Signature Card",
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "us/cards/fnbo/etihad-guest-premier",
+      "country": "us",
+      "kind": "card",
+      "name": "Etihad Guest Premier Visa Signature Card",
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "us/cards/synchrony/virgin-red",
+      "country": "us",
+      "kind": "card",
+      "name": "Virgin Red Rewards Mastercard",
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "us/cards/us-bank/altitude-reserve",
+      "country": "us",
+      "kind": "card",
+      "name": "U.S. Bank Altitude® Reserve Visa Infinite® Card",
+      "status": "closed-to-new",
+      "verified": true
+    },
+    {
+      "id": "us/cards/us-bank/skypass",
+      "country": "us",
+      "kind": "card",
+      "name": "SKYPASS Visa Signature Card",
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "us/cards/us-bank/skypass-business",
+      "country": "us",
+      "kind": "card",
+      "name": "SKYPASS Visa Signature Business Card",
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "us/cards/us-bank/skypass-select",
+      "country": "us",
+      "kind": "card",
+      "name": "SKYPASS Select Visa Signature Card",
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "us/cards/wells-fargo/active-cash",
+      "country": "us",
+      "kind": "card",
+      "name": "Wells Fargo Active Cash® Card",
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "us/cards/wells-fargo/autograph",
+      "country": "us",
+      "kind": "card",
+      "name": "Wells Fargo Autograph Visa® Card",
+      "status": "active",
+      "verified": false
+    },
+    {
+      "id": "us/cards/wells-fargo/autograph-journey",
+      "country": "us",
+      "kind": "card",
+      "name": "Wells Fargo Autograph Journey Visa® Card",
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "us/cards/wells-fargo/signify-business-cash",
+      "country": "us",
+      "kind": "card",
+      "name": "Wells Fargo Signify Business Cash℠ Card",
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "us/issuers/amex",
+      "country": "us",
+      "kind": "issuer",
+      "name": "American Express",
+      "status": null,
+      "verified": true
+    },
+    {
+      "id": "us/issuers/bank-of-america",
+      "country": "us",
+      "kind": "issuer",
+      "name": "Bank of America",
+      "status": null,
+      "verified": true
+    },
+    {
+      "id": "us/issuers/barclays",
+      "country": "us",
+      "kind": "issuer",
+      "name": "Barclays",
+      "status": null,
+      "verified": true
+    },
+    {
+      "id": "us/issuers/capital-one",
+      "country": "us",
+      "kind": "issuer",
+      "name": "Capital One",
+      "status": null,
+      "verified": true
+    },
+    {
+      "id": "us/issuers/chase",
+      "country": "us",
+      "kind": "issuer",
+      "name": "Chase",
+      "status": null,
+      "verified": true
+    },
+    {
+      "id": "us/issuers/citi",
+      "country": "us",
+      "kind": "issuer",
+      "name": "Citi",
+      "status": null,
+      "verified": true
+    },
+    {
+      "id": "us/issuers/column",
+      "country": "us",
+      "kind": "issuer",
+      "name": "Column N.A.",
+      "status": null,
+      "verified": true
+    },
+    {
+      "id": "us/issuers/first-electronic-bank",
+      "country": "us",
+      "kind": "issuer",
+      "name": "First Electronic Bank",
+      "status": null,
+      "verified": true
+    },
+    {
+      "id": "us/issuers/fnbo",
+      "country": "us",
+      "kind": "issuer",
+      "name": "FNBO",
+      "status": null,
+      "verified": true
+    },
+    {
+      "id": "us/issuers/synchrony",
+      "country": "us",
+      "kind": "issuer",
+      "name": "Synchrony",
+      "status": null,
+      "verified": true
+    },
+    {
+      "id": "us/issuers/us-bank",
+      "country": "us",
+      "kind": "issuer",
+      "name": "U.S. Bank",
+      "status": null,
+      "verified": true
+    },
+    {
+      "id": "us/issuers/wells-fargo",
+      "country": "us",
+      "kind": "issuer",
+      "name": "Wells Fargo",
+      "status": null,
+      "verified": true
+    },
+    {
+      "id": "us/programs/amex-mr",
+      "country": "us",
+      "kind": "program",
+      "name": "American Express Membership Rewards",
+      "status": null,
+      "verified": true
+    },
+    {
+      "id": "us/programs/bilt-rewards",
+      "country": "us",
+      "kind": "program",
+      "name": "Bilt Rewards",
+      "status": null,
+      "verified": true
+    },
+    {
+      "id": "us/programs/capital-one-miles",
+      "country": "us",
+      "kind": "program",
+      "name": "Capital One Miles",
+      "status": null,
+      "verified": true
+    },
+    {
+      "id": "us/programs/chase-ur",
+      "country": "us",
+      "kind": "program",
+      "name": "Chase Ultimate Rewards",
+      "status": null,
+      "verified": true
+    },
+    {
+      "id": "us/programs/citi-thankyou",
+      "country": "us",
+      "kind": "program",
+      "name": "Citi ThankYou Rewards",
+      "status": null,
+      "verified": true
+    },
+    {
+      "id": "us/programs/us-bank-altitude",
+      "country": "us",
+      "kind": "program",
+      "name": "U.S. Bank Altitude Rewards",
+      "status": null,
+      "verified": true
+    },
+    {
+      "id": "us/programs/wells-fargo-rewards",
+      "country": "us",
+      "kind": "program",
+      "name": "Wells Fargo Rewards",
+      "status": null,
+      "verified": true
+    },
+    {
+      "id": "us/rules/amex/bonus-once-this-card",
+      "country": "us",
+      "kind": "rule",
+      "name": null,
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "us/rules/amex/bonus-pop-up-history",
+      "country": "us",
+      "kind": "rule",
+      "name": null,
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "us/rules/amex/delta-blue-bonus-once-delta-cards",
+      "country": "us",
+      "kind": "rule",
+      "name": null,
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "us/rules/amex/delta-gold-bonus-once-gold-platinum-reserve",
+      "country": "us",
+      "kind": "rule",
+      "name": null,
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "us/rules/amex/delta-platinum-bonus-once-platinum-reserve",
+      "country": "us",
+      "kind": "rule",
+      "name": null,
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "us/rules/amex/gold-bonus-once-gold-platinum",
+      "country": "us",
+      "kind": "rule",
+      "name": null,
+      "status": "active",
+      "verified": false
+    },
+    {
+      "id": "us/rules/amex/marriott-bevy-bonus-not-within-30-days-of-chase-marriott",
+      "country": "us",
+      "kind": "rule",
+      "name": null,
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "us/rules/amex/marriott-bevy-bonus-once-bevy-brilliant",
+      "country": "us",
+      "kind": "rule",
+      "name": null,
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "us/rules/amex/marriott-bonvoy-bonus-not-within-24-months-of-chase-marriott-bonus",
+      "country": "us",
+      "kind": "rule",
+      "name": null,
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "us/rules/amex/marriott-bonvoy-bonus-not-within-90-days-of-chase-marriott",
+      "country": "us",
+      "kind": "rule",
+      "name": null,
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "us/rules/amex/one-credit-card-in-5-days",
+      "country": "us",
+      "kind": "rule",
+      "name": null,
+      "status": "active",
+      "verified": false
+    },
+    {
+      "id": "us/rules/amex/platinum-bonus-once-this-card",
+      "country": "us",
+      "kind": "rule",
+      "name": null,
+      "status": "active",
+      "verified": false
+    },
+    {
+      "id": "us/rules/amex/two-credit-cards-in-90-days",
+      "country": "us",
+      "kind": "rule",
+      "name": null,
+      "status": "active",
+      "verified": false
+    },
+    {
+      "id": "us/rules/capital-one/business-bonus-not-for-existing-or-previous-holders",
+      "country": "us",
+      "kind": "rule",
+      "name": null,
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "us/rules/capital-one/venture-bonus-48-months-venture-x",
+      "country": "us",
+      "kind": "rule",
+      "name": null,
+      "status": "active",
+      "verified": false
+    },
+    {
+      "id": "us/rules/capital-one/venture-x-bonus-48-months",
+      "country": "us",
+      "kind": "rule",
+      "name": null,
+      "status": "active",
+      "verified": false
+    },
+    {
+      "id": "us/rules/capital-one/ventureone-bonus-48-months-venture-family",
+      "country": "us",
+      "kind": "rule",
+      "name": null,
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "us/rules/chase/five-24",
+      "country": "us",
+      "kind": "rule",
+      "name": null,
+      "status": "active",
+      "verified": false
+    },
+    {
+      "id": "us/rules/chase/ihg-personal-bonus-24-months",
+      "country": "us",
+      "kind": "rule",
+      "name": null,
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "us/rules/chase/ihg-personal-not-while-holding",
+      "country": "us",
+      "kind": "rule",
+      "name": null,
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "us/rules/chase/ink-no-fee-bonus-once",
+      "country": "us",
+      "kind": "rule",
+      "name": null,
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "us/rules/chase/ink-preferred-bonus-once",
+      "country": "us",
+      "kind": "rule",
+      "name": null,
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "us/rules/chase/marriott-bold-boundless-bonus-24-months",
+      "country": "us",
+      "kind": "rule",
+      "name": null,
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "us/rules/chase/marriott-bold-boundless-not-while-holding",
+      "country": "us",
+      "kind": "rule",
+      "name": null,
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "us/rules/chase/not-while-holding-this-card",
+      "country": "us",
+      "kind": "rule",
+      "name": null,
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "us/rules/chase/not-within-24-months-of-this-cards-bonus",
+      "country": "us",
+      "kind": "rule",
+      "name": null,
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "us/rules/chase/one-business-card-in-30-days",
+      "country": "us",
+      "kind": "rule",
+      "name": null,
+      "status": "active",
+      "verified": false
+    },
+    {
+      "id": "us/rules/chase/sapphire-bonus-once-per-card",
+      "country": "us",
+      "kind": "rule",
+      "name": null,
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "us/rules/chase/southwest-personal-bonus-24-months",
+      "country": "us",
+      "kind": "rule",
+      "name": null,
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "us/rules/chase/southwest-personal-not-while-holding",
+      "country": "us",
+      "kind": "rule",
+      "name": null,
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "us/rules/chase/two-personal-cards-in-30-days",
+      "country": "us",
+      "kind": "rule",
+      "name": null,
+      "status": "active",
+      "verified": false
+    },
+    {
+      "id": "us/rules/chase/united-club-not-while-holding-any-club-card",
+      "country": "us",
+      "kind": "rule",
+      "name": null,
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "us/rules/citi/double-cash-bonus-48-months",
+      "country": "us",
+      "kind": "rule",
+      "name": null,
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "us/rules/citi/one-card-in-8-days",
+      "country": "us",
+      "kind": "rule",
+      "name": null,
+      "status": "active",
+      "verified": false
+    },
+    {
+      "id": "us/rules/citi/strata-bonus-once-per-card",
+      "country": "us",
+      "kind": "rule",
+      "name": null,
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "us/rules/citi/two-cards-in-65-days",
+      "country": "us",
+      "kind": "rule",
+      "name": null,
+      "status": "active",
+      "verified": false
+    },
+    {
+      "id": "us/rules/column/one-bilt-card-at-a-time",
+      "country": "us",
+      "kind": "rule",
+      "name": null,
+      "status": "active",
+      "verified": false
+    },
+    {
+      "id": "us/rules/column/welcome-offer-new-cardholders-only",
+      "country": "us",
+      "kind": "rule",
+      "name": null,
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "us/rules/wells-fargo/one-consumer-card-in-4-months",
+      "country": "us",
+      "kind": "rule",
+      "name": null,
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "us/rules/wells-fargo/personal-bonus-48-months-same-card",
+      "country": "us",
+      "kind": "rule",
+      "name": null,
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "us/rules/wells-fargo/signify-business-cash-one-account-per-company",
+      "country": "us",
+      "kind": "rule",
+      "name": null,
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "us/transfers/amex-mr/aerclub",
+      "country": "us",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "us/transfers/amex-mr/aeromexico-rewards",
+      "country": "us",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "us/transfers/amex-mr/aeroplan",
+      "country": "us",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "us/transfers/amex-mr/ana-mileage-club",
+      "country": "us",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "us/transfers/amex-mr/avianca-lifemiles",
+      "country": "us",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "us/transfers/amex-mr/ba-executive-club",
+      "country": "us",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "us/transfers/amex-mr/cathay-asia-miles",
+      "country": "us",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "us/transfers/amex-mr/choice-privileges",
+      "country": "us",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "us/transfers/amex-mr/delta-skymiles",
+      "country": "us",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "us/transfers/amex-mr/emirates-skywards",
+      "country": "us",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "us/transfers/amex-mr/flying-blue",
+      "country": "us",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "us/transfers/amex-mr/hilton-honors",
+      "country": "us",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "us/transfers/amex-mr/iberia-club",
+      "country": "us",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "us/transfers/amex-mr/jetblue-trueblue",
+      "country": "us",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "us/transfers/amex-mr/leading-hotels-of-the-world-leaders-club",
+      "country": "us",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "us/transfers/amex-mr/marriott-bonvoy",
+      "country": "us",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "us/transfers/amex-mr/qantas-frequent-flyer",
+      "country": "us",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "us/transfers/amex-mr/qatar-privilege-club",
+      "country": "us",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "us/transfers/amex-mr/singapore-airlines-krisflyer",
+      "country": "us",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "us/transfers/amex-mr/virgin-atlantic-flying-club",
+      "country": "us",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "us/transfers/bilt-rewards/accor-live-limitless",
+      "country": "us",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": false
+    },
+    {
+      "id": "us/transfers/bilt-rewards/aerclub",
+      "country": "us",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": false
+    },
+    {
+      "id": "us/transfers/bilt-rewards/aeroplan",
+      "country": "us",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": false
+    },
+    {
+      "id": "us/transfers/bilt-rewards/atmos-rewards",
+      "country": "us",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": false
+    },
+    {
+      "id": "us/transfers/bilt-rewards/avianca-lifemiles",
+      "country": "us",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": false
+    },
+    {
+      "id": "us/transfers/bilt-rewards/ba-executive-club",
+      "country": "us",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": false
+    },
+    {
+      "id": "us/transfers/bilt-rewards/cathay-asia-miles",
+      "country": "us",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": false
+    },
+    {
+      "id": "us/transfers/bilt-rewards/emirates-skywards",
+      "country": "us",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": false
+    },
+    {
+      "id": "us/transfers/bilt-rewards/etihad-guest",
+      "country": "us",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": false
+    },
+    {
+      "id": "us/transfers/bilt-rewards/flying-blue",
+      "country": "us",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": false
+    },
+    {
+      "id": "us/transfers/bilt-rewards/hilton-honors",
+      "country": "us",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": false
+    },
+    {
+      "id": "us/transfers/bilt-rewards/i-prefer-hotel-rewards",
+      "country": "us",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": false
+    },
+    {
+      "id": "us/transfers/bilt-rewards/iberia-club",
+      "country": "us",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": false
+    },
+    {
+      "id": "us/transfers/bilt-rewards/ihg-one-rewards",
+      "country": "us",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": false
+    },
+    {
+      "id": "us/transfers/bilt-rewards/jal-mileage-bank",
+      "country": "us",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": false
+    },
+    {
+      "id": "us/transfers/bilt-rewards/jetblue-trueblue",
+      "country": "us",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": false
+    },
+    {
+      "id": "us/transfers/bilt-rewards/marriott-bonvoy",
+      "country": "us",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": false
+    },
+    {
+      "id": "us/transfers/bilt-rewards/qatar-privilege-club",
+      "country": "us",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": false
+    },
+    {
+      "id": "us/transfers/bilt-rewards/southwest-rapid-rewards",
+      "country": "us",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": false
+    },
+    {
+      "id": "us/transfers/bilt-rewards/tap-miles-and-go",
+      "country": "us",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": false
+    },
+    {
+      "id": "us/transfers/bilt-rewards/turkish-airlines-miles-and-smiles",
+      "country": "us",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": false
+    },
+    {
+      "id": "us/transfers/bilt-rewards/united-mileageplus",
+      "country": "us",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": false
+    },
+    {
+      "id": "us/transfers/bilt-rewards/virgin-atlantic-flying-club",
+      "country": "us",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": false
+    },
+    {
+      "id": "us/transfers/bilt-rewards/virgin-red",
+      "country": "us",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": false
+    },
+    {
+      "id": "us/transfers/bilt-rewards/world-of-hyatt",
+      "country": "us",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": false
+    },
+    {
+      "id": "us/transfers/bilt-rewards/wyndham-rewards",
+      "country": "us",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": false
+    },
+    {
+      "id": "us/transfers/capital-one-miles/accor-live-limitless",
+      "country": "us",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "us/transfers/capital-one-miles/aeromexico-rewards",
+      "country": "us",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "us/transfers/capital-one-miles/aeroplan",
+      "country": "us",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "us/transfers/capital-one-miles/avianca-lifemiles",
+      "country": "us",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "us/transfers/capital-one-miles/ba-executive-club",
+      "country": "us",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "us/transfers/capital-one-miles/cathay-asia-miles",
+      "country": "us",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "us/transfers/capital-one-miles/choice-privileges",
+      "country": "us",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "us/transfers/capital-one-miles/copa-connectmiles",
+      "country": "us",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "us/transfers/capital-one-miles/emirates-skywards",
+      "country": "us",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "us/transfers/capital-one-miles/etihad-guest",
+      "country": "us",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "us/transfers/capital-one-miles/eva-air-infinity-mileage-lands",
+      "country": "us",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "us/transfers/capital-one-miles/finnair-plus",
+      "country": "us",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "us/transfers/capital-one-miles/flying-blue",
+      "country": "us",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "us/transfers/capital-one-miles/i-prefer-hotel-rewards",
+      "country": "us",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "us/transfers/capital-one-miles/jal-mileage-bank",
+      "country": "us",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "us/transfers/capital-one-miles/jetblue-trueblue",
+      "country": "us",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "us/transfers/capital-one-miles/qantas-frequent-flyer",
+      "country": "us",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "us/transfers/capital-one-miles/qatar-privilege-club",
+      "country": "us",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "us/transfers/capital-one-miles/singapore-airlines-krisflyer",
+      "country": "us",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "us/transfers/capital-one-miles/tap-miles-and-go",
+      "country": "us",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "us/transfers/capital-one-miles/turkish-airlines-miles-and-smiles",
+      "country": "us",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "us/transfers/capital-one-miles/virgin-red",
+      "country": "us",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "us/transfers/capital-one-miles/wyndham-rewards",
+      "country": "us",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "us/transfers/chase-ur/aerclub",
+      "country": "us",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "us/transfers/chase-ur/aeroplan",
+      "country": "us",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "us/transfers/chase-ur/ba-executive-club",
+      "country": "us",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "us/transfers/chase-ur/cathay-asia-miles",
+      "country": "us",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "us/transfers/chase-ur/flying-blue",
+      "country": "us",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "us/transfers/chase-ur/iberia-club",
+      "country": "us",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "us/transfers/chase-ur/ihg-one-rewards",
+      "country": "us",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "us/transfers/chase-ur/jetblue-trueblue",
+      "country": "us",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "us/transfers/chase-ur/marriott-bonvoy",
+      "country": "us",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "us/transfers/chase-ur/qantas-frequent-flyer",
+      "country": "us",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "us/transfers/chase-ur/singapore-airlines-krisflyer",
+      "country": "us",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "us/transfers/chase-ur/southwest-rapid-rewards",
+      "country": "us",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "us/transfers/chase-ur/united-mileageplus",
+      "country": "us",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": false
+    },
+    {
+      "id": "us/transfers/chase-ur/virgin-atlantic-flying-club",
+      "country": "us",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "us/transfers/chase-ur/world-of-hyatt",
+      "country": "us",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "us/transfers/chase-ur/wyndham-rewards",
+      "country": "us",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "us/transfers/citi-thankyou/aadvantage",
+      "country": "us",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "us/transfers/citi-thankyou/accor-live-limitless",
+      "country": "us",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "us/transfers/citi-thankyou/avianca-lifemiles",
+      "country": "us",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "us/transfers/citi-thankyou/cathay-asia-miles",
+      "country": "us",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "us/transfers/citi-thankyou/choice-privileges",
+      "country": "us",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "us/transfers/citi-thankyou/copa-connectmiles",
+      "country": "us",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "us/transfers/citi-thankyou/emirates-skywards",
+      "country": "us",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "us/transfers/citi-thankyou/etihad-guest",
+      "country": "us",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "us/transfers/citi-thankyou/eva-air-infinity-mileage-lands",
+      "country": "us",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "us/transfers/citi-thankyou/flying-blue",
+      "country": "us",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "us/transfers/citi-thankyou/i-prefer-hotel-rewards",
+      "country": "us",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "us/transfers/citi-thankyou/jal-mileage-bank",
+      "country": "us",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "us/transfers/citi-thankyou/jetblue-trueblue",
+      "country": "us",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "us/transfers/citi-thankyou/leading-hotels-of-the-world-leaders-club",
+      "country": "us",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "us/transfers/citi-thankyou/qantas-frequent-flyer",
+      "country": "us",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "us/transfers/citi-thankyou/qatar-privilege-club",
+      "country": "us",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "us/transfers/citi-thankyou/royal-orchid-plus",
+      "country": "us",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "us/transfers/citi-thankyou/singapore-airlines-krisflyer",
+      "country": "us",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "us/transfers/citi-thankyou/turkish-airlines-miles-and-smiles",
+      "country": "us",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "us/transfers/citi-thankyou/virgin-atlantic-flying-club",
+      "country": "us",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "us/transfers/citi-thankyou/wyndham-rewards",
+      "country": "us",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": true
+    },
+    {
+      "id": "us/transfers/us-bank-altitude/accor-live-limitless",
+      "country": "us",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": false
+    },
+    {
+      "id": "us/transfers/us-bank-altitude/avianca-lifemiles",
+      "country": "us",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": false
+    },
+    {
+      "id": "us/transfers/us-bank-altitude/ethiopian-shebamiles",
+      "country": "us",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": false
+    },
+    {
+      "id": "us/transfers/us-bank-altitude/flying-blue",
+      "country": "us",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": false
+    },
+    {
+      "id": "us/transfers/us-bank-altitude/qantas-frequent-flyer",
+      "country": "us",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": false
+    },
+    {
+      "id": "us/transfers/wells-fargo-rewards/aerclub",
+      "country": "us",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": false
+    },
+    {
+      "id": "us/transfers/wells-fargo-rewards/avianca-lifemiles",
+      "country": "us",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": false
+    },
+    {
+      "id": "us/transfers/wells-fargo-rewards/ba-executive-club",
+      "country": "us",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": false
+    },
+    {
+      "id": "us/transfers/wells-fargo-rewards/cathay-asia-miles",
+      "country": "us",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": false
+    },
+    {
+      "id": "us/transfers/wells-fargo-rewards/choice-privileges",
+      "country": "us",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": false
+    },
+    {
+      "id": "us/transfers/wells-fargo-rewards/flying-blue",
+      "country": "us",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": false
+    },
+    {
+      "id": "us/transfers/wells-fargo-rewards/iberia-club",
+      "country": "us",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": false
+    },
+    {
+      "id": "us/transfers/wells-fargo-rewards/jetblue-trueblue",
+      "country": "us",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": false
+    },
+    {
+      "id": "us/transfers/wells-fargo-rewards/virgin-atlantic-flying-club",
+      "country": "us",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": false
+    },
+    {
+      "id": "us/transfers/wells-fargo-rewards/virgin-red",
+      "country": "us",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": false
+    },
+    {
+      "id": "us/transfers/wells-fargo-rewards/wyndham-rewards",
+      "country": "us",
+      "kind": "transfer",
+      "name": null,
+      "status": "active",
+      "verified": false
+    }
+  ],
+  "generated": "2026-12-11"
+}

@@ -1,0 +1,122 @@
+{
+  "id": "us/cards/chase/freedom-unlimited",
+  "as_of": "2026-12-11",
+  "state": {
+    "annual_fee": {
+      "amount": 0,
+      "currency": "USD",
+      "first_year_waived": false,
+      "tax_included": null,
+      "waiver_condition": null
+    },
+    "benefits": null,
+    "business": "none",
+    "card_type": "credit",
+    "credits": null,
+    "earn": {
+      "dining": {
+        "auto_top_category": false,
+        "cap": null,
+        "cap_group": null,
+        "category": "dining",
+        "channel": "any",
+        "label": "3% on dining at restaurants, including takeout and eligible delivery services",
+        "min_transaction": null,
+        "per": {
+          "amount": 100,
+          "currency": "USD"
+        },
+        "points": 3,
+        "rotating": false,
+        "rounding": null
+      },
+      "drugstores": {
+        "auto_top_category": false,
+        "cap": null,
+        "cap_group": null,
+        "category": "drugstores",
+        "channel": "any",
+        "label": "3% on drugstore purchases",
+        "min_transaction": null,
+        "per": {
+          "amount": 100,
+          "currency": "USD"
+        },
+        "points": 3,
+        "rotating": false,
+        "rounding": null
+      },
+      "other": {
+        "auto_top_category": false,
+        "cap": null,
+        "cap_group": null,
+        "category": "other",
+        "channel": "any",
+        "label": "1.5% Cash Back rewards for each $1 spent",
+        "min_transaction": null,
+        "per": {
+          "amount": 100,
+          "currency": "USD"
+        },
+        "points": 1.5,
+        "rotating": false,
+        "rounding": null
+      },
+      "travel-portal": {
+        "auto_top_category": false,
+        "cap": null,
+        "cap_group": null,
+        "category": "travel",
+        "channel": "portal",
+        "label": "5% on travel purchased through Chase Ultimate Rewards",
+        "min_transaction": null,
+        "per": {
+          "amount": 100,
+          "currency": "USD"
+        },
+        "points": 5,
+        "rotating": false,
+        "rounding": null
+      }
+    },
+    "family": "freedom",
+    "fx_fee_bps": null,
+    "issuer": "us/issuers/chase",
+    "links": {
+      "official": "https://creditcards.chase.com/cash-back-credit-cards/freedom/unlimited",
+      "terms": null
+    },
+    "name": {
+      "en": "Chase Freedom Unlimited"
+    },
+    "network": "visa",
+    "offers": {
+      "public": {
+        "eligibility_text": null,
+        "tiers": [
+          {
+            "months": 3,
+            "rewards": [
+              {
+                "points": 20000,
+                "program": "us/programs/chase-ur",
+                "type": "points"
+              }
+            ],
+            "spend": {
+              "amount": 50000,
+              "currency": "USD"
+            }
+          }
+        ],
+        "via": null
+      }
+    },
+    "predecessor": "none",
+    "program": "us/programs/chase-ur",
+    "requires_local_credit_history": null,
+    "segment": "personal",
+    "status": "active"
+  },
+  "verified": true
+}

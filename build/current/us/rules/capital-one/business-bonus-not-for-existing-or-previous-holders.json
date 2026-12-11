@@ -1,0 +1,32 @@
+{
+  "id": "us/rules/capital-one/business-bonus-not-for-existing-or-previous-holders",
+  "as_of": "2026-12-11",
+  "state": {
+    "applies_to": {
+      "cards": [
+        "us/cards/capital-one/spark-miles",
+        "us/cards/capital-one/spark-miles-select",
+        "us/cards/capital-one/venture-x-business"
+      ]
+    },
+    "effect": "no-bonus",
+    "issuer": "us/issuers/capital-one",
+    "params": {
+      "lookback": "lifetime",
+      "on": {
+        "cards": [
+          "us/cards/capital-one/spark-miles",
+          "us/cards/capital-one/spark-miles-select",
+          "us/cards/capital-one/venture-x-business"
+        ]
+      },
+      "trigger": "held"
+    },
+    "status": "active",
+    "summary": {
+      "en": "The bonus may not be available to existing or previous Capital One Business card holders."
+    },
+    "type": "bonus-lookback"
+  },
+  "verified": true
+}

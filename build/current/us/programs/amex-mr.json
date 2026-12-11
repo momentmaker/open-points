@@ -1,0 +1,17 @@
+{
+  "id": "us/programs/amex-mr",
+  "as_of": "2026-12-11",
+  "state": {
+    "bookable": "none",
+    "links": {
+      "official": "https://www.americanexpress.com/en-us/benefits/rewards/membership-rewards/"
+    },
+    "name": {
+      "en": "American Express Membership Rewards"
+    },
+    "operator": "none",
+    "pooling": null,
+    "type": "bank"
+  },
+  "verified": true
+}

@@ -1,0 +1,31 @@
+{
+  "id": "global/award-charts/latam-pass",
+  "as_of": "2026-12-11",
+  "state": {
+    "distance_basis": null,
+    "dynamic": {
+      "cap": null,
+      "floor": null
+    },
+    "dynamic_carriers": [],
+    "notes": {
+      "mixed_cabin": null,
+      "open_jaw": "Open jaws are permitted as long as the open jaw occurs wholly within the same zone.",
+      "stopovers": "Stopovers are allowed on award bookings as long as no segment is operated by Iberia."
+    },
+    "one_way": "allowed",
+    "pricing": "dynamic",
+    "program": "global/programs/latam-pass",
+    "seasons": null,
+    "surcharges": {
+      "by_carrier": {},
+      "default": "low"
+    },
+    "tables": null,
+    "unit": {
+      "kind": "points"
+    },
+    "zones": null
+  },
+  "verified": false
+}

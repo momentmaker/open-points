@@ -1,0 +1,25 @@
+{
+  "id": "global/programs/saudia-alfursan",
+  "as_of": "2026-12-11",
+  "state": {
+    "bookable": {
+      "default": "alliance",
+      "exclude": null,
+      "include": {
+        "ey": {
+          "note": null
+        }
+      }
+    },
+    "links": {
+      "official": null
+    },
+    "name": {
+      "en": "Alfursan"
+    },
+    "operator": "global/carriers/sv",
+    "pooling": null,
+    "type": "airline"
+  },
+  "verified": true
+}

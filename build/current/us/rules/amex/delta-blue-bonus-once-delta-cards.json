@@ -1,0 +1,31 @@
+{
+  "id": "us/rules/amex/delta-blue-bonus-once-delta-cards",
+  "as_of": "2026-12-11",
+  "state": {
+    "applies_to": {
+      "cards": [
+        "us/cards/amex/delta-blue"
+      ]
+    },
+    "effect": "no-bonus",
+    "issuer": "us/issuers/amex",
+    "params": {
+      "lookback": "lifetime",
+      "on": {
+        "cards": [
+          "us/cards/amex/delta-blue",
+          "us/cards/amex/delta-gold",
+          "us/cards/amex/delta-platinum",
+          "us/cards/amex/delta-reserve"
+        ]
+      },
+      "trigger": "held"
+    },
+    "status": "active",
+    "summary": {
+      "en": "No Delta SkyMiles Blue welcome offer if you have or have had the Blue, Gold, Platinum or Reserve personal Delta card."
+    },
+    "type": "bonus-lookback"
+  },
+  "verified": true
+}

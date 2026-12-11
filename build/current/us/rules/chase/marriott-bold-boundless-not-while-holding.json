@@ -1,0 +1,28 @@
+{
+  "id": "us/rules/chase/marriott-bold-boundless-not-while-holding",
+  "as_of": "2026-12-11",
+  "state": {
+    "applies_to": {
+      "cards": [
+        "us/cards/chase/marriott-bold",
+        "us/cards/chase/marriott-boundless"
+      ]
+    },
+    "effect": "no-approval",
+    "issuer": "us/issuers/chase",
+    "params": {
+      "while_holding": {
+        "cards": [
+          "us/cards/chase/marriott-bold",
+          "us/cards/chase/marriott-boundless"
+        ]
+      }
+    },
+    "status": "active",
+    "summary": {
+      "en": "The Marriott Bonvoy Bold and Boundless cards aren't available to you while you have either of them."
+    },
+    "type": "exclusive-holding"
+  },
+  "verified": true
+}

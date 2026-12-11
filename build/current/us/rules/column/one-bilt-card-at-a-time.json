@@ -1,0 +1,30 @@
+{
+  "id": "us/rules/column/one-bilt-card-at-a-time",
+  "as_of": "2026-12-11",
+  "state": {
+    "applies_to": {
+      "cards": [
+        "us/cards/bilt/blue",
+        "us/cards/bilt/obsidian",
+        "us/cards/bilt/palladium"
+      ]
+    },
+    "effect": "no-approval",
+    "issuer": "us/issuers/column",
+    "params": {
+      "while_holding": {
+        "cards": [
+          "us/cards/bilt/blue",
+          "us/cards/bilt/obsidian",
+          "us/cards/bilt/palladium"
+        ]
+      }
+    },
+    "status": "active",
+    "summary": {
+      "en": "Each member can have only one Bilt Card at a time; switching is a product change, not a new application."
+    },
+    "type": "exclusive-holding"
+  },
+  "verified": false
+}

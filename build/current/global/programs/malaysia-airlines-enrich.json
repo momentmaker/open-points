@@ -1,0 +1,37 @@
+{
+  "id": "global/programs/malaysia-airlines-enrich",
+  "as_of": "2026-12-11",
+  "state": {
+    "bookable": {
+      "default": "alliance",
+      "exclude": null,
+      "include": {
+        "af": {
+          "note": null
+        },
+        "ek": {
+          "note": null
+        },
+        "ey": {
+          "note": null
+        },
+        "fy": {
+          "note": null
+        },
+        "kl": {
+          "note": null
+        }
+      }
+    },
+    "links": {
+      "official": null
+    },
+    "name": {
+      "en": "Enrich"
+    },
+    "operator": "global/carriers/mh",
+    "pooling": null,
+    "type": "airline"
+  },
+  "verified": true
+}

@@ -1,0 +1,110 @@
+{
+  "id": "us/cards/capital-one/spark-miles-select",
+  "as_of": "2026-12-11",
+  "state": {
+    "annual_fee": {
+      "amount": 0,
+      "currency": "USD",
+      "first_year_waived": false,
+      "tax_included": null,
+      "waiver_condition": null
+    },
+    "benefits": null,
+    "business": {
+      "personal_guarantee": true,
+      "reports_to_personal_credit": true,
+      "sole_proprietor_ok": true
+    },
+    "card_type": "credit",
+    "credits": null,
+    "earn": {
+      "car-rentals-portal": {
+        "auto_top_category": false,
+        "cap": null,
+        "cap_group": null,
+        "category": "car-rentals",
+        "channel": "portal",
+        "label": "5X miles on rental car bookings through Capital One Travel",
+        "min_transaction": null,
+        "per": {
+          "amount": 100,
+          "currency": "USD"
+        },
+        "points": 5,
+        "rotating": false,
+        "rounding": null
+      },
+      "hotels-portal": {
+        "auto_top_category": false,
+        "cap": null,
+        "cap_group": null,
+        "category": "hotels",
+        "channel": "portal",
+        "label": "5X miles on hotel bookings through Capital One Travel",
+        "min_transaction": null,
+        "per": {
+          "amount": 100,
+          "currency": "USD"
+        },
+        "points": 5,
+        "rotating": false,
+        "rounding": null
+      },
+      "other": {
+        "auto_top_category": false,
+        "cap": null,
+        "cap_group": null,
+        "category": "other",
+        "channel": "any",
+        "label": "Earn unlimited 1.5X miles on every purchase",
+        "min_transaction": null,
+        "per": {
+          "amount": 100,
+          "currency": "USD"
+        },
+        "points": 1.5,
+        "rotating": false,
+        "rounding": null
+      }
+    },
+    "family": "spark",
+    "fx_fee_bps": 0,
+    "issuer": "us/issuers/capital-one",
+    "links": {
+      "official": "https://www.capitalone.com/small-business/credit-cards/ventureone-business/",
+      "terms": null
+    },
+    "name": {
+      "en": "Capital One VentureOne Business"
+    },
+    "network": "visa",
+    "offers": {
+      "public": {
+        "eligibility_text": null,
+        "tiers": [
+          {
+            "months": 3,
+            "rewards": [
+              {
+                "points": 50000,
+                "program": "us/programs/capital-one-miles",
+                "type": "points"
+              }
+            ],
+            "spend": {
+              "amount": 450000,
+              "currency": "USD"
+            }
+          }
+        ],
+        "via": null
+      }
+    },
+    "predecessor": null,
+    "program": "us/programs/capital-one-miles",
+    "requires_local_credit_history": null,
+    "segment": "business",
+    "status": "active"
+  },
+  "verified": true
+}

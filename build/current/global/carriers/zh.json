@@ -1,0 +1,12 @@
+{
+  "id": "global/carriers/zh",
+  "as_of": "2026-12-11",
+  "state": {
+    "iata": "ZH",
+    "name": {
+      "en": "Shenzhen Airlines"
+    },
+    "program": null
+  },
+  "verified": true
+}

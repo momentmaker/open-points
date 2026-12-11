@@ -1,0 +1,29 @@
+{
+  "id": "us/rules/amex/gold-bonus-once-gold-platinum",
+  "as_of": "2026-12-11",
+  "state": {
+    "applies_to": {
+      "cards": [
+        "us/cards/amex/gold"
+      ]
+    },
+    "effect": "no-bonus",
+    "issuer": "us/issuers/amex",
+    "params": {
+      "lookback": "lifetime",
+      "on": {
+        "cards": [
+          "us/cards/amex/gold",
+          "us/cards/amex/platinum"
+        ]
+      },
+      "trigger": "held"
+    },
+    "status": "active",
+    "summary": {
+      "en": "No Gold Card welcome offer if you have or have had the Gold Card or the Platinum Card (widely reported)."
+    },
+    "type": "bonus-lookback"
+  },
+  "verified": false
+}

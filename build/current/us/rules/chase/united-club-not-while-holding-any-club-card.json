@@ -1,0 +1,27 @@
+{
+  "id": "us/rules/chase/united-club-not-while-holding-any-club-card",
+  "as_of": "2026-12-11",
+  "state": {
+    "applies_to": {
+      "cards": [
+        "us/cards/chase/united-club"
+      ]
+    },
+    "effect": "no-approval",
+    "issuer": "us/issuers/chase",
+    "params": {
+      "while_holding": {
+        "cards": [
+          "us/cards/chase/united-club",
+          "us/cards/chase/united-club-business"
+        ]
+      }
+    },
+    "status": "active",
+    "summary": {
+      "en": "The United Club card isn't available to you while you have any United Club credit card."
+    },
+    "type": "exclusive-holding"
+  },
+  "verified": true
+}

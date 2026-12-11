@@ -1,0 +1,46 @@
+{
+  "id": "global/programs/velocity-frequent-flyer",
+  "as_of": "2026-12-11",
+  "state": {
+    "bookable": {
+      "default": "alliance",
+      "exclude": null,
+      "include": {
+        "ac": {
+          "note": null
+        },
+        "hu": {
+          "note": null
+        },
+        "nh": {
+          "note": null
+        },
+        "qr": {
+          "note": null
+        },
+        "sa": {
+          "note": null
+        },
+        "sq": {
+          "note": null
+        },
+        "ua": {
+          "note": null
+        },
+        "vs": {
+          "note": null
+        }
+      }
+    },
+    "links": {
+      "official": null
+    },
+    "name": {
+      "en": "Velocity Frequent Flyer"
+    },
+    "operator": "global/carriers/va",
+    "pooling": null,
+    "type": "airline"
+  },
+  "verified": true
+}

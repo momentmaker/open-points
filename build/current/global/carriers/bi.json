@@ -1,0 +1,12 @@
+{
+  "id": "global/carriers/bi",
+  "as_of": "2026-12-11",
+  "state": {
+    "iata": "BI",
+    "name": {
+      "en": "Royal Brunei Airlines"
+    },
+    "program": "global/programs/royal-brunei-royal-skies"
+  },
+  "verified": false
+}

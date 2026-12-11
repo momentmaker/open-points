@@ -1,0 +1,12 @@
+{
+  "id": "global/carriers/jx",
+  "as_of": "2026-12-11",
+  "state": {
+    "iata": "JX",
+    "name": {
+      "en": "STARLUX Airlines"
+    },
+    "program": null
+  },
+  "verified": true
+}

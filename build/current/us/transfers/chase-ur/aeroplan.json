@@ -1,0 +1,27 @@
+{
+  "id": "us/transfers/chase-ur/aeroplan",
+  "as_of": "2026-12-11",
+  "state": {
+    "annual_cap": "none",
+    "block_bonus": "none",
+    "fee": "none",
+    "from": "us/programs/chase-ur",
+    "increment": 1000,
+    "minimum": 1000,
+    "ratio": {
+      "from": 1,
+      "to": 1
+    },
+    "ratio_by_card": null,
+    "requires_any_card": [
+      "us/cards/chase/ink-business-preferred",
+      "us/cards/chase/sapphire-preferred",
+      "us/cards/chase/sapphire-reserve",
+      "us/cards/chase/sapphire-reserve-business"
+    ],
+    "status": "active",
+    "to": "global/programs/aeroplan",
+    "transfer_time": null
+  },
+  "verified": true
+}

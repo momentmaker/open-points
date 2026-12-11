@@ -1,0 +1,52 @@
+{
+  "id": "global/programs/qantas-frequent-flyer",
+  "as_of": "2026-12-11",
+  "state": {
+    "bookable": {
+      "default": "alliance",
+      "exclude": null,
+      "include": {
+        "af": {
+          "note": null
+        },
+        "ci": {
+          "note": null
+        },
+        "ek": {
+          "note": null
+        },
+        "kl": {
+          "note": null
+        },
+        "la": {
+          "note": null
+        },
+        "ly": {
+          "note": null
+        },
+        "mu": {
+          "note": null
+        },
+        "nz": {
+          "note": null
+        },
+        "pg": {
+          "note": null
+        },
+        "ws": {
+          "note": null
+        }
+      }
+    },
+    "links": {
+      "official": null
+    },
+    "name": {
+      "en": "Qantas Frequent Flyer"
+    },
+    "operator": "global/carriers/qf",
+    "pooling": null,
+    "type": "airline"
+  },
+  "verified": true
+}

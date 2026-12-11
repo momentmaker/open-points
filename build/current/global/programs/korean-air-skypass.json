@@ -1,0 +1,31 @@
+{
+  "id": "global/programs/korean-air-skypass",
+  "as_of": "2026-12-11",
+  "state": {
+    "bookable": {
+      "default": "alliance",
+      "exclude": null,
+      "include": {
+        "cz": {
+          "note": null
+        },
+        "ek": {
+          "note": null
+        },
+        "jl": {
+          "note": null
+        }
+      }
+    },
+    "links": {
+      "official": null
+    },
+    "name": {
+      "en": "SKYPASS"
+    },
+    "operator": "global/carriers/ke",
+    "pooling": null,
+    "type": "airline"
+  },
+  "verified": false
+}

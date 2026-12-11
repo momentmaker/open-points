@@ -1,0 +1,22 @@
+{
+  "id": "us/rules/wells-fargo/signify-business-cash-one-account-per-company",
+  "as_of": "2026-12-11",
+  "state": {
+    "applies_to": {
+      "cards": [
+        "us/cards/wells-fargo/signify-business-cash"
+      ]
+    },
+    "effect": "no-approval",
+    "issuer": "us/issuers/wells-fargo",
+    "params": {
+      "while_holding": "this-card"
+    },
+    "status": "active",
+    "summary": {
+      "en": "A single company cannot have more than one Signify Business Cash account."
+    },
+    "type": "exclusive-holding"
+  },
+  "verified": true
+}

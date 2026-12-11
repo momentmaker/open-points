@@ -1,0 +1,28 @@
+{
+  "id": "global/programs/avianca-lifemiles",
+  "as_of": "2026-12-11",
+  "state": {
+    "bookable": {
+      "default": "alliance",
+      "exclude": null,
+      "include": {
+        "g3": {
+          "note": null
+        },
+        "ib": {
+          "note": null
+        }
+      }
+    },
+    "links": {
+      "official": null
+    },
+    "name": {
+      "en": "LifeMiles"
+    },
+    "operator": "global/carriers/av",
+    "pooling": null,
+    "type": "airline"
+  },
+  "verified": true
+}

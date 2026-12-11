@@ -1,0 +1,170 @@
+{
+  "id": "us/cards/chase/ihg-premier",
+  "as_of": "2026-12-11",
+  "state": {
+    "annual_fee": {
+      "amount": 15000,
+      "currency": "USD",
+      "first_year_waived": false,
+      "tax_included": null,
+      "waiver_condition": null
+    },
+    "benefits": null,
+    "business": "none",
+    "card_type": "credit",
+    "credits": null,
+    "earn": {
+      "car-rentals": {
+        "auto_top_category": false,
+        "cap": null,
+        "cap_group": null,
+        "category": "car-rentals",
+        "channel": "any",
+        "label": "5X at car rental agencies",
+        "min_transaction": null,
+        "per": {
+          "amount": 100,
+          "currency": "USD"
+        },
+        "points": 5,
+        "rotating": false,
+        "rounding": null
+      },
+      "dining": {
+        "auto_top_category": false,
+        "cap": null,
+        "cap_group": null,
+        "category": "dining",
+        "channel": "any",
+        "label": "5X total points on dining",
+        "min_transaction": null,
+        "per": {
+          "amount": 100,
+          "currency": "USD"
+        },
+        "points": 5,
+        "rotating": false,
+        "rounding": null
+      },
+      "flights": {
+        "auto_top_category": false,
+        "cap": null,
+        "cap_group": null,
+        "category": "flights",
+        "channel": "direct",
+        "label": "5X on flights booked directly",
+        "min_transaction": null,
+        "per": {
+          "amount": 100,
+          "currency": "USD"
+        },
+        "points": 5,
+        "rotating": false,
+        "rounding": null
+      },
+      "gas": {
+        "auto_top_category": false,
+        "cap": null,
+        "cap_group": null,
+        "category": "gas",
+        "channel": "any",
+        "label": "5X total points at gas stations",
+        "min_transaction": null,
+        "per": {
+          "amount": 100,
+          "currency": "USD"
+        },
+        "points": 5,
+        "rotating": false,
+        "rounding": null
+      },
+      "groceries": {
+        "auto_top_category": false,
+        "cap": null,
+        "cap_group": null,
+        "category": "groceries",
+        "channel": "any",
+        "label": "5X at grocery stores",
+        "min_transaction": null,
+        "per": {
+          "amount": 100,
+          "currency": "USD"
+        },
+        "points": 5,
+        "rotating": false,
+        "rounding": null
+      },
+      "hotels": {
+        "auto_top_category": false,
+        "cap": null,
+        "cap_group": null,
+        "category": "hotels",
+        "channel": "any",
+        "label": "10X points at hotels participating in IHG One Rewards",
+        "min_transaction": null,
+        "per": {
+          "amount": 100,
+          "currency": "USD"
+        },
+        "points": 10,
+        "rotating": false,
+        "rounding": null
+      },
+      "other": {
+        "auto_top_category": false,
+        "cap": null,
+        "cap_group": null,
+        "category": "other",
+        "channel": "any",
+        "label": "3X points on all other purchases",
+        "min_transaction": null,
+        "per": {
+          "amount": 100,
+          "currency": "USD"
+        },
+        "points": 3,
+        "rotating": false,
+        "rounding": null
+      }
+    },
+    "family": "ihg",
+    "fx_fee_bps": 0,
+    "issuer": "us/issuers/chase",
+    "links": {
+      "official": "https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/premier",
+      "terms": null
+    },
+    "name": {
+      "en": "IHG One Rewards Premier Credit Card"
+    },
+    "network": "mastercard",
+    "offers": {
+      "public": {
+        "eligibility_text": null,
+        "tiers": [
+          {
+            "months": 3,
+            "rewards": [
+              {
+                "points": 140000,
+                "program": "global/programs/ihg-one-rewards",
+                "type": "points"
+              }
+            ],
+            "spend": {
+              "amount": 300000,
+              "currency": "USD"
+            }
+          }
+        ],
+        "via": null
+      }
+    },
+    "predecessor": null,
+    "program": "global/programs/ihg-one-rewards",
+    "requires_local_credit_history": null,
+    "segment": "personal",
+    "status": "active"
+  },
+  "verified": true
+}

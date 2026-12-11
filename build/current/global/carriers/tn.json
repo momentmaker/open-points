@@ -1,0 +1,12 @@
+{
+  "id": "global/carriers/tn",
+  "as_of": "2026-12-11",
+  "state": {
+    "iata": "TN",
+    "name": {
+      "en": "Air Tahiti Nui"
+    },
+    "program": null
+  },
+  "verified": true
+}

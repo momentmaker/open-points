@@ -1,0 +1,12 @@
+{
+  "id": "global/carriers/af",
+  "as_of": "2026-12-11",
+  "state": {
+    "iata": "AF",
+    "name": {
+      "en": "Air France"
+    },
+    "program": "global/programs/flying-blue"
+  },
+  "verified": true
+}

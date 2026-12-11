@@ -1,0 +1,24 @@
+{
+  "id": "us/rules/amex/platinum-bonus-once-this-card",
+  "as_of": "2026-12-11",
+  "state": {
+    "applies_to": {
+      "cards": [
+        "us/cards/amex/platinum"
+      ]
+    },
+    "effect": "no-bonus",
+    "issuer": "us/issuers/amex",
+    "params": {
+      "lookback": "lifetime",
+      "on": "this-card",
+      "trigger": "held"
+    },
+    "status": "active",
+    "summary": {
+      "en": "No Platinum Card welcome offer if you have or have had it (the Schwab and Morgan Stanley versions are named too but are not in the dataset)."
+    },
+    "type": "bonus-lookback"
+  },
+  "verified": false
+}

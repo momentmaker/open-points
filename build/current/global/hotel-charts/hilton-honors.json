@@ -1,0 +1,18 @@
+{
+  "id": "global/hotel-charts/hilton-honors",
+  "as_of": "2026-12-11",
+  "state": {
+    "categories": null,
+    "dynamic": {
+      "cap": 250000,
+      "floor": 5000
+    },
+    "notes": {
+      "free_night": "Hilton Honors elite members (Silver and above) get the fifth night free on award stays when all five nights are booked with points from the same account.",
+      "other": "The 5,000–250,000 range applies to Standard Room Rewards, which can now cost different amounts on different dates at the same hotel; Premium Room Rewards cost much more and are not capped."
+    },
+    "pricing": "dynamic",
+    "program": "global/programs/hilton-honors"
+  },
+  "verified": false
+}

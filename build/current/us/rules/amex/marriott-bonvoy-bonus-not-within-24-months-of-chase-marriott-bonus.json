@@ -1,0 +1,33 @@
+{
+  "id": "us/rules/amex/marriott-bonvoy-bonus-not-within-24-months-of-chase-marriott-bonus",
+  "as_of": "2026-12-11",
+  "state": {
+    "applies_to": {
+      "cards": [
+        "us/cards/amex/marriott-bevy",
+        "us/cards/amex/marriott-brilliant"
+      ]
+    },
+    "effect": "no-bonus",
+    "issuer": "us/issuers/amex",
+    "params": {
+      "lookback": {
+        "months": 24
+      },
+      "on": {
+        "cards": [
+          "us/cards/chase/marriott-bold",
+          "us/cards/chase/marriott-boundless",
+          "us/cards/chase/marriott-bountiful"
+        ]
+      },
+      "trigger": "bonus-received"
+    },
+    "status": "active",
+    "summary": {
+      "en": "No Marriott Bonvoy Bevy or Brilliant welcome offer if you received a new Card Member bonus or upgrade offer on a Chase Marriott Bonvoy Bold, Boundless or Bountiful in the last 24 months."
+    },
+    "type": "bonus-lookback"
+  },
+  "verified": true
+}

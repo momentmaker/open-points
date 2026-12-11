@@ -1,0 +1,29 @@
+{
+  "id": "global/alliances/oneworld",
+  "as_of": "2026-12-11",
+  "state": {
+    "members": {
+      "aa": true,
+      "as": true,
+      "at": true,
+      "ay": true,
+      "ba": true,
+      "cx": true,
+      "fj": true,
+      "ha": true,
+      "ib": true,
+      "jl": true,
+      "mh": true,
+      "qf": true,
+      "qr": true,
+      "rj": true,
+      "ul": true,
+      "wy": true
+    },
+    "members_complete": true,
+    "name": {
+      "en": "oneworld"
+    }
+  },
+  "verified": true
+}

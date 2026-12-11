@@ -1,0 +1,28 @@
+{
+  "id": "global/programs/china-eastern-eastern-miles",
+  "as_of": "2026-12-11",
+  "state": {
+    "bookable": {
+      "default": "alliance",
+      "exclude": null,
+      "include": {
+        "jl": {
+          "note": null
+        },
+        "qf": {
+          "note": null
+        }
+      }
+    },
+    "links": {
+      "official": null
+    },
+    "name": {
+      "en": "Eastern Miles"
+    },
+    "operator": "global/carriers/mu",
+    "pooling": null,
+    "type": "airline"
+  },
+  "verified": false
+}

@@ -1,0 +1,21 @@
+{
+  "id": "global/programs/asiana-club",
+  "as_of": "2026-12-11",
+  "state": {
+    "bookable": {
+      "default": "alliance",
+      "exclude": null,
+      "include": null
+    },
+    "links": {
+      "official": null
+    },
+    "name": {
+      "en": "Asiana Club"
+    },
+    "operator": "global/carriers/oz",
+    "pooling": null,
+    "type": "airline"
+  },
+  "verified": false
+}

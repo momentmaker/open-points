@@ -1,0 +1,17 @@
+{
+  "id": "us/programs/us-bank-altitude",
+  "as_of": "2026-12-11",
+  "state": {
+    "bookable": "none",
+    "links": {
+      "official": "https://rewards.usbank.com/benefits/card/AltitudeReserveBenefits"
+    },
+    "name": {
+      "en": "U.S. Bank Altitude Rewards"
+    },
+    "operator": "none",
+    "pooling": "anyone",
+    "type": "bank"
+  },
+  "verified": true
+}

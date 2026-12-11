@@ -1,0 +1,21 @@
+{
+  "id": "global/programs/ethiopian-shebamiles",
+  "as_of": "2026-12-11",
+  "state": {
+    "bookable": {
+      "default": "alliance",
+      "exclude": null,
+      "include": {}
+    },
+    "links": {
+      "official": null
+    },
+    "name": {
+      "en": "ShebaMiles"
+    },
+    "operator": "global/carriers/et",
+    "pooling": null,
+    "type": "airline"
+  },
+  "verified": true
+}

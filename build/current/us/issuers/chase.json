@@ -1,0 +1,14 @@
+{
+  "id": "us/issuers/chase",
+  "as_of": "2026-12-11",
+  "state": {
+    "links": {
+      "official": "https://www.chase.com"
+    },
+    "name": {
+      "en": "Chase"
+    },
+    "parent": "none"
+  },
+  "verified": true
+}

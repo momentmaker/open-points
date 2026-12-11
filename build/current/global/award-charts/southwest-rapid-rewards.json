@@ -1,0 +1,31 @@
+{
+  "id": "global/award-charts/southwest-rapid-rewards",
+  "as_of": "2026-12-11",
+  "state": {
+    "distance_basis": null,
+    "dynamic": {
+      "cap": null,
+      "floor": null
+    },
+    "dynamic_carriers": [],
+    "notes": {
+      "mixed_cabin": null,
+      "open_jaw": null,
+      "stopovers": null
+    },
+    "one_way": null,
+    "pricing": "dynamic",
+    "program": "global/programs/southwest-rapid-rewards",
+    "seasons": null,
+    "surcharges": {
+      "by_carrier": {},
+      "default": null
+    },
+    "tables": null,
+    "unit": {
+      "kind": "points"
+    },
+    "zones": null
+  },
+  "verified": true
+}

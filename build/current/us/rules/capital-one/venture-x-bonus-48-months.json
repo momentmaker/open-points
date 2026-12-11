@@ -1,0 +1,26 @@
+{
+  "id": "us/rules/capital-one/venture-x-bonus-48-months",
+  "as_of": "2026-12-11",
+  "state": {
+    "applies_to": {
+      "cards": [
+        "us/cards/capital-one/venture-x"
+      ]
+    },
+    "effect": "no-bonus",
+    "issuer": "us/issuers/capital-one",
+    "params": {
+      "lookback": {
+        "months": 48
+      },
+      "on": "this-card",
+      "trigger": "bonus-received"
+    },
+    "status": "active",
+    "summary": {
+      "en": "No Venture X bonus if you received the Venture X new cardmember bonus in the past 48 months; a Venture or VentureOne bonus doesn't block it (per Dec 2025 clarification)."
+    },
+    "type": "bonus-lookback"
+  },
+  "verified": false
+}

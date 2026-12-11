@@ -1,0 +1,12 @@
+{
+  "id": "global/carriers/lo",
+  "as_of": "2026-12-11",
+  "state": {
+    "iata": "LO",
+    "name": {
+      "en": "LOT Polish Airlines"
+    },
+    "program": null
+  },
+  "verified": true
+}

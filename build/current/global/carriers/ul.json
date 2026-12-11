@@ -1,0 +1,12 @@
+{
+  "id": "global/carriers/ul",
+  "as_of": "2026-12-11",
+  "state": {
+    "iata": "UL",
+    "name": {
+      "en": "SriLankan Airlines"
+    },
+    "program": null
+  },
+  "verified": true
+}

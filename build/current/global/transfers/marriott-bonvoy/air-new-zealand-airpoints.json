@@ -1,0 +1,22 @@
+{
+  "id": "global/transfers/marriott-bonvoy/air-new-zealand-airpoints",
+  "as_of": "2026-12-11",
+  "state": {
+    "annual_cap": null,
+    "block_bonus": null,
+    "fee": null,
+    "from": "global/programs/marriott-bonvoy",
+    "increment": null,
+    "minimum": 3000,
+    "ratio": {
+      "from": 200,
+      "to": 1
+    },
+    "ratio_by_card": null,
+    "requires_any_card": [],
+    "status": "active",
+    "to": "global/programs/air-new-zealand-airpoints",
+    "transfer_time": null
+  },
+  "verified": true
+}

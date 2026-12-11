@@ -1,0 +1,12 @@
+{
+  "id": "global/carriers/de",
+  "as_of": "2026-12-11",
+  "state": {
+    "iata": "DE",
+    "name": {
+      "en": "Condor"
+    },
+    "program": null
+  },
+  "verified": true
+}

@@ -1,0 +1,21 @@
+{
+  "id": "global/programs/airasia-big",
+  "as_of": "2026-12-11",
+  "state": {
+    "bookable": {
+      "default": "alliance",
+      "exclude": null,
+      "include": {}
+    },
+    "links": {
+      "official": null
+    },
+    "name": {
+      "en": "AirAsia BIG"
+    },
+    "operator": "global/carriers/ak",
+    "pooling": null,
+    "type": "airline"
+  },
+  "verified": false
+}

@@ -1,0 +1,12 @@
+{
+  "id": "global/carriers/cx",
+  "as_of": "2026-12-11",
+  "state": {
+    "iata": "CX",
+    "name": {
+      "en": "Cathay Pacific"
+    },
+    "program": "global/programs/cathay-asia-miles"
+  },
+  "verified": true
+}

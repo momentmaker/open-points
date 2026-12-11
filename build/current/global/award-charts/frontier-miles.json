@@ -1,0 +1,36 @@
+{
+  "id": "global/award-charts/frontier-miles",
+  "as_of": "2026-12-11",
+  "state": {
+    "distance_basis": null,
+    "dynamic": {
+      "cap": null,
+      "floor": {
+        "business": 13000,
+        "economy": 5000,
+        "first": null,
+        "premium": 9000
+      }
+    },
+    "dynamic_carriers": [],
+    "notes": {
+      "mixed_cabin": null,
+      "open_jaw": null,
+      "stopovers": null
+    },
+    "one_way": "allowed",
+    "pricing": "dynamic",
+    "program": "global/programs/frontier-miles",
+    "seasons": null,
+    "surcharges": {
+      "by_carrier": {},
+      "default": null
+    },
+    "tables": null,
+    "unit": {
+      "kind": "points"
+    },
+    "zones": null
+  },
+  "verified": true
+}

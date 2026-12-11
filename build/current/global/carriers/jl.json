@@ -1,0 +1,12 @@
+{
+  "id": "global/carriers/jl",
+  "as_of": "2026-12-11",
+  "state": {
+    "iata": "JL",
+    "name": {
+      "en": "Japan Airlines"
+    },
+    "program": "global/programs/jal-mileage-bank"
+  },
+  "verified": true
+}

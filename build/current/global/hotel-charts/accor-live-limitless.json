@@ -1,0 +1,18 @@
+{
+  "id": "global/hotel-charts/accor-live-limitless",
+  "as_of": "2026-12-11",
+  "state": {
+    "categories": null,
+    "dynamic": {
+      "cap": null,
+      "floor": null
+    },
+    "notes": {
+      "free_night": null,
+      "other": "There is no award chart: Reward Points are a fixed-value discount on the cash price (1,000 points = EUR 20 off, 2,000 points = EUR 40 off, then multiples of 2,000, so 50 points per euro), so a night's cost in points follows its cash rate; up to 1,000,000 points per stay, taxes may not be payable with points, and IntercityHotel, Steigenberger, MAXX, Jaz in the City and Zleep hotels don't accept points."
+    },
+    "pricing": "dynamic",
+    "program": "global/programs/accor-live-limitless"
+  },
+  "verified": true
+}

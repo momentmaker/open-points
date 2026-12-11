@@ -1,0 +1,12 @@
+{
+  "id": "global/carriers/ar",
+  "as_of": "2026-12-11",
+  "state": {
+    "iata": "AR",
+    "name": {
+      "en": "Aerolíneas Argentinas"
+    },
+    "program": null
+  },
+  "verified": true
+}

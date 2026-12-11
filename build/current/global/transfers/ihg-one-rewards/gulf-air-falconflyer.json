@@ -1,0 +1,25 @@
+{
+  "id": "global/transfers/ihg-one-rewards/gulf-air-falconflyer",
+  "as_of": "2026-12-11",
+  "state": {
+    "annual_cap": null,
+    "block_bonus": null,
+    "fee": null,
+    "from": "global/programs/ihg-one-rewards",
+    "increment": null,
+    "minimum": 10000,
+    "ratio": {
+      "from": 5,
+      "to": 1
+    },
+    "ratio_by_card": null,
+    "requires_any_card": [],
+    "status": "active",
+    "to": "global/programs/gulf-air-falconflyer",
+    "transfer_time": {
+      "max_hours": 504,
+      "min_hours": 336
+    }
+  },
+  "verified": false
+}

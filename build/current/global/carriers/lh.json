@@ -1,0 +1,12 @@
+{
+  "id": "global/carriers/lh",
+  "as_of": "2026-12-11",
+  "state": {
+    "iata": "LH",
+    "name": {
+      "en": "Lufthansa"
+    },
+    "program": "global/programs/miles-and-more"
+  },
+  "verified": true
+}

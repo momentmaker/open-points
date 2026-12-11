@@ -1,0 +1,12 @@
+{
+  "id": "global/carriers/rj",
+  "as_of": "2026-12-11",
+  "state": {
+    "iata": "RJ",
+    "name": {
+      "en": "Royal Jordanian"
+    },
+    "program": null
+  },
+  "verified": true
+}

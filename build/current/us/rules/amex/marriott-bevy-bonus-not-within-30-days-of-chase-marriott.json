@@ -1,0 +1,32 @@
+{
+  "id": "us/rules/amex/marriott-bevy-bonus-not-within-30-days-of-chase-marriott",
+  "as_of": "2026-12-11",
+  "state": {
+    "applies_to": {
+      "cards": [
+        "us/cards/amex/marriott-bevy"
+      ]
+    },
+    "effect": "no-bonus",
+    "issuer": "us/issuers/amex",
+    "params": {
+      "lookback": {
+        "days": 30
+      },
+      "on": {
+        "cards": [
+          "us/cards/chase/marriott-bold",
+          "us/cards/chase/marriott-boundless",
+          "us/cards/chase/marriott-bountiful"
+        ]
+      },
+      "trigger": "held"
+    },
+    "status": "active",
+    "summary": {
+      "en": "No Marriott Bonvoy Bevy welcome offer if you have or have had a Chase Marriott Bonvoy Bold, Boundless or Bountiful in the last 30 days."
+    },
+    "type": "bonus-lookback"
+  },
+  "verified": true
+}

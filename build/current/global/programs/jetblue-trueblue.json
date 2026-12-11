@@ -1,0 +1,31 @@
+{
+  "id": "global/programs/jetblue-trueblue",
+  "as_of": "2026-12-11",
+  "state": {
+    "bookable": {
+      "default": "alliance",
+      "exclude": null,
+      "include": {
+        "ci": {
+          "note": null
+        },
+        "ey": {
+          "note": null
+        },
+        "qr": {
+          "note": null
+        }
+      }
+    },
+    "links": {
+      "official": null
+    },
+    "name": {
+      "en": "TrueBlue"
+    },
+    "operator": "global/carriers/b6",
+    "pooling": null,
+    "type": "airline"
+  },
+  "verified": true
+}

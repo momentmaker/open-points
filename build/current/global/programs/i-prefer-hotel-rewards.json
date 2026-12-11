@@ -1,0 +1,17 @@
+{
+  "id": "global/programs/i-prefer-hotel-rewards",
+  "as_of": "2026-12-11",
+  "state": {
+    "bookable": "none",
+    "links": {
+      "official": null
+    },
+    "name": {
+      "en": "I Prefer Hotel Rewards"
+    },
+    "operator": "none",
+    "pooling": null,
+    "type": "hotel"
+  },
+  "verified": true
+}

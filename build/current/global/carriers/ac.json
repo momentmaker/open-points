@@ -1,0 +1,13 @@
+{
+  "id": "global/carriers/ac",
+  "as_of": "2026-12-11",
+  "state": {
+    "iata": "AC",
+    "name": {
+      "en": "Air Canada",
+      "fr": "Air Canada"
+    },
+    "program": "global/programs/aeroplan"
+  },
+  "verified": true
+}

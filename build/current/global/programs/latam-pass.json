@@ -1,0 +1,58 @@
+{
+  "id": "global/programs/latam-pass",
+  "as_of": "2026-12-11",
+  "state": {
+    "bookable": {
+      "default": "alliance",
+      "exclude": null,
+      "include": {
+        "ay": {
+          "note": null
+        },
+        "ba": {
+          "note": null
+        },
+        "cx": {
+          "note": null
+        },
+        "dl": {
+          "note": null
+        },
+        "ib": {
+          "note": null
+        },
+        "jl": {
+          "note": null
+        },
+        "lh": {
+          "note": null
+        },
+        "lx": {
+          "note": null
+        },
+        "os": {
+          "note": null
+        },
+        "qf": {
+          "note": null
+        },
+        "qr": {
+          "note": null
+        },
+        "rj": {
+          "note": null
+        }
+      }
+    },
+    "links": {
+      "official": null
+    },
+    "name": {
+      "en": "LATAM Pass"
+    },
+    "operator": "global/carriers/la",
+    "pooling": null,
+    "type": "airline"
+  },
+  "verified": true
+}

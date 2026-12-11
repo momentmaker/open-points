@@ -1,0 +1,12 @@
+{
+  "id": "global/carriers/va",
+  "as_of": "2026-12-11",
+  "state": {
+    "iata": "VA",
+    "name": {
+      "en": "Virgin Australia"
+    },
+    "program": "global/programs/velocity-frequent-flyer"
+  },
+  "verified": true
+}

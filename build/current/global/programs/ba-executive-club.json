@@ -1,0 +1,31 @@
+{
+  "id": "global/programs/ba-executive-club",
+  "as_of": "2026-12-11",
+  "state": {
+    "bookable": {
+      "default": "alliance",
+      "exclude": null,
+      "include": {
+        "cz": {
+          "note": null
+        },
+        "ei": {
+          "note": null
+        },
+        "la": {
+          "note": null
+        }
+      }
+    },
+    "links": {
+      "official": null
+    },
+    "name": {
+      "en": "Executive Club"
+    },
+    "operator": "global/carriers/ba",
+    "pooling": null,
+    "type": "airline"
+  },
+  "verified": true
+}

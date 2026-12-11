@@ -1,0 +1,12 @@
+{
+  "id": "global/carriers/vs",
+  "as_of": "2026-12-11",
+  "state": {
+    "iata": "VS",
+    "name": {
+      "en": "Virgin Atlantic"
+    },
+    "program": "global/programs/virgin-atlantic-flying-club"
+  },
+  "verified": true
+}

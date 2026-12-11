@@ -1,0 +1,12 @@
+{
+  "id": "global/carriers/nz",
+  "as_of": "2026-12-11",
+  "state": {
+    "iata": "NZ",
+    "name": {
+      "en": "Air New Zealand"
+    },
+    "program": "global/programs/air-new-zealand-airpoints"
+  },
+  "verified": true
+}

@@ -1,0 +1,29 @@
+{
+  "id": "us/transfers/capital-one-miles/tap-miles-and-go",
+  "as_of": "2026-12-11",
+  "state": {
+    "annual_cap": null,
+    "block_bonus": null,
+    "fee": null,
+    "from": "us/programs/capital-one-miles",
+    "increment": null,
+    "minimum": 1000,
+    "ratio": {
+      "from": 1,
+      "to": 1
+    },
+    "ratio_by_card": null,
+    "requires_any_card": [
+      "us/cards/capital-one/spark-miles",
+      "us/cards/capital-one/spark-miles-select",
+      "us/cards/capital-one/venture",
+      "us/cards/capital-one/venture-x",
+      "us/cards/capital-one/venture-x-business",
+      "us/cards/capital-one/ventureone"
+    ],
+    "status": "active",
+    "to": "global/programs/tap-miles-and-go",
+    "transfer_time": null
+  },
+  "verified": true
+}

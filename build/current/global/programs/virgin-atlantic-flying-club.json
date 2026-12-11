@@ -1,0 +1,37 @@
+{
+  "id": "global/programs/virgin-atlantic-flying-club",
+  "as_of": "2026-12-11",
+  "state": {
+    "bookable": {
+      "default": "alliance",
+      "exclude": null,
+      "include": {
+        "la": {
+          "note": "Bookable on virginatlantic.com; only LATAM-operated flights."
+        },
+        "nh": {
+          "note": "Booked through the Flying Club team; only flights this airline operates."
+        },
+        "nz": {
+          "note": "Booked through the Flying Club team; only flights this airline operates."
+        },
+        "sa": {
+          "note": "Booked through the Flying Club team; only flights this airline operates."
+        },
+        "va": {
+          "note": "Booked through the Flying Club team; only flights this airline operates."
+        }
+      }
+    },
+    "links": {
+      "official": "https://www.virginatlantic.com/en-US/flying-club"
+    },
+    "name": {
+      "en": "Flying Club"
+    },
+    "operator": "global/carriers/vs",
+    "pooling": null,
+    "type": "airline"
+  },
+  "verified": true
+}

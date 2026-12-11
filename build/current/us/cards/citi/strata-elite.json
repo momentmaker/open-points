@@ -1,0 +1,111 @@
+{
+  "id": "us/cards/citi/strata-elite",
+  "as_of": "2026-12-11",
+  "state": {
+    "annual_fee": null,
+    "benefits": null,
+    "business": "none",
+    "card_type": "credit",
+    "credits": null,
+    "earn": {
+      "car-rentals-portal": {
+        "auto_top_category": false,
+        "cap": null,
+        "cap_group": null,
+        "category": "car-rentals",
+        "channel": "portal",
+        "label": "12 points per dollar spent on Car Rentals booked on cititravel.com",
+        "min_transaction": null,
+        "per": {
+          "amount": 100,
+          "currency": "USD"
+        },
+        "points": 12,
+        "rotating": false,
+        "rounding": null
+      },
+      "dining": {
+        "auto_top_category": false,
+        "cap": null,
+        "cap_group": null,
+        "category": "dining",
+        "channel": "any",
+        "label": "6 points per dollar spent at restaurants on Citi Nights purchases, Friday and Saturday from 6 PM - 6 AM ET",
+        "min_transaction": null,
+        "per": {
+          "amount": 100,
+          "currency": "USD"
+        },
+        "points": 6,
+        "rotating": false,
+        "rounding": null
+      },
+      "flights-portal": {
+        "auto_top_category": false,
+        "cap": null,
+        "cap_group": null,
+        "category": "flights",
+        "channel": "portal",
+        "label": "6 points per dollar spent on Air Travel booked on cititravel.com",
+        "min_transaction": null,
+        "per": {
+          "amount": 100,
+          "currency": "USD"
+        },
+        "points": 6,
+        "rotating": false,
+        "rounding": null
+      },
+      "hotels-portal": {
+        "auto_top_category": false,
+        "cap": null,
+        "cap_group": null,
+        "category": "hotels",
+        "channel": "portal",
+        "label": "12 points per dollar spent on Hotels booked on cititravel.com",
+        "min_transaction": null,
+        "per": {
+          "amount": 100,
+          "currency": "USD"
+        },
+        "points": 12,
+        "rotating": false,
+        "rounding": null
+      },
+      "other": {
+        "auto_top_category": false,
+        "cap": null,
+        "cap_group": null,
+        "category": "other",
+        "channel": "any",
+        "label": "1.5 points per dollar spent on All Other Purchases",
+        "min_transaction": null,
+        "per": {
+          "amount": 100,
+          "currency": "USD"
+        },
+        "points": 1.5,
+        "rotating": false,
+        "rounding": null
+      }
+    },
+    "family": "strata",
+    "fx_fee_bps": 0,
+    "issuer": "us/issuers/citi",
+    "links": {
+      "official": "https://www.citi.com/credit-cards/citi-strata-elite-credit-card",
+      "terms": null
+    },
+    "name": {
+      "en": "Citi Strata Elite® Card"
+    },
+    "network": "mastercard",
+    "offers": null,
+    "predecessor": null,
+    "program": "us/programs/citi-thankyou",
+    "requires_local_credit_history": null,
+    "segment": "personal",
+    "status": "active"
+  },
+  "verified": true
+}

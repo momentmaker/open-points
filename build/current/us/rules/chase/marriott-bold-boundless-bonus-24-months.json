@@ -1,0 +1,32 @@
+{
+  "id": "us/rules/chase/marriott-bold-boundless-bonus-24-months",
+  "as_of": "2026-12-11",
+  "state": {
+    "applies_to": {
+      "cards": [
+        "us/cards/chase/marriott-bold",
+        "us/cards/chase/marriott-boundless"
+      ]
+    },
+    "effect": "no-approval",
+    "issuer": "us/issuers/chase",
+    "params": {
+      "lookback": {
+        "months": 24
+      },
+      "on": {
+        "cards": [
+          "us/cards/chase/marriott-bold",
+          "us/cards/chase/marriott-boundless"
+        ]
+      },
+      "trigger": "bonus-received"
+    },
+    "status": "active",
+    "summary": {
+      "en": "The Marriott Bonvoy Bold and Boundless cards aren't available to you if you received either card's new cardmember bonus in the past 24 months."
+    },
+    "type": "bonus-lookback"
+  },
+  "verified": true
+}

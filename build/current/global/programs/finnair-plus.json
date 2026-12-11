@@ -1,0 +1,25 @@
+{
+  "id": "global/programs/finnair-plus",
+  "as_of": "2026-12-11",
+  "state": {
+    "bookable": {
+      "default": "alliance",
+      "exclude": null,
+      "include": {
+        "la": {
+          "note": null
+        }
+      }
+    },
+    "links": {
+      "official": null
+    },
+    "name": {
+      "en": "Finnair Plus"
+    },
+    "operator": "global/carriers/ay",
+    "pooling": null,
+    "type": "airline"
+  },
+  "verified": true
+}

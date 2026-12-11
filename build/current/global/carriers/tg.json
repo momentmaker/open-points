@@ -1,0 +1,12 @@
+{
+  "id": "global/carriers/tg",
+  "as_of": "2026-12-11",
+  "state": {
+    "iata": "TG",
+    "name": {
+      "en": "Thai Airways International"
+    },
+    "program": "global/programs/royal-orchid-plus"
+  },
+  "verified": true
+}

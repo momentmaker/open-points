@@ -1,0 +1,12 @@
+{
+  "id": "global/carriers/lx",
+  "as_of": "2026-12-11",
+  "state": {
+    "iata": "LX",
+    "name": {
+      "en": "SWISS"
+    },
+    "program": null
+  },
+  "verified": true
+}

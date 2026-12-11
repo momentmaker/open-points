@@ -1,0 +1,12 @@
+{
+  "id": "global/carriers/sq",
+  "as_of": "2026-12-11",
+  "state": {
+    "iata": "SQ",
+    "name": {
+      "en": "Singapore Airlines"
+    },
+    "program": "global/programs/singapore-airlines-krisflyer"
+  },
+  "verified": true
+}

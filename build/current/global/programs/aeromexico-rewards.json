@@ -1,0 +1,25 @@
+{
+  "id": "global/programs/aeromexico-rewards",
+  "as_of": "2026-12-11",
+  "state": {
+    "bookable": {
+      "default": "alliance",
+      "exclude": null,
+      "include": {
+        "av": {
+          "note": null
+        }
+      }
+    },
+    "links": {
+      "official": null
+    },
+    "name": {
+      "en": "Aeromexico Rewards"
+    },
+    "operator": "global/carriers/am",
+    "pooling": null,
+    "type": "airline"
+  },
+  "verified": true
+}

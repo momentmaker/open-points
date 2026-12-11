@@ -1,0 +1,26 @@
+{
+  "id": "us/rules/citi/strata-bonus-once-per-card",
+  "as_of": "2026-12-11",
+  "state": {
+    "applies_to": {
+      "cards": [
+        "us/cards/citi/strata",
+        "us/cards/citi/strata-elite",
+        "us/cards/citi/strata-premier"
+      ]
+    },
+    "effect": "no-bonus",
+    "issuer": "us/issuers/citi",
+    "params": {
+      "lookback": "lifetime",
+      "on": "this-card",
+      "trigger": "held"
+    },
+    "status": "active",
+    "summary": {
+      "en": "No new account bonus if you currently have or previously had that Citi Strata card."
+    },
+    "type": "bonus-lookback"
+  },
+  "verified": true
+}

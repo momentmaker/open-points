@@ -1,0 +1,12 @@
+{
+  "id": "global/carriers/kq",
+  "as_of": "2026-12-11",
+  "state": {
+    "iata": "KQ",
+    "name": {
+      "en": "Kenya Airways"
+    },
+    "program": null
+  },
+  "verified": true
+}

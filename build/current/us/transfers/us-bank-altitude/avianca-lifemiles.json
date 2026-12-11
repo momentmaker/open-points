@@ -1,0 +1,24 @@
+{
+  "id": "us/transfers/us-bank-altitude/avianca-lifemiles",
+  "as_of": "2026-12-11",
+  "state": {
+    "annual_cap": null,
+    "block_bonus": null,
+    "fee": null,
+    "from": "us/programs/us-bank-altitude",
+    "increment": null,
+    "minimum": null,
+    "ratio": {
+      "from": 1,
+      "to": 1
+    },
+    "ratio_by_card": null,
+    "requires_any_card": [
+      "us/cards/us-bank/altitude-reserve"
+    ],
+    "status": "active",
+    "to": "global/programs/avianca-lifemiles",
+    "transfer_time": null
+  },
+  "verified": false
+}
