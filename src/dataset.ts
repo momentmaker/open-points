@@ -1,5 +1,8 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join, sep } from "node:path";
+import { localToday } from "./dates.js";
+import type { DatasetFile } from "./dataset-file.js";
+import { loadRedirects } from "./redirects.js";
 import { KIND_BY_FOLDER, kindOfId } from "./kinds.js";
 import type { Dataset, Entity } from "./state.js";
 
@@ -37,4 +40,14 @@ export function loadDataset(dataDir: string): { dataset: Dataset; issues: Issue[
     }
   }
   return { dataset: { entities }, issues };
+}
+
+export function readDatasetFile(root: string): DatasetFile {
+  const { dataset, issues } = loadDataset(join(root, "data"));
+  if (issues.length > 0) {
+    throw new Error(`data has issues:\n${issues.map((i) => `${i.file}: ${i.message}`).join("\n")}`);
+  }
+  const { version } = JSON.parse(readFileSync(join(root, "package.json"), "utf-8")) as { version: string };
+  const entities = Object.fromEntries([...dataset.entities].map(([id, entity]) => [id, entity.json]));
+  return { version, today: localToday(), entities, redirects: loadRedirects(root) };
 }

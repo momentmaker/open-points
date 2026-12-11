@@ -1,6 +1,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { loadDataset, stateOf } from "./dataset.js";
+import { readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+import { loadDataset, readDatasetFile, stateOf } from "./dataset.js";
 import { smallWorld, writeData } from "./test-fixtures.js";
 
 test("ids come from file paths and kinds come from folders", () => {
@@ -33,4 +35,12 @@ test("stateOf replays timelines and returns records unchanged", () => {
   assert.equal(stateOf(card, { asOf: "2019-06-01" }), null);
   const categories = dataset.entities.get("global/taxonomy/categories")!;
   assert.ok(stateOf(categories)?.categories);
+});
+
+test("the real dataset file has every data file and the package version", () => {
+  const root = join(import.meta.dirname, "..");
+  const count = readdirSync(join(root, "data"), { recursive: true, encoding: "utf8" }).filter((f) => f.endsWith(".json")).length;
+  const file = readDatasetFile(root);
+  assert.equal(Object.keys(file.entities).length, count);
+  assert.equal(file.version, JSON.parse(readFileSync(join(root, "package.json"), "utf-8")).version);
 });

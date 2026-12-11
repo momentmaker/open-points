@@ -1,6 +1,8 @@
 import { formatJson } from "./canonical.js";
+import { datasetFileText } from "./dataset-file.js";
 import { stateOf, type Dataset } from "./dataset.js";
 import { TIMELINE_KINDS } from "./kinds.js";
+import type { Redirects } from "./redirects.js";
 import { isVerifiedAsOf, type Timeline } from "./replay.js";
 
 type State = Record<string, unknown>;
@@ -18,7 +20,11 @@ function indexName(dataset: Dataset, kind: string, state: State): string | null 
   return name ? `${name} award chart` : null;
 }
 
-export function buildOutputs(dataset: Dataset, today: string): Map<string, string> {
+export function buildOutputs(
+  dataset: Dataset,
+  today: string,
+  extra?: { version: string; redirects: Redirects },
+): Map<string, string> {
   const files = new Map<string, string>();
   const index: unknown[] = [];
   const graph = {
@@ -72,5 +78,9 @@ export function buildOutputs(dataset: Dataset, today: string): Map<string, strin
 
   files.set("index.json", formatJson({ generated: today, entities: index }));
   files.set("graph.json", formatJson(graph));
+  if (extra) {
+    const entities = Object.fromEntries([...dataset.entities].map(([id, entity]) => [id, entity.json]));
+    files.set("dataset.json", datasetFileText({ version: extra.version, today, entities, redirects: extra.redirects }));
+  }
   return files;
 }

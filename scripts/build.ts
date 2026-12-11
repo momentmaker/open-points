@@ -1,8 +1,9 @@
-import { mkdirSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { buildOutputs } from "../src/build.js";
 import { loadDataset } from "../src/dataset.js";
 import { isValidFullDate } from "../src/dates.js";
+import { loadRedirects } from "../src/redirects.js";
 import { validate } from "../src/validate.js";
 
 const root = join(import.meta.dirname, "..");
@@ -23,7 +24,10 @@ if (issues.length > 0) {
 
 const outDir = join(root, "build");
 rmSync(outDir, { recursive: true, force: true });
-const files = buildOutputs(loadDataset(dataDir).dataset, today);
+const files = buildOutputs(loadDataset(dataDir).dataset, today, {
+  version: (JSON.parse(readFileSync(join(root, "package.json"), "utf-8")) as { version: string }).version,
+  redirects: loadRedirects(root),
+});
 for (const [rel, content] of files) {
   const path = join(outDir, rel);
   mkdirSync(dirname(path), { recursive: true });

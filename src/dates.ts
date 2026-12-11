@@ -54,3 +54,8 @@ export function toWindow(spec: DateSpec): Window {
   if (YEAR.test(spec)) return { start: `${spec}-01-01`, end: `${spec}-12-31` };
   throw new Error(`Invalid date "${spec}": use YYYY, YYYY-MM, YYYY-MM-DD or a {not_before, not_after} window`);
 }
+
+export function localToday(now: Date = new Date()): string {
+  const pad = (n: number) => String(n).padStart(2, "0");
+  return `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+}

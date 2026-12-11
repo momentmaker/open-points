@@ -2,6 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { buildOutputs } from "./build.js";
 import { loadDataset } from "./dataset.js";
+import { datasetFromFile } from "./dataset-file.js";
 import { chartWorld, event, ruleState, smallWorld, source, timeline, tl, writeData } from "./test-fixtures.js";
 
 const CARD = "us/cards/test-bank/test-card";
@@ -120,4 +121,19 @@ test("charts are indexed under their program's name, with verified, and airports
   assert.equal(index.find((e) => e.id === "global/geo/airports")?.name, "Airports");
   assert.ok(files.has("current/global/award-charts/xa-miles.json"));
   assert.ok(files.has("current/global/geo/airports.json"));
+});
+
+test("with extra, dataset.json holds every entity unchanged", async () => {
+  const { dataset } = loadDataset(writeData(smallWorld()));
+  const files = buildOutputs(dataset, "2026-11-30", { version: "1.2.3", redirects: { "us/cards/old": CARD } });
+  const text = files.get("dataset.json");
+  assert.ok(text);
+  const back = datasetFromFile(JSON.parse(text));
+  assert.equal(back.entities.size, dataset.entities.size);
+  for (const [id, entity] of dataset.entities) assert.deepEqual(back.entities.get(id)?.json, entity.json);
+  assert.equal(JSON.parse(text).version, "1.2.3");
+});
+
+test("without extra there is no dataset.json", () => {
+  assert.equal(build(smallWorld()).has("dataset.json"), false);
 });
