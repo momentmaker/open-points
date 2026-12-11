@@ -38,6 +38,7 @@ const AS_BOT = ["-c", `user.name=${BOT_NAME}`, "-c", `user.email=${BOT_EMAIL}`, 
 const VERSION_FILES = ["package.json", "package-lock.json"];
 const RELEASE_LABEL = "release";
 const PACKAGE = "open-points";
+const PACKAGE_ENTRY = "dist/src/package/node.js";
 
 export const changelogBranch = (tag: string) => `changelog/${tag}`;
 
@@ -263,6 +264,14 @@ export function gitHubEffects(ctx: ReleaseContext): ReleaseEffects {
       }
     },
 
+    packageProblem(prepared) {
+      const pkg = JSON.parse(readFileSync(join(prepared.worktree, "package.json"), "utf-8")) as { version?: string; files?: unknown; exports?: unknown };
+      if (pkg.files === undefined || pkg.exports === undefined) return "Its package.json has no files or exports.";
+      if (!existsSync(join(prepared.worktree, PACKAGE_ENTRY))) return `It has no ${PACKAGE_ENTRY}.`;
+      if (pkg.version !== prepared.version) throw new Error(`package.json in ${prepared.tag} says ${pkg.version}, not ${prepared.version}; not publishing.`);
+      return null;
+    },
+
     publishPackage: (prepared) => void runCommand(commands.npmPublish(), prepared.worktree),
 
     publishDryRun: (prepared) => packedPaths(runCommand(commands.npmPublishDryRun(), prepared.worktree)),
@@ -320,6 +329,7 @@ export function dryRunEffects(real: ReleaseEffects, plan: string[], packageFiles
       would(commands.issueCreate("<issue.md>"), "   # otherwise");
     },
     runSiteWorkflow: () => would(commands.siteRun()),
+    packageProblem: (prepared) => real.packageProblem(prepared),
     npmHasVersion(version) {
       would(commands.npmView(version));
       return false;

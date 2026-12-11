@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import type { ReleaseDecision, Trigger } from "../../src/release-version.js";
 import { dryRunEffects, type ReleaseEffects } from "./effects.js";
-import { issueBody, runFlow, ISSUE_TITLE, type Effects, type Prepared, type ReleaseState } from "./flow.js";
+import { issueBody, retryHint, runFlow, ISSUE_TITLE, type Effects, type Prepared, type ReleaseState } from "./flow.js";
 
 interface FakeOptions {
   tagExists?: boolean;
@@ -10,6 +10,7 @@ interface FakeOptions {
   previous?: ReleaseState | null;
   prExists?: boolean;
   onNpm?: boolean;
+  packageProblem?: string | null;
   failOn?: keyof ReleaseEffects;
 }
 
@@ -28,6 +29,7 @@ const OUTWARD: ReadonlySet<keyof Effects> = new Set([
   "npmHasVersion",
   "publishPackage",
 ]);
+
 
 const FILES = ["/tmp/out/open-points.sqlite", "/tmp/out/open-points-build.tar.gz", "/tmp/out/SHA256SUMS"];
 const COMPLETE: ReleaseState = { isDraft: false, assets: FILES.map((file) => ({ name: file.split("/").pop()!, state: "uploaded" })) };
@@ -56,6 +58,7 @@ function fake(options: FakeOptions = {}): { fx: ReleaseEffects; calls: string[] 
     closeReleaseIssue: () => call("closeReleaseIssue", undefined),
     updateReleaseIssue: () => call("updateReleaseIssue", undefined),
     runSiteWorkflow: () => call("runSiteWorkflow", undefined),
+    packageProblem: () => call("packageProblem", options.packageProblem ?? null),
     npmHasVersion: () => call("npmHasVersion", options.onNpm ?? false),
     publishPackage: () => call("publishPackage", undefined),
     publishDryRun: () => call("publishDryRun", ["dist/src/package/node.js"]),
@@ -362,7 +365,7 @@ test("a failed npm publish exits 1 with the retry command and opens no changelog
   assert.ok(!calls.includes("openChangelogPr"));
   assert.ok(!calls.includes("abandon"));
   assert.match(errors.join("\n"), /v0\.1\.1 is tagged and pushed, but a later step failed:\npublishPackage failed/);
-  assert.match(errors.join("\n"), /npm run release -- --retry v0\.1\.1/);
+  assert.match(errors.join("\n"), /retry=v0\.1\.1/);
 });
 
 test("a retry with npm publishing on publishes a version npm doesn't have", () => {
@@ -378,9 +381,43 @@ test("a dry run with npm publishing on packs for real but publishes nothing, and
   const packed: string[] = [];
   const { code } = flowNpm(RELEASE, dryRunEffects(real, plan, packed));
   assert.equal(code, 0);
-  assert.deepEqual(calls, ["tagExists", "prepareRelease", "publishDryRun", "cleanUp"]);
+  assert.deepEqual(calls, ["tagExists", "prepareRelease", "packageProblem", "publishDryRun", "cleanUp"]);
   assert.deepEqual(packed, ["dist/src/package/node.js"]);
   const text = plan.join("\n");
   assert.match(text, /would run: npm view open-points@0\.1\.1 version/);
   assert.match(text, /would run: npm publish --access public {3}# in the release worktree/);
+});
+
+test("a tag from before the npm package is not published, and the release still finishes", () => {
+  const { fx, calls } = fake({ tagExists: true, release: COMPLETE, packageProblem: "Its package.json has no files or exports." });
+  const { code, log } = flowNpm(RETRY, fx);
+  assert.equal(code, 0);
+  assert.ok(!calls.includes("npmHasVersion"));
+  assert.ok(!calls.includes("publishPackage"));
+  assert.ok(calls.includes("openChangelogPr"));
+  assert.ok(log.includes("v0.1.1 predates the npm package; not published."), log.join("\n"));
+});
+
+test("a package.json whose version isn't the tag's fails the run before any publish, with the retry hint", () => {
+  const { fx, calls } = fake({ failOn: "packageProblem" });
+  const { code, errors } = flowNpm(RELEASE, fx);
+  assert.equal(code, 1);
+  assert.ok(!calls.includes("publishPackage"));
+  assert.ok(!calls.includes("openChangelogPr"));
+  assert.match(errors.join("\n"), /v0\.1\.1 is tagged and pushed, but a later step failed:\npackageProblem failed/);
+});
+
+test("with npm publishing on, a failure after the push points only to the workflow's retry, since npm trusts only CI", () => {
+  const { fx } = fake({ failOn: "publishPackage" });
+  const text = flowNpm(RELEASE, fx).errors.join("\n");
+  assert.match(text, /gh workflow run release\.yml -f retry=v0\.1\.1 -f dry_run=false/);
+  assert.doesNotMatch(text, /npm run release -- --retry/);
+});
+
+test("the workflow-only retry hint explains why a local retry won't do", () => {
+  assert.equal(
+    retryHint("v0.2.0", true),
+    "Finish it with the release workflow and retry=v0.2.0 (gh workflow run release.yml -f retry=v0.2.0 -f dry_run=false); npm's trusted publishing works only there, so a local retry would skip npm.",
+  );
+  assert.match(retryHint("v0.2.0", false), /or locally: npm run release -- --retry v0\.2\.0$/);
 });

@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
-import { lstatSync, mkdtempSync, writeFileSync } from "node:fs";
+import { lstatSync, mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { commands, dryRunEffects, formatCommand, gitHubEffects, packedPaths, type ReleaseEffects } from "./effects.js";
@@ -229,4 +229,38 @@ test("packedPaths reads npm publish --json output keyed by package name, or bare
   assert.deepEqual(packedPaths(PUBLISH_JSON), ["LICENSE", "dist/src/package/node.js"]);
   assert.deepEqual(packedPaths(JSON.stringify({ id: "open-points@0.1.1", files: [{ path: "LICENSE" }] })), ["LICENSE"]);
   assert.throws(() => packedPaths("{}"), /no file list/);
+});
+
+function packageWorktree(pkg: object, withDist: boolean): Prepared {
+  const dir = mkdtempSync(join(tmpdir(), "open-points-release-package-"));
+  writeFileSync(join(dir, "package.json"), JSON.stringify(pkg));
+  if (withDist) {
+    mkdirSync(join(dir, "dist", "src", "package"), { recursive: true });
+    writeFileSync(join(dir, "dist", "src", "package", "node.js"), "");
+  }
+  return { ...PREPARED, tag: "v0.2.0", version: "0.2.0", worktree: dir };
+}
+
+const PACKAGE_JSON = { name: "open-points", version: "0.2.0", files: ["dist/"], exports: { ".": "./dist/src/package/node.js" } };
+
+test("packageProblem names what a tag from before the npm package lacks", () => {
+  const { fx } = scripted(() => "");
+  assert.match(fx.packageProblem(packageWorktree({ name: "open-points", version: "0.2.0" }, false)) ?? "", /no files or exports/);
+  assert.match(fx.packageProblem(packageWorktree(PACKAGE_JSON, false)) ?? "", /no dist\/src\/package\/node\.js/);
+});
+
+test("packageProblem passes a tag with the package built", () => {
+  assert.equal(scripted(() => "").fx.packageProblem(packageWorktree(PACKAGE_JSON, true)), null);
+});
+
+test("packageProblem refuses a package.json whose version isn't the tag's", () => {
+  const prepared = packageWorktree({ ...PACKAGE_JSON, version: "0.1.9" }, true);
+  assert.throws(() => scripted(() => "").fx.packageProblem(prepared), /^Error: package\.json in v0\.2\.0 says 0\.1\.9, not 0\.2\.0; not publishing\.$/);
+});
+
+test("a dry run checks the package for real", () => {
+  const plan: string[] = [];
+  const fx = dryRunEffects(scripted(() => "").fx, plan, []);
+  assert.match(fx.packageProblem(packageWorktree({ name: "open-points", version: "0.2.0" }, false)) ?? "", /no files or exports/);
+  assert.deepEqual(plan, []);
 });

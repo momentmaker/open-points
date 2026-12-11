@@ -38,6 +38,7 @@ export interface Effects {
   closeReleaseIssue(tag: string): void;
   updateReleaseIssue(body: string): void;
   runSiteWorkflow(): void;
+  packageProblem(prepared: Prepared): string | null;
   npmHasVersion(version: string): boolean;
   publishPackage(prepared: Prepared): void;
   cleanUp(): void;
@@ -67,8 +68,10 @@ export function issueBody(reason: string, report: string, runUrl: string | null)
   return `${lines.join("\n")}\n`;
 }
 
-export function retryHint(tag: string): string {
-  return `Finish it with the release workflow and retry=${tag} (gh workflow run release.yml -f retry=${tag} -f dry_run=false), or locally: npm run release -- --retry ${tag}`;
+export function retryHint(tag: string, npm: boolean): string {
+  const workflow = `Finish it with the release workflow and retry=${tag} (gh workflow run release.yml -f retry=${tag} -f dry_run=false)`;
+  if (npm) return `${workflow}; npm's trusted publishing works only there, so a local retry would skip npm.`;
+  return `${workflow}, or locally: npm run release -- --retry ${tag}`;
 }
 
 function message(e: unknown): string {
@@ -116,9 +119,19 @@ function ensureRelease(prepared: Prepared, fx: Effects, logs: Logs): void {
 }
 
 function publishToNpm(prepared: Prepared, npm: boolean, fx: Effects, logs: Logs): void {
-  if (!npm) logs.info("npm publishing is off (NPM_PUBLISH isn't on); skipped.");
-  else if (fx.npmHasVersion(prepared.version)) logs.info(`open-points@${prepared.version} is already on npm.`);
-  else fx.publishPackage(prepared);
+  if (!npm) {
+    logs.info("npm publishing is off (NPM_PUBLISH isn't on); skipped.");
+    return;
+  }
+  const problem = fx.packageProblem(prepared);
+  if (problem !== null) {
+    logs.info(`${prepared.tag} predates the npm package; not published.`);
+    logs.info(problem);
+  } else if (fx.npmHasVersion(prepared.version)) {
+    logs.info(`open-points@${prepared.version} is already on npm.`);
+  } else {
+    fx.publishPackage(prepared);
+  }
 }
 
 function finish(prepared: Prepared, npm: boolean, fx: Effects, logs: Logs): number {
@@ -133,7 +146,7 @@ function finish(prepared: Prepared, npm: boolean, fx: Effects, logs: Logs): numb
   } catch (e) {
     cleanUp(fx, logs);
     if (e instanceof IncompleteRelease) logs.error(e.message);
-    else logs.error(`${tag} is tagged and pushed, but a later step failed:\n${message(e)}\n${retryHint(tag)}`);
+    else logs.error(`${tag} is tagged and pushed, but a later step failed:\n${message(e)}\n${retryHint(tag, npm)}`);
     return 1;
   }
   return cleanUp(fx, logs) ? 0 : 1;
@@ -147,12 +160,12 @@ function unfinishedPrevious(previousTag: string | null, fx: Effects): string | n
 
 function release(tag: string, version: string, input: FlowInput, fx: Effects, logs: Logs): number {
   if (fx.tagExists(tag)) {
-    logs.error(`${tag} already exists, so this run stops. To finish its Release or changelog PR, use retry. ${retryHint(tag)}`);
+    logs.error(`${tag} already exists, so this run stops. To finish its Release or changelog PR, use retry. ${retryHint(tag, input.npm)}`);
     return 1;
   }
   const unfinished = unfinishedPrevious(input.previousTag, fx);
   if (unfinished !== null) {
-    logs.error(`${unfinished} was tagged but its Release isn't finished; run the release workflow with retry: ${unfinished} first.\n${retryHint(unfinished)}`);
+    logs.error(`${unfinished} was tagged but its Release isn't finished; run the release workflow with retry: ${unfinished} first.\n${retryHint(unfinished, input.npm)}`);
     return 1;
   }
   let prepared: Prepared;
