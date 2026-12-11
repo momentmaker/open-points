@@ -98,7 +98,9 @@ function verdictLines(label: string, verdict: Verdict, dataset: Dataset, asOf: s
   const reasons = verdict.reasons.map((reason) => {
     const until = reason.until === null ? "" : ` (until ${date(reason.until)})`;
     const unverified = reason.verified ? "" : " [not verified]";
-    return `  - ${entityName(dataset, reason.rule, asOf, reason.rule)}: ${reason.summary}${until}${unverified}`;
+    const name = entityName(dataset, reason.rule, asOf, reason.rule);
+    const said = name === reason.summary ? reason.summary : `${name}: ${reason.summary}`;
+    return `  - ${said}${until}${unverified}`;
   });
   const none = reasons.length === 0 && verdict.status === "likely" ? [`  - ${NO_BLOCK}`] : [];
   return [`${label}: ${verdict.status}`, ...reasons, ...none];

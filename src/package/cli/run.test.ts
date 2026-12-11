@@ -208,7 +208,8 @@ test("eligibility prints both verdicts, each reason and the label", () => {
   assert.equal(out.code, 0);
   const text = lines(out.stdout);
   assert.equal(text[0], "Approval: blocked");
-  assert.match(out.stdout, /^ {2}- .+: Applications are usually denied/m);
+  assert.match(out.stdout, /^ {2}- Applications are usually denied/m);
+  assert.doesNotMatch(out.stdout, /denied.*: Applications are usually denied/);
   assert.equal(text.at(-1), "Published rules only; issuers also decide case by case.");
 });
 
