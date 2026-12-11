@@ -34,6 +34,12 @@ test("workflows, docs, the site and Markdown files change nothing a release ship
   assert.deepEqual(classifyPaths(paths), { dataChanged: false, schemaChanged: false, codeChanged: false });
 });
 
+test("the site's model and lib are compiled into the npm package, so they are code", () => {
+  for (const path of ["site/src/model/listable.ts", "site/src/lib/format.ts"]) {
+    assert.deepEqual(classifyPaths([path]), { dataChanged: false, schemaChanged: false, codeChanged: true }, path);
+  }
+});
+
 test("a path that only starts like data/ is not a data change", () => {
   assert.deepEqual(classifyPaths(["database.md", "schemas.md"]), { dataChanged: false, schemaChanged: false, codeChanged: false });
 });
