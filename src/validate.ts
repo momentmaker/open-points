@@ -47,7 +47,7 @@ function redirectFileIssues(dataDir: string, ids: ReadonlySet<string>): Issue[] 
   try {
     return redirectIssues(loadRedirects(root), ids).map((message) => ({ file, message }));
   } catch (e) {
-    return [{ file, message: (e as Error).message }];
+    return [{ file, message: (e as Error).message.replace(`${file}: `, "") }];
   }
 }
 

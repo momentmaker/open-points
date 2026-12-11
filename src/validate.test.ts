@@ -599,7 +599,7 @@ test("a missing redirects.json is reported", () => {
 test("a redirects.json with invalid JSON is reported", () => {
   const dataDir = writeData(smallWorld());
   writeFileSync(join(dirname(dataDir), "redirects.json"), "{");
-  assert.match(messages0(dataDir), /^redirects\.json: redirects\.json: /);
+  assert.match(messages0(dataDir), /^redirects\.json: (?!redirects\.json)\S/);
 });
 
 function messages0(dataDir: string): string {
