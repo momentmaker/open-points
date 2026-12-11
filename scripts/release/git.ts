@@ -26,6 +26,7 @@ export function run(cmd: string, args: string[], options: RunOptions): string {
 
 const VERSION_FILES = new Set(["package.json", "package-lock.json"]);
 const SHIPS_NOTHING = [".github/", "docs/", "site/"];
+const PACKAGED_SITE = ["site/src/model/", "site/src/lib/"];
 
 function withoutVersion(text: string): string {
   const json = JSON.parse(text) as { version?: unknown; packages?: Record<string, { version?: unknown }> };
@@ -54,7 +55,8 @@ export function changedPaths(cwd: string, fromTag: string): string[] {
 export function classifyPaths(paths: string[]): { dataChanged: boolean; schemaChanged: boolean; codeChanged: boolean } {
   const isData = (path: string) => path.startsWith("data/") || path === "redirects.json";
   const isSchema = (path: string) => path.startsWith("schema/") || path === "src/kinds.ts";
-  const shipsNothing = (path: string) => path.endsWith(".md") || SHIPS_NOTHING.some((dir) => path.startsWith(dir));
+  const packaged = (path: string) => PACKAGED_SITE.some((dir) => path.startsWith(dir));
+  const shipsNothing = (path: string) => path.endsWith(".md") || (SHIPS_NOTHING.some((dir) => path.startsWith(dir)) && !packaged(path));
   return {
     dataChanged: paths.some(isData),
     schemaChanged: paths.some(isSchema),
