@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import type { DatasetFile } from "../../dataset-file.js";
-import { cardState, chartWorld, event, ruleState, timeline, transferState } from "../../test-fixtures.js";
+import { cardState, carrierState, chartWorld, event, ruleState, timeline, transferState } from "../../test-fixtures.js";
 import { runCli, type CliDeps } from "./run.js";
 
 const CARD = "us/cards/test-bank/test-card";
@@ -61,8 +61,8 @@ test("card prints its name, id, date, audience and verification, then each field
 });
 
 test("money prints in its currency and follows the date", () => {
-  assert.match(run("card", CARD).stdout, /^\/annual_fee\/amount: \$125\.00$/m);
-  assert.match(run("card", CARD, "--as-of", "2026-02-01").stdout, /^\/annual_fee\/amount: \$95\.00$/m);
+  assert.match(run("card", CARD).stdout, /^\/annual_fee\/amount: \$125$/m);
+  assert.match(run("card", CARD, "--as-of", "2026-02-01").stdout, /^\/annual_fee\/amount: \$95$/m);
 });
 
 test("null prints unknown and none prints none", () => {
@@ -248,10 +248,13 @@ test("search --limit caps the lines and --json prints the results", () => {
   assert.equal(JSON.parse(run("search", "test", "--limit", "1", "--json").stdout).length, 1);
 });
 
-test("changes prints date, name and text", () => {
+test("changes prints date and the site's text", () => {
   const out = run("changes");
   assert.equal(out.code, 0);
-  assert.match(out.stdout, /^Mar 1, 2026 {2}Test Card: /m);
+  const line = lines(out.stdout).find((text) => text.startsWith("Mar 1, 2026"));
+  assert.ok(line);
+  assert.match(line, /^Mar 1, 2026 {2}\S/);
+  assert.doesNotMatch(line, /Test Card.*Test Card/);
 });
 
 test("changes --since drops older ones and --json prints items", () => {
@@ -291,4 +294,63 @@ test("--dataset reaches the loader", () => {
   let asked: string | null = "unset";
   runCli(["card", CARD, "--dataset", "newer.json"], deps({ load: (path) => { asked = path; return file; } }));
   assert.equal(asked, "newer.json");
+});
+
+const withCarriers = (): DatasetFile => {
+  const entities = world();
+  entities["global/carriers/xa2"] = timeline("carrier", "global/carriers/xa2", carrierState("XA"));
+  entities["global/carriers/xz"] = timeline("carrier", "global/carriers/xz", carrierState("XY"), [
+    event("rebrand", "2026-06-01", [{ op: "set", path: "/iata", from: "XY", to: "XZ" }]),
+  ]);
+  return { ...file, entities };
+};
+const withCarrierFile = (...argv: string[]) => runCli(argv, deps({ load: withCarriers }));
+
+test("an airline code nobody has exits 1", () => {
+  const out = withCarrierFile("routes", "us/programs/test-points", "QQ");
+  assert.equal(out.code, 1);
+  assert.equal(out.stderr, 'No airline with code "QQ".\n');
+});
+
+test("an airline code shared by two carriers exits 1 and lists them", () => {
+  const out = withCarrierFile("routes", "us/programs/test-points", "XA");
+  assert.equal(out.code, 1);
+  assert.equal(out.stderr, 'The code "XA" matches more than one airline: global/carriers/xa, global/carriers/xa2. Use the full id.\n');
+});
+
+test("an airline code resolves whatever date is asked for, including before the carrier's first state", () => {
+  const out = withCarrierFile("routes", "us/programs/test-points", "XC", "--as-of", "2019-06-01");
+  assert.equal(out.code, 0, out.stderr);
+});
+
+test("an airline code resolves through any iata the carrier has had", () => {
+  assert.equal(withCarrierFile("routes", "us/programs/test-points", "XY").code, 0);
+  assert.equal(withCarrierFile("routes", "us/programs/test-points", "XZ").code, 0);
+});
+
+test("a dataset that is not an object with the four fields exits 1 naming the missing one", () => {
+  for (const [value, field] of [[{}, "version"], [{ version: "1" }, "today"], [{ version: "1", today: "2026-12-01" }, "entities"], [{ version: "1", today: "2026-12-01", entities: {} }, "redirects"]] as const) {
+    for (const argv of [["card", CARD], ["--version"]]) {
+      const out = runCli([...argv, "--dataset", "d.json"], deps({ load: () => value as unknown as DatasetFile }));
+      assert.equal(out.code, 1);
+      assert.equal(out.stderr, `d.json is not an open-points dataset.json (missing ${field}).\n`);
+    }
+  }
+});
+
+test("a dataset file that fails to load says which file and why", () => {
+  const out = runCli(["card", CARD, "--dataset", "d.json"], deps({ load: () => { throw new Error("it is not valid JSON"); } }));
+  assert.equal(out.stderr, "Could not read the dataset file d.json: it is not valid JSON\n");
+});
+
+test("USD prints as the site does and other currencies in their own digits", () => {
+  const card = (annual_fee: Record<string, unknown>) => ({
+    ...file,
+    entities: { ...world(), [CARD]: timeline("card", CARD, cardState({ annual_fee })) },
+  });
+  const fee = (amount: number, currency: string) =>
+    runCli(["card", CARD], deps({ load: () => card({ amount, currency, tax_included: null, first_year_waived: false, waiver_condition: null }) })).stdout;
+  assert.match(fee(79500, "USD"), /^\/annual_fee\/amount: \$795$/m);
+  assert.match(fee(79550, "USD"), /^\/annual_fee\/amount: \$795\.50$/m);
+  assert.match(fee(30000, "JPY"), /^\/annual_fee\/amount: ¥30,000$/m);
 });

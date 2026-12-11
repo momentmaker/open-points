@@ -1,4 +1,5 @@
 import { datasetFromFile, type DatasetFile } from "../../dataset-file.js";
+import type { Timeline } from "../../replay.js";
 import type { Dataset } from "../../state.js";
 import { quoteRow } from "../../../site/src/model/award-tool.js";
 import { createOpenPoints, type Found, type OpenPoints } from "../open-points.js";
@@ -50,12 +51,22 @@ function known(op: OpenPoints, id: string): string {
   return id;
 }
 
-function carrierId(op: OpenPoints, asked: string): string {
+function iataCodes(timeline: Timeline): string[] {
+  const initial = (timeline.initial.state as { iata?: unknown }).iata;
+  const changed = timeline.events.flatMap((event) => event.changes.filter((change) => change.path === "/iata").map((change) => (change as { to?: unknown }).to));
+  return [initial, ...changed].filter((code): code is string => typeof code === "string").map((code) => code.toUpperCase());
+}
+
+function carrierId({ op, dataset }: Context, asked: string): string {
   if (asked.includes("/")) return known(op, asked);
   const code = asked.toUpperCase();
-  const found = op.list("carrier").find(({ id }) => (op.entity(id)?.state as { iata?: string } | null)?.iata?.toUpperCase() === code);
-  if (!found) throw new Failure(`No airline with code "${asked}".`);
-  return found.id;
+  const matches = [...dataset.entities.values()]
+    .filter((entity) => entity.kind === "carrier" && iataCodes(entity.json as Timeline).includes(code))
+    .map((entity) => entity.id)
+    .sort();
+  if (matches.length === 0) throw new Failure(`No airline with code "${asked}".`);
+  if (matches.length > 1) throw new Failure(`The code "${asked}" matches more than one airline: ${matches.join(", ")}. Use the full id.`);
+  return matches[0];
 }
 
 function lookup(ctx: Context, find: (id: string) => Found<unknown> | null): string {
@@ -65,15 +76,17 @@ function lookup(ctx: Context, find: (id: string) => Found<unknown> | null): stri
   return ctx.args.flags.json ? json(found) : printed(foundLines(ctx.dataset, found));
 }
 
-function routesCommand({ op, dataset, args }: Context): string {
+function routesCommand(ctx: Context): string {
+  const { op, dataset, args } = ctx;
   const [from, to] = args.positionals;
   const holding = list(args.flags.holding)?.map((card) => known(op, card));
   const maxHops = typeof args.flags["max-hops"] === "string" ? Number(args.flags["max-hops"]) : undefined;
-  const found = op.routes(known(op, from), carrierId(op, to), { holding, maxHops });
+  const found = op.routes(known(op, from), carrierId(ctx, to), { holding, maxHops });
   return args.flags.json ? json(found) : printed(routeLines(dataset, found, op.asOfDate));
 }
 
-function awardCommand({ op, dataset, args }: Context): string {
+function awardCommand(ctx: Context): string {
+  const { op, dataset, args } = ctx;
   const [program, from, to] = args.positionals;
   const via = list(args.flags.via);
   const date = typeof args.flags.date === "string" ? args.flags.date : undefined;
@@ -82,7 +95,7 @@ function awardCommand({ op, dataset, args }: Context): string {
     from,
     to,
     cabin: args.flags.cabin as "economy" | "premium" | "business" | "first",
-    carrier: carrierId(op, args.flags.carrier as string),
+    carrier: carrierId(ctx, args.flags.carrier as string),
     ...(via ? { via } : {}),
     ...(date ? { date } : {}),
   });
@@ -127,6 +140,25 @@ const COMMANDS: Record<string, (ctx: Context) => string> = {
   changes: changesCommand,
 };
 
+function loaded(deps: CliDeps, path: string | null): DatasetFile {
+  let file: unknown;
+  try {
+    file = deps.load(path);
+  } catch (error) {
+    const reason = error instanceof Error ? error.message : String(error);
+    throw new Failure(path === null ? reason : `Could not read the dataset file ${path}: ${reason}`);
+  }
+  const record = (file ?? {}) as Record<string, unknown>;
+  const missing = [
+    typeof record.version === "string" ? null : "version",
+    typeof record.today === "string" ? null : "today",
+    typeof record.entities === "object" && record.entities !== null ? null : "entities",
+    typeof record.redirects === "object" && record.redirects !== null ? null : "redirects",
+  ].find((field) => field !== null);
+  if (missing) throw new Failure(`${path ?? "The bundled dataset"} is not an open-points dataset.json (missing ${missing}).`);
+  return file as DatasetFile;
+}
+
 const fail = (message: string, code: 1 | 2): CliResult => ({ stdout: "", stderr: `${message}\n`, code });
 
 export function runCli(argv: string[], deps: CliDeps): CliResult {
@@ -134,7 +166,7 @@ export function runCli(argv: string[], deps: CliDeps): CliResult {
   if ("usage" in args) return fail(`${args.usage}\nRun open-points --help for usage.`, 2);
   if (args.flags.help) return { stdout: `${USAGE}\n`, stderr: "", code: 0 };
   try {
-    const file = deps.load(typeof args.flags.dataset === "string" ? args.flags.dataset : null);
+    const file = loaded(deps, typeof args.flags.dataset === "string" ? args.flags.dataset : null);
     if (args.flags.version) return { stdout: `open-points ${deps.packageVersion} (data ${file.version})\n`, stderr: "", code: 0 };
     const op = createOpenPoints(file, {
       asOf: typeof args.flags["as-of"] === "string" ? args.flags["as-of"] : undefined,

@@ -5,13 +5,14 @@ import type { Dataset } from "../../state.js";
 import { CHART_PRICE_LABEL, type QuoteRow } from "../../../site/src/model/award-tool.js";
 import { NO_BLOCK, RESULT_LABEL } from "../../../site/src/model/eligibility-tool.js";
 import { entityName } from "../../../site/src/model/names.js";
-import { date } from "../../../site/src/lib/format.js";
+import { date, money as siteMoney } from "../../../site/src/lib/format.js";
 import type { ChangeItem, Found, SearchResult } from "../open-points.js";
 
 const UNKNOWN_STATE = "open-points has no recorded state for this date.";
 
 function money(amount: number, currency: string): string | null {
   if (!/^[A-Z]{3}$/.test(currency)) return null;
+  if (currency === "USD") return siteMoney(amount);
   try {
     const format = new Intl.NumberFormat("en-US", { style: "currency", currency });
     const fractionDigits = format.resolvedOptions().maximumFractionDigits ?? 2;
@@ -115,5 +116,5 @@ export function searchLines(results: SearchResult[]): string[] {
 }
 
 export function changeLines(items: ChangeItem[]): string[] {
-  return items.map((item) => `${date(item.date)}  ${item.name}: ${item.text}`);
+  return items.map((item) => `${date(item.date)}  ${item.text}`);
 }

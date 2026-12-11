@@ -60,3 +60,17 @@ test("the real data answers for the Sapphire Reserve", () => {
   assert.equal(run.status, 0, run.stderr);
   assert.match(run.stdout, /^Chase Sapphire Reserve$/m);
 });
+
+test("a dataset file that is malformed JSON, a directory or an empty object exits 1 with a sentence naming it", () => {
+  const dir = mkdtempSync(join(tmpdir(), "op-cli-"));
+  const bad = join(dir, "bad.json");
+  const empty = join(dir, "empty.json");
+  writeFileSync(bad, "{nope");
+  writeFileSync(empty, "{}");
+  for (const [path, reason] of [[bad, /not valid JSON/], [dir, /directory/], [empty, /missing version/]] as const) {
+    const run = cli("card", CARD, "--dataset", path);
+    assert.equal(run.status, 1, run.stderr);
+    assert.ok(run.stderr.includes(path), run.stderr);
+    assert.match(run.stderr, reason);
+  }
+});
