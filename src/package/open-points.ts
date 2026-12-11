@@ -72,7 +72,7 @@ export interface SearchResult {
 
 export type ListableKind = Exclude<Kind, "categories" | "airports" | "transfer-bonus">;
 
-const UNNAMED_KINDS: ReadonlySet<string> = new Set(["categories", "airports", "transfer-bonus"]);
+export const UNNAMED_KINDS: ReadonlySet<string> = new Set(["categories", "airports", "transfer-bonus"]);
 
 export interface OpenPoints {
   readonly version: string;

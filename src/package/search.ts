@@ -6,20 +6,19 @@ import { searchEntries } from "../../site/src/model/search.js";
 import type { SearchResult } from "./open-points.js";
 
 interface Prepared {
+  today: string;
   index: AliasIndex;
   pageAt: Map<string, EntityBasics>;
 }
 
-const cache = new WeakMap<Dataset, Map<string, Prepared>>();
+const cache = new WeakMap<Dataset, Prepared>();
 
 function prepared(dataset: Dataset, today: string): Prepared {
-  const byDate = cache.get(dataset) ?? new Map<string, Prepared>();
-  cache.set(dataset, byDate);
-  const found = byDate.get(today);
-  if (found) return found;
+  const found = cache.get(dataset);
+  if (found?.today === today) return found;
   const pages = entityPages(dataset, today);
-  const made = { index: aliasIndex(searchEntries(dataset, today, pages)), pageAt: new Map(pages.map((page) => [page.path, page])) };
-  byDate.set(today, made);
+  const made = { today, index: aliasIndex(searchEntries(dataset, today, pages)), pageAt: new Map(pages.map((page) => [page.path, page])) };
+  cache.set(dataset, made);
   return made;
 }
 

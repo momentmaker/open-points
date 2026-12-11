@@ -6,7 +6,7 @@ import { CHART_PRICE_LABEL, type QuoteRow } from "../../../site/src/model/award-
 import { NO_BLOCK, RESULT_LABEL } from "../../../site/src/model/eligibility-tool.js";
 import { entityName } from "../../../site/src/model/names.js";
 import { date, money as siteMoney } from "../../../site/src/lib/format.js";
-import type { ChangeItem, Found, SearchResult } from "../open-points.js";
+import { UNNAMED_KINDS, type ChangeItem, type Found, type SearchResult } from "../open-points.js";
 
 const UNKNOWN_STATE = "open-points has no recorded state for this date.";
 
@@ -67,7 +67,7 @@ export function stateLines(state: unknown, uncertain: string[]): string[] {
 
 export function foundLines(dataset: Dataset, found: Found<unknown>): string[] {
   const head = [
-    entityName(dataset, found.id, found.asOf, found.id),
+    UNNAMED_KINDS.has(found.kind) ? found.id : entityName(dataset, found.id, found.asOf, found.id),
     found.id,
     `As of ${date(found.asOf)} · ${found.audience} applicants`,
   ];

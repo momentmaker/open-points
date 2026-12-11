@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { datasetFromFile } from "../dataset-file.js";
-import { cardState, smallWorld, timeline } from "../test-fixtures.js";
+import { cardState, event, smallWorld, timeline } from "../test-fixtures.js";
 import { searchEntities } from "./search.js";
 
 const TODAY = "2026-06-15";
@@ -41,4 +41,14 @@ test("no more than limit results come back", () => {
 test("an empty query gives nothing", () => {
   assert.deepEqual(ids(""), []);
   assert.deepEqual(ids("  ®  "), []);
+});
+
+test("searching on one date, then another, then the first again answers for each date", () => {
+  const rename = event("rename", "2026-09-01", [{ op: "set", path: "/name/en", from: "Hotel Points Card", to: "Lodging Card" }]);
+  const entities = { ...smallWorld(), [HOTEL_CARD]: timeline("card", HOTEL_CARD, cardState({ name: { en: "Hotel Points Card" } }), [rename]) };
+  const data = datasetFromFile({ version: "0.0.0-test", today: "2026-12-01", entities, redirects: {} });
+  const nameOn = (date: string) => searchEntities(data, date, "card", 10).find((result) => result.id === HOTEL_CARD)?.name;
+  assert.equal(nameOn("2026-06-15"), "Test Bank Hotel Points Card");
+  assert.equal(nameOn("2026-10-01"), "Test Bank Lodging Card");
+  assert.equal(nameOn("2026-06-15"), "Test Bank Hotel Points Card");
 });

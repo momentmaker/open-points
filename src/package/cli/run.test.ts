@@ -375,3 +375,16 @@ for (const [name, argv, what] of UNKNOWN_TOOLS) {
     assert.equal(out.stdout, "null\n");
   });
 }
+
+test("entity on a kind without names uses the id as its header", () => {
+  const bonus = "us/transfer-bonuses/test-points/xa-miles-2026-11";
+  const entities = {
+    ...world(),
+    [bonus]: { id: bonus, transfer: "us/transfers/test-points/xa-miles", percent: 30, start: "2026-11-01", end: "2026-11-30", targeted: false, sources: [] },
+  };
+  for (const id of ["global/taxonomy/categories", "global/geo/airports", bonus]) {
+    const out = runCli(["entity", id], deps({ load: () => ({ ...file, entities }) }));
+    assert.equal(out.code, 0, out.stderr);
+    assert.deepEqual(lines(out.stdout).slice(0, 3), [id, id, "As of Dec 1, 2026 · new applicants"]);
+  }
+});

@@ -258,3 +258,49 @@ test("the real dataset answers unknown before its programs, transfers and rules 
   assert.equal(op.awardPrice({ program: "global/programs/ana-mileage-club", from: "NRT", to: "JFK", cabin: "business", carrier: "global/carriers/nh" }), null);
   assert.equal(op.eligibility("us/cards/chase/sapphire-reserve", history), null);
 });
+
+test("changing a returned award quote doesn't change the next answer", () => {
+  const op = createOpenPoints(file(chartWorld()), { today: TODAY });
+  const quote = op.awardPrice(AWARD)!;
+  assert.equal(quote.status, "priced");
+  const url = (quote as { sources: Array<{ url: string }> }).sources[0].url;
+  (quote as { sources: Array<{ url: string }> }).sources[0].url = "https://changed.example";
+  assert.equal((op.awardPrice(AWARD) as { sources: Array<{ url: string }> }).sources[0].url, url);
+});
+
+test("changing returned routes doesn't change the next answer", () => {
+  const op = createOpenPoints(file(), { today: TODAY });
+  const first = op.routes("us/programs/test-points", "global/carriers/xa")!;
+  const expected = structuredClone(first);
+  first[0].hops[0].ratio = { from: 99, to: 1 };
+  first[0].hops[0].requires_any_card?.push("changed");
+  first.pop();
+  assert.deepEqual(op.routes("us/programs/test-points", "global/carriers/xa"), expected);
+});
+
+test("changing a returned eligibility doesn't change the next answer", () => {
+  const op = createOpenPoints(file(eligibilityWorld()), { today: TODAY });
+  const history = Array.from({ length: 5 }, () => ({ card: CARD, opened: "2026-01-01", closed: null, bonus_received: null, authorized_user: false }));
+  const first = op.eligibility(CARD, history)!;
+  const expected = structuredClone(first);
+  first.approval.reasons[0].summary = "changed";
+  first.approval.reasons.push({ ...first.approval.reasons[0] });
+  assert.deepEqual(op.eligibility(CARD, history), expected);
+});
+
+test("awardPrice follows a redirected carrier", () => {
+  const op = createOpenPoints(file(chartWorld(), { "global/carriers/old-xb": "global/carriers/xb" }), { today: TODAY });
+  const direct = op.awardPrice(AWARD);
+  assert.equal(direct?.status, "priced");
+  assert.deepEqual(op.awardPrice({ ...AWARD, carrier: "global/carriers/old-xb" }), direct);
+});
+
+test("eligibility follows a redirected issuer in a history entry without a card id", () => {
+  const world = { ...eligibilityWorld(), [RULE]: timeline("rule", RULE, ruleState({ params: { ...ruleState().params, counts: { ...ruleState().params.counts, issuers: "same" } } })) };
+  const op = createOpenPoints(file(world, { "us/issuers/old-bank": "us/issuers/test-bank" }), { today: TODAY });
+  const entries = (issuer: string) =>
+    Array.from({ length: 5 }, () => ({ card: { issuer, segment: "personal" as const, reports_to_personal_credit: true }, opened: "2026-01-01", closed: null, bonus_received: null, authorized_user: false }));
+  const direct = op.eligibility(CARD, entries("us/issuers/test-bank"));
+  assert.equal(direct?.approval.status, "blocked");
+  assert.deepEqual(op.eligibility(CARD, entries("us/issuers/old-bank")), direct);
+});
