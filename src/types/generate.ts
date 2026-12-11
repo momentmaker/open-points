@@ -9,6 +9,14 @@ const TIMELINE_FILE = "timeline.schema.json";
 
 type Schema = Record<string, unknown>;
 
+const TITLE_OVERRIDES: Record<string, string> = { date: "PartialDate" };
+
+function nameAirportCodes(schema: Schema): void {
+  const airports = (schema.$defs as Record<string, Schema>).airports;
+  if (!airports) throw new Error("award-chart.state.schema.json has no airports def to name");
+  airports.title = "AirportCodes";
+}
+
 function isPlain(value: unknown): value is Schema {
   return typeof value === "object" && value !== null && !Array.isArray(value);
 }
@@ -59,10 +67,11 @@ export async function generateTypes(schemaDir: string): Promise<string> {
     delete schema.$schema;
     if (file === "common.schema.json") {
       const defs = schema.$defs as Record<string, Schema>;
-      for (const [key, def] of Object.entries(defs)) def.title = pascal(key);
+      for (const [key, def] of Object.entries(defs)) def.title = TITLE_OVERRIDES[key] ?? pascal(key);
       for (const key of Object.keys(defs)) properties[`common_${key}`] = { $ref: `common.schema.json#/$defs/${key}` };
     } else {
       schema.title = exportName(file);
+      if (file === "award-chart.state.schema.json") nameAirportCodes(schema);
       if (!file.endsWith(".state.schema.json")) properties[file] = { $ref: file };
     }
     loaded.set(file, dropConstraintOnlyBranches(schema) as Schema);

@@ -3,11 +3,11 @@
 
 export type FullDate = string
 export type Id = string
-export type DateSpec = (Date | {
+export type DateSpec = (PartialDate | {
 not_before: FullDate
 not_after: FullDate
 })
-export type Date = string
+export type PartialDate = string
 /**
  * @minItems 1
  */
@@ -84,7 +84,7 @@ mixed_cabin: (string | null)
 }
 export type Countries = string[]
 export type Regions = string[]
-export type Airports1 = string[]
+export type AirportCodes = string[]
 export type MonthDay = string
 export type CardState = {
 name: LocalizedName
@@ -220,7 +220,7 @@ export interface LocalizedName {
 }
 export interface Event {
 key: Slug
-announced: (Date | null)
+announced: (PartialDate | null)
 effective: DateSpec
 audience: ("new" | "existing" | "all")
 /**
@@ -274,8 +274,8 @@ export interface ZoneSet {
 countries: Countries
 regions: Regions
 regions_exclude: Regions
-airports_include: Airports1
-airports_exclude: Airports1
+airports_include: AirportCodes
+airports_exclude: AirportCodes
 } | {
 rest: true
 except: Countries
@@ -306,7 +306,7 @@ rows: [Row, ...(Row)[]]
 export interface Area {
 countries: Countries
 regions: Regions
-airports: Airports1
+airports: AirportCodes
 }
 export interface Row {
 from: (Slug | null)
