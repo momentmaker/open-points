@@ -45,7 +45,7 @@ A value the dataset doesn't record shows as "Not recorded", never a guess or a z
 
 ## Data section
 
-`/data/` lists where the dataset can be had, the schema reference, the licenses (ODbL for the data, MIT for the code), how to contribute and the credit line. Its channels live in one registry, `site/src/lib/distribution.ts`: the repository and its `data/` and `schema/v0/` folders, `llms.txt` and `llms-full.txt`. Releases, npm and the CDN are in the registry with `live: false` and appear on the page, and in the Dataset JSON-LD `distribution`, once they ship. Set `live: true` and, for a download, its `download` format when they do.
+`/data/` lists where the dataset can be had, the schema reference, the licenses (ODbL for the data, MIT for the code), how to contribute and the credit line. Its channels live in one registry, `site/src/lib/distribution.ts`: the repository and its `data/` and `schema/v0/` folders, `llms.txt` and `llms-full.txt`. Releases, npm and the CDN are in the registry with `live: false`. Releases and the CDN go live when the build has a release: `site.yml` sets `OP_RELEASE` to the newest `vX.Y.Z` tag, and `channels(release)` then switches both on with that tag's links, so they appear on the page and in the Dataset JSON-LD `distribution`. Nothing in the registry needs editing for a release. npm stays off until it ships; set its `live: true` then.
 
 How releases are cut, and what they contain, is in `docs/releases.md`. The release job starts this site's workflow after each release, and `site.yml` reads the newest `vX.Y.Z` tag into `OP_RELEASE`.
 

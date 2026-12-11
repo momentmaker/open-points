@@ -26,7 +26,7 @@ The dataset's rule carries over: a wrong answer is worse than "unknown". Release
   - **No change under `data/` or `redirects.json`:** skip, with a line in the run summary.
   - **`data/` changed and nothing under `schema/` did, and `check-breaking` (§4) allows a patch:** release the next patch automatically.
   - **`schema/` changed, or `check-breaking` needs more than a patch:** don't release. Open or update one GitHub issue, labeled `release`, titled "Release needs a minor or major bump", with the `check-breaking` report. The issue closes itself on the next successful release.
-- **Manual releases:** `workflow_dispatch` takes `bump` (`patch` | `minor` | `major`). The job refuses if `check-breaking` needs more than the chosen bump. When no tag exists yet, the first release uses `package.json`'s version as is.
+- **Manual releases:** `workflow_dispatch` takes `bump` (`patch` | `minor` | `major`). The job refuses if `check-breaking` needs more than the chosen bump, or if nothing a release ships changed since `<tag>^` (any path outside `.github/`, `docs/`, `site/` and `*.md` counts, except a version-only change to `package.json` or `package-lock.json`). Any release that isn't a retry, weekly or manual, also refuses (exit 1) while the latest tag's GitHub Release is missing or a draft, and names the retry for that tag. When no tag exists yet, the first release uses `package.json`'s version as is.
 - **Versions on `main`.** The tagged commit's `package.json` carries the release version. `main`'s `package.json` is updated by the changelog PR (§5), so it always shows the last release.
 
 ## 3. Release commits and tags
@@ -84,7 +84,8 @@ The release job:
 - **Notes for `vX.Y.Z`:**
   - a header with the version and date;
   - the `check-breaking` summary: "Data only", or each format change;
-  - counts (entities added, events added, by kind);
+  - counts (entities added, changed and moved; changes, by kind);
+  - "Moved ids", when there are any: each id moved with its redirect (old id → new id) and each other `redirects.json` change. A moved id is never counted as added or changed;
   - "What changed": every listable change event effective since the previous tag's release date, newest first, in the same words as op.iexj.com/changes. Reuse the site's change model (`site/src/model/changes.ts`, `listable.ts`) so a release note can't word a change differently from the site.
   - Each item links its entity page on op.iexj.com.
   - An empty week can't happen, because there's no release without a change under `data/`. A data change with no listable event (a correction) is summarized as "Corrections to N entities".
@@ -132,7 +133,7 @@ Attached to each GitHub Release, built in the job, never committed:
   - redirect validation;
   - release-notes building: a known week of events, a corrections-only week;
   - the SQLite builder: the real-dataset round trip.
-- **Dry run:** `npm run release -- --dry-run --bump <bump>` does steps 2–6 and the notes in a temporary worktree. It prints the version, notes and file list, writes the files to `release-dry-run/` (git-ignored), and tags and pushes nothing. The workflow's first run is a dry run by hand.
+- **Dry run:** `npm run release -- --dry-run --bump <bump>` does steps 2–6 and the notes in a temporary worktree. It prints the check-breaking report and the decision, writes the notes and the files to `release-dry-run/` (git-ignored; the notes are `release-dry-run/notes.md`, and the workflow also puts them in the step summary), and tags and pushes nothing. The workflow's first run is a dry run by hand.
 - **First release:** the owner runs `workflow_dispatch` for `v0.1.0`. Afterwards, the jsDelivr URL serves `build/index.json`, and the Release has the three files with matching checksums.
 
 ## 10. Not in this spec

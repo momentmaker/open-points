@@ -18,9 +18,11 @@ The GitHub Release for a tag, titled with the tag, has three files:
 | `open-points-build.tar.gz` | The `build/` and `feeds/` folders. |
 | `SHA256SUMS` | SHA-256 checksums of the first two files. |
 
-To check a download, put the three files in one folder and run `shasum -a 256 -c SHA256SUMS`. It checks the two files and ignores the sums file itself.
+To check a download, put the three files in one folder and run `shasum -a 256 -c SHA256SUMS` (macOS) or `sha256sum -c SHA256SUMS` (Linux). It checks the two files and ignores the sums file itself.
 
 The Release's notes list the release's version and date, whether it is data only or has format changes, counts, and every change that took effect since the previous release, each linked to its page on op.iexj.com. They are also the tag's message and the newest entry in `CHANGELOG.md`.
+
+The counts are entities added, changed and moved since the previous release. A **Moved ids** section, present only when there is something to list, gives each id that moved (`` `old id` → `new id` ``) and each other change to `redirects.json`: a new redirect, a redirect whose target changed, a redirect removed. A moved id counts as moved, never as added or changed.
 
 ### Pinning
 
@@ -63,14 +65,15 @@ Before 1.0.0, a breaking change needs only a minor bump (`v0.2.0`); from 1.0.0 i
 
 `.github/workflows/release.yml` runs on Mondays at 09:00 UTC (`0 9 * * 1`). It compares `main` with the latest release tag and does one of these:
 
-- **The schema changed, or `check-breaking` needs more than a patch:** releases nothing, opens or updates one GitHub issue, and the run is green. This is checked first and holds with or without data changes.
+- **The schema changed, or `check-breaking` needs more than a patch:** releases nothing, opens or updates one GitHub issue, and the run is green. This is checked first and holds with or without data changes. When `check-breaking` found nothing breaking, the reason reads "The schema changed; run a manual release with the bump check-breaking reports."
 - **Otherwise, no change under `data/` or in `redirects.json`:** skips and says so in the run summary. The run is green.
 - **Otherwise (data changed, the schema didn't, and a patch is enough):** releases the next patch version. This is the whole weekly path.
 - **No release yet:** logs `No release yet; cut v<version> by hand first.` and opens no issue. See "The first release" below.
+- **The previous release isn't finished:** if the latest tag's GitHub Release is missing or still a draft, the run stops before tagging with `vX.Y.Z was tagged but its Release isn't finished; run the release workflow with retry: vX.Y.Z first.` and exits 1, so the run is red. It opens no issue. A manual release checks the same. Retry that tag (below), then release.
 
 The issue is titled "Release needs a minor or major bump" and carries the label `release`. The runner creates the label if it's missing. The issue holds the reason, the `check-breaking` report and a link to the run. A later weekly refusal edits the same issue instead of opening another. The next successful release closes it with the comment `Released vX.Y.Z.`
 
-The latest tag is found with `git tag --list 'v*' --sort=-v:refname`, never `git describe`, because release tags sit on commits outside `main`. "What changed" and the breaking check compare against `<tag>^`, the `main` commit the tag was cut from.
+The latest tag is found with `git tag --list 'v*' --sort=-v:refname`, never `git describe`, because release tags sit on commits outside `main`. The breaking check, the entity counts, Moved ids and the changed paths compare HEAD with `<tag>^`, the `main` commit the tag was cut from, so the tag's own `build/` and version don't count. "What changed" is different: it lists the changes whose effective date falls after the previous release's date (the tag commit's UTC date) and on or before this release's date.
 
 ### Cutting a minor or major release
 
@@ -83,10 +86,11 @@ gh workflow run release.yml -f bump=minor -f dry_run=false
 A manual run refuses, and the run goes red (exit 1), when:
 
 - `check-breaking` needs a bigger bump than you chose (the message says which);
-- nothing changed since the latest tag;
-- the version's tag already exists (use retry, below).
+- nothing a release ships changed since the latest tag: no path changed between `<tag>^` and HEAD outside `.github/`, `docs/`, `site/` and `*.md` files. A change only to `package.json`'s or `package-lock.json`'s version (what each changelog PR makes) doesn't count. So a code fix that changes `build/`, such as one in `src/build.ts`, can ship without a data change; the weekly job still releases data only;
+- the version's tag already exists (use retry, below);
+- the latest tag's GitHub Release is missing or a draft (retry that tag first).
 
-Weekly skips and weekly refusals exit 0. A real release runs only from `main`; the workflow stops on any other branch, except for a dry run.
+Weekly skips and weekly refusals exit 0, except the stop for an unfinished previous release, which exits 1. A real release runs only from `main`; the workflow stops on any other branch, except for a dry run.
 
 To see what `check-breaking` says without releasing, run `npm run check-breaking -- [--summary] [--against vX.Y.Z]`. It compares the working tree with the latest tag, or with the tag after `--against`. `--summary` prints a one-line message and exits 1 if the check can't run. `validate.yml` runs `npm run --silent check-breaking -- --summary` on pushes to `main`, on pull requests and by hand, and writes the report to the job summary. It never fails the job.
 
@@ -101,6 +105,7 @@ Notes on how it behaves:
 - A new field added as required-but-nullable to a closed object counts as minor. An existing field made required counts as breaking. A new required field on an open, conditional or `$ref`-extending object counts as breaking.
 - A new field inside a `oneOf` counts as breaking, because a value may now match two members. The same goes for fields reached from a conditional (`allOf`, `if`, `then`, `else`): the rule is conservative, so new fields in rule params, a card's business section and a program's bookable shapes count as breaking. Before 1.0, revisit this rule.
 - A new entity folder counts as minor. A new timeline-kind folder reads as breaking, which is a safe over-bump.
+- Annotation-only schema edits (`description`, `title`, `$comment`, `examples`) currently count as breaking ("unclassified change"); revisit before 1.0 together with the conditional-reach rule.
 
 ### Dry run
 
@@ -108,10 +113,10 @@ Notes on how it behaves:
 npm run release -- --dry-run --bump patch
 ```
 
-A dry run runs the gate (`npm test`, `npm run typecheck`, `npm run validate`), the breaking check and the version decision, and really builds the release files and notes in a temporary worktree. It creates no tag, pushes nothing and calls `gh` never. It writes `release-dry-run/` (git-ignored):
+A dry run runs the gate (`npm test`, `npm run typecheck`, `npm run validate`), the breaking check and the version decision, and really builds the release files and notes in a temporary worktree. It creates no tag, pushes nothing and never calls `gh`. It writes `release-dry-run/` (git-ignored):
 
 - `notes.md`, `open-points.sqlite`, `open-points-build.tar.gz` and `SHA256SUMS`: what would be published;
-- `plan.txt`: the steps of the run. `ran: ...` lines are steps that really ran in the temporary worktree (worktree add, build, `npm version`, `git add`, commit). `would run: ...` lines are the tag, push, `gh` and changelog steps that were skipped, some with a `# assumed ...` note where the run assumed what `gh` would have answered (no Release, no changelog PR). `would edit: ...` is the `CHANGELOG.md` change;
+- `plan.txt`: the steps of the run. `ran: ...` lines are steps that really ran in the temporary worktree (worktree add, build, `npm version`, `git add`, commit). `would run: ...` lines are the tag, push, `gh` and changelog steps that were skipped, some with a `# assumed ...` note where the run assumed what `gh` would have answered (the previous tag's Release published and complete, no Release for the new tag, no changelog PR). `would edit: ...` is the `CHANGELOG.md` change;
 - `decision.json`: the decision, the trigger, the previous tag and the report;
 - `issue.md`: the issue text, only when the decision is to refuse.
 
@@ -141,7 +146,7 @@ A run that fails before the tag is pushed deletes its local tag and leaves nothi
 For a real release (`npm run release -- --bump <bump>` or `--weekly`, which the workflow runs), in order:
 
 1. Requires a clean working tree (a release packages HEAD exactly), then runs the gate.
-2. Compares the trees, decides the version, and stops if the decision is to skip or refuse.
+2. Compares the trees, decides the version, and stops if the decision is to skip or refuse. Stops too if the new tag exists, or if the latest tag's GitHub Release is missing or a draft.
 3. In a temporary worktree at HEAD: `npm run build -- --today <date>`, writes the three files and the notes, sets the version in `package.json` and `package-lock.json`, force-adds `build/`, and commits `release vX.Y.Z` as `github-actions[bot]`.
 4. Tags the commit `vX.Y.Z`, annotated, with the notes as the message. Pushes only the tag. It never pushes a branch and never force-pushes.
 5. Creates the GitHub Release with the notes and the three files.
@@ -170,8 +175,8 @@ No tag exists yet, so the first release is `package.json`'s version, `v0.1.0`, w
 4. **Check the result:**
    - the tag `v0.1.0` exists (`git ls-remote --tags origin v0.1.0`);
    - the GitHub Release has three files;
-   - download them into one empty folder and run `shasum -a 256 -c SHA256SUMS`;
-   - `https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0.1.0/build/index.json` loads;
+   - download them into one empty folder and run `shasum -a 256 -c SHA256SUMS` (or `sha256sum -c SHA256SUMS` on Linux);
+   - `https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0.1.0/build/index.json` loads, and so does `https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0/build/index.json` (the floating one can take a few hours);
    - the changelog PR "Changelog for v0.1.0" is open;
    - after the site run, the Data page at op.iexj.com/data/ shows v0.1.0.
 5. **Merge the changelog PR.**
