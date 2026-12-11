@@ -141,6 +141,27 @@ test("a redirect retargeted elsewhere is breaking", () => {
   assertChange(compareTrees(before, after, "1.0.0"), "redirects.json#/us~1cards~1bank~1old", "major", /target changed/);
 });
 
+test("every move and redirect change carries its old and new id for the release notes", () => {
+  const before = { ...baseTree(), redirects: { "us/cards/bank/old": CARD, "us/cards/bank/gone": PROGRAM } };
+  const moved = withData(withoutData(baseTree(), CARD), { "data/us/cards/bank/card-new.json": "hash-card" });
+  const after = {
+    ...moved,
+    redirects: { [CARD]: "us/cards/bank/card-new", "us/cards/bank/old": "us/cards/bank/card-new", "us/cards/bank/stray": PROGRAM },
+  };
+  const redirects = compareTrees(before, after, "1.0.0").changes.flatMap((c) => (c.redirect ? [c.redirect] : []));
+  assert.deepEqual(redirects, [
+    { from: CARD, to: "us/cards/bank/card-new", kind: "moved" },
+    { from: "us/cards/bank/gone", to: null, kind: "removed" },
+    { from: "us/cards/bank/old", to: "us/cards/bank/card-new", kind: "retargeted" },
+    { from: "us/cards/bank/stray", to: PROGRAM, kind: "added" },
+  ]);
+});
+
+test("an id removed without a valid redirect carries no move", () => {
+  const after = { ...withoutData(baseTree(), CARD), redirects: { [CARD]: "us/cards/bank/nowhere" } };
+  assert.ok(compare(after).changes.every((c) => c.redirect === undefined));
+});
+
 test("a schema file removed is breaking", () => {
   const report = compare(changed((t) => delete t.schemas[STATE]));
   assertChange(report, STATE, "major", /schema file removed/);

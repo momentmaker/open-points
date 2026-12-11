@@ -1,4 +1,4 @@
-import type { BreakingReport } from "../../src/breaking.js";
+import type { BreakingReport, RedirectChange } from "../../src/breaking.js";
 import type { Dataset } from "../../src/dataset.js";
 import { date, plural } from "../../site/src/lib/format.js";
 import { whenText } from "../../site/src/lib/labels.js";
@@ -34,25 +34,41 @@ function kindCounts(kinds: EventKind[]): string {
   return [...counts].map(([kind, n]) => `${n} ${kind}`).join(", ");
 }
 
-function entityLines(input: NotesInput): { lines: string[]; added: number; corrected: number } {
+function redirectChanges(report: BreakingReport): RedirectChange[] {
+  return report.changes.flatMap((c) => (c.redirect === undefined ? [] : [c.redirect]));
+}
+
+const REDIRECT_NOTE: Record<RedirectChange["kind"], string> = { moved: "", added: " (new redirect)", retargeted: " (redirect target changed)", removed: "" };
+
+function redirectLine({ from, to, kind }: RedirectChange): string {
+  return to === null ? `- \`${from}\`: redirect removed` : `- \`${from}\` → \`${to}\`${REDIRECT_NOTE[kind]}`;
+}
+
+function entityLines(input: NotesInput, redirects: RedirectChange[]): { lines: string[]; added: number; corrected: number } {
   const { previousIds, changedEntityIds } = input;
   if (previousIds === null) return { lines: [`- Entities: ${changedEntityIds.length}`], added: 0, corrected: 0 };
-  const added = changedEntityIds.filter((id) => !previousIds.has(id)).length;
-  const corrected = changedEntityIds.length - added;
-  return { lines: [`- Entities added: ${added}`, `- Entities changed: ${corrected}`], added, corrected };
+  const moves = redirects.filter((r) => r.kind === "moved");
+  const moveTargets = new Set(moves.map((r) => r.to));
+  const added = changedEntityIds.filter((id) => !previousIds.has(id) && !moveTargets.has(id)).length;
+  const corrected = changedEntityIds.filter((id) => previousIds.has(id)).length;
+  const lines = [`- Entities added: ${added}`, `- Entities changed: ${corrected}`];
+  if (moves.length > 0) lines.push(`- Entities moved: ${moves.length}`);
+  return { lines, added, corrected };
 }
 
 export function releaseNotes(dataset: Dataset, input: NotesInput): string {
   const { version, previousDate } = input;
   const since = previousDate ?? daysBefore(input.date, FIRST_RELEASE_DAYS);
   const items = allPastItems(dataset, input.date).filter((i) => i.date > since && i.date <= input.date);
-  const entities = entityLines(input);
+  const redirects = redirectChanges(input.report);
+  const entities = entityLines(input, redirects);
 
   const lines = [`## ${version.startsWith("v") ? version : `v${version}`} — ${date(input.date)}`, "", summary(input.report), ""];
   if (previousDate === null) {
     lines.push(`This is the first release. What changed covers the ${FIRST_RELEASE_DAYS} days before it; earlier history is in each entity's timeline.`, "");
   }
   lines.push(...entities.lines, `- Changes: ${items.length}${items.length > 0 ? ` (${kindCounts(items.map((i) => i.kind))})` : ""}`, "");
+  if (redirects.length > 0) lines.push("### Moved ids", "", ...redirects.map(redirectLine), "");
   if (items.length > 0) {
     lines.push("### What changed", "", ...items.map((i) => `- Took effect ${whenText(i)}${i.exact ? "" : " (date uncertain)"}: ${i.text} ([link](${SITE}${i.path}))`), "");
   } else {

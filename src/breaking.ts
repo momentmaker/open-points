@@ -13,10 +13,17 @@ export interface Tree {
   dataFiles: ReadonlyMap<string, string>;
 }
 
+export interface RedirectChange {
+  from: string;
+  to: string | null;
+  kind: "moved" | "added" | "retargeted" | "removed";
+}
+
 export interface BreakingChange {
   pointer: string;
   what: string;
   minimum: Bump;
+  redirect?: RedirectChange;
 }
 
 export interface BreakingReport {
@@ -38,6 +45,7 @@ interface Found {
   pointer: string;
   what: string;
   effect: Effect;
+  redirect?: RedirectChange;
 }
 
 const BUMP_ORDER: readonly Bump[] = ["none", "patch", "minor", "major"];
@@ -54,7 +62,12 @@ export function compareTrees(before: Tree | null, after: Tree, previousVersion: 
     ...countryChanges(before.ids, after.ids),
     ...dataChanges(before.dataFiles, after.dataFiles),
   ];
-  const changes = found.map(({ pointer, what, effect }) => ({ pointer, what, minimum: bumpFor(effect, breakingBump) }));
+  const changes = found.map(({ pointer, what, effect, redirect }): BreakingChange => ({
+    pointer,
+    what,
+    minimum: bumpFor(effect, breakingBump),
+    ...(redirect === undefined ? {} : { redirect }),
+  }));
   const minimum = changes.reduce<Bump>((max, c) => (BUMP_ORDER.indexOf(c.minimum) > BUMP_ORDER.indexOf(max) ? c.minimum : max), "none");
   return { previous: previousVersion, changes, minimum };
 }
@@ -193,7 +206,8 @@ function idChanges(before: Tree, after: Tree): Found[] {
   for (const id of [...before.ids].filter((id) => !after.ids.has(id)).sort()) {
     const pointer = `data/${id}.json`;
     if (validRedirectTarget(after.redirects, after.ids, id)) {
-      found.push({ pointer, what: `id moved, redirected to "${after.redirects[id]}"`, effect: "data" });
+      const to = after.redirects[id];
+      found.push({ pointer, what: `id moved, redirected to "${to}"`, effect: "data", redirect: { from: id, to, kind: "moved" } });
     } else if (Object.hasOwn(after.redirects, id)) {
       found.push({ pointer, what: `id removed; its redirect to "${after.redirects[id]}" is not valid`, effect: "breaking" });
     } else {
@@ -208,15 +222,17 @@ function redirectChanges(before: Redirects, after: Redirects, idsBefore: Readonl
   const pointer = (key: string) => `redirects.json#/${escapeSegment(key)}`;
   for (const key of sortedUnion(Object.keys(before), Object.keys(after))) {
     if (!Object.hasOwn(after, key)) {
-      found.push({ pointer: pointer(key), what: "redirect removed", effect: "breaking" });
+      found.push({ pointer: pointer(key), what: "redirect removed", effect: "breaking", redirect: { from: key, to: null, kind: "removed" } });
     } else if (!Object.hasOwn(before, key)) {
-      if (!idsBefore.has(key)) found.push({ pointer: pointer(key), what: `redirect added to "${after[key]}"`, effect: "data" });
+      const redirect: RedirectChange = { from: key, to: after[key], kind: "added" };
+      if (!idsBefore.has(key)) found.push({ pointer: pointer(key), what: `redirect added to "${after[key]}"`, effect: "data", redirect });
     } else if (before[key] !== after[key]) {
       const follows = resolveId(after, before[key]) === after[key];
+      const redirect: RedirectChange = { from: key, to: after[key], kind: "retargeted" };
       found.push(
         follows
-          ? { pointer: pointer(key), what: `redirect follows its target's move to "${after[key]}"`, effect: "data" }
-          : { pointer: pointer(key), what: `redirect target changed from "${before[key]}" to "${after[key]}"`, effect: "breaking" },
+          ? { pointer: pointer(key), what: `redirect follows its target's move to "${after[key]}"`, effect: "data", redirect }
+          : { pointer: pointer(key), what: `redirect target changed from "${before[key]}" to "${after[key]}"`, effect: "breaking", redirect },
       );
     }
   }

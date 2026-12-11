@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { allPastItems } from "../../site/src/model/listable.js";
 import { boardDataset, dataset, entity, event, fee, cardState, withEvents, PREMIER, baseEntities, card } from "../../site/src/model/fixtures.js";
-import type { BreakingReport } from "../../src/breaking.js";
+import { compareTrees, treeFrom, type BreakingReport } from "../../src/breaking.js";
 import { releaseNotes } from "./notes.js";
 
 const TODAY = "2026-12-09";
@@ -107,4 +107,48 @@ test("the first release covers the last 30 days and says it is the first", () =>
   const older = allPastItems(boardDataset(), TODAY).filter((i) => i.date < "2026-11-09");
   assert.ok(older.length > 0);
   for (const i of older) assert.ok(!notes.includes(i.text), i.text);
+});
+
+const OLD = "us/cards/test-bank/old-name";
+const NEW = "us/cards/test-bank/new-name";
+const FRESH = "us/cards/test-bank/fresh";
+
+function treeOf(ids: string[], redirects: Record<string, string> = {}) {
+  return treeFrom({ schemas: {}, kinds: null, redirects: JSON.stringify(redirects), dataFiles: new Map(ids.map((id) => [`data/${id}.json`, `hash-${id}`])) });
+}
+
+function quietWeek(before: ReturnType<typeof treeOf>, after: ReturnType<typeof treeOf>, changedEntityIds: string[]) {
+  const quiet = dataset([...baseEntities(), withEvents(card(PREMIER, cardState()), [])]);
+  return releaseNotes(quiet, input({ report: compareTrees(before, after, "v0.1.0"), changedEntityIds, previousIds: before.ids }));
+}
+
+test("an id moved with its redirect is listed under Moved ids and counted as moved, not added", () => {
+  const notes = quietWeek(treeOf([PREMIER, OLD]), treeOf([PREMIER, NEW], { [OLD]: NEW }), [NEW]);
+  assert.ok(notes.includes("- Entities added: 0\n"), notes);
+  assert.ok(notes.includes("- Entities changed: 0\n"), notes);
+  assert.ok(notes.includes("- Entities moved: 1\n"), notes);
+  assert.ok(notes.includes(`### Moved ids\n\n- \`${OLD}\` → \`${NEW}\`\n`), notes);
+  assert.ok(!notes.includes("entity added."), notes);
+});
+
+test("a week that only changes redirects.json says what changed in the redirects", () => {
+  const notes = quietWeek(treeOf([PREMIER], { [OLD]: PREMIER }), treeOf([PREMIER], { [FRESH]: PREMIER }), []);
+  assert.ok(notes.includes("### Moved ids"), notes);
+  assert.ok(notes.includes(`- \`${FRESH}\` → \`${PREMIER}\` (new redirect)`), notes);
+  assert.ok(notes.includes(`- \`${OLD}\`: redirect removed`), notes);
+});
+
+test("a move and an addition in the same week are counted apart", () => {
+  const notes = quietWeek(treeOf([PREMIER, OLD]), treeOf([PREMIER, NEW, FRESH], { [OLD]: NEW }), [FRESH, NEW]);
+  assert.ok(notes.includes("- Entities added: 1\n"), notes);
+  assert.ok(notes.includes("- Entities moved: 1\n"), notes);
+  assert.ok(notes.includes("1 entity added."), notes);
+  assert.ok(notes.includes(`- \`${OLD}\` → \`${NEW}\``), notes);
+  assert.ok(!notes.includes(`\`${FRESH}\``), notes);
+});
+
+test("a week with no move prints no moved count and no Moved ids section", () => {
+  const notes = releaseNotes(boardDataset(), input());
+  assert.ok(!notes.includes("Entities moved"), notes);
+  assert.ok(!notes.includes("### Moved ids"), notes);
 });
