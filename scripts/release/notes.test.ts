@@ -9,7 +9,7 @@ const TODAY = "2026-12-09";
 const DATA_ONLY: BreakingReport = { previous: "v0.1.0", changes: [], minimum: "none" };
 
 const input = (overrides: Partial<Parameters<typeof releaseNotes>[1]> = {}) => ({
-  version: "0.2.0", date: TODAY, previousDate: "2026-12-01", report: DATA_ONLY, changedEntityIds: [PREMIER], ...overrides,
+  version: "0.2.0", date: TODAY, previousDate: "2026-12-01", report: DATA_ONLY, changedEntityIds: [PREMIER], previousIds: new Set([PREMIER]) as ReadonlySet<string> | null, ...overrides,
 });
 
 const siteText = (needle: string) => {
@@ -26,8 +26,8 @@ test("a fee change and an offer change are worded exactly as the site words them
   const notes = releaseNotes(boardDataset(), input());
   const fees = siteText("$795 → $895");
   const offers = siteText("100,000 → 130,000");
-  assert.ok(notes.includes(`- ${fees.text} ([link](https://op.iexj.com${fees.path}))`), notes);
-  assert.ok(notes.includes(`- ${offers.text} ([link](https://op.iexj.com${offers.path}))`), notes);
+  assert.ok(notes.includes(`- Took effect on Dec 5, 2026: ${fees.text} ([link](https://op.iexj.com${fees.path}))`), notes);
+  assert.ok(notes.includes(`- Took effect on Dec 2, 2026: ${offers.text} ([link](https://op.iexj.com${offers.path}))`), notes);
 });
 
 test("changes list newest first and only those after the previous release up to this one", () => {
@@ -58,24 +58,50 @@ test("a format change is listed in the summary instead", () => {
   assert.ok(notes.includes("`/schemas/card`: field added"));
 });
 
-test("counts: an entity first recorded after the previous release is added, others changed; events count by kind", () => {
-  const added = entity("us/cards/test-bank/fresh", cardState({ name: { en: "Fresh" } }), [], "2026-12-04");
-  const ds = dataset([...boardDataset().entities.values(), added]);
-  const notes = releaseNotes(ds, input({ changedEntityIds: [PREMIER, added.id] }));
-  assert.ok(notes.includes("Entities added: 1"), notes);
+test("an entity missing from the previous release is added, whatever its dates; others are changed", () => {
+  const backfilled = entity("us/cards/test-bank/backfilled", cardState({ name: { en: "Backfilled" } }), [], "2015-01-01");
+  const airport = entity("global/carriers/zz", { iata: "ZZ", name: { en: "Zed Air" }, program: null });
+  const ds = dataset([...boardDataset().entities.values(), backfilled, airport]);
+  const notes = releaseNotes(ds, input({ changedEntityIds: [PREMIER, backfilled.id, airport.id] }));
+  assert.ok(notes.includes("Entities added: 2"), notes);
   assert.ok(notes.includes("Entities changed: 1"), notes);
-  assert.ok(notes.includes("Events added: 3 (1 offer, 2 fee)"), notes);
 });
 
-test("a week with only corrections says how many entities were corrected", () => {
+test("the first release prints one entity count with no split", () => {
+  const notes = releaseNotes(boardDataset(), input({ previousIds: null, previousDate: null, changedEntityIds: [PREMIER, "us/cards/test-bank/basic"] }));
+  assert.ok(notes.includes("- Entities: 2\n"), notes);
+  assert.ok(!notes.includes("Entities added"), notes);
+});
+
+test("the change count equals the listed items and is split by their kinds", () => {
+  const notes = releaseNotes(boardDataset(), input({ previousDate: "2026-11-30" }));
+  const listed = notes.split("### What changed")[1].split("\n").filter((l) => l.startsWith("- "));
+  assert.equal(listed.length, 3);
+  assert.ok(notes.includes("- Changes: 3 (2 fee, 1 offer)"), notes);
+});
+
+test("an exact date and an uncertain window read as the site words them", () => {
+  const window = event("fee-window", { not_before: "2026-11-10", not_after: "2026-11-20" }, [{ op: "set", path: "/annual_fee", from: fee(79500), to: fee(89500) }]);
+  const ds = dataset([...baseEntities(), withEvents(card(PREMIER, cardState()), [window, event("fee-exact", "2026-11-25", [{ op: "set", path: "/annual_fee", from: fee(89500), to: fee(99500) }])])]);
+  const notes = releaseNotes(ds, input({ previousDate: "2026-11-01" }));
+  assert.ok(notes.includes("- Took effect between Nov 10, 2026 and Nov 20, 2026 (date uncertain): "), notes);
+  assert.ok(notes.includes("- Took effect on Nov 25, 2026: "), notes);
+});
+
+test("a version with a v prefix is not prefixed twice, one without gets it", () => {
+  assert.match(releaseNotes(boardDataset(), input({ version: "v0.2.0" })), /^## v0\.2\.0 — /);
+  assert.match(releaseNotes(boardDataset(), input({ version: "0.2.0" })), /^## v0\.2\.0 — /);
+});
+
+test("with no listable change, added entities and corrections are each reported", () => {
   const quiet = dataset([...baseEntities(), withEvents(card(PREMIER, cardState()), [])]);
-  const notes = releaseNotes(quiet, input({ changedEntityIds: [PREMIER, "us/cards/test-bank/basic"] }));
-  assert.ok(notes.includes("Corrections to 2 entities"), notes);
-  assert.ok(!notes.includes("What changed"), notes);
+  const notes = releaseNotes(quiet, input({ changedEntityIds: [PREMIER, "us/cards/test-bank/basic", "us/cards/test-bank/new"], previousIds: new Set([PREMIER, "us/cards/test-bank/basic"]) }));
+  assert.ok(notes.includes("1 entity added."), notes);
+  assert.ok(notes.includes("Corrections to 2 entities."), notes);
 });
 
 test("the first release covers the last 30 days and says it is the first", () => {
-  const notes = releaseNotes(boardDataset(), input({ previousDate: null, date: "2026-12-09" }));
+  const notes = releaseNotes(boardDataset(), input({ previousDate: null, previousIds: null, date: "2026-12-09" }));
   assert.ok(notes.includes("This is the first release"));
   assert.ok(notes.includes("$795 → $895"));
   const older = allPastItems(boardDataset(), TODAY).filter((i) => i.date < "2026-11-09");

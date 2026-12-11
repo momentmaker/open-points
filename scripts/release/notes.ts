@@ -1,11 +1,9 @@
 import type { BreakingReport } from "../../src/breaking.js";
 import type { Dataset } from "../../src/dataset.js";
-import { toWindow } from "../../src/dates.js";
-import { TIMELINE_KINDS } from "../../src/kinds.js";
-import type { Timeline } from "../../src/replay.js";
 import { date, plural } from "../../site/src/lib/format.js";
-import { datedEvents, type EventKind } from "../../site/src/model/events.js";
-import { allPastItems, cardsById, cardViews, pastListable } from "../../site/src/model/listable.js";
+import { whenText } from "../../site/src/lib/labels.js";
+import type { EventKind } from "../../site/src/model/events.js";
+import { allPastItems } from "../../site/src/model/listable.js";
 
 export interface NotesInput {
   version: string;
@@ -13,6 +11,7 @@ export interface NotesInput {
   previousDate: string | null;
   report: BreakingReport;
   changedEntityIds: string[];
+  previousIds: ReadonlySet<string> | null;
 }
 
 const SITE = "https://op.iexj.com";
@@ -29,45 +28,36 @@ function summary(report: BreakingReport): string {
   return ["Format changes:", ...format.map((c) => `- \`${c.pointer}\`: ${c.what}`)].join("\n");
 }
 
-function firstRecordedEnd(dataset: Dataset, id: string): string | null {
-  const entity = dataset.entities.get(id);
-  if (!entity || !TIMELINE_KINDS.has(entity.kind)) return null;
-  return toWindow((entity.json as Timeline).initial.effective).end;
-}
-
 function kindCounts(kinds: EventKind[]): string {
   const counts = new Map<EventKind, number>();
   for (const kind of kinds) counts.set(kind, (counts.get(kind) ?? 0) + 1);
   return [...counts].map(([kind, n]) => `${n} ${kind}`).join(", ");
 }
 
+function entityLines(input: NotesInput): { lines: string[]; added: number; corrected: number } {
+  const { previousIds, changedEntityIds } = input;
+  if (previousIds === null) return { lines: [`- Entities: ${changedEntityIds.length}`], added: 0, corrected: 0 };
+  const added = changedEntityIds.filter((id) => !previousIds.has(id)).length;
+  const corrected = changedEntityIds.length - added;
+  return { lines: [`- Entities added: ${added}`, `- Entities changed: ${corrected}`], added, corrected };
+}
+
 export function releaseNotes(dataset: Dataset, input: NotesInput): string {
-  const { version, previousDate, report, changedEntityIds } = input;
+  const { version, previousDate } = input;
   const since = previousDate ?? daysBefore(input.date, FIRST_RELEASE_DAYS);
-  const inWindow = (end: string) => end > since && end <= input.date;
+  const items = allPastItems(dataset, input.date).filter((i) => i.date > since && i.date <= input.date);
+  const entities = entityLines(input);
 
-  const added = changedEntityIds.filter((id) => {
-    const end = firstRecordedEnd(dataset, id);
-    return end !== null && end > (previousDate ?? "");
-  });
-  const cards = cardsById(cardViews(dataset, input.date));
-  const events = datedEvents(dataset).filter((e) => inWindow(e.end) && pastListable(e, cards, input.date));
-  const items = allPastItems(dataset, input.date).filter((i) => inWindow(i.date));
-
-  const lines = [`## ${version.startsWith("v") ? version : `v${version}`} — ${date(input.date)}`, "", summary(report), ""];
+  const lines = [`## ${version.startsWith("v") ? version : `v${version}`} — ${date(input.date)}`, "", summary(input.report), ""];
   if (previousDate === null) {
     lines.push(`This is the first release. What changed covers the ${FIRST_RELEASE_DAYS} days before it; earlier history is in each entity's timeline.`, "");
   }
-  lines.push(
-    `- Entities added: ${added.length}`,
-    `- Entities changed: ${changedEntityIds.length - added.length}`,
-    `- Events added: ${events.length}${events.length > 0 ? ` (${kindCounts(events.map((e) => e.kind))})` : ""}`,
-    "",
-  );
+  lines.push(...entities.lines, `- Changes: ${items.length}${items.length > 0 ? ` (${kindCounts(items.map((i) => i.kind))})` : ""}`, "");
   if (items.length > 0) {
-    lines.push("### What changed", "", ...items.map((i) => `- ${i.text} ([link](${SITE}${i.path}))`), "");
-  } else if (changedEntityIds.length > 0) {
-    lines.push(`Corrections to ${plural(changedEntityIds.length, "entity", "entities")}.`, "");
+    lines.push("### What changed", "", ...items.map((i) => `- Took effect ${whenText(i)}${i.exact ? "" : " (date uncertain)"}: ${i.text} ([link](${SITE}${i.path}))`), "");
+  } else {
+    if (entities.added > 0) lines.push(`${plural(entities.added, "entity", "entities")} added.`, "");
+    if (entities.corrected > 0) lines.push(`Corrections to ${plural(entities.corrected, "entity", "entities")}.`, "");
   }
   return `${lines.join("\n").trimEnd()}\n`;
 }
