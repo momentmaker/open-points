@@ -59,7 +59,7 @@ interface OpenPoints {
   entity(id: string): Found<EntityState> | null;
   card(id: string): Found<CardState> | null;
   program(id: string): Found<ProgramState> | null;
-  list(kind: Kind): Array<{ id: string; name: string }>;
+  list(kind: ListableKind): Array<{ id: string; name: string }>;
   routes(fromProgram: string, toCarrier: string, opts?: { holding?: string[]; maxHops?: number }): Route[];
   awardPrice(request: AwardRequest): AwardQuote;
   eligibility(card: string, history: HistoryEntry[]): Eligibility;
@@ -88,6 +88,7 @@ interface Found<S> {
 - **The tools** (`routes`, `awardPrice`, `eligibility`) are the existing functions in `src/routes.ts`, `src/awards.ts` and `src/rules.ts`, called with the view's dataset and date. Every id argument follows `redirects.json` first.
 - **`search`** reuses the site's alias index (`site/src/lib/palette.ts`, `site/src/model/search.ts`) over the entities that have pages; site-only results (tools) are left out. Matching is on the normalized query: exact names, ids and codes first, then names and ids that start with it, then ones that contain it. Results are ids with kinds and English names, at most `limit` (default 10).
 - **`changes`** lists dated changes that have happened by the view's date, newest first, in the site's wording (`site/src/model/listable.ts`), as `{ date, id, name, kind, audience, text, url }`, where `url` is the entity's op.iexj.com page (which lists the sources). `since` must be a real date.
+- `list()` covers kinds with names; `categories`, `airports` and `transfer-bonus` have none, so `list()` throws for them (use `entity(id)`).
 - **Replay errors.** The shipped data is validated, so replay errors shouldn't happen. If one does, the call throws with the entity id and the error, rather than return a state that might be wrong.
 
 ### 3.3 Low-level exports for iexj

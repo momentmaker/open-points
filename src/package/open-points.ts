@@ -70,6 +70,10 @@ export interface SearchResult {
   name: string;
 }
 
+export type ListableKind = Exclude<Kind, "categories" | "airports" | "transfer-bonus">;
+
+const UNNAMED_KINDS: ReadonlySet<string> = new Set(["categories", "airports", "transfer-bonus"]);
+
 export interface OpenPoints {
   readonly version: string;
   readonly asOfDate: string;
@@ -78,7 +82,7 @@ export interface OpenPoints {
   entity(id: string): AnyFound | null;
   card(id: string): Found<CardState> | null;
   program(id: string): Found<ProgramState> | null;
-  list(kind: Kind): Array<{ id: string; name: string }>;
+  list(kind: ListableKind): Array<{ id: string; name: string }>;
   routes(fromProgram: string, toCarrier: string, opts?: { holding?: string[]; maxHops?: number }): Route[];
   awardPrice(request: AwardRequest): AwardQuote;
   eligibility(card: string, history: HistoryEntry[]): Eligibility;
@@ -90,6 +94,25 @@ interface Data {
   version: string;
   dataset: Dataset;
   redirects: Redirects;
+}
+
+function knownAudience(audience: string): Audience {
+  if (audience !== "new" && audience !== "existing") throw new Error(`audience must be "new" or "existing", got "${audience}"`);
+  return audience;
+}
+
+function positiveLimit(limit: number | undefined): number | undefined {
+  if (limit !== undefined && !(Number.isInteger(limit) && limit > 0)) throw new Error(`limit must be a positive whole number, got ${limit}`);
+  return limit;
+}
+
+function listed(dataset: Dataset, kind: ListableKind, date: string): Array<{ id: string; name: string }> {
+  if (UNNAMED_KINDS.has(kind)) throw new Error(`list() has no names for "${kind}"`);
+  return [...dataset.entities.values()]
+    .filter((entity) => entity.kind === kind)
+    .map((entity) => entity.id)
+    .sort()
+    .map((id) => ({ id, name: entityName(dataset, id, date, id) }));
 }
 
 const withArticle = (kind: Kind) => (/^[aeiou]/.test(kind) ? `an ${kind}` : `a ${kind}`);
@@ -131,27 +154,22 @@ function view(data: Data, date: string, audience: Audience): OpenPoints {
     version: data.version,
     asOfDate: date,
     audience,
-    asOf: (next, opts = {}) => view(data, realDate(next), opts.audience ?? audience),
+    asOf: (next, opts = {}) => view(data, realDate(next), knownAudience(opts.audience ?? audience)),
     entity: (id) => find(data, id, date, audience),
     card: (id) => ofKind(find(data, id, date, audience), id, "card"),
     program: (id) => ofKind(find(data, id, date, audience), id, "program"),
-    list: (kind) =>
-      [...dataset.entities.values()]
-        .filter((entity) => entity.kind === kind)
-        .map((entity) => entity.id)
-        .sort()
-        .map((id) => ({ id, name: entityName(dataset, id, date, id) })),
+    list: (kind) => listed(dataset, kind, date),
     routes: (fromProgram, toCarrier, opts = {}) =>
       routes(dataset, resolve(fromProgram), resolve(toCarrier), { ...opts, holding: opts.holding?.map(resolve), ...at }),
     awardPrice: (request) => awardPrice(dataset, { ...request, program: resolve(request.program), carrier: resolve(request.carrier) }, at),
     eligibility: (card, history) => eligibility(dataset, resolve(card), resolvedHistory(redirects, history), at),
-    search: (text, opts = {}) => searchEntities(dataset, date, text, opts.limit ?? 10),
-    changes: (opts = {}) => changeItems(dataset, date, opts),
+    search: (text, opts = {}) => searchEntities(dataset, date, text, positiveLimit(opts.limit) ?? 10),
+    changes: (opts = {}) => changeItems(dataset, date, { ...opts, limit: positiveLimit(opts.limit) }),
   };
 }
 
 export function createOpenPoints(file: DatasetFile, opts: { asOf?: string; audience?: Audience; today?: () => string } = {}): OpenPoints {
   const today = opts.today ?? (() => localToday());
   const data = { version: file.version, dataset: datasetFromFile(file), redirects: file.redirects };
-  return view(data, realDate(opts.asOf ?? today()), opts.audience ?? "new");
+  return view(data, realDate(opts.asOf ?? today()), knownAudience(opts.audience ?? "new"));
 }

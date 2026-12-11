@@ -1,4 +1,4 @@
-export { createOpenPoints, type OpenPoints, type Found, type AnyFound, type ChangeItem, type SearchResult, type StateByKind } from "./open-points.js";
+export { createOpenPoints, type OpenPoints, type Found, type AnyFound, type ChangeItem, type ListableKind, type SearchResult, type StateByKind } from "./open-points.js";
 export type { DatasetFile } from "../dataset-file.js";
 export type * from "../types/schema.js";
 export { stateOf, type Dataset, type Entity } from "../state.js";

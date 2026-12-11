@@ -156,3 +156,27 @@ test("the real dataset answers for the Sapphire Reserve, finds it by name and li
   assert.equal(op.search("sapphire reserve")[0]?.id, "us/cards/chase/sapphire-reserve");
   assert.equal(op.changes({ limit: 5 }).length, 5);
 });
+
+test("list throws for the kinds without names, before looking at the data", () => {
+  const op = createOpenPoints(file({}), { today: TODAY });
+  for (const kind of ["categories", "airports", "transfer-bonus"]) {
+    assert.throws(() => op.list(kind as never), new RegExp(`^Error: list\\(\\) has no names for "${kind}"$`));
+  }
+  assert.deepEqual(op.list("card"), []);
+});
+
+test("an audience other than new or existing throws, naming it", () => {
+  const message = /^Error: audience must be "new" or "existing", got "Existing"$/;
+  assert.throws(() => createOpenPoints(file(), { today: TODAY, audience: "Existing" as never }), message);
+  assert.throws(() => createOpenPoints(file(), { today: TODAY }).asOf("2026-06-15", { audience: "Existing" as never }), message);
+});
+
+test("search and changes need a positive whole-number limit", () => {
+  const op = createOpenPoints(file(), { today: TODAY });
+  for (const limit of [0, -1, 1.5]) {
+    const message = new RegExp(`^Error: limit must be a positive whole number, got ${limit}$`);
+    assert.throws(() => op.search("test", { limit }), message);
+    assert.throws(() => op.changes({ limit }), message);
+  }
+  assert.equal(op.search("test", { limit: 1 }).length, 1);
+});
