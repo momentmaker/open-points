@@ -44,7 +44,7 @@ The repository root is the package. Root `package.json` (already named `open-poi
 ### 3.1 Two entry points, one API
 
 - **`open-points/core`** never imports a `node:` module, directly or through anything it reaches (the existing `browser-safe` test extends to it). It exports `createOpenPoints(dataset: DatasetFile): OpenPoints`, where `DatasetFile` is the shape of `build/dataset.json`. A caller fetches that file from jsDelivr or bundles it at build time.
-- **`open-points`** (Node) exports the same members as an `OpenPoints` bound to the package's own data, loaded lazily on first call from `build/dataset.json` next to it. It also exports `loadDataset(dir)` (reads a checkout's `data/` folder and `redirects.json` into a `DatasetFile`) and `createOpenPoints`.
+- **`open-points`** (Node) exports the same members as an `OpenPoints` bound to the package's own data, loaded lazily on first call from `build/dataset.json` next to it. It also exports `readDatasetFile(root)` (reads a checkout's `data/` folder, `redirects.json` and `package.json` version into a `DatasetFile`), `createOpenPoints`, and the existing `loadDataset(dataDir)` with its current signature.
 
 Modules shared with the site that import `src/dataset.ts` (which uses `node:fs`) switch to `src/state.ts` for `stateOf`, `Dataset` and `Entity`, so the core stays free of `node:`.
 
@@ -86,13 +86,13 @@ interface Found<S> {
   - `card()` or `program()` on an id of another kind throws, naming its real kind.
   - Non-timeline kinds (`categories`, `airports`, `transfer-bonus`) return their file's JSON as `state` with `uncertain: []`.
 - **The tools** (`routes`, `awardPrice`, `eligibility`) are the existing functions in `src/routes.ts`, `src/awards.ts` and `src/rules.ts`, called with the view's dataset and date. Every id argument follows `redirects.json` first.
-- **`search`** reuses the site's alias index (`site/src/lib/palette.ts`, `site/src/model/search.ts`) over entities and airports; site-only results (pages, tools) are left out. Results are ids with kinds and English names, best match first, at most `limit` (default 10).
-- **`changes`** lists dated changes, newest first, in the site's wording (`site/src/model/change-text.ts`), as `{ date, id, kind, name, text, sources }`. `since` must be a real date.
+- **`search`** reuses the site's alias index (`site/src/lib/palette.ts`, `site/src/model/search.ts`) over the entities that have pages; site-only results (tools) are left out. Matching is on the normalized query: exact names, ids and codes first, then names and ids that start with it, then ones that contain it. Results are ids with kinds and English names, at most `limit` (default 10).
+- **`changes`** lists dated changes that have happened by the view's date, newest first, in the site's wording (`site/src/model/listable.ts`), as `{ date, id, name, kind, audience, text, url }`, where `url` is the entity's op.iexj.com page (which lists the sources). `since` must be a real date.
 - **Replay errors.** The shipped data is validated, so replay errors shouldn't happen. If one does, the call throws with the entity id and the error, rather than return a state that might be wrong.
 
 ### 3.3 Low-level exports for iexj
 
-`open-points/core` also exports, under the names iexj imports today: `stateOf`, `replay`, `asOf` (the timeline version), `isVerified`, `toWindow`, `airportIndex`, `awardPrice`, `routes`, `canBook`, `convert`, `eligibility`, `resolveId`, and their types (`Dataset`, `Entity`, `Audience`, `Source`, `Timeline`, `TimelineEvent`, `Change`, `AwardQuote`, `AwardRequest`, `Cabin`, `Level`, `Points`, `Route`, `Hop`, `HistoryEntry`, `Eligibility`). They keep their current signatures. They're on `core` only, so the timeline `asOf` never collides with `OpenPoints.asOf`. `open-points` (Node) adds `loadDataset`.
+`open-points/core` also exports, under the names iexj imports today: `stateOf`, `replay`, `asOf` (the timeline version), `isVerified`, `toWindow`, `airportIndex`, `awardPrice`, `routes`, `canBook`, `convert`, `eligibility`, `resolveId`, and their types (`Dataset`, `Entity`, `Audience`, `Source`, `Timeline`, `TimelineEvent`, `Change`, `AwardQuote`, `AwardRequest`, `Cabin`, `Level`, `Points`, `Route`, `Hop`, `HistoryEntry`, `Eligibility`). They keep their current signatures. They're on `core` only, so the timeline `asOf` never collides with `OpenPoints.asOf`. `open-points` (Node) adds `loadDataset` and `readDatasetFile`.
 
 ### 3.4 API guard
 
@@ -100,7 +100,7 @@ A test lists the exported names of both entry points and compares them with a co
 
 ## 4. Generated types
 
-- `npm run types` reads `schema/v0/*.schema.json` with `json-schema-to-typescript` (dev dependency) and writes `src/types/schema.ts`: one committed file, one exported type per schema (`CardState`, `ProgramState`, `IssuerState`, `TransferState`, `CarrierState`, `AllianceState`, `RuleState`, `AwardChartState`, `HotelChartState`, `Timeline`, `TransferBonus`, `Categories`, `Airports`), with `common.schema.json`'s definitions (`Money`, date forms and the rest) written once.
+- `npm run types` reads `schema/v0/*.schema.json` with `json-schema-to-typescript` (dev dependency) and writes `src/types/schema.ts`: one committed file, one exported type per schema: the states (`CardState`, `ProgramState`, `IssuerState`, `TransferState`, `CarrierState`, `AllianceState`, `RuleState`, `AwardChartState`, `HotelChartState`), the per-kind files (`CardTimeline`, `ProgramTimeline`, `IssuerTimeline`, `TransferTimeline`, `CarrierTimeline`, `AllianceTimeline`, `RuleTimeline`, `AwardChartTimeline`, `HotelChartTimeline`), the generic `TimelineFile` (named so it never collides with the library's `Timeline`), and `TransferBonus`, `Categories`, `Airports`, with `common.schema.json`'s definitions (`Money`, date forms and the rest) written once.
 - **Kept in step.** A test regenerates the file in memory and compares it with the committed one. A schema change without `npm run types` fails CI.
 - **Looser, never stricter.** The generator ignores `if`/`then`/`else` (14 uses), so those spots come out a little wider than the schema. Valid data always type-checks. A test compiles a fixture that assigns real replayed states of every timeline kind to these types.
 - **Unknown stays visible.** A field the schema allows to be unknown is `T | null`; a field that can be known-absent also allows `"none"`.
@@ -120,10 +120,10 @@ A test lists the exported names of both entry points and compares them with a co
 | `search <text> [--limit <n>]` | Ids, kinds and names |
 | `changes [--since YYYY-MM-DD] [--limit <n>]` | Recent changes in the site's wording |
 
-- **Shared flags:** `--as-of YYYY-MM-DD`, `--audience new|existing`, `--json` (prints the library's return value as JSON, for scripts), `--help`, `--version`.
+- **Shared flags:** `--as-of YYYY-MM-DD`, `--audience new|existing`, `--json` (prints the library's return value as JSON, for scripts), `--dataset <file.json>` (answer from that `dataset.json` instead of the bundled one, such as a newer copy from jsDelivr), `--help`, `--version` (the package version and the dataset version).
 - **History file:** a JSON array of the library's `HistoryEntry` (`card`, `opened`, `closed`, `bonus_received`, `authorized_user`). The CLI validates it and names the first bad entry and field.
 - **Wording.** Human output uses the site's wording modules (`site/src/model/`, `site/src/lib/format.ts`, `labels.ts`), so the CLI never contradicts the site. Dates print as `Dec 10, 2026`; points and money as the site prints them.
-- **Exit codes:** `0` answered (even when the answer is "unknown"); `1` not found or bad input (an unknown id lists up to 3 close ids from `search`); `2` usage. Errors go to stderr in plain sentences.
+- **Exit codes:** `0` answered (even when the answer is "unknown"); `1` not found or a bad input file (an unknown id lists up to 3 close ids from `search`; a bad history file names the entry and field); `2` usage (an unknown command or flag, a missing argument, or a bad flag value such as `--as-of 2026-02-30`). Errors go to stderr in plain sentences.
 
 ## 6. Publishing
 
