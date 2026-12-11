@@ -21,7 +21,7 @@ The dataset's rule carries over: a wrong answer is worse than "unknown". Release
   - MINOR: a new optional field, a new entity kind, a new country.
   - PATCH: data only.
 - **0.x:** a breaking change needs at least a minor bump. From 1.0.0 it needs a major.
-- **The first release is `v0.1.0`**, the version already in `package.json`. It's cut by hand.
+- **The first release is `v0.1.0`**, the version already in `package.json`. It's cut by hand. Until it exists, the weekly run only logs "No release yet; cut v<version> by hand first." and opens no issue.
 - **Weekly patch (owner decision, 2026-12-10).** Every Monday at 09:00 UTC, the release workflow compares `main` with the latest tag:
   - **No change under `data/`:** skip, with a line in the run summary.
   - **`data/` changed and nothing under `schema/` did, and `check-breaking` (§4) allows a patch:** release the next patch automatically.
@@ -116,13 +116,13 @@ Attached to each GitHub Release, built in the job, never committed:
 
 ## 8. Site
 
-- `site.yml` checks out with tags (`fetch-depth: 0`) and passes the latest release tag to the build as `OP_RELEASE`, read with `git describe --tags --abbrev=0 --match 'v*'` and left unset when there's no tag.
+- `site.yml` checks out with tags (`fetch-depth: 0`) and passes the latest release tag to the build as `OP_RELEASE`, read with `git tag --list 'v*' --sort=-v:refname` (release tags sit on commits outside `main`, which `git describe` can't reach) and left unset when there's no tag.
 - The Data page's `releases` and `cdn` channels go live when `OP_RELEASE` is set:
   - **Releases:** "Latest: vX.Y.Z", linking the GitHub Release.
   - **CDN:** the jsDelivr pattern `https://cdn.jsdelivr.net/gh/momentmaker/open-points@vX.Y.Z/<path>`, with an example (`build/index.json`), plus the `@v0` floating form and its caching note.
 - `npm` stays off until Stage 4 B.
 - The Dataset JSON-LD gains `version` and a `DataDownload` for the SQLite file when a release exists.
-- A new release triggers a site rebuild (`release: published` → `site.yml`), so the Data page shows the new version.
+- The release job starts a site rebuild with `gh workflow run site.yml --ref main`, so the Data page shows the new version. A `release: published` trigger would not work: GitHub doesn't start other workflows for events made with the job's own token, and `workflow_dispatch` is the exception.
 
 ## 9. Testing
 

@@ -41,4 +41,4 @@ Spec: `docs/superpowers/specs/2026-11-29-open-points-v1-design.md`
 **Goal**: npm package and CLI, generated types, `redirects.json`, `check-breaking`, release workflow, SQLite asset, a site for people to browse the data at op.iexj.com, `llms.txt`, and a rewritten README as the last step.
 **Success Criteria**: A tagged 0.x release is installable from npm and served from jsDelivr; op.iexj.com is live.
 **Tests**: check-breaking, package exports, CLI.
-**Status**: Not Started
+**Status**: In Progress. A (versioned releases: `redirects.json`, `check-breaking`, the release workflow, the SQLite asset, the site's release links) is built and waiting for the first release; the runbook is in `docs/releases.md`. B (npm package, CLI, generated types) and D (README rewrite) are not started.
