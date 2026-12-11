@@ -9,7 +9,7 @@ const TODAY = "2026-12-09";
 const DATA_ONLY: BreakingReport = { previous: "v0.1.0", changes: [], minimum: "none" };
 
 const input = (overrides: Partial<Parameters<typeof releaseNotes>[1]> = {}) => ({
-  version: "0.2.0", date: TODAY, previousDate: "2026-12-01", report: DATA_ONLY, changedEntityIds: [PREMIER], previousIds: new Set([PREMIER]) as ReadonlySet<string> | null, ...overrides,
+  version: "0.2.0", date: TODAY, previousDate: "2026-12-01", report: DATA_ONLY, codeChanged: false, changedEntityIds: [PREMIER], previousIds: new Set([PREMIER]) as ReadonlySet<string> | null, ...overrides,
 });
 
 const siteText = (needle: string) => {
@@ -49,6 +49,19 @@ test("a window with an uncertain date counts by its end", () => {
 
 test("a data-only release says so", () => {
   assert.match(releaseNotes(boardDataset(), input()), /\nData only\n/);
+});
+
+test("a release whose code changed doesn't call itself data only, and links the code changes", () => {
+  const notes = releaseNotes(boardDataset(), input({ codeChanged: true }));
+  assert.ok(!notes.includes("Data only"), notes);
+  assert.match(notes, /\nNo format changes\. Code changed: \[v0\.1\.0\.\.\.v0\.2\.0\]\(https:\/\/github\.com\/momentmaker\/open-points\/compare\/v0\.1\.0\.\.\.v0\.2\.0\)\n/);
+});
+
+test("a format change and a code change are both listed", () => {
+  const report: BreakingReport = { previous: "v0.1.0", minimum: "minor", changes: [{ pointer: "/schemas/card", what: "field added", minimum: "minor" }] };
+  const notes = releaseNotes(boardDataset(), input({ report, codeChanged: true }));
+  assert.ok(notes.includes("`/schemas/card`: field added"));
+  assert.ok(notes.includes("Code changed: [v0.1.0...v0.2.0](https://github.com/momentmaker/open-points/compare/v0.1.0...v0.2.0)"), notes);
 });
 
 test("a format change is listed in the summary instead", () => {

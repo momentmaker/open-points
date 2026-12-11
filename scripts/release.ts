@@ -72,6 +72,7 @@ function main(): number {
     dataDate: committerDate(root, "HEAD", "data/"),
     previousDate: previousTag === null ? null : committerDate(root, previousTag),
     report,
+    codeChanged: changed.codeChanged,
     changedEntityIds: changedEntityIds(before, after),
     previousIds: before?.ids ?? null,
     repository: process.env.GITHUB_REPOSITORY ?? null,

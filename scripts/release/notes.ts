@@ -10,11 +10,13 @@ export interface NotesInput {
   date: string;
   previousDate: string | null;
   report: BreakingReport;
+  codeChanged: boolean;
   changedEntityIds: string[];
   previousIds: ReadonlySet<string> | null;
 }
 
 const SITE = "https://op.iexj.com";
+const REPO = "https://github.com/momentmaker/open-points";
 const FIRST_RELEASE_DAYS = 30;
 const DAY_MS = 86_400_000;
 
@@ -22,10 +24,18 @@ function daysBefore(iso: string, days: number): string {
   return new Date(Date.parse(`${iso}T00:00:00Z`) - days * DAY_MS).toISOString().slice(0, 10);
 }
 
-function summary(report: BreakingReport): string {
-  const format = report.changes.filter((c) => c.minimum !== "patch" && c.minimum !== "none");
-  if (format.length === 0) return "Data only";
-  return ["Format changes:", ...format.map((c) => `- \`${c.pointer}\`: ${c.what}`)].join("\n");
+function codeLine(input: NotesInput, tag: string): string | null {
+  const previous = input.report.previous;
+  if (!input.codeChanged || previous === null) return null;
+  return `Code changed: [${previous}...${tag}](${REPO}/compare/${previous}...${tag})`;
+}
+
+function summary(input: NotesInput, tag: string): string {
+  const format = input.report.changes.filter((c) => c.minimum !== "patch" && c.minimum !== "none");
+  const code = codeLine(input, tag);
+  if (format.length === 0) return code === null ? "Data only" : `No format changes. ${code}`;
+  const lines = ["Format changes:", ...format.map((c) => `- \`${c.pointer}\`: ${c.what}`)];
+  return (code === null ? lines : [...lines, "", code]).join("\n");
 }
 
 function kindCounts(kinds: EventKind[]): string {
@@ -63,7 +73,8 @@ export function releaseNotes(dataset: Dataset, input: NotesInput): string {
   const redirects = redirectChanges(input.report);
   const entities = entityLines(input, redirects);
 
-  const lines = [`## ${version.startsWith("v") ? version : `v${version}`} — ${date(input.date)}`, "", summary(input.report), ""];
+  const tag = version.startsWith("v") ? version : `v${version}`;
+  const lines = [`## ${tag} — ${date(input.date)}`, "", summary(input, tag), ""];
   if (previousDate === null) {
     lines.push(`This is the first release. What changed covers the ${FIRST_RELEASE_DAYS} days before it; earlier history is in each entity's timeline.`, "");
   }

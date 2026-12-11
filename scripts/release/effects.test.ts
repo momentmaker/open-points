@@ -36,6 +36,7 @@ function scripted(replies: (cmd: string, args: readonly string[], cwd: string) =
     dataDate: "2026-12-13",
     previousDate: "2026-12-07",
     report: { previous: "v0.1.0", changes: [], minimum: "patch" },
+    codeChanged: false,
     changedEntityIds: [],
     previousIds: null,
     repository: null,
