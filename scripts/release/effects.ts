@@ -4,7 +4,7 @@ import { join } from "node:path";
 import type { BreakingReport } from "../../src/breaking.js";
 import { loadDataset } from "../../src/dataset.js";
 import { prependChangelog, tagMessageNotes, writeReleaseFiles } from "./files.js";
-import { ISSUE_TITLE, type Effects, type Prepared } from "./flow.js";
+import { ISSUE_TITLE, type Effects, type Prepared, type ReleaseState } from "./flow.js";
 import { commitOf, committerDate, run, tagExists } from "./git.js";
 import { releaseNotes } from "./notes.js";
 
@@ -112,6 +112,18 @@ export function gitHubEffects(ctx: ReleaseContext): Effects {
     return path;
   };
 
+  const releaseState = (tag: string): ReleaseState | null => {
+    let text: string;
+    try {
+      text = runCommand(commands.releaseView(tag), ctx.root);
+    } catch (e) {
+      if (/release not found/i.test((e as Error).message)) return null;
+      throw e;
+    }
+    const view = JSON.parse(text) as { isDraft: boolean; assets: { name: string; state: string }[] };
+    return { isDraft: view.isDraft, assets: view.assets.map(({ name, state }) => ({ name, state })) };
+  };
+
   const cleanUp = (): void => {
     const failures: string[] = [];
     for (const dir of worktrees.splice(0)) {
@@ -179,17 +191,9 @@ export function gitHubEffects(ctx: ReleaseContext): Effects {
       cleanUp();
     },
 
-    releaseState(tag) {
-      let text: string;
-      try {
-        text = runCommand(commands.releaseView(tag), ctx.root);
-      } catch (e) {
-        if (/release not found/i.test((e as Error).message)) return null;
-        throw e;
-      }
-      const view = JSON.parse(text) as { isDraft: boolean; assets: { name: string; state: string }[] };
-      return { isDraft: view.isDraft, assets: view.assets.map(({ name, state }) => ({ name, state })) };
-    },
+    releaseState,
+
+    previousReleaseState: releaseState,
 
     createRelease: (prepared) => void runCommand(commands.releaseCreate(prepared), ctx.root),
 
@@ -246,6 +250,10 @@ export function dryRunEffects(real: Effects, plan: string[]): Effects {
     releaseState(tag) {
       would(commands.releaseView(tag), "   # assumed missing; a draft is deleted (tag kept) and created fresh");
       return null;
+    },
+    previousReleaseState(tag) {
+      would(commands.releaseView(tag), "   # the previous Release; assumed published and complete");
+      return { isDraft: false, assets: [] };
     },
     createRelease: (prepared) => would(commands.releaseCreate(prepared)),
     deleteDraftRelease: (tag) => would(commands.releaseDelete(tag)),

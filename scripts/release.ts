@@ -3,11 +3,12 @@ import { appendFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSyn
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { compareTrees, reportText } from "../src/breaking.js";
-import { decideRelease, type ReleaseDecision } from "../src/release-version.js";
+import { decideRelease } from "../src/release-version.js";
 import { parseReleaseArgs, type ReleaseArgs } from "./release/args.js";
 import { dryRunEffects, gitHubEffects } from "./release/effects.js";
 import { NOTES } from "./release/files.js";
 import { issueBody, runFlow } from "./release/flow.js";
+import { decisionLine, summaryText, type SummaryInput } from "./release/summary.js";
 import { changedEntityIds, changedPaths, classifyPaths, commitOf, committerDate, latestTag, run, treeAt } from "./release/git.js";
 
 const root = join(import.meta.dirname, "..");
@@ -35,27 +36,9 @@ function runUrl(): string | null {
   return GITHUB_SERVER_URL && GITHUB_REPOSITORY && GITHUB_RUN_ID ? `${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}` : null;
 }
 
-function decisionLine(decision: ReleaseDecision): string {
-  switch (decision.action) {
-    case "release":
-      return `release ${decision.tag}`;
-    case "retry":
-      return `retry ${decision.tag}`;
-    case "skip":
-      return `skip: ${decision.reason}`;
-    case "refuse":
-      return `refuse: ${decision.reason}`;
-  }
-}
-
-function writeSummary(args: ReleaseArgs, decision: ReleaseDecision, report: string, notes: string | null, errors: string[], exitCode: number): void {
+function writeSummary(summary: SummaryInput): void {
   const path = process.env.GITHUB_STEP_SUMMARY;
-  if (!path) return;
-  const lines = [`## Release${args.dryRun ? " (dry run)" : ""}`, "", `**Decision:** ${decisionLine(decision)}`, "", `**Exit:** ${exitCode}`, ""];
-  if (errors.length > 0) lines.push("### Problems", "", ...errors.map((e) => `> ${e.replace(/\n/g, "\n> ")}`), "");
-  if (notes !== null) lines.push("### Notes", "", notes.replace(/^(#+) /gm, "#$1 "), "");
-  lines.push(report.replace(/^## /m, "### "));
-  appendFileSync(path, `${lines.join("\n")}\n`);
+  if (path) appendFileSync(path, summaryText(summary));
 }
 
 function main(): number {
@@ -100,7 +83,7 @@ function main(): number {
   const errors: string[] = [];
   try {
     exitCode = runFlow(
-      { decision, trigger: args.trigger, issueBody: body },
+      { decision, trigger: args.trigger, issueBody: body, previousTag },
       fx,
       (line) => console.log(line),
       (line) => {
@@ -114,7 +97,7 @@ function main(): number {
   } finally {
     const notesPath = join(outDir, NOTES);
     const notes = existsSync(notesPath) ? readFileSync(notesPath, "utf-8") : null;
-    writeSummary(args, decision, reportMarkdown, notes, errors, exitCode);
+    writeSummary({ dryRun: args.dryRun, decision, report: reportMarkdown, notes, errors, exitCode });
     if (args.dryRun) {
       if (body !== "") writeFileSync(join(DRY_RUN_DIR, "issue.md"), body);
       writeFileSync(join(DRY_RUN_DIR, "plan.txt"), `${plan.join("\n")}\n`);

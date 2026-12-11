@@ -109,7 +109,7 @@ function retryOver(view: string): { code: number; ran: string[] } {
     runSiteWorkflow: () => undefined,
     cleanUp: () => undefined,
   };
-  const code = runFlow({ decision: { action: "retry", tag: "v0.1.1" }, trigger: { kind: "retry", tag: "v0.1.1" }, issueBody: "" }, fx, () => undefined);
+  const code = runFlow({ decision: { action: "retry", tag: "v0.1.1" }, trigger: { kind: "retry", tag: "v0.1.1" }, issueBody: "", previousTag: "v0.1.1" }, fx, () => undefined);
   return { code, ran };
 }
 
@@ -147,4 +147,12 @@ test("a published Release with a file not in state uploaded exits 1 with no gh w
   const { code, ran } = retryOver(JSON.stringify({ isDraft: false, assets: ALL.map((n, i) => asset(n, i === 0 ? "starter" : "uploaded")) }));
   assert.equal(code, 1);
   assert.deepEqual(ran.filter(isWrite), []);
+});
+
+test("the previous Release's state is read with gh release view, and a missing Release reads as null", () => {
+  const draft = scripted(() => '{"isDraft":true,"assets":[]}');
+  assert.deepEqual(draft.fx.previousReleaseState("v0.1.0"), { isDraft: true, assets: [] });
+  assert.deepEqual(draft.ran, ["gh release view v0.1.0 --json isDraft,assets"]);
+  const missing = scripted(() => new Error("gh release view failed:\nrelease not found"));
+  assert.equal(missing.fx.previousReleaseState("v0.1.0"), null);
 });

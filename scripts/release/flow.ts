@@ -29,6 +29,7 @@ export interface Effects {
   pushTag(tag: string): void;
   abandon(tag: string): void;
   releaseState(tag: string): ReleaseState | null;
+  previousReleaseState(tag: string): ReleaseState | null;
   createRelease(prepared: Prepared): void;
   deleteDraftRelease(tag: string): void;
   changelogPrExists(tag: string): boolean;
@@ -43,6 +44,7 @@ export interface FlowInput {
   decision: ReleaseDecision;
   trigger: Trigger;
   issueBody: string;
+  previousTag: string | null;
 }
 
 type Log = (line: string) => void;
@@ -126,9 +128,20 @@ function finish(prepared: Prepared, fx: Effects, logs: Logs): number {
   return cleanUp(fx, logs) ? 0 : 1;
 }
 
-function release(tag: string, version: string, fx: Effects, logs: Logs): number {
+function unfinishedPrevious(previousTag: string | null, fx: Effects): string | null {
+  if (previousTag === null) return null;
+  const state = fx.previousReleaseState(previousTag);
+  return state === null || state.isDraft ? previousTag : null;
+}
+
+function release(tag: string, version: string, previousTag: string | null, fx: Effects, logs: Logs): number {
   if (fx.tagExists(tag)) {
     logs.error(`${tag} already exists, so this run stops. To finish its Release or changelog PR, use retry. ${retryHint(tag)}`);
+    return 1;
+  }
+  const unfinished = unfinishedPrevious(previousTag, fx);
+  if (unfinished !== null) {
+    logs.error(`${unfinished} was tagged but its Release isn't finished; run the release workflow with retry: ${unfinished} first.\n${retryHint(unfinished)}`);
     return 1;
   }
   let prepared: Prepared;
@@ -165,22 +178,31 @@ function retry(tag: string, fx: Effects, logs: Logs): number {
   return finish(prepared, fx, logs);
 }
 
-export function runFlow(input: FlowInput, fx: Effects, log: Log, error: Log = log): number {
+function decide(input: FlowInput, fx: Effects, logs: Logs): number {
   const { decision } = input;
-  const logs = { info: log, error };
   switch (decision.action) {
     case "skip":
-      log(decision.reason);
+      logs.info(decision.reason);
       return 0;
     case "refuse": {
       const manual = input.trigger.kind === "manual";
-      (manual ? error : log)(decision.reason);
+      (manual ? logs.error : logs.info)(decision.reason);
       if (decision.openIssue) fx.updateReleaseIssue(input.issueBody);
       return manual ? 1 : 0;
     }
     case "release":
-      return release(decision.tag, decision.version, fx, logs);
+      return release(decision.tag, decision.version, input.previousTag, fx, logs);
     case "retry":
       return retry(decision.tag, fx, logs);
+  }
+}
+
+export function runFlow(input: FlowInput, fx: Effects, log: Log, error: Log = log): number {
+  const logs = { info: log, error };
+  try {
+    return decide(input, fx, logs);
+  } catch (e) {
+    error(`The release run stopped:\n${message(e)}`);
+    return 1;
   }
 }
