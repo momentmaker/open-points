@@ -1,0 +1,12 @@
+{
+  "id": "global/carriers/ho",
+  "as_of": "2026-12-11",
+  "state": {
+    "iata": "HO",
+    "name": {
+      "en": "Juneyao Airlines"
+    },
+    "program": null
+  },
+  "verified": true
+}

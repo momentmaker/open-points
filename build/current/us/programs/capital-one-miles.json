@@ -1,0 +1,17 @@
+{
+  "id": "us/programs/capital-one-miles",
+  "as_of": "2026-12-11",
+  "state": {
+    "bookable": "none",
+    "links": {
+      "official": "https://www.capitalone.com/learn-grow/money-management/venture-miles-transfer-partnerships/"
+    },
+    "name": {
+      "en": "Capital One Miles"
+    },
+    "operator": "none",
+    "pooling": null,
+    "type": "bank"
+  },
+  "verified": true
+}

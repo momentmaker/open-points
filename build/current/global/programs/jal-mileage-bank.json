@@ -1,0 +1,37 @@
+{
+  "id": "global/programs/jal-mileage-bank",
+  "as_of": "2026-12-11",
+  "state": {
+    "bookable": {
+      "default": "alliance",
+      "exclude": null,
+      "include": {
+        "af": {
+          "note": null
+        },
+        "ek": {
+          "note": null
+        },
+        "ga": {
+          "note": null
+        },
+        "la": {
+          "note": null
+        },
+        "mu": {
+          "note": null
+        }
+      }
+    },
+    "links": {
+      "official": null
+    },
+    "name": {
+      "en": "JAL Mileage Bank"
+    },
+    "operator": "global/carriers/jl",
+    "pooling": null,
+    "type": "airline"
+  },
+  "verified": true
+}

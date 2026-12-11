@@ -1,0 +1,12 @@
+{
+  "id": "global/carriers/am",
+  "as_of": "2026-12-11",
+  "state": {
+    "iata": "AM",
+    "name": {
+      "en": "Aeromexico"
+    },
+    "program": "global/programs/aeromexico-rewards"
+  },
+  "verified": true
+}

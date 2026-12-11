@@ -1,0 +1,42 @@
+{
+  "id": "us/rules/chase/one-business-card-in-30-days",
+  "as_of": "2026-12-11",
+  "state": {
+    "applies_to": {
+      "cards": [
+        "us/cards/chase/ihg-business",
+        "us/cards/chase/ink-business-cash",
+        "us/cards/chase/ink-business-preferred",
+        "us/cards/chase/ink-business-unlimited",
+        "us/cards/chase/southwest-performance-business",
+        "us/cards/chase/southwest-premier-business",
+        "us/cards/chase/united-business",
+        "us/cards/chase/united-club-business",
+        "us/cards/chase/world-of-hyatt-business"
+      ]
+    },
+    "effect": "no-approval",
+    "issuer": "us/issuers/chase",
+    "params": {
+      "counts": {
+        "authorized_user": false,
+        "card_types": null,
+        "issuers": "same",
+        "reports_to_personal_credit": null,
+        "segments": [
+          "business"
+        ]
+      },
+      "max_existing": 0,
+      "window": {
+        "days": 30
+      }
+    },
+    "status": "active",
+    "summary": {
+      "en": "Chase usually approves at most one business card in 30 days. Widely reported; Chase doesn't publish it."
+    },
+    "type": "new-account-limit"
+  },
+  "verified": false
+}

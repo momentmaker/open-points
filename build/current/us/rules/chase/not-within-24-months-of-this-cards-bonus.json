@@ -1,0 +1,38 @@
+{
+  "id": "us/rules/chase/not-within-24-months-of-this-cards-bonus",
+  "as_of": "2026-12-11",
+  "state": {
+    "applies_to": {
+      "cards": [
+        "us/cards/chase/aer-lingus",
+        "us/cards/chase/british-airways",
+        "us/cards/chase/freedom-flex",
+        "us/cards/chase/freedom-unlimited",
+        "us/cards/chase/iberia",
+        "us/cards/chase/marriott-bountiful",
+        "us/cards/chase/united-business",
+        "us/cards/chase/united-club",
+        "us/cards/chase/united-club-business",
+        "us/cards/chase/united-explorer",
+        "us/cards/chase/united-gateway",
+        "us/cards/chase/united-quest",
+        "us/cards/chase/world-of-hyatt"
+      ]
+    },
+    "effect": "no-approval",
+    "issuer": "us/issuers/chase",
+    "params": {
+      "lookback": {
+        "months": 24
+      },
+      "on": "this-card",
+      "trigger": "bonus-received"
+    },
+    "status": "active",
+    "summary": {
+      "en": "The card isn't available to you if you received its new cardmember bonus in the past 24 months."
+    },
+    "type": "bonus-lookback"
+  },
+  "verified": true
+}

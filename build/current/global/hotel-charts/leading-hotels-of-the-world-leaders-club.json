@@ -1,0 +1,18 @@
+{
+  "id": "global/hotel-charts/leading-hotels-of-the-world-leaders-club",
+  "as_of": "2026-12-11",
+  "state": {
+    "categories": null,
+    "dynamic": {
+      "cap": null,
+      "floor": 4000
+    },
+    "notes": {
+      "free_night": null,
+      "other": "Points prices follow each hotel's published cash rate, taxes and fees are charged on top of award stays, and you won't see the exact amount until you have enough points to book."
+    },
+    "pricing": "dynamic",
+    "program": "global/programs/leading-hotels-of-the-world-leaders-club"
+  },
+  "verified": false
+}

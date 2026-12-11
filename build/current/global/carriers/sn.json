@@ -1,0 +1,12 @@
+{
+  "id": "global/carriers/sn",
+  "as_of": "2026-12-11",
+  "state": {
+    "iata": "SN",
+    "name": {
+      "en": "Brussels Airlines"
+    },
+    "program": null
+  },
+  "verified": true
+}

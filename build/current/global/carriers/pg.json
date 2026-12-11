@@ -1,0 +1,12 @@
+{
+  "id": "global/carriers/pg",
+  "as_of": "2026-12-11",
+  "state": {
+    "iata": "PG",
+    "name": {
+      "en": "Bangkok Airways"
+    },
+    "program": null
+  },
+  "verified": true
+}

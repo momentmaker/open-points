@@ -1,0 +1,14 @@
+{
+  "id": "us/issuers/citi",
+  "as_of": "2026-12-11",
+  "state": {
+    "links": {
+      "official": "https://www.citi.com"
+    },
+    "name": {
+      "en": "Citi"
+    },
+    "parent": "none"
+  },
+  "verified": true
+}

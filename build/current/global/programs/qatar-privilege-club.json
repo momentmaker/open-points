@@ -1,0 +1,52 @@
+{
+  "id": "global/programs/qatar-privilege-club",
+  "as_of": "2026-12-11",
+  "state": {
+    "bookable": {
+      "default": "alliance",
+      "exclude": null,
+      "include": {
+        "4z": {
+          "note": null
+        },
+        "b6": {
+          "note": null
+        },
+        "ga": {
+          "note": null
+        },
+        "la": {
+          "note": null
+        },
+        "me": {
+          "note": null
+        },
+        "mf": {
+          "note": null
+        },
+        "pg": {
+          "note": null
+        },
+        "pr": {
+          "note": null
+        },
+        "va": {
+          "note": null
+        },
+        "wb": {
+          "note": null
+        }
+      }
+    },
+    "links": {
+      "official": null
+    },
+    "name": {
+      "en": "Qatar Airways Privilege Club"
+    },
+    "operator": "global/carriers/qr",
+    "pooling": null,
+    "type": "airline"
+  },
+  "verified": true
+}

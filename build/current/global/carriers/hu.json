@@ -1,0 +1,12 @@
+{
+  "id": "global/carriers/hu",
+  "as_of": "2026-12-11",
+  "state": {
+    "iata": "HU",
+    "name": {
+      "en": "Hainan Airlines"
+    },
+    "program": "global/programs/hainan-fortune-wings-club"
+  },
+  "verified": true
+}

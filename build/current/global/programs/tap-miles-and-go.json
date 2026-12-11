@@ -1,0 +1,34 @@
+{
+  "id": "global/programs/tap-miles-and-go",
+  "as_of": "2026-12-11",
+  "state": {
+    "bookable": {
+      "default": "alliance",
+      "exclude": null,
+      "include": {
+        "ad": {
+          "note": null
+        },
+        "ek": {
+          "note": null
+        },
+        "g3": {
+          "note": null
+        },
+        "s4": {
+          "note": null
+        }
+      }
+    },
+    "links": {
+      "official": null
+    },
+    "name": {
+      "en": "TAP Miles&Go"
+    },
+    "operator": "global/carriers/tp",
+    "pooling": null,
+    "type": "airline"
+  },
+  "verified": true
+}

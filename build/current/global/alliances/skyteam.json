@@ -1,0 +1,31 @@
+{
+  "id": "global/alliances/skyteam",
+  "as_of": "2026-12-11",
+  "state": {
+    "members": {
+      "af": true,
+      "am": true,
+      "ar": true,
+      "ci": true,
+      "dl": true,
+      "ga": true,
+      "ke": true,
+      "kl": true,
+      "kq": true,
+      "me": true,
+      "mf": true,
+      "mu": true,
+      "ro": true,
+      "sk": true,
+      "sv": true,
+      "ux": true,
+      "vn": true,
+      "vs": true
+    },
+    "members_complete": true,
+    "name": {
+      "en": "SkyTeam"
+    }
+  },
+  "verified": true
+}

@@ -1,0 +1,12 @@
+{
+  "id": "global/carriers/tk",
+  "as_of": "2026-12-11",
+  "state": {
+    "iata": "TK",
+    "name": {
+      "en": "Turkish Airlines"
+    },
+    "program": "global/programs/turkish-airlines-miles-and-smiles"
+  },
+  "verified": true
+}

@@ -1,0 +1,33 @@
+{
+  "id": "us/rules/chase/five-24",
+  "as_of": "2026-12-11",
+  "state": {
+    "applies_to": {
+      "issuer": true
+    },
+    "effect": "no-approval",
+    "issuer": "us/issuers/chase",
+    "params": {
+      "counts": {
+        "authorized_user": true,
+        "card_types": null,
+        "issuers": "all",
+        "reports_to_personal_credit": true,
+        "segments": [
+          "personal",
+          "business"
+        ]
+      },
+      "max_existing": 4,
+      "window": {
+        "months": 24
+      }
+    },
+    "status": "active",
+    "summary": {
+      "en": "Chase usually declines applicants who have opened 5 or more personal credit accounts with any issuer in the past 24 months. Widely reported; Chase doesn't publish it."
+    },
+    "type": "new-account-limit"
+  },
+  "verified": false
+}

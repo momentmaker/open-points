@@ -1,0 +1,12 @@
+{
+  "id": "global/carriers/ey",
+  "as_of": "2026-12-11",
+  "state": {
+    "iata": "EY",
+    "name": {
+      "en": "Etihad Airways"
+    },
+    "program": "global/programs/etihad-guest"
+  },
+  "verified": true
+}

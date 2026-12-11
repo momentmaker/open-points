@@ -1,0 +1,12 @@
+{
+  "id": "global/carriers/br",
+  "as_of": "2026-12-11",
+  "state": {
+    "iata": "BR",
+    "name": {
+      "en": "EVA Air"
+    },
+    "program": "global/programs/eva-air-infinity-mileage-lands"
+  },
+  "verified": true
+}

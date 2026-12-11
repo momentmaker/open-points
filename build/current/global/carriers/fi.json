@@ -1,0 +1,12 @@
+{
+  "id": "global/carriers/fi",
+  "as_of": "2026-12-11",
+  "state": {
+    "iata": "FI",
+    "name": {
+      "en": "Icelandair"
+    },
+    "program": null
+  },
+  "verified": true
+}

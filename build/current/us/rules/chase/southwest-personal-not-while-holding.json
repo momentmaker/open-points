@@ -1,0 +1,32 @@
+{
+  "id": "us/rules/chase/southwest-personal-not-while-holding",
+  "as_of": "2026-12-11",
+  "state": {
+    "applies_to": {
+      "cards": [
+        "us/cards/chase/southwest-plus",
+        "us/cards/chase/southwest-premier",
+        "us/cards/chase/southwest-priority"
+      ]
+    },
+    "effect": "no-approval",
+    "issuer": "us/issuers/chase",
+    "params": {
+      "while_holding": {
+        "cards": [
+          "us/cards/chase/southwest-plus",
+          "us/cards/chase/southwest-premier",
+          "us/cards/chase/southwest-priority",
+          "us/cards/chase/southwest-premier-business",
+          "us/cards/chase/southwest-performance-business"
+        ]
+      }
+    },
+    "status": "active",
+    "summary": {
+      "en": "Personal Southwest cards aren't available to you while you have any Southwest Rapid Rewards credit card."
+    },
+    "type": "exclusive-holding"
+  },
+  "verified": true
+}

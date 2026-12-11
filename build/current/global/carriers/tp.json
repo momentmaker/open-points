@@ -1,0 +1,12 @@
+{
+  "id": "global/carriers/tp",
+  "as_of": "2026-12-11",
+  "state": {
+    "iata": "TP",
+    "name": {
+      "en": "TAP Air Portugal"
+    },
+    "program": "global/programs/tap-miles-and-go"
+  },
+  "verified": true
+}

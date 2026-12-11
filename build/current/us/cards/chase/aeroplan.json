@@ -1,0 +1,154 @@
+{
+  "id": "us/cards/chase/aeroplan",
+  "as_of": "2026-12-11",
+  "state": {
+    "annual_fee": {
+      "amount": 19500,
+      "currency": "USD",
+      "first_year_waived": false,
+      "tax_included": null,
+      "waiver_condition": null
+    },
+    "benefits": null,
+    "business": "none",
+    "card_type": null,
+    "credits": null,
+    "earn": {
+      "dining": {
+        "auto_top_category": false,
+        "cap": null,
+        "cap_group": null,
+        "category": "dining",
+        "channel": "any",
+        "label": "2X points per $1 spent on dining, including takeout and eligible delivery services",
+        "min_transaction": null,
+        "per": {
+          "amount": 100,
+          "currency": "USD"
+        },
+        "points": 2,
+        "rotating": false,
+        "rounding": null
+      },
+      "flights": {
+        "auto_top_category": false,
+        "cap": null,
+        "cap_group": null,
+        "category": "flights",
+        "channel": "direct",
+        "label": "3X points per $1 spent on Air Canada purchases (up to 5X total with the 2X Aeroplan 25K status bonus from Air Canada)",
+        "min_transaction": null,
+        "per": {
+          "amount": 100,
+          "currency": "USD"
+        },
+        "points": 3,
+        "rotating": false,
+        "rounding": null
+      },
+      "gas": {
+        "auto_top_category": false,
+        "cap": null,
+        "cap_group": null,
+        "category": "gas",
+        "channel": "any",
+        "label": "2X points per $1 spent at gas stations",
+        "min_transaction": null,
+        "per": {
+          "amount": 100,
+          "currency": "USD"
+        },
+        "points": 2,
+        "rotating": false,
+        "rounding": null
+      },
+      "groceries": {
+        "auto_top_category": false,
+        "cap": null,
+        "cap_group": null,
+        "category": "groceries",
+        "channel": "any",
+        "label": "2X points per $1 spent at grocery stores",
+        "min_transaction": null,
+        "per": {
+          "amount": 100,
+          "currency": "USD"
+        },
+        "points": 2,
+        "rotating": false,
+        "rounding": null
+      },
+      "other": {
+        "auto_top_category": false,
+        "cap": null,
+        "cap_group": null,
+        "category": "other",
+        "channel": "any",
+        "label": "1x points for each dollar spent on all other purchases",
+        "min_transaction": null,
+        "per": {
+          "amount": 100,
+          "currency": "USD"
+        },
+        "points": 1,
+        "rotating": false,
+        "rounding": null
+      },
+      "travel": {
+        "auto_top_category": false,
+        "cap": null,
+        "cap_group": null,
+        "category": "travel",
+        "channel": "any",
+        "label": "3X points per $1 spent on travel purchases",
+        "min_transaction": null,
+        "per": {
+          "amount": 100,
+          "currency": "USD"
+        },
+        "points": 3,
+        "rotating": false,
+        "rounding": null
+      }
+    },
+    "family": "aeroplan",
+    "fx_fee_bps": 0,
+    "issuer": "us/issuers/chase",
+    "links": {
+      "official": "https://creditcards.chase.com/travel-credit-cards/aircanada/aeroplan",
+      "terms": null
+    },
+    "name": {
+      "en": "Chase Air Canada Aeroplan Card"
+    },
+    "network": "mastercard",
+    "offers": {
+      "public": {
+        "eligibility_text": null,
+        "tiers": [
+          {
+            "months": 3,
+            "rewards": [
+              {
+                "points": 60000,
+                "program": "global/programs/aeroplan",
+                "type": "points"
+              }
+            ],
+            "spend": {
+              "amount": 300000,
+              "currency": "USD"
+            }
+          }
+        ],
+        "via": null
+      }
+    },
+    "predecessor": null,
+    "program": "global/programs/aeroplan",
+    "requires_local_credit_history": null,
+    "segment": "personal",
+    "status": "active"
+  },
+  "verified": true
+}

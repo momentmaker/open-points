@@ -1,0 +1,122 @@
+{
+  "id": "us/cards/us-bank/altitude-reserve",
+  "as_of": "2026-12-11",
+  "state": {
+    "annual_fee": {
+      "amount": 40000,
+      "currency": "USD",
+      "first_year_waived": false,
+      "tax_included": null,
+      "waiver_condition": null
+    },
+    "benefits": null,
+    "business": "none",
+    "card_type": "credit",
+    "credits": null,
+    "earn": {
+      "car-rentals-portal": {
+        "auto_top_category": false,
+        "cap": null,
+        "cap_group": null,
+        "category": "car-rentals",
+        "channel": "portal",
+        "label": "5X points on prepaid hotels and car rentals booked directly in the Altitude Rewards Center",
+        "min_transaction": null,
+        "per": {
+          "amount": 100,
+          "currency": "USD"
+        },
+        "points": 5,
+        "rotating": false,
+        "rounding": null
+      },
+      "hotels-portal": {
+        "auto_top_category": false,
+        "cap": null,
+        "cap_group": null,
+        "category": "hotels",
+        "channel": "portal",
+        "label": "5X points on prepaid hotels and car rentals booked directly in the Altitude Rewards Center",
+        "min_transaction": null,
+        "per": {
+          "amount": 100,
+          "currency": "USD"
+        },
+        "points": 5,
+        "rotating": false,
+        "rounding": null
+      },
+      "other": {
+        "auto_top_category": false,
+        "cap": null,
+        "cap_group": null,
+        "category": "other",
+        "channel": "any",
+        "label": "1X on all other eligible purchases",
+        "min_transaction": null,
+        "per": {
+          "amount": 100,
+          "currency": "USD"
+        },
+        "points": 1,
+        "rotating": false,
+        "rounding": null
+      },
+      "travel": {
+        "auto_top_category": false,
+        "cap": null,
+        "cap_group": null,
+        "category": "travel",
+        "channel": "any",
+        "label": "3X points for every $1 on eligible net travel purchases",
+        "min_transaction": null,
+        "per": {
+          "amount": 100,
+          "currency": "USD"
+        },
+        "points": 3,
+        "rotating": false,
+        "rounding": null
+      }
+    },
+    "family": "altitude",
+    "fx_fee_bps": 0,
+    "issuer": "us/issuers/us-bank",
+    "links": {
+      "official": "https://rewards.usbank.com/benefits/card/AltitudeReserveBenefits",
+      "terms": null
+    },
+    "name": {
+      "en": "U.S. Bank Altitude® Reserve Visa Infinite® Card"
+    },
+    "network": "visa",
+    "offers": {
+      "public": {
+        "eligibility_text": null,
+        "tiers": [
+          {
+            "months": 3,
+            "rewards": [
+              {
+                "points": 50000,
+                "program": "us/programs/us-bank-altitude",
+                "type": "points"
+              }
+            ],
+            "spend": {
+              "amount": 450000,
+              "currency": "USD"
+            }
+          }
+        ],
+        "via": null
+      }
+    },
+    "predecessor": null,
+    "program": "us/programs/us-bank-altitude",
+    "requires_local_credit_history": null,
+    "segment": "personal",
+    "status": "closed-to-new"
+  },
+  "verified": true
+}

@@ -1,0 +1,12 @@
+{
+  "id": "global/carriers/qf",
+  "as_of": "2026-12-11",
+  "state": {
+    "iata": "QF",
+    "name": {
+      "en": "Qantas Airways"
+    },
+    "program": "global/programs/qantas-frequent-flyer"
+  },
+  "verified": true
+}

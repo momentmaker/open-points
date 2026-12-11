@@ -1,0 +1,28 @@
+{
+  "id": "us/rules/amex/bonus-once-this-card",
+  "as_of": "2026-12-11",
+  "state": {
+    "applies_to": {
+      "cards": [
+        "us/cards/amex/delta-reserve",
+        "us/cards/amex/hilton-honors",
+        "us/cards/amex/hilton-aspire",
+        "us/cards/amex/hilton-surpass",
+        "us/cards/amex/marriott-brilliant"
+      ]
+    },
+    "effect": "no-bonus",
+    "issuer": "us/issuers/amex",
+    "params": {
+      "lookback": "lifetime",
+      "on": "this-card",
+      "trigger": "held"
+    },
+    "status": "active",
+    "summary": {
+      "en": "No welcome offer if you have or have had this card (or its previous versions)."
+    },
+    "type": "bonus-lookback"
+  },
+  "verified": true
+}

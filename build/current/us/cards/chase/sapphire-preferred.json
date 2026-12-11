@@ -1,0 +1,170 @@
+{
+  "id": "us/cards/chase/sapphire-preferred",
+  "as_of": "2026-12-11",
+  "state": {
+    "annual_fee": {
+      "amount": 9500,
+      "currency": "USD",
+      "first_year_waived": false,
+      "tax_included": null,
+      "waiver_condition": null
+    },
+    "benefits": null,
+    "business": "none",
+    "card_type": "credit",
+    "credits": null,
+    "earn": {
+      "dining": {
+        "auto_top_category": false,
+        "cap": null,
+        "cap_group": null,
+        "category": "dining",
+        "channel": "any",
+        "label": "3x points on dining",
+        "min_transaction": null,
+        "per": {
+          "amount": 100,
+          "currency": "USD"
+        },
+        "points": 3,
+        "rotating": false,
+        "rounding": null
+      },
+      "gas": {
+        "auto_top_category": false,
+        "cap": null,
+        "cap_group": null,
+        "category": "gas",
+        "channel": "any",
+        "label": "3x points on gas stations",
+        "min_transaction": null,
+        "per": {
+          "amount": 100,
+          "currency": "USD"
+        },
+        "points": 3,
+        "rotating": false,
+        "rounding": null
+      },
+      "groceries": {
+        "auto_top_category": false,
+        "cap": null,
+        "cap_group": null,
+        "category": "groceries",
+        "channel": "any",
+        "label": "3x points on online grocery purchases",
+        "min_transaction": null,
+        "per": {
+          "amount": 100,
+          "currency": "USD"
+        },
+        "points": 3,
+        "rotating": false,
+        "rounding": null
+      },
+      "other": {
+        "auto_top_category": false,
+        "cap": null,
+        "cap_group": null,
+        "category": "other",
+        "channel": "any",
+        "label": "1 point per dollar on all other purchases",
+        "min_transaction": null,
+        "per": {
+          "amount": 100,
+          "currency": "USD"
+        },
+        "points": 1,
+        "rotating": false,
+        "rounding": null
+      },
+      "streaming": {
+        "auto_top_category": false,
+        "cap": null,
+        "cap_group": null,
+        "category": "streaming",
+        "channel": "any",
+        "label": "3x points on select streaming services",
+        "min_transaction": null,
+        "per": {
+          "amount": 100,
+          "currency": "USD"
+        },
+        "points": 3,
+        "rotating": false,
+        "rounding": null
+      },
+      "travel": {
+        "auto_top_category": false,
+        "cap": null,
+        "cap_group": null,
+        "category": "travel",
+        "channel": "any",
+        "label": "2X points on travel",
+        "min_transaction": null,
+        "per": {
+          "amount": 100,
+          "currency": "USD"
+        },
+        "points": 2,
+        "rotating": false,
+        "rounding": null
+      },
+      "travel-portal": {
+        "auto_top_category": false,
+        "cap": null,
+        "cap_group": null,
+        "category": "travel",
+        "channel": "portal",
+        "label": "5x total points on travel purchased through Chase Ultimate Rewards",
+        "min_transaction": null,
+        "per": {
+          "amount": 100,
+          "currency": "USD"
+        },
+        "points": 5,
+        "rotating": false,
+        "rounding": null
+      }
+    },
+    "family": "sapphire",
+    "fx_fee_bps": 0,
+    "issuer": "us/issuers/chase",
+    "links": {
+      "official": "https://creditcards.chase.com/rewards-credit-cards/sapphire/preferred",
+      "terms": null
+    },
+    "name": {
+      "en": "Chase Sapphire Preferred"
+    },
+    "network": "visa",
+    "offers": {
+      "public": {
+        "eligibility_text": null,
+        "tiers": [
+          {
+            "months": 3,
+            "rewards": [
+              {
+                "points": 75000,
+                "program": "us/programs/chase-ur",
+                "type": "points"
+              }
+            ],
+            "spend": {
+              "amount": 500000,
+              "currency": "USD"
+            }
+          }
+        ],
+        "via": null
+      }
+    },
+    "predecessor": "none",
+    "program": "us/programs/chase-ur",
+    "requires_local_credit_history": null,
+    "segment": "personal",
+    "status": "active"
+  },
+  "verified": false
+}

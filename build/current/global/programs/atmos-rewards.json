@@ -1,0 +1,46 @@
+{
+  "id": "global/programs/atmos-rewards",
+  "as_of": "2026-12-11",
+  "state": {
+    "bookable": {
+      "default": "alliance",
+      "exclude": null,
+      "include": {
+        "de": {
+          "note": null
+        },
+        "ei": {
+          "note": null
+        },
+        "fi": {
+          "note": null
+        },
+        "hu": {
+          "note": null
+        },
+        "jx": {
+          "note": null
+        },
+        "ke": {
+          "note": null
+        },
+        "pr": {
+          "note": null
+        },
+        "tn": {
+          "note": null
+        }
+      }
+    },
+    "links": {
+      "official": null
+    },
+    "name": {
+      "en": "Atmos Rewards"
+    },
+    "operator": "global/carriers/as",
+    "pooling": null,
+    "type": "airline"
+  },
+  "verified": true
+}

@@ -1,0 +1,1192 @@
+{
+  "id": "global/award-charts/malaysia-airlines-enrich",
+  "as_of": "2026-12-11",
+  "state": {
+    "distance_basis": "trip",
+    "dynamic": null,
+    "dynamic_carriers": [],
+    "notes": {
+      "mixed_cabin": null,
+      "open_jaw": null,
+      "stopovers": null
+    },
+    "one_way": "allowed",
+    "pricing": "chart",
+    "program": "global/programs/malaysia-airlines-enrich",
+    "seasons": null,
+    "surcharges": {
+      "by_carrier": {},
+      "default": null
+    },
+    "tables": [
+      {
+        "carriers": "own",
+        "rows": [
+          {
+            "distance": null,
+            "from": "ahmedabad",
+            "prices": {
+              "business": 19700,
+              "economy": 9000,
+              "first": null,
+              "premium": null
+            },
+            "symmetric": true,
+            "to": "kuala-lumpur"
+          },
+          {
+            "distance": null,
+            "from": "alor-setar-johor-bahru-kota-bharu-terengganu-kuantan",
+            "prices": {
+              "business": 9300,
+              "economy": 2100,
+              "first": null,
+              "premium": null
+            },
+            "symmetric": true,
+            "to": "kuala-lumpur"
+          },
+          {
+            "distance": null,
+            "from": "amritsar",
+            "prices": {
+              "business": 19000,
+              "economy": 8400,
+              "first": null,
+              "premium": null
+            },
+            "symmetric": true,
+            "to": "kuala-lumpur"
+          },
+          {
+            "distance": null,
+            "from": "auckland",
+            "prices": {
+              "business": 105000,
+              "economy": 35000,
+              "first": null,
+              "premium": null
+            },
+            "symmetric": true,
+            "to": "kuala-lumpur"
+          },
+          {
+            "distance": null,
+            "from": "bangkok",
+            "prices": {
+              "business": 20000,
+              "economy": 7200,
+              "first": null,
+              "premium": null
+            },
+            "symmetric": true,
+            "to": "kuala-lumpur"
+          },
+          {
+            "distance": null,
+            "from": "beijing",
+            "prices": {
+              "business": 48700,
+              "economy": 19900,
+              "first": null,
+              "premium": null
+            },
+            "symmetric": true,
+            "to": "kuala-lumpur"
+          },
+          {
+            "distance": null,
+            "from": "bengaluru",
+            "prices": {
+              "business": 35400,
+              "economy": 12300,
+              "first": null,
+              "premium": null
+            },
+            "symmetric": true,
+            "to": "kuala-lumpur"
+          },
+          {
+            "distance": null,
+            "from": "bintulu",
+            "prices": {
+              "business": 18000,
+              "economy": 3000,
+              "first": null,
+              "premium": null
+            },
+            "symmetric": true,
+            "to": "kuala-lumpur"
+          },
+          {
+            "distance": null,
+            "from": "brisbane",
+            "prices": {
+              "business": 102500,
+              "economy": 16900,
+              "first": null,
+              "premium": null
+            },
+            "symmetric": true,
+            "to": "kuala-lumpur"
+          },
+          {
+            "distance": null,
+            "from": "chengdu",
+            "prices": {
+              "business": 35200,
+              "economy": 11600,
+              "first": null,
+              "premium": null
+            },
+            "symmetric": true,
+            "to": "kuala-lumpur"
+          },
+          {
+            "distance": null,
+            "from": "chennai",
+            "prices": {
+              "business": 31800,
+              "economy": 11900,
+              "first": null,
+              "premium": null
+            },
+            "symmetric": true,
+            "to": "kuala-lumpur"
+          },
+          {
+            "distance": null,
+            "from": "chiang-mai",
+            "prices": {
+              "business": 24200,
+              "economy": 8000,
+              "first": null,
+              "premium": null
+            },
+            "symmetric": true,
+            "to": "kuala-lumpur"
+          },
+          {
+            "distance": null,
+            "from": "cochin",
+            "prices": {
+              "business": 31300,
+              "economy": 11300,
+              "first": null,
+              "premium": null
+            },
+            "symmetric": true,
+            "to": "kuala-lumpur"
+          },
+          {
+            "distance": null,
+            "from": "colombo",
+            "prices": {
+              "business": 46000,
+              "economy": 9700,
+              "first": null,
+              "premium": null
+            },
+            "symmetric": true,
+            "to": "kuala-lumpur"
+          },
+          {
+            "distance": null,
+            "from": "da-nang",
+            "prices": {
+              "business": 19200,
+              "economy": 5400,
+              "first": null,
+              "premium": null
+            },
+            "symmetric": true,
+            "to": "kuala-lumpur"
+          },
+          {
+            "distance": null,
+            "from": "denpasar",
+            "prices": {
+              "business": 25000,
+              "economy": 8500,
+              "first": null,
+              "premium": null
+            },
+            "symmetric": true,
+            "to": "kuala-lumpur"
+          },
+          {
+            "distance": null,
+            "from": "dhaka",
+            "prices": {
+              "business": 35400,
+              "economy": 17500,
+              "first": null,
+              "premium": null
+            },
+            "symmetric": true,
+            "to": "kuala-lumpur"
+          },
+          {
+            "distance": null,
+            "from": "doha",
+            "prices": {
+              "business": 175100,
+              "economy": 38700,
+              "first": null,
+              "premium": null
+            },
+            "symmetric": true,
+            "to": "kuala-lumpur"
+          },
+          {
+            "distance": null,
+            "from": "fukuoka",
+            "prices": {
+              "business": 64000,
+              "economy": 7300,
+              "first": null,
+              "premium": null
+            },
+            "symmetric": true,
+            "to": "kuala-lumpur"
+          },
+          {
+            "distance": null,
+            "from": "guangzhou",
+            "prices": {
+              "business": 40000,
+              "economy": 14000,
+              "first": null,
+              "premium": null
+            },
+            "symmetric": true,
+            "to": "kuala-lumpur"
+          },
+          {
+            "distance": null,
+            "from": "hanoi",
+            "prices": {
+              "business": 19400,
+              "economy": 6900,
+              "first": null,
+              "premium": null
+            },
+            "symmetric": true,
+            "to": "kuala-lumpur"
+          },
+          {
+            "distance": null,
+            "from": "ho-chi-minh",
+            "prices": {
+              "business": 18900,
+              "economy": 7100,
+              "first": null,
+              "premium": null
+            },
+            "symmetric": true,
+            "to": "kuala-lumpur"
+          },
+          {
+            "distance": null,
+            "from": "hong-kong",
+            "prices": {
+              "business": 40000,
+              "economy": 14400,
+              "first": null,
+              "premium": null
+            },
+            "symmetric": true,
+            "to": "kuala-lumpur"
+          },
+          {
+            "distance": null,
+            "from": "hyderabad",
+            "prices": {
+              "business": 42700,
+              "economy": 13400,
+              "first": null,
+              "premium": null
+            },
+            "symmetric": true,
+            "to": "kuala-lumpur"
+          },
+          {
+            "distance": null,
+            "from": "incheon",
+            "prices": {
+              "business": 48000,
+              "economy": 20000,
+              "first": null,
+              "premium": null
+            },
+            "symmetric": true,
+            "to": "kuala-lumpur"
+          },
+          {
+            "distance": null,
+            "from": "jakarta",
+            "prices": {
+              "business": 21400,
+              "economy": 6700,
+              "first": null,
+              "premium": null
+            },
+            "symmetric": true,
+            "to": "kuala-lumpur"
+          },
+          {
+            "distance": null,
+            "from": "kathmandu",
+            "prices": {
+              "business": 43800,
+              "economy": 17400,
+              "first": null,
+              "premium": null
+            },
+            "symmetric": true,
+            "to": "kuala-lumpur"
+          },
+          {
+            "distance": null,
+            "from": "kolkata",
+            "prices": {
+              "business": 37800,
+              "economy": 14700,
+              "first": null,
+              "premium": null
+            },
+            "symmetric": true,
+            "to": "kuala-lumpur"
+          },
+          {
+            "distance": null,
+            "from": "kota-kinabalu-tawau",
+            "prices": {
+              "business": 21300,
+              "economy": 4600,
+              "first": null,
+              "premium": null
+            },
+            "symmetric": true,
+            "to": "kuala-lumpur"
+          },
+          {
+            "distance": null,
+            "from": "kuala-lumpur",
+            "prices": {
+              "business": 18000,
+              "economy": 3900,
+              "first": null,
+              "premium": null
+            },
+            "symmetric": true,
+            "to": "kuching"
+          },
+          {
+            "distance": null,
+            "from": "kuala-lumpur",
+            "prices": {
+              "business": 9300,
+              "economy": 2300,
+              "first": null,
+              "premium": null
+            },
+            "symmetric": true,
+            "to": "langkawi-penang"
+          },
+          {
+            "distance": null,
+            "from": "kuala-lumpur",
+            "prices": {
+              "business": 108000,
+              "economy": 33000,
+              "first": null,
+              "premium": null
+            },
+            "symmetric": true,
+            "to": "london"
+          },
+          {
+            "distance": null,
+            "from": "kuala-lumpur",
+            "prices": {
+              "business": 16300,
+              "economy": 5500,
+              "first": null,
+              "premium": null
+            },
+            "symmetric": true,
+            "to": "maldives"
+          },
+          {
+            "distance": null,
+            "from": "kuala-lumpur",
+            "prices": {
+              "business": 36900,
+              "economy": 11700,
+              "first": null,
+              "premium": null
+            },
+            "symmetric": true,
+            "to": "manila"
+          },
+          {
+            "distance": null,
+            "from": "kuala-lumpur",
+            "prices": {
+              "business": 16900,
+              "economy": 4200,
+              "first": null,
+              "premium": null
+            },
+            "symmetric": true,
+            "to": "medan"
+          },
+          {
+            "distance": null,
+            "from": "kuala-lumpur",
+            "prices": {
+              "business": 18000,
+              "economy": 3200,
+              "first": null,
+              "premium": null
+            },
+            "symmetric": true,
+            "to": "miri-sibu"
+          },
+          {
+            "distance": null,
+            "from": "kuala-lumpur",
+            "prices": {
+              "business": 44000,
+              "economy": 17200,
+              "first": null,
+              "premium": null
+            },
+            "symmetric": true,
+            "to": "mumbai"
+          },
+          {
+            "distance": null,
+            "from": "kuala-lumpur",
+            "prices": {
+              "business": 50000,
+              "economy": 20400,
+              "first": null,
+              "premium": null
+            },
+            "symmetric": true,
+            "to": "narita"
+          },
+          {
+            "distance": null,
+            "from": "kuala-lumpur",
+            "prices": {
+              "business": 50800,
+              "economy": 16800,
+              "first": null,
+              "premium": null
+            },
+            "symmetric": true,
+            "to": "new-delhi"
+          },
+          {
+            "distance": null,
+            "from": "kuala-lumpur",
+            "prices": {
+              "business": 50000,
+              "economy": 19600,
+              "first": null,
+              "premium": null
+            },
+            "symmetric": true,
+            "to": "osaka"
+          },
+          {
+            "distance": null,
+            "from": "kuala-lumpur",
+            "prices": {
+              "business": 165200,
+              "economy": 31600,
+              "first": null,
+              "premium": null
+            },
+            "symmetric": true,
+            "to": "paris"
+          },
+          {
+            "distance": null,
+            "from": "kuala-lumpur",
+            "prices": {
+              "business": 55000,
+              "economy": 19600,
+              "first": null,
+              "premium": null
+            },
+            "symmetric": true,
+            "to": "perth"
+          },
+          {
+            "distance": null,
+            "from": "kuala-lumpur",
+            "prices": {
+              "business": 21600,
+              "economy": 6700,
+              "first": null,
+              "premium": null
+            },
+            "symmetric": true,
+            "to": "phnom-penh"
+          },
+          {
+            "distance": null,
+            "from": "kuala-lumpur",
+            "prices": {
+              "business": 15900,
+              "economy": 5000,
+              "first": null,
+              "premium": null
+            },
+            "symmetric": true,
+            "to": "phuket"
+          },
+          {
+            "distance": null,
+            "from": "kuala-lumpur",
+            "prices": {
+              "business": 21300,
+              "economy": 4400,
+              "first": null,
+              "premium": null
+            },
+            "symmetric": true,
+            "to": "sandakan-labuan"
+          },
+          {
+            "distance": null,
+            "from": "kuala-lumpur",
+            "prices": {
+              "business": 47500,
+              "economy": 19600,
+              "first": null,
+              "premium": null
+            },
+            "symmetric": true,
+            "to": "shanghai"
+          },
+          {
+            "distance": null,
+            "from": "kuala-lumpur",
+            "prices": {
+              "business": 56500,
+              "economy": 9500,
+              "first": null,
+              "premium": null
+            },
+            "symmetric": true,
+            "to": "shenzhen-changsha"
+          },
+          {
+            "distance": null,
+            "from": "kuala-lumpur",
+            "prices": {
+              "business": 20000,
+              "economy": 5400,
+              "first": null,
+              "premium": null
+            },
+            "symmetric": true,
+            "to": "singapore"
+          },
+          {
+            "distance": null,
+            "from": "kuala-lumpur",
+            "prices": {
+              "business": 20400,
+              "economy": 6700,
+              "first": null,
+              "premium": null
+            },
+            "symmetric": true,
+            "to": "surabaya"
+          },
+          {
+            "distance": null,
+            "from": "kuala-lumpur",
+            "prices": {
+              "business": 75000,
+              "economy": 25000,
+              "first": null,
+              "premium": null
+            },
+            "symmetric": true,
+            "to": "sydney-melbourne-adelaide"
+          },
+          {
+            "distance": null,
+            "from": "kuala-lumpur",
+            "prices": {
+              "business": 36000,
+              "economy": 13200,
+              "first": null,
+              "premium": null
+            },
+            "symmetric": true,
+            "to": "taipei"
+          },
+          {
+            "distance": null,
+            "from": "kuala-lumpur",
+            "prices": {
+              "business": 18200,
+              "economy": 7600,
+              "first": null,
+              "premium": null
+            },
+            "symmetric": true,
+            "to": "thiruvananthapuram"
+          },
+          {
+            "distance": null,
+            "from": "kuala-lumpur",
+            "prices": {
+              "business": 37100,
+              "economy": 11200,
+              "first": null,
+              "premium": null
+            },
+            "symmetric": true,
+            "to": "xiamen"
+          },
+          {
+            "distance": null,
+            "from": "kuala-lumpur",
+            "prices": {
+              "business": 19500,
+              "economy": 7300,
+              "first": null,
+              "premium": null
+            },
+            "symmetric": true,
+            "to": "yangon"
+          }
+        ],
+        "season": null,
+        "trip": "one-way"
+      }
+    ],
+    "unit": {
+      "kind": "points"
+    },
+    "zones": {
+      "ahmedabad": {
+        "airports_exclude": [],
+        "airports_include": [
+          "AMD"
+        ],
+        "countries": [],
+        "regions": [],
+        "regions_exclude": []
+      },
+      "alor-setar-johor-bahru-kota-bharu-terengganu-kuantan": {
+        "airports_exclude": [],
+        "airports_include": [
+          "AOR",
+          "JHB",
+          "KBR",
+          "KUA",
+          "TGG"
+        ],
+        "countries": [],
+        "regions": [],
+        "regions_exclude": []
+      },
+      "amritsar": {
+        "airports_exclude": [],
+        "airports_include": [
+          "ATQ"
+        ],
+        "countries": [],
+        "regions": [],
+        "regions_exclude": []
+      },
+      "auckland": {
+        "airports_exclude": [],
+        "airports_include": [
+          "AKL"
+        ],
+        "countries": [],
+        "regions": [],
+        "regions_exclude": []
+      },
+      "bangkok": {
+        "airports_exclude": [],
+        "airports_include": [
+          "BKK"
+        ],
+        "countries": [],
+        "regions": [],
+        "regions_exclude": []
+      },
+      "beijing": {
+        "airports_exclude": [],
+        "airports_include": [
+          "PKX"
+        ],
+        "countries": [],
+        "regions": [],
+        "regions_exclude": []
+      },
+      "bengaluru": {
+        "airports_exclude": [],
+        "airports_include": [
+          "BLR"
+        ],
+        "countries": [],
+        "regions": [],
+        "regions_exclude": []
+      },
+      "bintulu": {
+        "airports_exclude": [],
+        "airports_include": [
+          "BTU"
+        ],
+        "countries": [],
+        "regions": [],
+        "regions_exclude": []
+      },
+      "brisbane": {
+        "airports_exclude": [],
+        "airports_include": [
+          "BNE"
+        ],
+        "countries": [],
+        "regions": [],
+        "regions_exclude": []
+      },
+      "chengdu": {
+        "airports_exclude": [],
+        "airports_include": [
+          "TFU"
+        ],
+        "countries": [],
+        "regions": [],
+        "regions_exclude": []
+      },
+      "chennai": {
+        "airports_exclude": [],
+        "airports_include": [
+          "MAA"
+        ],
+        "countries": [],
+        "regions": [],
+        "regions_exclude": []
+      },
+      "chiang-mai": {
+        "airports_exclude": [],
+        "airports_include": [
+          "CNX"
+        ],
+        "countries": [],
+        "regions": [],
+        "regions_exclude": []
+      },
+      "cochin": {
+        "airports_exclude": [],
+        "airports_include": [
+          "COK"
+        ],
+        "countries": [],
+        "regions": [],
+        "regions_exclude": []
+      },
+      "colombo": {
+        "airports_exclude": [],
+        "airports_include": [
+          "CMB"
+        ],
+        "countries": [],
+        "regions": [],
+        "regions_exclude": []
+      },
+      "da-nang": {
+        "airports_exclude": [],
+        "airports_include": [
+          "DAD"
+        ],
+        "countries": [],
+        "regions": [],
+        "regions_exclude": []
+      },
+      "denpasar": {
+        "airports_exclude": [],
+        "airports_include": [
+          "DPS"
+        ],
+        "countries": [],
+        "regions": [],
+        "regions_exclude": []
+      },
+      "dhaka": {
+        "airports_exclude": [],
+        "airports_include": [
+          "DAC"
+        ],
+        "countries": [],
+        "regions": [],
+        "regions_exclude": []
+      },
+      "doha": {
+        "airports_exclude": [],
+        "airports_include": [
+          "DOH"
+        ],
+        "countries": [],
+        "regions": [],
+        "regions_exclude": []
+      },
+      "fukuoka": {
+        "airports_exclude": [],
+        "airports_include": [
+          "FUK"
+        ],
+        "countries": [],
+        "regions": [],
+        "regions_exclude": []
+      },
+      "guangzhou": {
+        "airports_exclude": [],
+        "airports_include": [
+          "CAN"
+        ],
+        "countries": [],
+        "regions": [],
+        "regions_exclude": []
+      },
+      "hanoi": {
+        "airports_exclude": [],
+        "airports_include": [
+          "HAN"
+        ],
+        "countries": [],
+        "regions": [],
+        "regions_exclude": []
+      },
+      "ho-chi-minh": {
+        "airports_exclude": [],
+        "airports_include": [
+          "SGN"
+        ],
+        "countries": [],
+        "regions": [],
+        "regions_exclude": []
+      },
+      "hong-kong": {
+        "airports_exclude": [],
+        "airports_include": [],
+        "countries": [
+          "HK"
+        ],
+        "regions": [],
+        "regions_exclude": []
+      },
+      "hyderabad": {
+        "airports_exclude": [],
+        "airports_include": [
+          "HYD"
+        ],
+        "countries": [],
+        "regions": [],
+        "regions_exclude": []
+      },
+      "incheon": {
+        "airports_exclude": [],
+        "airports_include": [
+          "ICN"
+        ],
+        "countries": [],
+        "regions": [],
+        "regions_exclude": []
+      },
+      "jakarta": {
+        "airports_exclude": [],
+        "airports_include": [
+          "CGK"
+        ],
+        "countries": [],
+        "regions": [],
+        "regions_exclude": []
+      },
+      "kathmandu": {
+        "airports_exclude": [],
+        "airports_include": [
+          "KTM"
+        ],
+        "countries": [],
+        "regions": [],
+        "regions_exclude": []
+      },
+      "kolkata": {
+        "airports_exclude": [],
+        "airports_include": [
+          "CCU"
+        ],
+        "countries": [],
+        "regions": [],
+        "regions_exclude": []
+      },
+      "kota-kinabalu-tawau": {
+        "airports_exclude": [],
+        "airports_include": [
+          "BKI",
+          "TWU"
+        ],
+        "countries": [],
+        "regions": [],
+        "regions_exclude": []
+      },
+      "kuala-lumpur": {
+        "airports_exclude": [],
+        "airports_include": [
+          "KUL",
+          "SZB"
+        ],
+        "countries": [],
+        "regions": [],
+        "regions_exclude": []
+      },
+      "kuching": {
+        "airports_exclude": [],
+        "airports_include": [
+          "KCH"
+        ],
+        "countries": [],
+        "regions": [],
+        "regions_exclude": []
+      },
+      "langkawi-penang": {
+        "airports_exclude": [],
+        "airports_include": [
+          "LGK",
+          "PEN"
+        ],
+        "countries": [],
+        "regions": [],
+        "regions_exclude": []
+      },
+      "london": {
+        "airports_exclude": [],
+        "airports_include": [
+          "LHR"
+        ],
+        "countries": [],
+        "regions": [],
+        "regions_exclude": []
+      },
+      "maldives": {
+        "airports_exclude": [],
+        "airports_include": [],
+        "countries": [
+          "MV"
+        ],
+        "regions": [],
+        "regions_exclude": []
+      },
+      "manila": {
+        "airports_exclude": [],
+        "airports_include": [
+          "MNL"
+        ],
+        "countries": [],
+        "regions": [],
+        "regions_exclude": []
+      },
+      "medan": {
+        "airports_exclude": [],
+        "airports_include": [
+          "KNO"
+        ],
+        "countries": [],
+        "regions": [],
+        "regions_exclude": []
+      },
+      "miri-sibu": {
+        "airports_exclude": [],
+        "airports_include": [
+          "MYY",
+          "SBW"
+        ],
+        "countries": [],
+        "regions": [],
+        "regions_exclude": []
+      },
+      "mumbai": {
+        "airports_exclude": [],
+        "airports_include": [
+          "BOM"
+        ],
+        "countries": [],
+        "regions": [],
+        "regions_exclude": []
+      },
+      "narita": {
+        "airports_exclude": [],
+        "airports_include": [
+          "NRT"
+        ],
+        "countries": [],
+        "regions": [],
+        "regions_exclude": []
+      },
+      "new-delhi": {
+        "airports_exclude": [],
+        "airports_include": [
+          "DEL"
+        ],
+        "countries": [],
+        "regions": [],
+        "regions_exclude": []
+      },
+      "osaka": {
+        "airports_exclude": [],
+        "airports_include": [
+          "KIX"
+        ],
+        "countries": [],
+        "regions": [],
+        "regions_exclude": []
+      },
+      "paris": {
+        "airports_exclude": [],
+        "airports_include": [
+          "CDG"
+        ],
+        "countries": [],
+        "regions": [],
+        "regions_exclude": []
+      },
+      "perth": {
+        "airports_exclude": [],
+        "airports_include": [
+          "PER"
+        ],
+        "countries": [],
+        "regions": [],
+        "regions_exclude": []
+      },
+      "phnom-penh": {
+        "airports_exclude": [],
+        "airports_include": [
+          "KTI"
+        ],
+        "countries": [],
+        "regions": [],
+        "regions_exclude": []
+      },
+      "phuket": {
+        "airports_exclude": [],
+        "airports_include": [
+          "HKT"
+        ],
+        "countries": [],
+        "regions": [],
+        "regions_exclude": []
+      },
+      "sandakan-labuan": {
+        "airports_exclude": [],
+        "airports_include": [
+          "LBU",
+          "SDK"
+        ],
+        "countries": [],
+        "regions": [],
+        "regions_exclude": []
+      },
+      "shanghai": {
+        "airports_exclude": [],
+        "airports_include": [
+          "PVG"
+        ],
+        "countries": [],
+        "regions": [],
+        "regions_exclude": []
+      },
+      "shenzhen-changsha": {
+        "airports_exclude": [],
+        "airports_include": [
+          "CSX",
+          "SZX"
+        ],
+        "countries": [],
+        "regions": [],
+        "regions_exclude": []
+      },
+      "singapore": {
+        "airports_exclude": [],
+        "airports_include": [],
+        "countries": [
+          "SG"
+        ],
+        "regions": [],
+        "regions_exclude": []
+      },
+      "surabaya": {
+        "airports_exclude": [],
+        "airports_include": [
+          "SUB"
+        ],
+        "countries": [],
+        "regions": [],
+        "regions_exclude": []
+      },
+      "sydney-melbourne-adelaide": {
+        "airports_exclude": [],
+        "airports_include": [
+          "ADL",
+          "MEL",
+          "SYD"
+        ],
+        "countries": [],
+        "regions": [],
+        "regions_exclude": []
+      },
+      "taipei": {
+        "airports_exclude": [],
+        "airports_include": [
+          "TPE"
+        ],
+        "countries": [],
+        "regions": [],
+        "regions_exclude": []
+      },
+      "thiruvananthapuram": {
+        "airports_exclude": [],
+        "airports_include": [
+          "TRV"
+        ],
+        "countries": [],
+        "regions": [],
+        "regions_exclude": []
+      },
+      "xiamen": {
+        "airports_exclude": [],
+        "airports_include": [
+          "XMN"
+        ],
+        "countries": [],
+        "regions": [],
+        "regions_exclude": []
+      },
+      "yangon": {
+        "airports_exclude": [],
+        "airports_include": [
+          "RGN"
+        ],
+        "countries": [],
+        "regions": [],
+        "regions_exclude": []
+      }
+    }
+  },
+  "verified": true
+}

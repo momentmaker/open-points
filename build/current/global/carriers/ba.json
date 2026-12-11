@@ -1,0 +1,12 @@
+{
+  "id": "global/carriers/ba",
+  "as_of": "2026-12-11",
+  "state": {
+    "iata": "BA",
+    "name": {
+      "en": "British Airways"
+    },
+    "program": "global/programs/ba-executive-club"
+  },
+  "verified": true
+}

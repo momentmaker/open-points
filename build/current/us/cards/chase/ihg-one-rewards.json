@@ -1,0 +1,138 @@
+{
+  "id": "us/cards/chase/ihg-one-rewards",
+  "as_of": "2026-12-11",
+  "state": {
+    "annual_fee": {
+      "amount": 0,
+      "currency": "USD",
+      "first_year_waived": false,
+      "tax_included": null,
+      "waiver_condition": null
+    },
+    "benefits": null,
+    "business": "none",
+    "card_type": "credit",
+    "credits": null,
+    "earn": {
+      "dining": {
+        "auto_top_category": false,
+        "cap": null,
+        "cap_group": null,
+        "category": "dining",
+        "channel": "any",
+        "label": "3X points on dining at restaurants",
+        "min_transaction": null,
+        "per": {
+          "amount": 100,
+          "currency": "USD"
+        },
+        "points": 3,
+        "rotating": false,
+        "rounding": null
+      },
+      "gas": {
+        "auto_top_category": false,
+        "cap": null,
+        "cap_group": null,
+        "category": "gas",
+        "channel": "any",
+        "label": "3X points at gas stations",
+        "min_transaction": null,
+        "per": {
+          "amount": 100,
+          "currency": "USD"
+        },
+        "points": 3,
+        "rotating": false,
+        "rounding": null
+      },
+      "groceries": {
+        "auto_top_category": false,
+        "cap": null,
+        "cap_group": null,
+        "category": "groceries",
+        "channel": "any",
+        "label": "3X points at grocery stores",
+        "min_transaction": null,
+        "per": {
+          "amount": 100,
+          "currency": "USD"
+        },
+        "points": 3,
+        "rotating": false,
+        "rounding": null
+      },
+      "hotels": {
+        "auto_top_category": false,
+        "cap": null,
+        "cap_group": null,
+        "category": "hotels",
+        "channel": "any",
+        "label": "5 points per $1 at IHG properties",
+        "min_transaction": null,
+        "per": {
+          "amount": 100,
+          "currency": "USD"
+        },
+        "points": 5,
+        "rotating": false,
+        "rounding": null
+      },
+      "other": {
+        "auto_top_category": false,
+        "cap": null,
+        "cap_group": null,
+        "category": "other",
+        "channel": "any",
+        "label": "2X points on all other purchases",
+        "min_transaction": null,
+        "per": {
+          "amount": 100,
+          "currency": "USD"
+        },
+        "points": 2,
+        "rotating": false,
+        "rounding": null
+      }
+    },
+    "family": "ihg",
+    "fx_fee_bps": 0,
+    "issuer": "us/issuers/chase",
+    "links": {
+      "official": "https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/one-rewards",
+      "terms": null
+    },
+    "name": {
+      "en": "IHG One Rewards Credit Card"
+    },
+    "network": "mastercard",
+    "offers": {
+      "public": {
+        "eligibility_text": null,
+        "tiers": [
+          {
+            "months": 3,
+            "rewards": [
+              {
+                "points": 80000,
+                "program": "global/programs/ihg-one-rewards",
+                "type": "points"
+              }
+            ],
+            "spend": {
+              "amount": 200000,
+              "currency": "USD"
+            }
+          }
+        ],
+        "via": null
+      }
+    },
+    "predecessor": null,
+    "program": "global/programs/ihg-one-rewards",
+    "requires_local_credit_history": null,
+    "segment": "personal",
+    "status": "active"
+  },
+  "verified": true
+}

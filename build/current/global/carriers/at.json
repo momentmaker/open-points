@@ -1,0 +1,12 @@
+{
+  "id": "global/carriers/at",
+  "as_of": "2026-12-11",
+  "state": {
+    "iata": "AT",
+    "name": {
+      "en": "Royal Air Maroc"
+    },
+    "program": null
+  },
+  "verified": true
+}

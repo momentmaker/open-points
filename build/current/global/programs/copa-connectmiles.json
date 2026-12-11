@@ -1,0 +1,28 @@
+{
+  "id": "global/programs/copa-connectmiles",
+  "as_of": "2026-12-11",
+  "state": {
+    "bookable": {
+      "default": "alliance",
+      "exclude": null,
+      "include": {
+        "ek": {
+          "note": null
+        },
+        "kl": {
+          "note": "PTY–AMS–PTY only"
+        }
+      }
+    },
+    "links": {
+      "official": null
+    },
+    "name": {
+      "en": "ConnectMiles"
+    },
+    "operator": "global/carriers/cm",
+    "pooling": null,
+    "type": "airline"
+  },
+  "verified": true
+}

@@ -1,0 +1,24 @@
+{
+  "id": "us/rules/chase/ink-preferred-bonus-once",
+  "as_of": "2026-12-11",
+  "state": {
+    "applies_to": {
+      "cards": [
+        "us/cards/chase/ink-business-preferred"
+      ]
+    },
+    "effect": "no-bonus",
+    "issuer": "us/issuers/chase",
+    "params": {
+      "lookback": "lifetime",
+      "on": "this-card",
+      "trigger": "held"
+    },
+    "status": "active",
+    "summary": {
+      "en": "The new cardmember bonus may not be available if you have ever had this card."
+    },
+    "type": "bonus-lookback"
+  },
+  "verified": true
+}

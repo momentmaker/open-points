@@ -1,0 +1,12 @@
+{
+  "id": "global/carriers/b6",
+  "as_of": "2026-12-11",
+  "state": {
+    "iata": "B6",
+    "name": {
+      "en": "JetBlue Airways"
+    },
+    "program": "global/programs/jetblue-trueblue"
+  },
+  "verified": true
+}

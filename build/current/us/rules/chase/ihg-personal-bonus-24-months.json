@@ -1,0 +1,32 @@
+{
+  "id": "us/rules/chase/ihg-personal-bonus-24-months",
+  "as_of": "2026-12-11",
+  "state": {
+    "applies_to": {
+      "cards": [
+        "us/cards/chase/ihg-one-rewards",
+        "us/cards/chase/ihg-premier"
+      ]
+    },
+    "effect": "no-approval",
+    "issuer": "us/issuers/chase",
+    "params": {
+      "lookback": {
+        "months": 24
+      },
+      "on": {
+        "cards": [
+          "us/cards/chase/ihg-one-rewards",
+          "us/cards/chase/ihg-premier"
+        ]
+      },
+      "trigger": "bonus-received"
+    },
+    "status": "active",
+    "summary": {
+      "en": "Personal IHG One Rewards cards aren't available to you if you received a personal IHG card's new cardmember bonus in the past 24 months."
+    },
+    "type": "bonus-lookback"
+  },
+  "verified": true
+}

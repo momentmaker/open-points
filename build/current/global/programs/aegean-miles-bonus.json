@@ -1,0 +1,25 @@
+{
+  "id": "global/programs/aegean-miles-bonus",
+  "as_of": "2026-12-11",
+  "state": {
+    "bookable": {
+      "default": "alliance",
+      "exclude": null,
+      "include": {
+        "ek": {
+          "note": null
+        }
+      }
+    },
+    "links": {
+      "official": null
+    },
+    "name": {
+      "en": "Miles+Bonus"
+    },
+    "operator": "global/carriers/a3",
+    "pooling": null,
+    "type": "airline"
+  },
+  "verified": true
+}

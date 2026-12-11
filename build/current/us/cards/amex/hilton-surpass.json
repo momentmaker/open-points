@@ -1,0 +1,143 @@
+{
+  "id": "us/cards/amex/hilton-surpass",
+  "as_of": "2026-12-11",
+  "state": {
+    "annual_fee": {
+      "amount": 15000,
+      "currency": "USD",
+      "first_year_waived": false,
+      "tax_included": null,
+      "waiver_condition": null
+    },
+    "benefits": null,
+    "business": "none",
+    "card_type": "credit",
+    "credits": null,
+    "earn": {
+      "dining": {
+        "auto_top_category": false,
+        "cap": null,
+        "cap_group": null,
+        "category": "dining",
+        "channel": "any",
+        "label": "Earn 6X Points on Groceries & Dining",
+        "min_transaction": null,
+        "per": {
+          "amount": 100,
+          "currency": "USD"
+        },
+        "points": 6,
+        "rotating": false,
+        "rounding": null
+      },
+      "gas": {
+        "auto_top_category": false,
+        "cap": null,
+        "cap_group": null,
+        "category": "gas",
+        "channel": "any",
+        "label": "Earn 6X Points on Gas",
+        "min_transaction": null,
+        "per": {
+          "amount": 100,
+          "currency": "USD"
+        },
+        "points": 6,
+        "rotating": false,
+        "rounding": null
+      },
+      "groceries": {
+        "auto_top_category": false,
+        "cap": null,
+        "cap_group": null,
+        "category": "groceries",
+        "channel": "any",
+        "label": "Earn 6X Points on Groceries & Dining",
+        "min_transaction": null,
+        "per": {
+          "amount": 100,
+          "currency": "USD"
+        },
+        "points": 6,
+        "rotating": false,
+        "rounding": null
+      },
+      "hotels": {
+        "auto_top_category": false,
+        "cap": null,
+        "cap_group": null,
+        "category": "hotels",
+        "channel": "direct",
+        "label": "Earn 12X Points on Hilton Purchases",
+        "min_transaction": null,
+        "per": {
+          "amount": 100,
+          "currency": "USD"
+        },
+        "points": 12,
+        "rotating": false,
+        "rounding": null
+      },
+      "other": {
+        "auto_top_category": false,
+        "cap": null,
+        "cap_group": null,
+        "category": "other",
+        "channel": "any",
+        "label": "Earn 3X Points on Other Purchases",
+        "min_transaction": null,
+        "per": {
+          "amount": 100,
+          "currency": "USD"
+        },
+        "points": 3,
+        "rotating": false,
+        "rounding": null
+      }
+    },
+    "family": "hilton",
+    "fx_fee_bps": 0,
+    "issuer": "us/issuers/amex",
+    "links": {
+      "official": "https://www.americanexpress.com/us/credit-cards/card/hilton-honors-surpass/",
+      "terms": null
+    },
+    "name": {
+      "en": "Hilton Honors American Express Surpass® Card"
+    },
+    "network": "amex",
+    "offers": {
+      "public": {
+        "eligibility_text": null,
+        "ends": "2027-01-13",
+        "tiers": [
+          {
+            "months": 6,
+            "rewards": [
+              {
+                "points": 130000,
+                "program": "global/programs/hilton-honors",
+                "type": "points"
+              },
+              {
+                "label": "Free Night Reward",
+                "type": "certificate"
+              }
+            ],
+            "spend": {
+              "amount": 300000,
+              "currency": "USD"
+            }
+          }
+        ],
+        "via": null
+      }
+    },
+    "predecessor": null,
+    "program": "global/programs/hilton-honors",
+    "requires_local_credit_history": null,
+    "segment": "personal",
+    "status": "active"
+  },
+  "verified": true
+}

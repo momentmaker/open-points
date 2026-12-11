@@ -1,0 +1,220 @@
+{
+  "id": "us/cards/amex/business-platinum",
+  "as_of": "2026-12-11",
+  "state": {
+    "annual_fee": {
+      "amount": 89500,
+      "currency": "USD",
+      "first_year_waived": false,
+      "tax_included": null,
+      "waiver_condition": null
+    },
+    "benefits": null,
+    "business": null,
+    "card_type": "charge",
+    "credits": null,
+    "earn": {
+      "construction-hardware": {
+        "auto_top_category": false,
+        "cap": {
+          "amount": {
+            "amount": 200000000,
+            "currency": "USD"
+          },
+          "period": "year"
+        },
+        "cap_group": "cap-200000000-year",
+        "category": "construction-hardware",
+        "channel": "any",
+        "label": "2X points on purchases at U.S. construction material & hardware suppliers",
+        "min_transaction": "none",
+        "per": {
+          "amount": 100,
+          "currency": "USD"
+        },
+        "points": 2,
+        "rotating": false,
+        "rounding": null
+      },
+      "electronics": {
+        "auto_top_category": false,
+        "cap": {
+          "amount": {
+            "amount": 200000000,
+            "currency": "USD"
+          },
+          "period": "year"
+        },
+        "cap_group": "cap-200000000-year",
+        "category": "electronics",
+        "channel": "any",
+        "label": "2X points on purchases at U.S. electronic goods retailers",
+        "min_transaction": "none",
+        "per": {
+          "amount": 100,
+          "currency": "USD"
+        },
+        "points": 2,
+        "rotating": false,
+        "rounding": null
+      },
+      "flights-portal": {
+        "auto_top_category": false,
+        "cap": null,
+        "cap_group": null,
+        "category": "flights",
+        "channel": "portal",
+        "label": "5X Membership Rewards points on flights on amextravel.com",
+        "min_transaction": null,
+        "per": {
+          "amount": 100,
+          "currency": "USD"
+        },
+        "points": 5,
+        "rotating": false,
+        "rounding": null
+      },
+      "hotels-portal": {
+        "auto_top_category": false,
+        "cap": null,
+        "cap_group": null,
+        "category": "hotels",
+        "channel": "portal",
+        "label": "5X Membership Rewards points on prepaid hotels on amextravel.com",
+        "min_transaction": null,
+        "per": {
+          "amount": 100,
+          "currency": "USD"
+        },
+        "points": 5,
+        "rotating": false,
+        "rounding": null
+      },
+      "large-purchases": {
+        "auto_top_category": false,
+        "cap": {
+          "amount": {
+            "amount": 200000000,
+            "currency": "USD"
+          },
+          "period": "year"
+        },
+        "cap_group": "cap-200000000-year",
+        "category": "other",
+        "channel": "any",
+        "label": "2X points on each eligible purchase of $5,000 or more",
+        "min_transaction": {
+          "amount": 500000,
+          "currency": "USD"
+        },
+        "per": {
+          "amount": 100,
+          "currency": "USD"
+        },
+        "points": 2,
+        "rotating": false,
+        "rounding": null
+      },
+      "other": {
+        "auto_top_category": false,
+        "cap": null,
+        "cap_group": null,
+        "category": "other",
+        "channel": "any",
+        "label": "1 point for each dollar you spend on eligible purchases",
+        "min_transaction": null,
+        "per": {
+          "amount": 100,
+          "currency": "USD"
+        },
+        "points": 1,
+        "rotating": false,
+        "rounding": null
+      },
+      "shipping": {
+        "auto_top_category": false,
+        "cap": {
+          "amount": {
+            "amount": 200000000,
+            "currency": "USD"
+          },
+          "period": "year"
+        },
+        "cap_group": "cap-200000000-year",
+        "category": "shipping",
+        "channel": "any",
+        "label": "2X points on purchases at select U.S. shipping providers",
+        "min_transaction": "none",
+        "per": {
+          "amount": 100,
+          "currency": "USD"
+        },
+        "points": 2,
+        "rotating": false,
+        "rounding": null
+      },
+      "software-cloud": {
+        "auto_top_category": false,
+        "cap": {
+          "amount": {
+            "amount": 200000000,
+            "currency": "USD"
+          },
+          "period": "year"
+        },
+        "cap_group": "cap-200000000-year",
+        "category": "software-cloud",
+        "channel": "any",
+        "label": "2X points on purchases at U.S. software & cloud system providers",
+        "min_transaction": "none",
+        "per": {
+          "amount": 100,
+          "currency": "USD"
+        },
+        "points": 2,
+        "rotating": false,
+        "rounding": null
+      }
+    },
+    "family": "platinum",
+    "fx_fee_bps": 0,
+    "issuer": "us/issuers/amex",
+    "links": {
+      "official": "https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/american-express-business-platinum-credit-card-amex/",
+      "terms": null
+    },
+    "name": {
+      "en": "The Business Platinum Card from American Express"
+    },
+    "network": "amex",
+    "offers": {
+      "public": {
+        "eligibility_text": null,
+        "tiers": [
+          {
+            "months": 3,
+            "rewards": [
+              {
+                "points": 300000,
+                "program": "us/programs/amex-mr",
+                "type": "points"
+              }
+            ],
+            "spend": {
+              "amount": 2000000,
+              "currency": "USD"
+            },
+            "up_to": true
+          }
+        ],
+        "via": null
+      }
+    },
+    "predecessor": null,
+    "program": "us/programs/amex-mr",
+    "requires_local_credit_history": null,
+    "segment": "business",
+    "status": "active"
+  },
+  "verified": false
+}

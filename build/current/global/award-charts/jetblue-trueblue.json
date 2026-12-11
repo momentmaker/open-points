@@ -1,0 +1,31 @@
+{
+  "id": "global/award-charts/jetblue-trueblue",
+  "as_of": "2026-12-11",
+  "state": {
+    "distance_basis": null,
+    "dynamic": {
+      "cap": null,
+      "floor": null
+    },
+    "dynamic_carriers": [],
+    "notes": {
+      "mixed_cabin": null,
+      "open_jaw": null,
+      "stopovers": "A third-party page says JetBlue doesn't allow stopovers on Icelandair awards booked with TrueBlue points."
+    },
+    "one_way": null,
+    "pricing": "dynamic",
+    "program": "global/programs/jetblue-trueblue",
+    "seasons": null,
+    "surcharges": {
+      "by_carrier": {},
+      "default": null
+    },
+    "tables": null,
+    "unit": {
+      "kind": "points"
+    },
+    "zones": null
+  },
+  "verified": true
+}

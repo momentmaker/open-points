@@ -1,0 +1,12 @@
+{
+  "id": "global/carriers/ek",
+  "as_of": "2026-12-11",
+  "state": {
+    "iata": "EK",
+    "name": {
+      "en": "Emirates"
+    },
+    "program": "global/programs/emirates-skywards"
+  },
+  "verified": true
+}

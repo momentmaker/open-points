@@ -1,0 +1,17 @@
+{
+  "id": "global/programs/virgin-red",
+  "as_of": "2026-12-11",
+  "state": {
+    "bookable": "none",
+    "links": {
+      "official": null
+    },
+    "name": {
+      "en": "Virgin Red"
+    },
+    "operator": "none",
+    "pooling": null,
+    "type": "retail"
+  },
+  "verified": true
+}

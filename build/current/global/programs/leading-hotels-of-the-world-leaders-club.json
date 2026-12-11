@@ -1,0 +1,17 @@
+{
+  "id": "global/programs/leading-hotels-of-the-world-leaders-club",
+  "as_of": "2026-12-11",
+  "state": {
+    "bookable": "none",
+    "links": {
+      "official": null
+    },
+    "name": {
+      "en": "Leading Hotels of the World Leaders Club"
+    },
+    "operator": "none",
+    "pooling": null,
+    "type": "hotel"
+  },
+  "verified": false
+}

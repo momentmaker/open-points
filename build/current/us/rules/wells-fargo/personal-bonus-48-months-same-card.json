@@ -1,0 +1,28 @@
+{
+  "id": "us/rules/wells-fargo/personal-bonus-48-months-same-card",
+  "as_of": "2026-12-11",
+  "state": {
+    "applies_to": {
+      "cards": [
+        "us/cards/wells-fargo/active-cash",
+        "us/cards/wells-fargo/autograph",
+        "us/cards/wells-fargo/autograph-journey"
+      ]
+    },
+    "effect": "no-bonus",
+    "issuer": "us/issuers/wells-fargo",
+    "params": {
+      "lookback": {
+        "months": 48
+      },
+      "on": "this-card",
+      "trigger": "opened"
+    },
+    "status": "active",
+    "summary": {
+      "en": "You may not get the bonus if you have the card or opened it within the last 48 months, even if closed."
+    },
+    "type": "bonus-lookback"
+  },
+  "verified": true
+}

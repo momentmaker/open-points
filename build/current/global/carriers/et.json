@@ -1,0 +1,12 @@
+{
+  "id": "global/carriers/et",
+  "as_of": "2026-12-11",
+  "state": {
+    "iata": "ET",
+    "name": {
+      "en": "Ethiopian Airlines"
+    },
+    "program": "global/programs/ethiopian-shebamiles"
+  },
+  "verified": true
+}

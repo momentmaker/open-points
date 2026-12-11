@@ -1,0 +1,17 @@
+{
+  "id": "global/programs/marriott-bonvoy",
+  "as_of": "2026-12-11",
+  "state": {
+    "bookable": "none",
+    "links": {
+      "official": null
+    },
+    "name": {
+      "en": "Marriott Bonvoy"
+    },
+    "operator": "none",
+    "pooling": null,
+    "type": "hotel"
+  },
+  "verified": false
+}

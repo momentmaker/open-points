@@ -1,0 +1,12 @@
+{
+  "id": "global/carriers/as",
+  "as_of": "2026-12-11",
+  "state": {
+    "iata": "AS",
+    "name": {
+      "en": "Alaska Airlines"
+    },
+    "program": "global/programs/atmos-rewards"
+  },
+  "verified": true
+}

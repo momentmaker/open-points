@@ -1,0 +1,12 @@
+{
+  "id": "global/carriers/mf",
+  "as_of": "2026-12-11",
+  "state": {
+    "iata": "MF",
+    "name": {
+      "en": "Xiamen Air"
+    },
+    "program": null
+  },
+  "verified": true
+}

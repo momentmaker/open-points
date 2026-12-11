@@ -1,0 +1,31 @@
+{
+  "id": "us/rules/column/welcome-offer-new-cardholders-only",
+  "as_of": "2026-12-11",
+  "state": {
+    "applies_to": {
+      "cards": [
+        "us/cards/bilt/obsidian",
+        "us/cards/bilt/palladium"
+      ]
+    },
+    "effect": "no-bonus",
+    "issuer": "us/issuers/column",
+    "params": {
+      "lookback": "lifetime",
+      "on": {
+        "cards": [
+          "us/cards/bilt/blue",
+          "us/cards/bilt/obsidian",
+          "us/cards/bilt/palladium"
+        ]
+      },
+      "trigger": "held"
+    },
+    "status": "active",
+    "summary": {
+      "en": "Welcome offers are for new Bilt Card 2.0 cardholders; reportedly not if you have held any Bilt 2.0 card or received its welcome bonus."
+    },
+    "type": "bonus-lookback"
+  },
+  "verified": true
+}

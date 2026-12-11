@@ -1,0 +1,12 @@
+{
+  "id": "global/carriers/ci",
+  "as_of": "2026-12-11",
+  "state": {
+    "iata": "CI",
+    "name": {
+      "en": "China Airlines"
+    },
+    "program": "global/programs/china-airlines-dynasty-flyer"
+  },
+  "verified": false
+}

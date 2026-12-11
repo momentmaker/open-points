@@ -1,0 +1,25 @@
+{
+  "id": "global/transfers/hilton-honors/virgin-atlantic-flying-club",
+  "as_of": "2026-12-11",
+  "state": {
+    "annual_cap": null,
+    "block_bonus": null,
+    "fee": null,
+    "from": "global/programs/hilton-honors",
+    "increment": null,
+    "minimum": 10000,
+    "ratio": {
+      "from": 20,
+      "to": 3
+    },
+    "ratio_by_card": null,
+    "requires_any_card": [],
+    "status": "active",
+    "to": "global/programs/virgin-atlantic-flying-club",
+    "transfer_time": {
+      "max_hours": 720,
+      "min_hours": 0
+    }
+  },
+  "verified": false
+}

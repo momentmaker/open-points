@@ -1,0 +1,28 @@
+{
+  "id": "global/hotel-charts/wyndham-rewards",
+  "as_of": "2026-12-11",
+  "state": {
+    "categories": {
+      "Tier 1": {
+        "standard": 5000
+      },
+      "Tier 2": {
+        "standard": 15000
+      },
+      "Tier 3": {
+        "standard": 30000
+      },
+      "Tier 4": {
+        "standard": 45000
+      }
+    },
+    "dynamic": null,
+    "notes": {
+      "free_night": null,
+      "other": "Prices are per bedroom at club resorts and vacation rentals, Caesars properties cost 15,000–45,000 points and add resort fees that can't be paid with points, and Wyndham credit cardholders get 10–25% off award prices."
+    },
+    "pricing": "chart",
+    "program": "global/programs/wyndham-rewards"
+  },
+  "verified": true
+}

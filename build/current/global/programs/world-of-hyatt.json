@@ -1,0 +1,17 @@
+{
+  "id": "global/programs/world-of-hyatt",
+  "as_of": "2026-12-11",
+  "state": {
+    "bookable": "none",
+    "links": {
+      "official": null
+    },
+    "name": {
+      "en": "World of Hyatt"
+    },
+    "operator": "none",
+    "pooling": null,
+    "type": "hotel"
+  },
+  "verified": false
+}

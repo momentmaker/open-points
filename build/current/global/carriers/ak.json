@@ -1,0 +1,12 @@
+{
+  "id": "global/carriers/ak",
+  "as_of": "2026-12-11",
+  "state": {
+    "iata": "AK",
+    "name": {
+      "en": "AirAsia"
+    },
+    "program": "global/programs/airasia-big"
+  },
+  "verified": false
+}

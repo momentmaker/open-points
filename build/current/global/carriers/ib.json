@@ -1,0 +1,12 @@
+{
+  "id": "global/carriers/ib",
+  "as_of": "2026-12-11",
+  "state": {
+    "iata": "IB",
+    "name": {
+      "en": "Iberia"
+    },
+    "program": "global/programs/iberia-club"
+  },
+  "verified": false
+}

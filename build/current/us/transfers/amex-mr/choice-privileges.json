@@ -1,0 +1,32 @@
+{
+  "id": "us/transfers/amex-mr/choice-privileges",
+  "as_of": "2026-12-11",
+  "state": {
+    "annual_cap": null,
+    "block_bonus": null,
+    "fee": null,
+    "from": "us/programs/amex-mr",
+    "increment": null,
+    "minimum": 1000,
+    "ratio": {
+      "from": 1,
+      "to": 1
+    },
+    "ratio_by_card": null,
+    "requires_any_card": [
+      "us/cards/amex/blue-business-plus",
+      "us/cards/amex/business-gold",
+      "us/cards/amex/business-platinum",
+      "us/cards/amex/gold",
+      "us/cards/amex/green",
+      "us/cards/amex/platinum"
+    ],
+    "status": "active",
+    "to": "global/programs/choice-privileges",
+    "transfer_time": {
+      "max_hours": 48,
+      "min_hours": 0
+    }
+  },
+  "verified": true
+}

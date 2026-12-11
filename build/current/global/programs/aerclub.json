@@ -1,0 +1,21 @@
+{
+  "id": "global/programs/aerclub",
+  "as_of": "2026-12-11",
+  "state": {
+    "bookable": {
+      "default": "alliance",
+      "exclude": null,
+      "include": null
+    },
+    "links": {
+      "official": null
+    },
+    "name": {
+      "en": "AerClub"
+    },
+    "operator": "global/carriers/ei",
+    "pooling": null,
+    "type": "airline"
+  },
+  "verified": false
+}
