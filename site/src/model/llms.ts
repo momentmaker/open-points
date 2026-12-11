@@ -1,4 +1,4 @@
-import type { Dataset } from "../../../src/dataset.js";
+import type { Dataset } from "../../../src/state.js";
 import type { Kind } from "../../../src/kinds.js";
 import { date, plural } from "../lib/format.js";
 import { offerReading } from "../lib/labels.js";

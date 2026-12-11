@@ -1,4 +1,4 @@
-import { stateOf, type Dataset } from "../../../src/dataset.js";
+import { stateOf, type Dataset } from "../../../src/state.js";
 import { isValidFullDate } from "../../../src/dates.js";
 import type { Kind } from "../../../src/kinds.js";
 import { whenText } from "../lib/labels.js";

@@ -15,7 +15,7 @@ on:
         type: boolean
         default: true
       retry:
-        description: "Retry an existing tag (vX.Y.Z): finish its Release, changelog PR and site run"
+        description: "Retry an existing tag (vX.Y.Z): finish its Release, npm publish, changelog PR and site run"
         type: string
         default: ""
 
@@ -24,6 +24,7 @@ permissions:
   pull-requests: write
   issues: write
   actions: write
+  id-token: write
 
 concurrency: release
 
@@ -44,7 +45,11 @@ jobs:
         with:
           node-version: 22
           cache: npm
+          registry-url: https://registry.npmjs.org
       - run: npm ci
+      - name: npm for trusted publishing
+        if: vars.NPM_PUBLISH == 'on'
+        run: npm install -g npm@11.6.2
       - name: Git identity
         run: |
           git config user.name "github-actions[bot]"
@@ -56,6 +61,7 @@ jobs:
           BUMP: ${{ inputs.bump }}
           DRY_RUN: ${{ inputs.dry_run }}
           RETRY: ${{ inputs.retry }}
+          NPM_PUBLISH: ${{ vars.NPM_PUBLISH }}
         run: |
           args=()
           if [ "$EVENT" = "schedule" ]; then
@@ -68,6 +74,7 @@ jobs:
           if [ "$EVENT" = "workflow_dispatch" ] && [ "$DRY_RUN" = "true" ]; then
             args+=(--dry-run)
           fi
+          if [ "$NPM_PUBLISH" = "on" ]; then args+=(--npm); fi
           npm run release -- "${args[@]}"
       - name: Keep the dry run's files
         if: always() && github.event_name == 'workflow_dispatch' && inputs.dry_run

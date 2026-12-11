@@ -12,3 +12,4 @@ site/.astro/
 site/test-results/
 site/playwright-report/
 release-dry-run/
+dist/

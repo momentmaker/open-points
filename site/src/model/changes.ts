@@ -1,4 +1,4 @@
-import type { Dataset } from "../../../src/dataset.js";
+import type { Dataset } from "../../../src/state.js";
 import { date, inDays, listText, monthYear, plural } from "../lib/format.js";
 import { whenText } from "../lib/labels.js";
 import { datedEvents, type DatedEvent, type EventKind } from "./events.js";

@@ -23,8 +23,33 @@
   "engines": {
     "node": ">=22.13"
   },
+  "bin": {
+    "open-points": "dist/src/package/cli.js"
+  },
+  "files": [
+    "dist/",
+    "build/",
+    "data/",
+    "schema/",
+    "redirects.json",
+    "LICENSE",
+    "LICENSE-DATA",
+    "CHANGELOG.md"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/src/package/node.d.ts",
+      "default": "./dist/src/package/node.js"
+    },
+    "./core": {
+      "types": "./dist/src/package/core.d.ts",
+      "default": "./dist/src/package/core.js"
+    },
+    "./dataset.json": "./build/dataset.json",
+    "./package.json": "./package.json"
+  },
   "scripts": {
-    "test": "node --import tsx --test \"src/**/*.test.ts\" \"pipelines/**/*.test.ts\" \"site/src/**/*.test.ts\" \"site/scripts/**/*.test.ts\" \"scripts/release/**/*.test.ts\"",
+    "test": "node --import tsx --test \"src/**/*.test.ts\" \"pipelines/**/*.test.ts\" \"site/src/**/*.test.ts\" \"site/scripts/**/*.test.ts\" \"scripts/release/**/*.test.ts\" \"scripts/*.test.ts\"",
     "typecheck": "tsc --noEmit",
     "validate": "tsx scripts/validate.ts",
     "check-breaking": "tsx scripts/check-breaking.ts",
@@ -53,7 +78,10 @@
     "site:check": "npm --prefix site run check",
     "site:test": "npm --prefix site test",
     "site:smoke": "npm --prefix site run smoke",
-    "site:lighthouse": "npm --prefix site run lighthouse --"
+    "site:lighthouse": "npm --prefix site run lighthouse --",
+    "types": "tsx scripts/types.ts",
+    "build:package": "tsc -p tsconfig.build.json",
+    "check:package": "tsx scripts/check-package.ts"
   },
   "devDependencies": {
     "@anthropic-ai/sdk": "^1.14.0",
@@ -61,6 +89,7 @@
     "ajv": "^8.20.0",
     "ajv-formats": "^3.0.1",
     "aws4fetch": "1.0.20",
+    "json-schema-to-typescript": "^16.0.0",
     "pdfjs-dist": "4.10.38",
     "playwright-core": "^1.65.1",
     "tsx": "^4.23.15",

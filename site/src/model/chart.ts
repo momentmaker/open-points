@@ -1,5 +1,5 @@
 import { CABINS, provenance, SAME_COUNTRY, type Area, type AwardChartState, type Band, type Cabin, type HotelChartState, type Price, type SeasonRange, type Table } from "../../../src/awards.js";
-import { stateOf, type Dataset } from "../../../src/dataset.js";
+import { stateOf, type Dataset } from "../../../src/state.js";
 import { toWindow } from "../../../src/dates.js";
 import { airportIndex, isRestZone, zoneSets, type Airport, type Zone } from "../../../src/geo.js";
 import { parsePointer } from "../../../src/pointer.js";

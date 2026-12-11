@@ -1,4 +1,4 @@
-import type { Dataset } from "../../../src/dataset.js";
+import type { Dataset } from "../../../src/state.js";
 import { cardView } from "./card.js";
 import { displayName } from "./names.js";
 import { entityPath } from "./paths.js";

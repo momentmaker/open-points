@@ -1,11 +1,12 @@
 import type { Trigger } from "../../src/release-version.js";
 import { RELEASE_TAG } from "../trees.js";
 
-export const USAGE = "usage: npm run release -- [--dry-run] (--bump patch|minor|major | --weekly | --retry vX.Y.Z)";
+export const USAGE = "usage: npm run release -- [--dry-run] [--npm] (--bump patch|minor|major | --weekly | --retry vX.Y.Z)";
 
 export interface ReleaseArgs {
   dryRun: boolean;
   trigger: Trigger;
+  npm: boolean;
 }
 
 const BUMPS = ["patch", "minor", "major"] as const;
@@ -17,11 +18,14 @@ function isBump(value: string | undefined): value is BumpArg {
 
 export function parseReleaseArgs(args: string[]): ReleaseArgs {
   let dryRun = false;
+  let npm = false;
   const triggers: Trigger[] = [];
   for (let i = 0; i < args.length; i++) {
     const arg = args[i];
     if (arg === "--dry-run") {
       dryRun = true;
+    } else if (arg === "--npm") {
+      npm = true;
     } else if (arg === "--weekly") {
       triggers.push({ kind: "weekly" });
     } else if (arg === "--bump") {
@@ -38,5 +42,5 @@ export function parseReleaseArgs(args: string[]): ReleaseArgs {
   }
   if (triggers.length === 0) throw new Error(`a run needs one of --bump, --weekly or --retry\n${USAGE}`);
   if (triggers.length > 1) throw new Error(`a run takes only one of --bump, --weekly or --retry\n${USAGE}`);
-  return { dryRun, trigger: triggers[0]! };
+  return { dryRun, npm, trigger: triggers[0]! };
 }

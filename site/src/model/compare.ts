@@ -1,4 +1,4 @@
-import type { Dataset } from "../../../src/dataset.js";
+import type { Dataset } from "../../../src/state.js";
 import { asOf, type Timeline } from "../../../src/replay.js";
 import { date, money, points } from "../lib/format.js";
 import { channelText, fxText, offerAmount, offerUnit, standingBadge } from "../lib/labels.js";

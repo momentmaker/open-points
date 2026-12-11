@@ -1,4 +1,4 @@
-import { stateOf, type Dataset, type Entity } from "../../../src/dataset.js";
+import { stateOf, type Dataset, type Entity } from "../../../src/state.js";
 import type { Change } from "../../../src/pointer.js";
 import { listText, plural } from "../lib/format.js";
 import { entityBasics, entityOf, named, type EntityBasics, type Named } from "./entity.js";

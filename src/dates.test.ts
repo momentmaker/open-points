@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { isValidFullDate, toWindow } from "./dates.js";
+import { isValidFullDate, realDate, toWindow } from "./dates.js";
 
 test("a full date is a one-day window", () => {
   assert.deepEqual(toWindow("2020-01-12"), { start: "2020-01-12", end: "2020-01-12" });
@@ -40,4 +40,9 @@ test("an impossible calendar date is rejected", () => {
 
 test("month 13 is rejected", () => {
   assert.throws(() => toWindow("2020-13"), /Invalid date "2020-13"/);
+});
+
+test("realDate returns a real date and throws on one that isn't, naming it", () => {
+  assert.equal(realDate("2024-02-29"), "2024-02-29");
+  assert.throws(() => realDate("2023-02-29"), /^Error: "2023-02-29" is not a real YYYY-MM-DD date$/);
 });

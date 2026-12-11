@@ -1,4 +1,4 @@
-import { stateOf, type Dataset } from "../../../src/dataset.js";
+import { stateOf, type Dataset } from "../../../src/state.js";
 import { airportIndex } from "../../../src/geo.js";
 import { aliasIndex, normalize, resultKind, type AliasEntry, type AliasIndex } from "../lib/palette.js";
 import { liveTools } from "../lib/tools.js";

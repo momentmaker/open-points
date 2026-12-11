@@ -1,4 +1,4 @@
-import type { Dataset, Entity } from "../../../src/dataset.js";
+import type { Dataset, Entity } from "../../../src/state.js";
 import type { TimelineEvent } from "../../../src/replay.js";
 import { ALLIANCE, BASIC, card, cardState, CLOSED, dataset, entity, event, PREMIER } from "./fixtures.js";
 
