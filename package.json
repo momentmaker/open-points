@@ -48,7 +48,7 @@
     "./package.json": "./package.json"
   },
   "scripts": {
-    "test": "node --import tsx --test \"src/**/*.test.ts\" \"pipelines/**/*.test.ts\" \"site/src/**/*.test.ts\" \"site/scripts/**/*.test.ts\" \"scripts/release/**/*.test.ts\"",
+    "test": "node --import tsx --test \"src/**/*.test.ts\" \"pipelines/**/*.test.ts\" \"site/src/**/*.test.ts\" \"site/scripts/**/*.test.ts\" \"scripts/release/**/*.test.ts\" \"scripts/*.test.ts\"",
     "typecheck": "tsc --noEmit",
     "validate": "tsx scripts/validate.ts",
     "check-breaking": "tsx scripts/check-breaking.ts",
@@ -79,7 +79,8 @@
     "site:smoke": "npm --prefix site run smoke",
     "site:lighthouse": "npm --prefix site run lighthouse --",
     "types": "tsx scripts/types.ts",
-    "build:package": "tsc -p tsconfig.build.json"
+    "build:package": "tsc -p tsconfig.build.json",
+    "check:package": "tsx scripts/check-package.ts"
   },
   "devDependencies": {
     "@anthropic-ai/sdk": "^1.14.0",
