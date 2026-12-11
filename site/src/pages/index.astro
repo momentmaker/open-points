@@ -18,7 +18,7 @@ import { SITE_FEED_LINKS } from "../model/feed";
 
 const MIN_SERIES = 6;
 
-const { dataset, today, commit, dataDate } = siteData();
+const { dataset, today, commit, dataDate, release } = siteData();
 const b = board(dataset, today, dataDate, readVerified(process.env.OP_STATUS_DIR));
 
 const count = (...kinds: string[]) => [...dataset.entities.values()].filter((e) => kinds.includes(e.kind)).length;
@@ -53,7 +53,7 @@ const whatChanged = withWindow(b.whatChanged);
   title="open-points: travel cards, points and award charts"
   description={description}
   path="/"
-  jsonLd={[datasetJsonLd(dataDateKnown ? dataDate : today, cards)]}
+  jsonLd={[datasetJsonLd(dataDateKnown ? dataDate : today, cards, release)]}
   feed={SITE_FEED_LINKS}
   searchTitle="Home board"
 >

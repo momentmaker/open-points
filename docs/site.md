@@ -176,6 +176,7 @@ The build reads these environment variables. All are optional.
 - `OP_TODAY`: the date the site treats as today, as `YYYY-MM-DD`. Without it, the build uses the current date. CI sets it once per job so the build, the check and the smoke tests share one date; the check, without it, takes the date the built tool data carries.
 - `OP_COMMIT`: the short commit hash shown on the site.
 - `OP_DATA_DATE`: the date of the last commit that touched `data/`.
+- `OP_RELEASE`: the latest release tag, as `vX.Y.Z`. With it, the Data page shows the Releases and CDN channels, the latest release and the jsDelivr links, and the Dataset JSON-LD gains a `version` and a SQLite download. Empty or unset means no release yet; any other value fails the build. The workflow takes it from the newest `vX.Y.Z` tag (`git describe` can't reach release tags, which sit on commits outside `main`); the release job starts the `site` workflow after each release.
 - `OP_STATUS_DIR`: a folder holding `last-verified.json`, the watcher's freshness record. If the file is missing, the build prints a warning and leaves the freshness marks off.
 
 The workflow sets `OP_COMMIT` and `OP_DATA_DATE` from git. It fetches `last-verified.json` from the `status` branch into a temporary folder and points `OP_STATUS_DIR` at it. If that fetch fails, the build still runs without freshness marks.

@@ -2,6 +2,7 @@ import { execFileSync } from "node:child_process";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { loadDataset, type Dataset } from "../../../src/dataset.js";
+import { parseRelease, type Release } from "./distribution.js";
 import { isValidFullDate } from "../../../src/dates.js";
 
 export interface SiteData {
@@ -9,6 +10,7 @@ export interface SiteData {
   today: string;
   commit: string;
   dataDate: string;
+  release: Release | null;
 }
 
 export const REPO_ROOT = process.env.OP_REPO_ROOT ?? fileURLToPath(new URL("../../../", import.meta.url));
@@ -17,12 +19,12 @@ export function buildInfo(
   env: Record<string, string | undefined>,
   git: (args: string[]) => string,
   now: Date,
-): { today: string; commit: string; dataDate: string } {
+): { today: string; commit: string; dataDate: string; release: Release | null } {
   const today = env.OP_TODAY ?? now.toISOString().slice(0, 10);
   if (!isValidFullDate(today)) throw new Error(`OP_TODAY must be a real YYYY-MM-DD date, got "${today}"`);
   const commit = env.OP_COMMIT ?? git(["rev-parse", "--short", "HEAD"]).trim();
   const dataDate = env.OP_DATA_DATE ?? git(["log", "-1", "--format=%cs", "--", "data"]).trim();
-  return { today, commit, dataDate };
+  return { today, commit, dataDate, release: parseRelease(env.OP_RELEASE) };
 }
 
 let cached: SiteData | undefined;

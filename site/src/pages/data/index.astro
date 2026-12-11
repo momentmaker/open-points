@@ -2,14 +2,14 @@
 import EntityHeader from "../../components/EntityHeader.astro";
 import Base from "../../layouts/Base.astro";
 import { siteData, REPO_ROOT } from "../../lib/data";
-import { liveChannels } from "../../lib/distribution";
+import { channels, cdnUrl, floatingMajor, liveChannels, releaseUrl } from "../../lib/distribution";
 import { breadcrumbJsonLd, datasetJsonLd, webPageJsonLd } from "../../lib/seo";
 import { REPO_URL } from "../../model/paths";
 import { schemaDocs, schemaPath, type SchemaDoc } from "../../model/schema-ref";
 import { isValidFullDate } from "../../../../src/dates.js";
 import { join } from "node:path";
 
-const { dataset, today, dataDate } = siteData();
+const { dataset, today, dataDate, release } = siteData();
 const cards = [...dataset.entities.values()].filter((e) => e.kind === "card").length;
 const modified = isValidFullDate(dataDate) ? dataDate : today;
 const docs = schemaDocs(join(REPO_ROOT, "schema", "v0"));
@@ -25,7 +25,7 @@ const description = "Where to get the open-points dataset, what each file holds 
 const jsonLd = [
   webPageJsonLd(title, url, description, modified),
   breadcrumbJsonLd([{ name: "Home", url: new URL("/", Astro.site).href }, { name: "Data", url }]),
-  datasetJsonLd(modified, cards),
+  datasetJsonLd(modified, cards, release),
 ];
 ---
 
@@ -39,7 +39,7 @@ const jsonLd = [
   <section aria-labelledby="get">
     <h2 id="get">Get the data</h2>
     <ul class="channels">
-      {liveChannels().map((channel) => (
+      {liveChannels(channels(release)).map((channel) => (
         <li class="panel">
           <a href={channel.url ?? undefined}>{channel.name}</a>
           <span class="muted">{channel.description}</span>
@@ -47,6 +47,22 @@ const jsonLd = [
       ))}
     </ul>
   </section>
+
+  {release && (
+    <section aria-labelledby="releases">
+      <h2 id="releases">Releases</h2>
+      <p>
+        Latest release: <a href={releaseUrl(release)}>{release.tag}</a>. Each release has <code>open-points.sqlite</code>,
+        <code>open-points-build.tar.gz</code> and <code>SHA256SUMS</code>.
+      </p>
+      <h3>CDN</h3>
+      <p>Pin an exact release for reproducible results:</p>
+      <pre><code>{cdnUrl(release.tag)}</code></pre>
+      <p>Or follow the latest release of this major version:</p>
+      <pre><code>{cdnUrl(floatingMajor(release))}</code></pre>
+      <p class="muted">jsDelivr can take a few hours to pick up a new release under @{floatingMajor(release)}; pin an exact version for reproducible results.</p>
+    </section>
+  )}
 
   <section aria-labelledby="schema">
     <h2 id="schema">Schema reference</h2>
@@ -97,6 +113,7 @@ const jsonLd = [
   .channels a { font-weight: 500; }
   .schemas { display: flex; flex-wrap: wrap; gap: var(--s2) var(--s4); margin-bottom: var(--s4); }
   h3 { margin-top: var(--s4); }
+  pre { overflow-x: auto; max-width: 100%; }
   q { quotes: "“" "”"; }
   .credit { margin-top: var(--s6); color: var(--ink-2); }
 </style>
