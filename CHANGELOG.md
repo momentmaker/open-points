@@ -2,6 +2,14 @@
 
 Releases of open-points. Each entry lists what changed since the previous release.
 
+## v0.2.0 — Dec 11, 2026
+
+No format changes. Code changed: [v0.1.0...v0.2.0](https://github.com/momentmaker/open-points/compare/v0.1.0...v0.2.0)
+
+- Entities added: 0
+- Entities changed: 0
+- Changes: 0
+
 ## v0.1.0 — Dec 11, 2026
 
 Data only
