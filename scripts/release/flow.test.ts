@@ -16,8 +16,7 @@ const OUTWARD: ReadonlySet<keyof Effects> = new Set([
   "pushTag",
   "releaseState",
   "createRelease",
-  "uploadReleaseFiles",
-  "publishRelease",
+  "deleteDraftRelease",
   "changelogPrExists",
   "openChangelogPr",
   "closeReleaseIssue",
@@ -27,9 +26,8 @@ const OUTWARD: ReadonlySet<keyof Effects> = new Set([
 
 const FILES = ["/tmp/out/open-points.sqlite", "/tmp/out/open-points-build.tar.gz", "/tmp/out/SHA256SUMS"];
 
-function fake(options: FakeOptions = {}): { fx: Effects; calls: string[]; uploads: string[][] } {
+function fake(options: FakeOptions = {}): { fx: Effects; calls: string[] } {
   const calls: string[] = [];
-  const uploads: string[][] = [];
   const prepared = (tag: string): Prepared => ({ tag, version: tag.slice(1), notes: `## ${tag}\n`, notesFile: "/tmp/out/notes.md", files: FILES });
   const call = <T>(name: keyof Effects, value: T): T => {
     calls.push(name);
@@ -45,11 +43,7 @@ function fake(options: FakeOptions = {}): { fx: Effects; calls: string[]; upload
     abandon: () => call("abandon", undefined),
     releaseState: () => call("releaseState", options.release ?? null),
     createRelease: () => call("createRelease", undefined),
-    uploadReleaseFiles: (_tag, files) => {
-      uploads.push(files);
-      return call("uploadReleaseFiles", undefined);
-    },
-    publishRelease: () => call("publishRelease", undefined),
+    deleteDraftRelease: () => call("deleteDraftRelease", undefined),
     changelogPrExists: () => call("changelogPrExists", options.prExists ?? false),
     openChangelogPr: () => call("openChangelogPr", undefined),
     closeReleaseIssue: () => call("closeReleaseIssue", undefined),
@@ -57,7 +51,7 @@ function fake(options: FakeOptions = {}): { fx: Effects; calls: string[]; upload
     runSiteWorkflow: () => call("runSiteWorkflow", undefined),
     cleanUp: () => call("cleanUp", undefined),
   };
-  return { fx, calls, uploads };
+  return { fx, calls };
 }
 
 const RELEASE: ReleaseDecision = { action: "release", version: "0.1.1", tag: "v0.1.1" };
@@ -66,10 +60,18 @@ const RETRY: ReleaseDecision = { action: "retry", tag: "v0.1.1" };
 const WEEKLY: Trigger = { kind: "weekly" };
 const MANUAL: Trigger = { kind: "manual", bump: "patch" };
 
-function flow(decision: ReleaseDecision, fx: Effects, trigger: Trigger = decision.action === "retry" ? { kind: "retry", tag: decision.tag } : MANUAL): { code: number; log: string[] } {
+function flow(
+  decision: ReleaseDecision,
+  fx: Effects,
+  trigger: Trigger = decision.action === "retry" ? { kind: "retry", tag: decision.tag } : MANUAL,
+): { code: number; log: string[]; errors: string[] } {
   const log: string[] = [];
-  const code = runFlow({ decision, trigger, issueBody: "body" }, fx, (line) => log.push(line));
-  return { code, log };
+  const errors: string[] = [];
+  const code = runFlow({ decision, trigger, issueBody: "body" }, fx, (line) => log.push(line), (line) => {
+    errors.push(line);
+    log.push(line);
+  });
+  return { code, log, errors };
 }
 
 test("a weekly skip makes no calls and exits 0", () => {
@@ -142,7 +144,7 @@ test("a failure after the push keeps the tag and names the retry command", () =>
 });
 
 test("a retry for an existing tag skips tagging and finishes what is missing", () => {
-  const { fx, calls } = fake({ tagExists: true, release: { isDraft: false, assets: ["open-points.sqlite", "open-points-build.tar.gz", "SHA256SUMS"] } });
+  const { fx, calls } = fake({ tagExists: true, release: published(["open-points.sqlite", "open-points-build.tar.gz", "SHA256SUMS"]) });
   const { code } = flow(RETRY, fx);
   assert.equal(code, 0);
   assert.ok(!calls.includes("tagRelease"));
@@ -154,24 +156,48 @@ test("a retry for an existing tag skips tagging and finishes what is missing", (
   );
 });
 
-test("a retry uploads only the missing files to a draft Release, then publishes it", () => {
-  const { fx, calls, uploads } = fake({ tagExists: true, release: { isDraft: true, assets: ["open-points.sqlite"] } });
-  const { code } = flow(RETRY, fx);
-  assert.equal(code, 0);
-  assert.ok(!calls.includes("createRelease"));
-  assert.deepEqual(uploads, [["/tmp/out/open-points-build.tar.gz", "/tmp/out/SHA256SUMS"]]);
-  assert.deepEqual(
-    calls.filter((c) => ["uploadReleaseFiles", "publishRelease", "openChangelogPr"].includes(c)),
-    ["uploadReleaseFiles", "publishRelease", "openChangelogPr"],
-  );
+const uploaded = (name: string) => ({ name, state: "uploaded" });
+const published = (names: string[]): ReleaseState => ({ isDraft: false, assets: names.map(uploaded) });
+const WRITES = ["createRelease", "deleteDraftRelease", "openChangelogPr", "closeReleaseIssue", "runSiteWorkflow"];
+
+test("a retry deletes a draft Release, whatever it holds, and creates it fresh with all three files", () => {
+  for (const assets of [[uploaded("open-points.sqlite")], [uploaded("open-points.sqlite"), { name: "SHA256SUMS", state: "open" }]]) {
+    const { fx, calls } = fake({ tagExists: true, release: { isDraft: true, assets } });
+    const { code } = flow(RETRY, fx);
+    assert.equal(code, 0);
+    assert.deepEqual(
+      calls.filter((c) => ["deleteDraftRelease", "createRelease", "openChangelogPr"].includes(c)),
+      ["deleteDraftRelease", "createRelease", "openChangelogPr"],
+    );
+  }
 });
 
 test("a retry leaves a complete, published Release alone", () => {
-  const { fx, calls } = fake({ tagExists: true, release: { isDraft: false, assets: ["SHA256SUMS", "open-points-build.tar.gz", "open-points.sqlite"] } });
-  flow(RETRY, fx);
+  const { fx, calls } = fake({ tagExists: true, release: published(["SHA256SUMS", "open-points-build.tar.gz", "open-points.sqlite"]) });
+  const { code } = flow(RETRY, fx);
+  assert.equal(code, 0);
   assert.ok(!calls.includes("createRelease"));
-  assert.ok(!calls.includes("uploadReleaseFiles"));
-  assert.ok(!calls.includes("publishRelease"));
+  assert.ok(!calls.includes("deleteDraftRelease"));
+});
+
+test("a published Release missing a file is refused untouched, naming the tag and the file", () => {
+  const { fx, calls } = fake({ tagExists: true, release: published(["open-points.sqlite", "SHA256SUMS"]) });
+  const { code, errors } = flow(RETRY, fx);
+  assert.equal(code, 1);
+  assert.deepEqual(calls.filter((c) => WRITES.includes(c)), []);
+  const text = errors.join("\n");
+  assert.match(text, /Release v0\.1\.1 is public but its files are incomplete; fix it by hand \(delete the bad assets and upload a matched set from one build\) — the runner won't mix builds\./);
+  assert.match(text, /open-points-build\.tar\.gz/);
+  assert.doesNotMatch(text, /open-points\.sqlite/);
+});
+
+test("a published Release with a file not fully uploaded is refused untouched", () => {
+  const assets = [uploaded("open-points.sqlite"), { name: "open-points-build.tar.gz", state: "open" }, uploaded("SHA256SUMS")];
+  const { fx, calls } = fake({ tagExists: true, release: { isDraft: false, assets } });
+  const { code, errors } = flow(RETRY, fx);
+  assert.equal(code, 1);
+  assert.deepEqual(calls.filter((c) => WRITES.includes(c)), []);
+  assert.match(errors.join("\n"), /open-points-build\.tar\.gz \(open\)/);
 });
 
 test("a retry leaves an existing changelog PR alone", () => {

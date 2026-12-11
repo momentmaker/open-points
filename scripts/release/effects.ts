@@ -48,8 +48,7 @@ export const commands = {
   deleteTag: (tag: string): Command => ["git", ["tag", "-d", tag]],
   pushTag: (tag: string): Command => ["git", ["push", "origin", `refs/tags/${tag}:refs/tags/${tag}`]],
   releaseView: (tag: string): Command => ["gh", ["release", "view", tag, "--json", "isDraft,assets"]],
-  releaseUpload: (tag: string, files: string[]): Command => ["gh", ["release", "upload", tag, ...files]],
-  releasePublish: (tag: string): Command => ["gh", ["release", "edit", tag, "--draft=false"]],
+  releaseDelete: (tag: string): Command => ["gh", ["release", "delete", tag, "--yes"]],
   releaseCreate: (p: Prepared): Command => ["gh", ["release", "create", p.tag, "--verify-tag", "--title", p.tag, "--notes-file", p.notesFile, ...p.files]],
   fetchMain: (): Command => ["git", ["fetch", "--no-tags", "origin", "+refs/heads/main:refs/remotes/origin/main"]],
   remoteBranch: (tag: string): Command => ["git", ["ls-remote", "--heads", "origin", `refs/heads/${changelogBranch(tag)}`]],
@@ -61,7 +60,7 @@ export const commands = {
     "gh",
     ["pr", "create", "--base", "main", "--head", changelogBranch(tag), "--title", `Changelog for ${tag}`, "--body-file", bodyFile],
   ],
-  labelList: (): Command => ["gh", ["label", "list", "--search", RELEASE_LABEL, "--json", "name"]],
+  labelList: (): Command => ["gh", ["label", "list", "--search", RELEASE_LABEL, "--json", "name", "--limit", "100"]],
   labelCreate: (): Command => ["gh", ["label", "create", RELEASE_LABEL, "--color", "B60205", "--description", "A release that needs a person"]],
   issueList: (): Command => ["gh", ["issue", "list", "--label", "release", "--state", "open", "--search", `in:title "${ISSUE_TITLE}"`, "--json", "number,title"]],
   issueCreate: (bodyFile: string): Command => ["gh", ["issue", "create", "--title", ISSUE_TITLE, "--label", "release", "--body-file", bodyFile]],
@@ -188,15 +187,13 @@ export function gitHubEffects(ctx: ReleaseContext): Effects {
         if (/release not found/i.test((e as Error).message)) return null;
         throw e;
       }
-      const view = JSON.parse(text) as { isDraft: boolean; assets: { name: string }[] };
-      return { isDraft: view.isDraft, assets: view.assets.map((asset) => asset.name) };
+      const view = JSON.parse(text) as { isDraft: boolean; assets: { name: string; state: string }[] };
+      return { isDraft: view.isDraft, assets: view.assets.map(({ name, state }) => ({ name, state })) };
     },
 
     createRelease: (prepared) => void runCommand(commands.releaseCreate(prepared), ctx.root),
 
-    uploadReleaseFiles: (tag, files) => void runCommand(commands.releaseUpload(tag, files), ctx.root),
-
-    publishRelease: (tag) => void runCommand(commands.releasePublish(tag), ctx.root),
+    deleteDraftRelease: (tag) => void runCommand(commands.releaseDelete(tag), ctx.root),
 
     changelogPrExists: (tag) => (JSON.parse(runCommand(commands.prList(tag), ctx.root)) as unknown[]).length > 0,
 
@@ -247,12 +244,11 @@ export function dryRunEffects(real: Effects, plan: string[]): Effects {
     pushTag: (tag) => would(commands.pushTag(tag)),
     abandon: () => real.cleanUp(),
     releaseState(tag) {
-      would(commands.releaseView(tag), "   # assumed missing; a draft gets its missing files uploaded and is published");
+      would(commands.releaseView(tag), "   # assumed missing; a draft is deleted (tag kept) and created fresh");
       return null;
     },
     createRelease: (prepared) => would(commands.releaseCreate(prepared)),
-    uploadReleaseFiles: (tag, files) => would(commands.releaseUpload(tag, files)),
-    publishRelease: (tag) => would(commands.releasePublish(tag)),
+    deleteDraftRelease: (tag) => would(commands.releaseDelete(tag)),
     changelogPrExists(tag) {
       would(commands.prList(tag), "   # assumed none");
       return false;

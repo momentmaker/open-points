@@ -11,9 +11,14 @@ export interface Prepared {
   files: string[];
 }
 
+export interface ReleaseAsset {
+  name: string;
+  state: string;
+}
+
 export interface ReleaseState {
   isDraft: boolean;
-  assets: string[];
+  assets: ReleaseAsset[];
 }
 
 export interface Effects {
@@ -25,8 +30,7 @@ export interface Effects {
   abandon(tag: string): void;
   releaseState(tag: string): ReleaseState | null;
   createRelease(prepared: Prepared): void;
-  uploadReleaseFiles(tag: string, files: string[]): void;
-  publishRelease(tag: string): void;
+  deleteDraftRelease(tag: string): void;
   changelogPrExists(tag: string): boolean;
   openChangelogPr(prepared: Prepared): void;
   closeReleaseIssue(tag: string): void;
@@ -43,6 +47,13 @@ export interface FlowInput {
 
 type Log = (line: string) => void;
 
+interface Logs {
+  info: Log;
+  error: Log;
+}
+
+class IncompleteRelease extends Error {}
+
 export function issueBody(reason: string, report: string, runUrl: string | null): string {
   const lines = [reason, "", report.trimEnd(), ""];
   if (runUrl !== null) lines.push(`From the release run: ${runUrl}`, "");
@@ -58,48 +69,66 @@ function message(e: unknown): string {
   return e instanceof Error ? e.message : String(e);
 }
 
-function cleanUp(fx: Effects, log: Log): boolean {
+function cleanUp(fx: Effects, logs: Logs): boolean {
   try {
     fx.cleanUp();
     return true;
   } catch (e) {
-    log(message(e));
+    logs.error(message(e));
     return false;
   }
 }
 
-function publishRelease(prepared: Prepared, fx: Effects, log: Log): void {
+function problemsWith(state: ReleaseState, prepared: Prepared): string[] {
+  return prepared.files.map((file) => basename(file)).flatMap((name) => {
+    const asset = state.assets.find((a) => a.name === name);
+    if (asset === undefined) return [`${name} (missing)`];
+    return asset.state === "uploaded" ? [] : [`${name} (${asset.state})`];
+  });
+}
+
+function ensureRelease(prepared: Prepared, fx: Effects, logs: Logs): void {
   const { tag } = prepared;
   const state = fx.releaseState(tag);
   if (state === null) {
     fx.createRelease(prepared);
     return;
   }
-  const missing = prepared.files.filter((file) => !state.assets.includes(basename(file)));
-  if (missing.length > 0) fx.uploadReleaseFiles(tag, missing);
-  if (state.isDraft) fx.publishRelease(tag);
-  if (missing.length === 0 && !state.isDraft) log(`The GitHub Release for ${tag} already exists with all its files.`);
+  if (state.isDraft) {
+    logs.info(`The GitHub Release for ${tag} is a draft, so it is deleted (the tag stays) and created again from this run's files.`);
+    fx.deleteDraftRelease(tag);
+    fx.createRelease(prepared);
+    return;
+  }
+  const problems = problemsWith(state, prepared);
+  if (problems.length > 0) {
+    throw new IncompleteRelease(
+      `Release ${tag} is public but its files are incomplete; fix it by hand (delete the bad assets and upload a matched set from one build) — the runner won't mix builds. Bad or missing: ${problems.join(", ")}.`,
+    );
+  }
+  logs.info(`The GitHub Release for ${tag} already exists with all its files.`);
 }
 
-function finish(prepared: Prepared, fx: Effects, log: Log): number {
+function finish(prepared: Prepared, fx: Effects, logs: Logs): number {
   const { tag } = prepared;
   try {
-    publishRelease(prepared, fx, log);
-    if (fx.changelogPrExists(tag)) log(`The changelog PR for ${tag} already exists.`);
+    ensureRelease(prepared, fx, logs);
+    if (fx.changelogPrExists(tag)) logs.info(`The changelog PR for ${tag} already exists.`);
     else fx.openChangelogPr(prepared);
     fx.closeReleaseIssue(tag);
     fx.runSiteWorkflow();
   } catch (e) {
-    cleanUp(fx, log);
-    log(`${tag} is tagged and pushed, but a later step failed:\n${message(e)}\n${retryHint(tag)}`);
+    cleanUp(fx, logs);
+    if (e instanceof IncompleteRelease) logs.error(e.message);
+    else logs.error(`${tag} is tagged and pushed, but a later step failed:\n${message(e)}\n${retryHint(tag)}`);
     return 1;
   }
-  return cleanUp(fx, log) ? 0 : 1;
+  return cleanUp(fx, logs) ? 0 : 1;
 }
 
-function release(tag: string, version: string, fx: Effects, log: Log): number {
+function release(tag: string, version: string, fx: Effects, logs: Logs): number {
   if (fx.tagExists(tag)) {
-    log(`${tag} already exists, so this run stops. To finish its Release or changelog PR, use retry. ${retryHint(tag)}`);
+    logs.error(`${tag} already exists, so this run stops. To finish its Release or changelog PR, use retry. ${retryHint(tag)}`);
     return 1;
   }
   let prepared: Prepared;
@@ -108,47 +137,50 @@ function release(tag: string, version: string, fx: Effects, log: Log): number {
     fx.tagRelease(prepared);
     fx.pushTag(tag);
   } catch (e) {
-    log(`The release stopped before ${tag} was pushed:\n${message(e)}`);
+    logs.error(`The release stopped before ${tag} was pushed:\n${message(e)}`);
     try {
       fx.abandon(tag);
-      log(`No ${tag} tag is left behind.`);
+      logs.info(`No ${tag} tag is left behind.`);
     } catch (cleanup) {
-      log(`Cleaning up failed too. Delete the local tag (git tag -d ${tag}) and run git worktree prune:\n${message(cleanup)}`);
+      logs.error(`Cleaning up failed too. Delete the local tag (git tag -d ${tag}) and run git worktree prune:\n${message(cleanup)}`);
     }
     return 1;
   }
-  return finish(prepared, fx, log);
+  return finish(prepared, fx, logs);
 }
 
-function retry(tag: string, fx: Effects, log: Log): number {
+function retry(tag: string, fx: Effects, logs: Logs): number {
   if (!fx.tagExists(tag)) {
-    log(`There is no tag ${tag} to retry. A retry only finishes a release whose tag was pushed.`);
+    logs.error(`There is no tag ${tag} to retry. A retry only finishes a release whose tag was pushed.`);
     return 1;
   }
   let prepared: Prepared;
   try {
     prepared = fx.prepareRetry(tag);
   } catch (e) {
-    cleanUp(fx, log);
-    log(`Could not rebuild the release files for ${tag}:\n${message(e)}`);
+    cleanUp(fx, logs);
+    logs.error(`Could not rebuild the release files for ${tag}:\n${message(e)}`);
     return 1;
   }
-  return finish(prepared, fx, log);
+  return finish(prepared, fx, logs);
 }
 
-export function runFlow(input: FlowInput, fx: Effects, log: Log): number {
+export function runFlow(input: FlowInput, fx: Effects, log: Log, error: Log = log): number {
   const { decision } = input;
+  const logs = { info: log, error };
   switch (decision.action) {
     case "skip":
       log(decision.reason);
       return 0;
-    case "refuse":
-      log(decision.reason);
+    case "refuse": {
+      const manual = input.trigger.kind === "manual";
+      (manual ? error : log)(decision.reason);
       if (decision.openIssue) fx.updateReleaseIssue(input.issueBody);
-      return input.trigger.kind === "manual" ? 1 : 0;
+      return manual ? 1 : 0;
+    }
     case "release":
-      return release(decision.tag, decision.version, fx, log);
+      return release(decision.tag, decision.version, fx, logs);
     case "retry":
-      return retry(decision.tag, fx, log);
+      return retry(decision.tag, fx, logs);
   }
 }

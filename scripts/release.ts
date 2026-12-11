@@ -48,10 +48,11 @@ function decisionLine(decision: ReleaseDecision): string {
   }
 }
 
-function writeSummary(args: ReleaseArgs, decision: ReleaseDecision, report: string, notes: string | null, exitCode: number): void {
+function writeSummary(args: ReleaseArgs, decision: ReleaseDecision, report: string, notes: string | null, errors: string[], exitCode: number): void {
   const path = process.env.GITHUB_STEP_SUMMARY;
   if (!path) return;
   const lines = [`## Release${args.dryRun ? " (dry run)" : ""}`, "", `**Decision:** ${decisionLine(decision)}`, "", `**Exit:** ${exitCode}`, ""];
+  if (errors.length > 0) lines.push("### Problems", "", ...errors.map((e) => `> ${e.replace(/\n/g, "\n> ")}`), "");
   if (notes !== null) lines.push("### Notes", "", notes.replace(/^(#+) /gm, "#$1 "), "");
   lines.push(report.replace(/^## /m, "### "));
   appendFileSync(path, `${lines.join("\n")}\n`);
@@ -96,15 +97,24 @@ function main(): number {
   const body = decision.action === "refuse" ? issueBody(decision.reason, reportMarkdown, runUrl()) : "";
 
   let exitCode = 1;
+  const errors: string[] = [];
   try {
-    exitCode = runFlow({ decision, trigger: args.trigger, issueBody: body }, fx, (line) => console.log(line));
+    exitCode = runFlow(
+      { decision, trigger: args.trigger, issueBody: body },
+      fx,
+      (line) => console.log(line),
+      (line) => {
+        console.error(line);
+        errors.push(line);
+      },
+    );
     if (exitCode === 0 && (decision.action === "release" || decision.action === "retry")) {
       console.log(args.dryRun ? `Dry run of ${decision.tag} finished.` : `${decision.action === "release" ? "Released" : "Finished"} ${decision.tag}.`);
     }
   } finally {
     const notesPath = join(outDir, NOTES);
     const notes = existsSync(notesPath) ? readFileSync(notesPath, "utf-8") : null;
-    writeSummary(args, decision, reportMarkdown, notes, exitCode);
+    writeSummary(args, decision, reportMarkdown, notes, errors, exitCode);
     if (args.dryRun) {
       if (body !== "") writeFileSync(join(DRY_RUN_DIR, "issue.md"), body);
       writeFileSync(join(DRY_RUN_DIR, "plan.txt"), `${plan.join("\n")}\n`);
