@@ -34,7 +34,68 @@ You can pin the data three ways:
 
 `@main` has no `build/` folder, because only tags carry it.
 
-An npm package is planned (Stage 4 B). It is not published yet.
+The npm package (`open-points`) carries the same data. See "The npm package" below.
+
+### The npm package
+
+```
+npm i open-points
+```
+
+It needs Node 22.13 or newer. The package is built from the release tag, so version `X.Y.Z` of the package holds the data of release `vX.Y.Z`. The first npm version is 0.2.0; v0.1.0 has no package.
+
+**In Node.** The functions answer from the bundled data, for today's local date and for new applicants:
+
+```js
+import { card, awardPrice, asOf } from "open-points";
+
+const found = card("us/cards/chase/sapphire-reserve");
+console.log(found?.state?.annual_fee);
+const lastYear = asOf("2025-12-10").card("us/cards/chase/sapphire-reserve");
+```
+
+Other exports are `program`, `entity`, `list`, `search`, `changes`, `routes`, `eligibility`, `awardPrice`, `asOf` and `openPoints()` (the same view as an object). `loadDataset` and `readDatasetFile` read a checkout's `data/` folder.
+
+**In a browser or a Worker.** `open-points/core` imports no `node:` module. Fetch the dataset and build a view:
+
+```js
+import { createOpenPoints } from "open-points/core";
+
+const response = await fetch("https://cdn.jsdelivr.net/npm/open-points@0.2.0/build/dataset.json");
+const op = createOpenPoints(await response.json());
+op.card("us/cards/chase/sapphire-reserve");
+```
+
+Pin the version in the URL. The same file ships in the package as `open-points/dataset.json`.
+
+**What the lookups return.**
+
+- `card`, `program` and `entity` return `null` for an id that doesn't exist (ids follow `redirects.json`; `movedFrom` names the id you asked for). Otherwise they return `{ id, kind, state, uncertain, verified, asOf, audience }`.
+- **`null` means unknown.** `state: null` means the entity exists but isn't known on that date. A field that is `null` inside a state means the data doesn't know it. A field that is known to be absent is `"none"`.
+- `card()` on an id of another kind throws, naming the real kind.
+- `list(kind)` returns `{ id, name }` for kinds with names. It throws for `categories`, `airports` and `transfer-bonus`; use `entity(id)` for those.
+- `asOf(date, { audience })` returns a new view and leaves the old one alone.
+
+**CLI.** `npx open-points <command>` never touches the network. Every command takes `--as-of YYYY-MM-DD`, `--audience new|existing`, `--json`, `--dataset <file.json>` (answer from a newer `dataset.json`), `--help` and `--version`. Exit code 0 means answered (even "unknown"), 1 means not found or a bad input file, 2 means usage.
+
+- `card <id>`, `program <id>`, `entity <id>`: a state on a date.
+- `routes <from-program> <to-carrier> [--holding <card>,...] [--max-hops <n>]`: transfer paths to a program that books the airline.
+- `award <program> <from> <to> --cabin <economy|premium|business|first> --carrier <XX> [--via <AAA>,...] [--date YYYY-MM-DD]`: the chart price for one itinerary.
+- `eligibility <card> --history <file.json>`: approval and bonus verdicts.
+- `search <text> [--limit <n>]`: ids, kinds and names.
+- `changes [--since YYYY-MM-DD] [--limit <n>]`: recent changes, one `<date>  <text>` line each.
+
+`--carrier` and the `<to-carrier>` argument take an airline code such as `NH`. The code is matched across each carrier's whole history; a code that two carriers share is refused.
+
+**Types.** The package ships types generated from the schemas:
+
+```ts
+import type { CardState, Found } from "open-points";
+```
+
+The names are `<Kind>State` (`CardState`, `ProgramState`, ...), `<Kind>Timeline`, `TimelineFile`, `PartialDate`, `TransferBonus`, `Categories` and `AirportCodes`. They are a little wider than the schemas, so valid data always type-checks. `npm run types` regenerates `src/types/schema.ts`.
+
+**Export-list policy.** A test compares each entry point's exported names with `src/package/exports.json`. Removing or renaming an export is a breaking change: a minor bump while the version is 0.x, a major bump from 1.0.0. Adding one is a minor bump.
 
 ### The SQLite tables
 
@@ -155,6 +216,38 @@ For a real release (`npm run release -- --bump <bump>` or `--weekly`, which the 
 8. Starts the site rebuild with `gh workflow run site.yml --ref main`. A release event can't start it, because GitHub doesn't run other workflows for events made with the job's own token (`workflow_dispatch` is the exception).
 
 `concurrency: release` keeps two runs from overlapping.
+
+### The npm package
+
+`scripts/release/flow.ts` also builds the package: it runs `npm run build:package` (`tsc -p tsconfig.build.json`, writing `dist/`) in the release worktree and force-adds `dist/` with `build/`, so the tag holds exactly what npm gets. `npm run check:package` (`scripts/check-package.ts`) packs the tarball, checks its contents and size, installs it in a temporary folder and runs a lookup through each entry point and the CLI. `validate.yml` runs it on every PR, and the release runs it in the worktree before it tags.
+
+Publishing is off until the repository variable `NPM_PUBLISH` is `on`. When it is on, the workflow installs `npm@11.6.2` (the job stays on Node 22) and passes `--npm`:
+
+- After the GitHub Release, the run publishes from the release worktree with `npm publish --access public`. Provenance is attached automatically.
+- A version already on npm (`npm view open-points@<version> version`) is logged and skipped.
+- A tag whose worktree has no package build, such as v0.1.0, logs "<tag> predates the npm package; not published." and moves on.
+- A dry run with `--npm` also runs `npm publish --dry-run` and writes `release-dry-run/package-files.txt`. Without it, a dry run does neither.
+- `repository.url` in `package.json` must stay `git+https://github.com/momentmaker/open-points.git`, because trusted publishing matches it to the repository. A test pins it.
+
+**A failed publish.** The tag and the GitHub Release stay valid. Run the workflow with `retry: vX.Y.Z` (`gh workflow run release.yml -f retry=vX.Y.Z -f dry_run=false`). A retry skips npm if the version is already there. A local `npm run release -- --retry vX.Y.Z` without `--npm` skips npm, because trusted publishing works only from the workflow. A failed publish does not block the next weekly release, which checks only the GitHub Release. Retry it before the next Monday: a later retry of an older version may move npm's `latest` tag backwards.
+
+**Check a publish.** `npm view open-points version` prints the newest version. On npmjs.com, the package page shows the "Built and signed on GitHub Actions" provenance badge, which links to the run.
+
+### The first npm publish
+
+v0.1.0 has no package build, so v0.2.0 is the first npm version: the next release after the package merges, a minor bump because it adds the library. npm's trusted publishing can't be set up for a package that doesn't exist yet, so the first publish is by hand. Do this once.
+
+1. **Cut v0.2.0** with `NPM_PUBLISH` unset. Run the release workflow with `bump: minor` as a dry run first (`gh workflow run release.yml -f bump=minor -f dry_run=true`), read the summary, then for real (`-f dry_run=false`). It tags v0.2.0 and makes the GitHub Release; the npm step logs that publishing is off.
+2. **Publish it from your machine:**
+
+   ```
+   git fetch --tags && git checkout v0.2.0 && npm login && npm publish --access public
+   git checkout main
+   ```
+3. **Add the trusted publisher** on npmjs.com, in the package's settings: GitHub Actions, owner `momentmaker`, repository `open-points`, workflow `release.yml`, no environment, and allow direct `npm publish`. A new trusted publisher expires after 2 days unless a publish goes through it, so do this on a Saturday or Sunday, before Monday's weekly release. If that week has no release, delete the setting and add it again before the next one.
+4. **Set `NPM_PUBLISH` to `on`:** Settings, Secrets and variables, Actions, Variables.
+
+Then check it: `npm view open-points version` prints `0.2.0`, and in a scratch folder `npm i open-points && npx open-points card us/cards/chase/sapphire-reserve` answers. The next release publishes itself and shows the provenance badge.
 
 ### Owner settings and caveats
 

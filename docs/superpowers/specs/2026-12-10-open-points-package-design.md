@@ -44,7 +44,7 @@ The repository root is the package. Root `package.json` (already named `open-poi
 ### 3.1 Two entry points, one API
 
 - **`open-points/core`** never imports a `node:` module, directly or through anything it reaches (the existing `browser-safe` test extends to it). It exports `createOpenPoints(dataset: DatasetFile): OpenPoints`, where `DatasetFile` is the shape of `build/dataset.json`. A caller fetches that file from jsDelivr or bundles it at build time.
-- **`open-points`** (Node) exports the same members as an `OpenPoints` bound to the package's own data, loaded lazily on first call from `build/dataset.json` next to it. It also exports `readDatasetFile(root)` (reads a checkout's `data/` folder, `redirects.json` and `package.json` version into a `DatasetFile`), `createOpenPoints`, and the existing `loadDataset(dataDir)` with its current signature.
+- **`open-points`** (Node) exports the same members as an `OpenPoints` bound to the package's own data, parsed once from `build/dataset.json` next to it. Its bound functions (`card`, `program`, `entity`, `list`, `search`, `changes`, `awardPrice`, `eligibility`, `routes`, `asOf`) answer for today's local date on each call; `openPoints()` returns the bound view. It also exports `readDatasetFile(root)` (reads a checkout's `data/` folder, `redirects.json` and `package.json` version into a `DatasetFile`), `createOpenPoints`, and the existing `loadDataset(dataDir)` with its current signature.
 
 Modules shared with the site that import `src/dataset.ts` (which uses `node:fs`) switch to `src/state.ts` for `stateOf`, `Dataset` and `Entity`, so the core stays free of `node:`.
 
@@ -135,10 +135,10 @@ The release job (`scripts/release/flow.ts`) already force-adds `build/` to the t
 ### 6.2 The publish step
 
 - In `release.yml`, after the tag push and the GitHub Release: a step that runs only when the repository variable `NPM_PUBLISH` is `on`.
-- The job gets `permissions: id-token: write`. The step uses Node 24 and npm 11.5.1 or newer (trusted publishing needs both), checks out the tag, and runs `npm publish --access public`. Provenance is attached automatically.
+- The job gets `permissions: id-token: write`. The job stays on Node 22 (22.14 or newer) and, when `NPM_PUBLISH` is on, installs `npm@11.6.2` (trusted publishing needs npm 11.5.1 or newer). It runs `npm run check:package` in the release worktree before the tag, then `npm publish --access public` there after the GitHub Release. A tag whose worktree has no package build (v0.1.0) is skipped with "<tag> predates the npm package; not published." Provenance is attached automatically.
 - **Idempotent.** It first runs `npm view open-points@<version> version`. If that version exists, it logs "Already on npm" and skips. So the existing `retry` input covers a failed publish.
-- **Failure.** A failed publish fails the job and names the retry command. It never undoes the tag or the GitHub Release, which stay valid on GitHub and jsDelivr.
-- **Dry run.** `--dry-run` runs `npm publish --dry-run` from the temporary worktree and writes the file list to `release-dry-run/package-files.txt`.
+- **Failure.** A failed publish fails the job and names the retry command: the release workflow with `retry: vX.Y.Z`, because trusted publishing works only there (a local `--retry` skips npm). It never undoes the tag or the GitHub Release, which stay valid on GitHub and jsDelivr. The next weekly release checks only the GitHub Release, so a failed publish doesn't block it; retry before the next Monday, or a later retry may move npm's `latest` tag backwards.
+- **Dry run.** With `--npm` (`NPM_PUBLISH` on), `--dry-run` runs `npm publish --dry-run` from the temporary worktree and writes the file list to `release-dry-run/package-files.txt`. Without `--npm`, a dry run does neither.
 - **`package.json` check.** `repository.url` stays `git+https://github.com/momentmaker/open-points.git`; trusted publishing needs it to match the repository exactly. A test pins it.
 
 ### 6.3 Checks on the package
