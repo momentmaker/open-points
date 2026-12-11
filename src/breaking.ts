@@ -53,14 +53,16 @@ const BUMP_ORDER: readonly Bump[] = ["none", "patch", "minor", "major"];
 export function compareTrees(before: Tree | null, after: Tree, previousVersion: string | null): BreakingReport {
   if (before === null) return { previous: null, changes: [], minimum: "none" };
   const breakingBump = breakingBumpAfter(previousVersion);
+  const moves = idChanges(before, after);
+  const moveTargets = new Set(moves.flatMap((f) => (f.redirect?.kind === "moved" ? [`data/${f.redirect.to}.json`] : [])));
   const found = [
     ...schemaChanges(before, after),
     ...folderChanges(before.folders, after.folders),
     ...pathRuleChanges(before.pathRule, after.pathRule),
-    ...idChanges(before, after),
+    ...moves,
     ...redirectChanges(before.redirects, after.redirects, before.ids),
     ...countryChanges(before.ids, after.ids),
-    ...dataChanges(before.dataFiles, after.dataFiles),
+    ...dataChanges(before.dataFiles, after.dataFiles, moveTargets),
   ];
   const changes = found.map(({ pointer, what, effect, redirect }): BreakingChange => ({
     pointer,
@@ -253,12 +255,13 @@ function countOf(n: number, verb: string): string {
   return `${n} ${n === 1 ? "entity" : "entities"} ${verb}`;
 }
 
-function dataChanges(before: ReadonlyMap<string, string>, after: ReadonlyMap<string, string>): Found[] {
+function dataChanges(before: ReadonlyMap<string, string>, after: ReadonlyMap<string, string>, moveTargets: ReadonlySet<string>): Found[] {
   let added = 0;
   let changed = 0;
   for (const [path, hash] of after) {
-    if (!before.has(path)) added++;
-    else if (before.get(path) !== hash) changed++;
+    if (!before.has(path)) {
+      if (!moveTargets.has(path)) added++;
+    } else if (before.get(path) !== hash) changed++;
   }
   if (added === 0 && changed === 0) return [];
   const parts = [added > 0 ? countOf(added, "added") : null, changed > 0 ? (added > 0 ? `${changed} changed` : countOf(changed, "changed")) : null];

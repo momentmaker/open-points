@@ -157,6 +157,12 @@ test("every move and redirect change carries its old and new id for the release 
   ]);
 });
 
+test("a moved id's new file is reported as the move, not as an entity added", () => {
+  const moved = withData(withoutData(baseTree(), CARD), { "data/us/cards/bank/card-new.json": "hash-card", "data/us/cards/bank/fresh.json": "hash-fresh" });
+  const report = compare({ ...moved, redirects: { [CARD]: "us/cards/bank/card-new" } });
+  assertChange(report, "data/", "patch", /^1 entity added$/);
+});
+
 test("an id removed without a valid redirect carries no move", () => {
   const after = { ...withoutData(baseTree(), CARD), redirects: { [CARD]: "us/cards/bank/nowhere" } };
   assert.ok(compare(after).changes.every((c) => c.redirect === undefined));
