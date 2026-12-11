@@ -23,6 +23,11 @@ export function isValidFullDate(s: string): boolean {
   return month >= 1 && month <= 12 && day >= 1 && day <= daysInMonth(year, month);
 }
 
+export function realDate(date: string): string {
+  if (!isValidFullDate(date)) throw new Error(`"${date}" is not a real YYYY-MM-DD date`);
+  return date;
+}
+
 export function isValidMonthDay(s: string): boolean {
   const match = MONTH_DAY.exec(s);
   if (!match) return false;

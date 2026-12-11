@@ -1,6 +1,6 @@
 import { formatJson } from "./canonical.js";
 import { kindOfId } from "./kinds.js";
-import type { Redirects } from "./redirects.js";
+import type { Redirects } from "./redirect-ids.js";
 import type { Dataset, Entity } from "./state.js";
 
 export interface DatasetFile {
