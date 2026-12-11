@@ -2,7 +2,9 @@ import { existsSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import type { DatasetFile } from "../dataset-file.js";
-import { createOpenPoints, type OpenPoints } from "./core.js";
+import { localToday } from "../dates.js";
+import { boundView } from "./bound.js";
+import type { OpenPoints } from "./core.js";
 
 export { loadDataset, readDatasetFile } from "../dataset.js";
 export {
@@ -48,12 +50,7 @@ export function bundledDataset(root: string = packageRoot()): DatasetFile {
   return JSON.parse(readFileSync(file, "utf-8")) as DatasetFile;
 }
 
-function lazy<T>(make: () => T): () => T {
-  let value: T | undefined;
-  return () => (value ??= make());
-}
-
-const view = lazy(() => createOpenPoints(bundledDataset()));
+const view = boundView(() => bundledDataset(), localToday);
 
 export function openPoints(): OpenPoints {
   return view();
