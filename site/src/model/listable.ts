@@ -1,4 +1,4 @@
-import type { Dataset } from "../../../src/dataset.js";
+import type { Dataset } from "../../../src/state.js";
 import { daysUntil } from "../lib/format.js";
 import { memberMoves } from "./alliance.js";
 import { cardView, type CardView } from "./card.js";

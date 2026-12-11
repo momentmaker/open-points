@@ -1,4 +1,4 @@
-import type { Dataset } from "../../../src/dataset.js";
+import type { Dataset } from "../../../src/state.js";
 import { toWindow } from "../../../src/dates.js";
 import { asOf, type Timeline } from "../../../src/replay.js";
 import { daysUntil, shiftMonth } from "../lib/format.js";

@@ -1,4 +1,4 @@
-import type { Dataset } from "../../../src/dataset.js";
+import type { Dataset } from "../../../src/state.js";
 import { toWindow } from "../../../src/dates.js";
 import { TIMELINE_KINDS, type Kind } from "../../../src/kinds.js";
 import type { Change } from "../../../src/pointer.js";

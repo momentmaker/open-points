@@ -1,4 +1,4 @@
-import type { Dataset } from "../../../src/dataset.js";
+import type { Dataset } from "../../../src/state.js";
 import type { Kind } from "../../../src/kinds.js";
 import { allianceBasics } from "./alliance.js";
 import { carrierBasics } from "./carrier.js";

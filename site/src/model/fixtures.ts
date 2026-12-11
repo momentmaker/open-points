@@ -1,4 +1,4 @@
-import type { Dataset, Entity } from "../../../src/dataset.js";
+import type { Dataset, Entity } from "../../../src/state.js";
 import { kindOfId } from "../../../src/kinds.js";
 import type { DateSpec } from "../../../src/dates.js";
 import type { Source, Timeline, TimelineEvent } from "../../../src/replay.js";

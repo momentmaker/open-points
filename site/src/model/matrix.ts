@@ -1,4 +1,4 @@
-import type { Dataset } from "../../../src/dataset.js";
+import type { Dataset } from "../../../src/state.js";
 import { date, listText, plural } from "../lib/format.js";
 import { entityBasics, named, type Named } from "./entity.js";
 import { byName, PROGRAM_GROUPS, slugOf, statesOf, type ProgramType } from "./program.js";

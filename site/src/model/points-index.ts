@@ -1,4 +1,4 @@
-import type { Dataset } from "../../../src/dataset.js";
+import type { Dataset } from "../../../src/state.js";
 import type { CardStatus } from "./view.js";
 import type { ReachIndex } from "./award-tool.js";
 import type { PointsIndex, PointsProgram, PointsTransfer } from "./points-tool.js";

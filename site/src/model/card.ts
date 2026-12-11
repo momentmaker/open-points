@@ -1,4 +1,4 @@
-import type { Dataset } from "../../../src/dataset.js";
+import type { Dataset } from "../../../src/state.js";
 import { asOf, type Timeline } from "../../../src/replay.js";
 import { rulesGoverning } from "../../../src/rules.js";
 import { money } from "../lib/format.js";

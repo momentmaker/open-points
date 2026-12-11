@@ -1,4 +1,4 @@
-import { stateOf, type Dataset, type Entity } from "../../../src/dataset.js";
+import { stateOf, type Dataset, type Entity } from "../../../src/state.js";
 import { toWindow } from "../../../src/dates.js";
 import { TIMELINE_KINDS, type Kind } from "../../../src/kinds.js";
 import { asOf, type Source, type Timeline } from "../../../src/replay.js";

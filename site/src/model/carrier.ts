@@ -1,4 +1,4 @@
-import { stateOf, type Dataset } from "../../../src/dataset.js";
+import { stateOf, type Dataset } from "../../../src/state.js";
 import { canBook } from "../../../src/routes.js";
 import { plural } from "../lib/format.js";
 import { carrierProgram, isMember, joinsWhen, lastMove, memberChanges, membershipMoves, type CarrierProgram } from "./alliance.js";
