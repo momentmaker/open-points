@@ -76,6 +76,7 @@ Pin the version in the URL. The same file ships in the package as `open-points/d
 - `list(kind)` returns `{ id, name }` for kinds with names. It throws for `categories`, `airports` and `transfer-bonus`; use `entity(id)` for those.
 - `asOf(date, { audience })` returns a new view and leaves the old one alone.
 - `routes`, `awardPrice` and `eligibility` return `null` (unknown) when something they depend on has no recorded state on the view's date, rather than answer as if it didn't exist. Programs, transfers, airlines, alliances, issuers and issuer rules are recorded from late 2026 (cards and award charts go back further), so for an earlier date these return `null`, and the CLI prints `Unknown on <date>: open-points has no record of … on this date.`
+- `routes`, `awardPrice` and `eligibility` describe the program side and answer for new applicants, whatever the view's audience.
 
 **CLI.** `npx open-points <command>` never touches the network. Every command takes `--as-of YYYY-MM-DD`, `--audience new|existing`, `--json`, `--dataset <file.json>` (answer from a newer `dataset.json`), `--help` and `--version`. Exit code 0 means answered (even "unknown"), 1 means not found or a bad input file, 2 means usage.
 
@@ -236,19 +237,26 @@ Publishing is off until the repository variable `NPM_PUBLISH` is `on`. When it i
 
 ### The first npm publish
 
-v0.1.0 has no package build, so v0.2.0 is the first npm version: the next release after the package merges, a minor bump because it adds the library. npm's trusted publishing can't be set up for a package that doesn't exist yet, so the first publish is by hand. Do this once.
+v0.1.0 has no package build, so v0.2.0 is the first npm version, a minor bump because it adds the library. npm's trusted publishing can't be set up for a package that doesn't exist yet, so the first publish is by hand. Do this once.
 
-1. **Cut v0.2.0** with `NPM_PUBLISH` unset. Run the release workflow with `bump: minor` as a dry run first (`gh workflow run release.yml -f bump=minor -f dry_run=true`), read the summary, then for real (`-f dry_run=false`). It tags v0.2.0 and makes the GitHub Release; the npm step logs that publishing is off.
-2. **Publish it from your machine:**
+1. **Cut v0.2.0** with `NPM_PUBLISH` unset. Run the release workflow with `bump: minor` as a dry run first (`gh workflow run release.yml -f bump=minor -f dry_run=true`), read the summary, then for real (`-f dry_run=false`). It tags v0.2.0 and makes the GitHub Release; the npm step logs that publishing is off. If a weekly release runs between the merge and this step, it cuts v0.1.x with the package but doesn't publish it; this step still cuts v0.2.0, and "predates the npm package" then applies only to v0.1.0.
+2. **Publish it from a clean worktree of the tag**, not from your working checkout. A checkout keeps ignored files from other builds (`build/current/`, `dist/`), and they would ship. Make the worktree and look at what would be published:
 
    ```
-   git fetch --tags && git checkout v0.2.0 && npm login && npm publish --access public
-   git checkout main
+   git fetch --tags && git worktree add /tmp/op-v0.2.0 v0.2.0 && cd /tmp/op-v0.2.0
+   npm publish --dry-run
+   ```
+
+   Read the file list. Then publish (`npm login` first if you aren't signed in) and remove the worktree:
+
+   ```
+   npm publish --access public
+   cd - && git worktree remove /tmp/op-v0.2.0
    ```
 3. **Add the trusted publisher** on npmjs.com, in the package's settings: GitHub Actions, owner `momentmaker`, repository `open-points`, workflow `release.yml`, no environment, and allow direct `npm publish`. A new trusted publisher expires after 2 days unless a publish goes through it, so do this on a Saturday or Sunday, before Monday's weekly release. If that week has no release, delete the setting and add it again before the next one.
 4. **Set `NPM_PUBLISH` to `on`:** Settings, Secrets and variables, Actions, Variables.
 
-Then check it: `npm view open-points version` prints `0.2.0`, and in a scratch folder `npm i open-points && npx open-points card us/cards/chase/sapphire-reserve` answers. The next release publishes itself and shows the provenance badge.
+Then check it: `npm view open-points version` prints `0.2.0`, and in a scratch folder `npm i open-points && npx open-points card us/cards/chase/sapphire-reserve` answers. The next release publishes itself and shows the provenance badge; v0.2.0, published by hand, has none.
 
 ### Owner settings and caveats
 

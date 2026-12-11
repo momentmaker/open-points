@@ -14,7 +14,7 @@ People who build with the data want to `npm i open-points` and ask questions in 
 - The repository root is the package.
 
 **Success:**
-- `npm i open-points` installs v0.2.0 or later, with provenance.
+- `npm i open-points` installs v0.2.0 or later. Provenance starts with the first release the workflow publishes; v0.2.0 is published by hand and has none.
 - `import { card } from "open-points"` answers in Node with no setup and no network.
 - `import { createOpenPoints } from "open-points/core"` answers in a browser or Worker from `build/dataset.json`.
 - `npx open-points card us/cards/chase/sapphire-reserve` prints the card offline.
@@ -26,7 +26,7 @@ The dataset's rule carries over: a wrong answer is worse than "unknown". The pac
 
 The repository root is the package. Root `package.json` (already named `open-points`, already at the release version) gains:
 
-- **`files`:** `dist/`, `build/`, `data/`, `schema/`, `redirects.json`, `LICENSE`, `LICENSE-DATA`. `README.md`, `CHANGELOG.md` and `package.json` are always included by npm. Nothing else ships.
+- **`files`:** `dist/`, `build/`, `data/`, `schema/`, `redirects.json`, `LICENSE`, `LICENSE-DATA`, `CHANGELOG.md`. npm always includes `README.md` and `package.json`, but npm 11 no longer adds `CHANGELOG.md` on its own, so `files` lists it. Nothing else ships.
 - **`exports`:**
   - `"."`: `{ "types": "./dist/src/package/node.d.ts", "default": "./dist/src/package/node.js" }`
   - `"./core"`: `{ "types": "./dist/src/package/core.d.ts", "default": "./dist/src/package/core.js" }`
@@ -87,6 +87,7 @@ interface Found<S> {
   - Non-timeline kinds (`categories`, `airports`, `transfer-bonus`) return their file's JSON as `state` with `uncertain: []`.
 - **The tools** (`routes`, `awardPrice`, `eligibility`) are the existing functions in `src/routes.ts`, `src/awards.ts` and `src/rules.ts`, called with the view's dataset and date. Every id argument follows `redirects.json` first.
   - The tools answer `null` (unknown) when something they depend on has no recorded state on the view's date, rather than a confident wrong answer. `routes` depends on every program, transfer, carrier and alliance; `awardPrice` on the program, the carrier, the program's award chart (when it has one) and every alliance; `eligibility` on every rule, every issuer, the card asked about and each card id in the history. The CLI prints `Unknown on <date>: open-points has no record of <what> on this date.` and exits 0 (`--json` prints `null`).
+  - `routes`, `awardPrice` and `eligibility` describe the program side and answer for new applicants whatever the view's audience.
 - **`search`** reuses the site's alias index (`site/src/lib/palette.ts`, `site/src/model/search.ts`) over the entities that have pages; site-only results (tools) are left out. Matching is on the normalized query: exact names, ids and codes first, then names and ids that start with it, then ones that contain it. Results are ids with kinds and English names, at most `limit` (default 10).
 - **`changes`** lists dated changes that have happened by the view's date, newest first, in the site's wording (`site/src/model/listable.ts`), as `{ date, id, name, kind, audience, text, url }`, where `url` is the entity's op.iexj.com page (which lists the sources). `since` must be a real date.
 - `list()` covers kinds with names; `categories`, `airports` and `transfer-bonus` have none, so `list()` throws for them (use `entity(id)`).
@@ -146,23 +147,23 @@ The release job (`scripts/release/flow.ts`) already force-adds `build/` to the t
 
 `scripts/check-package.ts` (`npm run check:package`) runs in `validate.yml` on every PR and in the release before publishing:
 
-- **Contents.** `npm pack --dry-run --json` must include `dist/src/package/{node,core,cli}.js` and their `.d.ts`, `build/dataset.json`, `build/index.json`, `data/`, `schema/`, `redirects.json`, `LICENSE`, `LICENSE-DATA`, and nothing under `scripts/`, `pipelines/`, `site/` (outside `dist/site/`), `eval/`, `watch/`, `feeds/`, `.github/`, or any `.env*` file.
+- **Contents.** `npm pack --dry-run --json` must include `dist/src/package/{node,core,cli}.js` and their `.d.ts`, `build/dataset.json`, `build/index.json`, `data/`, `schema/`, `redirects.json`, `LICENSE`, `LICENSE-DATA`, `CHANGELOG.md`, and nothing under `scripts/`, `pipelines/`, `site/` (outside `dist/site/`), `eval/`, `watch/`, `feeds/`, `.github/`, or any `.env*` file.
 - **Size.** Under 30 MB unpacked; it fails with the size and the largest folders.
 - **A real install.** It packs the tarball, installs it in a temporary folder, and runs `node -e 'import("open-points")…'` (one card lookup), the same through `open-points/core` with the shipped `dataset.json`, and `npx open-points card us/cards/chase/sapphire-reserve --json`.
 - In a PR, `dist/` and `build/` are built first; the check never runs against stale files.
 
 ### 6.4 The first publish (owner, by hand)
 
-v0.1.0's tag has no `dist/` and no `exports`, so v0.2.0 is the first npm version: the next release after this work merges, a minor bump because it adds the library and `build/dataset.json`. In `docs/releases.md`:
+v0.1.0's tag has no `dist/` and no `exports`, so v0.2.0 is the first npm version, a minor bump cut by hand because it adds the library and `build/dataset.json`. A weekly release between the merge and step 1 cuts v0.1.x with the package but doesn't publish it. In `docs/releases.md`:
 
 1. With `NPM_PUBLISH` unset, run the release workflow with `bump: minor` (dry run first). It cuts v0.2.0 as usual.
-2. On your machine: `git fetch --tags && git checkout v0.2.0 && npm login && npm publish --access public`, then `git checkout main`.
+2. On your machine, from a clean worktree of the tag (a working checkout keeps ignored `build/` and `dist/` files that would ship): `git fetch --tags && git worktree add /tmp/op-v0.2.0 v0.2.0 && cd /tmp/op-v0.2.0 && npm publish --dry-run` (read the file list), then `npm login` if needed and `npm publish --access public`, then `cd - && git worktree remove /tmp/op-v0.2.0`.
 3. On npmjs.com, in the package's settings, add a trusted publisher: GitHub Actions, `momentmaker`, `open-points`, workflow `release.yml`, no environment, and allow direct `npm publish`. A new trusted publisher expires unless a publish goes through it within 2 days, so do this on a Saturday or Sunday, before Monday's weekly release. If that week has no release, delete the setting and add it again before the next one.
 4. Set the repository variable `NPM_PUBLISH` to `on`.
 
 ## 7. Testing
 
-- Library tests (`node:test`, written first, against small fixture datasets): the three lookup outcomes; `movedFrom` after a redirect; the wrong-kind error; `asOf` returning a new view; the date check; each tool with redirected ids; `search` ranking; `changes` with `since`.
+- Library tests (`node:test`, written first, against small fixture datasets): the three lookup outcomes; `movedFrom` after a redirect; the wrong-kind error; `asOf` returning a new view; the date check; each tool with redirected ids; each tool answering `null` when something it depends on has no state on the date; `search` ranking; `changes` with `since`.
 - Core vs Node: the same answers from `createOpenPoints(dataset.json)` and from the Node entry over the real data.
 - `browser-safe` covers everything `open-points/core` reaches.
 - `dataset.json` round-trip.

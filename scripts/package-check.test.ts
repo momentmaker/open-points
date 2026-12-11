@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
+import { readFileSync } from "node:fs";
 import { MAX_UNPACKED_BYTES, REQUIRED, packageProblems } from "./package-check.js";
 
 const complete = () => [
@@ -55,4 +56,14 @@ test("over the size cap names the largest folders", () => {
   assert.equal(problems.length, 1);
   assert.match(problems[0], /unpacked/);
   assert.match(problems[0], /data/);
+});
+
+test("a package without CHANGELOG.md is missing a required file", () => {
+  const problems = packageProblems(complete().filter((f) => f.path !== "CHANGELOG.md"));
+  assert.deepEqual(problems, ["missing required file: CHANGELOG.md"]);
+});
+
+test("package.json ships CHANGELOG.md, which npm no longer adds on its own", () => {
+  const manifest = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf-8")) as { files: string[] };
+  assert.ok(manifest.files.includes("CHANGELOG.md"));
 });

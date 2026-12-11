@@ -33,7 +33,8 @@
     "schema/",
     "redirects.json",
     "LICENSE",
-    "LICENSE-DATA"
+    "LICENSE-DATA",
+    "CHANGELOG.md"
   ],
   "exports": {
     ".": {

@@ -9,6 +9,7 @@ export const REQUIRED: readonly string[] = [
   "redirects.json",
   "LICENSE",
   "LICENSE-DATA",
+  "CHANGELOG.md",
   "package.json",
 ];
 
