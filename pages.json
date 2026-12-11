@@ -31,6 +31,14 @@
     "okStreak": 2,
     "saved": "2026-12-02"
   },
+  "https://creditcards.chase.com/business-credit-cards/sapphire/reserve": {
+    "changed": "2026-12-11",
+    "checked": "2026-12-11",
+    "failing": false,
+    "hash": "e3e3db98294d613e6b3fc4d093827dc9e067b61fb5a3de740a30252e001f74a8",
+    "okStreak": 2,
+    "saved": "2026-12-11"
+  },
   "https://creditcards.chase.com/business-credit-cards/southwest/performance-business": {
     "changed": "2026-12-07",
     "checked": "2026-12-07",
@@ -89,18 +97,18 @@
   },
   "https://creditcards.chase.com/rewards-credit-cards/sapphire/preferred": {
     "changed": "2026-12-02",
-    "checked": "2026-12-07",
+    "checked": "2026-12-11",
     "failing": false,
     "hash": "9d799b00603ff68f4f4cc9ebedf6024b788b33e7280b49770df17c616bee63be",
-    "okStreak": 3,
+    "okStreak": 4,
     "saved": null
   },
   "https://creditcards.chase.com/rewards-credit-cards/sapphire/reserve": {
     "changed": "2026-12-05",
-    "checked": "2026-12-07",
+    "checked": "2026-12-11",
     "failing": false,
     "hash": "19e9c435bc68b0812e0bc58ba3337c448768e85372100594ec9d5380b572b8b8",
-    "okStreak": 3,
+    "okStreak": 4,
     "saved": null
   },
   "https://creditcards.chase.com/travel-credit-cards/aircanada/aeroplan": {
@@ -328,9 +336,9 @@
   "https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/american-express-business-platinum-credit-card-amex/": {
     "changed": "2026-12-07",
     "checked": "2026-12-07",
-    "failing": false,
+    "failing": true,
     "hash": "64a1a5cc0d889a8f6acde514d185887629bc4b298116f6ccc6fa8b48bc233253",
-    "okStreak": 2,
+    "okStreak": 0,
     "saved": "2026-12-07"
   },
   "https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/amex-marriott-bonvoy-business-credit-card/": {
@@ -455,10 +463,10 @@
   },
   "https://www.bilt.com/card/palladium": {
     "changed": "2026-12-07",
-    "checked": "2026-12-07",
+    "checked": "2026-12-11",
     "failing": false,
     "hash": "d4a510ee74e7b2418749e92b545ba6099514d754a46bca546509cfb1f845c6ee",
-    "okStreak": 1,
+    "okStreak": 2,
     "saved": "2026-12-07"
   },
   "https://www.bilt.com/rewards": {
