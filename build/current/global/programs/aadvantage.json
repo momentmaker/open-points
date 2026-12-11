@@ -1,0 +1,37 @@
+{
+  "id": "global/programs/aadvantage",
+  "as_of": "2026-12-11",
+  "state": {
+    "bookable": {
+      "default": "alliance",
+      "exclude": null,
+      "include": {
+        "cz": {
+          "note": null
+        },
+        "ei": {
+          "note": null
+        },
+        "ey": {
+          "note": null
+        },
+        "g3": {
+          "note": null
+        },
+        "tn": {
+          "note": null
+        }
+      }
+    },
+    "links": {
+      "official": null
+    },
+    "name": {
+      "en": "AAdvantage"
+    },
+    "operator": "global/carriers/aa",
+    "pooling": null,
+    "type": "airline"
+  },
+  "verified": true
+}

@@ -1,0 +1,12 @@
+{
+  "id": "global/carriers/ca",
+  "as_of": "2026-12-11",
+  "state": {
+    "iata": "CA",
+    "name": {
+      "en": "Air China"
+    },
+    "program": "global/programs/air-china-phoenixmiles"
+  },
+  "verified": true
+}

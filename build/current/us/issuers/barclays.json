@@ -1,0 +1,14 @@
+{
+  "id": "us/issuers/barclays",
+  "as_of": "2026-12-11",
+  "state": {
+    "links": {
+      "official": "https://cards.barclaycardus.com"
+    },
+    "name": {
+      "en": "Barclays"
+    },
+    "parent": "none"
+  },
+  "verified": true
+}

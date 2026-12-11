@@ -1,0 +1,36 @@
+{
+  "id": "us/rules/chase/southwest-personal-bonus-24-months",
+  "as_of": "2026-12-11",
+  "state": {
+    "applies_to": {
+      "cards": [
+        "us/cards/chase/southwest-plus",
+        "us/cards/chase/southwest-premier",
+        "us/cards/chase/southwest-priority"
+      ]
+    },
+    "effect": "no-approval",
+    "issuer": "us/issuers/chase",
+    "params": {
+      "lookback": {
+        "months": 24
+      },
+      "on": {
+        "cards": [
+          "us/cards/chase/southwest-plus",
+          "us/cards/chase/southwest-premier",
+          "us/cards/chase/southwest-priority",
+          "us/cards/chase/southwest-premier-business",
+          "us/cards/chase/southwest-performance-business"
+        ]
+      },
+      "trigger": "bonus-received"
+    },
+    "status": "active",
+    "summary": {
+      "en": "Personal Southwest cards aren't available to you if you received any Southwest card's new cardmember bonus in the past 24 months."
+    },
+    "type": "bonus-lookback"
+  },
+  "verified": true
+}

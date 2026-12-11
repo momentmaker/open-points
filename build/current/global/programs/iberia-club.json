@@ -1,0 +1,28 @@
+{
+  "id": "global/programs/iberia-club",
+  "as_of": "2026-12-11",
+  "state": {
+    "bookable": {
+      "default": "alliance",
+      "exclude": null,
+      "include": {
+        "av": {
+          "note": null
+        },
+        "la": {
+          "note": null
+        }
+      }
+    },
+    "links": {
+      "official": null
+    },
+    "name": {
+      "en": "Iberia Club"
+    },
+    "operator": "global/carriers/ib",
+    "pooling": null,
+    "type": "airline"
+  },
+  "verified": false
+}

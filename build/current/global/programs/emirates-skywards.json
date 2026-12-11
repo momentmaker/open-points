@@ -1,0 +1,40 @@
+{
+  "id": "global/programs/emirates-skywards",
+  "as_of": "2026-12-11",
+  "state": {
+    "bookable": {
+      "default": "alliance",
+      "exclude": null,
+      "include": {
+        "ac": {
+          "note": null
+        },
+        "jl": {
+          "note": null
+        },
+        "ke": {
+          "note": null
+        },
+        "mh": {
+          "note": null
+        },
+        "qf": {
+          "note": null
+        },
+        "ua": {
+          "note": null
+        }
+      }
+    },
+    "links": {
+      "official": null
+    },
+    "name": {
+      "en": "Emirates Skywards"
+    },
+    "operator": "global/carriers/ek",
+    "pooling": null,
+    "type": "airline"
+  },
+  "verified": true
+}

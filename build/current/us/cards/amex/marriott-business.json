@@ -1,0 +1,154 @@
+{
+  "id": "us/cards/amex/marriott-business",
+  "as_of": "2026-12-11",
+  "state": {
+    "annual_fee": {
+      "amount": 12500,
+      "currency": "USD",
+      "first_year_waived": false,
+      "tax_included": null,
+      "waiver_condition": null
+    },
+    "benefits": null,
+    "business": null,
+    "card_type": "credit",
+    "credits": null,
+    "earn": {
+      "dining": {
+        "auto_top_category": false,
+        "cap": null,
+        "cap_group": null,
+        "category": "dining",
+        "channel": "any",
+        "label": "4X points at U.S. restaurants",
+        "min_transaction": null,
+        "per": {
+          "amount": 100,
+          "currency": "USD"
+        },
+        "points": 4,
+        "rotating": false,
+        "rounding": null
+      },
+      "gas": {
+        "auto_top_category": false,
+        "cap": null,
+        "cap_group": null,
+        "category": "gas",
+        "channel": "any",
+        "label": "4X points at U.S. gas stations",
+        "min_transaction": null,
+        "per": {
+          "amount": 100,
+          "currency": "USD"
+        },
+        "points": 4,
+        "rotating": false,
+        "rounding": null
+      },
+      "hotels": {
+        "auto_top_category": false,
+        "cap": null,
+        "cap_group": null,
+        "category": "hotels",
+        "channel": "any",
+        "label": "6X points at participating Marriott Bonvoy hotels",
+        "min_transaction": null,
+        "per": {
+          "amount": 100,
+          "currency": "USD"
+        },
+        "points": 6,
+        "rotating": false,
+        "rounding": null
+      },
+      "internet-cable-phone": {
+        "auto_top_category": false,
+        "cap": null,
+        "cap_group": null,
+        "category": "internet-cable-phone",
+        "channel": "any",
+        "label": "4X on wireless telephone services purchased directly from U.S. service providers",
+        "min_transaction": null,
+        "per": {
+          "amount": 100,
+          "currency": "USD"
+        },
+        "points": 4,
+        "rotating": false,
+        "rounding": null
+      },
+      "other": {
+        "auto_top_category": false,
+        "cap": null,
+        "cap_group": null,
+        "category": "other",
+        "channel": "any",
+        "label": "2X points on all other eligible purchases",
+        "min_transaction": null,
+        "per": {
+          "amount": 100,
+          "currency": "USD"
+        },
+        "points": 2,
+        "rotating": false,
+        "rounding": null
+      },
+      "shipping": {
+        "auto_top_category": false,
+        "cap": null,
+        "cap_group": null,
+        "category": "shipping",
+        "channel": "any",
+        "label": "4X points on U.S. purchases for shipping",
+        "min_transaction": null,
+        "per": {
+          "amount": 100,
+          "currency": "USD"
+        },
+        "points": 4,
+        "rotating": false,
+        "rounding": null
+      }
+    },
+    "family": "marriott",
+    "fx_fee_bps": 0,
+    "issuer": "us/issuers/amex",
+    "links": {
+      "official": "https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/amex-marriott-bonvoy-business-credit-card/",
+      "terms": null
+    },
+    "name": {
+      "en": "Marriott Bonvoy Business® American Express® Card"
+    },
+    "network": "amex",
+    "offers": {
+      "public": {
+        "eligibility_text": null,
+        "tiers": [
+          {
+            "months": 6,
+            "rewards": [
+              {
+                "points": 75000,
+                "program": "global/programs/marriott-bonvoy",
+                "type": "points"
+              }
+            ],
+            "spend": {
+              "amount": 600000,
+              "currency": "USD"
+            }
+          }
+        ],
+        "via": null
+      }
+    },
+    "predecessor": null,
+    "program": "global/programs/marriott-bonvoy",
+    "requires_local_credit_history": null,
+    "segment": "business",
+    "status": "active"
+  },
+  "verified": true
+}

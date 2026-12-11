@@ -1,0 +1,97 @@
+{
+  "id": "us/cards/amex/blue-business-plus",
+  "as_of": "2026-12-11",
+  "state": {
+    "annual_fee": {
+      "amount": 0,
+      "currency": "USD",
+      "first_year_waived": false,
+      "tax_included": null,
+      "waiver_condition": null
+    },
+    "benefits": null,
+    "business": null,
+    "card_type": "credit",
+    "credits": null,
+    "earn": {
+      "other": {
+        "auto_top_category": false,
+        "cap": {
+          "amount": {
+            "amount": 5000000,
+            "currency": "USD"
+          },
+          "period": "year"
+        },
+        "cap_group": null,
+        "category": "other",
+        "channel": "any",
+        "label": "2X points on the first $50,000 in purchases each year",
+        "min_transaction": null,
+        "per": {
+          "amount": 100,
+          "currency": "USD"
+        },
+        "points": 2,
+        "rotating": false,
+        "rounding": null
+      },
+      "travel-portal": {
+        "auto_top_category": false,
+        "cap": null,
+        "cap_group": null,
+        "category": "travel",
+        "channel": "portal",
+        "label": "Eligible purchases on AmexTravel.com also earn 2X points",
+        "min_transaction": null,
+        "per": {
+          "amount": 100,
+          "currency": "USD"
+        },
+        "points": 2,
+        "rotating": false,
+        "rounding": null
+      }
+    },
+    "family": "blue-business",
+    "fx_fee_bps": null,
+    "issuer": "us/issuers/amex",
+    "links": {
+      "official": "https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/american-express-blue-business-plus-credit-card-amex/",
+      "terms": null
+    },
+    "name": {
+      "en": "The Blue Business Plus Credit Card from American Express"
+    },
+    "network": "amex",
+    "offers": {
+      "public": {
+        "eligibility_text": null,
+        "tiers": [
+          {
+            "months": 3,
+            "rewards": [
+              {
+                "points": 50000,
+                "program": "us/programs/amex-mr",
+                "type": "points"
+              }
+            ],
+            "spend": {
+              "amount": 500000,
+              "currency": "USD"
+            },
+            "up_to": true
+          }
+        ],
+        "via": null
+      }
+    },
+    "predecessor": null,
+    "program": "us/programs/amex-mr",
+    "requires_local_credit_history": null,
+    "segment": "business",
+    "status": "active"
+  },
+  "verified": true
+}

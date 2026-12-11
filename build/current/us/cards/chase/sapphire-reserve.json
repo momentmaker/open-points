@@ -1,0 +1,138 @@
+{
+  "id": "us/cards/chase/sapphire-reserve",
+  "as_of": "2026-12-11",
+  "state": {
+    "annual_fee": {
+      "amount": 79500,
+      "currency": "USD",
+      "first_year_waived": false,
+      "tax_included": null,
+      "waiver_condition": null
+    },
+    "benefits": null,
+    "business": "none",
+    "card_type": "credit",
+    "credits": null,
+    "earn": {
+      "dining": {
+        "auto_top_category": false,
+        "cap": null,
+        "cap_group": null,
+        "category": "dining",
+        "channel": "any",
+        "label": "3X Points on dining at restaurants",
+        "min_transaction": null,
+        "per": {
+          "amount": 100,
+          "currency": "USD"
+        },
+        "points": 3,
+        "rotating": false,
+        "rounding": null
+      },
+      "flights": {
+        "auto_top_category": false,
+        "cap": null,
+        "cap_group": null,
+        "category": "flights",
+        "channel": "direct",
+        "label": "4x points on flights booked direct",
+        "min_transaction": null,
+        "per": {
+          "amount": 100,
+          "currency": "USD"
+        },
+        "points": 4,
+        "rotating": false,
+        "rounding": null
+      },
+      "hotels": {
+        "auto_top_category": false,
+        "cap": null,
+        "cap_group": null,
+        "category": "hotels",
+        "channel": "direct",
+        "label": "4x points on hotels booked direct",
+        "min_transaction": null,
+        "per": {
+          "amount": 100,
+          "currency": "USD"
+        },
+        "points": 4,
+        "rotating": false,
+        "rounding": null
+      },
+      "other": {
+        "auto_top_category": false,
+        "cap": null,
+        "cap_group": null,
+        "category": "other",
+        "channel": "any",
+        "label": "1 point per dollar on all other purchases",
+        "min_transaction": null,
+        "per": {
+          "amount": 100,
+          "currency": "USD"
+        },
+        "points": 1,
+        "rotating": false,
+        "rounding": null
+      },
+      "travel-portal": {
+        "auto_top_category": false,
+        "cap": null,
+        "cap_group": null,
+        "category": "travel",
+        "channel": "portal",
+        "label": "8x points on all purchases through Chase Travel, including The Edit",
+        "min_transaction": null,
+        "per": {
+          "amount": 100,
+          "currency": "USD"
+        },
+        "points": 8,
+        "rotating": false,
+        "rounding": null
+      }
+    },
+    "family": "sapphire",
+    "fx_fee_bps": 0,
+    "issuer": "us/issuers/chase",
+    "links": {
+      "official": "https://creditcards.chase.com/rewards-credit-cards/sapphire/reserve",
+      "terms": null
+    },
+    "name": {
+      "en": "Chase Sapphire Reserve"
+    },
+    "network": "visa",
+    "offers": {
+      "public": {
+        "eligibility_text": null,
+        "tiers": [
+          {
+            "months": 3,
+            "rewards": [
+              {
+                "points": 100000,
+                "program": "us/programs/chase-ur",
+                "type": "points"
+              }
+            ],
+            "spend": {
+              "amount": 600000,
+              "currency": "USD"
+            }
+          }
+        ],
+        "via": null
+      }
+    },
+    "predecessor": "none",
+    "program": "us/programs/chase-ur",
+    "requires_local_credit_history": null,
+    "segment": "personal",
+    "status": "active"
+  },
+  "verified": true
+}

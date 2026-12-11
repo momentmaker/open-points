@@ -1,0 +1,25 @@
+{
+  "id": "global/transfers/world-of-hyatt/korean-air-skypass",
+  "as_of": "2026-12-11",
+  "state": {
+    "annual_cap": null,
+    "block_bonus": null,
+    "fee": null,
+    "from": "global/programs/world-of-hyatt",
+    "increment": null,
+    "minimum": 5000,
+    "ratio": {
+      "from": 5,
+      "to": 2
+    },
+    "ratio_by_card": null,
+    "requires_any_card": [],
+    "status": "active",
+    "to": "global/programs/korean-air-skypass",
+    "transfer_time": {
+      "max_hours": 1344,
+      "min_hours": 1008
+    }
+  },
+  "verified": false
+}

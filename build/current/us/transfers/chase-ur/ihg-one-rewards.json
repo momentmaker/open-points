@@ -1,0 +1,30 @@
+{
+  "id": "us/transfers/chase-ur/ihg-one-rewards",
+  "as_of": "2026-12-11",
+  "state": {
+    "annual_cap": null,
+    "block_bonus": null,
+    "fee": null,
+    "from": "us/programs/chase-ur",
+    "increment": null,
+    "minimum": null,
+    "ratio": {
+      "from": 1,
+      "to": 1
+    },
+    "ratio_by_card": null,
+    "requires_any_card": [
+      "us/cards/chase/ink-business-preferred",
+      "us/cards/chase/sapphire-preferred",
+      "us/cards/chase/sapphire-reserve",
+      "us/cards/chase/sapphire-reserve-business"
+    ],
+    "status": "active",
+    "to": "global/programs/ihg-one-rewards",
+    "transfer_time": {
+      "max_hours": 5,
+      "min_hours": 5
+    }
+  },
+  "verified": true
+}

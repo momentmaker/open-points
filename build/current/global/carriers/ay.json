@@ -1,0 +1,12 @@
+{
+  "id": "global/carriers/ay",
+  "as_of": "2026-12-11",
+  "state": {
+    "iata": "AY",
+    "name": {
+      "en": "Finnair"
+    },
+    "program": "global/programs/finnair-plus"
+  },
+  "verified": true
+}

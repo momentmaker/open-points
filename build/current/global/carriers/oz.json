@@ -1,0 +1,12 @@
+{
+  "id": "global/carriers/oz",
+  "as_of": "2026-12-11",
+  "state": {
+    "iata": "OZ",
+    "name": {
+      "en": "Asiana Airlines"
+    },
+    "program": "global/programs/asiana-club"
+  },
+  "verified": false
+}

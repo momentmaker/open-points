@@ -1,0 +1,48 @@
+{
+  "id": "global/award-charts/flying-blue",
+  "as_of": "2026-12-11",
+  "state": {
+    "distance_basis": null,
+    "dynamic": {
+      "cap": null,
+      "floor": null
+    },
+    "dynamic_carriers": [],
+    "notes": {
+      "mixed_cabin": null,
+      "open_jaw": null,
+      "stopovers": null
+    },
+    "one_way": "allowed",
+    "pricing": "dynamic",
+    "program": "global/programs/flying-blue",
+    "seasons": null,
+    "surcharges": {
+      "by_carrier": {
+        "global/carriers/ga": {
+          "level": "low",
+          "typical_usd": null
+        },
+        "global/carriers/ke": {
+          "level": "low",
+          "typical_usd": null
+        },
+        "global/carriers/ux": {
+          "level": "low",
+          "typical_usd": null
+        },
+        "global/carriers/vn": {
+          "level": "low",
+          "typical_usd": null
+        }
+      },
+      "default": null
+    },
+    "tables": null,
+    "unit": {
+      "kind": "points"
+    },
+    "zones": null
+  },
+  "verified": false
+}

@@ -1,0 +1,12 @@
+{
+  "id": "global/carriers/sv",
+  "as_of": "2026-12-11",
+  "state": {
+    "iata": "SV",
+    "name": {
+      "en": "Saudia"
+    },
+    "program": "global/programs/saudia-alfursan"
+  },
+  "verified": true
+}

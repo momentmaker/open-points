@@ -1,0 +1,12 @@
+{
+  "id": "global/carriers/wb",
+  "as_of": "2026-12-11",
+  "state": {
+    "iata": "WB",
+    "name": {
+      "en": "RwandAir"
+    },
+    "program": null
+  },
+  "verified": false
+}

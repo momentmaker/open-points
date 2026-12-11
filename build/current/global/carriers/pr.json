@@ -1,0 +1,12 @@
+{
+  "id": "global/carriers/pr",
+  "as_of": "2026-12-11",
+  "state": {
+    "iata": "PR",
+    "name": {
+      "en": "Philippine Airlines"
+    },
+    "program": null
+  },
+  "verified": true
+}

@@ -1,0 +1,170 @@
+{
+  "id": "global/award-charts/china-airlines-dynasty-flyer",
+  "as_of": "2026-12-11",
+  "state": {
+    "distance_basis": "trip",
+    "dynamic": null,
+    "dynamic_carriers": [
+      "global/carriers/ci"
+    ],
+    "notes": {
+      "mixed_cabin": null,
+      "open_jaw": null,
+      "stopovers": null
+    },
+    "one_way": "half-round-trip",
+    "pricing": "chart",
+    "program": "global/programs/china-airlines-dynasty-flyer",
+    "seasons": null,
+    "surcharges": {
+      "by_carrier": {},
+      "default": null
+    },
+    "tables": [
+      {
+        "carriers": {
+          "carriers": [
+            "global/carriers/b6"
+          ]
+        },
+        "rows": [
+          {
+            "distance": null,
+            "from": "central-america",
+            "prices": {
+              "business": 65000,
+              "economy": 40000,
+              "first": null,
+              "premium": null
+            },
+            "symmetric": true,
+            "to": "north-america"
+          },
+          {
+            "distance": null,
+            "from": "europe",
+            "prices": {
+              "business": 90000,
+              "economy": 70000,
+              "first": null,
+              "premium": null
+            },
+            "symmetric": true,
+            "to": "north-america"
+          },
+          {
+            "distance": null,
+            "from": "north-america",
+            "prices": {
+              "business": 60000,
+              "economy": 35000,
+              "first": null,
+              "premium": null
+            },
+            "symmetric": true,
+            "to": "north-america"
+          },
+          {
+            "distance": null,
+            "from": "south-america",
+            "prices": {
+              "business": 70000,
+              "economy": 50000,
+              "first": null,
+              "premium": null
+            },
+            "symmetric": true,
+            "to": "north-america"
+          }
+        ],
+        "season": null,
+        "trip": "round-trip"
+      }
+    ],
+    "unit": {
+      "kind": "points"
+    },
+    "zones": {
+      "central-america": {
+        "airports_exclude": [],
+        "airports_include": [],
+        "countries": [
+          "AG",
+          "BB",
+          "BM",
+          "BQ",
+          "BS",
+          "BZ",
+          "CR",
+          "CU",
+          "CW",
+          "DO",
+          "GP",
+          "GT",
+          "HN",
+          "HT",
+          "JM",
+          "KY",
+          "LC",
+          "MQ",
+          "MX",
+          "NI",
+          "PA",
+          "PR",
+          "SV",
+          "SX",
+          "VG",
+          "VI"
+        ],
+        "regions": [],
+        "regions_exclude": []
+      },
+      "europe": {
+        "airports_exclude": [],
+        "airports_include": [],
+        "countries": [
+          "ES",
+          "FR",
+          "GB",
+          "IE",
+          "IT",
+          "NL"
+        ],
+        "regions": [],
+        "regions_exclude": []
+      },
+      "north-america": {
+        "airports_exclude": [],
+        "airports_include": [],
+        "countries": [
+          "CA",
+          "US"
+        ],
+        "regions": [],
+        "regions_exclude": []
+      },
+      "south-america": {
+        "airports_exclude": [],
+        "airports_include": [],
+        "countries": [
+          "AR",
+          "BO",
+          "BR",
+          "CL",
+          "CO",
+          "EC",
+          "GF",
+          "GY",
+          "PE",
+          "PY",
+          "SR",
+          "UY",
+          "VE"
+        ],
+        "regions": [],
+        "regions_exclude": []
+      }
+    }
+  },
+  "verified": true
+}

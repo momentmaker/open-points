@@ -1,0 +1,51 @@
+{
+  "id": "us/rules/amex/two-credit-cards-in-90-days",
+  "as_of": "2026-12-11",
+  "state": {
+    "applies_to": {
+      "cards": [
+        "us/cards/amex/blue-business-plus",
+        "us/cards/amex/delta-blue",
+        "us/cards/amex/delta-gold-business",
+        "us/cards/amex/delta-gold",
+        "us/cards/amex/delta-platinum-business",
+        "us/cards/amex/delta-platinum",
+        "us/cards/amex/delta-reserve-business",
+        "us/cards/amex/delta-reserve",
+        "us/cards/amex/hilton-aspire",
+        "us/cards/amex/hilton-honors-business",
+        "us/cards/amex/hilton-honors",
+        "us/cards/amex/hilton-surpass",
+        "us/cards/amex/marriott-bevy",
+        "us/cards/amex/marriott-brilliant",
+        "us/cards/amex/marriott-business"
+      ]
+    },
+    "effect": "no-approval",
+    "issuer": "us/issuers/amex",
+    "params": {
+      "counts": {
+        "authorized_user": false,
+        "card_types": [
+          "credit"
+        ],
+        "issuers": "same",
+        "reports_to_personal_credit": null,
+        "segments": [
+          "personal",
+          "business"
+        ]
+      },
+      "max_existing": 1,
+      "window": {
+        "days": 90
+      }
+    },
+    "status": "active",
+    "summary": {
+      "en": "Widely reported: Amex approves at most two credit cards in any 90 days; charge cards don't count."
+    },
+    "type": "new-account-limit"
+  },
+  "verified": false
+}

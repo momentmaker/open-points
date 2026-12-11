@@ -1,0 +1,30 @@
+{
+  "id": "us/rules/chase/ink-no-fee-bonus-once",
+  "as_of": "2026-12-11",
+  "state": {
+    "applies_to": {
+      "cards": [
+        "us/cards/chase/ink-business-cash",
+        "us/cards/chase/ink-business-unlimited"
+      ]
+    },
+    "effect": "no-bonus",
+    "issuer": "us/issuers/chase",
+    "params": {
+      "lookback": "lifetime",
+      "on": {
+        "cards": [
+          "us/cards/chase/ink-business-cash",
+          "us/cards/chase/ink-business-unlimited"
+        ]
+      },
+      "trigger": "held"
+    },
+    "status": "active",
+    "summary": {
+      "en": "The new cardmember bonus may not be available if you have ever had this card or another no-annual-fee Chase business card."
+    },
+    "type": "bonus-lookback"
+  },
+  "verified": true
+}

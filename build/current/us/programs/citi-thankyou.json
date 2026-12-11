@@ -1,0 +1,17 @@
+{
+  "id": "us/programs/citi-thankyou",
+  "as_of": "2026-12-11",
+  "state": {
+    "bookable": "none",
+    "links": {
+      "official": "https://www.thankyou.com/"
+    },
+    "name": {
+      "en": "Citi ThankYou Rewards"
+    },
+    "operator": "none",
+    "pooling": "own-cards",
+    "type": "bank"
+  },
+  "verified": true
+}

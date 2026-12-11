@@ -1,0 +1,28 @@
+{
+  "id": "global/programs/turkish-airlines-miles-and-smiles",
+  "as_of": "2026-12-11",
+  "state": {
+    "bookable": {
+      "default": "alliance",
+      "exclude": null,
+      "include": {
+        "ad": {
+          "note": null
+        },
+        "g3": {
+          "note": null
+        }
+      }
+    },
+    "links": {
+      "official": null
+    },
+    "name": {
+      "en": "Miles&Smiles"
+    },
+    "operator": "global/carriers/tk",
+    "pooling": null,
+    "type": "airline"
+  },
+  "verified": true
+}

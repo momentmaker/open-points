@@ -1,0 +1,18 @@
+{
+  "id": "global/hotel-charts/choice-privileges",
+  "as_of": "2026-12-11",
+  "state": {
+    "categories": null,
+    "dynamic": {
+      "cap": null,
+      "floor": 6000
+    },
+    "notes": {
+      "free_night": null,
+      "other": "Choice publishes no award chart; each hotel sets its own points price, which can vary by date and day of week. Reward Nights start at 6,000 points (mostly in Australia and New Zealand; usually 8,000+ elsewhere), with no published ceiling; can be booked up to 50 weeks out, and Titanium members get an annual 50%-off award coupon."
+    },
+    "pricing": "dynamic",
+    "program": "global/programs/choice-privileges"
+  },
+  "verified": false
+}

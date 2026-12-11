@@ -1,0 +1,12 @@
+{
+  "id": "global/carriers/wn",
+  "as_of": "2026-12-11",
+  "state": {
+    "iata": "WN",
+    "name": {
+      "en": "Southwest Airlines"
+    },
+    "program": "global/programs/southwest-rapid-rewards"
+  },
+  "verified": false
+}

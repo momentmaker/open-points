@@ -1,0 +1,12 @@
+{
+  "id": "global/carriers/az",
+  "as_of": "2026-12-11",
+  "state": {
+    "iata": "AZ",
+    "name": {
+      "en": "ITA Airways"
+    },
+    "program": null
+  },
+  "verified": true
+}

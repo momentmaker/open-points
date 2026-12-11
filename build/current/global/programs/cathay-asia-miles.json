@@ -1,0 +1,28 @@
+{
+  "id": "global/programs/cathay-asia-miles",
+  "as_of": "2026-12-11",
+  "state": {
+    "bookable": {
+      "default": "alliance",
+      "exclude": null,
+      "include": {
+        "ca": {
+          "note": null
+        },
+        "la": {
+          "note": null
+        }
+      }
+    },
+    "links": {
+      "official": null
+    },
+    "name": {
+      "en": "Asia Miles"
+    },
+    "operator": "global/carriers/cx",
+    "pooling": null,
+    "type": "airline"
+  },
+  "verified": true
+}

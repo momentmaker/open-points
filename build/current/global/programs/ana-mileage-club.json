@@ -1,0 +1,32 @@
+{
+  "id": "global/programs/ana-mileage-club",
+  "as_of": "2026-12-11",
+  "state": {
+    "bookable": {
+      "default": "alliance",
+      "exclude": null,
+      "include": {
+        "va": {
+          "note": null
+        },
+        "vn": {
+          "note": null
+        },
+        "vs": {
+          "note": null
+        }
+      }
+    },
+    "links": {
+      "official": "https://www.ana.co.jp/en/us/amc/"
+    },
+    "name": {
+      "en": "ANA Mileage Club",
+      "ja": "ANAマイレージクラブ"
+    },
+    "operator": "global/carriers/nh",
+    "pooling": null,
+    "type": "airline"
+  },
+  "verified": true
+}

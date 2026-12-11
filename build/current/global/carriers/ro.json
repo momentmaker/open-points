@@ -1,0 +1,12 @@
+{
+  "id": "global/carriers/ro",
+  "as_of": "2026-12-11",
+  "state": {
+    "iata": "RO",
+    "name": {
+      "en": "Tarom"
+    },
+    "program": null
+  },
+  "verified": true
+}

@@ -1,0 +1,28 @@
+{
+  "id": "us/rules/chase/ihg-personal-not-while-holding",
+  "as_of": "2026-12-11",
+  "state": {
+    "applies_to": {
+      "cards": [
+        "us/cards/chase/ihg-one-rewards",
+        "us/cards/chase/ihg-premier"
+      ]
+    },
+    "effect": "no-approval",
+    "issuer": "us/issuers/chase",
+    "params": {
+      "while_holding": {
+        "cards": [
+          "us/cards/chase/ihg-one-rewards",
+          "us/cards/chase/ihg-premier"
+        ]
+      }
+    },
+    "status": "active",
+    "summary": {
+      "en": "Personal IHG One Rewards cards aren't available to you while you have any personal IHG One Rewards card."
+    },
+    "type": "exclusive-holding"
+  },
+  "verified": true
+}

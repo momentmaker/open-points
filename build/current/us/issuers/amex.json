@@ -1,0 +1,14 @@
+{
+  "id": "us/issuers/amex",
+  "as_of": "2026-12-11",
+  "state": {
+    "links": {
+      "official": "https://www.americanexpress.com"
+    },
+    "name": {
+      "en": "American Express"
+    },
+    "parent": "none"
+  },
+  "verified": true
+}

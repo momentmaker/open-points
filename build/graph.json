@@ -1,0 +1,4934 @@
+{
+  "alliances": [
+    {
+      "id": "global/alliances/oneworld",
+      "members": [
+        "global/carriers/aa",
+        "global/carriers/as",
+        "global/carriers/at",
+        "global/carriers/ay",
+        "global/carriers/ba",
+        "global/carriers/cx",
+        "global/carriers/fj",
+        "global/carriers/ha",
+        "global/carriers/ib",
+        "global/carriers/jl",
+        "global/carriers/mh",
+        "global/carriers/qf",
+        "global/carriers/qr",
+        "global/carriers/rj",
+        "global/carriers/ul",
+        "global/carriers/wy"
+      ],
+      "verified": true
+    },
+    {
+      "id": "global/alliances/skyteam",
+      "members": [
+        "global/carriers/af",
+        "global/carriers/am",
+        "global/carriers/ar",
+        "global/carriers/ci",
+        "global/carriers/dl",
+        "global/carriers/ga",
+        "global/carriers/ke",
+        "global/carriers/kl",
+        "global/carriers/kq",
+        "global/carriers/me",
+        "global/carriers/mf",
+        "global/carriers/mu",
+        "global/carriers/ro",
+        "global/carriers/sk",
+        "global/carriers/sv",
+        "global/carriers/ux",
+        "global/carriers/vn",
+        "global/carriers/vs"
+      ],
+      "verified": true
+    },
+    {
+      "id": "global/alliances/star-alliance",
+      "members": [
+        "global/carriers/a3",
+        "global/carriers/ac",
+        "global/carriers/ai",
+        "global/carriers/av",
+        "global/carriers/az",
+        "global/carriers/br",
+        "global/carriers/ca",
+        "global/carriers/cm",
+        "global/carriers/et",
+        "global/carriers/lh",
+        "global/carriers/lo",
+        "global/carriers/lx",
+        "global/carriers/ms",
+        "global/carriers/nh",
+        "global/carriers/nz",
+        "global/carriers/os",
+        "global/carriers/ou",
+        "global/carriers/oz",
+        "global/carriers/sa",
+        "global/carriers/sn",
+        "global/carriers/sq",
+        "global/carriers/tg",
+        "global/carriers/tk",
+        "global/carriers/tp",
+        "global/carriers/ua",
+        "global/carriers/zh"
+      ],
+      "verified": true
+    }
+  ],
+  "as_of": "2026-12-11",
+  "carriers": [
+    {
+      "id": "global/carriers/4z",
+      "iata": "4Z",
+      "program": null,
+      "verified": false
+    },
+    {
+      "id": "global/carriers/a3",
+      "iata": "A3",
+      "program": "global/programs/aegean-miles-bonus",
+      "verified": true
+    },
+    {
+      "id": "global/carriers/aa",
+      "iata": "AA",
+      "program": "global/programs/aadvantage",
+      "verified": true
+    },
+    {
+      "id": "global/carriers/ac",
+      "iata": "AC",
+      "program": "global/programs/aeroplan",
+      "verified": true
+    },
+    {
+      "id": "global/carriers/ad",
+      "iata": "AD",
+      "program": null,
+      "verified": true
+    },
+    {
+      "id": "global/carriers/af",
+      "iata": "AF",
+      "program": "global/programs/flying-blue",
+      "verified": true
+    },
+    {
+      "id": "global/carriers/ai",
+      "iata": "AI",
+      "program": null,
+      "verified": true
+    },
+    {
+      "id": "global/carriers/ak",
+      "iata": "AK",
+      "program": "global/programs/airasia-big",
+      "verified": false
+    },
+    {
+      "id": "global/carriers/am",
+      "iata": "AM",
+      "program": "global/programs/aeromexico-rewards",
+      "verified": true
+    },
+    {
+      "id": "global/carriers/ar",
+      "iata": "AR",
+      "program": null,
+      "verified": true
+    },
+    {
+      "id": "global/carriers/as",
+      "iata": "AS",
+      "program": "global/programs/atmos-rewards",
+      "verified": true
+    },
+    {
+      "id": "global/carriers/at",
+      "iata": "AT",
+      "program": null,
+      "verified": true
+    },
+    {
+      "id": "global/carriers/av",
+      "iata": "AV",
+      "program": "global/programs/avianca-lifemiles",
+      "verified": true
+    },
+    {
+      "id": "global/carriers/ay",
+      "iata": "AY",
+      "program": "global/programs/finnair-plus",
+      "verified": true
+    },
+    {
+      "id": "global/carriers/az",
+      "iata": "AZ",
+      "program": null,
+      "verified": true
+    },
+    {
+      "id": "global/carriers/b6",
+      "iata": "B6",
+      "program": "global/programs/jetblue-trueblue",
+      "verified": true
+    },
+    {
+      "id": "global/carriers/ba",
+      "iata": "BA",
+      "program": "global/programs/ba-executive-club",
+      "verified": true
+    },
+    {
+      "id": "global/carriers/bi",
+      "iata": "BI",
+      "program": "global/programs/royal-brunei-royal-skies",
+      "verified": false
+    },
+    {
+      "id": "global/carriers/br",
+      "iata": "BR",
+      "program": "global/programs/eva-air-infinity-mileage-lands",
+      "verified": true
+    },
+    {
+      "id": "global/carriers/ca",
+      "iata": "CA",
+      "program": "global/programs/air-china-phoenixmiles",
+      "verified": true
+    },
+    {
+      "id": "global/carriers/ci",
+      "iata": "CI",
+      "program": "global/programs/china-airlines-dynasty-flyer",
+      "verified": false
+    },
+    {
+      "id": "global/carriers/cm",
+      "iata": "CM",
+      "program": "global/programs/copa-connectmiles",
+      "verified": true
+    },
+    {
+      "id": "global/carriers/cx",
+      "iata": "CX",
+      "program": "global/programs/cathay-asia-miles",
+      "verified": true
+    },
+    {
+      "id": "global/carriers/cz",
+      "iata": "CZ",
+      "program": "global/programs/china-southern-sky-pearl-club",
+      "verified": true
+    },
+    {
+      "id": "global/carriers/de",
+      "iata": "DE",
+      "program": null,
+      "verified": true
+    },
+    {
+      "id": "global/carriers/dl",
+      "iata": "DL",
+      "program": "global/programs/delta-skymiles",
+      "verified": false
+    },
+    {
+      "id": "global/carriers/ei",
+      "iata": "EI",
+      "program": "global/programs/aerclub",
+      "verified": false
+    },
+    {
+      "id": "global/carriers/ek",
+      "iata": "EK",
+      "program": "global/programs/emirates-skywards",
+      "verified": true
+    },
+    {
+      "id": "global/carriers/et",
+      "iata": "ET",
+      "program": "global/programs/ethiopian-shebamiles",
+      "verified": true
+    },
+    {
+      "id": "global/carriers/ey",
+      "iata": "EY",
+      "program": "global/programs/etihad-guest",
+      "verified": true
+    },
+    {
+      "id": "global/carriers/f9",
+      "iata": "F9",
+      "program": "global/programs/frontier-miles",
+      "verified": true
+    },
+    {
+      "id": "global/carriers/fi",
+      "iata": "FI",
+      "program": null,
+      "verified": true
+    },
+    {
+      "id": "global/carriers/fj",
+      "iata": "FJ",
+      "program": null,
+      "verified": true
+    },
+    {
+      "id": "global/carriers/fy",
+      "iata": "FY",
+      "program": null,
+      "verified": true
+    },
+    {
+      "id": "global/carriers/g3",
+      "iata": "G3",
+      "program": null,
+      "verified": true
+    },
+    {
+      "id": "global/carriers/ga",
+      "iata": "GA",
+      "program": null,
+      "verified": true
+    },
+    {
+      "id": "global/carriers/gf",
+      "iata": "GF",
+      "program": "global/programs/gulf-air-falconflyer",
+      "verified": false
+    },
+    {
+      "id": "global/carriers/ha",
+      "iata": "HA",
+      "program": null,
+      "verified": true
+    },
+    {
+      "id": "global/carriers/ho",
+      "iata": "HO",
+      "program": null,
+      "verified": true
+    },
+    {
+      "id": "global/carriers/hu",
+      "iata": "HU",
+      "program": "global/programs/hainan-fortune-wings-club",
+      "verified": true
+    },
+    {
+      "id": "global/carriers/ib",
+      "iata": "IB",
+      "program": "global/programs/iberia-club",
+      "verified": false
+    },
+    {
+      "id": "global/carriers/jl",
+      "iata": "JL",
+      "program": "global/programs/jal-mileage-bank",
+      "verified": true
+    },
+    {
+      "id": "global/carriers/jx",
+      "iata": "JX",
+      "program": null,
+      "verified": true
+    },
+    {
+      "id": "global/carriers/ke",
+      "iata": "KE",
+      "program": "global/programs/korean-air-skypass",
+      "verified": false
+    },
+    {
+      "id": "global/carriers/kl",
+      "iata": "KL",
+      "program": null,
+      "verified": true
+    },
+    {
+      "id": "global/carriers/kq",
+      "iata": "KQ",
+      "program": null,
+      "verified": true
+    },
+    {
+      "id": "global/carriers/la",
+      "iata": "LA",
+      "program": "global/programs/latam-pass",
+      "verified": true
+    },
+    {
+      "id": "global/carriers/lh",
+      "iata": "LH",
+      "program": "global/programs/miles-and-more",
+      "verified": true
+    },
+    {
+      "id": "global/carriers/lo",
+      "iata": "LO",
+      "program": null,
+      "verified": true
+    },
+    {
+      "id": "global/carriers/lx",
+      "iata": "LX",
+      "program": null,
+      "verified": true
+    },
+    {
+      "id": "global/carriers/ly",
+      "iata": "LY",
+      "program": null,
+      "verified": true
+    },
+    {
+      "id": "global/carriers/me",
+      "iata": "ME",
+      "program": null,
+      "verified": true
+    },
+    {
+      "id": "global/carriers/mf",
+      "iata": "MF",
+      "program": null,
+      "verified": true
+    },
+    {
+      "id": "global/carriers/mh",
+      "iata": "MH",
+      "program": "global/programs/malaysia-airlines-enrich",
+      "verified": false
+    },
+    {
+      "id": "global/carriers/ms",
+      "iata": "MS",
+      "program": null,
+      "verified": true
+    },
+    {
+      "id": "global/carriers/mu",
+      "iata": "MU",
+      "program": "global/programs/china-eastern-eastern-miles",
+      "verified": false
+    },
+    {
+      "id": "global/carriers/nh",
+      "iata": "NH",
+      "program": "global/programs/ana-mileage-club",
+      "verified": true
+    },
+    {
+      "id": "global/carriers/nz",
+      "iata": "NZ",
+      "program": "global/programs/air-new-zealand-airpoints",
+      "verified": true
+    },
+    {
+      "id": "global/carriers/os",
+      "iata": "OS",
+      "program": null,
+      "verified": true
+    },
+    {
+      "id": "global/carriers/ou",
+      "iata": "OU",
+      "program": null,
+      "verified": true
+    },
+    {
+      "id": "global/carriers/oz",
+      "iata": "OZ",
+      "program": "global/programs/asiana-club",
+      "verified": false
+    },
+    {
+      "id": "global/carriers/pg",
+      "iata": "PG",
+      "program": null,
+      "verified": true
+    },
+    {
+      "id": "global/carriers/pr",
+      "iata": "PR",
+      "program": null,
+      "verified": true
+    },
+    {
+      "id": "global/carriers/qf",
+      "iata": "QF",
+      "program": "global/programs/qantas-frequent-flyer",
+      "verified": true
+    },
+    {
+      "id": "global/carriers/qr",
+      "iata": "QR",
+      "program": "global/programs/qatar-privilege-club",
+      "verified": true
+    },
+    {
+      "id": "global/carriers/rj",
+      "iata": "RJ",
+      "program": null,
+      "verified": true
+    },
+    {
+      "id": "global/carriers/ro",
+      "iata": "RO",
+      "program": null,
+      "verified": true
+    },
+    {
+      "id": "global/carriers/s4",
+      "iata": "S4",
+      "program": null,
+      "verified": true
+    },
+    {
+      "id": "global/carriers/sa",
+      "iata": "SA",
+      "program": "global/programs/saa-voyager",
+      "verified": false
+    },
+    {
+      "id": "global/carriers/sk",
+      "iata": "SK",
+      "program": null,
+      "verified": true
+    },
+    {
+      "id": "global/carriers/sn",
+      "iata": "SN",
+      "program": null,
+      "verified": true
+    },
+    {
+      "id": "global/carriers/sq",
+      "iata": "SQ",
+      "program": "global/programs/singapore-airlines-krisflyer",
+      "verified": true
+    },
+    {
+      "id": "global/carriers/sv",
+      "iata": "SV",
+      "program": "global/programs/saudia-alfursan",
+      "verified": true
+    },
+    {
+      "id": "global/carriers/tg",
+      "iata": "TG",
+      "program": "global/programs/royal-orchid-plus",
+      "verified": true
+    },
+    {
+      "id": "global/carriers/tk",
+      "iata": "TK",
+      "program": "global/programs/turkish-airlines-miles-and-smiles",
+      "verified": true
+    },
+    {
+      "id": "global/carriers/tn",
+      "iata": "TN",
+      "program": null,
+      "verified": true
+    },
+    {
+      "id": "global/carriers/tp",
+      "iata": "TP",
+      "program": "global/programs/tap-miles-and-go",
+      "verified": true
+    },
+    {
+      "id": "global/carriers/ua",
+      "iata": "UA",
+      "program": "global/programs/united-mileageplus",
+      "verified": true
+    },
+    {
+      "id": "global/carriers/ul",
+      "iata": "UL",
+      "program": null,
+      "verified": true
+    },
+    {
+      "id": "global/carriers/ux",
+      "iata": "UX",
+      "program": null,
+      "verified": true
+    },
+    {
+      "id": "global/carriers/va",
+      "iata": "VA",
+      "program": "global/programs/velocity-frequent-flyer",
+      "verified": true
+    },
+    {
+      "id": "global/carriers/vn",
+      "iata": "VN",
+      "program": null,
+      "verified": true
+    },
+    {
+      "id": "global/carriers/vs",
+      "iata": "VS",
+      "program": "global/programs/virgin-atlantic-flying-club",
+      "verified": true
+    },
+    {
+      "id": "global/carriers/vy",
+      "iata": "VY",
+      "program": "global/programs/vueling-club",
+      "verified": true
+    },
+    {
+      "id": "global/carriers/wb",
+      "iata": "WB",
+      "program": null,
+      "verified": false
+    },
+    {
+      "id": "global/carriers/wn",
+      "iata": "WN",
+      "program": "global/programs/southwest-rapid-rewards",
+      "verified": false
+    },
+    {
+      "id": "global/carriers/ws",
+      "iata": "WS",
+      "program": null,
+      "verified": true
+    },
+    {
+      "id": "global/carriers/wy",
+      "iata": "WY",
+      "program": null,
+      "verified": true
+    },
+    {
+      "id": "global/carriers/zh",
+      "iata": "ZH",
+      "program": null,
+      "verified": true
+    }
+  ],
+  "programs": [
+    {
+      "id": "global/programs/aadvantage",
+      "operator": "global/carriers/aa",
+      "type": "airline",
+      "verified": true
+    },
+    {
+      "id": "global/programs/accor-live-limitless",
+      "operator": "none",
+      "type": "hotel",
+      "verified": true
+    },
+    {
+      "id": "global/programs/aegean-miles-bonus",
+      "operator": "global/carriers/a3",
+      "type": "airline",
+      "verified": true
+    },
+    {
+      "id": "global/programs/aerclub",
+      "operator": "global/carriers/ei",
+      "type": "airline",
+      "verified": false
+    },
+    {
+      "id": "global/programs/aeromexico-rewards",
+      "operator": "global/carriers/am",
+      "type": "airline",
+      "verified": true
+    },
+    {
+      "id": "global/programs/aeroplan",
+      "operator": "global/carriers/ac",
+      "type": "airline",
+      "verified": true
+    },
+    {
+      "id": "global/programs/air-china-phoenixmiles",
+      "operator": "global/carriers/ca",
+      "type": "airline",
+      "verified": true
+    },
+    {
+      "id": "global/programs/air-miles",
+      "operator": "none",
+      "type": "retail",
+      "verified": false
+    },
+    {
+      "id": "global/programs/air-new-zealand-airpoints",
+      "operator": "global/carriers/nz",
+      "type": "airline",
+      "verified": true
+    },
+    {
+      "id": "global/programs/airasia-big",
+      "operator": "global/carriers/ak",
+      "type": "airline",
+      "verified": false
+    },
+    {
+      "id": "global/programs/ana-mileage-club",
+      "operator": "global/carriers/nh",
+      "type": "airline",
+      "verified": true
+    },
+    {
+      "id": "global/programs/asiana-club",
+      "operator": "global/carriers/oz",
+      "type": "airline",
+      "verified": false
+    },
+    {
+      "id": "global/programs/atmos-rewards",
+      "operator": "global/carriers/as",
+      "type": "airline",
+      "verified": true
+    },
+    {
+      "id": "global/programs/avianca-lifemiles",
+      "operator": "global/carriers/av",
+      "type": "airline",
+      "verified": true
+    },
+    {
+      "id": "global/programs/ba-executive-club",
+      "operator": "global/carriers/ba",
+      "type": "airline",
+      "verified": true
+    },
+    {
+      "id": "global/programs/cathay-asia-miles",
+      "operator": "global/carriers/cx",
+      "type": "airline",
+      "verified": true
+    },
+    {
+      "id": "global/programs/china-airlines-dynasty-flyer",
+      "operator": "global/carriers/ci",
+      "type": "airline",
+      "verified": true
+    },
+    {
+      "id": "global/programs/china-eastern-eastern-miles",
+      "operator": "global/carriers/mu",
+      "type": "airline",
+      "verified": false
+    },
+    {
+      "id": "global/programs/china-southern-sky-pearl-club",
+      "operator": "global/carriers/cz",
+      "type": "airline",
+      "verified": true
+    },
+    {
+      "id": "global/programs/choice-privileges",
+      "operator": "none",
+      "type": "hotel",
+      "verified": true
+    },
+    {
+      "id": "global/programs/copa-connectmiles",
+      "operator": "global/carriers/cm",
+      "type": "airline",
+      "verified": true
+    },
+    {
+      "id": "global/programs/delta-skymiles",
+      "operator": "global/carriers/dl",
+      "type": "airline",
+      "verified": true
+    },
+    {
+      "id": "global/programs/emirates-skywards",
+      "operator": "global/carriers/ek",
+      "type": "airline",
+      "verified": true
+    },
+    {
+      "id": "global/programs/ethiopian-shebamiles",
+      "operator": "global/carriers/et",
+      "type": "airline",
+      "verified": true
+    },
+    {
+      "id": "global/programs/etihad-guest",
+      "operator": "global/carriers/ey",
+      "type": "airline",
+      "verified": true
+    },
+    {
+      "id": "global/programs/eva-air-infinity-mileage-lands",
+      "operator": "global/carriers/br",
+      "type": "airline",
+      "verified": true
+    },
+    {
+      "id": "global/programs/finnair-plus",
+      "operator": "global/carriers/ay",
+      "type": "airline",
+      "verified": true
+    },
+    {
+      "id": "global/programs/flying-blue",
+      "operator": "global/carriers/af",
+      "type": "airline",
+      "verified": true
+    },
+    {
+      "id": "global/programs/frontier-miles",
+      "operator": "global/carriers/f9",
+      "type": "airline",
+      "verified": true
+    },
+    {
+      "id": "global/programs/gulf-air-falconflyer",
+      "operator": "global/carriers/gf",
+      "type": "airline",
+      "verified": false
+    },
+    {
+      "id": "global/programs/hainan-fortune-wings-club",
+      "operator": "global/carriers/hu",
+      "type": "airline",
+      "verified": true
+    },
+    {
+      "id": "global/programs/hilton-honors",
+      "operator": "none",
+      "type": "hotel",
+      "verified": false
+    },
+    {
+      "id": "global/programs/i-prefer-hotel-rewards",
+      "operator": "none",
+      "type": "hotel",
+      "verified": true
+    },
+    {
+      "id": "global/programs/iberia-club",
+      "operator": "global/carriers/ib",
+      "type": "airline",
+      "verified": false
+    },
+    {
+      "id": "global/programs/ihg-one-rewards",
+      "operator": "none",
+      "type": "hotel",
+      "verified": false
+    },
+    {
+      "id": "global/programs/intermiles",
+      "operator": "none",
+      "type": "retail",
+      "verified": false
+    },
+    {
+      "id": "global/programs/jal-mileage-bank",
+      "operator": "global/carriers/jl",
+      "type": "airline",
+      "verified": true
+    },
+    {
+      "id": "global/programs/jetblue-trueblue",
+      "operator": "global/carriers/b6",
+      "type": "airline",
+      "verified": true
+    },
+    {
+      "id": "global/programs/korean-air-skypass",
+      "operator": "global/carriers/ke",
+      "type": "airline",
+      "verified": false
+    },
+    {
+      "id": "global/programs/latam-pass",
+      "operator": "global/carriers/la",
+      "type": "airline",
+      "verified": true
+    },
+    {
+      "id": "global/programs/leading-hotels-of-the-world-leaders-club",
+      "operator": "none",
+      "type": "hotel",
+      "verified": false
+    },
+    {
+      "id": "global/programs/malaysia-airlines-enrich",
+      "operator": "global/carriers/mh",
+      "type": "airline",
+      "verified": true
+    },
+    {
+      "id": "global/programs/marriott-bonvoy",
+      "operator": "none",
+      "type": "hotel",
+      "verified": false
+    },
+    {
+      "id": "global/programs/miles-and-more",
+      "operator": "global/carriers/lh",
+      "type": "airline",
+      "verified": true
+    },
+    {
+      "id": "global/programs/qantas-frequent-flyer",
+      "operator": "global/carriers/qf",
+      "type": "airline",
+      "verified": true
+    },
+    {
+      "id": "global/programs/qatar-privilege-club",
+      "operator": "global/carriers/qr",
+      "type": "airline",
+      "verified": true
+    },
+    {
+      "id": "global/programs/royal-brunei-royal-skies",
+      "operator": "global/carriers/bi",
+      "type": "airline",
+      "verified": true
+    },
+    {
+      "id": "global/programs/royal-orchid-plus",
+      "operator": "global/carriers/tg",
+      "type": "airline",
+      "verified": true
+    },
+    {
+      "id": "global/programs/saa-voyager",
+      "operator": "global/carriers/sa",
+      "type": "airline",
+      "verified": true
+    },
+    {
+      "id": "global/programs/saudia-alfursan",
+      "operator": "global/carriers/sv",
+      "type": "airline",
+      "verified": true
+    },
+    {
+      "id": "global/programs/singapore-airlines-krisflyer",
+      "operator": "global/carriers/sq",
+      "type": "airline",
+      "verified": true
+    },
+    {
+      "id": "global/programs/southwest-rapid-rewards",
+      "operator": "global/carriers/wn",
+      "type": "airline",
+      "verified": false
+    },
+    {
+      "id": "global/programs/tap-miles-and-go",
+      "operator": "global/carriers/tp",
+      "type": "airline",
+      "verified": true
+    },
+    {
+      "id": "global/programs/turkish-airlines-miles-and-smiles",
+      "operator": "global/carriers/tk",
+      "type": "airline",
+      "verified": true
+    },
+    {
+      "id": "global/programs/united-mileageplus",
+      "operator": "global/carriers/ua",
+      "type": "airline",
+      "verified": true
+    },
+    {
+      "id": "global/programs/velocity-frequent-flyer",
+      "operator": "global/carriers/va",
+      "type": "airline",
+      "verified": true
+    },
+    {
+      "id": "global/programs/virgin-atlantic-flying-club",
+      "operator": "global/carriers/vs",
+      "type": "airline",
+      "verified": true
+    },
+    {
+      "id": "global/programs/virgin-red",
+      "operator": "none",
+      "type": "retail",
+      "verified": true
+    },
+    {
+      "id": "global/programs/vueling-club",
+      "operator": "global/carriers/vy",
+      "type": "airline",
+      "verified": true
+    },
+    {
+      "id": "global/programs/world-of-hyatt",
+      "operator": "none",
+      "type": "hotel",
+      "verified": false
+    },
+    {
+      "id": "global/programs/wyndham-rewards",
+      "operator": "none",
+      "type": "hotel",
+      "verified": true
+    },
+    {
+      "id": "us/programs/amex-mr",
+      "operator": "none",
+      "type": "bank",
+      "verified": true
+    },
+    {
+      "id": "us/programs/bilt-rewards",
+      "operator": "none",
+      "type": "bank",
+      "verified": true
+    },
+    {
+      "id": "us/programs/capital-one-miles",
+      "operator": "none",
+      "type": "bank",
+      "verified": true
+    },
+    {
+      "id": "us/programs/chase-ur",
+      "operator": "none",
+      "type": "bank",
+      "verified": true
+    },
+    {
+      "id": "us/programs/citi-thankyou",
+      "operator": "none",
+      "type": "bank",
+      "verified": true
+    },
+    {
+      "id": "us/programs/us-bank-altitude",
+      "operator": "none",
+      "type": "bank",
+      "verified": true
+    },
+    {
+      "id": "us/programs/wells-fargo-rewards",
+      "operator": "none",
+      "type": "bank",
+      "verified": true
+    }
+  ],
+  "transfers": [
+    {
+      "id": "global/transfers/hilton-honors/aeromexico-rewards",
+      "block_bonus": null,
+      "from": "global/programs/hilton-honors",
+      "ratio": {
+        "from": 50,
+        "to": 13
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [],
+      "to": "global/programs/aeromexico-rewards",
+      "verified": false
+    },
+    {
+      "id": "global/transfers/hilton-honors/aeroplan",
+      "block_bonus": null,
+      "from": "global/programs/hilton-honors",
+      "ratio": {
+        "from": 10,
+        "to": 1
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [],
+      "to": "global/programs/aeroplan",
+      "verified": false
+    },
+    {
+      "id": "global/transfers/hilton-honors/airasia-big",
+      "block_bonus": null,
+      "from": "global/programs/hilton-honors",
+      "ratio": {
+        "from": 5,
+        "to": 1
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [],
+      "to": "global/programs/airasia-big",
+      "verified": false
+    },
+    {
+      "id": "global/transfers/hilton-honors/ana-mileage-club",
+      "block_bonus": null,
+      "from": "global/programs/hilton-honors",
+      "ratio": {
+        "from": 10,
+        "to": 1
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [],
+      "to": "global/programs/ana-mileage-club",
+      "verified": false
+    },
+    {
+      "id": "global/transfers/hilton-honors/ba-executive-club",
+      "block_bonus": null,
+      "from": "global/programs/hilton-honors",
+      "ratio": {
+        "from": 10,
+        "to": 1
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [],
+      "to": "global/programs/ba-executive-club",
+      "verified": false
+    },
+    {
+      "id": "global/transfers/hilton-honors/cathay-asia-miles",
+      "block_bonus": null,
+      "from": "global/programs/hilton-honors",
+      "ratio": {
+        "from": 10,
+        "to": 1
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [],
+      "to": "global/programs/cathay-asia-miles",
+      "verified": false
+    },
+    {
+      "id": "global/transfers/hilton-honors/china-eastern-eastern-miles",
+      "block_bonus": null,
+      "from": "global/programs/hilton-honors",
+      "ratio": {
+        "from": 10,
+        "to": 1
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [],
+      "to": "global/programs/china-eastern-eastern-miles",
+      "verified": false
+    },
+    {
+      "id": "global/transfers/hilton-honors/delta-skymiles",
+      "block_bonus": null,
+      "from": "global/programs/hilton-honors",
+      "ratio": {
+        "from": 10,
+        "to": 1
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [],
+      "to": "global/programs/delta-skymiles",
+      "verified": false
+    },
+    {
+      "id": "global/transfers/hilton-honors/emirates-skywards",
+      "block_bonus": null,
+      "from": "global/programs/hilton-honors",
+      "ratio": {
+        "from": 10,
+        "to": 1
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [],
+      "to": "global/programs/emirates-skywards",
+      "verified": false
+    },
+    {
+      "id": "global/transfers/hilton-honors/ethiopian-shebamiles",
+      "block_bonus": null,
+      "from": "global/programs/hilton-honors",
+      "ratio": {
+        "from": 10,
+        "to": 1
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [],
+      "to": "global/programs/ethiopian-shebamiles",
+      "verified": false
+    },
+    {
+      "id": "global/transfers/hilton-honors/etihad-guest",
+      "block_bonus": null,
+      "from": "global/programs/hilton-honors",
+      "ratio": {
+        "from": 10,
+        "to": 1
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [],
+      "to": "global/programs/etihad-guest",
+      "verified": false
+    },
+    {
+      "id": "global/transfers/hilton-honors/eva-air-infinity-mileage-lands",
+      "block_bonus": null,
+      "from": "global/programs/hilton-honors",
+      "ratio": {
+        "from": 10,
+        "to": 1
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [],
+      "to": "global/programs/eva-air-infinity-mileage-lands",
+      "verified": false
+    },
+    {
+      "id": "global/transfers/hilton-honors/flying-blue",
+      "block_bonus": null,
+      "from": "global/programs/hilton-honors",
+      "ratio": {
+        "from": 10,
+        "to": 1
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [],
+      "to": "global/programs/flying-blue",
+      "verified": false
+    },
+    {
+      "id": "global/transfers/hilton-honors/hainan-fortune-wings-club",
+      "block_bonus": null,
+      "from": "global/programs/hilton-honors",
+      "ratio": {
+        "from": 5,
+        "to": 2
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [],
+      "to": "global/programs/hainan-fortune-wings-club",
+      "verified": false
+    },
+    {
+      "id": "global/transfers/hilton-honors/intermiles",
+      "block_bonus": null,
+      "from": "global/programs/hilton-honors",
+      "ratio": {
+        "from": 10,
+        "to": 1
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [],
+      "to": "global/programs/intermiles",
+      "verified": false
+    },
+    {
+      "id": "global/transfers/hilton-honors/jal-mileage-bank",
+      "block_bonus": null,
+      "from": "global/programs/hilton-honors",
+      "ratio": {
+        "from": 10,
+        "to": 1
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [],
+      "to": "global/programs/jal-mileage-bank",
+      "verified": false
+    },
+    {
+      "id": "global/transfers/hilton-honors/malaysia-airlines-enrich",
+      "block_bonus": null,
+      "from": "global/programs/hilton-honors",
+      "ratio": {
+        "from": 25,
+        "to": 3
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [],
+      "to": "global/programs/malaysia-airlines-enrich",
+      "verified": false
+    },
+    {
+      "id": "global/transfers/hilton-honors/qantas-frequent-flyer",
+      "block_bonus": null,
+      "from": "global/programs/hilton-honors",
+      "ratio": {
+        "from": 20,
+        "to": 3
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [],
+      "to": "global/programs/qantas-frequent-flyer",
+      "verified": false
+    },
+    {
+      "id": "global/transfers/hilton-honors/qatar-privilege-club",
+      "block_bonus": null,
+      "from": "global/programs/hilton-honors",
+      "ratio": {
+        "from": 10,
+        "to": 1
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [],
+      "to": "global/programs/qatar-privilege-club",
+      "verified": false
+    },
+    {
+      "id": "global/transfers/hilton-honors/saudia-alfursan",
+      "block_bonus": null,
+      "from": "global/programs/hilton-honors",
+      "ratio": {
+        "from": 10,
+        "to": 1
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [],
+      "to": "global/programs/saudia-alfursan",
+      "verified": false
+    },
+    {
+      "id": "global/transfers/hilton-honors/singapore-airlines-krisflyer",
+      "block_bonus": null,
+      "from": "global/programs/hilton-honors",
+      "ratio": {
+        "from": 8,
+        "to": 1
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [],
+      "to": "global/programs/singapore-airlines-krisflyer",
+      "verified": false
+    },
+    {
+      "id": "global/transfers/hilton-honors/turkish-airlines-miles-and-smiles",
+      "block_bonus": null,
+      "from": "global/programs/hilton-honors",
+      "ratio": {
+        "from": 10,
+        "to": 1
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [],
+      "to": "global/programs/turkish-airlines-miles-and-smiles",
+      "verified": false
+    },
+    {
+      "id": "global/transfers/hilton-honors/united-mileageplus",
+      "block_bonus": null,
+      "from": "global/programs/hilton-honors",
+      "ratio": {
+        "from": 10,
+        "to": 1
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [],
+      "to": "global/programs/united-mileageplus",
+      "verified": false
+    },
+    {
+      "id": "global/transfers/hilton-honors/velocity-frequent-flyer",
+      "block_bonus": null,
+      "from": "global/programs/hilton-honors",
+      "ratio": {
+        "from": 20,
+        "to": 3
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [],
+      "to": "global/programs/velocity-frequent-flyer",
+      "verified": false
+    },
+    {
+      "id": "global/transfers/hilton-honors/virgin-atlantic-flying-club",
+      "block_bonus": null,
+      "from": "global/programs/hilton-honors",
+      "ratio": {
+        "from": 20,
+        "to": 3
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [],
+      "to": "global/programs/virgin-atlantic-flying-club",
+      "verified": false
+    },
+    {
+      "id": "global/transfers/ihg-one-rewards/aadvantage",
+      "block_bonus": null,
+      "from": "global/programs/ihg-one-rewards",
+      "ratio": {
+        "from": 5,
+        "to": 1
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [],
+      "to": "global/programs/aadvantage",
+      "verified": false
+    },
+    {
+      "id": "global/transfers/ihg-one-rewards/aeromexico-rewards",
+      "block_bonus": null,
+      "from": "global/programs/ihg-one-rewards",
+      "ratio": {
+        "from": 5,
+        "to": 1
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [],
+      "to": "global/programs/aeromexico-rewards",
+      "verified": false
+    },
+    {
+      "id": "global/transfers/ihg-one-rewards/aeroplan",
+      "block_bonus": null,
+      "from": "global/programs/ihg-one-rewards",
+      "ratio": {
+        "from": 5,
+        "to": 1
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [],
+      "to": "global/programs/aeroplan",
+      "verified": false
+    },
+    {
+      "id": "global/transfers/ihg-one-rewards/air-china-phoenixmiles",
+      "block_bonus": null,
+      "from": "global/programs/ihg-one-rewards",
+      "ratio": {
+        "from": 5,
+        "to": 1
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [],
+      "to": "global/programs/air-china-phoenixmiles",
+      "verified": false
+    },
+    {
+      "id": "global/transfers/ihg-one-rewards/air-miles",
+      "block_bonus": null,
+      "from": "global/programs/ihg-one-rewards",
+      "ratio": {
+        "from": 40,
+        "to": 1
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [],
+      "to": "global/programs/air-miles",
+      "verified": false
+    },
+    {
+      "id": "global/transfers/ihg-one-rewards/air-new-zealand-airpoints",
+      "block_bonus": null,
+      "from": "global/programs/ihg-one-rewards",
+      "ratio": {
+        "from": 400,
+        "to": 1
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [],
+      "to": "global/programs/air-new-zealand-airpoints",
+      "verified": false
+    },
+    {
+      "id": "global/transfers/ihg-one-rewards/ana-mileage-club",
+      "block_bonus": null,
+      "from": "global/programs/ihg-one-rewards",
+      "ratio": {
+        "from": 5,
+        "to": 1
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [],
+      "to": "global/programs/ana-mileage-club",
+      "verified": false
+    },
+    {
+      "id": "global/transfers/ihg-one-rewards/atmos-rewards",
+      "block_bonus": null,
+      "from": "global/programs/ihg-one-rewards",
+      "ratio": {
+        "from": 5,
+        "to": 1
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [],
+      "to": "global/programs/atmos-rewards",
+      "verified": false
+    },
+    {
+      "id": "global/transfers/ihg-one-rewards/avianca-lifemiles",
+      "block_bonus": null,
+      "from": "global/programs/ihg-one-rewards",
+      "ratio": {
+        "from": 5,
+        "to": 1
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [],
+      "to": "global/programs/avianca-lifemiles",
+      "verified": false
+    },
+    {
+      "id": "global/transfers/ihg-one-rewards/ba-executive-club",
+      "block_bonus": null,
+      "from": "global/programs/ihg-one-rewards",
+      "ratio": {
+        "from": 5,
+        "to": 1
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [],
+      "to": "global/programs/ba-executive-club",
+      "verified": false
+    },
+    {
+      "id": "global/transfers/ihg-one-rewards/cathay-asia-miles",
+      "block_bonus": null,
+      "from": "global/programs/ihg-one-rewards",
+      "ratio": {
+        "from": 5,
+        "to": 1
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [],
+      "to": "global/programs/cathay-asia-miles",
+      "verified": false
+    },
+    {
+      "id": "global/transfers/ihg-one-rewards/china-southern-sky-pearl-club",
+      "block_bonus": null,
+      "from": "global/programs/ihg-one-rewards",
+      "ratio": {
+        "from": 5,
+        "to": 1
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [],
+      "to": "global/programs/china-southern-sky-pearl-club",
+      "verified": false
+    },
+    {
+      "id": "global/transfers/ihg-one-rewards/delta-skymiles",
+      "block_bonus": null,
+      "from": "global/programs/ihg-one-rewards",
+      "ratio": {
+        "from": 5,
+        "to": 1
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [],
+      "to": "global/programs/delta-skymiles",
+      "verified": false
+    },
+    {
+      "id": "global/transfers/ihg-one-rewards/emirates-skywards",
+      "block_bonus": null,
+      "from": "global/programs/ihg-one-rewards",
+      "ratio": {
+        "from": 5,
+        "to": 1
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [],
+      "to": "global/programs/emirates-skywards",
+      "verified": false
+    },
+    {
+      "id": "global/transfers/ihg-one-rewards/etihad-guest",
+      "block_bonus": null,
+      "from": "global/programs/ihg-one-rewards",
+      "ratio": {
+        "from": 5,
+        "to": 1
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [],
+      "to": "global/programs/etihad-guest",
+      "verified": false
+    },
+    {
+      "id": "global/transfers/ihg-one-rewards/flying-blue",
+      "block_bonus": null,
+      "from": "global/programs/ihg-one-rewards",
+      "ratio": {
+        "from": 5,
+        "to": 1
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [],
+      "to": "global/programs/flying-blue",
+      "verified": false
+    },
+    {
+      "id": "global/transfers/ihg-one-rewards/gulf-air-falconflyer",
+      "block_bonus": null,
+      "from": "global/programs/ihg-one-rewards",
+      "ratio": {
+        "from": 5,
+        "to": 1
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [],
+      "to": "global/programs/gulf-air-falconflyer",
+      "verified": false
+    },
+    {
+      "id": "global/transfers/ihg-one-rewards/hainan-fortune-wings-club",
+      "block_bonus": null,
+      "from": "global/programs/ihg-one-rewards",
+      "ratio": {
+        "from": 5,
+        "to": 1
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [],
+      "to": "global/programs/hainan-fortune-wings-club",
+      "verified": false
+    },
+    {
+      "id": "global/transfers/ihg-one-rewards/iberia-club",
+      "block_bonus": null,
+      "from": "global/programs/ihg-one-rewards",
+      "ratio": {
+        "from": 5,
+        "to": 1
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [],
+      "to": "global/programs/iberia-club",
+      "verified": false
+    },
+    {
+      "id": "global/transfers/ihg-one-rewards/intermiles",
+      "block_bonus": null,
+      "from": "global/programs/ihg-one-rewards",
+      "ratio": {
+        "from": 5,
+        "to": 1
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [],
+      "to": "global/programs/intermiles",
+      "verified": false
+    },
+    {
+      "id": "global/transfers/ihg-one-rewards/jal-mileage-bank",
+      "block_bonus": null,
+      "from": "global/programs/ihg-one-rewards",
+      "ratio": {
+        "from": 5,
+        "to": 1
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [],
+      "to": "global/programs/jal-mileage-bank",
+      "verified": false
+    },
+    {
+      "id": "global/transfers/ihg-one-rewards/jetblue-trueblue",
+      "block_bonus": null,
+      "from": "global/programs/ihg-one-rewards",
+      "ratio": {
+        "from": 5,
+        "to": 1
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [],
+      "to": "global/programs/jetblue-trueblue",
+      "verified": false
+    },
+    {
+      "id": "global/transfers/ihg-one-rewards/korean-air-skypass",
+      "block_bonus": null,
+      "from": "global/programs/ihg-one-rewards",
+      "ratio": {
+        "from": 5,
+        "to": 1
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [],
+      "to": "global/programs/korean-air-skypass",
+      "verified": false
+    },
+    {
+      "id": "global/transfers/ihg-one-rewards/malaysia-airlines-enrich",
+      "block_bonus": null,
+      "from": "global/programs/ihg-one-rewards",
+      "ratio": {
+        "from": 5,
+        "to": 1
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [],
+      "to": "global/programs/malaysia-airlines-enrich",
+      "verified": false
+    },
+    {
+      "id": "global/transfers/ihg-one-rewards/qantas-frequent-flyer",
+      "block_bonus": null,
+      "from": "global/programs/ihg-one-rewards",
+      "ratio": {
+        "from": 5,
+        "to": 1
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [],
+      "to": "global/programs/qantas-frequent-flyer",
+      "verified": false
+    },
+    {
+      "id": "global/transfers/ihg-one-rewards/qatar-privilege-club",
+      "block_bonus": null,
+      "from": "global/programs/ihg-one-rewards",
+      "ratio": {
+        "from": 5,
+        "to": 1
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [],
+      "to": "global/programs/qatar-privilege-club",
+      "verified": false
+    },
+    {
+      "id": "global/transfers/ihg-one-rewards/royal-orchid-plus",
+      "block_bonus": null,
+      "from": "global/programs/ihg-one-rewards",
+      "ratio": {
+        "from": 5,
+        "to": 1
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [],
+      "to": "global/programs/royal-orchid-plus",
+      "verified": false
+    },
+    {
+      "id": "global/transfers/ihg-one-rewards/saa-voyager",
+      "block_bonus": null,
+      "from": "global/programs/ihg-one-rewards",
+      "ratio": {
+        "from": 5,
+        "to": 1
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [],
+      "to": "global/programs/saa-voyager",
+      "verified": false
+    },
+    {
+      "id": "global/transfers/ihg-one-rewards/saudia-alfursan",
+      "block_bonus": null,
+      "from": "global/programs/ihg-one-rewards",
+      "ratio": {
+        "from": 5,
+        "to": 1
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [],
+      "to": "global/programs/saudia-alfursan",
+      "verified": false
+    },
+    {
+      "id": "global/transfers/ihg-one-rewards/singapore-airlines-krisflyer",
+      "block_bonus": null,
+      "from": "global/programs/ihg-one-rewards",
+      "ratio": {
+        "from": 5,
+        "to": 1
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [],
+      "to": "global/programs/singapore-airlines-krisflyer",
+      "verified": false
+    },
+    {
+      "id": "global/transfers/ihg-one-rewards/tap-miles-and-go",
+      "block_bonus": null,
+      "from": "global/programs/ihg-one-rewards",
+      "ratio": {
+        "from": 5,
+        "to": 1
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [],
+      "to": "global/programs/tap-miles-and-go",
+      "verified": false
+    },
+    {
+      "id": "global/transfers/ihg-one-rewards/united-mileageplus",
+      "block_bonus": null,
+      "from": "global/programs/ihg-one-rewards",
+      "ratio": {
+        "from": 5,
+        "to": 1
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [],
+      "to": "global/programs/united-mileageplus",
+      "verified": false
+    },
+    {
+      "id": "global/transfers/ihg-one-rewards/velocity-frequent-flyer",
+      "block_bonus": null,
+      "from": "global/programs/ihg-one-rewards",
+      "ratio": {
+        "from": 5,
+        "to": 1
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [],
+      "to": "global/programs/velocity-frequent-flyer",
+      "verified": false
+    },
+    {
+      "id": "global/transfers/ihg-one-rewards/virgin-atlantic-flying-club",
+      "block_bonus": null,
+      "from": "global/programs/ihg-one-rewards",
+      "ratio": {
+        "from": 5,
+        "to": 1
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [],
+      "to": "global/programs/virgin-atlantic-flying-club",
+      "verified": false
+    },
+    {
+      "id": "global/transfers/marriott-bonvoy/aadvantage",
+      "block_bonus": null,
+      "from": "global/programs/marriott-bonvoy",
+      "ratio": {
+        "from": 3,
+        "to": 1
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [],
+      "to": "global/programs/aadvantage",
+      "verified": true
+    },
+    {
+      "id": "global/transfers/marriott-bonvoy/aegean-miles-bonus",
+      "block_bonus": null,
+      "from": "global/programs/marriott-bonvoy",
+      "ratio": {
+        "from": 3,
+        "to": 1
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [],
+      "to": "global/programs/aegean-miles-bonus",
+      "verified": true
+    },
+    {
+      "id": "global/transfers/marriott-bonvoy/aerclub",
+      "block_bonus": null,
+      "from": "global/programs/marriott-bonvoy",
+      "ratio": {
+        "from": 3,
+        "to": 1
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [],
+      "to": "global/programs/aerclub",
+      "verified": true
+    },
+    {
+      "id": "global/transfers/marriott-bonvoy/aeromexico-rewards",
+      "block_bonus": null,
+      "from": "global/programs/marriott-bonvoy",
+      "ratio": {
+        "from": 3,
+        "to": 1
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [],
+      "to": "global/programs/aeromexico-rewards",
+      "verified": true
+    },
+    {
+      "id": "global/transfers/marriott-bonvoy/aeroplan",
+      "block_bonus": null,
+      "from": "global/programs/marriott-bonvoy",
+      "ratio": {
+        "from": 3,
+        "to": 1
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [],
+      "to": "global/programs/aeroplan",
+      "verified": true
+    },
+    {
+      "id": "global/transfers/marriott-bonvoy/air-china-phoenixmiles",
+      "block_bonus": null,
+      "from": "global/programs/marriott-bonvoy",
+      "ratio": {
+        "from": 3,
+        "to": 1
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [],
+      "to": "global/programs/air-china-phoenixmiles",
+      "verified": true
+    },
+    {
+      "id": "global/transfers/marriott-bonvoy/air-new-zealand-airpoints",
+      "block_bonus": null,
+      "from": "global/programs/marriott-bonvoy",
+      "ratio": {
+        "from": 200,
+        "to": 1
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [],
+      "to": "global/programs/air-new-zealand-airpoints",
+      "verified": true
+    },
+    {
+      "id": "global/transfers/marriott-bonvoy/ana-mileage-club",
+      "block_bonus": null,
+      "from": "global/programs/marriott-bonvoy",
+      "ratio": {
+        "from": 3,
+        "to": 1
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [],
+      "to": "global/programs/ana-mileage-club",
+      "verified": true
+    },
+    {
+      "id": "global/transfers/marriott-bonvoy/atmos-rewards",
+      "block_bonus": null,
+      "from": "global/programs/marriott-bonvoy",
+      "ratio": {
+        "from": 3,
+        "to": 1
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [],
+      "to": "global/programs/atmos-rewards",
+      "verified": true
+    },
+    {
+      "id": "global/transfers/marriott-bonvoy/avianca-lifemiles",
+      "block_bonus": null,
+      "from": "global/programs/marriott-bonvoy",
+      "ratio": {
+        "from": 3,
+        "to": 1
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [],
+      "to": "global/programs/avianca-lifemiles",
+      "verified": true
+    },
+    {
+      "id": "global/transfers/marriott-bonvoy/ba-executive-club",
+      "block_bonus": null,
+      "from": "global/programs/marriott-bonvoy",
+      "ratio": {
+        "from": 3,
+        "to": 1
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [],
+      "to": "global/programs/ba-executive-club",
+      "verified": true
+    },
+    {
+      "id": "global/transfers/marriott-bonvoy/cathay-asia-miles",
+      "block_bonus": null,
+      "from": "global/programs/marriott-bonvoy",
+      "ratio": {
+        "from": 3,
+        "to": 1
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [],
+      "to": "global/programs/cathay-asia-miles",
+      "verified": true
+    },
+    {
+      "id": "global/transfers/marriott-bonvoy/china-southern-sky-pearl-club",
+      "block_bonus": null,
+      "from": "global/programs/marriott-bonvoy",
+      "ratio": {
+        "from": 3,
+        "to": 1
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [],
+      "to": "global/programs/china-southern-sky-pearl-club",
+      "verified": true
+    },
+    {
+      "id": "global/transfers/marriott-bonvoy/copa-connectmiles",
+      "block_bonus": null,
+      "from": "global/programs/marriott-bonvoy",
+      "ratio": {
+        "from": 3,
+        "to": 1
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [],
+      "to": "global/programs/copa-connectmiles",
+      "verified": true
+    },
+    {
+      "id": "global/transfers/marriott-bonvoy/delta-skymiles",
+      "block_bonus": null,
+      "from": "global/programs/marriott-bonvoy",
+      "ratio": {
+        "from": 3,
+        "to": 1
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [],
+      "to": "global/programs/delta-skymiles",
+      "verified": true
+    },
+    {
+      "id": "global/transfers/marriott-bonvoy/emirates-skywards",
+      "block_bonus": null,
+      "from": "global/programs/marriott-bonvoy",
+      "ratio": {
+        "from": 3,
+        "to": 1
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [],
+      "to": "global/programs/emirates-skywards",
+      "verified": true
+    },
+    {
+      "id": "global/transfers/marriott-bonvoy/ethiopian-shebamiles",
+      "block_bonus": null,
+      "from": "global/programs/marriott-bonvoy",
+      "ratio": {
+        "from": 3,
+        "to": 1
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [],
+      "to": "global/programs/ethiopian-shebamiles",
+      "verified": true
+    },
+    {
+      "id": "global/transfers/marriott-bonvoy/etihad-guest",
+      "block_bonus": null,
+      "from": "global/programs/marriott-bonvoy",
+      "ratio": {
+        "from": 3,
+        "to": 1
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [],
+      "to": "global/programs/etihad-guest",
+      "verified": true
+    },
+    {
+      "id": "global/transfers/marriott-bonvoy/flying-blue",
+      "block_bonus": null,
+      "from": "global/programs/marriott-bonvoy",
+      "ratio": {
+        "from": 3,
+        "to": 1
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [],
+      "to": "global/programs/flying-blue",
+      "verified": true
+    },
+    {
+      "id": "global/transfers/marriott-bonvoy/frontier-miles",
+      "block_bonus": null,
+      "from": "global/programs/marriott-bonvoy",
+      "ratio": {
+        "from": 3,
+        "to": 1
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [],
+      "to": "global/programs/frontier-miles",
+      "verified": true
+    },
+    {
+      "id": "global/transfers/marriott-bonvoy/hainan-fortune-wings-club",
+      "block_bonus": null,
+      "from": "global/programs/marriott-bonvoy",
+      "ratio": {
+        "from": 3,
+        "to": 1
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [],
+      "to": "global/programs/hainan-fortune-wings-club",
+      "verified": true
+    },
+    {
+      "id": "global/transfers/marriott-bonvoy/iberia-club",
+      "block_bonus": null,
+      "from": "global/programs/marriott-bonvoy",
+      "ratio": {
+        "from": 3,
+        "to": 1
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [],
+      "to": "global/programs/iberia-club",
+      "verified": true
+    },
+    {
+      "id": "global/transfers/marriott-bonvoy/jal-mileage-bank",
+      "block_bonus": null,
+      "from": "global/programs/marriott-bonvoy",
+      "ratio": {
+        "from": 3,
+        "to": 1
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [],
+      "to": "global/programs/jal-mileage-bank",
+      "verified": true
+    },
+    {
+      "id": "global/transfers/marriott-bonvoy/latam-pass",
+      "block_bonus": null,
+      "from": "global/programs/marriott-bonvoy",
+      "ratio": {
+        "from": 3,
+        "to": 1
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [],
+      "to": "global/programs/latam-pass",
+      "verified": true
+    },
+    {
+      "id": "global/transfers/marriott-bonvoy/qantas-frequent-flyer",
+      "block_bonus": null,
+      "from": "global/programs/marriott-bonvoy",
+      "ratio": {
+        "from": 3,
+        "to": 1
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [],
+      "to": "global/programs/qantas-frequent-flyer",
+      "verified": true
+    },
+    {
+      "id": "global/transfers/marriott-bonvoy/qatar-privilege-club",
+      "block_bonus": null,
+      "from": "global/programs/marriott-bonvoy",
+      "ratio": {
+        "from": 3,
+        "to": 1
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [],
+      "to": "global/programs/qatar-privilege-club",
+      "verified": true
+    },
+    {
+      "id": "global/transfers/marriott-bonvoy/royal-orchid-plus",
+      "block_bonus": null,
+      "from": "global/programs/marriott-bonvoy",
+      "ratio": {
+        "from": 3,
+        "to": 1
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [],
+      "to": "global/programs/royal-orchid-plus",
+      "verified": true
+    },
+    {
+      "id": "global/transfers/marriott-bonvoy/saudia-alfursan",
+      "block_bonus": null,
+      "from": "global/programs/marriott-bonvoy",
+      "ratio": {
+        "from": 3,
+        "to": 1
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [],
+      "to": "global/programs/saudia-alfursan",
+      "verified": true
+    },
+    {
+      "id": "global/transfers/marriott-bonvoy/singapore-airlines-krisflyer",
+      "block_bonus": null,
+      "from": "global/programs/marriott-bonvoy",
+      "ratio": {
+        "from": 3,
+        "to": 1
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [],
+      "to": "global/programs/singapore-airlines-krisflyer",
+      "verified": true
+    },
+    {
+      "id": "global/transfers/marriott-bonvoy/southwest-rapid-rewards",
+      "block_bonus": null,
+      "from": "global/programs/marriott-bonvoy",
+      "ratio": {
+        "from": 3,
+        "to": 1
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [],
+      "to": "global/programs/southwest-rapid-rewards",
+      "verified": true
+    },
+    {
+      "id": "global/transfers/marriott-bonvoy/tap-miles-and-go",
+      "block_bonus": null,
+      "from": "global/programs/marriott-bonvoy",
+      "ratio": {
+        "from": 3,
+        "to": 1
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [],
+      "to": "global/programs/tap-miles-and-go",
+      "verified": true
+    },
+    {
+      "id": "global/transfers/marriott-bonvoy/turkish-airlines-miles-and-smiles",
+      "block_bonus": null,
+      "from": "global/programs/marriott-bonvoy",
+      "ratio": {
+        "from": 3,
+        "to": 1
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [],
+      "to": "global/programs/turkish-airlines-miles-and-smiles",
+      "verified": true
+    },
+    {
+      "id": "global/transfers/marriott-bonvoy/united-mileageplus",
+      "block_bonus": null,
+      "from": "global/programs/marriott-bonvoy",
+      "ratio": {
+        "from": 3,
+        "to": 1
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [],
+      "to": "global/programs/united-mileageplus",
+      "verified": true
+    },
+    {
+      "id": "global/transfers/marriott-bonvoy/velocity-frequent-flyer",
+      "block_bonus": null,
+      "from": "global/programs/marriott-bonvoy",
+      "ratio": {
+        "from": 3,
+        "to": 1
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [],
+      "to": "global/programs/velocity-frequent-flyer",
+      "verified": true
+    },
+    {
+      "id": "global/transfers/marriott-bonvoy/virgin-atlantic-flying-club",
+      "block_bonus": null,
+      "from": "global/programs/marriott-bonvoy",
+      "ratio": {
+        "from": 3,
+        "to": 1
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [],
+      "to": "global/programs/virgin-atlantic-flying-club",
+      "verified": true
+    },
+    {
+      "id": "global/transfers/marriott-bonvoy/vueling-club",
+      "block_bonus": null,
+      "from": "global/programs/marriott-bonvoy",
+      "ratio": {
+        "from": 3,
+        "to": 1
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [],
+      "to": "global/programs/vueling-club",
+      "verified": true
+    },
+    {
+      "id": "global/transfers/virgin-red/virgin-atlantic-flying-club",
+      "block_bonus": null,
+      "from": "global/programs/virgin-red",
+      "ratio": {
+        "from": 1,
+        "to": 1
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [],
+      "to": "global/programs/virgin-atlantic-flying-club",
+      "verified": true
+    },
+    {
+      "id": "global/transfers/world-of-hyatt/aadvantage",
+      "block_bonus": null,
+      "from": "global/programs/world-of-hyatt",
+      "ratio": {
+        "from": 5,
+        "to": 2
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [],
+      "to": "global/programs/aadvantage",
+      "verified": false
+    },
+    {
+      "id": "global/transfers/world-of-hyatt/aeromexico-rewards",
+      "block_bonus": null,
+      "from": "global/programs/world-of-hyatt",
+      "ratio": {
+        "from": 5,
+        "to": 4
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [],
+      "to": "global/programs/aeromexico-rewards",
+      "verified": false
+    },
+    {
+      "id": "global/transfers/world-of-hyatt/aeroplan",
+      "block_bonus": null,
+      "from": "global/programs/world-of-hyatt",
+      "ratio": {
+        "from": 2,
+        "to": 1
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [],
+      "to": "global/programs/aeroplan",
+      "verified": true
+    },
+    {
+      "id": "global/transfers/world-of-hyatt/air-china-phoenixmiles",
+      "block_bonus": null,
+      "from": "global/programs/world-of-hyatt",
+      "ratio": {
+        "from": 25,
+        "to": 16
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [],
+      "to": "global/programs/air-china-phoenixmiles",
+      "verified": false
+    },
+    {
+      "id": "global/transfers/world-of-hyatt/ana-mileage-club",
+      "block_bonus": null,
+      "from": "global/programs/world-of-hyatt",
+      "ratio": {
+        "from": 5,
+        "to": 2
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [],
+      "to": "global/programs/ana-mileage-club",
+      "verified": false
+    },
+    {
+      "id": "global/transfers/world-of-hyatt/asiana-club",
+      "block_bonus": null,
+      "from": "global/programs/world-of-hyatt",
+      "ratio": {
+        "from": 5,
+        "to": 2
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [],
+      "to": "global/programs/asiana-club",
+      "verified": false
+    },
+    {
+      "id": "global/transfers/world-of-hyatt/ba-executive-club",
+      "block_bonus": null,
+      "from": "global/programs/world-of-hyatt",
+      "ratio": {
+        "from": 5,
+        "to": 2
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [],
+      "to": "global/programs/ba-executive-club",
+      "verified": false
+    },
+    {
+      "id": "global/transfers/world-of-hyatt/cathay-asia-miles",
+      "block_bonus": null,
+      "from": "global/programs/world-of-hyatt",
+      "ratio": {
+        "from": 5,
+        "to": 2
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [],
+      "to": "global/programs/cathay-asia-miles",
+      "verified": false
+    },
+    {
+      "id": "global/transfers/world-of-hyatt/china-airlines-dynasty-flyer",
+      "block_bonus": null,
+      "from": "global/programs/world-of-hyatt",
+      "ratio": {
+        "from": 5,
+        "to": 2
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [],
+      "to": "global/programs/china-airlines-dynasty-flyer",
+      "verified": false
+    },
+    {
+      "id": "global/transfers/world-of-hyatt/china-eastern-eastern-miles",
+      "block_bonus": null,
+      "from": "global/programs/world-of-hyatt",
+      "ratio": {
+        "from": 25,
+        "to": 16
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [],
+      "to": "global/programs/china-eastern-eastern-miles",
+      "verified": false
+    },
+    {
+      "id": "global/transfers/world-of-hyatt/china-southern-sky-pearl-club",
+      "block_bonus": null,
+      "from": "global/programs/world-of-hyatt",
+      "ratio": {
+        "from": 5,
+        "to": 2
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [],
+      "to": "global/programs/china-southern-sky-pearl-club",
+      "verified": false
+    },
+    {
+      "id": "global/transfers/world-of-hyatt/delta-skymiles",
+      "block_bonus": null,
+      "from": "global/programs/world-of-hyatt",
+      "ratio": {
+        "from": 5,
+        "to": 2
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [],
+      "to": "global/programs/delta-skymiles",
+      "verified": false
+    },
+    {
+      "id": "global/transfers/world-of-hyatt/emirates-skywards",
+      "block_bonus": null,
+      "from": "global/programs/world-of-hyatt",
+      "ratio": {
+        "from": 5,
+        "to": 2
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [],
+      "to": "global/programs/emirates-skywards",
+      "verified": false
+    },
+    {
+      "id": "global/transfers/world-of-hyatt/etihad-guest",
+      "block_bonus": null,
+      "from": "global/programs/world-of-hyatt",
+      "ratio": {
+        "from": 5,
+        "to": 2
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [],
+      "to": "global/programs/etihad-guest",
+      "verified": false
+    },
+    {
+      "id": "global/transfers/world-of-hyatt/flying-blue",
+      "block_bonus": null,
+      "from": "global/programs/world-of-hyatt",
+      "ratio": {
+        "from": 5,
+        "to": 2
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [],
+      "to": "global/programs/flying-blue",
+      "verified": false
+    },
+    {
+      "id": "global/transfers/world-of-hyatt/jal-mileage-bank",
+      "block_bonus": null,
+      "from": "global/programs/world-of-hyatt",
+      "ratio": {
+        "from": 5,
+        "to": 2
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [],
+      "to": "global/programs/jal-mileage-bank",
+      "verified": false
+    },
+    {
+      "id": "global/transfers/world-of-hyatt/korean-air-skypass",
+      "block_bonus": null,
+      "from": "global/programs/world-of-hyatt",
+      "ratio": {
+        "from": 5,
+        "to": 2
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [],
+      "to": "global/programs/korean-air-skypass",
+      "verified": false
+    },
+    {
+      "id": "global/transfers/world-of-hyatt/latam-pass",
+      "block_bonus": null,
+      "from": "global/programs/world-of-hyatt",
+      "ratio": {
+        "from": 5,
+        "to": 2
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [],
+      "to": "global/programs/latam-pass",
+      "verified": false
+    },
+    {
+      "id": "global/transfers/world-of-hyatt/qantas-frequent-flyer",
+      "block_bonus": null,
+      "from": "global/programs/world-of-hyatt",
+      "ratio": {
+        "from": 25,
+        "to": 12
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [],
+      "to": "global/programs/qantas-frequent-flyer",
+      "verified": false
+    },
+    {
+      "id": "global/transfers/world-of-hyatt/qatar-privilege-club",
+      "block_bonus": null,
+      "from": "global/programs/world-of-hyatt",
+      "ratio": {
+        "from": 5,
+        "to": 2
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [],
+      "to": "global/programs/qatar-privilege-club",
+      "verified": false
+    },
+    {
+      "id": "global/transfers/world-of-hyatt/royal-brunei-royal-skies",
+      "block_bonus": null,
+      "from": "global/programs/world-of-hyatt",
+      "ratio": {
+        "from": 5,
+        "to": 2
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [],
+      "to": "global/programs/royal-brunei-royal-skies",
+      "verified": false
+    },
+    {
+      "id": "global/transfers/world-of-hyatt/royal-orchid-plus",
+      "block_bonus": null,
+      "from": "global/programs/world-of-hyatt",
+      "ratio": {
+        "from": 5,
+        "to": 2
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [],
+      "to": "global/programs/royal-orchid-plus",
+      "verified": false
+    },
+    {
+      "id": "global/transfers/world-of-hyatt/singapore-airlines-krisflyer",
+      "block_bonus": null,
+      "from": "global/programs/world-of-hyatt",
+      "ratio": {
+        "from": 5,
+        "to": 2
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [],
+      "to": "global/programs/singapore-airlines-krisflyer",
+      "verified": false
+    },
+    {
+      "id": "global/transfers/world-of-hyatt/southwest-rapid-rewards",
+      "block_bonus": null,
+      "from": "global/programs/world-of-hyatt",
+      "ratio": {
+        "from": 25,
+        "to": 12
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [],
+      "to": "global/programs/southwest-rapid-rewards",
+      "verified": false
+    },
+    {
+      "id": "global/transfers/world-of-hyatt/united-mileageplus",
+      "block_bonus": null,
+      "from": "global/programs/world-of-hyatt",
+      "ratio": {
+        "from": 5,
+        "to": 2
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [],
+      "to": "global/programs/united-mileageplus",
+      "verified": false
+    },
+    {
+      "id": "global/transfers/world-of-hyatt/virgin-atlantic-flying-club",
+      "block_bonus": null,
+      "from": "global/programs/world-of-hyatt",
+      "ratio": {
+        "from": 5,
+        "to": 3
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [],
+      "to": "global/programs/virgin-atlantic-flying-club",
+      "verified": false
+    },
+    {
+      "id": "us/transfers/amex-mr/aerclub",
+      "block_bonus": null,
+      "from": "us/programs/amex-mr",
+      "ratio": {
+        "from": 1,
+        "to": 1
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [
+        "us/cards/amex/blue-business-plus",
+        "us/cards/amex/business-gold",
+        "us/cards/amex/business-platinum",
+        "us/cards/amex/gold",
+        "us/cards/amex/green",
+        "us/cards/amex/platinum"
+      ],
+      "to": "global/programs/aerclub",
+      "verified": true
+    },
+    {
+      "id": "us/transfers/amex-mr/aeromexico-rewards",
+      "block_bonus": null,
+      "from": "us/programs/amex-mr",
+      "ratio": {
+        "from": 5,
+        "to": 8
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [
+        "us/cards/amex/blue-business-plus",
+        "us/cards/amex/business-gold",
+        "us/cards/amex/business-platinum",
+        "us/cards/amex/gold",
+        "us/cards/amex/green",
+        "us/cards/amex/platinum"
+      ],
+      "to": "global/programs/aeromexico-rewards",
+      "verified": true
+    },
+    {
+      "id": "us/transfers/amex-mr/aeroplan",
+      "block_bonus": null,
+      "from": "us/programs/amex-mr",
+      "ratio": {
+        "from": 1,
+        "to": 1
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [
+        "us/cards/amex/blue-business-plus",
+        "us/cards/amex/business-gold",
+        "us/cards/amex/business-platinum",
+        "us/cards/amex/gold",
+        "us/cards/amex/green",
+        "us/cards/amex/platinum"
+      ],
+      "to": "global/programs/aeroplan",
+      "verified": true
+    },
+    {
+      "id": "us/transfers/amex-mr/ana-mileage-club",
+      "block_bonus": null,
+      "from": "us/programs/amex-mr",
+      "ratio": {
+        "from": 1,
+        "to": 1
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [
+        "us/cards/amex/blue-business-plus",
+        "us/cards/amex/business-gold",
+        "us/cards/amex/business-platinum",
+        "us/cards/amex/gold",
+        "us/cards/amex/green",
+        "us/cards/amex/platinum"
+      ],
+      "to": "global/programs/ana-mileage-club",
+      "verified": true
+    },
+    {
+      "id": "us/transfers/amex-mr/avianca-lifemiles",
+      "block_bonus": null,
+      "from": "us/programs/amex-mr",
+      "ratio": {
+        "from": 1,
+        "to": 1
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [
+        "us/cards/amex/blue-business-plus",
+        "us/cards/amex/business-gold",
+        "us/cards/amex/business-platinum",
+        "us/cards/amex/gold",
+        "us/cards/amex/green",
+        "us/cards/amex/platinum"
+      ],
+      "to": "global/programs/avianca-lifemiles",
+      "verified": true
+    },
+    {
+      "id": "us/transfers/amex-mr/ba-executive-club",
+      "block_bonus": null,
+      "from": "us/programs/amex-mr",
+      "ratio": {
+        "from": 1,
+        "to": 1
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [
+        "us/cards/amex/blue-business-plus",
+        "us/cards/amex/business-gold",
+        "us/cards/amex/business-platinum",
+        "us/cards/amex/gold",
+        "us/cards/amex/green",
+        "us/cards/amex/platinum"
+      ],
+      "to": "global/programs/ba-executive-club",
+      "verified": true
+    },
+    {
+      "id": "us/transfers/amex-mr/cathay-asia-miles",
+      "block_bonus": null,
+      "from": "us/programs/amex-mr",
+      "ratio": {
+        "from": 5,
+        "to": 4
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [
+        "us/cards/amex/blue-business-plus",
+        "us/cards/amex/business-gold",
+        "us/cards/amex/business-platinum",
+        "us/cards/amex/gold",
+        "us/cards/amex/green",
+        "us/cards/amex/platinum"
+      ],
+      "to": "global/programs/cathay-asia-miles",
+      "verified": true
+    },
+    {
+      "id": "us/transfers/amex-mr/choice-privileges",
+      "block_bonus": null,
+      "from": "us/programs/amex-mr",
+      "ratio": {
+        "from": 1,
+        "to": 1
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [
+        "us/cards/amex/blue-business-plus",
+        "us/cards/amex/business-gold",
+        "us/cards/amex/business-platinum",
+        "us/cards/amex/gold",
+        "us/cards/amex/green",
+        "us/cards/amex/platinum"
+      ],
+      "to": "global/programs/choice-privileges",
+      "verified": true
+    },
+    {
+      "id": "us/transfers/amex-mr/delta-skymiles",
+      "block_bonus": null,
+      "from": "us/programs/amex-mr",
+      "ratio": {
+        "from": 1,
+        "to": 1
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [
+        "us/cards/amex/blue-business-plus",
+        "us/cards/amex/business-gold",
+        "us/cards/amex/business-platinum",
+        "us/cards/amex/gold",
+        "us/cards/amex/green",
+        "us/cards/amex/platinum"
+      ],
+      "to": "global/programs/delta-skymiles",
+      "verified": true
+    },
+    {
+      "id": "us/transfers/amex-mr/emirates-skywards",
+      "block_bonus": null,
+      "from": "us/programs/amex-mr",
+      "ratio": {
+        "from": 5,
+        "to": 4
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [
+        "us/cards/amex/blue-business-plus",
+        "us/cards/amex/business-gold",
+        "us/cards/amex/business-platinum",
+        "us/cards/amex/gold",
+        "us/cards/amex/green",
+        "us/cards/amex/platinum"
+      ],
+      "to": "global/programs/emirates-skywards",
+      "verified": true
+    },
+    {
+      "id": "us/transfers/amex-mr/flying-blue",
+      "block_bonus": null,
+      "from": "us/programs/amex-mr",
+      "ratio": {
+        "from": 1,
+        "to": 1
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [
+        "us/cards/amex/blue-business-plus",
+        "us/cards/amex/business-gold",
+        "us/cards/amex/business-platinum",
+        "us/cards/amex/gold",
+        "us/cards/amex/green",
+        "us/cards/amex/platinum"
+      ],
+      "to": "global/programs/flying-blue",
+      "verified": true
+    },
+    {
+      "id": "us/transfers/amex-mr/hilton-honors",
+      "block_bonus": null,
+      "from": "us/programs/amex-mr",
+      "ratio": {
+        "from": 1,
+        "to": 2
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [
+        "us/cards/amex/blue-business-plus",
+        "us/cards/amex/business-gold",
+        "us/cards/amex/business-platinum",
+        "us/cards/amex/gold",
+        "us/cards/amex/green",
+        "us/cards/amex/platinum"
+      ],
+      "to": "global/programs/hilton-honors",
+      "verified": true
+    },
+    {
+      "id": "us/transfers/amex-mr/iberia-club",
+      "block_bonus": null,
+      "from": "us/programs/amex-mr",
+      "ratio": {
+        "from": 1,
+        "to": 1
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [
+        "us/cards/amex/blue-business-plus",
+        "us/cards/amex/business-gold",
+        "us/cards/amex/business-platinum",
+        "us/cards/amex/gold",
+        "us/cards/amex/green",
+        "us/cards/amex/platinum"
+      ],
+      "to": "global/programs/iberia-club",
+      "verified": true
+    },
+    {
+      "id": "us/transfers/amex-mr/jetblue-trueblue",
+      "block_bonus": null,
+      "from": "us/programs/amex-mr",
+      "ratio": {
+        "from": 5,
+        "to": 4
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [
+        "us/cards/amex/blue-business-plus",
+        "us/cards/amex/business-gold",
+        "us/cards/amex/business-platinum",
+        "us/cards/amex/gold",
+        "us/cards/amex/green",
+        "us/cards/amex/platinum"
+      ],
+      "to": "global/programs/jetblue-trueblue",
+      "verified": true
+    },
+    {
+      "id": "us/transfers/amex-mr/leading-hotels-of-the-world-leaders-club",
+      "block_bonus": null,
+      "from": "us/programs/amex-mr",
+      "ratio": {
+        "from": 4,
+        "to": 1
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [
+        "us/cards/amex/blue-business-plus",
+        "us/cards/amex/business-gold",
+        "us/cards/amex/business-platinum",
+        "us/cards/amex/gold",
+        "us/cards/amex/green",
+        "us/cards/amex/platinum"
+      ],
+      "to": "global/programs/leading-hotels-of-the-world-leaders-club",
+      "verified": true
+    },
+    {
+      "id": "us/transfers/amex-mr/marriott-bonvoy",
+      "block_bonus": null,
+      "from": "us/programs/amex-mr",
+      "ratio": {
+        "from": 1,
+        "to": 1
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [
+        "us/cards/amex/blue-business-plus",
+        "us/cards/amex/business-gold",
+        "us/cards/amex/business-platinum",
+        "us/cards/amex/gold",
+        "us/cards/amex/green",
+        "us/cards/amex/platinum"
+      ],
+      "to": "global/programs/marriott-bonvoy",
+      "verified": true
+    },
+    {
+      "id": "us/transfers/amex-mr/qantas-frequent-flyer",
+      "block_bonus": null,
+      "from": "us/programs/amex-mr",
+      "ratio": {
+        "from": 1,
+        "to": 1
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [
+        "us/cards/amex/blue-business-plus",
+        "us/cards/amex/business-gold",
+        "us/cards/amex/business-platinum",
+        "us/cards/amex/gold",
+        "us/cards/amex/green",
+        "us/cards/amex/platinum"
+      ],
+      "to": "global/programs/qantas-frequent-flyer",
+      "verified": true
+    },
+    {
+      "id": "us/transfers/amex-mr/qatar-privilege-club",
+      "block_bonus": null,
+      "from": "us/programs/amex-mr",
+      "ratio": {
+        "from": 1,
+        "to": 1
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [
+        "us/cards/amex/blue-business-plus",
+        "us/cards/amex/business-gold",
+        "us/cards/amex/business-platinum",
+        "us/cards/amex/gold",
+        "us/cards/amex/green",
+        "us/cards/amex/platinum"
+      ],
+      "to": "global/programs/qatar-privilege-club",
+      "verified": true
+    },
+    {
+      "id": "us/transfers/amex-mr/singapore-airlines-krisflyer",
+      "block_bonus": null,
+      "from": "us/programs/amex-mr",
+      "ratio": {
+        "from": 1,
+        "to": 1
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [
+        "us/cards/amex/blue-business-plus",
+        "us/cards/amex/business-gold",
+        "us/cards/amex/business-platinum",
+        "us/cards/amex/gold",
+        "us/cards/amex/green",
+        "us/cards/amex/platinum"
+      ],
+      "to": "global/programs/singapore-airlines-krisflyer",
+      "verified": true
+    },
+    {
+      "id": "us/transfers/amex-mr/virgin-atlantic-flying-club",
+      "block_bonus": null,
+      "from": "us/programs/amex-mr",
+      "ratio": {
+        "from": 1,
+        "to": 1
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [
+        "us/cards/amex/blue-business-plus",
+        "us/cards/amex/business-gold",
+        "us/cards/amex/business-platinum",
+        "us/cards/amex/gold",
+        "us/cards/amex/green",
+        "us/cards/amex/platinum"
+      ],
+      "to": "global/programs/virgin-atlantic-flying-club",
+      "verified": true
+    },
+    {
+      "id": "us/transfers/bilt-rewards/accor-live-limitless",
+      "block_bonus": null,
+      "from": "us/programs/bilt-rewards",
+      "ratio": {
+        "from": 3,
+        "to": 2
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [],
+      "to": "global/programs/accor-live-limitless",
+      "verified": false
+    },
+    {
+      "id": "us/transfers/bilt-rewards/aerclub",
+      "block_bonus": null,
+      "from": "us/programs/bilt-rewards",
+      "ratio": {
+        "from": 1,
+        "to": 1
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [],
+      "to": "global/programs/aerclub",
+      "verified": false
+    },
+    {
+      "id": "us/transfers/bilt-rewards/aeroplan",
+      "block_bonus": null,
+      "from": "us/programs/bilt-rewards",
+      "ratio": {
+        "from": 1,
+        "to": 1
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [],
+      "to": "global/programs/aeroplan",
+      "verified": false
+    },
+    {
+      "id": "us/transfers/bilt-rewards/atmos-rewards",
+      "block_bonus": null,
+      "from": "us/programs/bilt-rewards",
+      "ratio": {
+        "from": 1,
+        "to": 1
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [],
+      "to": "global/programs/atmos-rewards",
+      "verified": false
+    },
+    {
+      "id": "us/transfers/bilt-rewards/avianca-lifemiles",
+      "block_bonus": null,
+      "from": "us/programs/bilt-rewards",
+      "ratio": {
+        "from": 1,
+        "to": 1
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [],
+      "to": "global/programs/avianca-lifemiles",
+      "verified": false
+    },
+    {
+      "id": "us/transfers/bilt-rewards/ba-executive-club",
+      "block_bonus": null,
+      "from": "us/programs/bilt-rewards",
+      "ratio": {
+        "from": 1,
+        "to": 1
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [],
+      "to": "global/programs/ba-executive-club",
+      "verified": false
+    },
+    {
+      "id": "us/transfers/bilt-rewards/cathay-asia-miles",
+      "block_bonus": null,
+      "from": "us/programs/bilt-rewards",
+      "ratio": {
+        "from": 1,
+        "to": 1
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [],
+      "to": "global/programs/cathay-asia-miles",
+      "verified": false
+    },
+    {
+      "id": "us/transfers/bilt-rewards/emirates-skywards",
+      "block_bonus": null,
+      "from": "us/programs/bilt-rewards",
+      "ratio": {
+        "from": 1,
+        "to": 1
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [],
+      "to": "global/programs/emirates-skywards",
+      "verified": false
+    },
+    {
+      "id": "us/transfers/bilt-rewards/etihad-guest",
+      "block_bonus": null,
+      "from": "us/programs/bilt-rewards",
+      "ratio": {
+        "from": 1,
+        "to": 1
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [],
+      "to": "global/programs/etihad-guest",
+      "verified": false
+    },
+    {
+      "id": "us/transfers/bilt-rewards/flying-blue",
+      "block_bonus": null,
+      "from": "us/programs/bilt-rewards",
+      "ratio": {
+        "from": 1,
+        "to": 1
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [],
+      "to": "global/programs/flying-blue",
+      "verified": false
+    },
+    {
+      "id": "us/transfers/bilt-rewards/hilton-honors",
+      "block_bonus": null,
+      "from": "us/programs/bilt-rewards",
+      "ratio": {
+        "from": 1,
+        "to": 1
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [],
+      "to": "global/programs/hilton-honors",
+      "verified": false
+    },
+    {
+      "id": "us/transfers/bilt-rewards/i-prefer-hotel-rewards",
+      "block_bonus": null,
+      "from": "us/programs/bilt-rewards",
+      "ratio": {
+        "from": 1,
+        "to": 2
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [],
+      "to": "global/programs/i-prefer-hotel-rewards",
+      "verified": false
+    },
+    {
+      "id": "us/transfers/bilt-rewards/iberia-club",
+      "block_bonus": null,
+      "from": "us/programs/bilt-rewards",
+      "ratio": {
+        "from": 1,
+        "to": 1
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [],
+      "to": "global/programs/iberia-club",
+      "verified": false
+    },
+    {
+      "id": "us/transfers/bilt-rewards/ihg-one-rewards",
+      "block_bonus": null,
+      "from": "us/programs/bilt-rewards",
+      "ratio": {
+        "from": 1,
+        "to": 1
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [],
+      "to": "global/programs/ihg-one-rewards",
+      "verified": false
+    },
+    {
+      "id": "us/transfers/bilt-rewards/jal-mileage-bank",
+      "block_bonus": null,
+      "from": "us/programs/bilt-rewards",
+      "ratio": {
+        "from": 1,
+        "to": 1
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [],
+      "to": "global/programs/jal-mileage-bank",
+      "verified": false
+    },
+    {
+      "id": "us/transfers/bilt-rewards/jetblue-trueblue",
+      "block_bonus": null,
+      "from": "us/programs/bilt-rewards",
+      "ratio": {
+        "from": 1,
+        "to": 1
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [],
+      "to": "global/programs/jetblue-trueblue",
+      "verified": false
+    },
+    {
+      "id": "us/transfers/bilt-rewards/marriott-bonvoy",
+      "block_bonus": null,
+      "from": "us/programs/bilt-rewards",
+      "ratio": {
+        "from": 1,
+        "to": 1
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [],
+      "to": "global/programs/marriott-bonvoy",
+      "verified": false
+    },
+    {
+      "id": "us/transfers/bilt-rewards/qatar-privilege-club",
+      "block_bonus": null,
+      "from": "us/programs/bilt-rewards",
+      "ratio": {
+        "from": 1,
+        "to": 1
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [],
+      "to": "global/programs/qatar-privilege-club",
+      "verified": false
+    },
+    {
+      "id": "us/transfers/bilt-rewards/southwest-rapid-rewards",
+      "block_bonus": null,
+      "from": "us/programs/bilt-rewards",
+      "ratio": {
+        "from": 1,
+        "to": 1
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [],
+      "to": "global/programs/southwest-rapid-rewards",
+      "verified": false
+    },
+    {
+      "id": "us/transfers/bilt-rewards/tap-miles-and-go",
+      "block_bonus": null,
+      "from": "us/programs/bilt-rewards",
+      "ratio": {
+        "from": 1,
+        "to": 1
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [],
+      "to": "global/programs/tap-miles-and-go",
+      "verified": false
+    },
+    {
+      "id": "us/transfers/bilt-rewards/turkish-airlines-miles-and-smiles",
+      "block_bonus": null,
+      "from": "us/programs/bilt-rewards",
+      "ratio": {
+        "from": 1,
+        "to": 1
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [],
+      "to": "global/programs/turkish-airlines-miles-and-smiles",
+      "verified": false
+    },
+    {
+      "id": "us/transfers/bilt-rewards/united-mileageplus",
+      "block_bonus": null,
+      "from": "us/programs/bilt-rewards",
+      "ratio": {
+        "from": 1,
+        "to": 1
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [],
+      "to": "global/programs/united-mileageplus",
+      "verified": false
+    },
+    {
+      "id": "us/transfers/bilt-rewards/virgin-atlantic-flying-club",
+      "block_bonus": null,
+      "from": "us/programs/bilt-rewards",
+      "ratio": {
+        "from": 1,
+        "to": 1
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [],
+      "to": "global/programs/virgin-atlantic-flying-club",
+      "verified": false
+    },
+    {
+      "id": "us/transfers/bilt-rewards/virgin-red",
+      "block_bonus": null,
+      "from": "us/programs/bilt-rewards",
+      "ratio": {
+        "from": 1,
+        "to": 1
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [],
+      "to": "global/programs/virgin-red",
+      "verified": false
+    },
+    {
+      "id": "us/transfers/bilt-rewards/world-of-hyatt",
+      "block_bonus": null,
+      "from": "us/programs/bilt-rewards",
+      "ratio": {
+        "from": 1,
+        "to": 1
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [],
+      "to": "global/programs/world-of-hyatt",
+      "verified": false
+    },
+    {
+      "id": "us/transfers/bilt-rewards/wyndham-rewards",
+      "block_bonus": null,
+      "from": "us/programs/bilt-rewards",
+      "ratio": {
+        "from": 1,
+        "to": 1
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [],
+      "to": "global/programs/wyndham-rewards",
+      "verified": false
+    },
+    {
+      "id": "us/transfers/capital-one-miles/accor-live-limitless",
+      "block_bonus": null,
+      "from": "us/programs/capital-one-miles",
+      "ratio": {
+        "from": 2,
+        "to": 1
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [
+        "us/cards/capital-one/spark-miles",
+        "us/cards/capital-one/spark-miles-select",
+        "us/cards/capital-one/venture",
+        "us/cards/capital-one/venture-x",
+        "us/cards/capital-one/venture-x-business",
+        "us/cards/capital-one/ventureone"
+      ],
+      "to": "global/programs/accor-live-limitless",
+      "verified": true
+    },
+    {
+      "id": "us/transfers/capital-one-miles/aeromexico-rewards",
+      "block_bonus": null,
+      "from": "us/programs/capital-one-miles",
+      "ratio": {
+        "from": 1,
+        "to": 1
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [
+        "us/cards/capital-one/spark-miles",
+        "us/cards/capital-one/spark-miles-select",
+        "us/cards/capital-one/venture",
+        "us/cards/capital-one/venture-x",
+        "us/cards/capital-one/venture-x-business",
+        "us/cards/capital-one/ventureone"
+      ],
+      "to": "global/programs/aeromexico-rewards",
+      "verified": true
+    },
+    {
+      "id": "us/transfers/capital-one-miles/aeroplan",
+      "block_bonus": null,
+      "from": "us/programs/capital-one-miles",
+      "ratio": {
+        "from": 1,
+        "to": 1
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [
+        "us/cards/capital-one/spark-miles",
+        "us/cards/capital-one/spark-miles-select",
+        "us/cards/capital-one/venture",
+        "us/cards/capital-one/venture-x",
+        "us/cards/capital-one/venture-x-business",
+        "us/cards/capital-one/ventureone"
+      ],
+      "to": "global/programs/aeroplan",
+      "verified": true
+    },
+    {
+      "id": "us/transfers/capital-one-miles/avianca-lifemiles",
+      "block_bonus": null,
+      "from": "us/programs/capital-one-miles",
+      "ratio": {
+        "from": 1,
+        "to": 1
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [
+        "us/cards/capital-one/spark-miles",
+        "us/cards/capital-one/spark-miles-select",
+        "us/cards/capital-one/venture",
+        "us/cards/capital-one/venture-x",
+        "us/cards/capital-one/venture-x-business",
+        "us/cards/capital-one/ventureone"
+      ],
+      "to": "global/programs/avianca-lifemiles",
+      "verified": true
+    },
+    {
+      "id": "us/transfers/capital-one-miles/ba-executive-club",
+      "block_bonus": null,
+      "from": "us/programs/capital-one-miles",
+      "ratio": {
+        "from": 1,
+        "to": 1
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [
+        "us/cards/capital-one/spark-miles",
+        "us/cards/capital-one/spark-miles-select",
+        "us/cards/capital-one/venture",
+        "us/cards/capital-one/venture-x",
+        "us/cards/capital-one/venture-x-business",
+        "us/cards/capital-one/ventureone"
+      ],
+      "to": "global/programs/ba-executive-club",
+      "verified": true
+    },
+    {
+      "id": "us/transfers/capital-one-miles/cathay-asia-miles",
+      "block_bonus": null,
+      "from": "us/programs/capital-one-miles",
+      "ratio": {
+        "from": 1,
+        "to": 1
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [
+        "us/cards/capital-one/spark-miles",
+        "us/cards/capital-one/spark-miles-select",
+        "us/cards/capital-one/venture",
+        "us/cards/capital-one/venture-x",
+        "us/cards/capital-one/venture-x-business",
+        "us/cards/capital-one/ventureone"
+      ],
+      "to": "global/programs/cathay-asia-miles",
+      "verified": true
+    },
+    {
+      "id": "us/transfers/capital-one-miles/choice-privileges",
+      "block_bonus": null,
+      "from": "us/programs/capital-one-miles",
+      "ratio": {
+        "from": 1,
+        "to": 1
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [
+        "us/cards/capital-one/spark-miles",
+        "us/cards/capital-one/spark-miles-select",
+        "us/cards/capital-one/venture",
+        "us/cards/capital-one/venture-x",
+        "us/cards/capital-one/venture-x-business",
+        "us/cards/capital-one/ventureone"
+      ],
+      "to": "global/programs/choice-privileges",
+      "verified": true
+    },
+    {
+      "id": "us/transfers/capital-one-miles/copa-connectmiles",
+      "block_bonus": null,
+      "from": "us/programs/capital-one-miles",
+      "ratio": {
+        "from": 4,
+        "to": 3
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [
+        "us/cards/capital-one/spark-miles",
+        "us/cards/capital-one/spark-miles-select",
+        "us/cards/capital-one/venture",
+        "us/cards/capital-one/venture-x",
+        "us/cards/capital-one/venture-x-business",
+        "us/cards/capital-one/ventureone"
+      ],
+      "to": "global/programs/copa-connectmiles",
+      "verified": true
+    },
+    {
+      "id": "us/transfers/capital-one-miles/emirates-skywards",
+      "block_bonus": null,
+      "from": "us/programs/capital-one-miles",
+      "ratio": {
+        "from": 4,
+        "to": 3
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [
+        "us/cards/capital-one/spark-miles",
+        "us/cards/capital-one/spark-miles-select",
+        "us/cards/capital-one/venture",
+        "us/cards/capital-one/venture-x",
+        "us/cards/capital-one/venture-x-business",
+        "us/cards/capital-one/ventureone"
+      ],
+      "to": "global/programs/emirates-skywards",
+      "verified": true
+    },
+    {
+      "id": "us/transfers/capital-one-miles/etihad-guest",
+      "block_bonus": null,
+      "from": "us/programs/capital-one-miles",
+      "ratio": {
+        "from": 1,
+        "to": 1
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [
+        "us/cards/capital-one/spark-miles",
+        "us/cards/capital-one/spark-miles-select",
+        "us/cards/capital-one/venture",
+        "us/cards/capital-one/venture-x",
+        "us/cards/capital-one/venture-x-business",
+        "us/cards/capital-one/ventureone"
+      ],
+      "to": "global/programs/etihad-guest",
+      "verified": true
+    },
+    {
+      "id": "us/transfers/capital-one-miles/eva-air-infinity-mileage-lands",
+      "block_bonus": null,
+      "from": "us/programs/capital-one-miles",
+      "ratio": {
+        "from": 4,
+        "to": 3
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [
+        "us/cards/capital-one/spark-miles",
+        "us/cards/capital-one/spark-miles-select",
+        "us/cards/capital-one/venture",
+        "us/cards/capital-one/venture-x",
+        "us/cards/capital-one/venture-x-business",
+        "us/cards/capital-one/ventureone"
+      ],
+      "to": "global/programs/eva-air-infinity-mileage-lands",
+      "verified": true
+    },
+    {
+      "id": "us/transfers/capital-one-miles/finnair-plus",
+      "block_bonus": null,
+      "from": "us/programs/capital-one-miles",
+      "ratio": {
+        "from": 1,
+        "to": 1
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [
+        "us/cards/capital-one/spark-miles",
+        "us/cards/capital-one/spark-miles-select",
+        "us/cards/capital-one/venture",
+        "us/cards/capital-one/venture-x",
+        "us/cards/capital-one/venture-x-business",
+        "us/cards/capital-one/ventureone"
+      ],
+      "to": "global/programs/finnair-plus",
+      "verified": true
+    },
+    {
+      "id": "us/transfers/capital-one-miles/flying-blue",
+      "block_bonus": null,
+      "from": "us/programs/capital-one-miles",
+      "ratio": {
+        "from": 1,
+        "to": 1
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [
+        "us/cards/capital-one/spark-miles",
+        "us/cards/capital-one/spark-miles-select",
+        "us/cards/capital-one/venture",
+        "us/cards/capital-one/venture-x",
+        "us/cards/capital-one/venture-x-business",
+        "us/cards/capital-one/ventureone"
+      ],
+      "to": "global/programs/flying-blue",
+      "verified": true
+    },
+    {
+      "id": "us/transfers/capital-one-miles/i-prefer-hotel-rewards",
+      "block_bonus": null,
+      "from": "us/programs/capital-one-miles",
+      "ratio": {
+        "from": 1,
+        "to": 2
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [
+        "us/cards/capital-one/spark-miles",
+        "us/cards/capital-one/spark-miles-select",
+        "us/cards/capital-one/venture",
+        "us/cards/capital-one/venture-x",
+        "us/cards/capital-one/venture-x-business",
+        "us/cards/capital-one/ventureone"
+      ],
+      "to": "global/programs/i-prefer-hotel-rewards",
+      "verified": true
+    },
+    {
+      "id": "us/transfers/capital-one-miles/jal-mileage-bank",
+      "block_bonus": null,
+      "from": "us/programs/capital-one-miles",
+      "ratio": {
+        "from": 4,
+        "to": 3
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [
+        "us/cards/capital-one/spark-miles",
+        "us/cards/capital-one/spark-miles-select",
+        "us/cards/capital-one/venture",
+        "us/cards/capital-one/venture-x",
+        "us/cards/capital-one/venture-x-business",
+        "us/cards/capital-one/ventureone"
+      ],
+      "to": "global/programs/jal-mileage-bank",
+      "verified": true
+    },
+    {
+      "id": "us/transfers/capital-one-miles/jetblue-trueblue",
+      "block_bonus": null,
+      "from": "us/programs/capital-one-miles",
+      "ratio": {
+        "from": 5,
+        "to": 3
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [
+        "us/cards/capital-one/spark-miles",
+        "us/cards/capital-one/spark-miles-select",
+        "us/cards/capital-one/venture",
+        "us/cards/capital-one/venture-x",
+        "us/cards/capital-one/venture-x-business",
+        "us/cards/capital-one/ventureone"
+      ],
+      "to": "global/programs/jetblue-trueblue",
+      "verified": true
+    },
+    {
+      "id": "us/transfers/capital-one-miles/qantas-frequent-flyer",
+      "block_bonus": null,
+      "from": "us/programs/capital-one-miles",
+      "ratio": {
+        "from": 1,
+        "to": 1
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [
+        "us/cards/capital-one/spark-miles",
+        "us/cards/capital-one/spark-miles-select",
+        "us/cards/capital-one/venture",
+        "us/cards/capital-one/venture-x",
+        "us/cards/capital-one/venture-x-business",
+        "us/cards/capital-one/ventureone"
+      ],
+      "to": "global/programs/qantas-frequent-flyer",
+      "verified": true
+    },
+    {
+      "id": "us/transfers/capital-one-miles/qatar-privilege-club",
+      "block_bonus": null,
+      "from": "us/programs/capital-one-miles",
+      "ratio": {
+        "from": 1,
+        "to": 1
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [
+        "us/cards/capital-one/spark-miles",
+        "us/cards/capital-one/spark-miles-select",
+        "us/cards/capital-one/venture",
+        "us/cards/capital-one/venture-x",
+        "us/cards/capital-one/venture-x-business",
+        "us/cards/capital-one/ventureone"
+      ],
+      "to": "global/programs/qatar-privilege-club",
+      "verified": true
+    },
+    {
+      "id": "us/transfers/capital-one-miles/singapore-airlines-krisflyer",
+      "block_bonus": null,
+      "from": "us/programs/capital-one-miles",
+      "ratio": {
+        "from": 1,
+        "to": 1
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [
+        "us/cards/capital-one/spark-miles",
+        "us/cards/capital-one/spark-miles-select",
+        "us/cards/capital-one/venture",
+        "us/cards/capital-one/venture-x",
+        "us/cards/capital-one/venture-x-business",
+        "us/cards/capital-one/ventureone"
+      ],
+      "to": "global/programs/singapore-airlines-krisflyer",
+      "verified": true
+    },
+    {
+      "id": "us/transfers/capital-one-miles/tap-miles-and-go",
+      "block_bonus": null,
+      "from": "us/programs/capital-one-miles",
+      "ratio": {
+        "from": 1,
+        "to": 1
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [
+        "us/cards/capital-one/spark-miles",
+        "us/cards/capital-one/spark-miles-select",
+        "us/cards/capital-one/venture",
+        "us/cards/capital-one/venture-x",
+        "us/cards/capital-one/venture-x-business",
+        "us/cards/capital-one/ventureone"
+      ],
+      "to": "global/programs/tap-miles-and-go",
+      "verified": true
+    },
+    {
+      "id": "us/transfers/capital-one-miles/turkish-airlines-miles-and-smiles",
+      "block_bonus": null,
+      "from": "us/programs/capital-one-miles",
+      "ratio": {
+        "from": 1,
+        "to": 1
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [
+        "us/cards/capital-one/spark-miles",
+        "us/cards/capital-one/spark-miles-select",
+        "us/cards/capital-one/venture",
+        "us/cards/capital-one/venture-x",
+        "us/cards/capital-one/venture-x-business",
+        "us/cards/capital-one/ventureone"
+      ],
+      "to": "global/programs/turkish-airlines-miles-and-smiles",
+      "verified": true
+    },
+    {
+      "id": "us/transfers/capital-one-miles/virgin-red",
+      "block_bonus": null,
+      "from": "us/programs/capital-one-miles",
+      "ratio": {
+        "from": 1,
+        "to": 1
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [
+        "us/cards/capital-one/spark-miles",
+        "us/cards/capital-one/spark-miles-select",
+        "us/cards/capital-one/venture",
+        "us/cards/capital-one/venture-x",
+        "us/cards/capital-one/venture-x-business",
+        "us/cards/capital-one/ventureone"
+      ],
+      "to": "global/programs/virgin-red",
+      "verified": true
+    },
+    {
+      "id": "us/transfers/capital-one-miles/wyndham-rewards",
+      "block_bonus": null,
+      "from": "us/programs/capital-one-miles",
+      "ratio": {
+        "from": 1,
+        "to": 1
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [
+        "us/cards/capital-one/spark-miles",
+        "us/cards/capital-one/spark-miles-select",
+        "us/cards/capital-one/venture",
+        "us/cards/capital-one/venture-x",
+        "us/cards/capital-one/venture-x-business",
+        "us/cards/capital-one/ventureone"
+      ],
+      "to": "global/programs/wyndham-rewards",
+      "verified": true
+    },
+    {
+      "id": "us/transfers/chase-ur/aerclub",
+      "block_bonus": null,
+      "from": "us/programs/chase-ur",
+      "ratio": {
+        "from": 1,
+        "to": 1
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [
+        "us/cards/chase/ink-business-preferred",
+        "us/cards/chase/sapphire-preferred",
+        "us/cards/chase/sapphire-reserve",
+        "us/cards/chase/sapphire-reserve-business"
+      ],
+      "to": "global/programs/aerclub",
+      "verified": true
+    },
+    {
+      "id": "us/transfers/chase-ur/aeroplan",
+      "block_bonus": "none",
+      "from": "us/programs/chase-ur",
+      "ratio": {
+        "from": 1,
+        "to": 1
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [
+        "us/cards/chase/ink-business-preferred",
+        "us/cards/chase/sapphire-preferred",
+        "us/cards/chase/sapphire-reserve",
+        "us/cards/chase/sapphire-reserve-business"
+      ],
+      "to": "global/programs/aeroplan",
+      "verified": true
+    },
+    {
+      "id": "us/transfers/chase-ur/ba-executive-club",
+      "block_bonus": null,
+      "from": "us/programs/chase-ur",
+      "ratio": {
+        "from": 1,
+        "to": 1
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [
+        "us/cards/chase/ink-business-preferred",
+        "us/cards/chase/sapphire-preferred",
+        "us/cards/chase/sapphire-reserve",
+        "us/cards/chase/sapphire-reserve-business"
+      ],
+      "to": "global/programs/ba-executive-club",
+      "verified": true
+    },
+    {
+      "id": "us/transfers/chase-ur/cathay-asia-miles",
+      "block_bonus": null,
+      "from": "us/programs/chase-ur",
+      "ratio": {
+        "from": 1,
+        "to": 1
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [
+        "us/cards/chase/ink-business-preferred",
+        "us/cards/chase/sapphire-preferred",
+        "us/cards/chase/sapphire-reserve",
+        "us/cards/chase/sapphire-reserve-business"
+      ],
+      "to": "global/programs/cathay-asia-miles",
+      "verified": true
+    },
+    {
+      "id": "us/transfers/chase-ur/flying-blue",
+      "block_bonus": null,
+      "from": "us/programs/chase-ur",
+      "ratio": {
+        "from": 1,
+        "to": 1
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [
+        "us/cards/chase/ink-business-preferred",
+        "us/cards/chase/sapphire-preferred",
+        "us/cards/chase/sapphire-reserve",
+        "us/cards/chase/sapphire-reserve-business"
+      ],
+      "to": "global/programs/flying-blue",
+      "verified": true
+    },
+    {
+      "id": "us/transfers/chase-ur/iberia-club",
+      "block_bonus": null,
+      "from": "us/programs/chase-ur",
+      "ratio": {
+        "from": 1,
+        "to": 1
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [
+        "us/cards/chase/ink-business-preferred",
+        "us/cards/chase/sapphire-preferred",
+        "us/cards/chase/sapphire-reserve",
+        "us/cards/chase/sapphire-reserve-business"
+      ],
+      "to": "global/programs/iberia-club",
+      "verified": true
+    },
+    {
+      "id": "us/transfers/chase-ur/ihg-one-rewards",
+      "block_bonus": null,
+      "from": "us/programs/chase-ur",
+      "ratio": {
+        "from": 1,
+        "to": 1
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [
+        "us/cards/chase/ink-business-preferred",
+        "us/cards/chase/sapphire-preferred",
+        "us/cards/chase/sapphire-reserve",
+        "us/cards/chase/sapphire-reserve-business"
+      ],
+      "to": "global/programs/ihg-one-rewards",
+      "verified": true
+    },
+    {
+      "id": "us/transfers/chase-ur/jetblue-trueblue",
+      "block_bonus": null,
+      "from": "us/programs/chase-ur",
+      "ratio": {
+        "from": 1,
+        "to": 1
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [
+        "us/cards/chase/ink-business-preferred",
+        "us/cards/chase/sapphire-preferred",
+        "us/cards/chase/sapphire-reserve",
+        "us/cards/chase/sapphire-reserve-business"
+      ],
+      "to": "global/programs/jetblue-trueblue",
+      "verified": true
+    },
+    {
+      "id": "us/transfers/chase-ur/marriott-bonvoy",
+      "block_bonus": null,
+      "from": "us/programs/chase-ur",
+      "ratio": {
+        "from": 1,
+        "to": 1
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [
+        "us/cards/chase/ink-business-preferred",
+        "us/cards/chase/sapphire-preferred",
+        "us/cards/chase/sapphire-reserve",
+        "us/cards/chase/sapphire-reserve-business"
+      ],
+      "to": "global/programs/marriott-bonvoy",
+      "verified": true
+    },
+    {
+      "id": "us/transfers/chase-ur/qantas-frequent-flyer",
+      "block_bonus": null,
+      "from": "us/programs/chase-ur",
+      "ratio": {
+        "from": 1,
+        "to": 1
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [
+        "us/cards/chase/ink-business-preferred",
+        "us/cards/chase/sapphire-preferred",
+        "us/cards/chase/sapphire-reserve",
+        "us/cards/chase/sapphire-reserve-business"
+      ],
+      "to": "global/programs/qantas-frequent-flyer",
+      "verified": true
+    },
+    {
+      "id": "us/transfers/chase-ur/singapore-airlines-krisflyer",
+      "block_bonus": null,
+      "from": "us/programs/chase-ur",
+      "ratio": {
+        "from": 1,
+        "to": 1
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [
+        "us/cards/chase/ink-business-preferred",
+        "us/cards/chase/sapphire-preferred",
+        "us/cards/chase/sapphire-reserve",
+        "us/cards/chase/sapphire-reserve-business"
+      ],
+      "to": "global/programs/singapore-airlines-krisflyer",
+      "verified": true
+    },
+    {
+      "id": "us/transfers/chase-ur/southwest-rapid-rewards",
+      "block_bonus": null,
+      "from": "us/programs/chase-ur",
+      "ratio": {
+        "from": 1,
+        "to": 1
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [
+        "us/cards/chase/ink-business-preferred",
+        "us/cards/chase/sapphire-preferred",
+        "us/cards/chase/sapphire-reserve",
+        "us/cards/chase/sapphire-reserve-business"
+      ],
+      "to": "global/programs/southwest-rapid-rewards",
+      "verified": true
+    },
+    {
+      "id": "us/transfers/chase-ur/united-mileageplus",
+      "block_bonus": "none",
+      "from": "us/programs/chase-ur",
+      "ratio": {
+        "from": 1,
+        "to": 1
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [
+        "us/cards/chase/ink-business-preferred",
+        "us/cards/chase/sapphire-preferred",
+        "us/cards/chase/sapphire-reserve",
+        "us/cards/chase/sapphire-reserve-business"
+      ],
+      "to": "global/programs/united-mileageplus",
+      "verified": false
+    },
+    {
+      "id": "us/transfers/chase-ur/virgin-atlantic-flying-club",
+      "block_bonus": null,
+      "from": "us/programs/chase-ur",
+      "ratio": {
+        "from": 1,
+        "to": 1
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [
+        "us/cards/chase/ink-business-preferred",
+        "us/cards/chase/sapphire-preferred",
+        "us/cards/chase/sapphire-reserve",
+        "us/cards/chase/sapphire-reserve-business"
+      ],
+      "to": "global/programs/virgin-atlantic-flying-club",
+      "verified": true
+    },
+    {
+      "id": "us/transfers/chase-ur/world-of-hyatt",
+      "block_bonus": null,
+      "from": "us/programs/chase-ur",
+      "ratio": {
+        "from": 1,
+        "to": 1
+      },
+      "ratio_by_card": {
+        "us/cards/chase/ink-business-preferred": {
+          "from": 4,
+          "to": 3
+        },
+        "us/cards/chase/sapphire-preferred": {
+          "from": 4,
+          "to": 3
+        },
+        "us/cards/chase/sapphire-reserve": {
+          "from": 1,
+          "to": 1
+        }
+      },
+      "requires_any_card": [
+        "us/cards/chase/ink-business-preferred",
+        "us/cards/chase/sapphire-preferred",
+        "us/cards/chase/sapphire-reserve",
+        "us/cards/chase/sapphire-reserve-business"
+      ],
+      "to": "global/programs/world-of-hyatt",
+      "verified": true
+    },
+    {
+      "id": "us/transfers/chase-ur/wyndham-rewards",
+      "block_bonus": null,
+      "from": "us/programs/chase-ur",
+      "ratio": {
+        "from": 1,
+        "to": 1
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [
+        "us/cards/chase/ink-business-preferred",
+        "us/cards/chase/sapphire-preferred",
+        "us/cards/chase/sapphire-reserve",
+        "us/cards/chase/sapphire-reserve-business"
+      ],
+      "to": "global/programs/wyndham-rewards",
+      "verified": true
+    },
+    {
+      "id": "us/transfers/citi-thankyou/aadvantage",
+      "block_bonus": null,
+      "from": "us/programs/citi-thankyou",
+      "ratio": {
+        "from": 1,
+        "to": 1
+      },
+      "ratio_by_card": {
+        "us/cards/citi/double-cash": {
+          "from": 10,
+          "to": 7
+        },
+        "us/cards/citi/strata": {
+          "from": 10,
+          "to": 7
+        }
+      },
+      "requires_any_card": [
+        "us/cards/citi/double-cash",
+        "us/cards/citi/strata",
+        "us/cards/citi/strata-elite",
+        "us/cards/citi/strata-premier"
+      ],
+      "to": "global/programs/aadvantage",
+      "verified": true
+    },
+    {
+      "id": "us/transfers/citi-thankyou/accor-live-limitless",
+      "block_bonus": null,
+      "from": "us/programs/citi-thankyou",
+      "ratio": {
+        "from": 2,
+        "to": 1
+      },
+      "ratio_by_card": {
+        "us/cards/citi/double-cash": {
+          "from": 20,
+          "to": 7
+        },
+        "us/cards/citi/strata": {
+          "from": 20,
+          "to": 7
+        }
+      },
+      "requires_any_card": [
+        "us/cards/citi/double-cash",
+        "us/cards/citi/strata",
+        "us/cards/citi/strata-elite",
+        "us/cards/citi/strata-premier"
+      ],
+      "to": "global/programs/accor-live-limitless",
+      "verified": true
+    },
+    {
+      "id": "us/transfers/citi-thankyou/avianca-lifemiles",
+      "block_bonus": null,
+      "from": "us/programs/citi-thankyou",
+      "ratio": {
+        "from": 1,
+        "to": 1
+      },
+      "ratio_by_card": {
+        "us/cards/citi/double-cash": {
+          "from": 10,
+          "to": 7
+        },
+        "us/cards/citi/strata": {
+          "from": 10,
+          "to": 7
+        }
+      },
+      "requires_any_card": [
+        "us/cards/citi/double-cash",
+        "us/cards/citi/strata",
+        "us/cards/citi/strata-elite",
+        "us/cards/citi/strata-premier"
+      ],
+      "to": "global/programs/avianca-lifemiles",
+      "verified": true
+    },
+    {
+      "id": "us/transfers/citi-thankyou/cathay-asia-miles",
+      "block_bonus": null,
+      "from": "us/programs/citi-thankyou",
+      "ratio": {
+        "from": 1,
+        "to": 1
+      },
+      "ratio_by_card": {
+        "us/cards/citi/double-cash": {
+          "from": 10,
+          "to": 7
+        },
+        "us/cards/citi/strata": {
+          "from": 10,
+          "to": 7
+        }
+      },
+      "requires_any_card": [
+        "us/cards/citi/double-cash",
+        "us/cards/citi/strata",
+        "us/cards/citi/strata-elite",
+        "us/cards/citi/strata-premier"
+      ],
+      "to": "global/programs/cathay-asia-miles",
+      "verified": true
+    },
+    {
+      "id": "us/transfers/citi-thankyou/choice-privileges",
+      "block_bonus": null,
+      "from": "us/programs/citi-thankyou",
+      "ratio": {
+        "from": 2,
+        "to": 3
+      },
+      "ratio_by_card": {
+        "us/cards/citi/double-cash": {
+          "from": 20,
+          "to": 21
+        },
+        "us/cards/citi/strata": {
+          "from": 20,
+          "to": 21
+        }
+      },
+      "requires_any_card": [
+        "us/cards/citi/double-cash",
+        "us/cards/citi/strata",
+        "us/cards/citi/strata-elite",
+        "us/cards/citi/strata-premier"
+      ],
+      "to": "global/programs/choice-privileges",
+      "verified": true
+    },
+    {
+      "id": "us/transfers/citi-thankyou/copa-connectmiles",
+      "block_bonus": null,
+      "from": "us/programs/citi-thankyou",
+      "ratio": {
+        "from": 1,
+        "to": 1
+      },
+      "ratio_by_card": {
+        "us/cards/citi/double-cash": {
+          "from": 10,
+          "to": 7
+        },
+        "us/cards/citi/strata": {
+          "from": 10,
+          "to": 7
+        }
+      },
+      "requires_any_card": [
+        "us/cards/citi/double-cash",
+        "us/cards/citi/strata",
+        "us/cards/citi/strata-elite",
+        "us/cards/citi/strata-premier"
+      ],
+      "to": "global/programs/copa-connectmiles",
+      "verified": true
+    },
+    {
+      "id": "us/transfers/citi-thankyou/emirates-skywards",
+      "block_bonus": null,
+      "from": "us/programs/citi-thankyou",
+      "ratio": {
+        "from": 5,
+        "to": 4
+      },
+      "ratio_by_card": {
+        "us/cards/citi/double-cash": {
+          "from": 25,
+          "to": 14
+        },
+        "us/cards/citi/strata": {
+          "from": 25,
+          "to": 14
+        }
+      },
+      "requires_any_card": [
+        "us/cards/citi/double-cash",
+        "us/cards/citi/strata",
+        "us/cards/citi/strata-elite",
+        "us/cards/citi/strata-premier"
+      ],
+      "to": "global/programs/emirates-skywards",
+      "verified": true
+    },
+    {
+      "id": "us/transfers/citi-thankyou/etihad-guest",
+      "block_bonus": null,
+      "from": "us/programs/citi-thankyou",
+      "ratio": {
+        "from": 1,
+        "to": 1
+      },
+      "ratio_by_card": {
+        "us/cards/citi/double-cash": {
+          "from": 10,
+          "to": 7
+        },
+        "us/cards/citi/strata": {
+          "from": 10,
+          "to": 7
+        }
+      },
+      "requires_any_card": [
+        "us/cards/citi/double-cash",
+        "us/cards/citi/strata",
+        "us/cards/citi/strata-elite",
+        "us/cards/citi/strata-premier"
+      ],
+      "to": "global/programs/etihad-guest",
+      "verified": true
+    },
+    {
+      "id": "us/transfers/citi-thankyou/eva-air-infinity-mileage-lands",
+      "block_bonus": null,
+      "from": "us/programs/citi-thankyou",
+      "ratio": {
+        "from": 1,
+        "to": 1
+      },
+      "ratio_by_card": {
+        "us/cards/citi/double-cash": {
+          "from": 10,
+          "to": 7
+        },
+        "us/cards/citi/strata": {
+          "from": 10,
+          "to": 7
+        }
+      },
+      "requires_any_card": [
+        "us/cards/citi/double-cash",
+        "us/cards/citi/strata",
+        "us/cards/citi/strata-elite",
+        "us/cards/citi/strata-premier"
+      ],
+      "to": "global/programs/eva-air-infinity-mileage-lands",
+      "verified": true
+    },
+    {
+      "id": "us/transfers/citi-thankyou/flying-blue",
+      "block_bonus": null,
+      "from": "us/programs/citi-thankyou",
+      "ratio": {
+        "from": 1,
+        "to": 1
+      },
+      "ratio_by_card": {
+        "us/cards/citi/double-cash": {
+          "from": 10,
+          "to": 7
+        },
+        "us/cards/citi/strata": {
+          "from": 10,
+          "to": 7
+        }
+      },
+      "requires_any_card": [
+        "us/cards/citi/double-cash",
+        "us/cards/citi/strata",
+        "us/cards/citi/strata-elite",
+        "us/cards/citi/strata-premier"
+      ],
+      "to": "global/programs/flying-blue",
+      "verified": true
+    },
+    {
+      "id": "us/transfers/citi-thankyou/i-prefer-hotel-rewards",
+      "block_bonus": null,
+      "from": "us/programs/citi-thankyou",
+      "ratio": {
+        "from": 1,
+        "to": 2
+      },
+      "ratio_by_card": {
+        "us/cards/citi/double-cash": {
+          "from": 5,
+          "to": 7
+        },
+        "us/cards/citi/strata": {
+          "from": 5,
+          "to": 7
+        }
+      },
+      "requires_any_card": [
+        "us/cards/citi/double-cash",
+        "us/cards/citi/strata",
+        "us/cards/citi/strata-elite",
+        "us/cards/citi/strata-premier"
+      ],
+      "to": "global/programs/i-prefer-hotel-rewards",
+      "verified": true
+    },
+    {
+      "id": "us/transfers/citi-thankyou/jal-mileage-bank",
+      "block_bonus": null,
+      "from": "us/programs/citi-thankyou",
+      "ratio": {
+        "from": 1,
+        "to": 1
+      },
+      "ratio_by_card": {
+        "us/cards/citi/double-cash": {
+          "from": 10,
+          "to": 7
+        },
+        "us/cards/citi/strata": {
+          "from": 10,
+          "to": 7
+        }
+      },
+      "requires_any_card": [
+        "us/cards/citi/double-cash",
+        "us/cards/citi/strata",
+        "us/cards/citi/strata-elite",
+        "us/cards/citi/strata-premier"
+      ],
+      "to": "global/programs/jal-mileage-bank",
+      "verified": true
+    },
+    {
+      "id": "us/transfers/citi-thankyou/jetblue-trueblue",
+      "block_bonus": null,
+      "from": "us/programs/citi-thankyou",
+      "ratio": {
+        "from": 1,
+        "to": 1
+      },
+      "ratio_by_card": {
+        "us/cards/citi/double-cash": {
+          "from": 10,
+          "to": 7
+        },
+        "us/cards/citi/strata": {
+          "from": 10,
+          "to": 7
+        }
+      },
+      "requires_any_card": [
+        "us/cards/citi/double-cash",
+        "us/cards/citi/strata",
+        "us/cards/citi/strata-elite",
+        "us/cards/citi/strata-premier"
+      ],
+      "to": "global/programs/jetblue-trueblue",
+      "verified": true
+    },
+    {
+      "id": "us/transfers/citi-thankyou/leading-hotels-of-the-world-leaders-club",
+      "block_bonus": null,
+      "from": "us/programs/citi-thankyou",
+      "ratio": {
+        "from": 5,
+        "to": 1
+      },
+      "ratio_by_card": {
+        "us/cards/citi/double-cash": {
+          "from": 50,
+          "to": 7
+        },
+        "us/cards/citi/strata": {
+          "from": 50,
+          "to": 7
+        }
+      },
+      "requires_any_card": [
+        "us/cards/citi/double-cash",
+        "us/cards/citi/strata",
+        "us/cards/citi/strata-elite",
+        "us/cards/citi/strata-premier"
+      ],
+      "to": "global/programs/leading-hotels-of-the-world-leaders-club",
+      "verified": true
+    },
+    {
+      "id": "us/transfers/citi-thankyou/qantas-frequent-flyer",
+      "block_bonus": null,
+      "from": "us/programs/citi-thankyou",
+      "ratio": {
+        "from": 1,
+        "to": 1
+      },
+      "ratio_by_card": {
+        "us/cards/citi/double-cash": {
+          "from": 10,
+          "to": 7
+        },
+        "us/cards/citi/strata": {
+          "from": 10,
+          "to": 7
+        }
+      },
+      "requires_any_card": [
+        "us/cards/citi/double-cash",
+        "us/cards/citi/strata",
+        "us/cards/citi/strata-elite",
+        "us/cards/citi/strata-premier"
+      ],
+      "to": "global/programs/qantas-frequent-flyer",
+      "verified": true
+    },
+    {
+      "id": "us/transfers/citi-thankyou/qatar-privilege-club",
+      "block_bonus": null,
+      "from": "us/programs/citi-thankyou",
+      "ratio": {
+        "from": 1,
+        "to": 1
+      },
+      "ratio_by_card": {
+        "us/cards/citi/double-cash": {
+          "from": 10,
+          "to": 7
+        },
+        "us/cards/citi/strata": {
+          "from": 10,
+          "to": 7
+        }
+      },
+      "requires_any_card": [
+        "us/cards/citi/double-cash",
+        "us/cards/citi/strata",
+        "us/cards/citi/strata-elite",
+        "us/cards/citi/strata-premier"
+      ],
+      "to": "global/programs/qatar-privilege-club",
+      "verified": true
+    },
+    {
+      "id": "us/transfers/citi-thankyou/royal-orchid-plus",
+      "block_bonus": null,
+      "from": "us/programs/citi-thankyou",
+      "ratio": {
+        "from": 1,
+        "to": 1
+      },
+      "ratio_by_card": {
+        "us/cards/citi/double-cash": {
+          "from": 10,
+          "to": 7
+        },
+        "us/cards/citi/strata": {
+          "from": 10,
+          "to": 7
+        }
+      },
+      "requires_any_card": [
+        "us/cards/citi/double-cash",
+        "us/cards/citi/strata",
+        "us/cards/citi/strata-elite",
+        "us/cards/citi/strata-premier"
+      ],
+      "to": "global/programs/royal-orchid-plus",
+      "verified": true
+    },
+    {
+      "id": "us/transfers/citi-thankyou/singapore-airlines-krisflyer",
+      "block_bonus": null,
+      "from": "us/programs/citi-thankyou",
+      "ratio": {
+        "from": 1,
+        "to": 1
+      },
+      "ratio_by_card": {
+        "us/cards/citi/double-cash": {
+          "from": 10,
+          "to": 7
+        },
+        "us/cards/citi/strata": {
+          "from": 10,
+          "to": 7
+        }
+      },
+      "requires_any_card": [
+        "us/cards/citi/double-cash",
+        "us/cards/citi/strata",
+        "us/cards/citi/strata-elite",
+        "us/cards/citi/strata-premier"
+      ],
+      "to": "global/programs/singapore-airlines-krisflyer",
+      "verified": true
+    },
+    {
+      "id": "us/transfers/citi-thankyou/turkish-airlines-miles-and-smiles",
+      "block_bonus": null,
+      "from": "us/programs/citi-thankyou",
+      "ratio": {
+        "from": 1,
+        "to": 1
+      },
+      "ratio_by_card": {
+        "us/cards/citi/double-cash": {
+          "from": 10,
+          "to": 7
+        },
+        "us/cards/citi/strata": {
+          "from": 10,
+          "to": 7
+        }
+      },
+      "requires_any_card": [
+        "us/cards/citi/double-cash",
+        "us/cards/citi/strata",
+        "us/cards/citi/strata-elite",
+        "us/cards/citi/strata-premier"
+      ],
+      "to": "global/programs/turkish-airlines-miles-and-smiles",
+      "verified": true
+    },
+    {
+      "id": "us/transfers/citi-thankyou/virgin-atlantic-flying-club",
+      "block_bonus": null,
+      "from": "us/programs/citi-thankyou",
+      "ratio": {
+        "from": 1,
+        "to": 1
+      },
+      "ratio_by_card": {
+        "us/cards/citi/double-cash": {
+          "from": 10,
+          "to": 7
+        },
+        "us/cards/citi/strata": {
+          "from": 10,
+          "to": 7
+        }
+      },
+      "requires_any_card": [
+        "us/cards/citi/double-cash",
+        "us/cards/citi/strata",
+        "us/cards/citi/strata-elite",
+        "us/cards/citi/strata-premier"
+      ],
+      "to": "global/programs/virgin-atlantic-flying-club",
+      "verified": true
+    },
+    {
+      "id": "us/transfers/citi-thankyou/wyndham-rewards",
+      "block_bonus": null,
+      "from": "us/programs/citi-thankyou",
+      "ratio": {
+        "from": 1,
+        "to": 1
+      },
+      "ratio_by_card": {
+        "us/cards/citi/double-cash": {
+          "from": 10,
+          "to": 7
+        },
+        "us/cards/citi/strata": {
+          "from": 10,
+          "to": 7
+        }
+      },
+      "requires_any_card": [
+        "us/cards/citi/double-cash",
+        "us/cards/citi/strata",
+        "us/cards/citi/strata-elite",
+        "us/cards/citi/strata-premier"
+      ],
+      "to": "global/programs/wyndham-rewards",
+      "verified": true
+    },
+    {
+      "id": "us/transfers/us-bank-altitude/accor-live-limitless",
+      "block_bonus": null,
+      "from": "us/programs/us-bank-altitude",
+      "ratio": {
+        "from": 2,
+        "to": 1
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [
+        "us/cards/us-bank/altitude-reserve"
+      ],
+      "to": "global/programs/accor-live-limitless",
+      "verified": false
+    },
+    {
+      "id": "us/transfers/us-bank-altitude/avianca-lifemiles",
+      "block_bonus": null,
+      "from": "us/programs/us-bank-altitude",
+      "ratio": {
+        "from": 1,
+        "to": 1
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [
+        "us/cards/us-bank/altitude-reserve"
+      ],
+      "to": "global/programs/avianca-lifemiles",
+      "verified": false
+    },
+    {
+      "id": "us/transfers/us-bank-altitude/ethiopian-shebamiles",
+      "block_bonus": null,
+      "from": "us/programs/us-bank-altitude",
+      "ratio": {
+        "from": 1,
+        "to": 1
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [
+        "us/cards/us-bank/altitude-reserve"
+      ],
+      "to": "global/programs/ethiopian-shebamiles",
+      "verified": false
+    },
+    {
+      "id": "us/transfers/us-bank-altitude/flying-blue",
+      "block_bonus": null,
+      "from": "us/programs/us-bank-altitude",
+      "ratio": {
+        "from": 1,
+        "to": 1
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [
+        "us/cards/us-bank/altitude-reserve"
+      ],
+      "to": "global/programs/flying-blue",
+      "verified": false
+    },
+    {
+      "id": "us/transfers/us-bank-altitude/qantas-frequent-flyer",
+      "block_bonus": null,
+      "from": "us/programs/us-bank-altitude",
+      "ratio": {
+        "from": 1,
+        "to": 1
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [
+        "us/cards/us-bank/altitude-reserve"
+      ],
+      "to": "global/programs/qantas-frequent-flyer",
+      "verified": false
+    },
+    {
+      "id": "us/transfers/wells-fargo-rewards/aerclub",
+      "block_bonus": null,
+      "from": "us/programs/wells-fargo-rewards",
+      "ratio": {
+        "from": 1,
+        "to": 1
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [
+        "us/cards/wells-fargo/autograph",
+        "us/cards/wells-fargo/autograph-journey"
+      ],
+      "to": "global/programs/aerclub",
+      "verified": false
+    },
+    {
+      "id": "us/transfers/wells-fargo-rewards/avianca-lifemiles",
+      "block_bonus": null,
+      "from": "us/programs/wells-fargo-rewards",
+      "ratio": {
+        "from": 1,
+        "to": 1
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [
+        "us/cards/wells-fargo/autograph",
+        "us/cards/wells-fargo/autograph-journey"
+      ],
+      "to": "global/programs/avianca-lifemiles",
+      "verified": false
+    },
+    {
+      "id": "us/transfers/wells-fargo-rewards/ba-executive-club",
+      "block_bonus": null,
+      "from": "us/programs/wells-fargo-rewards",
+      "ratio": {
+        "from": 1,
+        "to": 1
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [
+        "us/cards/wells-fargo/autograph",
+        "us/cards/wells-fargo/autograph-journey"
+      ],
+      "to": "global/programs/ba-executive-club",
+      "verified": false
+    },
+    {
+      "id": "us/transfers/wells-fargo-rewards/cathay-asia-miles",
+      "block_bonus": null,
+      "from": "us/programs/wells-fargo-rewards",
+      "ratio": {
+        "from": 1,
+        "to": 1
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [
+        "us/cards/wells-fargo/autograph",
+        "us/cards/wells-fargo/autograph-journey"
+      ],
+      "to": "global/programs/cathay-asia-miles",
+      "verified": false
+    },
+    {
+      "id": "us/transfers/wells-fargo-rewards/choice-privileges",
+      "block_bonus": null,
+      "from": "us/programs/wells-fargo-rewards",
+      "ratio": {
+        "from": 1,
+        "to": 2
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [
+        "us/cards/wells-fargo/autograph",
+        "us/cards/wells-fargo/autograph-journey"
+      ],
+      "to": "global/programs/choice-privileges",
+      "verified": false
+    },
+    {
+      "id": "us/transfers/wells-fargo-rewards/flying-blue",
+      "block_bonus": null,
+      "from": "us/programs/wells-fargo-rewards",
+      "ratio": {
+        "from": 1,
+        "to": 1
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [
+        "us/cards/wells-fargo/autograph",
+        "us/cards/wells-fargo/autograph-journey"
+      ],
+      "to": "global/programs/flying-blue",
+      "verified": false
+    },
+    {
+      "id": "us/transfers/wells-fargo-rewards/iberia-club",
+      "block_bonus": null,
+      "from": "us/programs/wells-fargo-rewards",
+      "ratio": {
+        "from": 1,
+        "to": 1
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [
+        "us/cards/wells-fargo/autograph",
+        "us/cards/wells-fargo/autograph-journey"
+      ],
+      "to": "global/programs/iberia-club",
+      "verified": false
+    },
+    {
+      "id": "us/transfers/wells-fargo-rewards/jetblue-trueblue",
+      "block_bonus": null,
+      "from": "us/programs/wells-fargo-rewards",
+      "ratio": {
+        "from": 1,
+        "to": 1
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [
+        "us/cards/wells-fargo/autograph",
+        "us/cards/wells-fargo/autograph-journey"
+      ],
+      "to": "global/programs/jetblue-trueblue",
+      "verified": false
+    },
+    {
+      "id": "us/transfers/wells-fargo-rewards/virgin-atlantic-flying-club",
+      "block_bonus": null,
+      "from": "us/programs/wells-fargo-rewards",
+      "ratio": {
+        "from": 1,
+        "to": 1
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [
+        "us/cards/wells-fargo/autograph",
+        "us/cards/wells-fargo/autograph-journey"
+      ],
+      "to": "global/programs/virgin-atlantic-flying-club",
+      "verified": false
+    },
+    {
+      "id": "us/transfers/wells-fargo-rewards/virgin-red",
+      "block_bonus": null,
+      "from": "us/programs/wells-fargo-rewards",
+      "ratio": {
+        "from": 1,
+        "to": 1
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [
+        "us/cards/wells-fargo/autograph",
+        "us/cards/wells-fargo/autograph-journey"
+      ],
+      "to": "global/programs/virgin-red",
+      "verified": false
+    },
+    {
+      "id": "us/transfers/wells-fargo-rewards/wyndham-rewards",
+      "block_bonus": null,
+      "from": "us/programs/wells-fargo-rewards",
+      "ratio": {
+        "from": 1,
+        "to": 2
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [
+        "us/cards/wells-fargo/autograph",
+        "us/cards/wells-fargo/autograph-journey"
+      ],
+      "to": "global/programs/wyndham-rewards",
+      "verified": false
+    }
+  ]
+}

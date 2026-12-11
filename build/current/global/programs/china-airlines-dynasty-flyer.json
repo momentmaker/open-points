@@ -1,0 +1,28 @@
+{
+  "id": "global/programs/china-airlines-dynasty-flyer",
+  "as_of": "2026-12-11",
+  "state": {
+    "bookable": {
+      "default": "alliance",
+      "exclude": null,
+      "include": {
+        "b6": {
+          "note": null
+        },
+        "qf": {
+          "note": null
+        }
+      }
+    },
+    "links": {
+      "official": null
+    },
+    "name": {
+      "en": "Dynasty Flyer"
+    },
+    "operator": "global/carriers/ci",
+    "pooling": null,
+    "type": "airline"
+  },
+  "verified": true
+}

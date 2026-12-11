@@ -1,0 +1,217 @@
+{
+  "id": "us/cards/amex/business-gold",
+  "as_of": "2026-12-11",
+  "state": {
+    "annual_fee": {
+      "amount": 37500,
+      "currency": "USD",
+      "first_year_waived": false,
+      "tax_included": null,
+      "waiver_condition": null
+    },
+    "benefits": null,
+    "business": null,
+    "card_type": "charge",
+    "credits": null,
+    "earn": {
+      "advertising": {
+        "auto_top_category": true,
+        "cap": {
+          "amount": {
+            "amount": 15000000,
+            "currency": "USD"
+          },
+          "period": "year"
+        },
+        "cap_group": null,
+        "category": "advertising",
+        "channel": "any",
+        "label": "U.S. purchases for advertising in select media (online, TV, radio)",
+        "min_transaction": null,
+        "per": {
+          "amount": 100,
+          "currency": "USD"
+        },
+        "points": 4,
+        "rotating": false,
+        "rounding": null
+      },
+      "dining": {
+        "auto_top_category": true,
+        "cap": {
+          "amount": {
+            "amount": 15000000,
+            "currency": "USD"
+          },
+          "period": "year"
+        },
+        "cap_group": null,
+        "category": "dining",
+        "channel": "any",
+        "label": "U.S. purchases at restaurants",
+        "min_transaction": null,
+        "per": {
+          "amount": 100,
+          "currency": "USD"
+        },
+        "points": 4,
+        "rotating": false,
+        "rounding": null
+      },
+      "flights-portal": {
+        "auto_top_category": false,
+        "cap": null,
+        "cap_group": null,
+        "category": "flights",
+        "channel": "portal",
+        "label": "3X POINTS On Flights & Pre-Paid Hotels Booked on AmexTravel.com",
+        "min_transaction": null,
+        "per": {
+          "amount": 100,
+          "currency": "USD"
+        },
+        "points": 3,
+        "rotating": false,
+        "rounding": null
+      },
+      "gas": {
+        "auto_top_category": true,
+        "cap": {
+          "amount": {
+            "amount": 15000000,
+            "currency": "USD"
+          },
+          "period": "year"
+        },
+        "cap_group": null,
+        "category": "gas",
+        "channel": "any",
+        "label": "U.S. purchases at gas stations",
+        "min_transaction": null,
+        "per": {
+          "amount": 100,
+          "currency": "USD"
+        },
+        "points": 4,
+        "rotating": false,
+        "rounding": null
+      },
+      "hotels-portal": {
+        "auto_top_category": false,
+        "cap": null,
+        "cap_group": null,
+        "category": "hotels",
+        "channel": "portal",
+        "label": "3X POINTS On Flights & Pre-Paid Hotels Booked on AmexTravel.com",
+        "min_transaction": null,
+        "per": {
+          "amount": 100,
+          "currency": "USD"
+        },
+        "points": 3,
+        "rotating": false,
+        "rounding": null
+      },
+      "internet-cable-phone": {
+        "auto_top_category": true,
+        "cap": {
+          "amount": {
+            "amount": 15000000,
+            "currency": "USD"
+          },
+          "period": "year"
+        },
+        "cap_group": null,
+        "category": "internet-cable-phone",
+        "channel": "any",
+        "label": "Monthly wireless telephone service charges made directly from a wireless telephone service provider in the U.S.",
+        "min_transaction": null,
+        "per": {
+          "amount": 100,
+          "currency": "USD"
+        },
+        "points": 4,
+        "rotating": false,
+        "rounding": null
+      },
+      "other": {
+        "auto_top_category": false,
+        "cap": null,
+        "cap_group": null,
+        "category": "other",
+        "channel": "any",
+        "label": "1X points on other purchases",
+        "min_transaction": null,
+        "per": {
+          "amount": 100,
+          "currency": "USD"
+        },
+        "points": 1,
+        "rotating": false,
+        "rounding": null
+      },
+      "transit": {
+        "auto_top_category": true,
+        "cap": {
+          "amount": {
+            "amount": 15000000,
+            "currency": "USD"
+          },
+          "period": "year"
+        },
+        "cap_group": null,
+        "category": "transit",
+        "channel": "any",
+        "label": "Transit purchases including trains, taxicabs, rideshare services, ferries, tolls, parking, buses, and subways",
+        "min_transaction": null,
+        "per": {
+          "amount": 100,
+          "currency": "USD"
+        },
+        "points": 4,
+        "rotating": false,
+        "rounding": null
+      }
+    },
+    "family": "gold",
+    "fx_fee_bps": 0,
+    "issuer": "us/issuers/amex",
+    "links": {
+      "official": "https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/american-express-business-gold-card-amex/",
+      "terms": null
+    },
+    "name": {
+      "en": "American Express Business Gold Card"
+    },
+    "network": "amex",
+    "offers": {
+      "public": {
+        "eligibility_text": null,
+        "tiers": [
+          {
+            "months": 3,
+            "rewards": [
+              {
+                "points": 200000,
+                "program": "us/programs/amex-mr",
+                "type": "points"
+              }
+            ],
+            "spend": {
+              "amount": 1500000,
+              "currency": "USD"
+            },
+            "up_to": true
+          }
+        ],
+        "via": null
+      }
+    },
+    "predecessor": null,
+    "program": "us/programs/amex-mr",
+    "requires_local_credit_history": null,
+    "segment": "business",
+    "status": "active"
+  },
+  "verified": true
+}

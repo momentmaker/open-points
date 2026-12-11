@@ -1,0 +1,25 @@
+{
+  "id": "us/transfers/wells-fargo-rewards/aerclub",
+  "as_of": "2026-12-11",
+  "state": {
+    "annual_cap": null,
+    "block_bonus": null,
+    "fee": null,
+    "from": "us/programs/wells-fargo-rewards",
+    "increment": 1,
+    "minimum": 1,
+    "ratio": {
+      "from": 1,
+      "to": 1
+    },
+    "ratio_by_card": null,
+    "requires_any_card": [
+      "us/cards/wells-fargo/autograph",
+      "us/cards/wells-fargo/autograph-journey"
+    ],
+    "status": "active",
+    "to": "global/programs/aerclub",
+    "transfer_time": null
+  },
+  "verified": false
+}

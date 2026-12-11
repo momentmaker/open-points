@@ -1,0 +1,106 @@
+{
+  "id": "us/cards/barclays/frontier",
+  "as_of": "2026-12-11",
+  "state": {
+    "annual_fee": {
+      "amount": 9900,
+      "currency": "USD",
+      "first_year_waived": false,
+      "tax_included": null,
+      "waiver_condition": null
+    },
+    "benefits": null,
+    "business": "none",
+    "card_type": null,
+    "credits": null,
+    "earn": {
+      "dining": {
+        "auto_top_category": false,
+        "cap": null,
+        "cap_group": null,
+        "category": "dining",
+        "channel": "any",
+        "label": "3x miles on restaurant purchases",
+        "min_transaction": null,
+        "per": {
+          "amount": 100,
+          "currency": "USD"
+        },
+        "points": 3,
+        "rotating": false,
+        "rounding": null
+      },
+      "flights": {
+        "auto_top_category": false,
+        "cap": null,
+        "cap_group": null,
+        "category": "flights",
+        "channel": "direct",
+        "label": "Earn up to 17x Miles on eligible Frontier purchases",
+        "min_transaction": null,
+        "per": {
+          "amount": 100,
+          "currency": "USD"
+        },
+        "points": 17,
+        "rotating": false,
+        "rounding": null
+      },
+      "other": {
+        "auto_top_category": false,
+        "cap": null,
+        "cap_group": null,
+        "category": "other",
+        "channel": "any",
+        "label": "1x miles on all other purchases",
+        "min_transaction": null,
+        "per": {
+          "amount": 100,
+          "currency": "USD"
+        },
+        "points": 1,
+        "rotating": false,
+        "rounding": null
+      }
+    },
+    "family": "frontier",
+    "fx_fee_bps": 0,
+    "issuer": "us/issuers/barclays",
+    "links": {
+      "official": "https://cards.barclaycardus.com/banking/cards/frontier-airlines-world-mastercard/",
+      "terms": null
+    },
+    "name": {
+      "en": "Frontier Airlines World Mastercard"
+    },
+    "network": "mastercard",
+    "offers": {
+      "public": {
+        "eligibility_text": null,
+        "tiers": [
+          {
+            "months": 3,
+            "rewards": [
+              {
+                "points": 50000,
+                "program": "global/programs/frontier-miles",
+                "type": "points"
+              }
+            ],
+            "spend": {
+              "amount": 50000,
+              "currency": "USD"
+            }
+          }
+        ],
+        "via": null
+      }
+    },
+    "predecessor": null,
+    "program": "global/programs/frontier-miles",
+    "requires_local_credit_history": null,
+    "segment": "personal",
+    "status": "active"
+  },
+  "verified": true
+}

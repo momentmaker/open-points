@@ -1,0 +1,57 @@
+{
+  "id": "us/cards/wells-fargo/signify-business-cash",
+  "as_of": "2026-12-11",
+  "state": {
+    "annual_fee": {
+      "amount": 0,
+      "currency": "USD",
+      "first_year_waived": false,
+      "tax_included": null,
+      "waiver_condition": null
+    },
+    "benefits": null,
+    "business": {
+      "personal_guarantee": null,
+      "reports_to_personal_credit": null,
+      "sole_proprietor_ok": true
+    },
+    "card_type": "credit",
+    "credits": null,
+    "earn": {
+      "other": {
+        "auto_top_category": false,
+        "cap": null,
+        "cap_group": null,
+        "category": "other",
+        "channel": "any",
+        "label": "Earn unlimited 2% cash rewards on purchases made for your business",
+        "min_transaction": null,
+        "per": {
+          "amount": 100,
+          "currency": "USD"
+        },
+        "points": 2,
+        "rotating": false,
+        "rounding": null
+      }
+    },
+    "family": "signify",
+    "fx_fee_bps": null,
+    "issuer": "us/issuers/wells-fargo",
+    "links": {
+      "official": "https://creditcards.wellsfargo.com/business-credit-cards/signify-business-cash-credit-card/",
+      "terms": null
+    },
+    "name": {
+      "en": "Wells Fargo Signify Business Cash℠ Card"
+    },
+    "network": "mastercard",
+    "offers": null,
+    "predecessor": null,
+    "program": "us/programs/wells-fargo-rewards",
+    "requires_local_credit_history": null,
+    "segment": "business",
+    "status": "active"
+  },
+  "verified": true
+}

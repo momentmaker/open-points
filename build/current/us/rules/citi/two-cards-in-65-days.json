@@ -1,0 +1,33 @@
+{
+  "id": "us/rules/citi/two-cards-in-65-days",
+  "as_of": "2026-12-11",
+  "state": {
+    "applies_to": {
+      "issuer": true
+    },
+    "effect": "no-approval",
+    "issuer": "us/issuers/citi",
+    "params": {
+      "counts": {
+        "authorized_user": false,
+        "card_types": null,
+        "issuers": "same",
+        "reports_to_personal_credit": null,
+        "segments": [
+          "personal",
+          "business"
+        ]
+      },
+      "max_existing": 1,
+      "window": {
+        "days": 65
+      }
+    },
+    "status": "active",
+    "summary": {
+      "en": "Widely reported: Citi allows at most two new cards in any 65 days."
+    },
+    "type": "new-account-limit"
+  },
+  "verified": false
+}

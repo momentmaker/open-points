@@ -1,0 +1,12 @@
+{
+  "id": "global/carriers/gf",
+  "as_of": "2026-12-11",
+  "state": {
+    "iata": "GF",
+    "name": {
+      "en": "Gulf Air"
+    },
+    "program": "global/programs/gulf-air-falconflyer"
+  },
+  "verified": false
+}

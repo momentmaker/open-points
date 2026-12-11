@@ -1,0 +1,12 @@
+{
+  "id": "global/carriers/aa",
+  "as_of": "2026-12-11",
+  "state": {
+    "iata": "AA",
+    "name": {
+      "en": "American Airlines"
+    },
+    "program": "global/programs/aadvantage"
+  },
+  "verified": true
+}

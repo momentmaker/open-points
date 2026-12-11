@@ -1,0 +1,12 @@
+{
+  "id": "global/carriers/fy",
+  "as_of": "2026-12-11",
+  "state": {
+    "iata": "FY",
+    "name": {
+      "en": "Firefly"
+    },
+    "program": null
+  },
+  "verified": true
+}

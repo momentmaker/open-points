@@ -1,0 +1,138 @@
+{
+  "id": "us/cards/citi/aadvantage-business",
+  "as_of": "2026-12-11",
+  "state": {
+    "annual_fee": {
+      "amount": 9900,
+      "currency": "USD",
+      "first_year_waived": true,
+      "tax_included": null,
+      "waiver_condition": null
+    },
+    "benefits": null,
+    "business": null,
+    "card_type": null,
+    "credits": null,
+    "earn": {
+      "car-rentals": {
+        "auto_top_category": false,
+        "cap": null,
+        "cap_group": null,
+        "category": "car-rentals",
+        "channel": "any",
+        "label": "2 miles per $1 at car rental merchants",
+        "min_transaction": null,
+        "per": {
+          "amount": 100,
+          "currency": "USD"
+        },
+        "points": 2,
+        "rotating": false,
+        "rounding": null
+      },
+      "flights": {
+        "auto_top_category": false,
+        "cap": null,
+        "cap_group": null,
+        "category": "flights",
+        "channel": "direct",
+        "label": "2 miles per $1 on eligible American Airlines purchases",
+        "min_transaction": null,
+        "per": {
+          "amount": 100,
+          "currency": "USD"
+        },
+        "points": 2,
+        "rotating": false,
+        "rounding": null
+      },
+      "gas": {
+        "auto_top_category": false,
+        "cap": null,
+        "cap_group": null,
+        "category": "gas",
+        "channel": "any",
+        "label": "2 miles per $1 at gas stations",
+        "min_transaction": null,
+        "per": {
+          "amount": 100,
+          "currency": "USD"
+        },
+        "points": 2,
+        "rotating": false,
+        "rounding": null
+      },
+      "internet-cable-phone": {
+        "auto_top_category": false,
+        "cap": null,
+        "cap_group": null,
+        "category": "internet-cable-phone",
+        "channel": "any",
+        "label": "2 miles per $1 at telecommunications merchants, cable and satellite providers",
+        "min_transaction": null,
+        "per": {
+          "amount": 100,
+          "currency": "USD"
+        },
+        "points": 2,
+        "rotating": false,
+        "rounding": null
+      },
+      "other": {
+        "auto_top_category": false,
+        "cap": null,
+        "cap_group": null,
+        "category": "other",
+        "channel": "any",
+        "label": "1 mile per $1 on all other purchases",
+        "min_transaction": null,
+        "per": {
+          "amount": 100,
+          "currency": "USD"
+        },
+        "points": 1,
+        "rotating": false,
+        "rounding": null
+      }
+    },
+    "family": "aadvantage",
+    "fx_fee_bps": 0,
+    "issuer": "us/issuers/citi",
+    "links": {
+      "official": "https://www.citi.com/credit-cards/citi-aadvantage-business-credit-card",
+      "terms": null
+    },
+    "name": {
+      "en": "Citi / AAdvantage Business World Elite Mastercard"
+    },
+    "network": "mastercard",
+    "offers": {
+      "public": {
+        "eligibility_text": null,
+        "tiers": [
+          {
+            "months": 5,
+            "rewards": [
+              {
+                "points": 75000,
+                "program": "global/programs/aadvantage",
+                "type": "points"
+              }
+            ],
+            "spend": {
+              "amount": 500000,
+              "currency": "USD"
+            }
+          }
+        ],
+        "via": null
+      }
+    },
+    "predecessor": null,
+    "program": "global/programs/aadvantage",
+    "requires_local_credit_history": null,
+    "segment": "business",
+    "status": "active"
+  },
+  "verified": true
+}

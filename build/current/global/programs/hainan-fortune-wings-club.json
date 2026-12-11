@@ -1,0 +1,31 @@
+{
+  "id": "global/programs/hainan-fortune-wings-club",
+  "as_of": "2026-12-11",
+  "state": {
+    "bookable": {
+      "default": "alliance",
+      "exclude": null,
+      "include": {
+        "as": {
+          "note": null
+        },
+        "ey": {
+          "note": null
+        },
+        "va": {
+          "note": null
+        }
+      }
+    },
+    "links": {
+      "official": null
+    },
+    "name": {
+      "en": "Fortune Wings Club"
+    },
+    "operator": "global/carriers/hu",
+    "pooling": null,
+    "type": "airline"
+  },
+  "verified": true
+}

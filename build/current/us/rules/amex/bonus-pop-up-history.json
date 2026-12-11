@@ -1,0 +1,18 @@
+{
+  "id": "us/rules/amex/bonus-pop-up-history",
+  "as_of": "2026-12-11",
+  "state": {
+    "applies_to": {
+      "issuer": true
+    },
+    "effect": "no-bonus",
+    "issuer": "us/issuers/amex",
+    "params": {},
+    "status": "active",
+    "summary": {
+      "en": "Amex may withhold the welcome offer based on your balance-transfer history, your history as a Card Member, how many cards you have opened and closed, and other factors; it may warn you before you apply."
+    },
+    "type": "discretionary"
+  },
+  "verified": true
+}

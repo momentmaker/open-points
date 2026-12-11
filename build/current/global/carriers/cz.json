@@ -1,0 +1,12 @@
+{
+  "id": "global/carriers/cz",
+  "as_of": "2026-12-11",
+  "state": {
+    "iata": "CZ",
+    "name": {
+      "en": "China Southern Airlines"
+    },
+    "program": "global/programs/china-southern-sky-pearl-club"
+  },
+  "verified": true
+}

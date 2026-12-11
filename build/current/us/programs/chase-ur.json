@@ -1,0 +1,17 @@
+{
+  "id": "us/programs/chase-ur",
+  "as_of": "2026-12-11",
+  "state": {
+    "bookable": "none",
+    "links": {
+      "official": "https://www.chase.com/personal/credit-cards/ultimate-rewards"
+    },
+    "name": {
+      "en": "Chase Ultimate Rewards"
+    },
+    "operator": "none",
+    "pooling": "household",
+    "type": "bank"
+  },
+  "verified": true
+}

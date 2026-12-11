@@ -1,0 +1,28 @@
+{
+  "id": "global/programs/aeroplan",
+  "as_of": "2026-12-11",
+  "state": {
+    "bookable": {
+      "default": "alliance",
+      "exclude": null,
+      "include": {
+        "ek": {
+          "note": "Emirates is an Aeroplan Select Partner, priced dynamically."
+        },
+        "ey": {
+          "note": "Etihad Airways is an Aeroplan Select Partner, priced dynamically."
+        }
+      }
+    },
+    "links": {
+      "official": "https://www.aircanada.com/aeroplan"
+    },
+    "name": {
+      "en": "Aeroplan"
+    },
+    "operator": "global/carriers/ac",
+    "pooling": null,
+    "type": "airline"
+  },
+  "verified": true
+}

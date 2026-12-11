@@ -1,0 +1,40 @@
+{
+  "id": "global/programs/flying-blue",
+  "as_of": "2026-12-11",
+  "state": {
+    "bookable": {
+      "default": "alliance",
+      "exclude": null,
+      "include": {
+        "cm": {
+          "note": null
+        },
+        "ey": {
+          "note": null
+        },
+        "jl": {
+          "note": null
+        },
+        "mh": {
+          "note": null
+        },
+        "qf": {
+          "note": null
+        },
+        "wy": {
+          "note": null
+        }
+      }
+    },
+    "links": {
+      "official": null
+    },
+    "name": {
+      "en": "Flying Blue"
+    },
+    "operator": "global/carriers/af",
+    "pooling": null,
+    "type": "airline"
+  },
+  "verified": true
+}

@@ -1,0 +1,22 @@
+{
+  "id": "us/transfers/bilt-rewards/jal-mileage-bank",
+  "as_of": "2026-12-11",
+  "state": {
+    "annual_cap": null,
+    "block_bonus": null,
+    "fee": null,
+    "from": "us/programs/bilt-rewards",
+    "increment": 1000,
+    "minimum": 2000,
+    "ratio": {
+      "from": 1,
+      "to": 1
+    },
+    "ratio_by_card": null,
+    "requires_any_card": [],
+    "status": "active",
+    "to": "global/programs/jal-mileage-bank",
+    "transfer_time": null
+  },
+  "verified": false
+}

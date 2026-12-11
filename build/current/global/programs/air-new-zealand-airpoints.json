@@ -1,0 +1,28 @@
+{
+  "id": "global/programs/air-new-zealand-airpoints",
+  "as_of": "2026-12-11",
+  "state": {
+    "bookable": {
+      "default": "alliance",
+      "exclude": null,
+      "include": {
+        "ey": {
+          "note": null
+        },
+        "vs": {
+          "note": null
+        }
+      }
+    },
+    "links": {
+      "official": null
+    },
+    "name": {
+      "en": "Airpoints"
+    },
+    "operator": "global/carriers/nz",
+    "pooling": null,
+    "type": "airline"
+  },
+  "verified": true
+}

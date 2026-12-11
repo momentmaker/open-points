@@ -1,0 +1,12 @@
+{
+  "id": "global/carriers/vy",
+  "as_of": "2026-12-11",
+  "state": {
+    "iata": "VY",
+    "name": {
+      "en": "Vueling Airlines"
+    },
+    "program": "global/programs/vueling-club"
+  },
+  "verified": true
+}

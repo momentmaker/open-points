@@ -1,0 +1,179 @@
+{
+  "id": "us/cards/bank-of-america/atmos-rewards-ascent",
+  "as_of": "2026-12-11",
+  "state": {
+    "annual_fee": {
+      "amount": 9500,
+      "currency": "USD",
+      "first_year_waived": false,
+      "tax_included": null,
+      "waiver_condition": null
+    },
+    "benefits": {
+      "companion-fare": {
+        "detail": "$99 Companion Fare (plus taxes and fees from $23) each account anniversary after at least $6,000 in purchases that year. Valid on Alaska Airlines and Hawaiian Airlines flights within North America, including Hawaii.",
+        "kind": "companion-certificate",
+        "label": "Companion Fare"
+      },
+      "free-checked-bag": {
+        "detail": "Free checked bag for the cardholder and up to 6 guests on the same reservation when the flight is paid for with the card.",
+        "kind": "free-bag",
+        "label": "Free checked bag"
+      },
+      "lounge-plus-discount": {
+        "detail": "$100 off an annual Alaska Lounge+ membership purchased with the card.",
+        "kind": "lounge",
+        "label": "Alaska Lounge+ discount"
+      },
+      "status-points": {
+        "detail": "One status point for every $3 spent on purchases.",
+        "kind": "status",
+        "label": "Status points"
+      }
+    },
+    "business": "none",
+    "card_type": "credit",
+    "credits": null,
+    "earn": {
+      "alaska-hawaiian": {
+        "auto_top_category": false,
+        "cap": null,
+        "cap_group": null,
+        "category": "flights",
+        "channel": "direct",
+        "label": "3 points for every $1 spent on eligible Alaska Airlines and Hawaiian Airlines purchases",
+        "min_transaction": null,
+        "per": {
+          "amount": 100,
+          "currency": "USD"
+        },
+        "points": 3,
+        "rotating": false,
+        "rounding": null
+      },
+      "cable": {
+        "auto_top_category": false,
+        "cap": null,
+        "cap_group": null,
+        "category": "internet-cable-phone",
+        "channel": "any",
+        "label": "2 points for every $1 spent on eligible cable purchases",
+        "min_transaction": null,
+        "per": {
+          "amount": 100,
+          "currency": "USD"
+        },
+        "points": 2,
+        "rotating": false,
+        "rounding": null
+      },
+      "gas-ev": {
+        "auto_top_category": false,
+        "cap": null,
+        "cap_group": null,
+        "category": "gas",
+        "channel": "any",
+        "label": "2 points for every $1 spent on eligible gas and EV charging station purchases",
+        "min_transaction": null,
+        "per": {
+          "amount": 100,
+          "currency": "USD"
+        },
+        "points": 2,
+        "rotating": false,
+        "rounding": null
+      },
+      "other": {
+        "auto_top_category": false,
+        "cap": null,
+        "cap_group": null,
+        "category": "other",
+        "channel": "any",
+        "label": "1 point per $1 spent on all other purchases",
+        "min_transaction": null,
+        "per": {
+          "amount": 100,
+          "currency": "USD"
+        },
+        "points": 1,
+        "rotating": false,
+        "rounding": null
+      },
+      "streaming": {
+        "auto_top_category": false,
+        "cap": null,
+        "cap_group": null,
+        "category": "streaming",
+        "channel": "any",
+        "label": "2 points for every $1 spent on eligible streaming services purchases",
+        "min_transaction": null,
+        "per": {
+          "amount": 100,
+          "currency": "USD"
+        },
+        "points": 2,
+        "rotating": false,
+        "rounding": null
+      },
+      "transit": {
+        "auto_top_category": false,
+        "cap": null,
+        "cap_group": null,
+        "category": "transit",
+        "channel": "any",
+        "label": "2 points for every $1 spent on eligible local transit (including rideshare) purchases",
+        "min_transaction": null,
+        "per": {
+          "amount": 100,
+          "currency": "USD"
+        },
+        "points": 2,
+        "rotating": false,
+        "rounding": null
+      }
+    },
+    "family": "atmos",
+    "fx_fee_bps": 0,
+    "issuer": "us/issuers/bank-of-america",
+    "links": {
+      "official": "https://www.bankofamerica.com/credit-cards/products/alaska-airlines-credit-card/",
+      "terms": null
+    },
+    "name": {
+      "en": "Atmos Rewards Ascent Visa Signature Credit Card"
+    },
+    "network": "visa",
+    "offers": {
+      "public": {
+        "eligibility_text": null,
+        "tiers": [
+          {
+            "months": 3,
+            "rewards": [
+              {
+                "points": 70000,
+                "program": "global/programs/atmos-rewards",
+                "type": "points"
+              },
+              {
+                "label": "$99 Companion Fare (plus taxes and fees from $23)",
+                "type": "certificate"
+              }
+            ],
+            "spend": {
+              "amount": 250000,
+              "currency": "USD"
+            }
+          }
+        ],
+        "via": null
+      }
+    },
+    "predecessor": null,
+    "program": "global/programs/atmos-rewards",
+    "requires_local_credit_history": null,
+    "segment": "personal",
+    "status": "active"
+  },
+  "verified": true
+}

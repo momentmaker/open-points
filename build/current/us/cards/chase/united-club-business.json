@@ -1,0 +1,110 @@
+{
+  "id": "us/cards/chase/united-club-business",
+  "as_of": "2026-12-11",
+  "state": {
+    "annual_fee": {
+      "amount": 69500,
+      "currency": "USD",
+      "first_year_waived": false,
+      "tax_included": null,
+      "waiver_condition": null
+    },
+    "benefits": null,
+    "business": {
+      "personal_guarantee": true,
+      "reports_to_personal_credit": null,
+      "sole_proprietor_ok": true
+    },
+    "card_type": "credit",
+    "credits": null,
+    "earn": {
+      "flights": {
+        "auto_top_category": false,
+        "cap": null,
+        "cap_group": null,
+        "category": "flights",
+        "channel": "direct",
+        "label": "2 miles per $1 spent on purchases from United",
+        "min_transaction": null,
+        "per": {
+          "amount": 100,
+          "currency": "USD"
+        },
+        "points": 2,
+        "rotating": false,
+        "rounding": null
+      },
+      "hotels-portal": {
+        "auto_top_category": false,
+        "cap": null,
+        "cap_group": null,
+        "category": "hotels",
+        "channel": "portal",
+        "label": "5x miles on hotel stays when you prepay directly through Renowned Hotels and Resorts for United Cardmembers",
+        "min_transaction": null,
+        "per": {
+          "amount": 100,
+          "currency": "USD"
+        },
+        "points": 5,
+        "rotating": false,
+        "rounding": null
+      },
+      "other": {
+        "auto_top_category": false,
+        "cap": null,
+        "cap_group": null,
+        "category": "other",
+        "channel": "any",
+        "label": "1.5 miles per $1 spent on all other purchases",
+        "min_transaction": null,
+        "per": {
+          "amount": 100,
+          "currency": "USD"
+        },
+        "points": 1.5,
+        "rotating": false,
+        "rounding": null
+      }
+    },
+    "family": "united",
+    "fx_fee_bps": 0,
+    "issuer": "us/issuers/chase",
+    "links": {
+      "official": "https://creditcards.chase.com/business-credit-cards/united/united-club-business",
+      "terms": null
+    },
+    "name": {
+      "en": "United Club℠ Business Card"
+    },
+    "network": "visa",
+    "offers": {
+      "public": {
+        "eligibility_text": null,
+        "tiers": [
+          {
+            "months": 3,
+            "rewards": [
+              {
+                "points": 90000,
+                "program": "global/programs/united-mileageplus",
+                "type": "points"
+              }
+            ],
+            "spend": {
+              "amount": 500000,
+              "currency": "USD"
+            }
+          }
+        ],
+        "via": null
+      }
+    },
+    "predecessor": null,
+    "program": "global/programs/united-mileageplus",
+    "requires_local_credit_history": null,
+    "segment": "business",
+    "status": "active"
+  },
+  "verified": true
+}

@@ -1,0 +1,12 @@
+{
+  "id": "global/carriers/sa",
+  "as_of": "2026-12-11",
+  "state": {
+    "iata": "SA",
+    "name": {
+      "en": "South African Airways"
+    },
+    "program": "global/programs/saa-voyager"
+  },
+  "verified": false
+}

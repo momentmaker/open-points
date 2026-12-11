@@ -1,0 +1,14 @@
+{
+  "id": "us/issuers/bank-of-america",
+  "as_of": "2026-12-11",
+  "state": {
+    "links": {
+      "official": "https://www.bankofamerica.com"
+    },
+    "name": {
+      "en": "Bank of America"
+    },
+    "parent": "none"
+  },
+  "verified": true
+}

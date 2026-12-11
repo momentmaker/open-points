@@ -1,0 +1,35 @@
+{
+  "id": "us/rules/chase/not-while-holding-this-card",
+  "as_of": "2026-12-11",
+  "state": {
+    "applies_to": {
+      "cards": [
+        "us/cards/chase/aer-lingus",
+        "us/cards/chase/british-airways",
+        "us/cards/chase/freedom-flex",
+        "us/cards/chase/freedom-unlimited",
+        "us/cards/chase/iberia",
+        "us/cards/chase/marriott-bountiful",
+        "us/cards/chase/sapphire-preferred",
+        "us/cards/chase/sapphire-reserve",
+        "us/cards/chase/united-business",
+        "us/cards/chase/united-club-business",
+        "us/cards/chase/united-explorer",
+        "us/cards/chase/united-gateway",
+        "us/cards/chase/united-quest",
+        "us/cards/chase/world-of-hyatt"
+      ]
+    },
+    "effect": "no-approval",
+    "issuer": "us/issuers/chase",
+    "params": {
+      "while_holding": "this-card"
+    },
+    "status": "active",
+    "summary": {
+      "en": "The card isn't available to you while you have it open."
+    },
+    "type": "exclusive-holding"
+  },
+  "verified": true
+}
