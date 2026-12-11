@@ -5,7 +5,7 @@ import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const ROOT_TEST_DIRS = ["src", "pipelines", "site/src", "site/scripts"];
+const ROOT_TEST_DIRS = ["src", "pipelines", "site/src", "site/scripts", "scripts/release"];
 const SITE_ONLY = ["astro", "satori", "sharp", "lighthouse", "chrome-launcher", "@fontsource", "@fontsource-variable", "@playwright", "@axe-core", "@astrojs", "pagefind"];
 const IMPORT_SPECIFIER = /^\s*(?:import|export)\b[^"']*?from\s+["']([^"']+)["']|^\s*import\s+["']([^"']+)["']|\bimport\(\s*["']([^"']+)["']\s*\)/gm;
 

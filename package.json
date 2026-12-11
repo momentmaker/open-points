@@ -21,12 +21,14 @@
   "type": "module",
   "license": "MIT",
   "engines": {
-    "node": ">=22"
+    "node": ">=22.13"
   },
   "scripts": {
-    "test": "node --import tsx --test \"src/**/*.test.ts\" \"pipelines/**/*.test.ts\" \"site/src/**/*.test.ts\" \"site/scripts/**/*.test.ts\"",
+    "test": "node --import tsx --test \"src/**/*.test.ts\" \"pipelines/**/*.test.ts\" \"site/src/**/*.test.ts\" \"site/scripts/**/*.test.ts\" \"scripts/release/**/*.test.ts\"",
     "typecheck": "tsc --noEmit",
     "validate": "tsx scripts/validate.ts",
+    "check-breaking": "tsx scripts/check-breaking.ts",
+    "release": "tsx scripts/release.ts",
     "format": "tsx scripts/format.ts",
     "build": "tsx scripts/build.ts",
     "snapshot": "tsx scripts/snapshot.ts",

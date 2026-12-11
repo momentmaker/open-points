@@ -14,6 +14,7 @@ const LONG_AFTER_ANY_RECORDED_DATE = "2999-01-01";
 function copyOfShippedData(): string {
   const root = mkdtempSync(join(tmpdir(), "partners-e2e-"));
   cpSync(join(import.meta.dirname, "../../data"), join(root, "data"), { recursive: true });
+  cpSync(join(import.meta.dirname, "../../redirects.json"), join(root, "redirects.json"));
   return join(root, "data");
 }
 

@@ -8,7 +8,7 @@ import { displayName } from "../model/names.js";
 import type { ProgramView } from "../model/program.js";
 import { withArticle } from "../model/summary.js";
 import type { CardOffer, CardView } from "../model/view.js";
-import { distributionJsonLd } from "./distribution.js";
+import { distributionJsonLd, releaseUrl, sqliteDownloadUrl, type Release } from "./distribution.js";
 import { dateWindow, listText, money, plural, points } from "./format.js";
 import { memberCount, VARIES } from "./labels.js";
 
@@ -255,7 +255,10 @@ export function breadcrumbJsonLd(items: { name: string; url: string }[]): object
   };
 }
 
-export function datasetJsonLd(dateModified: string, cards: number): object {
+export function datasetJsonLd(dateModified: string, cards: number, release: Release | null = null): object {
+  const sqlite = release
+    ? [{ "@type": "DataDownload", name: "open-points.sqlite", url: releaseUrl(release), encodingFormat: "application/vnd.sqlite3", contentUrl: sqliteDownloadUrl(release) }]
+    : [];
   return {
     "@context": "https://schema.org",
     "@type": "Dataset",
@@ -266,6 +269,7 @@ export function datasetJsonLd(dateModified: string, cards: number): object {
     creator: { "@type": "Organization", name: "iexj", url: "https://iexj.com" },
     isAccessibleForFree: true,
     dateModified,
-    distribution: distributionJsonLd(),
+    ...(release ? { version: release.version } : {}),
+    distribution: [...distributionJsonLd(), ...sqlite],
   };
 }

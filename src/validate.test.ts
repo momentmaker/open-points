@@ -1,5 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { rmSync, writeFileSync } from "node:fs";
+import { dirname, join } from "node:path";
 import { SCHEMA_BASE } from "./schema.js";
 import { airportsFile, awardChartState, chartWorld, event, hotelChartState, ruleState, smallWorld, source, TEST_AIRPORTS, tieredChartState, timeline, tl, writeData } from "./test-fixtures.js";
 import { validate } from "./validate.js";
@@ -580,3 +582,26 @@ test("a zone named same-country fails, in the chart's zones or a table's", () =>
   (tables[1].zones as any)["same-country"] = zoneOf(["GB"]);
   assert.match(messagesFor(withChart(awardChartState({ tables }))), /tables\[1\] zone "same-country" has the name same-country tables use; rename it/);
 });
+
+test("a redirect to a missing entity is reported against redirects.json", () => {
+  const dataDir = writeData(smallWorld());
+  writeFileSync(join(dirname(dataDir), "redirects.json"), '{\n  "global/carriers/old": "global/carriers/nowhere"\n}\n');
+  const found = validate(dataDir).map((i) => `${i.file}: ${i.message}`);
+  assert.match(found.join("\n"), /redirects\.json: .*"global\/carriers\/nowhere" is not an existing entity id/);
+});
+
+test("a missing redirects.json is reported", () => {
+  const dataDir = writeData(smallWorld());
+  rmSync(join(dirname(dataDir), "redirects.json"));
+  assert.deepEqual(validate(dataDir), [{ file: "redirects.json", message: "redirects.json is missing" }]);
+});
+
+test("a redirects.json with invalid JSON is reported", () => {
+  const dataDir = writeData(smallWorld());
+  writeFileSync(join(dirname(dataDir), "redirects.json"), "{");
+  assert.match(messages0(dataDir), /^redirects\.json: (?!redirects\.json)\S/);
+});
+
+function messages0(dataDir: string): string {
+  return validate(dataDir).map((i) => `${i.file}: ${i.message}`).join("\n");
+}

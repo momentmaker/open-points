@@ -7,7 +7,7 @@ import { carrierRelated } from "./carrier.js";
 import { CHANGES_SHOWN } from "./changes.js";
 import { entityBasics, type EntityBasics, type RelatedEvents } from "./entity.js";
 import { datedEvents, type DatedEvent } from "./events.js";
-import { cardsById, cardViews, groupKey, pastItems, type ListItem } from "./listable.js";
+import { allPastItems, groupKey, type ListItem } from "./listable.js";
 import { SITE_URL } from "./paths.js";
 import { programRelated } from "./program.js";
 
@@ -73,7 +73,7 @@ function allPast(dataset: Dataset, today: string): ListItem[] {
   listed.set(dataset, byToday);
   const cached = byToday.get(today);
   if (cached) return cached;
-  const items = pastItems(dataset, cardsById(cardViews(dataset, today)), datedEvents(dataset), today);
+  const items = allPastItems(dataset, today);
   byToday.set(today, items);
   return items;
 }

@@ -11,7 +11,37 @@ export interface Channel {
   download?: { encodingFormat: string; contentUrl: string };
 }
 
-export const CHANNELS: readonly Channel[] = [
+export interface Release {
+  tag: string;
+  version: string;
+}
+
+const RELEASE_TAG = /^v(\d+\.\d+\.\d+)$/;
+
+export function parseRelease(tag: string | undefined): Release | null {
+  if (tag === undefined || tag === "") return null;
+  const match = RELEASE_TAG.exec(tag);
+  if (!match) throw new Error(`OP_RELEASE must look like v1.2.3, got "${tag}"`);
+  return { tag, version: match[1]! };
+}
+
+export function floatingMajor(release: Release): string {
+  return `v${release.version.split(".")[0]}`;
+}
+
+export function cdnUrl(ref: string): string {
+  return `https://cdn.jsdelivr.net/gh/momentmaker/open-points@${ref}/build/index.json`;
+}
+
+export function sqliteDownloadUrl(release: Release): string {
+  return `${REPO_URL}/releases/download/${release.tag}/open-points.sqlite`;
+}
+
+export function releaseUrl(release: Release): string {
+  return `${REPO_URL}/releases/tag/${release.tag}`;
+}
+
+const BASE_CHANNELS: readonly Channel[] = [
   {
     id: "repo",
     name: "GitHub repository",
@@ -72,12 +102,21 @@ export const CHANNELS: readonly Channel[] = [
   },
 ];
 
-export function liveChannels(channels: readonly Channel[] = CHANNELS): Channel[] {
-  return channels.filter((channel) => channel.live);
+export function channels(release: Release | null): readonly Channel[] {
+  return BASE_CHANNELS.map((channel) => {
+    if (!release) return channel;
+    if (channel.id === "releases") return { ...channel, url: releaseUrl(release), live: true };
+    if (channel.id === "cdn") return { ...channel, url: cdnUrl(release.tag), live: true };
+    return channel;
+  });
 }
 
-export function distributionJsonLd(channels: readonly Channel[] = CHANNELS): object[] {
-  return liveChannels(channels).flatMap((channel) =>
+export function liveChannels(channels_: readonly Channel[] = BASE_CHANNELS): Channel[] {
+  return channels_.filter((channel) => channel.live);
+}
+
+export function distributionJsonLd(channels_: readonly Channel[] = BASE_CHANNELS): object[] {
+  return liveChannels(channels_).flatMap((channel) =>
     channel.download
       ? [{ "@type": "DataDownload", name: channel.id === "repo" ? "open-points repository" : channel.name, url: channel.url, encodingFormat: channel.download.encodingFormat, contentUrl: channel.download.contentUrl }]
       : [],

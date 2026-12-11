@@ -150,6 +150,19 @@ test("the Dataset JSON-LD declares license, creator and where to get it", () => 
   assert.match(ld.description, /97 travel credit cards/);
 });
 
+test("the Dataset JSON-LD names the version and the SQLite download when a release exists", () => {
+  const ld = datasetJsonLd("2026-12-09", 97, { tag: "v0.1.0", version: "0.1.0" }) as Record<string, any>;
+  assert.equal(ld.version, "0.1.0");
+  assert.deepEqual(ld.distribution.at(-1), {
+    "@type": "DataDownload",
+    name: "open-points.sqlite",
+    url: "https://github.com/momentmaker/open-points/releases/tag/v0.1.0",
+    encodingFormat: "application/vnd.sqlite3",
+    contentUrl: "https://github.com/momentmaker/open-points/releases/download/v0.1.0/open-points.sqlite",
+  });
+  assert.equal("version" in (datasetJsonLd("2026-12-09", 97) as object), false);
+});
+
 test("an entity's title is its name, then the facts that set it apart", () => {
   assert.equal(entityTitle("Aeroplan", ["Air Canada", "Star Alliance"]), "Aeroplan: Air Canada, Star Alliance");
   assert.equal(entityTitle("Star Alliance", []), "Star Alliance");

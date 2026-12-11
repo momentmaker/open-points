@@ -3,7 +3,7 @@ import { daysUntil } from "../lib/format.js";
 import { memberMoves } from "./alliance.js";
 import { cardView, type CardView } from "./card.js";
 import { specificChangeText } from "./change-text.js";
-import { firstRecording, happened, upcoming, type DatedEvent, type EventKind } from "./events.js";
+import { datedEvents, firstRecording, happened, upcoming, type DatedEvent, type EventKind } from "./events.js";
 import { displayName, entityName } from "./names.js";
 import { entityPath } from "./paths.js";
 import { pairWords, transferChangeText } from "./transfers.js";
@@ -156,6 +156,10 @@ export function newestFirst(items: ListItem[]): ListItem[] {
 
 export function pastItems(dataset: Dataset, cards: Cards, events: DatedEvent[], today: string): ListItem[] {
   return newestFirst(listItems(dataset, cards, events.filter((e) => pastListable(e, cards, today)), (e) => e.end, today));
+}
+
+export function allPastItems(dataset: Dataset, today: string): ListItem[] {
+  return pastItems(dataset, cardsById(cardViews(dataset, today)), datedEvents(dataset), today);
 }
 
 export function offerEndItems(cards: Cards): ListItem[] {
