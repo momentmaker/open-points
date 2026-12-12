@@ -147,7 +147,8 @@ The release job (`scripts/release/flow.ts`) already force-adds `build/` to the t
 
 `scripts/check-package.ts` (`npm run check:package`) runs in `validate.yml` on every PR and in the release before publishing:
 
-- **Contents.** `npm pack --dry-run --json` must include `dist/src/package/{node,core,cli}.js` and their `.d.ts`, `build/dataset.json`, `build/index.json`, `data/`, `schema/`, `redirects.json`, `LICENSE`, `LICENSE-DATA`, `CHANGELOG.md`, and nothing under `scripts/`, `pipelines/`, `site/` (outside `dist/site/`), `eval/`, `watch/`, `feeds/`, `.github/`, or any `.env*` file.
+- **Contents.** `npm pack --dry-run --json` must include `dist/src/package/{node,core,cli}.js` and their `.d.ts`, `build/dataset.json`, `build/index.json`, `feeds/changes.json`, `data/`, `schema/`, `redirects.json`, `LICENSE`, `LICENSE-DATA`, `CHANGELOG.md`, and nothing under `scripts/`, `pipelines/`, `site/` (outside `dist/site/`), `eval/`, `watch/`, anything else under `feeds/`, `.github/`, or any `.env*` file.
+  > **Changed 2026-12-12:** the package ships `feeds/changes.json`, because iexj's change list (with each change's verified mark) reads it now that iexj installs the package instead of a submodule. The Atom feed stays out.
 - **Size.** Under 30 MB unpacked; it fails with the size and the largest folders.
 - **A real install.** It packs the tarball, installs it in a temporary folder, and runs `node -e 'import("open-points")…'` (one card lookup), the same through `open-points/core` with the shipped `dataset.json`, and `npx open-points card us/cards/chase/sapphire-reserve --json`.
 - In a PR, `dist/` and `build/` are built first; the check never runs against stale files.
