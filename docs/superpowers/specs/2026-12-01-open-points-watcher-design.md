@@ -43,7 +43,7 @@ The backfill records each card's history up to today. The watcher keeps it curre
 
 | Workflow | Schedule | Does |
 |---|---|---|
-| `watch-pages.yml` | Weekly, Monday 06:00 UTC | Page check for every watched URL, then the freshness check |
+| `watch-pages.yml` | Weekly, Saturday 06:00 UTC (Monday until 2026-12-12) | Page check for every watched URL, then the freshness check |
 | `watch-feeds.yml` | Daily, 06:30 UTC | Feed watcher |
 | `changes-feed.yml` | On push to `main` | Runs `npm run build:feeds`; commits `feeds/` only if the content changed |
 
