@@ -97,7 +97,7 @@ Each entity is one JSON file under [`data/`](https://github.com/momentmaker/open
 - History was backfilled from archived copies of issuer pages on the Internet Archive, with dates checked against press releases and announcements where they exist.
 - A watcher reads each watched card's issuer page once a week and proposes a dated event when the terms change. Every day it also reads travel blog feeds for posts that report a change and turns them into leads to check.
 - Every change, the watcher's included, goes in through a pull request and must pass validation: each file matches its schema, every event leads to a valid state, and every reference points at an entity that exists.
-- A new release goes out each Monday when the data has changed. Recent changes are on [op.iexj.com/changes](https://op.iexj.com/changes/) and in the [Atom feed](https://op.iexj.com/feed.xml).
+- A new release goes out each Saturday when the data has changed. Recent changes are on [op.iexj.com/changes](https://op.iexj.com/changes/) and in the [Atom feed](https://op.iexj.com/feed.xml).
 
 To report a wrong or missing value, open an [issue](https://github.com/momentmaker/open-points/issues) with a source for the right one.
 

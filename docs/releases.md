@@ -126,7 +126,7 @@ Before 1.0.0, a breaking change needs only a minor bump (`v0.2.0`); from 1.0.0 i
 
 ### The weekly job
 
-`.github/workflows/release.yml` runs on Mondays at 09:00 UTC (`0 9 * * 1`). It compares `main` with the latest release tag and does one of these:
+`.github/workflows/release.yml` runs on Saturdays at 09:00 UTC (`0 9 * * 6`). It compares `main` with the latest release tag and does one of these:
 
 - **The schema changed, or `check-breaking` needs more than a patch:** releases nothing, opens or updates one GitHub issue, and the run is green. This is checked first and holds with or without data changes. When `check-breaking` found nothing breaking, the reason reads "The schema changed; run a manual release with the bump check-breaking reports."
 - **Otherwise, no change under `data/` or in `redirects.json`:** skips and says so in the run summary. The run is green.
@@ -232,7 +232,7 @@ Publishing is off until the repository variable `NPM_PUBLISH` is `on`. When it i
 - A dry run with `--npm` also runs `npm publish --dry-run` and writes `release-dry-run/package-files.txt`. Without it, a dry run does neither.
 - `repository.url` in `package.json` must stay `git+https://github.com/momentmaker/open-points.git`, because trusted publishing matches it to the repository. A test pins it.
 
-**A failed publish.** The tag and the GitHub Release stay valid. Run the workflow with `retry: vX.Y.Z` (`gh workflow run release.yml -f retry=vX.Y.Z -f dry_run=false`). A retry skips npm if the version is already there. A local `npm run release -- --retry vX.Y.Z` without `--npm` skips npm, because trusted publishing works only from the workflow. A failed publish does not block the next weekly release, which checks only the GitHub Release. Retry it before the next Monday: a later retry of an older version may move npm's `latest` tag backwards.
+**A failed publish.** The tag and the GitHub Release stay valid. Run the workflow with `retry: vX.Y.Z` (`gh workflow run release.yml -f retry=vX.Y.Z -f dry_run=false`). A retry skips npm if the version is already there. A local `npm run release -- --retry vX.Y.Z` without `--npm` skips npm, because trusted publishing works only from the workflow. A failed publish does not block the next weekly release, which checks only the GitHub Release. Retry it before the next Saturday: a later retry of an older version may move npm's `latest` tag backwards.
 
 **Check a publish.** `npm view open-points version` prints the newest version. On npmjs.com, the package page shows the "Built and signed on GitHub Actions" provenance badge, which links to the run.
 
@@ -258,7 +258,7 @@ v0.1.0 has no package build. v0.2.0 was the first release with one: it was publi
    ```
 
    A new package takes about 10 minutes to process. Until then the registry shows only a `0.0.0-stage` placeholder; that is normal, and nothing needs approving.
-3. **Add the trusted publisher** on npmjs.com, in the package's settings: GitHub Actions, owner `momentmaker`, repository `open-points`, workflow `release.yml`, no environment, and allow direct `npm publish`. A new trusted publisher expires after 2 days unless a publish goes through it, so do this on a Saturday or Sunday, before Monday's weekly release. If that week has no release, delete the setting and add it again before the next one.
+3. **Add the trusted publisher** on npmjs.com, in the package's settings: GitHub Actions, owner `momentmaker`, repository `open-points`, workflow `release.yml`, no environment, and allow direct `npm publish`. A new trusted publisher expires after 2 days unless a publish goes through it, so do this on a Thursday or Friday, before Saturday's weekly release. If that week has no release, delete the setting and add it again before the next one.
 4. **Set `NPM_PUBLISH` to `on`:** Settings, Secrets and variables, Actions, Variables.
 
 Then check it: `npm view open-points version` prints `0.2.1`, and in a scratch folder `npm i open-points && npx open-points card us/cards/chase/sapphire-reserve` answers. The next release publishes itself and shows the provenance badge; v0.2.1, published by hand, has none.
@@ -267,7 +267,7 @@ Then check it: `npm view open-points version` prints `0.2.1`, and in a scratch f
 
 - **Turn on workflow pull requests.** In the repository, Settings, Actions, General, Workflow permissions, check "Allow GitHub Actions to create and approve pull requests". Without it, the changelog PR step fails after the tag and the Release exist. Turn the setting on and retry.
 - **The changelog PR has no CI run.** The workflow's token opened it, so `validate.yml` doesn't run on it. It changes only `CHANGELOG.md` and the version.
-- **Merge each changelog PR before the next Monday.** Each is cut from `main`. If last week's is still open, the next one conflicts on `CHANGELOG.md` and the version. Merge them in order, or resolve by keeping both entries.
+- **Merge each changelog PR before the next Saturday.** Each is cut from `main`. If last week's is still open, the next one conflicts on `CHANGELOG.md` and the version. Merge them in order, or resolve by keeping both entries.
 - **The site may briefly show a tag before its files are up.** `site.yml` also runs on every push to `main` and daily, and reads the newest `vX.Y.Z` tag. A build between the tag push and the end of the Release upload can show the new version before the files exist. The run the release job starts after the upload corrects it.
 - **First release notes.** With no previous release, "What changed" covers the 30 days before the release; earlier history is in each entity's timeline.
 
