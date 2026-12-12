@@ -160,15 +160,15 @@ To see what `check-breaking` says without releasing, run `npm run check-breaking
 What `check-breaking` counts (`src/breaking.ts`). A change it can't classify counts as breaking.
 
 - **Breaking** (minor before 1.0, major after): a schema file or a property removed; a type narrowed (an `enum` value or `anyOf`/`oneOf` member removed, a `const` changed, `null` no longer allowed, a bound tightened, a `pattern` changed); `additionalProperties` set to `false`; an existing field newly required; an entity folder removed, renamed or changed in kind; any change to the id or path rules in `src/kinds.ts`; an id removed without a valid redirect; a redirect removed or retargeted.
-- **Addition** (minor): a new schema file, a new optional property, a widened type, a new entity folder, a new country folder, and a new field that is required on a closed object that no conditional reaches (add it as required but nullable, so every file can hold it).
+- **Addition** (minor): a new schema file, a new optional property, a widened type, a new entity folder, a new country folder, and a new field that is required on a closed object that no `if` or `not` reaches (add it as required but nullable, so every file can hold it). Annotation keywords (`title`, `description`, `$comment`, `examples`, `default`, `deprecated`, `readOnly`, `writeOnly`) don't count at all, since they don't change what data is valid.
 - **Data** (patch): changes under `data/` and in `redirects.json`, including an id moved with a valid redirect.
 
 Notes on how it behaves:
 
-- A new field added as required-but-nullable to a closed object counts as minor. An existing field made required counts as breaking. A new required field on an open, conditional or `$ref`-extending object counts as breaking.
-- A new field inside a `oneOf` counts as breaking, because a value may now match two members. The same goes for fields reached from a conditional (`allOf`, `if`, `then`, `else`): the rule is conservative, so new fields in rule params, a card's business section and a program's bookable shapes count as breaking. Before 1.0, revisit this rule.
+- A new field added as required-but-nullable to a closed object counts as minor. An existing field made required counts as breaking. A new required field on an open or `$ref`-extending object counts as breaking.
+- A new field inside a `oneOf` counts as breaking, because a value may now match two members. A new required field on a closed object reached from an `if` or a `not` also counts as breaking, because those test data rather than constrain it, so existing data could switch branches. Reached from `allOf`, `then` or `else`, it is a constraint like any other: new fields in rule params, a card's business section and a program's bookable shapes count as minor.
 - A new entity folder counts as minor. A new timeline-kind folder reads as breaking, which is a safe over-bump.
-- Annotation-only schema edits (`description`, `title`, `$comment`, `examples`) currently count as breaking ("unclassified change"); revisit before 1.0 together with the conditional-reach rule.
+- An annotation-only schema edit gives `check-breaking` nothing to report, but a schema file still changed, so a weekly run still refuses to release it on its own (cut it by hand).
 
 ### Dry run
 

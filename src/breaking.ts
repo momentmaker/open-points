@@ -290,13 +290,14 @@ function oneOfMembers(node: unknown): unknown[] {
   return [...own, ...Object.values(node).flatMap(oneOfMembers)];
 }
 
-const CONDITIONAL_KEYWORDS = ["allOf", "if", "then", "else"];
+// Subschemas under these test data instead of constraining it, so narrowing one can flip which data it matches.
+const TEST_KEYWORDS = ["if", "not"];
 
-function conditionalSubschemas(node: unknown): unknown[] {
-  if (Array.isArray(node)) return node.flatMap(conditionalSubschemas);
+function testSubschemas(node: unknown): unknown[] {
+  if (Array.isArray(node)) return node.flatMap(testSubschemas);
   if (!isRecord(node)) return [];
-  const own = CONDITIONAL_KEYWORDS.filter((keyword) => Object.hasOwn(node, keyword)).map((keyword) => node[keyword]);
-  return [...own, ...Object.values(node).flatMap(conditionalSubschemas)];
+  const own = TEST_KEYWORDS.filter((keyword) => Object.hasOwn(node, keyword)).map((keyword) => node[keyword]);
+  return [...own, ...Object.values(node).flatMap(testSubschemas)];
 }
 
 function targetsReachedFrom(files: Record<string, unknown>, startsIn: (root: unknown) => unknown[]): Set<string> {
@@ -328,12 +329,12 @@ function reachedInEither(before: Tree, after: Tree, startsIn: (root: unknown) =>
 }
 
 function schemaChanges(before: Tree, after: Tree): Found[] {
-  const found = walkSchemas(before, after, reachedInEither(before, after, conditionalSubschemas));
+  const found = walkSchemas(before, after, reachedInEither(before, after, testSubschemas));
   const reachedFromOneOf = reachedInEither(before, after, oneOfMembers);
   return found.map((f) => (f.effect === "addition" && insideAny(reachedFromOneOf, f.pointer) ? { ...f, what: `${f.what}${ONE_OF_NOTE}`, effect: "breaking" } : f));
 }
 
-function walkSchemas(before: Tree, after: Tree, reachedFromConditionals: ReadonlySet<string>): Found[] {
+function walkSchemas(before: Tree, after: Tree, reachedFromTests: ReadonlySet<string>): Found[] {
   const found: Found[] = [];
   for (const path of sortedUnion(Object.keys(before.schemas), Object.keys(after.schemas))) {
     if (!Object.hasOwn(after.schemas, path)) {
@@ -341,7 +342,7 @@ function walkSchemas(before: Tree, after: Tree, reachedFromConditionals: Readonl
     } else if (!Object.hasOwn(before.schemas, path)) {
       found.push({ pointer: path, what: "new schema file", effect: "addition" });
     } else {
-      const walk = new SchemaWalk(found, reachedFromConditionals);
+      const walk = new SchemaWalk(found, reachedFromTests);
       walk.compare({ files: before.schemas, file: path, node: before.schemas[path] }, { files: after.schemas, file: path, node: after.schemas[path] }, `${path}#`);
     }
   }
@@ -363,6 +364,7 @@ const UPPER_BOUNDS = new Set(["maximum", "exclusiveMaximum", "maxLength", "maxIt
 const STRING_CONSTRAINTS = new Set(["pattern", "format"]);
 const SUBSCHEMAS = new Set(["items", "additionalProperties", "propertyNames", "then", "else"]);
 const ALTERNATIVES = new Set(["anyOf", "oneOf"]);
+const ANNOTATIONS = new Set(["title", "description", "$comment", "examples", "default", "deprecated", "readOnly", "writeOnly"]);
 
 function resolveRef(side: Side, ref: string): Resolved | null {
   const hash = ref.indexOf("#");
@@ -412,7 +414,7 @@ class SchemaWalk {
 
   constructor(
     private readonly found: Found[],
-    private readonly reachedFromConditionals: ReadonlySet<string>,
+    private readonly reachedFromTests: ReadonlySet<string>,
   ) {}
 
   private breaking(pointer: string, what: string) {
@@ -476,6 +478,7 @@ class SchemaWalk {
     const b = before.node as Record<string, unknown>;
     const a = after.node as Record<string, unknown>;
     const at = `${pointer}/${escapeSegment(keyword)}`;
+    if (ANNOTATIONS.has(keyword)) return;
     if (keyword === "type") return this.compareType(b.type, a.type, at);
     if (keyword === "enum") return this.compareEnum(b.enum, a.enum, at);
     if (keyword === "const") return this.compareConst(b, a, at);
@@ -543,20 +546,20 @@ class SchemaWalk {
     for (const name of after.filter((n) => !before.includes(n))) {
       if (Object.hasOwn(beforeProperties, name)) this.breaking(at, `${show(name)} added to required`);
       else if (!Object.hasOwn(afterProperties, name)) this.breaking(at, `${show(name)} added to required without a property schema`);
-      else if (this.closedAndUnconditional(b, at)) this.addition(at, `new required property ${show(name)}`);
-      else this.breaking(at, `new required property ${show(name)} on an object that may already hold it (open, conditional or extending a $ref)`);
+      else if (this.closedAndNotATest(b, at)) this.addition(at, `new required property ${show(name)}`);
+      else this.breaking(at, `new required property ${show(name)} on an object that may already hold it (open, extending a $ref, or inside an if or not)`);
     }
     for (const name of before.filter((n) => !after.includes(n))) this.addition(at, `${show(name)} no longer required`);
   }
 
-  private closedAndUnconditional(b: Record<string, unknown>, at: string): boolean {
+  private closedAndNotATest(b: Record<string, unknown>, at: string): boolean {
     const node = at.slice(0, -"/required".length);
     const segments = node.slice(node.indexOf("#") + 1).split("/");
     return (
       b.additionalProperties === false &&
       !["$ref", "patternProperties", "unevaluatedProperties"].some((keyword) => Object.hasOwn(b, keyword)) &&
-      !segments.some((segment) => CONDITIONAL_KEYWORDS.includes(segment)) &&
-      !insideAny(this.reachedFromConditionals, node)
+      !segments.some((segment) => TEST_KEYWORDS.includes(segment)) &&
+      !insideAny(this.reachedFromTests, node)
     );
   }
 
