@@ -2,6 +2,21 @@
 
 Releases of open-points. Each entry lists what changed since the previous release.
 
+## v0.3.0 — Dec 12, 2026
+
+Format changes:
+- `schema/v0/transfer.state.schema.json#/properties/status/enum`: enum value "announced" added
+
+Code changed: [v0.2.1...v0.3.0](https://github.com/momentmaker/open-points/compare/v0.2.1...v0.3.0)
+
+- Entities added: 2
+- Entities changed: 4
+- Changes: 0
+
+2 entities added.
+
+Corrections to 4 entities.
+
 ## v0.2.1 — Dec 11, 2026
 
 No format changes. Code changed: [v0.2.0...v0.2.1](https://github.com/momentmaker/open-points/compare/v0.2.0...v0.2.1)
