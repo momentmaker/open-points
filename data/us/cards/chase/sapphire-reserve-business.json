@@ -51,9 +51,12 @@
           }
         }
       ],
-      "effective": "2026-01",
+      "effective": {
+        "not_after": "2026-01-31",
+        "not_before": "2026-01-16"
+      },
       "key": "2026-02-offers-public",
-      "note": "First shown in the Wayback snapshot of 20260208121638; the snapshot of 20251216153149 still showed the previous value.",
+      "note": "First shown in the Wayback snapshot of 20260208121638; the snapshot of 20251216153149 still showed the previous value. Doctor of Credit reported the change as upcoming on January 16, 2026, and One Mile at a Time's offer history dates it to January 2026.",
       "sources": [
         {
           "accessed": "2026-12-09",
@@ -64,12 +67,20 @@
           "url": "https://creditcards.chase.com/business-credit-cards/sapphire/reserve"
         },
         {
-          "accessed": "2026-12-11",
+          "accessed": "2026-12-12",
           "archive_url": null,
           "kind": "blog",
           "quote": null,
           "type": "secondary",
           "url": "https://onemileatatime.com/reviews/credit-cards/chase/chase-sapphire-reserve-business-bonus/"
+        },
+        {
+          "accessed": "2026-12-12",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://www.doctorofcredit.com/upcoming-signup-bonus-change-chase-sapphire-reserve-for-business-150000-points-after-20000-spend/"
         }
       ]
     },
@@ -123,11 +134,11 @@
         }
       ],
       "effective": {
-        "not_after": "2026-07-13",
+        "not_after": "2026-06-30",
         "not_before": "2026-06-10"
       },
       "key": "2026-07-offers-public",
-      "note": "First shown in the Wayback snapshot of 20260713164131; the snapshot of 20260610191314 still showed the previous value.",
+      "note": "First shown in the Wayback snapshot of 20260713164131; the snapshot of 20260610191314 still showed the previous value. Doctor of Credit reported on June 10, 2026 that the 200,000 offer would return on June 14–15, and One Mile at a Time's offer history dates it to June 2026.",
       "sources": [
         {
           "accessed": "2026-12-09",
@@ -136,6 +147,22 @@
           "quote": "Earn 150,000 strikethrough 200,000 points after you spend $30,000 on purchases in your first 6 months from account opening.",
           "type": "primary",
           "url": "https://creditcards.chase.com/business-credit-cards/sapphire/reserve"
+        },
+        {
+          "accessed": "2026-12-12",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://onemileatatime.com/reviews/credit-cards/chase/chase-sapphire-reserve-business-bonus/"
+        },
+        {
+          "accessed": "2026-12-12",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://www.doctorofcredit.com/upcoming-signup-bonus-change-chase-sapphire-reserve-for-business-150000-points-after-20000-spend/"
         }
       ]
     },
