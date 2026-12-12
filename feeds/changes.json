@@ -25,6 +25,16 @@
       }
     },
     {
+      "id": "us/transfers/bilt-rewards/world-of-hyatt#2027-01-ratio",
+      "title": "us/transfers/bilt-rewards/world-of-hyatt: /ratio changed",
+      "content_text": "us/transfers/bilt-rewards/world-of-hyatt: /ratio changed",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/transfers/bilt-rewards/world-of-hyatt.json",
+      "date_published": "2027-01-01T00:00:00Z",
+      "_open_points": {
+        "verified": true
+      }
+    },
+    {
       "id": "global/alliances/star-alliance#2026-12-asiana-exit",
       "title": "Star Alliance: /members changed",
       "content_text": "Star Alliance: /members changed (unverified: secondary sources only)",
@@ -1988,16 +1998,6 @@
       "id": "us/cards/amex/business-platinum#2025-09-earn-electronics",
       "title": "The Business Platinum Card from American Express: earn rate on electronics: new, 2x",
       "content_text": "The Business Platinum Card from American Express: earn rate on electronics: new, 2x (unverified: secondary sources only)",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/business-platinum.json",
-      "date_published": "2025-09-18T00:00:00Z",
-      "_open_points": {
-        "verified": false
-      }
-    },
-    {
-      "id": "us/cards/amex/business-platinum#2025-09-earn-large-purchases",
-      "title": "The Business Platinum Card from American Express: earn rate on large-purchases: new, 2x",
-      "content_text": "The Business Platinum Card from American Express: earn rate on large-purchases: new, 2x (unverified: secondary sources only)",
       "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/business-platinum.json",
       "date_published": "2025-09-18T00:00:00Z",
       "_open_points": {

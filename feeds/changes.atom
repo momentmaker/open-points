@@ -19,6 +19,12 @@
     <updated>2027-01-05T00:00:00Z</updated>
   </entry>
   <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/transfers/bilt-rewards/world-of-hyatt#2027-01-ratio</id>
+    <title>us/transfers/bilt-rewards/world-of-hyatt: /ratio changed</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/transfers/bilt-rewards/world-of-hyatt.json"/>
+    <updated>2027-01-01T00:00:00Z</updated>
+  </entry>
+  <entry>
     <id>https://github.com/momentmaker/open-points/feeds/changes/global/alliances/star-alliance#2026-12-asiana-exit</id>
     <title>Star Alliance: /members changed [unverified]</title>
     <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/global/alliances/star-alliance.json"/>
@@ -1197,12 +1203,6 @@
   <entry>
     <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/amex/business-platinum#2025-09-earn-electronics</id>
     <title>The Business Platinum Card from American Express: earn rate on electronics: new, 2x [unverified]</title>
-    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/business-platinum.json"/>
-    <updated>2025-09-18T00:00:00Z</updated>
-  </entry>
-  <entry>
-    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/amex/business-platinum#2025-09-earn-large-purchases</id>
-    <title>The Business Platinum Card from American Express: earn rate on large-purchases: new, 2x [unverified]</title>
     <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/business-platinum.json"/>
     <updated>2025-09-18T00:00:00Z</updated>
   </entry>
