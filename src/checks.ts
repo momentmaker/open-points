@@ -185,6 +185,23 @@ export function checkDates(dataset: Dataset): Issue[] {
   return issues;
 }
 
+// routes, awardPrice and eligibility answer unknown while any entity of these kinds has no state.
+const KINDS_EVERY_ANSWER_NEEDS: ReadonlySet<Kind> = new Set(["program", "transfer", "carrier", "alliance", "rule", "issuer"]);
+
+export function checkInitialNotFuture(dataset: Dataset, today: string): Issue[] {
+  const issues: Issue[] = [];
+  for (const entity of dataset.entities.values()) {
+    if (!KINDS_EVERY_ANSWER_NEEDS.has(entity.kind)) continue;
+    const { effective } = (entity.json as Timeline).initial;
+    if (toWindow(effective).end <= today) continue;
+    issues.push({
+      file: entity.file,
+      message: `initial: effective ${JSON.stringify(effective)} ends after today (${today}): until then it has no state, so routes, award prices and eligibility answer unknown for everyone; record it once it has taken effect`,
+    });
+  }
+  return issues;
+}
+
 const MIN_PLAUSIBLE_OFFER_SPEND_CENTS = 10000;
 const MIN_PLAUSIBLE_ANNUAL_FEE_CENTS = 1000;
 

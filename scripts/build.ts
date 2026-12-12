@@ -15,7 +15,7 @@ if (!today || !isValidFullDate(today)) {
   process.exit(1);
 }
 
-const issues = validate(dataDir);
+const issues = validate(dataDir, { today });
 if (issues.length > 0) {
   for (const issue of issues) console.error(`${issue.file}: ${issue.message}`);
   console.error("\nBuild stopped. Fix the issues above first.");

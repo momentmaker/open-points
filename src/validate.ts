@@ -2,8 +2,9 @@ import { existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { formatJson } from "./canonical.js";
 import { checkCharts } from "./chart-checks.js";
-import { checkAirports, checkDates, checkIdentity, checkMoneyCents, checkReferences, checkRuleCards, checkScope, checkUsCardCurrency } from "./checks.js";
+import { checkAirports, checkDates, checkIdentity, checkInitialNotFuture, checkMoneyCents, checkReferences, checkRuleCards, checkScope, checkUsCardCurrency } from "./checks.js";
 import { loadDataset, type Entity, type Issue } from "./dataset.js";
+import { localToday } from "./dates.js";
 import { TIMELINE_KINDS } from "./kinds.js";
 import { loadRedirects, redirectIssues } from "./redirects.js";
 import { findOverlaps, replaySteps, type Audience, type Timeline } from "./replay.js";
@@ -51,7 +52,7 @@ function redirectFileIssues(dataDir: string, ids: ReadonlySet<string>): Issue[] 
   }
 }
 
-export function validate(dataDir: string): Issue[] {
+export function validate(dataDir: string, opts: { today?: string } = {}): Issue[] {
   if (!existsSync(dataDir)) return [{ file: dataDir, message: "data directory not found" }];
   const { dataset, issues } = loadDataset(dataDir);
   const schemas = createSchemaValidator();
@@ -67,7 +68,7 @@ export function validate(dataDir: string): Issue[] {
   }
 
   const checked = { entities: sound };
-  issues.push(...checkIdentity(checked), ...checkDates(checked), ...checkMoneyCents(checked), ...checkUsCardCurrency(checked), ...checkReferences(checked, dataset), ...checkRuleCards(checked), ...checkAirports(checked), ...checkCharts(checked));
+  issues.push(...checkIdentity(checked), ...checkDates(checked), ...checkInitialNotFuture(checked, opts.today ?? localToday()), ...checkMoneyCents(checked), ...checkUsCardCurrency(checked), ...checkReferences(checked, dataset), ...checkRuleCards(checked), ...checkAirports(checked), ...checkCharts(checked));
   const graphIsSound = [...dataset.entities.values()].every((e) => (e.kind !== "program" && e.kind !== "transfer") || sound.has(e.id));
   if (graphIsSound) issues.push(...checkScope(checked));
   issues.push(...redirectFileIssues(dataDir, new Set(dataset.entities.keys())));
