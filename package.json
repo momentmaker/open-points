@@ -30,6 +30,7 @@
     "dist/",
     "build/",
     "data/",
+    "feeds/changes.json",
     "schema/",
     "redirects.json",
     "LICENSE",

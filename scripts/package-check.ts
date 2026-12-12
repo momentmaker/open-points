@@ -6,6 +6,7 @@ export const REQUIRED: readonly string[] = [
   "dist/src/package/cli.js",
   "build/dataset.json",
   "build/index.json",
+  "feeds/changes.json",
   "redirects.json",
   "LICENSE",
   "LICENSE-DATA",
@@ -15,7 +16,8 @@ export const REQUIRED: readonly string[] = [
 
 export const MAX_UNPACKED_BYTES = 30 * 1024 * 1024;
 
-const FORBIDDEN_FOLDERS = ["scripts", "pipelines", "site", "eval", "watch", "feeds", ".github", "src"];
+const FORBIDDEN_FOLDERS = ["scripts", "pipelines", "site", "eval", "watch", ".github", "src"];
+const SHIPPED_FEEDS = new Set(["feeds/changes.json"]);
 
 export interface PackedFile {
   path: string;
@@ -25,6 +27,7 @@ export interface PackedFile {
 function forbidden(path: string): boolean {
   const segments = path.split("/");
   if (segments.some((s) => s.startsWith(".env"))) return true;
+  if (segments[0] === "feeds") return !SHIPPED_FEEDS.has(path);
   return FORBIDDEN_FOLDERS.includes(segments[0]);
 }
 

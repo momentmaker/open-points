@@ -67,3 +67,18 @@ test("package.json ships CHANGELOG.md, which npm no longer adds on its own", () 
   const manifest = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf-8")) as { files: string[] };
   assert.ok(manifest.files.includes("CHANGELOG.md"));
 });
+
+test("a package without feeds/changes.json is missing a required file", () => {
+  const problems = packageProblems(complete().filter((f) => f.path !== "feeds/changes.json"));
+  assert.deepEqual(problems, ["missing required file: feeds/changes.json"]);
+});
+
+test("feeds/ ships only changes.json", () => {
+  const problems = packageProblems([...complete(), { path: "feeds/changes.atom", size: 100 }]);
+  assert.deepEqual(problems, ["forbidden file in the package: feeds/changes.atom"]);
+});
+
+test("package.json ships feeds/changes.json, which iexj reads for its change list", () => {
+  const manifest = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf-8")) as { files: string[] };
+  assert.ok(manifest.files.includes("feeds/changes.json"));
+});
