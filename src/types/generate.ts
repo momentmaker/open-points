@@ -12,7 +12,7 @@ type Schema = Record<string, unknown>;
 const TITLE_OVERRIDES: Record<string, string> = { date: "PartialDate" };
 
 function nameAirportCodes(schema: Schema): void {
-  const airports = (schema.$defs as Record<string, Schema>).airports;
+  const airports = (schema.$defs as Record<string, Schema> | undefined)?.airports;
   if (!airports) throw new Error("award-chart.state.schema.json has no airports def to name");
   airports.title = "AirportCodes";
 }
@@ -119,8 +119,11 @@ function dropConstraintOnlyBranches(node: unknown): unknown {
 
 // The generator lists every referrer of a shared type above it; the list is noise and churns on every schema edit.
 function stripNotes(text: string): string {
-  const note = / \* This interface was referenced by .*\n \* via the .*\n(?: \* \n)?/g;
-  return text.replace(note, "").replace(/\/\*\*\n(?: \* \n)* \*\/\n/g, "");
+  const note = / \* (?:Items: )?This interface was referenced by .*\n \* via the .*\n(?: \* \n)?/g;
+  return text
+    .replace(note, "")
+    .replace(/(?: \* \n)+ \*\/\n/g, " */\n")
+    .replace(/\/\*\*\n \*\/\n/g, "");
 }
 
 function stripRoot(text: string): string {

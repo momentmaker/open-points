@@ -42,9 +42,6 @@ distance_basis: ("trip" | "segment" | null)
 seasons: ({
 /**
  * @minItems 1
- * 
- * Items: This interface was referenced by `undefined`'s JSON-Schema
- * via the `definition` "dateRange".
  */
 [k: string]: [({
 start: FullDate
@@ -163,12 +160,10 @@ status: ("active" | "ended")
 }
 /**
  * @minItems 1
- * 
  */
 export type CardList = [Id, ...(Id)[]]
 /**
  * @minItems 1
- * 
  */
 export type Segments = [("personal" | "business" | "corporate"), ...(("personal" | "business" | "corporate"))[]]
 
@@ -225,9 +220,6 @@ effective: DateSpec
 audience: ("new" | "existing" | "all")
 /**
  * @minItems 1
- * 
- * Items: This interface was referenced by `TimelineFile`'s JSON-Schema
- * via the `definition` "change".
  */
 changes: [({
 op: "set"
@@ -399,9 +391,6 @@ months: number
 up_to?: boolean
 /**
  * @minItems 1
- * 
- * Items: This interface was referenced by `undefined`'s JSON-Schema
- * via the `definition` "reward".
  */
 rewards: [({
 type: "points"

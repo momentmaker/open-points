@@ -86,6 +86,7 @@ export function parseCliArgs(argv: string[]): CliArgs | Usage {
       continue;
     }
     if (!ALL_VALUE_FLAGS.has(name)) return { usage: `Unknown flag ${token}.` };
+    if (name in flags) return { usage: `--${name} is given more than once.` };
     const value = argv[i + 1];
     if (value === undefined || value.startsWith("--")) return { usage: `--${name} needs a value.` };
     const problem = checkedValue(name, value);
