@@ -7,23 +7,24 @@ const RELEASE = parseRelease("v0.1.0");
 
 const GITHUB = /^https:\/\/github\.com\/momentmaker\/open-points(\/(tree|blob)\/main\/[A-Za-z0-9._/-]+)?$/;
 const SITE_FILES = new Set(["https://op.iexj.com/llms.txt", "https://op.iexj.com/llms-full.txt"]);
+const NPM_PAGE = "https://www.npmjs.com/package/open-points";
 
 test("channel ids are unique and the registry has every channel", () => {
   assert.deepEqual(CHANNELS.map((c) => c.id), ["repo", "data", "schema", "llms", "llms-full", "releases", "npm", "cdn"]);
 });
 
 test("the live channels are the ones that exist today", () => {
-  assert.deepEqual(liveChannels().map((c) => c.id), ["repo", "data", "schema", "llms", "llms-full"]);
-  assert.deepEqual(CHANNELS.filter((c) => !c.live).map((c) => c.id), ["releases", "npm", "cdn"]);
+  assert.deepEqual(liveChannels().map((c) => c.id), ["repo", "data", "schema", "llms", "llms-full", "npm"]);
+  assert.deepEqual(CHANNELS.filter((c) => !c.live).map((c) => c.id), ["releases", "cdn"]);
 });
 
 test("a live channel has a url and a channel that isn't live asserts none", () => {
   for (const channel of CHANNELS) assert.equal(channel.url !== null, channel.live, channel.id);
 });
 
-test("a live channel points at a GitHub path or a file the site serves", () => {
+test("a live channel points at a GitHub path, a file the site serves or the npm package page", () => {
   for (const channel of liveChannels()) {
-    assert.ok(GITHUB.test(channel.url!) || SITE_FILES.has(channel.url!), `${channel.id}: ${channel.url}`);
+    assert.ok(GITHUB.test(channel.url!) || SITE_FILES.has(channel.url!) || channel.url === NPM_PAGE, `${channel.id}: ${channel.url}`);
   }
 });
 
@@ -44,14 +45,17 @@ test("the distribution lists live downloads only", () => {
 
 test("a release turns on the releases and cdn channels with their urls", () => {
   const live = liveChannels(channels(RELEASE));
-  assert.deepEqual(live.map((c) => c.id), ["repo", "data", "schema", "llms", "llms-full", "releases", "cdn"]);
+  assert.deepEqual(live.map((c) => c.id), ["repo", "data", "schema", "llms", "llms-full", "releases", "npm", "cdn"]);
   assert.equal(live.find((c) => c.id === "releases")!.url, "https://github.com/momentmaker/open-points/releases/tag/v0.1.0");
   assert.equal(live.find((c) => c.id === "cdn")!.url, "https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0.1.0/build/index.json");
 });
 
-test("with a release the npm package is still not live and a live channel still has a url", () => {
+test("the npm package is live with or without a release and links to its npm page", () => {
+  for (const all of [CHANNELS, channels(RELEASE)]) assert.equal(all.find((c) => c.id === "npm")!.url, NPM_PAGE);
+});
+
+test("with a release every live channel still has a url", () => {
   const all = channels(RELEASE);
-  assert.equal(all.find((c) => c.id === "npm")!.live, false);
   for (const channel of all) assert.equal(channel.url !== null, channel.live, channel.id);
 });
 
