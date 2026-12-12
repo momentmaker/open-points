@@ -22,7 +22,7 @@ The dataset's rule carries over: a wrong answer is worse than "unknown". Release
   - PATCH: data only.
 - **0.x:** a breaking change needs at least a minor bump. From 1.0.0 it needs a major.
 - **The first release is `v0.1.0`**, the version already in `package.json`. It's cut by hand. Until it exists, the weekly run only logs "No release yet; cut v<version> by hand first." and opens no issue.
-- **Weekly patch (owner decision, 2026-12-10).** Every Monday at 09:00 UTC, the release workflow compares `main` with the latest tag:
+- **Weekly patch (owner decision, 2026-12-10; moved from Mondays to Saturdays on 2026-12-12).** Every Saturday at 09:00 UTC, the release workflow compares `main` with the latest tag:
   - **No change under `data/` or `redirects.json`:** skip, with a line in the run summary.
   - **`data/` changed and nothing under `schema/` did, and `check-breaking` (§4) allows a patch:** release the next patch automatically.
   - **`schema/` changed, or `check-breaking` needs more than a patch:** don't release. Open or update one GitHub issue, labeled `release`, titled "Release needs a minor or major bump", with the `check-breaking` report. The issue closes itself on the next successful release.
