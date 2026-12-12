@@ -48,7 +48,7 @@ test("records built from a partner page pass the dataset's validation", () => {
   assert.deepEqual([...writes.keys()].sort(), ["global/carriers/q0", "global/programs/test-only-air-miles", "us/transfers/amex-mr/test-only-air-miles"]);
   assert.equal(report.proposed.length, 1);
   for (const timeline of writes.values()) writeTimeline(dataDir, timeline);
-  assert.deepEqual(validate(dataDir), []);
+  assert.deepEqual(validate(dataDir, { today: LONG_AFTER_ANY_RECORDED_DATE }), []);
 });
 
 test("a route with a filled value and a changed value on the shipped data passes validation", () => {
@@ -60,7 +60,7 @@ test("a route with a filled value and a changed value on the shipped data passes
   assert.deepEqual(report.filled.map((f) => f.fields), [["ratio"]]);
   assert.deepEqual(report.changed.map((c) => c.changes.map((x) => x.field)), [["minimum"]]);
   for (const timeline of writes.values()) writeTimeline(dataDir, timeline);
-  assert.deepEqual(validate(dataDir), []);
+  assert.deepEqual(validate(dataDir, { today: LONG_AFTER_ANY_RECORDED_DATE }), []);
 });
 
 test("a route with a card-specific ratio on the shipped data passes validation", () => {
@@ -72,7 +72,7 @@ test("a route with a card-specific ratio on the shipped data passes validation",
   const { writes, report } = buildWrites({ source: "us/programs/chase-ur", rows: [{ row, to: "global/programs/aeroplan", proposal: null, url: "https://x", sourceKind: "official-page", cardRatios }], today: LONG_AFTER_ANY_RECORDED_DATE, store });
   assert.deepEqual(report.filled.map((f) => f.fields), [["ratio_by_card"]]);
   for (const timeline of writes.values()) writeTimeline(dataDir, timeline);
-  assert.deepEqual(validate(dataDir), []);
+  assert.deepEqual(validate(dataDir, { today: LONG_AFTER_ANY_RECORDED_DATE }), []);
 });
 
 test("a carrier given its program by a partner run passes validation", () => {
@@ -89,5 +89,5 @@ test("a carrier given its program by a partner run passes validation", () => {
   const { writes, report } = buildWrites({ source: "us/programs/amex-mr", rows: [{ row, to: "global/programs/test-only-air-miles", proposal, url: "https://x", sourceKind: "official-page", cardRatios: [] }], today: LONG_AFTER_ANY_RECORDED_DATE, store: diskStore(dataDir) });
   assert.deepEqual(report.carriersFilled, [{ carrier: "global/carriers/q0", program: "global/programs/test-only-air-miles" }]);
   for (const timeline of writes.values()) writeTimeline(dataDir, timeline);
-  assert.deepEqual(validate(dataDir), []);
+  assert.deepEqual(validate(dataDir, { today: LONG_AFTER_ANY_RECORDED_DATE }), []);
 });

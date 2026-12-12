@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { BASIC, PREMIER } from "./fixtures.js";
+import { BASIC, event, PREMIER } from "./fixtures.js";
 import { AIR, BANK, ENDED_TRANSFER, HOTEL_PROGRAM, programDataset, SILENT_AIR, SOLO_AIR, transfer } from "./program-fixtures.js";
 import { cardsKey, cardRatio, durationText, opensTo, pairWords, ratioGroups, sharedGate, transferChangeText, transferLines, type TransferLine } from "./transfers.js";
 
@@ -69,6 +69,19 @@ test("an ended transfer carries its status and the date it ended", () => {
 test("a transfer that hasn't started yet has no line", () => {
   const ds = programDataset([transfer(HOTEL_PROGRAM, SOLO_AIR, {}, [], "2027-01-01")]);
   assert.equal(transferLines(ds, TODAY).some((l) => l.id === "us/transfers/test-hotel/solo-air"), false);
+});
+
+test("an announced transfer carries its status and the date it starts", () => {
+  const starts = event("2027-01-starts", "2027-01-15", [{ op: "set", path: "/status", from: "announced", to: "active" }], { audience: "all" });
+  const ds = programDataset([transfer(HOTEL_PROGRAM, SOLO_AIR, { status: "announced" }, [starts], "2026-12-01")]);
+  const l = transferLines(ds, TODAY).find((x) => x.id === "us/transfers/test-hotel/solo-air")!;
+  assert.deepEqual([l.status, l.starts, l.ended], ["announced", { start: "2027-01-15", end: "2027-01-15" }, null]);
+  assert.equal(transferLines(ds, "2027-01-15").find((x) => x.id === "us/transfers/test-hotel/solo-air")!.status, "active");
+});
+
+test("an announced transfer becoming active reads as a start", () => {
+  const change = { op: "set" as const, path: "/status", from: "announced", to: "active" };
+  assert.equal(transferChangeText(programDataset(), change, pairWords("Test Hotel → Solo Air"), TODAY), "Test Hotel → Solo Air transfers start");
 });
 
 test("a card can use a transfer that isn't gated, or is gated to it, at its own ratio", () => {

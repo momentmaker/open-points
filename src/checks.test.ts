@@ -1,8 +1,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { checkIdentity, checkMoneyCents, checkUsCardCurrency, checkReferences, checkRuleCards, checkScope } from "./checks.js";
+import { checkIdentity, checkInitialNotFuture, checkMoneyCents, checkUsCardCurrency, checkReferences, checkRuleCards, checkScope } from "./checks.js";
 import { loadDataset } from "./dataset.js";
-import { airlineProgramState, cardState, event, issuerState, ruleState, smallWorld, timeline, tl, writeData } from "./test-fixtures.js";
+import { airlineProgramState, cardState, chartWorld, event, issuerState, ruleState, smallWorld, timeline, tl, writeData } from "./test-fixtures.js";
 
 const CARD = "us/cards/test-bank/test-card";
 
@@ -218,4 +218,48 @@ test("non-USD money in an event, a cap, a minimum purchase, an offer or a credit
 
 test("US cards in USD pass the currency check", () => {
   assert.deepEqual(checkUsCardCurrency(load(smallWorld())), []);
+});
+
+const TODAY = "2026-12-12";
+const RULE = "us/rules/test-bank/test-rule";
+
+function worldWithRule() {
+  const world = chartWorld();
+  world[RULE] = timeline("rule", RULE, ruleState());
+  return world;
+}
+
+test("an initial state that starts after today is reported for every kind the tools depend on", () => {
+  const ids = ["global/programs/xa-miles", "global/transfers/hotel-points/xa-miles", "global/carriers/xa", "global/alliances/test-alliance", RULE, "us/issuers/test-bank"];
+  for (const id of ids) {
+    const world = worldWithRule();
+    tl(world, id).initial.effective = "2026-12-13";
+    assert.deepEqual(
+      checkInitialNotFuture(load(world), TODAY).map((i) => i.message),
+      [`initial: effective "2026-12-13" ends after today (${TODAY}): until then it has no state, so routes, award prices and eligibility answer unknown for everyone; record it once it has taken effect, or for a transfer, record it now as announced with an event that makes it active`],
+      id,
+    );
+  }
+});
+
+test("an initial window or month that hasn't ended by today is reported", () => {
+  for (const effective of ["2026-12", "2026", { not_before: "2026-12-01", not_after: "2026-12-20" }]) {
+    const world = worldWithRule();
+    tl(world, "global/programs/xa-miles").initial.effective = effective;
+    assert.equal(checkInitialNotFuture(load(world), TODAY).length, 1, JSON.stringify(effective));
+  }
+});
+
+test("an initial state that has taken effect by today is fine", () => {
+  for (const effective of ["2026-12-12", "2026-11", { not_before: "2026-12-01", not_after: "2026-12-12" }]) {
+    const world = worldWithRule();
+    tl(world, "global/programs/xa-miles").initial.effective = effective;
+    assert.deepEqual(checkInitialNotFuture(load(world), TODAY), [], JSON.stringify(effective));
+  }
+});
+
+test("a card or a chart may start after today, since only its own answers wait for it", () => {
+  const world = worldWithRule();
+  for (const id of [CARD, "global/award-charts/xa-miles", "global/hotel-charts/hotel-points"]) tl(world, id).initial.effective = "2027-01-01";
+  assert.deepEqual(checkInitialNotFuture(load(world), TODAY), []);
 });

@@ -605,3 +605,20 @@ test("a redirects.json with invalid JSON is reported", () => {
 function messages0(dataDir: string): string {
   return validate(dataDir).map((i) => `${i.file}: ${i.message}`).join("\n");
 }
+
+test("an announced transfer recorded before it starts is valid, with the event that makes it active dated ahead", () => {
+  const world = smallWorld();
+  const transfer = tl(world, "us/transfers/test-points/xa-miles");
+  transfer.initial.effective = "2026-12-10";
+  transfer.initial.state.status = "announced";
+  transfer.events = [event("2027-01-starts", "2027-01-15", [{ op: "set", path: "/status", from: "announced", to: "active" }])];
+  assert.deepEqual(validate(writeData(world), { today: "2026-12-12" }), []);
+});
+
+test("an initial state that starts after the run's today is reported, and the same file passes once that day comes", () => {
+  const world = smallWorld();
+  tl(world, "global/programs/xa-miles").initial.effective = "2026-12-13";
+  const dir = writeData(world);
+  assert.match(validate(dir, { today: "2026-12-12" }).map((i) => i.message).join("\n"), /initial: effective "2026-12-13" ends after today \(2026-12-12\)/);
+  assert.deepEqual(validate(dir, { today: "2026-12-13" }), []);
+});

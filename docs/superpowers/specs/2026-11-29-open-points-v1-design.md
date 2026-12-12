@@ -241,7 +241,7 @@ Money is always `{ "amount": <integer minor units>, "currency": "<ISO 4217>" }`,
 - `annual_cap`: integer points, `"none"` or `null`
 - `transfer_time`: `{ "min_hours": <int>, "max_hours": <int> }` or `null`
 - `requires_any_card`: a list of card ids. `[]` means no card is required; `null` means unknown
-- `status`: `active` or `ended`
+- `status`: `announced`, `active` or `ended`. A transfer announced before it starts is recorded as `announced` from the announcement date, with a dated event that sets it to `active` on its start date; routes ignore it until then.
 
 Multi-hop routes, such as Japanese point-site chains, are separate transfers that chain together. When a route closes, the relevant hop gets `status: ended`.
 
@@ -394,6 +394,7 @@ Runs on GitHub Actions: steps 1–2 (pages) once a week, step 3 (feeds) every da
   - replay consistency: each `from` matches the replayed state, and a mismatch reports the missing event
   - every event has at least one source
   - quotes appear only on primary sources
+  - a program, transfer, carrier, alliance, rule or issuer has taken effect: its `initial.effective` (the end of a window, month or year) is on or before the day validate runs. Until then it has no state, and `routes`, `awardPrice` and `eligibility` would answer unknown for everyone. A card or chart may start later, because only its own answers wait for it.
 - **Extraction accuracy set:** about 20 hand-verified snapshots with expected field values. The real pages stay in the private cache; committed test fixtures are synthetic. The set runs before the backfill starts and again whenever a prompt changes. The pass threshold is set in the implementation plan.
 - **Acceptance test:** the flagship backfill has to reproduce known histories. One example is the Sapphire Reserve annual fee: $450 at launch in 2016, $550 in January 2020, $795 for new applicants in June 2025.
 - **Dry-run mode:** both pipelines can write the PR content to a local file without calling GitHub.

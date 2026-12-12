@@ -55,6 +55,7 @@ const chartFaq = faq("chart");
 const endedWhen = (line: TransferLine) => {
   return line.ended ? windowText(line.ended) : "date not recorded";
 };
+const startsWhen = (line: TransferLine) => (line.starts ? `starts ${windowText(line.starts)}` : "start date not announced");
 ---
 
 <EntityPage
@@ -158,6 +159,17 @@ const endedWhen = (line: TransferLine) => {
       {v.transfersOut.length > 0 && (
         <TransferTable lines={v.transfersOut} side="to" caption={`Programs ${v.name} transfers to`} showCards={!gate && gated(v.transfersOut)} />
       )}
+    </section>
+  )}
+
+  {v.announced.length > 0 && (
+    <section aria-labelledby="announced">
+      <h2 id="announced">Which transfers are announced?</h2>
+      <ul class="names">
+        {v.announced.map((line) => (
+          <li><a href={line.from.path}>{line.from.name}</a> to <a href={line.to.path}>{line.to.name}</a>, {startsWhen(line)}</li>
+        ))}
+      </ul>
     </section>
   )}
 

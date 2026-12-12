@@ -603,7 +603,7 @@ requires_any_card: (Id[] | null)
 ratio_by_card: ({
 [k: string]: Ratio | undefined
 } | null)
-status: ("active" | "ended")
+status: ("announced" | "active" | "ended")
 }
 export interface Ratio {
 from: number
