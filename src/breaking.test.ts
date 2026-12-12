@@ -211,15 +211,51 @@ test("an existing optional property required by a then branch is breaking", () =
   assertChange(report, `${STATE}#/allOf/0/then/required`, "major", /new required property "extra"/);
 });
 
-test("a property required by a definition a then branch reaches through $ref is breaking", () => {
-  const withThenRef = (extra: Json) =>
-    changed((t) => {
-      t.schemas[STATE].$defs.extra = extra;
-      t.schemas[STATE].allOf[0].then = { $ref: "#/$defs/extra" };
-    });
-  const before = withThenRef({ additionalProperties: false, properties: { business: { type: "null" } } });
-  const after = withThenRef({ additionalProperties: false, properties: { business: { type: "null" }, extra: { type: "string" } }, required: ["extra"] });
-  assertChange(compareTrees(before, after, "1.0.0"), `${STATE}#/$defs/extra/required`, "major", /new required property "extra"/);
+function withBranchRef(branch: (state: Json) => void, extra: Json): Tree {
+  return changed((t) => {
+    t.schemas[STATE].$defs.extra = extra;
+    branch(t.schemas[STATE]);
+  });
+}
+
+const CLOSED_EXTRA = { type: "object", additionalProperties: false, properties: { note: { type: "string" } } };
+const CLOSED_EXTRA_REQUIRING = { type: "object", additionalProperties: false, properties: { note: { type: "string" }, added: { type: "string" } }, required: ["added"] };
+
+test("a new required property on a closed definition a then branch reaches through $ref is a minor change", () => {
+  const branch = (state: Json) => (state.allOf[0].then = { properties: { business: { $ref: "#/$defs/extra" } } });
+  const report = compareTrees(withBranchRef(branch, CLOSED_EXTRA), withBranchRef(branch, CLOSED_EXTRA_REQUIRING), "1.0.0");
+  assertChange(report, `${STATE}#/$defs/extra/required`, "minor", /new required property "added"/);
+  assert.equal(report.minimum, "minor");
+});
+
+test("a new required property on a closed definition an allOf entry reaches through $ref is a minor change", () => {
+  const branch = (state: Json) => state.allOf.push({ properties: { business: { anyOf: [{ $ref: "#/$defs/extra" }, { type: "null" }] } } });
+  const report = compareTrees(withBranchRef(branch, CLOSED_EXTRA), withBranchRef(branch, CLOSED_EXTRA_REQUIRING), "1.0.0");
+  assertChange(report, `${STATE}#/$defs/extra/required`, "minor", /new required property "added"/);
+});
+
+test("a new required property on a closed definition an if condition reaches through $ref is breaking, since data can switch branches", () => {
+  const branch = (state: Json) => (state.allOf[0].if = { properties: { business: { $ref: "#/$defs/extra" } }, required: ["business"] });
+  const report = compareTrees(withBranchRef(branch, CLOSED_EXTRA), withBranchRef(branch, CLOSED_EXTRA_REQUIRING), "1.0.0");
+  assertChange(report, `${STATE}#/$defs/extra/required`, "major", /new required property "added"/);
+});
+
+test("a new required property on a closed definition a not reaches through $ref is breaking", () => {
+  const branch = (state: Json) => (state.properties.business = { not: { $ref: "#/$defs/extra" } });
+  const report = compareTrees(withBranchRef(branch, CLOSED_EXTRA), withBranchRef(branch, CLOSED_EXTRA_REQUIRING), "1.0.0");
+  assertChange(report, `${STATE}#/$defs/extra/required`, "major", /new required property "added"/);
+});
+
+test("a new required, nullable field on the real card business definition, reached from an else branch, is a minor change", () => {
+  const dir = join(dirname(fileURLToPath(import.meta.url)), "..", "schema", "v0");
+  const schemas = (): Record<string, Json> =>
+    Object.fromEntries(readdirSync(dir).map((file) => [`schema/v0/${file}`, JSON.parse(readFileSync(join(dir, file), "utf-8"))]));
+  const after = schemas();
+  const business = after["schema/v0/card.state.schema.json"].$defs.business;
+  business.properties.new_field = { type: ["boolean", "null"] };
+  business.required.push("new_field");
+  const report = compareTrees({ ...baseTree(), schemas: schemas() }, { ...baseTree(), schemas: after }, "1.0.0");
+  assert.deepEqual(report.changes, [{ pointer: "schema/v0/card.state.schema.json#/$defs/business/required", what: 'new required property "new_field"', minimum: "minor" }]);
 });
 
 test("an overlay requiring a property of its $ref base is breaking", () => {
@@ -516,9 +552,26 @@ test("an unknown keyword change is breaking", () => {
   assertChange(report, `${P}/tags/contains`, "major", /unclassified/);
 });
 
-test("a changed annotation is breaking because it is not classified", () => {
+test("a changed $id is breaking, since $refs resolve against it", () => {
   const report = compare(changed((t) => (t.schemas[STATE].$id = "other.schema.json")));
   assertChange(report, `${STATE}#/$id`, "major", /unclassified/);
+});
+
+test("annotations added, changed or removed are not changes to the format", () => {
+  const report = compare(
+    changed((t) => {
+      const state = t.schemas[STATE];
+      Object.assign(state, { title: "Thing", description: "A thing.", $comment: "note" });
+      Object.assign(state.properties.name, { description: "Its name.", examples: ["A"], default: "A", deprecated: true, readOnly: true, writeOnly: false });
+      Object.assign(state.$defs.money, { title: "Money" });
+    }),
+  );
+  assert.deepEqual(report.changes, []);
+});
+
+test("an annotation next to a real change doesn't hide it", () => {
+  const report = compare(changed((t) => Object.assign(t.schemas[STATE].properties.name, { description: "Its name.", minLength: 2 })));
+  assert.deepEqual(report.changes.map((c) => [c.pointer, c.minimum]), [[`${P}/name/minLength`, "major"]]);
 });
 
 test("items are walked", () => {

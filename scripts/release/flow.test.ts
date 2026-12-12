@@ -30,7 +30,6 @@ const OUTWARD: ReadonlySet<keyof Effects> = new Set([
   "publishPackage",
 ]);
 
-
 const FILES = ["/tmp/out/open-points.sqlite", "/tmp/out/open-points-build.tar.gz", "/tmp/out/SHA256SUMS"];
 const COMPLETE: ReleaseState = { isDraft: false, assets: FILES.map((file) => ({ name: file.split("/").pop()!, state: "uploaded" })) };
 

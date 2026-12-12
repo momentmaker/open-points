@@ -615,16 +615,6 @@
       }
     },
     {
-      "id": "us/cards/amex/business-platinum#2026-12-offers-public",
-      "title": "The Business Platinum Card from American Express: public welcome offer: up to 100,000 points after $15,000 in 3 months → up to 300,000 points after $20,000 in 3 months (new applicants)",
-      "content_text": "The Business Platinum Card from American Express: public welcome offer: up to 100,000 points after $15,000 in 3 months → up to 300,000 points after $20,000 in 3 months (new applicants)",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/business-platinum.json",
-      "date_published": "2026-12-02T00:00:00Z",
-      "_open_points": {
-        "verified": true
-      }
-    },
-    {
       "id": "us/cards/capital-one/venture-x-business#2026-12-offers-public",
       "title": "Capital One Venture X Business: public welcome offer: 150,000 points after $30,000 in 3 months → 150,000 points after $40,000 in 4 months (new applicants)",
       "content_text": "Capital One Venture X Business: public welcome offer: 150,000 points after $30,000 in 3 months → 150,000 points after $40,000 in 4 months (new applicants)",
@@ -1275,10 +1265,10 @@
       }
     },
     {
-      "id": "us/cards/chase/sapphire-reserve-business#2026-07-offers-public",
-      "title": "Chase Sapphire Reserve for Business: public welcome offer: 150,000 points after $20,000 in 3 months → 200,000 points after $30,000 in 6 months (new applicants)",
-      "content_text": "Chase Sapphire Reserve for Business: public welcome offer: 150,000 points after $20,000 in 3 months → 200,000 points after $30,000 in 6 months (new applicants)",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/sapphire-reserve-business.json",
+      "id": "us/cards/amex/business-platinum#2026-12-offers-public",
+      "title": "The Business Platinum Card from American Express: public welcome offer: up to 100,000 points after $15,000 in 3 months → up to 300,000 points after $20,000 in 3 months (new applicants)",
+      "content_text": "The Business Platinum Card from American Express: public welcome offer: up to 100,000 points after $15,000 in 3 months → up to 300,000 points after $20,000 in 3 months (new applicants)",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/business-platinum.json",
       "date_published": "2026-07-13T00:00:00Z",
       "_open_points": {
         "verified": true
@@ -1302,6 +1292,16 @@
       "date_published": "2026-07-01T00:00:00Z",
       "_open_points": {
         "verified": false
+      }
+    },
+    {
+      "id": "us/cards/chase/sapphire-reserve-business#2026-07-offers-public",
+      "title": "Chase Sapphire Reserve for Business: public welcome offer: 150,000 points after $20,000 in 3 months → 200,000 points after $30,000 in 6 months (new applicants)",
+      "content_text": "Chase Sapphire Reserve for Business: public welcome offer: 150,000 points after $20,000 in 3 months → 200,000 points after $30,000 in 6 months (new applicants)",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/sapphire-reserve-business.json",
+      "date_published": "2026-06-30T00:00:00Z",
+      "_open_points": {
+        "verified": true
       }
     },
     {
@@ -1605,16 +1605,6 @@
       }
     },
     {
-      "id": "us/cards/chase/sapphire-reserve-business#2026-02-offers-public",
-      "title": "Chase Sapphire Reserve for Business: public welcome offer: 200,000 points after $30,000 in 6 months → 150,000 points after $20,000 in 3 months (new applicants)",
-      "content_text": "Chase Sapphire Reserve for Business: public welcome offer: 200,000 points after $30,000 in 6 months → 150,000 points after $20,000 in 3 months (new applicants)",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/sapphire-reserve-business.json",
-      "date_published": "2026-02-08T00:00:00Z",
-      "_open_points": {
-        "verified": true
-      }
-    },
-    {
       "id": "us/cards/chase/united-explorer#2026-02-offers-public",
       "title": "United℠ Explorer Card: public welcome offer: 60,000 points after $3,000 in 3 months → 70,000 points after $3,000 in 3 months (new applicants)",
       "content_text": "United℠ Explorer Card: public welcome offer: 60,000 points after $3,000 in 3 months → 70,000 points after $3,000 in 3 months (new applicants)",
@@ -1630,6 +1620,16 @@
       "content_text": "The Platinum Card from American Express: public welcome offer: up to 175,000 points after $8,000 in 6 months → up to 175,000 points after $12,000 in 6 months (new applicants)",
       "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/platinum.json",
       "date_published": "2026-02-05T00:00:00Z",
+      "_open_points": {
+        "verified": true
+      }
+    },
+    {
+      "id": "us/cards/chase/sapphire-reserve-business#2026-02-offers-public",
+      "title": "Chase Sapphire Reserve for Business: public welcome offer: 200,000 points after $30,000 in 6 months → 150,000 points after $20,000 in 3 months (new applicants)",
+      "content_text": "Chase Sapphire Reserve for Business: public welcome offer: 200,000 points after $30,000 in 6 months → 150,000 points after $20,000 in 3 months (new applicants)",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/sapphire-reserve-business.json",
+      "date_published": "2026-01-31T00:00:00Z",
       "_open_points": {
         "verified": true
       }
