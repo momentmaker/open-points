@@ -89,9 +89,9 @@ const BASE_CHANNELS: readonly Channel[] = [
   {
     id: "npm",
     name: "npm package",
-    url: null,
-    description: "The dataset and its schemas as a package.",
-    live: false,
+    url: "https://www.npmjs.com/package/open-points",
+    description: "The dataset, its schemas and types, a library and a command-line tool, installed with npm i open-points.",
+    live: true,
   },
   {
     id: "cdn",
