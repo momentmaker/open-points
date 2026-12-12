@@ -1,7 +1,39 @@
 {
   "$schema": "https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0/schema/v0/transfer.schema.json",
   "id": "us/transfers/bilt-rewards/world-of-hyatt",
-  "events": [],
+  "events": [
+    {
+      "announced": "2026-09-30",
+      "audience": "all",
+      "changes": [
+        {
+          "from": {
+            "from": 1,
+            "to": 1
+          },
+          "op": "set",
+          "path": "/ratio",
+          "to": {
+            "from": 4,
+            "to": 3
+          }
+        }
+      ],
+      "effective": "2027-01-01",
+      "key": "2027-01-ratio",
+      "note": "Bilt's World of Hyatt partner page has carried this notice since September 30, 2026 (the notice's creation time in the page data).",
+      "sources": [
+        {
+          "accessed": "2026-12-12",
+          "archive_url": "https://web.archive.org/web/20261212173046/https://www.bilt.com/rewards/partner/world-of-hyatt",
+          "kind": "official-page",
+          "quote": "The transfer ratio for World of Hyatt will change to 4:3 beginning January 1, 2027",
+          "type": "primary",
+          "url": "https://www.bilt.com/rewards/partner/world-of-hyatt"
+        }
+      ]
+    }
+  ],
   "initial": {
     "effective": "2026-12-07",
     "sources": [

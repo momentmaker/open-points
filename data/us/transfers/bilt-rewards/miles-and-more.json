@@ -1,0 +1,35 @@
+{
+  "$schema": "https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0/schema/v0/transfer.schema.json",
+  "id": "us/transfers/bilt-rewards/miles-and-more",
+  "events": [],
+  "initial": {
+    "effective": "2026-12-10",
+    "sources": [
+      {
+        "accessed": "2026-12-12",
+        "archive_url": null,
+        "kind": "press-release",
+        "quote": "Beginning today, Bilt Members can transfer Bilt Points to Miles of the Lufthansa Group’s loyalty program Miles & More at a 1:1 ratio",
+        "type": "primary",
+        "url": "https://newsroom.biltrewards.com/revamped-travel-experience"
+      }
+    ],
+    "state": {
+      "annual_cap": null,
+      "block_bonus": null,
+      "fee": null,
+      "from": "us/programs/bilt-rewards",
+      "increment": null,
+      "minimum": null,
+      "ratio": {
+        "from": 1,
+        "to": 1
+      },
+      "ratio_by_card": null,
+      "requires_any_card": [],
+      "status": "active",
+      "to": "global/programs/miles-and-more",
+      "transfer_time": null
+    }
+  }
+}
