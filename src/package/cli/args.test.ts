@@ -82,3 +82,11 @@ test("search takes several words as one text", () => {
   assert.ok(!("usage" in parsed));
   assert.deepEqual(parsed.positionals, ["chase", "sapphire"]);
 });
+
+test("a value flag given twice gives usage instead of keeping the last one", () => {
+  assert.equal(usage(["card", "us/cards/a/b", "--as-of", "2026-01-01", "--as-of", "2026-02-01"]), "--as-of is given more than once.");
+});
+
+test("a boolean flag given twice is the same as once", () => {
+  assert.deepEqual(parseCliArgs(["card", "us/cards/a/b", "--json", "--json"]), { command: "card", positionals: ["us/cards/a/b"], flags: { json: true } });
+});

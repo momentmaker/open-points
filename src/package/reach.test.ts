@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { existsSync, mkdtempSync, readFileSync } from "node:fs";
+import { existsSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -61,11 +61,15 @@ test("the CLI's runner reaches no node: module, so tests can run it in process",
 
 test("the build compiles both entries with declarations", { skip: process.env.SKIP_TSC_BUILD === "1" }, () => {
   const out = mkdtempSync(join(tmpdir(), "op-tsc-"));
-  const run = spawnSync("npx", ["tsc", "-p", "tsconfig.build.json", "--outDir", out], { cwd: root, encoding: "utf-8" });
-  assert.equal(run.status, 0, run.stdout + run.stderr);
-  for (const entry of ["node", "core", "cli"]) {
-    for (const ext of ["js", "d.ts"]) {
-      assert.ok(existsSync(join(out, "src", "package", `${entry}.${ext}`)), `${entry}.${ext}`);
+  try {
+    const run = spawnSync("npx", ["tsc", "-p", "tsconfig.build.json", "--outDir", out], { cwd: root, encoding: "utf-8" });
+    assert.equal(run.status, 0, run.stdout + run.stderr);
+    for (const entry of ["node", "core", "cli"]) {
+      for (const ext of ["js", "d.ts"]) {
+        assert.ok(existsSync(join(out, "src", "package", `${entry}.${ext}`)), `${entry}.${ext}`);
+      }
     }
+  } finally {
+    rmSync(out, { recursive: true, force: true });
   }
 });

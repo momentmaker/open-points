@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
 import { generateTypes } from "./generate.js";
@@ -49,4 +50,23 @@ test("no exported type name ends in a digit", () => {
 
 test("no exported type shadows a global", () => {
   assert.equal(declarations(committed, "Date"), 0);
+});
+
+test("an award-chart state schema without $defs stops with a clear error", async () => {
+  const dir = mkdtempSync(join(tmpdir(), "op-types-"));
+  try {
+    cpSync(schemaDir, dir, { recursive: true });
+    const file = join(dir, "award-chart.state.schema.json");
+    const schema = JSON.parse(readFileSync(file, "utf-8"));
+    delete schema.$defs;
+    writeFileSync(file, JSON.stringify(schema));
+    await assert.rejects(generateTypes(dir), { message: "award-chart.state.schema.json has no airports def to name" });
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("no generator note about which schema referenced a type is left in a doc comment", () => {
+  assert.doesNotMatch(committed, /referenced by/);
+  assert.doesNotMatch(committed, / \* \n \*\//);
 });

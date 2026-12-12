@@ -4,7 +4,6 @@ import { mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from "node
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
-import { localToday } from "../dates.js";
 import { loadDataset, stateOf } from "../dataset.js";
 import { TIMELINE_KINDS, type Kind } from "../kinds.js";
 
@@ -31,8 +30,9 @@ test("the three largest real files of each kind fit the generated types", () => 
       .slice(0, 3);
     assert.equal(largest.length > 0, true, `no ${kind} files under data/`);
     for (const entity of largest) {
-      const state = stateOf(entity, { asOf: localToday(), audience: "new" });
-      if (state) declare(`${PASCAL[kind]}State`, state);
+      const state = stateOf(entity, { audience: "new" });
+      assert.notEqual(state, null, `${entity.id} replays to no state`);
+      declare(`${PASCAL[kind]}State`, state);
       declare(`${PASCAL[kind]}Timeline`, entity.json);
     }
   }

@@ -34,7 +34,10 @@ function isMoneyHolder(value: Record<string, unknown>): value is { amount: numbe
   return typeof value.amount === "number" && typeof value.currency === "string";
 }
 
-function leaves(value: unknown, pointer: string, out: Array<[string, string]>): void {
+// A line is [its pointer, its text, the pointers it stands for]; a money line also stands for its currency.
+type Line = [string, string, string[]];
+
+function leaves(value: unknown, pointer: string, out: Line[]): void {
   if (Array.isArray(value) && value.length > 0) {
     value.forEach((item, index) => leaves(item, `${pointer}/${index}`, out));
     return;
@@ -45,7 +48,7 @@ function leaves(value: unknown, pointer: string, out: Array<[string, string]>): 
     for (const [key, child] of Object.entries(record)) {
       if (holder && key === "currency") continue;
       if (holder && key === "amount") {
-        out.push([`${pointer}/amount`, money(record.amount as number, record.currency as string) ?? `${record.amount} ${record.currency}`]);
+        out.push([`${pointer}/amount`, money(record.amount as number, record.currency as string) ?? `${record.amount} ${record.currency}`, [`${pointer}/amount`, `${pointer}/currency`]]);
         continue;
       }
       leaves(child, `${pointer}/${pointerSegment(key)}`, out);
@@ -53,16 +56,16 @@ function leaves(value: unknown, pointer: string, out: Array<[string, string]>): 
     return;
   }
   const empty = Array.isArray(value) ? "[]" : typeof value === "object" && value !== null ? "{}" : null;
-  out.push([pointer, empty ?? leafText(value)]);
+  out.push([pointer, empty ?? leafText(value), [pointer]]);
 }
 
 const isUncertain = (pointer: string, uncertain: string[]) =>
   uncertain.some((path) => pointer === path || pointer.startsWith(`${path}/`) || path.startsWith(`${pointer}/`));
 
 export function stateLines(state: unknown, uncertain: string[]): string[] {
-  const out: Array<[string, string]> = [];
+  const out: Line[] = [];
   leaves(state, "", out);
-  return out.map(([pointer, text]) => `${pointer === "" ? "/" : pointer}: ${text}${isUncertain(pointer, uncertain) ? " (uncertain)" : ""}`);
+  return out.map(([pointer, text, covers]) => `${pointer === "" ? "/" : pointer}: ${text}${covers.some((p) => isUncertain(p, uncertain)) ? " (uncertain)" : ""}`);
 }
 
 export function foundLines(dataset: Dataset, found: Found<unknown>): string[] {
