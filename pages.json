@@ -241,10 +241,10 @@
   },
   "https://creditcards.chase.com/travel-credit-cards/world-of-hyatt-credit-card": {
     "changed": "2026-12-07",
-    "checked": "2026-12-07",
+    "checked": "2026-12-12",
     "failing": false,
     "hash": "cb8a7bc2010e6bf85a9ae133e3a82d834d739ca43feb132ee7802b6d1e294e01",
-    "okStreak": 1,
+    "okStreak": 2,
     "saved": null
   },
   "https://creditcards.wellsfargo.com/active-cash-credit-card/": {
