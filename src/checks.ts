@@ -196,7 +196,7 @@ export function checkInitialNotFuture(dataset: Dataset, today: string): Issue[] 
     if (toWindow(effective).end <= today) continue;
     issues.push({
       file: entity.file,
-      message: `initial: effective ${JSON.stringify(effective)} ends after today (${today}): until then it has no state, so routes, award prices and eligibility answer unknown for everyone; record it once it has taken effect`,
+      message: `initial: effective ${JSON.stringify(effective)} ends after today (${today}): until then it has no state, so routes, award prices and eligibility answer unknown for everyone; record it once it has taken effect, or for a transfer, record it now as announced with an event that makes it active`,
     });
   }
   return issues;

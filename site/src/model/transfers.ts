@@ -16,11 +16,12 @@ export interface TransferLine {
   ratioByCard: { card: Named; ratio: string }[];
   requiresAnyCard: Named[] | null;
   cardRuleRecorded: boolean;
-  status: "active" | "ended";
+  status: "announced" | "active" | "ended";
   transferTime: string | null;
   minimum: number | "none" | null;
   fee: string | null;
   fromType: string;
+  starts: { start: string; end: string } | null;
   ended: { start: string; end: string } | null;
 }
 
@@ -51,8 +52,8 @@ export function durationText(time: Hours | null): string | null {
   return `${n(min)} to ${n(max)} ${units}`;
 }
 
-function endedWindow(entity: Entity): TransferLine["ended"] {
-  const events = (entity.json as Timeline).events.filter((e) => e.changes.some((c) => c.path === "/status" && "to" in c && c.to === "ended"));
+function statusWindow(entity: Entity, to: TransferState["status"]): { start: string; end: string } | null {
+  const events = (entity.json as Timeline).events.filter((e) => e.changes.some((c) => c.path === "/status" && "to" in c && c.to === to));
   const last = events.at(-1);
   return last ? toWindow(last.effective) : null;
 }
@@ -101,7 +102,8 @@ function lineOf(dataset: Dataset, entity: Entity, state: TransferState, today: s
     minimum: minimumOf(state.minimum),
     fee: feeText(state.fee),
     fromType: programType(dataset, state.from, today),
-    ended: state.status === "ended" ? endedWindow(entity) : null,
+    starts: state.status === "announced" ? statusWindow(entity, "active") : null,
+    ended: state.status === "ended" ? statusWindow(entity, "ended") : null,
   };
 }
 
@@ -159,6 +161,7 @@ export interface TransferWords {
   fee: string;
   ended: string;
   reopened: string;
+  starts: string;
 }
 
 function sideWords(direction: "to" | "from", other: string): TransferWords {
@@ -170,11 +173,12 @@ function sideWords(direction: "to" | "from", other: string): TransferWords {
     fee: `Transfer fee ${direction} ${other}:`,
     ended: `${subject} ended`,
     reopened: `${subject} reopened`,
+    starts: `${subject} start`,
   };
 }
 
 export function pairWords(pair: string): TransferWords {
-  return { subject: `${pair} transfers`, ratio: `${pair}: ratio`, perCard: `${pair}: per-card ratios`, fee: `${pair}: fee`, ended: `${pair} transfers end`, reopened: `${pair} transfers start` };
+  return { subject: `${pair} transfers`, ratio: `${pair}: ratio`, perCard: `${pair}: per-card ratios`, fee: `${pair}: fee`, ended: `${pair} transfers end`, reopened: `${pair} transfers start`, starts: `${pair} transfers start` };
 }
 
 export function transferChangeText(dataset: Dataset, change: Change, words: TransferWords, today: string): string | null {
@@ -189,7 +193,7 @@ export function transferChangeText(dataset: Dataset, change: Change, words: Tran
   if (change.path === "/ratio") return `${words.ratio} ${ratioText(before as Ratio | null) ?? "not recorded"} → ${ratioText(after as Ratio | null) ?? "not recorded"}`;
   if (change.path === "/fee") return `${words.fee} ${feeText(before as TransferState["fee"]) ?? "not recorded"} → ${feeText(after as TransferState["fee"]) ?? "not recorded"}`;
   if (change.path === "/status" && after === "ended") return words.ended;
-  if (change.path === "/status" && after === "active") return words.reopened;
+  if (change.path === "/status" && after === "active") return before === "announced" ? words.starts : words.reopened;
   if (change.path === "/ratio_by_card") return `${words.perCard} changed`;
   return null;
 }

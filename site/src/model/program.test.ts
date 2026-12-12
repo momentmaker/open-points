@@ -54,6 +54,17 @@ test("an ended transfer doesn't reach the program it used to feed", () => {
   assert.deepEqual(ids(v.ended), [ENDED_TRANSFER]);
 });
 
+test("an announced transfer is listed apart on both programs until it starts", () => {
+  const starts = event("2027-01-starts", "2027-01-15", [{ op: "set", path: "/status", from: "announced", to: "active" }], { audience: "all" });
+  const ds = programDataset([transfer(HOTEL_PROGRAM, SOLO_AIR, { status: "announced" }, [starts], "2026-12-01")]);
+  const hotel = programView(ds, HOTEL_PROGRAM, TODAY);
+  assert.deepEqual([ids(hotel.announced), hotel.transfersOut.some((t) => t.to.id === SOLO_AIR)], [["us/transfers/test-hotel/solo-air"], false]);
+  assert.deepEqual(ids(programView(ds, SOLO_AIR, TODAY).announced), ["us/transfers/test-hotel/solo-air"]);
+  const later = programView(ds, HOTEL_PROGRAM, "2027-01-15");
+  assert.deepEqual([later.announced, later.transfersOut.some((t) => t.to.id === SOLO_AIR)], [[], true]);
+  assert.equal(later.basics.timeline.find((t) => t.end === "2027-01-15")?.text, "Transfers to Solo Air start");
+});
+
 test("an airline program names its operator and alliance, and the airlines it can book", () => {
   const v = programView(programDataset(), AIR, TODAY);
   assert.deepEqual(v.operator, carrierNamed("ta", "Test Airways A"));

@@ -16,7 +16,7 @@ export interface TransferState {
   transfer_time: { min_hours: number; max_hours: number } | null;
   requires_any_card: string[] | null;
   ratio_by_card: Record<string, { from: number; to: number }> | null;
-  status: "active" | "ended";
+  status: "announced" | "active" | "ended";
 }
 
 export interface Hop extends TransferState {

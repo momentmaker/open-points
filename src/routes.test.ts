@@ -90,6 +90,16 @@ test("asOf uses the transfers that were active on that date", () => {
   assert.equal(routes(dataset, POINTS, "global/carriers/xa", { asOf: "2025-01-01" }).length, 1);
 });
 
+test("an announced transfer isn't a route until the event that makes it active", () => {
+  const world = smallWorld();
+  const announced = tl(world, "us/transfers/test-points/xa-miles");
+  announced.initial.state.status = "announced";
+  announced.events = [event("starts", "2025-06-01", [{ op: "set", path: "/status", from: "announced", to: "active" }])];
+  const dataset = load(world);
+  assert.equal(routes(dataset, POINTS, "global/carriers/xa", { asOf: "2025-01-01" }).length, 1);
+  assert.equal(routes(dataset, POINTS, "global/carriers/xa", { asOf: "2025-06-01" }).length, 2);
+});
+
 test("an unknown program is an error, not an empty result", () => {
   assert.throws(() => routes(load(smallWorld()), "us/programs/nope", "global/carriers/xa"), /Unknown program "us\/programs\/nope"/);
 });

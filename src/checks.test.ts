@@ -236,7 +236,7 @@ test("an initial state that starts after today is reported for every kind the to
     tl(world, id).initial.effective = "2026-12-13";
     assert.deepEqual(
       checkInitialNotFuture(load(world), TODAY).map((i) => i.message),
-      [`initial: effective "2026-12-13" ends after today (${TODAY}): until then it has no state, so routes, award prices and eligibility answer unknown for everyone; record it once it has taken effect`],
+      [`initial: effective "2026-12-13" ends after today (${TODAY}): until then it has no state, so routes, award prices and eligibility answer unknown for everyone; record it once it has taken effect, or for a transfer, record it now as announced with an event that makes it active`],
       id,
     );
   }

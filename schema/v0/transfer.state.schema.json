@@ -75,7 +75,7 @@
         { "type": "null" }
       ]
     },
-    "status": { "enum": ["active", "ended"] }
+    "status": { "enum": ["announced", "active", "ended"] }
   },
   "additionalProperties": false,
   "$defs": {

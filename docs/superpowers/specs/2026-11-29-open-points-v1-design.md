@@ -241,7 +241,7 @@ Money is always `{ "amount": <integer minor units>, "currency": "<ISO 4217>" }`,
 - `annual_cap`: integer points, `"none"` or `null`
 - `transfer_time`: `{ "min_hours": <int>, "max_hours": <int> }` or `null`
 - `requires_any_card`: a list of card ids. `[]` means no card is required; `null` means unknown
-- `status`: `active` or `ended`
+- `status`: `announced`, `active` or `ended`. A transfer announced before it starts is recorded as `announced` from the announcement date, with a dated event that sets it to `active` on its start date; routes ignore it until then.
 
 Multi-hop routes, such as Japanese point-site chains, are separate transfers that chain together. When a route closes, the relevant hop gets `status: ended`.
 

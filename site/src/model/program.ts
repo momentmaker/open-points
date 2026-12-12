@@ -37,6 +37,7 @@ export interface ProgramView {
   earnedByClosed: Named[];
   transfersOut: TransferLine[];
   transfersIn: TransferLine[];
+  announced: TransferLine[];
   ended: TransferLine[];
   bookable: Bookable | null;
   chart: { id: string; path: string; pricing: Pricing; dynamicCarriers: Named[] } | null;
@@ -259,6 +260,7 @@ export function programView(dataset: Dataset, id: string, today: string): Progra
     earnedByClosed: cardsEarning(dataset, id, today, (status) => CLOSED_TO_NEW.has(status)),
     transfersOut: lines.filter((t) => t.status === "active" && t.from.id === id).sort((a, b) => byName(a.to, b.to)),
     transfersIn: lines.filter((t) => t.status === "active" && t.to.id === id).sort((a, b) => byName(a.from, b.from)),
+    announced: lines.filter((t) => t.status === "announced" && touches(t)),
     ended: lines.filter((t) => t.status === "ended" && touches(t)),
     bookable: bookableOf(dataset, id, state, alliance, today),
     chart: chartOf(dataset, id, state.type, today),
