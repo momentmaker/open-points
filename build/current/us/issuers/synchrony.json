@@ -1,0 +1,14 @@
+{
+  "id": "us/issuers/synchrony",
+  "as_of": "2026-12-12",
+  "state": {
+    "links": {
+      "official": "https://www.synchrony.com"
+    },
+    "name": {
+      "en": "Synchrony"
+    },
+    "parent": "none"
+  },
+  "verified": true
+}

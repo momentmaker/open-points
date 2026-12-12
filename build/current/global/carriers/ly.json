@@ -1,0 +1,12 @@
+{
+  "id": "global/carriers/ly",
+  "as_of": "2026-12-12",
+  "state": {
+    "iata": "LY",
+    "name": {
+      "en": "EL AL"
+    },
+    "program": null
+  },
+  "verified": true
+}

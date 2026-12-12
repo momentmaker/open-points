@@ -1,0 +1,12 @@
+{
+  "id": "global/carriers/fj",
+  "as_of": "2026-12-12",
+  "state": {
+    "iata": "FJ",
+    "name": {
+      "en": "Fiji Airways"
+    },
+    "program": null
+  },
+  "verified": true
+}

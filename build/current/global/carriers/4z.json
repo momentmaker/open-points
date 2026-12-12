@@ -1,0 +1,12 @@
+{
+  "id": "global/carriers/4z",
+  "as_of": "2026-12-12",
+  "state": {
+    "iata": "4Z",
+    "name": {
+      "en": "Airlink"
+    },
+    "program": null
+  },
+  "verified": false
+}
