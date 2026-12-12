@@ -760,11 +760,11 @@
         }
       ],
       "effective": {
-        "not_after": "2026-12-02",
+        "not_after": "2026-07-13",
         "not_before": "2026-06-02"
       },
       "key": "2026-12-offers-public",
-      "note": "Seen by the watcher's first check on 2026-12-02; our data's last recorded date before that was 2026-06-02.",
+      "note": "Seen by the watcher's first check on 2026-12-02; our data's last recorded date before that was 2026-06-02. Doctor of Credit's update of July 13, 2026 says the up-to-300,000 offer was by then the standard offer on Amex's website.",
       "sources": [
         {
           "accessed": "2026-12-02",
@@ -773,6 +773,14 @@
           "quote": "AS HIGH AS 300,000 Membership Rewards ® Points",
           "type": "primary",
           "url": "https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/american-express-business-platinum-credit-card-amex/"
+        },
+        {
+          "accessed": "2026-12-12",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://www.doctorofcredit.com/targeted-american-express-business-platinum-300000-points-signup-bonus/"
         }
       ]
     }
