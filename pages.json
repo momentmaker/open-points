@@ -392,9 +392,9 @@
   "https://www.americanexpress.com/us/credit-cards/card/gold-card/": {
     "changed": "2026-12-02",
     "checked": "2026-12-07",
-    "failing": false,
+    "failing": true,
     "hash": "17eeb1d1d8b670b3a8bd2036941bf961dd6f73105190d5d0878afa99737017c9",
-    "okStreak": 2,
+    "okStreak": 0,
     "saved": null
   },
   "https://www.americanexpress.com/us/credit-cards/card/hilton-honors-aspire/": {
