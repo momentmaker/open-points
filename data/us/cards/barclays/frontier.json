@@ -501,6 +501,64 @@
           "url": "https://cards.barclaycardus.com/banking/cards/frontier-airlines-world-mastercard/"
         }
       ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "auto_top_category": false,
+            "cap": null,
+            "cap_group": null,
+            "category": "flights",
+            "channel": "direct",
+            "label": "Earn up to 17x Miles on eligible Frontier purchases",
+            "min_transaction": null,
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 17,
+            "rotating": false,
+            "rounding": null
+          },
+          "op": "set",
+          "path": "/earn/flights",
+          "to": {
+            "auto_top_category": false,
+            "cap": null,
+            "cap_group": null,
+            "category": "flights",
+            "channel": "direct",
+            "label": "5 miles for using your Frontier Airlines World Mastercard on Frontier purchases",
+            "min_transaction": null,
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 5,
+            "rotating": false,
+            "rounding": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2026-12-14",
+        "not_before": "2026-10-27"
+      },
+      "key": "2026-12-earn-flights",
+      "note": "Seen by the watcher's first check on 2026-12-14; our data's last recorded date before that was 2026-10-27.",
+      "sources": [
+        {
+          "accessed": "2026-12-14",
+          "archive_url": null,
+          "kind": "official-page",
+          "quote": "5 miles for using your Frontier Airlines World Mastercard) for every one dollar spent on eligible purchases",
+          "type": "primary",
+          "url": "https://cards.barclaycardus.com/banking/cards/frontier-airlines-world-mastercard/"
+        }
+      ]
     }
   ],
   "initial": {
