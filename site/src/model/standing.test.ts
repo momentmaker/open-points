@@ -4,7 +4,7 @@ import { isUpTo, offerHistory, offerPoints, standing } from "./standing.js";
 import { fixtureDataset, offer, pointsReward, PREMIER, upTo } from "./fixtures.js";
 import type { Timeline } from "../../../src/replay.js";
 
-const on = (date: string, points: number) => ({ start: date, end: date, exact: true, points, upTo: false });
+const on = (date: string, points: number) => ({ start: date, end: date, exact: true, points, upTo: false, extras: [] });
 const upToOn = (date: string, points: number) => ({ ...on(date, points), upTo: true });
 
 test("offer points add every points tier and ignore other rewards", () => {
@@ -58,11 +58,11 @@ test("the current offer can be the usual one", () => {
 
 test("an offer whose start is uncertain keeps its whole window", () => {
   const timeline = fixtureDataset({ latestOfferEffective: { not_before: "2025-12-22", not_after: "2026-12-02" } }).entities.get(PREMIER)?.json as Timeline;
-  assert.deepEqual(offerHistory(timeline, "2026-12-09").at(-1), { start: "2025-12-22", end: "2026-12-02", exact: false, points: 125000, upTo: false });
+  assert.deepEqual(offerHistory(timeline, "2026-12-09").at(-1), { start: "2025-12-22", end: "2026-12-02", exact: false, points: 125000, upTo: false, extras: [] });
 });
 
 test("the basis of an uncertain first offer is the day it was in effect by, not the start of its window", () => {
-  const first = { start: "2009-10-08", end: "2018-12-31", exact: false, points: 50000, upTo: false };
+  const first = { start: "2009-10-08", end: "2018-12-31", exact: false, points: 50000, upTo: false, extras: [] };
   assert.deepEqual(standing([first, on("2021-01-01", 60000)]), { kind: "highest", count: 2, since: "2018-12-31" });
 });
 

@@ -17,7 +17,7 @@ export function gateLead(): string {
   return `${onlyCardsLead()}these can transfer: `;
 }
 
-const isHistorical = (v: CardView) => v.offer === null || v.offer.points === null;
+const isHistorical = (v: CardView) => v.offer === null || (v.offer.points === null && v.offer.extras.length === 0);
 
 export function offerHistoryLead(v: CardView): string {
   const [first] = v.offerSeries;
@@ -42,7 +42,7 @@ function currentOfferAnswer(v: CardView): string {
   return `The current welcome offer is ${lowerFirst(value)} ${sub}.`;
 }
 
-function offerAmount(p: { points: number; upTo: boolean }): string {
+function offerAmount(p: { points: number | null; upTo: boolean; extras: string[] }): string {
   return `${seriesPoints(p)}${p.upTo ? ` ${VARIES}` : ""}`;
 }
 
@@ -64,7 +64,7 @@ function offerChangeAnswer(v: CardView): string | null {
   const last = v.offerSeries.at(-1);
   if (v.offerSeries.length < 2 || !first || !last) return null;
   const historical = isHistorical(v);
-  const sentence = !historical && first.points === last.points && first.upTo === last.upTo
+  const sentence = !historical && offerAmount(first) === offerAmount(last)
     ? backAt(offerAmount(last), last, first)
     : changedFrom(offerAmount(first), first, offerAmount(last), last, historical);
   const between = inBetween(v.offerSeries);
@@ -74,10 +74,13 @@ function offerChangeAnswer(v: CardView): string | null {
 function inBetween(series: CardView["offerSeries"]): string | null {
   const [first] = series;
   const last = series.at(-1);
-  const interior = series.slice(1, -1).map((o) => o.points);
-  if (!first || !last || interior.length === 0 || series.some((o) => o.upTo)) return null;
+  if (!first || !last || series.some((o) => o.upTo || o.points === null || o.extras.length > 0)) return null;
+  const amounts = series.map((o) => o.points as number);
+  const interior = amounts.slice(1, -1);
+  if (interior.length === 0) return null;
   const [low, high] = [Math.min(...interior), Math.max(...interior)];
-  if (low >= Math.min(first.points, last.points) && high <= Math.max(first.points, last.points)) return null;
+  const [ends1, ends2] = [amounts[0], amounts[amounts.length - 1]];
+  if (low >= Math.min(ends1, ends2) && high <= Math.max(ends1, ends2)) return null;
   return low === high ? `Between them, it was ${points(low)} points.` : `In between, offers ranged from ${points(low)} to ${points(high)} points.`;
 }
 

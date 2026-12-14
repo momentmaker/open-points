@@ -117,7 +117,7 @@ function offersAtHigh(open: CardView[]): Board["offersAtHigh"] {
     points: v.offer?.points as number,
     upTo: (v.offer?.tiers.length ?? 0) > 1,
     standing: v.standing,
-    series: v.offerSeries.map(({ points, upTo }) => ({ points, upTo })),
+    series: v.offerSeries.flatMap(({ points, upTo }) => (points === null ? [] : [{ points, upTo }])),
   }));
 }
 

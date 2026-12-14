@@ -156,3 +156,9 @@ test("a transfer's card rule reads the same everywhere: the gate's lead words, a
   assert.equal(`${onlyCardsLead()}Test Bank Premier`, "Of the cards we track, only Test Bank Premier");
   assert.equal(cardRuleUnrecorded(), "Which cards can transfer: not recorded");
 });
+
+test("a series entry names its points and its extras", () => {
+  assert.equal(seriesPoints({ points: 30000, upTo: false, extras: [] }), "30,000 points");
+  assert.equal(seriesPoints({ points: null, upTo: false, extras: ["4 free nights at any Category 1-4 Hyatt hotel"] }), "4 free nights at any Category 1-4 Hyatt hotel");
+  assert.equal(seriesPoints({ points: 130000, upTo: false, extras: ["Free Night Reward"] }), "130,000 points + Free Night Reward");
+});

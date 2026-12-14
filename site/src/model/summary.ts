@@ -24,12 +24,19 @@ function feeClause(fee: CardView["fee"]): string {
   return `${withArticle(money(fee.cents))} annual fee${waived}`;
 }
 
+// "4 free nights" already says how many; "Free Night Reward" needs "a".
+const COUNTED = /^(\d|(two|three|four|five|six|seven|eight|nine|ten)\b)/i;
+const extraWithArticle = (extra: string) => (COUNTED.test(extra) ? extra : withArticle(extra));
+
 function offerClause(offer: CardView["offer"], offerEnded: string | null): string {
   if (offerEnded) return `; its last recorded welcome offer ended ${date(offerEnded)}`;
   if (!offer) return " and no public welcome offer recorded";
-  const extras = offer.extras.map(withArticle).join(" and ");
+  const extras = offer.extras.map(extraWithArticle).join(" and ");
   let text: string;
-  if (offer.points === null) text = extras ? ` and a welcome offer of ${extras}` : " and a welcome offer";
+  if (offer.points === null) {
+    text = extras ? ` and a welcome offer of ${extras}` : " and a welcome offer";
+    if (offer.tiers.length > 1) text += ` across ${offer.tiers.length} spend tiers`;
+  }
   else if (offer.upTo || offer.tiers.length > 1) {
     text = ` and a welcome offer of up to ${points(offer.points)} points`;
     if (offer.upTo) text += ` ${VARIES}`;

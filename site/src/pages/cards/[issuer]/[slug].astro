@@ -54,8 +54,10 @@ const feeSub = v.fee.firstYearWaived ? "Waived the first year" : undefined;
 
 const offerFirst = v.offerSeries[0];
 const offerLast = v.offerSeries.at(-1);
-const offerLabel = offerFirst && offerLast
-  ? `Welcome offer, ${date(inEffectBy(offerFirst))} to ${date(inEffectBy(offerLast))}: ${v.offerSeries.map(seriesShort).join(", ")} points`
+const offerPlotted = v.offerSeries.flatMap((o) => (o.points === null ? [] : [{ ...o, points: o.points }]));
+const plotOffers = offerPlotted.length === v.offerSeries.length;
+const offerLabel = offerFirst && offerLast && plotOffers
+  ? `Welcome offer, ${date(inEffectBy(offerFirst))} to ${date(inEffectBy(offerLast))}: ${offerPlotted.map(seriesShort).join(", ")} points`
   : "";
 const feeFirst = v.feeSeries[0];
 const feeLast = v.feeSeries.at(-1);
@@ -137,7 +139,7 @@ const fresh = v.verified ? { date: v.verified, text: "Last read from the issuer'
     {v.offerSeries.length > 1 && offerFirst && (
       <>
         <div class="panel history">
-          <Sparkline values={v.offerSeries.map((o) => o.points)} width={320} height={56} label={offerLabel} />
+          {plotOffers && <Sparkline values={offerPlotted.map((o) => o.points)} width={320} height={56} label={offerLabel} />}
           <ol class="series">
             {v.offerSeries.map((o, i) => {
               const when = offerWhen(o, i);

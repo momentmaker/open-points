@@ -226,7 +226,7 @@ test("what changed lists the latest dated events, newest first, marking existing
   assert.deepEqual(b.whatChanged.map((w) => [w.date, w.audience, w.text, w.path]), [
     ["2026-12-05", "new", "Test Bank Premier: Annual fee: $795 → $895", "/cards/test-bank/premier/"],
     ["2026-12-03", "existing", "Test Bank Premier: Annual fee: $550 → $999 (existing cardholders)", "/cards/test-bank/premier/"],
-    ["2026-12-02", "new", "Test Bank Hotel: Welcome offer: 100,000 → 130,000 points", "/cards/test-bank/hotel/"],
+    ["2026-12-02", "new", "Test Bank Hotel: Welcome offer: 100,000 points → 130,000 points + Free Night Reward", "/cards/test-bank/hotel/"],
     ["2026-10-01", "new", "Test Bank Premier: Welcome offer: 60,000 → 125,000 points", "/cards/test-bank/premier/"],
     ["2025-06-23", "new", "Test Bank Premier: Annual fee: $550 → $795", "/cards/test-bank/premier/"],
     ["2024-03-01", "new", "Test Bank Closed: Status: active → closed to new", "/cards/test-bank/closed/"],
