@@ -326,64 +326,6 @@
       "changes": [
         {
           "from": {
-            "auto_top_category": false,
-            "cap": null,
-            "cap_group": null,
-            "category": "flights",
-            "channel": "direct",
-            "label": "5x miles on purchases at flyfrontier.com",
-            "min_transaction": null,
-            "per": {
-              "amount": 100,
-              "currency": "USD"
-            },
-            "points": 5,
-            "rotating": false,
-            "rounding": null
-          },
-          "op": "set",
-          "path": "/earn/flights",
-          "to": {
-            "auto_top_category": false,
-            "cap": null,
-            "cap_group": null,
-            "category": "flights",
-            "channel": "direct",
-            "label": "Earn up to 15x Miles on eligible purchases at flyfrontier.com",
-            "min_transaction": null,
-            "per": {
-              "amount": 100,
-              "currency": "USD"
-            },
-            "points": 15,
-            "rotating": false,
-            "rounding": null
-          }
-        }
-      ],
-      "effective": {
-        "not_after": "2025-08-28",
-        "not_before": "2025-07-31"
-      },
-      "key": "2025-08-earn-flights",
-      "note": "First shown in the Wayback snapshot of 20250828002154; the snapshot of 20250731171650 still showed the previous value.",
-      "sources": [
-        {
-          "accessed": "2026-12-09",
-          "archive_url": "https://web.archive.org/web/20250828002154/https://cards.barclaycardus.com/banking/cards/frontier-airlines-world-mastercard/",
-          "kind": "official-page",
-          "quote": "Earn up to 15x miles on eligible purchases at flyfrontier.com.",
-          "type": "primary",
-          "url": "https://cards.barclaycardus.com/banking/cards/frontier-airlines-world-mastercard/"
-        }
-      ]
-    },
-    {
-      "announced": null,
-      "audience": "new",
-      "changes": [
-        {
-          "from": {
             "eligibility_text": null,
             "tiers": [
               {
@@ -439,64 +381,6 @@
           "archive_url": "https://web.archive.org/web/20250828002154/https://cards.barclaycardus.com/banking/cards/frontier-airlines-world-mastercard/",
           "kind": "official-page",
           "quote": "Earn 50,000 Travel Miles After spending $500 on purchases and paying the annual fee in full, both within the first 90 days of account opening.",
-          "type": "primary",
-          "url": "https://cards.barclaycardus.com/banking/cards/frontier-airlines-world-mastercard/"
-        }
-      ]
-    },
-    {
-      "announced": null,
-      "audience": "new",
-      "changes": [
-        {
-          "from": {
-            "auto_top_category": false,
-            "cap": null,
-            "cap_group": null,
-            "category": "flights",
-            "channel": "direct",
-            "label": "Earn up to 15x Miles on eligible purchases at flyfrontier.com",
-            "min_transaction": null,
-            "per": {
-              "amount": 100,
-              "currency": "USD"
-            },
-            "points": 15,
-            "rotating": false,
-            "rounding": null
-          },
-          "op": "set",
-          "path": "/earn/flights",
-          "to": {
-            "auto_top_category": false,
-            "cap": null,
-            "cap_group": null,
-            "category": "flights",
-            "channel": "direct",
-            "label": "Earn up to 17x Miles on eligible Frontier purchases",
-            "min_transaction": null,
-            "per": {
-              "amount": 100,
-              "currency": "USD"
-            },
-            "points": 17,
-            "rotating": false,
-            "rounding": null
-          }
-        }
-      ],
-      "effective": {
-        "not_after": "2026-10-27",
-        "not_before": "2026-08-18"
-      },
-      "key": "2026-10-earn-flights",
-      "note": "First shown in the Wayback snapshot of 20261027105411; the snapshot of 20260818055344 still showed the previous value.",
-      "sources": [
-        {
-          "accessed": "2026-12-09",
-          "archive_url": "https://web.archive.org/web/20261027105411/https://cards.barclaycardus.com/banking/cards/frontier-airlines-world-mastercard/",
-          "kind": "official-page",
-          "quote": "Earn up to 17x Miles on eligible Frontier purchases.",
           "type": "primary",
           "url": "https://cards.barclaycardus.com/banking/cards/frontier-airlines-world-mastercard/"
         }

@@ -76,6 +76,22 @@
         "quote": "Earn a 10,000 Status Points Award and a 50% Global Flight Discount Code after you spend $100,000 on purchases",
         "type": "primary",
         "url": "https://www.atmosrewards.com/SummitCard"
+      },
+      {
+        "accessed": "2026-12-14",
+        "archive_url": null,
+        "kind": "official-page",
+        "quote": "Earn 10 points per $1 spent on flights booked through Atmos™ for Business",
+        "type": "primary",
+        "url": "https://business.bankofamerica.com/en/credit-cards/atmos-rewards"
+      },
+      {
+        "accessed": "2026-12-14",
+        "archive_url": null,
+        "kind": "blog",
+        "quote": null,
+        "type": "secondary",
+        "url": "https://thepointsguy.com/credit-cards/atmos-rewards-business-card-refresh"
       }
     ],
     "state": {
@@ -131,6 +147,22 @@
             "currency": "USD"
           },
           "points": 2,
+          "rotating": false,
+          "rounding": null
+        },
+        "flights": {
+          "auto_top_category": false,
+          "cap": null,
+          "cap_group": null,
+          "category": "flights",
+          "channel": "direct",
+          "label": "10 points per $1 spent on flights booked through Atmos for Business",
+          "min_transaction": null,
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 10,
           "rotating": false,
           "rounding": null
         },
