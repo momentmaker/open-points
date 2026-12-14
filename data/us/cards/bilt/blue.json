@@ -60,6 +60,22 @@
         "quote": "keeping your credit line free for everyday spending.",
         "type": "primary",
         "url": "https://www.bilt.com/card/blue"
+      },
+      {
+        "accessed": "2026-12-14",
+        "archive_url": "https://web.archive.org/web/20260720040427/https://www.bilt.com/card/blue",
+        "kind": "official-page",
+        "quote": "On Lyft, link your Bilt and Lyft accounts in the Bilt app",
+        "type": "primary",
+        "url": "https://www.bilt.com/card/blue"
+      },
+      {
+        "accessed": "2026-12-14",
+        "archive_url": "https://web.archive.org/web/20260720040427/https://www.bilt.com/card/blue",
+        "kind": "official-page",
+        "quote": "The Lyft partnership adds 2X per dollar on eligible rides on top of the Blue Card’s 1X base rate, for 3X total Bilt Points per dollar on Lyft",
+        "type": "primary",
+        "url": "https://www.bilt.com/card/blue"
       }
     ],
     "state": {
@@ -120,6 +136,22 @@
             "currency": "USD"
           },
           "points": 1,
+          "rotating": false,
+          "rounding": null
+        },
+        "transit": {
+          "auto_top_category": false,
+          "cap": null,
+          "cap_group": null,
+          "category": "transit",
+          "channel": "direct",
+          "label": "3X on Lyft (after linking Bilt and Lyft accounts)",
+          "min_transaction": null,
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 3,
           "rotating": false,
           "rounding": null
         }
