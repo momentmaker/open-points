@@ -10,7 +10,7 @@ import { describeValue } from "../leads/questions.js";
 import type { Change } from "../../src/pointer.js";
 import { blobKey, type BlobStore } from "./blob.js";
 import { diffState, watchEvents } from "./compare.js";
-import { closeIssueTitled, upsertIssue, type Forge } from "./forge.js";
+import { closeIssueTitled, upsertIssue, WATCH_LABEL, type Forge, type IssueRef } from "./forge.js";
 import type { LivePages } from "./live.js";
 import { diffExcerpt, hashText, lineDiff, normalizePage, type LineDiff, type NormalizeRules } from "./normalize.js";
 import { daysBetween, pageStatus, type StatusData, type WatchConfig } from "./status.js";
@@ -38,7 +38,7 @@ export type PageOutcome = "unchanged" | "baseline" | "cosmetic" | "verified" | "
 
 const CLOSE_AFTER_SUCCESSES = 3;
 
-export const failureTitle = (url: string): string => `Watch failure: ${url}`;
+export const failureTitle = (host: string): string => `Watch failure: ${host}`;
 export const staleTitle = (id: string): string => `Stale: ${id}`;
 export const capTitle = (month: string): string => `Model budget reached for ${month}`;
 export const programTitle = (id: string): string => `Program page changed: ${id}`;
@@ -166,27 +166,64 @@ function governingRules(cardId: string, deps: PageDeps): string[] {
   }
 }
 
-async function markOk(target: WatchTarget, deps: PageDeps): Promise<void> {
+function markOk(target: WatchTarget, deps: PageDeps): void {
   const page = pageStatus(deps.status, target.url);
   page.checked = deps.today;
   page.okStreak += 1;
   if (target.kind === "card") deps.status.lastVerified[target.id] = deps.today;
   if (page.failing && page.okStreak >= CLOSE_AFTER_SUCCESSES) {
-    try {
-      await closeIssueTitled(deps.forge, failureTitle(target.url), `Read successfully ${CLOSE_AFTER_SUCCESSES} times in a row; closing.`);
-      page.failing = false;
-    } catch (error) {
-      deps.log(`${target.url}: could not close the failure issue: ${(error as Error).message}`);
-    }
+    page.failing = false;
+    delete page.failure;
   }
 }
 
-async function markFailed(target: WatchTarget, deps: PageDeps, reason: string): Promise<"failed"> {
+function markFailed(target: WatchTarget, deps: PageDeps, reason: string): "failed" {
   const page = pageStatus(deps.status, target.url);
   page.failing = true;
   page.okStreak = 0;
-  await upsertIssue(deps.forge, failureTitle(target.url), `${deps.today}: ${target.id} could not be checked: ${reason}`);
+  page.failure = reason;
   return "failed";
+}
+
+const hostOf = (url: string): string => new URL(url).host;
+
+function siteIsFailing(status: StatusData, host: string, except: Set<string> = new Set()): boolean {
+  return Object.entries(status.pages).some(([url, page]) => page.failing && !except.has(url) && hostOf(url) === host);
+}
+
+function failureBody(host: string, failed: WatchTarget[], deps: PageDeps): string {
+  const byReason = new Map<string, WatchTarget[]>();
+  for (const target of failed) {
+    const reason = deps.status.pages[target.url]?.failure ?? "unknown reason";
+    byReason.set(reason, [...(byReason.get(reason) ?? []), target]);
+  }
+  const count = failed.length === 1 ? "1 page" : `${failed.length} pages`;
+  return [
+    `${deps.today}: ${count} on ${host} could not be checked.`,
+    ...[...byReason].flatMap(([reason, targets]) => ["", reason, ...targets.map((t) => `- ${t.id}: ${t.url}`)]),
+  ].join("\n");
+}
+
+// One issue per site: a site that refuses the watcher fails every page on it the same way.
+async function reportFailures(targets: WatchTarget[], outcomes: Map<string, PageOutcome>, deps: PageDeps): Promise<void> {
+  const unique = [...new Map(targets.map((t) => [t.url, t])).values()];
+  const hosts = [...new Set(unique.map((t) => hostOf(t.url)))];
+  const open = await deps.forge.openIssues(WATCH_LABEL);
+  for (const host of hosts) {
+    const issue = open.find((i) => i.title === failureTitle(host));
+    const failed = unique.filter((t) => hostOf(t.url) === host && outcomes.get(t.url) === "failed");
+    if (failed.length > 0) {
+      const body = failureBody(host, failed, deps);
+      if (issue) await deps.forge.commentIssue(issue.number, body);
+      else await deps.forge.createIssue(failureTitle(host), body, [WATCH_LABEL]);
+    } else if (issue && !siteIsFailing(deps.status, host)) {
+      try {
+        await deps.forge.closeIssue(issue.number, `Every page on ${host} has read successfully ${CLOSE_AFTER_SUCCESSES} times in a row; closing.`);
+      } catch (error) {
+        deps.log(`${host}: could not close the failure issue: ${(error as Error).message}`);
+      }
+    }
+  }
 }
 
 export async function checkPage(target: WatchTarget, deps: PageDeps): Promise<PageOutcome> {
@@ -203,7 +240,7 @@ export async function checkPage(target: WatchTarget, deps: PageDeps): Promise<Pa
   try {
     if (page.hash === hash) {
       delete page.pendingRemovals;
-      await markOk(target, deps);
+      markOk(target, deps);
       return "unchanged";
     }
     if (page.hash === null) {
@@ -212,12 +249,12 @@ export async function checkPage(target: WatchTarget, deps: PageDeps): Promise<Pa
         page.saved = archiveUrl ? deps.today : page.saved;
         const { removalsPending } = await compareWithData(target, read.text, deps, { reason: "first check by the watcher", diff: null, archiveUrl, lastChecked: null });
         if (removalsPending) {
-          await markOk(target, deps);
+          markOk(target, deps);
           return "baseline";
         }
       }
       await store();
-      await markOk(target, deps);
+      markOk(target, deps);
       return "baseline";
     }
     const lastChecked = page.checked ?? deps.today;
@@ -239,7 +276,7 @@ export async function checkPage(target: WatchTarget, deps: PageDeps): Promise<Pa
       ({ outcome, removalsPending } = await compareWithData(target, read.text, deps, { reason: verdict.reason, diff, archiveUrl, lastChecked }));
     }
     if (!removalsPending) await store();
-    await markOk(target, deps);
+    markOk(target, deps);
     return outcome;
   } catch (error) {
     if (error instanceof BudgetExceededError) {
@@ -250,6 +287,16 @@ export async function checkPage(target: WatchTarget, deps: PageDeps): Promise<Pa
   }
 }
 
+function dropComment(urls: string[], skips: Map<string, { reason: string; since: string }>): string {
+  return [
+    "The watcher stopped checking the failing pages on this site:",
+    ...urls.map((url) => {
+      const skip = skips.get(url);
+      return skip ? `- ${url}: no longer checked: ${skip.reason} (watch/hosts.json, since ${skip.since}).` : `- ${url}: the data no longer links this page, so the watcher stopped checking it.`;
+    }),
+  ].join("\n");
+}
+
 export async function dropUnwatched(load: TargetLoad, deps: Pick<PageDeps, "status" | "forge" | "log">): Promise<string[]> {
   if (!load.complete) {
     deps.log("Not dropping unwatched pages: the chart targets did not load completely.");
@@ -257,24 +304,30 @@ export async function dropUnwatched(load: TargetLoad, deps: Pick<PageDeps, "stat
   }
   const watched = new Set([...load.targets.map((t) => t.url), ...load.keep]);
   const skips = new Map(load.skipped.map(({ target, skip }) => [target.url, skip]));
-  const dropped: string[] = [];
-  for (const url of Object.keys(deps.status.pages).filter((u) => !watched.has(u))) {
-    const skip = skips.get(url);
-    const why = skip ? `not watched: ${skip.reason}` : "no longer watched";
-    if (deps.status.pages[url].failing) {
-      const comment = skip
-        ? `This page is no longer checked: ${skip.reason} (watch/hosts.json, since ${skip.since}).`
-        : "The data no longer links this page, so the watcher stopped checking it.";
-      try {
-        await closeIssueTitled(deps.forge, failureTitle(url), comment);
-      } catch (error) {
-        deps.log(`${url}: ${why}, but its failure issue could not be closed: ${(error as Error).message}`);
-        continue;
-      }
+  const leaving = new Set(Object.keys(deps.status.pages).filter((u) => !watched.has(u)));
+  const failingByHost = new Map<string, string[]>();
+  for (const url of leaving) {
+    if (deps.status.pages[url].failing) failingByHost.set(hostOf(url), [...(failingByHost.get(hostOf(url)) ?? []), url]);
+  }
+  const kept = new Set<string>();
+  let open: IssueRef[] | null = null;
+  for (const [host, urls] of failingByHost) {
+    if (siteIsFailing(deps.status, host, leaving)) continue;
+    try {
+      open ??= await deps.forge.openIssues(WATCH_LABEL);
+      const issue = open.find((i) => i.title === failureTitle(host));
+      if (issue) await deps.forge.closeIssue(issue.number, dropComment(urls, skips));
+    } catch (error) {
+      deps.log(`${host}: pages no longer watched, but the failure issue could not be closed: ${(error as Error).message}`);
+      for (const url of urls) kept.add(url);
     }
+  }
+  const dropped: string[] = [];
+  for (const url of [...leaving].filter((u) => !kept.has(u))) {
+    const skip = skips.get(url);
     delete deps.status.pages[url];
     dropped.push(url);
-    deps.log(`${"dropped".padEnd(14)} ${url} (${why})`);
+    deps.log(`${"dropped".padEnd(14)} ${url} (${skip ? `not watched: ${skip.reason}` : "no longer watched"})`);
   }
   return dropped;
 }
@@ -286,6 +339,7 @@ export async function runPages(targets: WatchTarget[], deps: PageDeps, config: W
     outcomes.set(target.url, outcome);
     deps.log(`${outcome.padEnd(14)} ${target.url}`);
   }
+  await reportFailures(targets, outcomes, deps);
   for (const id of [...new Set(targets.filter((t) => t.kind === "card").map((t) => t.id))]) {
     const last = deps.status.lastVerified[id];
     if (!last) continue;

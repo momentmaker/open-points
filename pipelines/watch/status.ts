@@ -11,6 +11,7 @@ export interface PageStatus {
   saved: string | null;
   failing: boolean;
   okStreak: number;
+  failure?: string;
   pendingRemovals?: string[];
 }
 

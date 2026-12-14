@@ -83,7 +83,7 @@ Pages that needed rendering in the backfill (Amex, Capital One) are rendered wit
 | `www.united.com` | 2026-12-09 | Resets every non-browser connection, `robots.txt` included (#218) |
 | `www.thankyou.com` | 2026-12-09 | Serves a blank self-submitting form to plain fetches; `robots.txt` returns HTTP 500 (#219) |
 
-The data keeps the programs' official links; only the watcher passes them over. A skipped page gets no page check, no failure issue and no staleness issue. The next page or feed run drops it from `pages.json` and closes its open failure issue with the reason. `npm run watch:report` lists it as "not watched: <reason>", never as stale, failing or never verified. The daily blog feeds (§3.6) cover these programs: they stay in the tracked list the feed classifier sees, so a post about them still becomes a `lead` issue.
+The data keeps the programs' official links; only the watcher passes them over. A skipped page gets no page check, no failure issue and no staleness issue. The next page or feed run drops it from `pages.json` and closes its site's failure issue with the reason once no other page on that site is failing. `npm run watch:report` lists it as "not watched: <reason>", never as stale, failing or never verified. The daily blog feeds (§3.6) cover these programs: they stay in the tracked list the feed classifier sees, so a post about them still becomes a `lead` issue.
 
 **GitHub Actions access.** Issuer sites may block datacenter IPs. The first plan task renders every watched page from an Actions runner. Any host that fails moves to Cloudflare Browser Rendering, behind the existing `PageSource` interface. Only the render step changes.
 
@@ -102,7 +102,7 @@ For each watched URL:
       - **No differences.** Mark the card verified. Extraction found nothing new, which is a normal outcome.
       - Either way, store the new text in R2 and update the hash.
    5. **Substantive, program page.** Open or update an issue with the diff excerpt and the triage reason. Store the new text and update the hash.
-4. **Fetch errors** (blocked, 4xx or 5xx, or a blank render). Do not mark the card verified. Open or update a "watch failure" issue for the URL with the error. Three consecutive successes close it.
+4. **Fetch errors** (blocked, 4xx or 5xx, or a blank render). Do not mark the card verified. At the end of the run, open or comment on one "Watch failure: <host>" issue per site, listing that run's failing pages under each error. A page counts as recovered after three consecutive successes; the site's issue closes once none of its pages is failing. (One issue per page until 2026-12-14: a site that refuses `robots.txt` fails every page on it the same way, and the Dec 14 run opened 41 issues for 12 sites.)
 
 **First run.** With no previous text in R2, each page is stored as its baseline. Because the stored data must match the live page, the extractor runs once on every card page, and any difference from the replayed state becomes a PR. Program pages are only stored. Expected cost: about 41 pages × $0.07 ≈ $3 at most.
 
@@ -169,7 +169,7 @@ The output depends only on the data, so the workflow commits only when the conte
 ## 4. Testing
 
 - **Normalizer:** saved page fixtures; dates, tracking parameters and listed promo blocks do not change the hash; a fee change does.
-- **Page check:** one test per path: unchanged, cosmetic, substantive with a difference (PR with the right window and sources), substantive without one (verified), program page (issue), fetch error (failure issue, not verified), three successes close the failure issue, first run (baseline plus extraction), budget cap reached (verification recorded, no model calls, one issue).
+- **Page check:** one test per path: unchanged, cosmetic, substantive with a difference (PR with the right window and sources), substantive without one (verified), program page (issue), fetch error (one failure issue per site, not verified), three successes on every page of a site close its failure issue, first run (baseline plus extraction), budget cap reached (verification recorded, no model calls, one issue).
 - **Freshness:** a card older than 14 days opens an issue; verification closes it; a second stale run updates rather than duplicates.
 - **Feeds:** seen posts are skipped; out-of-scope posts do nothing; of the 12 triaged lead posts, only the public offers open issues, rumor and roundup titles never reach the model, and every skipped post is logged and recorded; a tracked-card post runs the page check, then becomes a PR when a lead applies or an issue when none does; new-card and transfer-bonus posts become `lead` issues.
 - **Duplicates:** a second change to a card with an open watcher PR updates that PR.
