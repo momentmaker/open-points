@@ -1,4 +1,5 @@
 import { deepEqual } from "../../src/pointer.js";
+import { nightCount } from "../extract/nights.js";
 import type { Observation } from "./observe.js";
 
 export interface DetectedChange {
@@ -22,7 +23,20 @@ const isEarn = (path: string): boolean => path.startsWith("/earn/");
 
 const OFF_PORTAL = "any-or-direct";
 
+// A free night is compared by how many nights it is, not by how the page words it.
+function rewardWithoutWording(reward: Record<string, unknown>): Record<string, unknown> {
+  if (reward.type !== "certificate" || typeof reward.label !== "string") return reward;
+  const nights = nightCount(reward.label);
+  return nights === null ? reward : { type: "certificate", nights };
+}
+
+function offerWithoutWording(offer: Record<string, unknown>): Record<string, unknown> {
+  const tiers = offer.tiers as { rewards: Record<string, unknown>[] }[];
+  return { ...offer, tiers: tiers.map((tier) => ({ ...tier, rewards: tier.rewards.map(rewardWithoutWording) })) };
+}
+
 function withoutWording(value: unknown, ignoreCapGroup: boolean): unknown {
+  if (value !== null && typeof value === "object" && Array.isArray((value as { tiers?: unknown }).tiers)) return offerWithoutWording(value as Record<string, unknown>);
   if (value === null || typeof value !== "object" || !("label" in value)) return value;
   const { label: _label, cap_group: _capGroup, ...rest } = value as Record<string, unknown>;
   const channel = rest.channel === "any" || rest.channel === "direct" ? OFF_PORTAL : rest.channel;

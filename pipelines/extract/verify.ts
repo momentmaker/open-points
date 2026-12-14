@@ -51,6 +51,18 @@ export function statesFxFee(quote: string, bps: number): boolean {
   return statesNumber(quote, bps / 100);
 }
 
+type OfferTier = { points: number | null; free_nights?: { count: number } | null; spend_minor: number };
+
+const NIGHT_WORDS = ["a", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"];
+
+// The quote names free nights and their count: "4 free nights", "two Free Night Awards", "a Free Night Reward".
+export function statesNights(quote: string, count: number): boolean {
+  if (!/free\s+night/i.test(quote)) return false;
+  if (count === 1) return !/(^|[^\d.,])([2-9]|\d{2,})\s+(?:[a-z]+\s+){0,2}?free\s+nights?/i.test(quote);
+  const word = NIGHT_WORDS[count - 1];
+  return new RegExp(`(^|[^\\d.,-])(${count}${word ? `|${word}` : ""})\\s+(?:[a-z]+\\s+){0,2}?free\\s+nights?`, "i").test(quote);
+}
+
 export function verifyQuotes(extracted: ExtractedCard, pageText: string): { extracted: ExtractedCard; dropped: string[]; rejected: Rejected[] } {
   const page = compactForMatch(pageText);
   const onPage = (quote: string | null): quote is string =>
@@ -88,10 +100,14 @@ export function verifyQuotes(extracted: ExtractedCard, pageText: string): { extr
     check("fx_fee_bps", fx.quote, onPage(fx.quote) && statesFxFee(fx.quote, bps), () => (fx.value = null));
   }
   if (offer.value !== null) {
-    const { points, spend_minor } = offer.value;
-    const statesPoints = (quote: string) => statesNumber(quote, points, true) || statesNumberNearby(withContext(quote), points, true);
-    const statesSpend = (quote: string) => statesNumber(quote, spend_minor / 100) || statesNumber(quote, spend_minor);
-    check("public_offer", offer.quote, onPage(offer.quote) && statesPoints(offer.quote) && statesSpend(offer.quote), () => (offer.value = null));
+    const tiers = [offer.value, ...(offer.value.later_tiers ?? [])];
+    const statesTier = (quote: string, tier: OfferTier) => {
+      const statesPoints = tier.points === null || statesNumber(quote, tier.points, true) || statesNumberNearby(withContext(quote), tier.points, true);
+      const hasNights = !tier.free_nights || (tier.free_nights.count >= 1 && statesNights(quote, tier.free_nights.count));
+      const statesSpend = statesNumber(quote, tier.spend_minor / 100) || statesNumber(quote, tier.spend_minor);
+      return (tier.points !== null || Boolean(tier.free_nights)) && statesPoints && hasNights && statesSpend;
+    };
+    check("public_offer", offer.quote, onPage(offer.quote) && tiers.every((tier) => statesTier(offer.quote as string, tier)), () => (offer.value = null));
   }
   if (offer.value !== null && offer.value.ends) {
     const ends = offer.value.ends;

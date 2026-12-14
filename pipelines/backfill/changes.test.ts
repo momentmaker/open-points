@@ -198,3 +198,19 @@ test("a gap is measured from the last reading that showed the rate, so sparse sn
     ],
   );
 });
+
+const certOffer = (...labels: string[]) => ({ eligibility_text: null, via: null, tiers: [{ spend: { amount: 500000, currency: "USD" }, months: 3, rewards: labels.map((label) => ({ type: "certificate", label })) }] });
+
+test("free nights worded differently but with the same count are not a change", () => {
+  assert.equal(sameIgnoringWording(certOffer("4 free nights at any Category 1-4 Hyatt hotel"), certOffer("4 Free Nights at Category 1–4 Hyatt hotels")), true);
+  assert.equal(sameIgnoringWording(certOffer("Free Night Reward"), certOffer("a Free Night Award")), true);
+});
+
+test("a different number of free nights is a change", () => {
+  assert.equal(sameIgnoringWording(certOffer("4 free nights at any Category 1-4 Hyatt hotel"), certOffer("3 free nights at any Category 1-4 Hyatt hotel")), false);
+  assert.equal(sameIgnoringWording(certOffer("two free nights"), certOffer("3 × Free Night Awards")), false);
+});
+
+test("a certificate that isn't a free night keeps its wording", () => {
+  assert.equal(sameIgnoringWording(certOffer("$99 Companion Fare"), certOffer("$121 Companion Fare")), false);
+});

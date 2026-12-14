@@ -41,6 +41,19 @@ test("an offer stated as a ceiling is described as up to", () => {
   assert.equal(describeValue("/offers/public", ceiling), "up to 85,000 points after $6,000 in 6 months");
 });
 
+test("free nights, mixed rewards and later tiers are described", () => {
+  const tier = (spend: number, months: number, rewards: object[]) => ({ spend: { amount: spend, currency: "USD" }, months, rewards });
+  const nights = (label: string) => ({ type: "certificate", label });
+  const points = (n: number) => ({ type: "points", points: n, program: "global/programs/hilton-honors" });
+  const value = (...tiers: object[]) => ({ tiers, eligibility_text: null, via: null });
+  assert.equal(describeValue("/offers/public", value(tier(500000, 3, [nights("4 free nights at any Category 1-4 Hyatt hotel")]))), "4 free nights at any Category 1-4 Hyatt hotel after $5,000 in 3 months");
+  assert.equal(describeValue("/offers/public", value(tier(300000, 6, [points(130000), nights("Free Night Reward")]))), "130,000 points + Free Night Reward after $3,000 in 6 months");
+  assert.equal(
+    describeValue("/offers/public", value(tier(500000, 3, [nights("3 free nights")]), tier(1500000, 6, [nights("2 free nights")]))),
+    "3 free nights after $5,000 in 3 months, then 2 free nights after $15,000 in 6 months",
+  );
+});
+
 test("a wide window gets a dating question for new applicants and existing cardholders", () => {
   const questions = questionsFor(TIMELINE, "The Platinum Card from American Express", "2026-12-01");
   assert.ok(questions.some((q) => q.includes("annual fee changed from $550 to $695 between 2020-12-21 and 2021-08-27")));
