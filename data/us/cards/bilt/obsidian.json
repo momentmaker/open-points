@@ -92,6 +92,22 @@
         "quote": "Combined with the Obsidian Card’s 1X everyday spend base rate, you earn 3X total on Lyft",
         "type": "primary",
         "url": "https://www.bilt.com/card/obsidian"
+      },
+      {
+        "accessed": "2026-12-14",
+        "archive_url": "https://web.archive.org/web/20260720031353/https://www.bilt.com/card/obsidian",
+        "kind": "official-page",
+        "quote": "At account opening, dining is your default 3X category",
+        "type": "primary",
+        "url": "https://www.bilt.com/card/obsidian"
+      },
+      {
+        "accessed": "2026-12-14",
+        "archive_url": "https://web.archive.org/web/20260720031353/https://www.bilt.com/card/obsidian",
+        "kind": "official-page",
+        "quote": "Within 30 days of account opening, you can switch to grocery instead in the Bilt app",
+        "type": "primary",
+        "url": "https://www.bilt.com/card/obsidian"
       }
     ],
     "state": {
@@ -113,7 +129,7 @@
           "cap_group": null,
           "category": "dining",
           "channel": "any",
-          "label": "3X dining",
+          "label": "3X dining (the default 3X category; grocery can be chosen instead within 30 days of account opening)",
           "min_transaction": null,
           "per": {
             "amount": 100,
@@ -151,7 +167,7 @@
           "cap_group": null,
           "category": "groceries",
           "channel": "any",
-          "label": "3X grocery (up to $25,000 per calendar year)",
+          "label": "3X grocery instead of dining, if chosen within 30 days of account opening (up to $25,000 per calendar year)",
           "min_transaction": null,
           "per": {
             "amount": 100,

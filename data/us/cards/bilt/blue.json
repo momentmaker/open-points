@@ -76,6 +76,14 @@
         "quote": "The Lyft partnership adds 2X per dollar on eligible rides on top of the Blue Card’s 1X base rate, for 3X total Bilt Points per dollar on Lyft",
         "type": "primary",
         "url": "https://www.bilt.com/card/blue"
+      },
+      {
+        "accessed": "2026-12-14",
+        "archive_url": "https://web.archive.org/web/20260720040427/https://www.bilt.com/card/blue",
+        "kind": "official-page",
+        "quote": "Earning: 4X at Bilt dining partners, 3X on hotels through Bilt Travel",
+        "type": "primary",
+        "url": "https://www.bilt.com/card/blue"
       }
     ],
     "state": {
@@ -91,6 +99,22 @@
       "card_type": "credit",
       "credits": null,
       "earn": {
+        "dining": {
+          "auto_top_category": false,
+          "cap": null,
+          "cap_group": null,
+          "category": "dining",
+          "channel": "any",
+          "label": "4X at Bilt dining partners",
+          "min_transaction": null,
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 4,
+          "rotating": false,
+          "rounding": null
+        },
         "flights-portal": {
           "auto_top_category": false,
           "cap": null,
