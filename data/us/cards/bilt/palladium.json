@@ -68,6 +68,22 @@
         "quote": "Other travel 1 1X 2X 2X",
         "type": "primary",
         "url": "https://www.bilt.com/card/palladium"
+      },
+      {
+        "accessed": "2026-12-14",
+        "archive_url": "https://web.archive.org/web/20260720042016/https://www.bilt.com/card/palladium",
+        "kind": "official-page",
+        "quote": "On Lyft, link your Bilt and Lyft accounts to earn an additional 2X per dollar on eligible rides",
+        "type": "primary",
+        "url": "https://www.bilt.com/card/palladium"
+      },
+      {
+        "accessed": "2026-12-14",
+        "archive_url": "https://web.archive.org/web/20260720042016/https://www.bilt.com/card/palladium",
+        "kind": "official-page",
+        "quote": "Combined with the Palladium Card’s 2X everyday base rate, you earn 4X total Bilt Points per dollar on Lyft",
+        "type": "primary",
+        "url": "https://www.bilt.com/card/palladium"
       }
     ],
     "state": {
@@ -144,6 +160,22 @@
             "currency": "USD"
           },
           "points": 2,
+          "rotating": false,
+          "rounding": null
+        },
+        "transit": {
+          "auto_top_category": false,
+          "cap": null,
+          "cap_group": null,
+          "category": "transit",
+          "channel": "direct",
+          "label": "4X on Lyft (after linking Bilt and Lyft accounts)",
+          "min_transaction": null,
+          "per": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "points": 4,
           "rotating": false,
           "rounding": null
         },
