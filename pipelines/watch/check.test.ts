@@ -113,23 +113,80 @@ test("a blog chart page change opens the chart issue marking the source as secon
   assert.match(d.forge.issues[0].body, /blog source \(secondary\)/);
 });
 
-test("a failed read opens a failure issue and does not verify the card", async () => {
+const CONFIG = { monthly_cap_usd: 30, pages_run_usd: 10, feeds_run_usd: 3, stale_days: 14, feeds_seen_days: 90 };
+const ROBOTS_DOWN: LiveRead = { ok: false, reason: "fetch failed: robots.txt unavailable (fetch failed)" };
+const readsOk = (d: ReturnType<typeof deps>, today: string, failing: string[] = []) => ({
+  ...d,
+  today,
+  pages: { read: async (t: WatchTarget): Promise<LiveRead> => (failing.includes(t.url) ? ROBOTS_DOWN : { ok: true, text: OLD_PAGE }) },
+});
+const amexIssue = (d: ReturnType<typeof deps>) => d.forge.issues.find((i) => i.title === "Watch failure: www.americanexpress.com");
+
+test("a failed read is recorded as failing and does not verify the card", async () => {
   const d = deps({ page: { ok: false, reason: "status 403" } });
   await seen(d, OLD_PAGE);
   assert.equal(await checkPage(CARD, d), "failed");
-  assert.equal(d.forge.issues[0].title, "Watch failure: https://www.americanexpress.com/gold/");
+  assert.equal(d.status.pages[CARD.url].failing, true);
   assert.equal(d.status.lastVerified[CARD.id], undefined);
 });
 
-test("three successful checks in a row close the failure issue", async () => {
-  const d = deps({ page: { ok: false, reason: "status 403" } });
+test("pages that fail on one site share one failure issue, named for the site", async () => {
+  const d = deps({ page: ROBOTS_DOWN });
+  await runPages([CARD, CARD2], d, CONFIG, () => 0);
+  assert.deepEqual(d.forge.issues.map((i) => i.title), ["Watch failure: www.americanexpress.com"]);
+  const body = d.forge.issues[0].body;
+  assert.match(body, /^2026-12-07: 2 pages on www\.americanexpress\.com could not be checked\./);
+  assert.equal(body.split("robots.txt unavailable").length - 1, 1);
+  assert.match(body, /- us\/cards\/amex\/gold: https:\/\/www\.americanexpress\.com\/gold\//);
+  assert.match(body, /- us\/cards\/amex\/green: https:\/\/www\.americanexpress\.com\/green\//);
+});
+
+test("a site still failing on the next run gets a comment on its issue, not a new issue", async () => {
+  const d = deps({ page: ROBOTS_DOWN });
+  await runPages([CARD, CARD2], d, CONFIG, () => 0);
+  await runPages([CARD, CARD2], { ...d, today: "2026-12-14" }, CONFIG, () => 0);
+  assert.equal(d.forge.issues.length, 1);
+  assert.equal(d.forge.issues[0].comments.length, 1);
+  assert.match(d.forge.issues[0].comments[0], /^2026-12-14: 2 pages/);
+});
+
+test("a site's failure issue closes once every page on it has read successfully three times in a row", async () => {
+  const d = deps({ page: ROBOTS_DOWN });
   await seen(d, OLD_PAGE);
-  await checkPage(CARD, d);
-  const ok = { ...d, pages: { read: async (): Promise<LiveRead> => ({ ok: true, text: OLD_PAGE }) } };
-  for (const day of ["2026-12-14", "2026-12-21"]) await checkPage(CARD, { ...ok, today: day });
-  assert.equal(d.forge.issues[0].open, true);
-  await checkPage(CARD, { ...ok, today: "2026-12-28" });
-  assert.equal(d.forge.issues[0].open, false);
+  await runPages([CARD, CARD2], d, CONFIG, () => 0);
+  for (const day of ["2026-12-14", "2026-12-21"]) await runPages([CARD, CARD2], readsOk(d, day), CONFIG, () => 0);
+  assert.equal(amexIssue(d)?.open, true);
+  await runPages([CARD, CARD2], readsOk(d, "2026-12-28"), CONFIG, () => 0);
+  assert.equal(amexIssue(d)?.open, false);
+  assert.match(amexIssue(d)?.comments.at(-1) ?? "", /Every page on www\.americanexpress\.com has read successfully 3 times in a row/);
+});
+
+test("a site's failure issue stays open while another page on it still fails", async () => {
+  const d = deps({ page: ROBOTS_DOWN });
+  await seen(d, OLD_PAGE);
+  await runPages([CARD, CARD2], d, CONFIG, () => 0);
+  for (const day of ["2026-12-14", "2026-12-21", "2026-12-28"]) await runPages([CARD, CARD2], readsOk(d, day, [CARD2.url]), CONFIG, () => 0);
+  assert.equal(amexIssue(d)?.open, true);
+  assert.equal(d.status.pages[CARD.url].failing, false);
+  assert.match(amexIssue(d)?.comments.at(-1) ?? "", /^2026-12-28: 1 page on www\.americanexpress\.com could not be checked\./);
+});
+
+test("a GitHub error while closing a failure issue doesn't fail the run, and the next run closes it", async () => {
+  const d = deps({ page: ROBOTS_DOWN });
+  await seen(d, OLD_PAGE);
+  await runPages([CARD], d, CONFIG, () => 0);
+  const close = d.forge.closeIssue.bind(d.forge);
+  d.forge.closeIssue = async () => {
+    throw new Error("github is down");
+  };
+  const logs: string[] = [];
+  for (const day of ["2026-12-14", "2026-12-21", "2026-12-28"]) await runPages([CARD], { ...readsOk(d, day), log: (line: string) => logs.push(line) }, CONFIG, () => 0);
+  assert.equal(d.status.lastVerified[CARD.id], "2026-12-28");
+  assert.equal(amexIssue(d)?.open, true);
+  assert.match(logs.join("\n"), /www\.americanexpress\.com: could not close the failure issue: github is down/);
+  d.forge.closeIssue = close;
+  await runPages([CARD], readsOk(d, "2027-01-04"), CONFIG, () => 0);
+  assert.equal(amexIssue(d)?.open, false);
 });
 
 const loaded = (targets: WatchTarget[], skipped: SkippedTarget[] = []) => ({ targets, skipped, complete: true, keep: new Set<string>() });
@@ -158,7 +215,7 @@ test("a broken charts targets.json drops nothing", async (t) => {
   t.mock.method(console, "warn", () => {});
   const d = deps();
   failingChartPage(d, "https://www.aircanada.com/chart");
-  await upsertIssue(d.forge, "Watch failure: https://www.aircanada.com/chart", "blank page");
+  await upsertIssue(d.forge, "Watch failure: www.aircanada.com", "blank page");
   assert.deepEqual(await dropUnwatched(loadWatchTargets(chartsRoot("{ not json"), { render: [] }), d), []);
   assert.ok(d.status.pages["https://www.aircanada.com/chart"]);
   assert.equal(d.forge.issues[0].open, true);
@@ -174,24 +231,31 @@ test("a chart whose data file is missing keeps its pages", async () => {
 
 test("a dropped page's open failure issue is closed", async () => {
   const d = deps({ page: { ok: false, reason: "blank page" } });
-  await checkPage(CARD2, d);
+  await runPages([CARD2], d, CONFIG, () => 0);
   await dropUnwatched(loaded([CARD]), d);
   assert.equal(d.forge.issues[0].open, false);
-  assert.match(d.forge.issues[0].comments.at(-1) ?? "", /no longer links/);
+  assert.match(d.forge.issues[0].comments.at(-1) ?? "", /- https:\/\/www\.americanexpress\.com\/green\/: the data no longer links this page/);
 });
 
 test("a page the skip list names is dropped, and its failure issue is closed with the reason", async () => {
   const d = deps({ page: { ok: false, reason: "blank page" } });
-  await checkPage(CARD2, d);
+  await runPages([CARD2], d, CONFIG, () => 0);
   const skip = { host: "www.americanexpress.com", reason: "the host serves a blank form to plain fetches", since: "2026-12-09" };
   assert.deepEqual(await dropUnwatched(loaded([CARD], [{ target: CARD2, skip }]), d), [CARD2.url]);
   assert.equal(d.forge.issues[0].open, false);
-  assert.match(d.forge.issues[0].comments.at(-1) ?? "", /no longer checked: the host serves a blank form to plain fetches \(watch\/hosts\.json, since 2026-12-09\)/);
+  assert.match(d.forge.issues[0].comments.at(-1) ?? "", /- https:\/\/www\.americanexpress\.com\/green\/: no longer checked: the host serves a blank form to plain fetches \(watch\/hosts\.json, since 2026-12-09\)/);
+});
+
+test("a dropped page leaves its site's issue open while another page there still fails", async () => {
+  const d = deps({ page: { ok: false, reason: "blank page" } });
+  await runPages([CARD, CARD2], d, CONFIG, () => 0);
+  assert.deepEqual(await dropUnwatched(loaded([CARD]), d), [CARD2.url]);
+  assert.equal(amexIssue(d)?.open, true);
 });
 
 test("a dropped page whose failure issue can't be closed stays, to be closed next run", async () => {
   const d = deps({ page: { ok: false, reason: "blank page" } });
-  await checkPage(CARD2, d);
+  await runPages([CARD2], d, CONFIG, () => 0);
   d.forge.closeIssue = async () => {
     throw new Error("gh: HTTP 502");
   };
@@ -199,27 +263,11 @@ test("a dropped page whose failure issue can't be closed stays, to be closed nex
   assert.ok(d.status.pages[CARD2.url]);
 });
 
-test("a GitHub error while closing the failure issue doesn't fail the check", async () => {
-  const d = deps({ page: { ok: false, reason: "status 403" } });
-  await seen(d, OLD_PAGE);
-  await checkPage(CARD, d);
-  d.forge.closeIssue = async () => {
-    throw new Error("github is down");
-  };
-  const logs: string[] = [];
-  const ok = { ...d, log: (line: string) => logs.push(line), pages: { read: async (): Promise<LiveRead> => ({ ok: true, text: OLD_PAGE }) } };
-  for (const day of ["2026-12-14", "2026-12-21"]) await checkPage(CARD, { ...ok, today: day });
-  assert.equal(await checkPage(CARD, { ...ok, today: "2026-12-28" }), "unchanged");
-  assert.equal(d.status.lastVerified[CARD.id], "2026-12-28");
-  assert.equal(d.status.pages[CARD.url].failing, true);
-  assert.match(logs.join("\n"), /could not close the failure issue: github is down/);
-});
-
 test("a page that isn't the card's page is a failure, not a verification", async () => {
   const d = deps({ extracted: extraction(null, false) });
   await seen(d, OLD_PAGE);
   assert.equal(await checkPage(CARD, d), "failed");
-  assert.match(d.forge.issues[0].body, /doesn't look like this card's page/);
+  assert.match(d.status.pages[CARD.url].failure ?? "", /doesn't look like this card's page/);
 });
 
 test("the first run stores the baseline and checks it against our data", async () => {
