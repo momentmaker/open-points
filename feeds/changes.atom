@@ -337,12 +337,6 @@
     <updated>2026-12-02T00:00:00Z</updated>
   </entry>
   <entry>
-    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/amex/business-gold#2026-12-offers-public</id>
-    <title>American Express Business Gold Card: public welcome offer: 50,000 points after $5,000 in 3 months → up to 200,000 points after $15,000 in 3 months (new applicants)</title>
-    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/business-gold.json"/>
-    <updated>2026-12-02T00:00:00Z</updated>
-  </entry>
-  <entry>
     <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/capital-one/venture-x-business#2026-12-offers-public</id>
     <title>Capital One Venture X Business: public welcome offer: 150,000 points after $30,000 in 3 months → 150,000 points after $40,000 in 4 months (new applicants)</title>
     <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/capital-one/venture-x-business.json"/>
@@ -853,8 +847,8 @@
     <updated>2026-07-16T00:00:00Z</updated>
   </entry>
   <entry>
-    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/amex/business-platinum#2026-12-offers-public</id>
-    <title>The Business Platinum Card from American Express: public welcome offer: up to 100,000 points after $15,000 in 3 months → up to 300,000 points after $20,000 in 3 months (new applicants)</title>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/amex/business-platinum#2026-07-offers-public</id>
+    <title>The Business Platinum Card from American Express: public welcome offer: 200,000 points after $20,000 in 3 months → up to 300,000 points after $20,000 in 3 months (new applicants)</title>
     <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/business-platinum.json"/>
     <updated>2026-07-13T00:00:00Z</updated>
   </entry>
@@ -1019,6 +1013,12 @@
     <title>IHG One Rewards Premier Credit Card: public welcome offer: 140,000 points after $3,000 in 3 months → 150,000 points after $3,000 in 3 months, then 35,000 points after $6,000 in 6 months (new applicants)</title>
     <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/ihg-premier.json"/>
     <updated>2026-04-30T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/amex/business-gold#2026-04-offers-public</id>
+    <title>American Express Business Gold Card: public welcome offer: 100,000 points after $15,000 in 3 months → up to 200,000 points after $15,000 in 3 months (new applicants)</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/business-gold.json"/>
+    <updated>2026-04-17T00:00:00Z</updated>
   </entry>
   <entry>
     <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/united-business#2026-04-earn-flights</id>
