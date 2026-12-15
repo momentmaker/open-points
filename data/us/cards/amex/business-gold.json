@@ -868,19 +868,270 @@
       "changes": [
         {
           "from": {
+            "public": {
+              "eligibility_text": null,
+              "tiers": [
+                {
+                  "months": 3,
+                  "rewards": [
+                    {
+                      "points": 50000,
+                      "program": "us/programs/amex-mr",
+                      "type": "points"
+                    }
+                  ],
+                  "spend": {
+                    "amount": 500000,
+                    "currency": "USD"
+                  }
+                }
+              ],
+              "via": null
+            }
+          },
+          "op": "set",
+          "path": "/offers",
+          "to": null
+        }
+      ],
+      "effective": {
+        "not_after": "2018-11-08",
+        "not_before": "2018-03-09"
+      },
+      "key": "2018-11-offers",
+      "note": "Unknown from here. Amex's card page showed 50,000 points after $5,000 in the Wayback capture of 20180309220817, and later captures no longer include the offer. After the Business Gold relaunch the offer terms (captures of 20181108170801 to 20190226172449) offered statement credits for G Suite and ZipRecruiter purchases, with no spend threshold, and the terms of April to June 2019 offered points after $5,000 without naming the amount.",
+      "sources": [
+        {
+          "accessed": "2026-12-15",
+          "archive_url": "https://web.archive.org/web/20180309220817/https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/american-express-business-gold-card-amex/",
+          "kind": "official-page",
+          "quote": "Earn 50,000 Membership Rewards ® points",
+          "type": "primary",
+          "url": "https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/american-express-business-gold-card-amex/"
+        },
+        {
+          "accessed": "2026-12-15",
+          "archive_url": "https://web.archive.org/web/20181108170801/https://www.americanexpress.com/us/credit-cards/card-application/apply/prospect/terms/businessgold-card/45094-9-0?intlink=amex-hmpg-business-gold-nov18-app",
+          "kind": "terms",
+          "quote": "With this offer, receive statement credits for qualifying purchases of G Suite, up to $200, and ZipRecruiter, up to $2,988",
+          "type": "primary",
+          "url": "https://www.americanexpress.com/us/credit-cards/card-application/apply/prospect/terms/businessgold-card/45094-9-0?intlink=amex-hmpg-business-gold-nov18-app"
+        },
+        {
+          "accessed": "2026-12-15",
+          "archive_url": "https://web.archive.org/web/20190422181130/https://www.americanexpress.com/us/credit-cards/card-application/apply/prospect/terms/businessgold-card/42732-9-0?key=tncBody&rwdFlag=rwd",
+          "kind": "terms",
+          "quote": "To be eligible to earn additional points, you must charge $5,000 (the \"Threshold Amount\") of eligible purchases * during the first 3 months of membership",
+          "type": "primary",
+          "url": "https://www.americanexpress.com/us/credit-cards/card-application/apply/prospect/terms/businessgold-card/42732-9-0?key=tncBody&rwdFlag=rwd"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": null,
+          "op": "set",
+          "path": "/offers",
+          "to": {
+            "public": {
+              "eligibility_text": null,
+              "tiers": [
+                {
+                  "months": 3,
+                  "rewards": [
+                    {
+                      "points": 35000,
+                      "program": "us/programs/amex-mr",
+                      "type": "points"
+                    }
+                  ],
+                  "spend": {
+                    "amount": 500000,
+                    "currency": "USD"
+                  }
+                }
+              ],
+              "via": null
+            }
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2019-11-26",
+        "not_before": "2019-02-26"
+      },
+      "key": "2019-11-offers",
+      "note": "First shown in Amex's offer terms in the Wayback capture of 20191126065959; the capture of 20190226172449 still showed the G Suite and ZipRecruiter statement credits.",
+      "sources": [
+        {
+          "accessed": "2026-12-15",
+          "archive_url": "https://web.archive.org/web/20191126065959/https://www.americanexpress.com/us/credit-cards/card-application/apply/prospect/terms/businessgold-card/42732-9-0?key=tncBody&rwdFlag=rwd",
+          "kind": "terms",
+          "quote": "You can earn 35,000 Membership Rewards points after you spend $5,000 or more in eligible purchases on your Card within your first 3 months of Card Membership",
+          "type": "primary",
+          "url": "https://www.americanexpress.com/us/credit-cards/card-application/apply/prospect/terms/businessgold-card/42732-9-0?key=tncBody&rwdFlag=rwd"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
             "eligibility_text": null,
             "tiers": [
               {
                 "months": 3,
                 "rewards": [
                   {
-                    "points": 50000,
+                    "points": 35000,
                     "program": "us/programs/amex-mr",
                     "type": "points"
                   }
                 ],
                 "spend": {
                   "amount": 500000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 70000,
+                    "program": "us/programs/amex-mr",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 1000000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": "2021-02-11",
+      "key": "2021-02-offers-public",
+      "note": "Date from US Credit Card Guide's offer history. Amex's offer terms show this offer in the Wayback capture of 20210310205104; the capture of 20210131040021 still showed the previous one.",
+      "sources": [
+        {
+          "accessed": "2026-12-15",
+          "archive_url": "https://web.archive.org/web/20210310205104/https://www.americanexpress.com/us/credit-cards/card-application/apply/prospect/terms/businessgold-card/42732-9-0?key=tncBody&rwdFlag=rwd",
+          "kind": "terms",
+          "quote": "You can earn 70,000 Membership Rewards points after you spend $10,000 or more on eligible purchases on your Card within your first 3 months of Card Membership",
+          "type": "primary",
+          "url": "https://www.americanexpress.com/us/credit-cards/card-application/apply/prospect/terms/businessgold-card/42732-9-0?key=tncBody&rwdFlag=rwd"
+        },
+        {
+          "accessed": "2026-12-15",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://www.uscreditcardguide.com/amex-business-gold-rewards-card/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 70000,
+                    "program": "us/programs/amex-mr",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 1000000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 100000,
+                    "program": "us/programs/amex-mr",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 1500000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2024-07-25",
+        "not_before": "2024-07-24"
+      },
+      "key": "2024-07-offers-public",
+      "note": "First shown in Amex's offer terms in the Wayback capture of 20240725070446; the capture of 20240724011725 still showed the previous one.",
+      "sources": [
+        {
+          "accessed": "2026-12-15",
+          "archive_url": "https://web.archive.org/web/20240725070446/https://www.americanexpress.com/us/credit-cards/card-application/apply/prospect/terms/businessgold-card/45094-9-0?key=tncBody&rwdFlag=rwd",
+          "kind": "terms",
+          "quote": "You can earn 100,000 Membership Rewards ® points after you make $15,000 (the \"Threshold Amount\") or more of eligible purchases on your American Express ® Business Gold Card during the first 3 months",
+          "type": "primary",
+          "url": "https://www.americanexpress.com/us/credit-cards/card-application/apply/prospect/terms/businessgold-card/45094-9-0?key=tncBody&rwdFlag=rwd"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 100000,
+                    "program": "us/programs/amex-mr",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 1500000,
                   "currency": "USD"
                 }
               }
@@ -913,12 +1164,28 @@
         }
       ],
       "effective": {
-        "not_after": "2026-12-02",
-        "not_before": "2025-12-22"
+        "not_after": "2026-04-17",
+        "not_before": "2026-04-07"
       },
-      "key": "2026-12-offers-public",
-      "note": "Seen by the watcher's first check on 2026-12-02; our data's last recorded date before that was 2025-12-22.",
+      "key": "2026-04-offers-public",
+      "note": "First shown in Amex's offer terms in the Wayback capture of 20260417182643; the capture of 20260407023652 still showed 100,000 points after $15,000. From April 2026 the archive also holds an A/B-test copy of the terms (oneXpVariant=elevatedOffer_variant); this date comes from the plain copy.",
       "sources": [
+        {
+          "accessed": "2026-12-15",
+          "archive_url": "https://web.archive.org/web/20260417182643/https://www.americanexpress.com/us/credit-cards/card-application/apply/prospect/terms/businessgold-card/42732-9-0?key=tncBody&rwdFlag=rwd",
+          "kind": "terms",
+          "quote": "As High As 200,000 Membership Rewards ® points Welcome Offer",
+          "type": "primary",
+          "url": "https://www.americanexpress.com/us/credit-cards/card-application/apply/prospect/terms/businessgold-card/42732-9-0?key=tncBody&rwdFlag=rwd"
+        },
+        {
+          "accessed": "2026-12-15",
+          "archive_url": "https://web.archive.org/web/20260417182643/https://www.americanexpress.com/us/credit-cards/card-application/apply/prospect/terms/businessgold-card/42732-9-0?key=tncBody&rwdFlag=rwd",
+          "kind": "terms",
+          "quote": "You can earn these points after you spend $15,000 (the \"Threshold Amount\") or more in eligible purchases on your American Express ® Business Gold Card within the first 3 months",
+          "type": "primary",
+          "url": "https://www.americanexpress.com/us/credit-cards/card-application/apply/prospect/terms/businessgold-card/42732-9-0?key=tncBody&rwdFlag=rwd"
+        },
         {
           "accessed": "2026-12-02",
           "archive_url": "https://web.archive.org/web/20261202195912/https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/american-express-business-gold-card-amex/",
