@@ -912,10 +912,7 @@
           }
         }
       ],
-      "effective": {
-        "not_after": "2026-12-02",
-        "not_before": "2025-12-22"
-      },
+      "effective": "2026-07-14",
       "key": "2026-12-offers-public",
       "note": "Seen by the watcher's first check on 2026-12-02; our data's last recorded date before that was 2025-12-22.",
       "sources": [
@@ -926,6 +923,14 @@
           "quote": "AS HIGH AS 200,000 Membership Rewards ® Points",
           "type": "primary",
           "url": "https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/american-express-business-gold-card-amex/"
+        },
+        {
+          "accessed": "2026-12-15",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://www.doctorofcredit.com/ymmv-american-express-business-gold-200000-points-offer-via-referral-links/"
         }
       ]
     }
