@@ -255,16 +255,6 @@
       }
     },
     {
-      "id": "us/cards/amex/hilton-aspire#2026-12-offers-public",
-      "title": "Hilton Honors American Express Aspire Card: public welcome offer: 175,000 points after $6,000 in 6 months → 200,000 points after $6,000 in 6 months (new applicants)",
-      "content_text": "Hilton Honors American Express Aspire Card: public welcome offer: 175,000 points after $6,000 in 6 months → 200,000 points after $6,000 in 6 months (new applicants)",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/hilton-aspire.json",
-      "date_published": "2026-12-07T00:00:00Z",
-      "_open_points": {
-        "verified": true
-      }
-    },
-    {
       "id": "us/cards/amex/hilton-honors-business#2026-12-earn-hotels",
       "title": "Hilton Honors American Express Business Card: earn rate on hotels: new, 12x (new applicants)",
       "content_text": "Hilton Honors American Express Business Card: earn rate on hotels: new, 12x (new applicants)",
@@ -279,36 +269,6 @@
       "title": "Hilton Honors American Express Business Card: earn rate on other: 3x → 5x (new applicants)",
       "content_text": "Hilton Honors American Express Business Card: earn rate on other: 3x → 5x (new applicants)",
       "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/hilton-honors-business.json",
-      "date_published": "2026-12-07T00:00:00Z",
-      "_open_points": {
-        "verified": true
-      }
-    },
-    {
-      "id": "us/cards/amex/marriott-bevy#2026-12-offers-public",
-      "title": "Marriott Bonvoy Bevy® American Express® Card: public welcome offer: up to 135,000 points after $7,000 in 6 months → 85,000 points after $5,000 in 6 months (new applicants)",
-      "content_text": "Marriott Bonvoy Bevy® American Express® Card: public welcome offer: up to 135,000 points after $7,000 in 6 months → 85,000 points after $5,000 in 6 months (new applicants)",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/marriott-bevy.json",
-      "date_published": "2026-12-07T00:00:00Z",
-      "_open_points": {
-        "verified": true
-      }
-    },
-    {
-      "id": "us/cards/amex/marriott-brilliant#2026-12-offers-public",
-      "title": "Marriott Bonvoy Brilliant® American Express® Card: public welcome offer: up to 150,000 points after $8,000 in 6 months → 100,000 points after $6,000 in 6 months (new applicants)",
-      "content_text": "Marriott Bonvoy Brilliant® American Express® Card: public welcome offer: up to 150,000 points after $8,000 in 6 months → 100,000 points after $6,000 in 6 months (new applicants)",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/marriott-brilliant.json",
-      "date_published": "2026-12-07T00:00:00Z",
-      "_open_points": {
-        "verified": true
-      }
-    },
-    {
-      "id": "us/cards/amex/marriott-business#2026-12-offers",
-      "title": "Marriott Bonvoy Business® American Express® Card: /offers changed",
-      "content_text": "Marriott Bonvoy Business® American Express® Card: /offers changed",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/marriott-business.json",
       "date_published": "2026-12-07T00:00:00Z",
       "_open_points": {
         "verified": true
@@ -610,6 +570,26 @@
       "content_text": "Capital One Venture X Business: public welcome offer: 150,000 points after $30,000 in 3 months → 150,000 points after $40,000 in 4 months (new applicants)",
       "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/capital-one/venture-x-business.json",
       "date_published": "2026-12-02T00:00:00Z",
+      "_open_points": {
+        "verified": true
+      }
+    },
+    {
+      "id": "us/cards/amex/marriott-bevy#2026-09-offers-public",
+      "title": "Marriott Bonvoy Bevy® American Express® Card: public welcome offer: 125,000 points + $150 statement credit after $5,000 in 6 months → 85,000 points after $5,000 in 6 months (new applicants)",
+      "content_text": "Marriott Bonvoy Bevy® American Express® Card: public welcome offer: 125,000 points + $150 statement credit after $5,000 in 6 months → 85,000 points after $5,000 in 6 months (new applicants)",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/marriott-bevy.json",
+      "date_published": "2026-11-21T00:00:00Z",
+      "_open_points": {
+        "verified": true
+      }
+    },
+    {
+      "id": "us/cards/amex/marriott-business#2026-09-offers-public",
+      "title": "Marriott Bonvoy Business® American Express® Card: public welcome offer: 75,000 points after $6,000 in 6 months, then 50,000 points after $9,000 in 6 months → 75,000 points after $6,000 in 6 months (new applicants)",
+      "content_text": "Marriott Bonvoy Business® American Express® Card: public welcome offer: 75,000 points after $6,000 in 6 months, then 50,000 points after $9,000 in 6 months → 75,000 points after $6,000 in 6 months (new applicants)",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/marriott-business.json",
+      "date_published": "2026-11-21T00:00:00Z",
       "_open_points": {
         "verified": true
       }
@@ -945,6 +925,16 @@
       }
     },
     {
+      "id": "us/cards/amex/marriott-brilliant#2026-10-offers-public",
+      "title": "Marriott Bonvoy Brilliant® American Express® Card: public welcome offer: 150,000 points + $250 statement credit after $6,000 in 6 months → 100,000 points after $6,000 in 6 months (new applicants)",
+      "content_text": "Marriott Bonvoy Brilliant® American Express® Card: public welcome offer: 150,000 points + $250 statement credit after $6,000 in 6 months → 100,000 points after $6,000 in 6 months (new applicants)",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/marriott-brilliant.json",
+      "date_published": "2026-10-01T00:00:00Z",
+      "_open_points": {
+        "verified": true
+      }
+    },
+    {
       "id": "us/cards/chase/ihg-business#2026-10-annual-fee",
       "title": "IHG One Rewards Premier Business Credit Card: annual fee: $99 → $200 (new applicants)",
       "content_text": "IHG One Rewards Premier Business Credit Card: annual fee: $99 → $200 (new applicants)",
@@ -1125,9 +1115,19 @@
       }
     },
     {
-      "id": "us/cards/amex/hilton-honors-business#2026-12-offers",
-      "title": "Hilton Honors American Express Business Card: /offers changed",
-      "content_text": "Hilton Honors American Express Business Card: /offers changed",
+      "id": "us/cards/amex/hilton-aspire#2026-09-offers-public",
+      "title": "Hilton Honors American Express Aspire Card: public welcome offer: 150,000 points after $6,000 in 6 months → 200,000 points after $6,000 in 6 months (new applicants)",
+      "content_text": "Hilton Honors American Express Aspire Card: public welcome offer: 150,000 points after $6,000 in 6 months → 200,000 points after $6,000 in 6 months (new applicants)",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/hilton-aspire.json",
+      "date_published": "2026-09-10T00:00:00Z",
+      "_open_points": {
+        "verified": true
+      }
+    },
+    {
+      "id": "us/cards/amex/hilton-honors-business#2026-09-offers-public",
+      "title": "Hilton Honors American Express Business Card: public welcome offer: 130,000 points after $6,000 in 6 months → 150,000 points + Free Night Reward after $8,000 in 6 months (new applicants)",
+      "content_text": "Hilton Honors American Express Business Card: public welcome offer: 130,000 points after $6,000 in 6 months → 150,000 points + Free Night Reward after $8,000 in 6 months (new applicants)",
       "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/hilton-honors-business.json",
       "date_published": "2026-09-10T00:00:00Z",
       "_open_points": {
@@ -1136,8 +1136,8 @@
     },
     {
       "id": "us/cards/amex/hilton-honors#2026-09-offers-public",
-      "title": "Hilton Honors American Express Card: public welcome offer: 100,000 points after $2,000 in 6 months → 70,000 points + Free Night Reward after $2,000 in 6 months (new applicants)",
-      "content_text": "Hilton Honors American Express Card: public welcome offer: 100,000 points after $2,000 in 6 months → 70,000 points + Free Night Reward after $2,000 in 6 months (new applicants)",
+      "title": "Hilton Honors American Express Card: public welcome offer: 80,000 points after $2,000 in 6 months → 70,000 points + Free Night Reward after $2,000 in 6 months (new applicants)",
+      "content_text": "Hilton Honors American Express Card: public welcome offer: 80,000 points after $2,000 in 6 months → 70,000 points + Free Night Reward after $2,000 in 6 months (new applicants)",
       "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/hilton-honors.json",
       "date_published": "2026-09-10T00:00:00Z",
       "_open_points": {
@@ -1255,6 +1255,36 @@
       }
     },
     {
+      "id": "us/cards/amex/hilton-honors-business#2026-07-offers-public",
+      "title": "Hilton Honors American Express Business Card: public welcome offer: 130,000 points after $8,000 in 6 months → 130,000 points after $6,000 in 6 months (new applicants)",
+      "content_text": "Hilton Honors American Express Business Card: public welcome offer: 130,000 points after $8,000 in 6 months → 130,000 points after $6,000 in 6 months (new applicants)",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/hilton-honors-business.json",
+      "date_published": "2026-08-29T00:00:00Z",
+      "_open_points": {
+        "verified": true
+      }
+    },
+    {
+      "id": "us/cards/amex/hilton-honors#2026-07-offers-public",
+      "title": "Hilton Honors American Express Card: public welcome offer: 100,000 points + $100 statement credit after $2,000 in 6 months → 80,000 points after $2,000 in 6 months (new applicants)",
+      "content_text": "Hilton Honors American Express Card: public welcome offer: 100,000 points + $100 statement credit after $2,000 in 6 months → 80,000 points after $2,000 in 6 months (new applicants)",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/hilton-honors.json",
+      "date_published": "2026-08-29T00:00:00Z",
+      "_open_points": {
+        "verified": true
+      }
+    },
+    {
+      "id": "us/cards/amex/hilton-surpass#2026-07-offers-public",
+      "title": "Hilton Honors American Express Surpass® Card: public welcome offer terms changed (new applicants)",
+      "content_text": "Hilton Honors American Express Surpass® Card: public welcome offer terms changed (new applicants)",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/hilton-surpass.json",
+      "date_published": "2026-08-29T00:00:00Z",
+      "_open_points": {
+        "verified": true
+      }
+    },
+    {
       "id": "us/cards/chase/ihg-business#2026-08-earn-advertising",
       "title": "IHG One Rewards Premier Business Credit Card: earn rate on advertising: new, 5x (new applicants)",
       "content_text": "IHG One Rewards Premier Business Credit Card: earn rate on advertising: new, 5x (new applicants)",
@@ -1305,6 +1335,26 @@
       }
     },
     {
+      "id": "us/cards/amex/marriott-bevy#2026-08-offers-public",
+      "title": "Marriott Bonvoy Bevy® American Express® Card: public welcome offer: 85,000 points after $5,000 in 6 months, then 50,000 points after $7,000 in 6 months → 125,000 points + $150 statement credit after $5,000 in 6 months (new applicants)",
+      "content_text": "Marriott Bonvoy Bevy® American Express® Card: public welcome offer: 85,000 points after $5,000 in 6 months, then 50,000 points after $7,000 in 6 months → 125,000 points + $150 statement credit after $5,000 in 6 months (new applicants)",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/marriott-bevy.json",
+      "date_published": "2026-08-07T00:00:00Z",
+      "_open_points": {
+        "verified": true
+      }
+    },
+    {
+      "id": "us/cards/amex/marriott-brilliant#2026-08-offers-public",
+      "title": "Marriott Bonvoy Brilliant® American Express® Card: public welcome offer: 100,000 points after $6,000 in 6 months, then 50,000 points after $8,000 in 6 months → 150,000 points + $250 statement credit after $6,000 in 6 months (new applicants)",
+      "content_text": "Marriott Bonvoy Brilliant® American Express® Card: public welcome offer: 100,000 points after $6,000 in 6 months, then 50,000 points after $8,000 in 6 months → 150,000 points + $250 statement credit after $6,000 in 6 months (new applicants)",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/marriott-brilliant.json",
+      "date_published": "2026-08-07T00:00:00Z",
+      "_open_points": {
+        "verified": true
+      }
+    },
+    {
       "id": "us/cards/chase/marriott-bold#2026-09-offers-public",
       "title": "Marriott Bonvoy Bold® Credit Card: public welcome offer: 60,000 points after $1,000 in 3 months → 45,000 points after $1,000 in 3 months (new applicants)",
       "content_text": "Marriott Bonvoy Bold® Credit Card: public welcome offer: 60,000 points after $1,000 in 3 months → 45,000 points after $1,000 in 3 months (new applicants)",
@@ -1325,6 +1375,16 @@
       }
     },
     {
+      "id": "us/cards/amex/hilton-aspire#2026-08-offers-public",
+      "title": "Hilton Honors American Express Aspire Card: public welcome offer: 175,000 points after $6,000 in 6 months → 150,000 points after $6,000 in 6 months (new applicants)",
+      "content_text": "Hilton Honors American Express Aspire Card: public welcome offer: 175,000 points after $6,000 in 6 months → 150,000 points after $6,000 in 6 months (new applicants)",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/hilton-aspire.json",
+      "date_published": "2026-08-01T00:00:00Z",
+      "_open_points": {
+        "verified": true
+      }
+    },
+    {
       "id": "us/cards/amex/green#2026-07-status",
       "title": "American Express Green Card: /status changed",
       "content_text": "American Express Green Card: /status changed (unverified: secondary sources only)",
@@ -1332,6 +1392,16 @@
       "date_published": "2026-07-23T00:00:00Z",
       "_open_points": {
         "verified": false
+      }
+    },
+    {
+      "id": "us/cards/amex/marriott-business#2026-07-offers-public",
+      "title": "Marriott Bonvoy Business® American Express® Card: public welcome offer: 150,000 points + $125 statement credit after $8,000 in 6 months → 75,000 points after $6,000 in 6 months, then 50,000 points after $9,000 in 6 months (new applicants)",
+      "content_text": "Marriott Bonvoy Business® American Express® Card: public welcome offer: 150,000 points + $125 statement credit after $8,000 in 6 months → 75,000 points after $6,000 in 6 months, then 50,000 points after $9,000 in 6 months (new applicants)",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/marriott-business.json",
+      "date_published": "2026-07-16T00:00:00Z",
+      "_open_points": {
+        "verified": true
       }
     },
     {
@@ -1495,41 +1565,71 @@
       }
     },
     {
-      "id": "us/cards/amex/marriott-bevy#2026-05-offers-public",
-      "title": "Marriott Bonvoy Bevy® American Express® Card: public welcome offer: 85,000 points after $5,000 in 6 months → up to 135,000 points after $7,000 in 6 months (new applicants)",
-      "content_text": "Marriott Bonvoy Bevy® American Express® Card: public welcome offer: 85,000 points after $5,000 in 6 months → up to 135,000 points after $7,000 in 6 months (new applicants)",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/marriott-bevy.json",
-      "date_published": "2026-05-25T00:00:00Z",
+      "id": "us/cards/amex/hilton-aspire#2026-05-offers-public",
+      "title": "Hilton Honors American Express Aspire Card: public welcome offer: 150,000 points after $6,000 in 6 months → 175,000 points after $6,000 in 6 months (new applicants)",
+      "content_text": "Hilton Honors American Express Aspire Card: public welcome offer: 150,000 points after $6,000 in 6 months → 175,000 points after $6,000 in 6 months (new applicants)",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/hilton-aspire.json",
+      "date_published": "2026-05-22T00:00:00Z",
+      "_open_points": {
+        "verified": true
+      }
+    },
+    {
+      "id": "us/cards/amex/hilton-honors-business#2026-05-offers-public",
+      "title": "Hilton Honors American Express Business Card: public welcome offer: 130,000 points after $6,000 in 6 months → 130,000 points after $8,000 in 6 months (new applicants)",
+      "content_text": "Hilton Honors American Express Business Card: public welcome offer: 130,000 points after $6,000 in 6 months → 130,000 points after $8,000 in 6 months (new applicants)",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/hilton-honors-business.json",
+      "date_published": "2026-05-22T00:00:00Z",
       "_open_points": {
         "verified": true
       }
     },
     {
       "id": "us/cards/amex/hilton-honors#2026-05-offers-public",
-      "title": "Hilton Honors American Express Card: public welcome offer: 80,000 points after $2,000 in 6 months → 100,000 points after $2,000 in 6 months (new applicants)",
-      "content_text": "Hilton Honors American Express Card: public welcome offer: 80,000 points after $2,000 in 6 months → 100,000 points after $2,000 in 6 months (new applicants) (unverified: secondary sources only)",
+      "title": "Hilton Honors American Express Card: public welcome offer: 80,000 points after $2,000 in 6 months → 100,000 points + $100 statement credit after $2,000 in 6 months (new applicants)",
+      "content_text": "Hilton Honors American Express Card: public welcome offer: 80,000 points after $2,000 in 6 months → 100,000 points + $100 statement credit after $2,000 in 6 months (new applicants)",
       "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/hilton-honors.json",
       "date_published": "2026-05-22T00:00:00Z",
-      "_open_points": {
-        "verified": false
-      }
-    },
-    {
-      "id": "us/cards/amex/hilton-aspire#2026-05-offers-public",
-      "title": "Hilton Honors American Express Aspire Card: public welcome offer: 150,000 points after $6,000 in 6 months → 175,000 points after $6,000 in 6 months (new applicants)",
-      "content_text": "Hilton Honors American Express Aspire Card: public welcome offer: 150,000 points after $6,000 in 6 months → 175,000 points after $6,000 in 6 months (new applicants)",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/hilton-aspire.json",
-      "date_published": "2026-05-20T00:00:00Z",
       "_open_points": {
         "verified": true
       }
     },
     {
-      "id": "us/cards/amex/marriott-brilliant#2026-06-offers-public",
-      "title": "Marriott Bonvoy Brilliant® American Express® Card: public welcome offer: 100,000 points after $6,000 in 6 months → up to 150,000 points after $8,000 in 6 months (new applicants)",
-      "content_text": "Marriott Bonvoy Brilliant® American Express® Card: public welcome offer: 100,000 points after $6,000 in 6 months → up to 150,000 points after $8,000 in 6 months (new applicants)",
+      "id": "us/cards/amex/hilton-surpass#2026-05-offers-public",
+      "title": "Hilton Honors American Express Surpass® Card: public welcome offer terms changed (new applicants)",
+      "content_text": "Hilton Honors American Express Surpass® Card: public welcome offer terms changed (new applicants)",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/hilton-surpass.json",
+      "date_published": "2026-05-22T00:00:00Z",
+      "_open_points": {
+        "verified": true
+      }
+    },
+    {
+      "id": "us/cards/amex/marriott-bevy#2026-05-offers-public",
+      "title": "Marriott Bonvoy Bevy® American Express® Card: public welcome offer: 175,000 points after $5,000 in 6 months → 85,000 points after $5,000 in 6 months, then 50,000 points after $7,000 in 6 months (new applicants)",
+      "content_text": "Marriott Bonvoy Bevy® American Express® Card: public welcome offer: 175,000 points after $5,000 in 6 months → 85,000 points after $5,000 in 6 months, then 50,000 points after $7,000 in 6 months (new applicants)",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/marriott-bevy.json",
+      "date_published": "2026-05-19T00:00:00Z",
+      "_open_points": {
+        "verified": true
+      }
+    },
+    {
+      "id": "us/cards/amex/marriott-brilliant#2026-05-offers-public",
+      "title": "Marriott Bonvoy Brilliant® American Express® Card: public welcome offer: 200,000 points after $6,000 in 6 months → 100,000 points after $6,000 in 6 months, then 50,000 points after $8,000 in 6 months (new applicants)",
+      "content_text": "Marriott Bonvoy Brilliant® American Express® Card: public welcome offer: 200,000 points after $6,000 in 6 months → 100,000 points after $6,000 in 6 months, then 50,000 points after $8,000 in 6 months (new applicants)",
       "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/marriott-brilliant.json",
-      "date_published": "2026-05-14T00:00:00Z",
+      "date_published": "2026-05-19T00:00:00Z",
+      "_open_points": {
+        "verified": true
+      }
+    },
+    {
+      "id": "us/cards/amex/marriott-business#2026-05-offers-public",
+      "title": "Marriott Bonvoy Business® American Express® Card: public welcome offer: 3 Free Night Awards after $6,000 in 6 months → 150,000 points + $125 statement credit after $8,000 in 6 months (new applicants)",
+      "content_text": "Marriott Bonvoy Business® American Express® Card: public welcome offer: 3 Free Night Awards after $6,000 in 6 months → 150,000 points + $125 statement credit after $8,000 in 6 months (new applicants)",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/marriott-business.json",
+      "date_published": "2026-05-19T00:00:00Z",
       "_open_points": {
         "verified": true
       }
@@ -1605,13 +1705,63 @@
       }
     },
     {
+      "id": "us/cards/amex/hilton-aspire#2026-04-offers-public",
+      "title": "Hilton Honors American Express Aspire Card: public welcome offer: 175,000 points after $6,000 in 6 months → 150,000 points after $6,000 in 6 months (new applicants)",
+      "content_text": "Hilton Honors American Express Aspire Card: public welcome offer: 175,000 points after $6,000 in 6 months → 150,000 points after $6,000 in 6 months (new applicants)",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/hilton-aspire.json",
+      "date_published": "2026-04-16T00:00:00Z",
+      "_open_points": {
+        "verified": true
+      }
+    },
+    {
+      "id": "us/cards/amex/hilton-honors-business#2026-04-offers-public",
+      "title": "Hilton Honors American Express Business Card: public welcome offer: 175,000 points + Free Night Reward after $8,000 in 6 months → 130,000 points after $6,000 in 6 months (new applicants)",
+      "content_text": "Hilton Honors American Express Business Card: public welcome offer: 175,000 points + Free Night Reward after $8,000 in 6 months → 130,000 points after $6,000 in 6 months (new applicants)",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/hilton-honors-business.json",
+      "date_published": "2026-04-16T00:00:00Z",
+      "_open_points": {
+        "verified": true
+      }
+    },
+    {
       "id": "us/cards/amex/hilton-honors#2026-04-offers-public",
       "title": "Hilton Honors American Express Card: public welcome offer: 70,000 points + Free Night Reward after $2,000 in 6 months → 80,000 points after $2,000 in 6 months (new applicants)",
-      "content_text": "Hilton Honors American Express Card: public welcome offer: 70,000 points + Free Night Reward after $2,000 in 6 months → 80,000 points after $2,000 in 6 months (new applicants) (unverified: secondary sources only)",
+      "content_text": "Hilton Honors American Express Card: public welcome offer: 70,000 points + Free Night Reward after $2,000 in 6 months → 80,000 points after $2,000 in 6 months (new applicants)",
       "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/hilton-honors.json",
       "date_published": "2026-04-16T00:00:00Z",
       "_open_points": {
-        "verified": false
+        "verified": true
+      }
+    },
+    {
+      "id": "us/cards/amex/hilton-surpass#2026-04-offers-public",
+      "title": "Hilton Honors American Express Surpass® Card: public welcome offer: 130,000 points + Free Night Reward after $3,000 in 6 months → 130,000 points after $3,000 in 6 months (new applicants)",
+      "content_text": "Hilton Honors American Express Surpass® Card: public welcome offer: 130,000 points + Free Night Reward after $3,000 in 6 months → 130,000 points after $3,000 in 6 months (new applicants)",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/hilton-surpass.json",
+      "date_published": "2026-04-16T00:00:00Z",
+      "_open_points": {
+        "verified": true
+      }
+    },
+    {
+      "id": "us/cards/amex/marriott-bevy#2026-03-offers-public",
+      "title": "Marriott Bonvoy Bevy® American Express® Card: public welcome offer: 85,000 points after $5,000 in 6 months → 175,000 points after $5,000 in 6 months (new applicants)",
+      "content_text": "Marriott Bonvoy Bevy® American Express® Card: public welcome offer: 85,000 points after $5,000 in 6 months → 175,000 points after $5,000 in 6 months (new applicants)",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/marriott-bevy.json",
+      "date_published": "2026-04-15T00:00:00Z",
+      "_open_points": {
+        "verified": true
+      }
+    },
+    {
+      "id": "us/cards/amex/marriott-brilliant#2026-03-offers-public",
+      "title": "Marriott Bonvoy Brilliant® American Express® Card: public welcome offer: 100,000 points after $6,000 in 6 months → 200,000 points after $6,000 in 6 months (new applicants)",
+      "content_text": "Marriott Bonvoy Brilliant® American Express® Card: public welcome offer: 100,000 points after $6,000 in 6 months → 200,000 points after $6,000 in 6 months (new applicants)",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/marriott-brilliant.json",
+      "date_published": "2026-04-15T00:00:00Z",
+      "_open_points": {
+        "verified": true
       }
     },
     {
@@ -1785,6 +1935,16 @@
       }
     },
     {
+      "id": "us/cards/amex/marriott-business#2025-12-offers-public",
+      "title": "Marriott Bonvoy Business® American Express® Card: public welcome offer: 75,000 points after $6,000 in 6 months, then 50,000 points after $9,000 in 6 months → 3 Free Night Awards after $6,000 in 6 months (new applicants)",
+      "content_text": "Marriott Bonvoy Business® American Express® Card: public welcome offer: 75,000 points after $6,000 in 6 months, then 50,000 points after $9,000 in 6 months → 3 Free Night Awards after $6,000 in 6 months (new applicants)",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/marriott-business.json",
+      "date_published": "2026-03-11T00:00:00Z",
+      "_open_points": {
+        "verified": true
+      }
+    },
+    {
       "id": "us/cards/chase/southwest-priority#2026-04-offers-public",
       "title": "Southwest Rapid Rewards® Priority Credit Card: public welcome offer: 50,000 points after $1,000 in 3 months → 60,000 points after $2,000 in 3 months (new applicants)",
       "content_text": "Southwest Rapid Rewards® Priority Credit Card: public welcome offer: 50,000 points after $1,000 in 3 months → 60,000 points after $2,000 in 3 months (new applicants)",
@@ -1795,211 +1955,51 @@
       }
     },
     {
+      "id": "us/cards/amex/hilton-aspire#2026-02-offers-public",
+      "title": "Hilton Honors American Express Aspire Card: public welcome offer: 150,000 points after $6,000 in 6 months → 175,000 points after $6,000 in 6 months (new applicants)",
+      "content_text": "Hilton Honors American Express Aspire Card: public welcome offer: 150,000 points after $6,000 in 6 months → 175,000 points after $6,000 in 6 months (new applicants)",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/hilton-aspire.json",
+      "date_published": "2026-02-27T00:00:00Z",
+      "_open_points": {
+        "verified": true
+      }
+    },
+    {
+      "id": "us/cards/amex/hilton-honors-business#2026-02-offers-public",
+      "title": "Hilton Honors American Express Business Card: public welcome offer: 130,000 points after $6,000 in 6 months → 175,000 points + Free Night Reward after $8,000 in 6 months (new applicants)",
+      "content_text": "Hilton Honors American Express Business Card: public welcome offer: 130,000 points after $6,000 in 6 months → 175,000 points + Free Night Reward after $8,000 in 6 months (new applicants)",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/hilton-honors-business.json",
+      "date_published": "2026-02-27T00:00:00Z",
+      "_open_points": {
+        "verified": true
+      }
+    },
+    {
+      "id": "us/cards/amex/hilton-honors#2026-02-offers-public",
+      "title": "Hilton Honors American Express Card: public welcome offer: 80,000 points after $2,000 in 6 months → 70,000 points + Free Night Reward after $2,000 in 6 months (new applicants)",
+      "content_text": "Hilton Honors American Express Card: public welcome offer: 80,000 points after $2,000 in 6 months → 70,000 points + Free Night Reward after $2,000 in 6 months (new applicants)",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/hilton-honors.json",
+      "date_published": "2026-02-27T00:00:00Z",
+      "_open_points": {
+        "verified": true
+      }
+    },
+    {
+      "id": "us/cards/amex/hilton-surpass#2026-02-offers-public",
+      "title": "Hilton Honors American Express Surpass® Card: public welcome offer: 130,000 points after $3,000 in 6 months → 130,000 points + Free Night Reward after $3,000 in 6 months (new applicants)",
+      "content_text": "Hilton Honors American Express Surpass® Card: public welcome offer: 130,000 points after $3,000 in 6 months → 130,000 points + Free Night Reward after $3,000 in 6 months (new applicants)",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/hilton-surpass.json",
+      "date_published": "2026-02-27T00:00:00Z",
+      "_open_points": {
+        "verified": true
+      }
+    },
+    {
       "id": "us/cards/chase/world-of-hyatt#2026-02-offers-public",
       "title": "World of Hyatt Credit Card: public welcome offer: 3 free nights at any Category 1-4 Hyatt hotel or resort after $5,000 in 3 months, then 2 free nights at any Category 1-4 Hyatt hotel or resort after $15,000 in 6 months → 30,000 points after $3,000 in 3 months (new applicants)",
       "content_text": "World of Hyatt Credit Card: public welcome offer: 3 free nights at any Category 1-4 Hyatt hotel or resort after $5,000 in 3 months, then 2 free nights at any Category 1-4 Hyatt hotel or resort after $15,000 in 6 months → 30,000 points after $3,000 in 3 months (new applicants)",
       "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/world-of-hyatt.json",
       "date_published": "2026-02-26T00:00:00Z",
-      "_open_points": {
-        "verified": true
-      }
-    },
-    {
-      "id": "us/cards/amex/delta-gold#2026-02-offers-public",
-      "title": "Delta SkyMiles® Gold American Express Card: public welcome offer: 70,000 points after $2,000 in 3 months → 50,000 points after $2,000 in 6 months (new applicants)",
-      "content_text": "Delta SkyMiles® Gold American Express Card: public welcome offer: 70,000 points after $2,000 in 3 months → 50,000 points after $2,000 in 6 months (new applicants)",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/delta-gold.json",
-      "date_published": "2026-02-09T00:00:00Z",
-      "_open_points": {
-        "verified": true
-      }
-    },
-    {
-      "id": "us/cards/chase/aeroplan#2026-02-offers-public",
-      "title": "Chase Air Canada Aeroplan Card: public welcome offer: 75,000 points after $4,000 in 3 months → 60,000 points after $3,000 in 3 months (new applicants)",
-      "content_text": "Chase Air Canada Aeroplan Card: public welcome offer: 75,000 points after $4,000 in 3 months → 60,000 points after $3,000 in 3 months (new applicants)",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/aeroplan.json",
-      "date_published": "2026-02-08T00:00:00Z",
-      "_open_points": {
-        "verified": true
-      }
-    },
-    {
-      "id": "us/cards/chase/united-explorer#2026-02-offers-public",
-      "title": "United℠ Explorer Card: public welcome offer: 60,000 points after $3,000 in 3 months → 70,000 points after $3,000 in 3 months (new applicants)",
-      "content_text": "United℠ Explorer Card: public welcome offer: 60,000 points after $3,000 in 3 months → 70,000 points after $3,000 in 3 months (new applicants)",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/united-explorer.json",
-      "date_published": "2026-02-08T00:00:00Z",
-      "_open_points": {
-        "verified": true
-      }
-    },
-    {
-      "id": "us/cards/chase/marriott-bold#2026-02-offers-public",
-      "title": "Marriott Bonvoy Bold® Credit Card: public welcome offer: 30,000 points after $1,000 in 3 months → 2 Free Night Awards (each for a one-night stay at a redemption level up to 50,000 points) after $1,000 in 3 months (new applicants)",
-      "content_text": "Marriott Bonvoy Bold® Credit Card: public welcome offer: 30,000 points after $1,000 in 3 months → 2 Free Night Awards (each for a one-night stay at a redemption level up to 50,000 points) after $1,000 in 3 months (new applicants)",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/marriott-bold.json",
-      "date_published": "2026-02-07T00:00:00Z",
-      "_open_points": {
-        "verified": true
-      }
-    },
-    {
-      "id": "us/cards/amex/platinum#2026-02-offers-public",
-      "title": "The Platinum Card from American Express: public welcome offer: up to 175,000 points after $8,000 in 6 months → up to 175,000 points after $12,000 in 6 months (new applicants)",
-      "content_text": "The Platinum Card from American Express: public welcome offer: up to 175,000 points after $8,000 in 6 months → up to 175,000 points after $12,000 in 6 months (new applicants)",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/platinum.json",
-      "date_published": "2026-02-05T00:00:00Z",
-      "_open_points": {
-        "verified": true
-      }
-    },
-    {
-      "id": "us/cards/chase/sapphire-reserve-business#2026-02-offers-public",
-      "title": "Chase Sapphire Reserve for Business: public welcome offer: 200,000 points after $30,000 in 6 months → 150,000 points after $20,000 in 3 months (new applicants)",
-      "content_text": "Chase Sapphire Reserve for Business: public welcome offer: 200,000 points after $30,000 in 6 months → 150,000 points after $20,000 in 3 months (new applicants)",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/sapphire-reserve-business.json",
-      "date_published": "2026-01-31T00:00:00Z",
-      "_open_points": {
-        "verified": true
-      }
-    },
-    {
-      "id": "us/cards/chase/united-business#2026-01-annual-fee",
-      "title": "United℠ Business Card: annual fee terms changed (new applicants)",
-      "content_text": "United℠ Business Card: annual fee terms changed (new applicants)",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/united-business.json",
-      "date_published": "2026-01-30T00:00:00Z",
-      "_open_points": {
-        "verified": true
-      }
-    },
-    {
-      "id": "us/cards/chase/united-business#2026-01-offers-public",
-      "title": "United℠ Business Card: public welcome offer: 75,000 points after $5,000 in 3 months → 100,000 points after $5,000 in 3 months (new applicants)",
-      "content_text": "United℠ Business Card: public welcome offer: 75,000 points after $5,000 in 3 months → 100,000 points after $5,000 in 3 months (new applicants)",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/united-business.json",
-      "date_published": "2026-01-30T00:00:00Z",
-      "_open_points": {
-        "verified": true
-      }
-    },
-    {
-      "id": "us/cards/chase/united-quest#2026-10-offers-public",
-      "title": "United Quest℠ Card: public welcome offer: 70,000 points after $4,000 in 3 months → 80,000 points after $4,000 in 3 months (new applicants)",
-      "content_text": "United Quest℠ Card: public welcome offer: 70,000 points after $4,000 in 3 months → 80,000 points after $4,000 in 3 months (new applicants)",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/united-quest.json",
-      "date_published": "2026-01-29T00:00:00Z",
-      "_open_points": {
-        "verified": true
-      }
-    },
-    {
-      "id": "us/cards/citi/aadvantage-platinum-select#2026-offer-80k",
-      "title": "Citi / AAdvantage Platinum Select World Elite Mastercard: /offers changed",
-      "content_text": "Citi / AAdvantage Platinum Select World Elite Mastercard: /offers changed",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/citi/aadvantage-platinum-select.json",
-      "date_published": "2026-01-26T00:00:00Z",
-      "_open_points": {
-        "verified": true
-      }
-    },
-    {
-      "id": "us/cards/chase/ihg-one-rewards#2026-01-offers-public",
-      "title": "IHG One Rewards Traveler Credit Card: public welcome offer: 80,000 points after $2,000 in 3 months → 90,000 points after $2,000 in 3 months (new applicants)",
-      "content_text": "IHG One Rewards Traveler Credit Card: public welcome offer: 80,000 points after $2,000 in 3 months → 90,000 points after $2,000 in 3 months (new applicants)",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/ihg-one-rewards.json",
-      "date_published": "2026-01-22T00:00:00Z",
-      "_open_points": {
-        "verified": true
-      }
-    },
-    {
-      "id": "us/cards/chase/ihg-premier#2026-01-offers-public",
-      "title": "IHG One Rewards Premier Credit Card: public welcome offer: 140,000 points after $3,000 in 3 months → 175,000 points after $5,000 in 3 months (new applicants)",
-      "content_text": "IHG One Rewards Premier Credit Card: public welcome offer: 140,000 points after $3,000 in 3 months → 175,000 points after $5,000 in 3 months (new applicants)",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/ihg-premier.json",
-      "date_published": "2026-01-22T00:00:00Z",
-      "_open_points": {
-        "verified": true
-      }
-    },
-    {
-      "id": "us/cards/chase/aer-lingus#2026-01-offers-public",
-      "title": "Aer Lingus Visa Signature® Credit Card: public welcome offer: 75,000 points after $5,000 in 3 months → 90,000 points after $5,000 in 3 months (new applicants)",
-      "content_text": "Aer Lingus Visa Signature® Credit Card: public welcome offer: 75,000 points after $5,000 in 3 months → 90,000 points after $5,000 in 3 months (new applicants) (unverified: secondary sources only)",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/aer-lingus.json",
-      "date_published": "2026-01-16T00:00:00Z",
-      "_open_points": {
-        "verified": false
-      }
-    },
-    {
-      "id": "us/cards/chase/british-airways#2026-01-offers-public",
-      "title": "British Airways Visa Signature® Credit Card: public welcome offer: 75,000 points after $5,000 in 3 months → 90,000 points after $5,000 in 3 months (new applicants)",
-      "content_text": "British Airways Visa Signature® Credit Card: public welcome offer: 75,000 points after $5,000 in 3 months → 90,000 points after $5,000 in 3 months (new applicants) (unverified: secondary sources only)",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/british-airways.json",
-      "date_published": "2026-01-16T00:00:00Z",
-      "_open_points": {
-        "verified": false
-      }
-    },
-    {
-      "id": "us/cards/chase/iberia#2026-01-offers-public",
-      "title": "Iberia Visa Signature® Credit Card: public welcome offer: 75,000 points after $5,000 in 3 months → 90,000 points after $5,000 in 3 months (new applicants)",
-      "content_text": "Iberia Visa Signature® Credit Card: public welcome offer: 75,000 points after $5,000 in 3 months → 90,000 points after $5,000 in 3 months (new applicants) (unverified: secondary sources only)",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/iberia.json",
-      "date_published": "2026-01-16T00:00:00Z",
-      "_open_points": {
-        "verified": false
-      }
-    },
-    {
-      "id": "us/cards/chase/world-of-hyatt#2026-01-offers-public",
-      "title": "World of Hyatt Credit Card: public welcome offer: 30,000 points after $3,000 in 3 months → 3 free nights at any Category 1-4 Hyatt hotel or resort after $5,000 in 3 months, then 2 free nights at any Category 1-4 Hyatt hotel or resort after $15,000 in 6 months (new applicants)",
-      "content_text": "World of Hyatt Credit Card: public welcome offer: 30,000 points after $3,000 in 3 months → 3 free nights at any Category 1-4 Hyatt hotel or resort after $5,000 in 3 months, then 2 free nights at any Category 1-4 Hyatt hotel or resort after $15,000 in 6 months (new applicants)",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/world-of-hyatt.json",
-      "date_published": "2026-01-15T00:00:00Z",
-      "_open_points": {
-        "verified": true
-      }
-    },
-    {
-      "id": "us/cards/chase/ihg-premier#2026-01-earn-dining",
-      "title": "IHG One Rewards Premier Credit Card: earn rate on dining terms changed (new applicants)",
-      "content_text": "IHG One Rewards Premier Credit Card: earn rate on dining terms changed (new applicants)",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/ihg-premier.json",
-      "date_published": "2026-01-14T00:00:00Z",
-      "_open_points": {
-        "verified": true
-      }
-    },
-    {
-      "id": "us/cards/chase/ihg-premier#2026-01-earn-gas",
-      "title": "IHG One Rewards Premier Credit Card: earn rate on gas terms changed (new applicants)",
-      "content_text": "IHG One Rewards Premier Credit Card: earn rate on gas terms changed (new applicants)",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/ihg-premier.json",
-      "date_published": "2026-01-14T00:00:00Z",
-      "_open_points": {
-        "verified": true
-      }
-    },
-    {
-      "id": "us/cards/chase/ihg-premier#2026-01-earn-travel",
-      "title": "IHG One Rewards Premier Credit Card: earn rate on travel terms changed (new applicants)",
-      "content_text": "IHG One Rewards Premier Credit Card: earn rate on travel terms changed (new applicants)",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/ihg-premier.json",
-      "date_published": "2026-01-14T00:00:00Z",
-      "_open_points": {
-        "verified": true
-      }
-    },
-    {
-      "id": "us/cards/chase/marriott-boundless#2026-01-offers-public",
-      "title": "Marriott Bonvoy Boundless® Credit Card: public welcome offer: 3 Free Night Awards (each valued up to 50,000 points) after $3,000 in 3 months → 5 Free Night Awards (each valued up to 50,000 points) after $3,000 in 3 months (new applicants)",
-      "content_text": "Marriott Bonvoy Boundless® Credit Card: public welcome offer: 3 Free Night Awards (each valued up to 50,000 points) after $3,000 in 3 months → 5 Free Night Awards (each valued up to 50,000 points) after $3,000 in 3 months (new applicants)",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/marriott-boundless.json",
-      "date_published": "2026-01-08T00:00:00Z",
       "_open_points": {
         "verified": true
       }
