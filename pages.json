@@ -926,6 +926,7 @@
     "changed": "2026-12-07",
     "checked": "2026-12-07",
     "failing": true,
+    "failure": "fetch failed: robots.txt unavailable (fetch failed)",
     "hash": "226f47da5ce9ec53d88e633c47049a9b933b152638b3cc8f1b50abe39bda24fb",
     "okStreak": 0,
     "saved": "2026-12-07"
