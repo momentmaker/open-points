@@ -162,3 +162,7 @@ test("a series entry names its points and its extras", () => {
   assert.equal(seriesPoints({ points: null, upTo: false, extras: ["4 free nights at any Category 1-4 Hyatt hotel"] }), "4 free nights at any Category 1-4 Hyatt hotel");
   assert.equal(seriesPoints({ points: 130000, upTo: false, extras: ["Free Night Reward"] }), "130,000 points + Free Night Reward");
 });
+
+test("an unknown stretch in a series reads as not known", () => {
+  assert.equal(seriesPoints({ points: null, upTo: false, extras: [], unknown: true }), "Not known");
+});

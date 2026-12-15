@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { cardFaq, faqJsonLd, programFaq } from "./faq.js";
+import { cardFaq, faqJsonLd, offerHistoryLead, programFaq } from "./faq.js";
 import { programView } from "./program.js";
 import { baseEntities, boardDataset, BASIC, card, cardState, CLOSED, dataset, event, fee, fixtureDataset, knownCardView, offer, pointsReward, PREMIER, upTo } from "./fixtures.js";
 import { AIR, BANK, HOTEL_PROGRAM, SILENT_AIR, SOLO_AIR, chart, programDataset, programEntities, transfer } from "./program-fixtures.js";
@@ -268,4 +268,13 @@ test("a current offer of free nights is current, and the change answer names it"
   const a = answers(cardFaq(knownCardView(ds, PREMIER, TODAY, null), CATEGORIES));
   assert.equal(a["What's the welcome offer?"], "The current welcome offer is 4 free nights at any Category 1-4 Test hotel.");
   assert.match(a["How has the welcome offer changed?"], /^It was 30,000 points, from .*; it's 4 free nights at any Category 1-4 Test hotel now, since Nov 5, 2026\.$/);
+});
+
+test("an unknown stretch isn't counted as an offer or ranged in between", () => {
+  const view = knownCardView(fixtureDataset(), PREMIER, TODAY, null);
+  const known = (points: number) => ({ ...view.offerSeries[0]!, points, upTo: false });
+  const unknown = { ...view.offerSeries[0]!, points: null, upTo: false, extras: [], unknown: true as const };
+  const faqs = answers(cardFaq({ ...view, offerSeries: [known(80000), unknown, known(60000), known(90000)] }, CATEGORIES));
+  assert.match(faqs["How has the welcome offer changed?"]!, /\. Between them, it was 60,000 points\.$/);
+  assert.match(offerHistoryLead({ ...view, offerSeries: [known(80000), unknown, known(60000), known(90000)] }), /^We've recorded 3 public welcome offers since /);
 });
