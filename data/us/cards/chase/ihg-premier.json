@@ -503,6 +503,652 @@
       "changes": [
         {
           "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 140000,
+                    "program": "global/programs/ihg-one-rewards",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 300000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 165000,
+                    "program": "global/programs/ihg-one-rewards",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 300000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": "2024-02-08",
+      "key": "2024-02-offers-public",
+      "note": "Date from US Credit Card Guide's offer history. The Wayback capture of 20240212221750 shows this offer; the capture of 20240205210020 still showed the previous one.",
+      "sources": [
+        {
+          "accessed": "2026-12-14",
+          "archive_url": "https://web.archive.org/web/20240212221750/https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/premier",
+          "kind": "official-page",
+          "quote": "Earn 165,000 Bonus Points After you spend $3,000 on purchases in the first 3 months from account opening.",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/premier"
+        },
+        {
+          "accessed": "2026-12-14",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://www.uscreditcardguide.com/chase-ihg-premier-credit-card/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 165000,
+                    "program": "global/programs/ihg-one-rewards",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 300000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 140000,
+                    "program": "global/programs/ihg-one-rewards",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 300000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2024-04-02",
+        "not_before": "2024-03-26"
+      },
+      "key": "2024-04-offers-public",
+      "note": "Window from Wayback captures of the card's page: the capture of 20240402055212 shows this offer; the capture of 20240326050515 still showed the previous one. US Credit Card Guide dates this change 2024-04-04, after this capture.",
+      "sources": [
+        {
+          "accessed": "2026-12-14",
+          "archive_url": "https://web.archive.org/web/20240402055212/https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/premier",
+          "kind": "official-page",
+          "quote": "Earn 140,000 Bonus Points After you spend $3,000 on purchases in the first 3 months from account opening.",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/premier"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 140000,
+                    "program": "global/programs/ihg-one-rewards",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 300000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "label": "5 Free Nights (each valued at up to 60,000 points)",
+                    "type": "certificate"
+                  }
+                ],
+                "spend": {
+                  "amount": 400000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": "2024-07-11",
+      "key": "2024-07-offers-public",
+      "note": "Date from US Credit Card Guide's offer history. The Wayback capture of 20240712185531 shows this offer; the capture of 20240705182530 still showed the previous one.",
+      "sources": [
+        {
+          "accessed": "2026-12-14",
+          "archive_url": "https://web.archive.org/web/20240712185531/https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/premier",
+          "kind": "official-page",
+          "quote": "Earn 5 Free Nights After you spend $4,000 on purchases in the first 3 months from account opening.",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/premier"
+        },
+        {
+          "accessed": "2026-12-14",
+          "archive_url": "https://web.archive.org/web/20240712185531/https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/premier",
+          "kind": "official-page",
+          "quote": "Each night is valued at up to 60,000 points - that's up to 300,000 total points!",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/premier"
+        },
+        {
+          "accessed": "2026-12-14",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://www.uscreditcardguide.com/chase-ihg-premier-credit-card/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "label": "5 Free Nights (each valued at up to 60,000 points)",
+                    "type": "certificate"
+                  }
+                ],
+                "spend": {
+                  "amount": 400000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 140000,
+                    "program": "global/programs/ihg-one-rewards",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 300000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": "2024-09-06",
+      "key": "2024-09-offers-public",
+      "note": "Date from US Credit Card Guide's offer history. The Wayback capture of 20240906211322 shows this offer; the capture of 20240902075321 still showed the previous one.",
+      "sources": [
+        {
+          "accessed": "2026-12-14",
+          "archive_url": "https://web.archive.org/web/20240906211322/https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/premier",
+          "kind": "official-page",
+          "quote": "Earn 140,000 Bonus Points After you spend $3,000 on purchases in the first 3 months from account opening.",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/premier"
+        },
+        {
+          "accessed": "2026-12-14",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://www.uscreditcardguide.com/chase-ihg-premier-credit-card/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 140000,
+                    "program": "global/programs/ihg-one-rewards",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 300000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 170000,
+                    "program": "global/programs/ihg-one-rewards",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 400000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": "2025-01-23",
+      "key": "2025-01-offers-public",
+      "note": "Date from US Credit Card Guide's offer history. The Wayback capture of 20250126233703 shows this offer; the capture of 20250119003836 still showed the previous one.",
+      "sources": [
+        {
+          "accessed": "2026-12-14",
+          "archive_url": "https://web.archive.org/web/20250126233703/https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/premier",
+          "kind": "official-page",
+          "quote": "170,000 Bonus Points After you spend $4,000 on purchases in the first 3 months from account opening.",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/premier"
+        },
+        {
+          "accessed": "2026-12-14",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://www.uscreditcardguide.com/chase-ihg-premier-credit-card/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 170000,
+                    "program": "global/programs/ihg-one-rewards",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 400000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 140000,
+                    "program": "global/programs/ihg-one-rewards",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 300000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": "2025-03-20",
+      "key": "2025-03-offers-public",
+      "note": "Date from US Credit Card Guide's offer history. The Wayback capture of 20250401042712 shows this offer; the capture of 20250311004311 still showed the previous one.",
+      "sources": [
+        {
+          "accessed": "2026-12-14",
+          "archive_url": "https://web.archive.org/web/20250401042712/https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/premier",
+          "kind": "official-page",
+          "quote": "Earn 140,000 Bonus Points After you spend $3,000 on purchases in the first 3 months from account opening.",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/premier"
+        },
+        {
+          "accessed": "2026-12-14",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://www.uscreditcardguide.com/chase-ihg-premier-credit-card/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 140000,
+                    "program": "global/programs/ihg-one-rewards",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 300000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "label": "5 Free Nights (each valued at up to 60,000 points)",
+                    "type": "certificate"
+                  }
+                ],
+                "spend": {
+                  "amount": 500000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": "2025-05-29",
+      "key": "2025-05-offers-public",
+      "note": "Date from US Credit Card Guide's offer history. The Wayback capture of 20250630235411 shows this offer; the capture of 20250524183032 still showed the previous one.",
+      "sources": [
+        {
+          "accessed": "2026-12-14",
+          "archive_url": "https://web.archive.org/web/20250630235411/https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/premier",
+          "kind": "official-page",
+          "quote": "Earn 5 Free Nights After you spend $5,000 on purchases in the first 3 months from account opening.",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/premier"
+        },
+        {
+          "accessed": "2026-12-14",
+          "archive_url": "https://web.archive.org/web/20250630235411/https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/premier",
+          "kind": "official-page",
+          "quote": "Each night is valued at up to 60,000 points - that's up to 300,000 total points!",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/premier"
+        },
+        {
+          "accessed": "2026-12-14",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://www.uscreditcardguide.com/chase-ihg-premier-credit-card/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "label": "5 Free Nights (each valued at up to 60,000 points)",
+                    "type": "certificate"
+                  }
+                ],
+                "spend": {
+                  "amount": 500000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 140000,
+                    "program": "global/programs/ihg-one-rewards",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 300000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": "2025-07-24",
+      "key": "2025-07-offers-public",
+      "note": "Date from US Credit Card Guide's offer history. The Wayback capture of 20250802142710 shows this offer; the capture of 20250701040011 still showed the previous one.",
+      "sources": [
+        {
+          "accessed": "2026-12-14",
+          "archive_url": "https://web.archive.org/web/20250802142710/https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/premier",
+          "kind": "official-page",
+          "quote": "Earn 140,000 Bonus Points After you spend $3,000 on purchases in the first 3 months from account opening.",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/premier"
+        },
+        {
+          "accessed": "2026-12-14",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://www.uscreditcardguide.com/chase-ihg-premier-credit-card/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 140000,
+                    "program": "global/programs/ihg-one-rewards",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 300000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 165000,
+                    "program": "global/programs/ihg-one-rewards",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 300000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": "2025-09-02",
+      "key": "2025-09-offers-public",
+      "note": "Date from US Credit Card Guide's offer history. The Wayback capture of 20250920070239 shows this offer; the capture of 20250825141054 still showed the previous one.",
+      "sources": [
+        {
+          "accessed": "2026-12-14",
+          "archive_url": "https://web.archive.org/web/20250920070239/https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/premier",
+          "kind": "official-page",
+          "quote": "Earn 165,000 Bonus Points after you spend $3,000 on purchases in the first 3 months from account opening.",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/premier"
+        },
+        {
+          "accessed": "2026-12-14",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://www.uscreditcardguide.com/chase-ihg-premier-credit-card/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
             "auto_top_category": false,
             "cap": null,
             "cap_group": null,
@@ -552,6 +1198,77 @@
           "quote": "You'll earn 10 points for each $1 spent on qualifying purchases made at hotels participating in IHG One Rewards.",
           "type": "primary",
           "url": "https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/premier"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 165000,
+                    "program": "global/programs/ihg-one-rewards",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 300000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 140000,
+                    "program": "global/programs/ihg-one-rewards",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 300000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": "2025-10-24",
+      "key": "2025-10-offers-public",
+      "note": "Date from US Credit Card Guide's offer history. The Wayback capture of 20251028211426 shows this offer; the capture of 20251011042533 still showed the previous one.",
+      "sources": [
+        {
+          "accessed": "2026-12-14",
+          "archive_url": "https://web.archive.org/web/20251028211426/https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/premier",
+          "kind": "official-page",
+          "quote": "Earn 140,000 Bonus Points after you spend $3,000 on purchases in the first 3 months from account opening.",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/premier"
+        },
+        {
+          "accessed": "2026-12-14",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://www.uscreditcardguide.com/chase-ihg-premier-credit-card/"
         }
       ]
     },
@@ -726,6 +1443,326 @@
           "quote": "Earn 5X total points on travel, dining, and at gas stations.",
           "type": "primary",
           "url": "https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/premier"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 140000,
+                    "program": "global/programs/ihg-one-rewards",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 300000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 175000,
+                    "program": "global/programs/ihg-one-rewards",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 500000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": "2026-01-22",
+      "key": "2026-01-offers-public",
+      "note": "Date from US Credit Card Guide's offer history. The Wayback capture of 20260311153935 shows this offer; the capture of 20260114234628 still showed the previous one.",
+      "sources": [
+        {
+          "accessed": "2026-12-14",
+          "archive_url": "https://web.archive.org/web/20260311153935/https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/premier",
+          "kind": "official-page",
+          "quote": "Earn 175,000 Bonus Points after you spend $5,000 on purchases in the first 3 months from account opening.",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/premier"
+        },
+        {
+          "accessed": "2026-12-14",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://www.uscreditcardguide.com/chase-ihg-premier-credit-card/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 175000,
+                    "program": "global/programs/ihg-one-rewards",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 500000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 140000,
+                    "program": "global/programs/ihg-one-rewards",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 300000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": "2026-03-19",
+      "key": "2026-03-offers-public",
+      "note": "Date from US Credit Card Guide's offer history. The Wayback capture of 20260412205051 shows this offer; the capture of 20260312105751 still showed the previous one.",
+      "sources": [
+        {
+          "accessed": "2026-12-14",
+          "archive_url": "https://web.archive.org/web/20260412205051/https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/premier",
+          "kind": "official-page",
+          "quote": "Earn 140,000 Bonus Points after you spend $3,000 on purchases in the first 3 months from account opening.",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/premier"
+        },
+        {
+          "accessed": "2026-12-14",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://www.uscreditcardguide.com/chase-ihg-premier-credit-card/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 140000,
+                    "program": "global/programs/ihg-one-rewards",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 300000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 150000,
+                    "program": "global/programs/ihg-one-rewards",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 300000,
+                  "currency": "USD"
+                }
+              },
+              {
+                "months": 6,
+                "rewards": [
+                  {
+                    "points": 35000,
+                    "program": "global/programs/ihg-one-rewards",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 600000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": "2026-04-30",
+      "key": "2026-04-offers-public",
+      "note": "Date from US Credit Card Guide's offer history. The Wayback capture of 20260505052814 shows this offer; the capture of 20260412205051 still showed the previous one.",
+      "sources": [
+        {
+          "accessed": "2026-12-14",
+          "archive_url": "https://web.archive.org/web/20260505052814/https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/premier",
+          "kind": "official-page",
+          "quote": "Earn 150,000 bonus points after spending $3,000 in the first 3 months from account opening.",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/premier"
+        },
+        {
+          "accessed": "2026-12-14",
+          "archive_url": "https://web.archive.org/web/20260505052814/https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/premier",
+          "kind": "official-page",
+          "quote": "Plus, earn 35,000 bonus points after spending a total of $6,000 in the first 6 months from account opening for a total of 185,000 bonus points",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/premier"
+        },
+        {
+          "accessed": "2026-12-14",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://www.uscreditcardguide.com/chase-ihg-premier-credit-card/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 150000,
+                    "program": "global/programs/ihg-one-rewards",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 300000,
+                  "currency": "USD"
+                }
+              },
+              {
+                "months": 6,
+                "rewards": [
+                  {
+                    "points": 35000,
+                    "program": "global/programs/ihg-one-rewards",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 600000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 140000,
+                    "program": "global/programs/ihg-one-rewards",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 300000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": "2026-06-26",
+      "key": "2026-06-offers-public",
+      "note": "Date from US Credit Card Guide's offer history. The Wayback capture of 20260627041113 shows this offer; the capture of 20260618042519 still showed the previous one.",
+      "sources": [
+        {
+          "accessed": "2026-12-14",
+          "archive_url": "https://web.archive.org/web/20260627041113/https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/premier",
+          "kind": "official-page",
+          "quote": "Earn 140,000 Bonus Points after you spend $3,000 on purchases in the first 3 months from account opening.",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/premier"
+        },
+        {
+          "accessed": "2026-12-14",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://www.uscreditcardguide.com/chase-ihg-premier-credit-card/"
         }
       ]
     },
@@ -1086,12 +2123,20 @@
         }
       ],
       "effective": {
-        "not_after": "2026-12-07",
-        "not_before": "2026-10-11"
+        "not_after": "2026-11-17",
+        "not_before": "2026-11-07"
       },
       "key": "2026-12-offers-public",
-      "note": "Seen by the watcher's first check on 2026-12-07; our data's last recorded date before that was 2026-10-11.",
+      "note": "Window from Wayback captures of the card's page: the capture of 20261117140652 shows this offer; the capture of 20261107112216 still showed the previous one. US Credit Card Guide dates this change 2026-11-19, after this capture.",
       "sources": [
+        {
+          "accessed": "2026-12-14",
+          "archive_url": "https://web.archive.org/web/20261117140652/https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/premier",
+          "kind": "official-page",
+          "quote": "Earn 140,000 Bonus Points after you spend $3,000 on purchases in the first 3 months from account opening.",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/premier"
+        },
         {
           "accessed": "2026-12-07",
           "archive_url": null,

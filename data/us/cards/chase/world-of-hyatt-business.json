@@ -31,6 +31,839 @@
           "path": "/offers/public",
           "to": {
             "eligibility_text": null,
+            "ends": "2024-03-06",
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 60000,
+                    "program": "global/programs/world-of-hyatt",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 500000,
+                  "currency": "USD"
+                }
+              },
+              {
+                "months": 6,
+                "rewards": [
+                  {
+                    "points": 15000,
+                    "program": "global/programs/world-of-hyatt",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 1200000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2024-01-29",
+        "not_before": "2023-10-29"
+      },
+      "key": "2024-01-offers-public",
+      "note": "Window from Wayback captures of the card's page: the capture of 20240129090000 shows this offer; the capture of 20231029151234 still showed the previous one.",
+      "sources": [
+        {
+          "accessed": "2026-12-14",
+          "archive_url": "https://web.archive.org/web/20240129090000/https://creditcards.chase.com/business-credit-cards/world-of-hyatt/hyatt-business-card",
+          "kind": "official-page",
+          "quote": "60,000 Bonus Points after you spend $5,000 on purchases in your first 3 month from account opening.",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/business-credit-cards/world-of-hyatt/hyatt-business-card"
+        },
+        {
+          "accessed": "2026-12-14",
+          "archive_url": "https://web.archive.org/web/20240129090000/https://creditcards.chase.com/business-credit-cards/world-of-hyatt/hyatt-business-card",
+          "kind": "official-page",
+          "quote": "Earn an additional 15,000 Bonus Points after you spend $12,000 on purchases in your first 6 months from account opening.",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/business-credit-cards/world-of-hyatt/hyatt-business-card"
+        },
+        {
+          "accessed": "2026-12-14",
+          "archive_url": "https://web.archive.org/web/20240129090000/https://creditcards.chase.com/business-credit-cards/world-of-hyatt/hyatt-business-card",
+          "kind": "official-page",
+          "quote": "Offer ends March 6, 2024.",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/business-credit-cards/world-of-hyatt/hyatt-business-card"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "ends": "2024-03-06",
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 60000,
+                    "program": "global/programs/world-of-hyatt",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 500000,
+                  "currency": "USD"
+                }
+              },
+              {
+                "months": 6,
+                "rewards": [
+                  {
+                    "points": 15000,
+                    "program": "global/programs/world-of-hyatt",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 1200000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 60000,
+                    "program": "global/programs/world-of-hyatt",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 500000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2024-05-27",
+        "not_before": "2024-02-23"
+      },
+      "key": "2024-03-offers-public",
+      "note": "Window from Wayback captures of the card's page: the capture of 20240527123708 shows this offer; the capture of 20240223162501 still showed the previous one.",
+      "sources": [
+        {
+          "accessed": "2026-12-14",
+          "archive_url": "https://web.archive.org/web/20240527123708/https://creditcards.chase.com/business-credit-cards/world-of-hyatt/hyatt-business-card",
+          "kind": "official-page",
+          "quote": "Earn 60,000 Bonus Points after you spend $5,000 on purchases in your first 3 months from account opening.",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/business-credit-cards/world-of-hyatt/hyatt-business-card"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 60000,
+                    "program": "global/programs/world-of-hyatt",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 500000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "ends": "2024-09-26",
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 60000,
+                    "program": "global/programs/world-of-hyatt",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 500000,
+                  "currency": "USD"
+                }
+              },
+              {
+                "months": 6,
+                "rewards": [
+                  {
+                    "points": 15000,
+                    "program": "global/programs/world-of-hyatt",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 1200000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": "2024-08-15",
+      "key": "2024-08-offers-public",
+      "note": "Date from US Credit Card Guide's offer history. The Wayback capture of 20240905161050 shows this offer; the capture of 20240527123708 still showed the previous one.",
+      "sources": [
+        {
+          "accessed": "2026-12-14",
+          "archive_url": "https://web.archive.org/web/20240905161050/https://creditcards.chase.com/business-credit-cards/world-of-hyatt/hyatt-business-card",
+          "kind": "official-page",
+          "quote": "Earn 60,000 Bonus Points after you spend $5,000 on purchases within the first 3 months of account opening.",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/business-credit-cards/world-of-hyatt/hyatt-business-card"
+        },
+        {
+          "accessed": "2026-12-14",
+          "archive_url": "https://web.archive.org/web/20240905161050/https://creditcards.chase.com/business-credit-cards/world-of-hyatt/hyatt-business-card",
+          "kind": "official-page",
+          "quote": "Earn an additional 15,000 Bonus Points after you spend $12,000 within the first 6 months of account opening. Offer ends 9/26/24.",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/business-credit-cards/world-of-hyatt/hyatt-business-card"
+        },
+        {
+          "accessed": "2026-12-14",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://www.uscreditcardguide.com/chase-world-of-hyatt-business-credit-card/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "ends": "2024-09-26",
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 60000,
+                    "program": "global/programs/world-of-hyatt",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 500000,
+                  "currency": "USD"
+                }
+              },
+              {
+                "months": 6,
+                "rewards": [
+                  {
+                    "points": 15000,
+                    "program": "global/programs/world-of-hyatt",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 1200000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 60000,
+                    "program": "global/programs/world-of-hyatt",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 500000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2024-10-10",
+        "not_before": "2024-09-22"
+      },
+      "key": "2024-09-offers-public",
+      "note": "Window from Wayback captures of the card's page: the capture of 20241010132237 shows this offer; the capture of 20240922145827 still showed the previous one. US Credit Card Guide has the previous offer running to 2025-01-09, but the page said it ended 9/26/24 and this capture shows the standard offer.",
+      "sources": [
+        {
+          "accessed": "2026-12-14",
+          "archive_url": "https://web.archive.org/web/20241010132237/https://creditcards.chase.com/business-credit-cards/world-of-hyatt/hyatt-business-card",
+          "kind": "official-page",
+          "quote": "Earn 60,000 Bonus Points after you spend $5,000 on purchases within the first 3 months of account opening.",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/business-credit-cards/world-of-hyatt/hyatt-business-card"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 60000,
+                    "program": "global/programs/world-of-hyatt",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 500000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "ends": "2025-03-06",
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 60000,
+                    "program": "global/programs/world-of-hyatt",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 500000,
+                  "currency": "USD"
+                }
+              },
+              {
+                "months": 6,
+                "rewards": [
+                  {
+                    "label": "1 free night at any category 1-4 Hyatt hotel",
+                    "type": "certificate"
+                  }
+                ],
+                "spend": {
+                  "amount": 1500000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": "2025-01-10",
+      "key": "2025-01-offers-public",
+      "note": "Date from US Credit Card Guide's offer history. The Wayback capture of 20250119232139 shows this offer; the capture of 20241010132237 still showed the previous one.",
+      "sources": [
+        {
+          "accessed": "2026-12-14",
+          "archive_url": "https://web.archive.org/web/20250119232139/https://creditcards.chase.com/business-credit-cards/world-of-hyatt/hyatt-business-card",
+          "kind": "official-page",
+          "quote": "Earn 60,000 Bonus Points after you spend $5,000 on purchases within the first 3 months of account opening.",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/business-credit-cards/world-of-hyatt/hyatt-business-card"
+        },
+        {
+          "accessed": "2026-12-14",
+          "archive_url": "https://web.archive.org/web/20250119232139/https://creditcards.chase.com/business-credit-cards/world-of-hyatt/hyatt-business-card",
+          "kind": "official-page",
+          "quote": "Plus, earn 1 free night at any category 1-4 Hyatt hotel after you spend $15,000 within the first 6 months of account opening.",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/business-credit-cards/world-of-hyatt/hyatt-business-card"
+        },
+        {
+          "accessed": "2026-12-14",
+          "archive_url": "https://web.archive.org/web/20250119232139/https://creditcards.chase.com/business-credit-cards/world-of-hyatt/hyatt-business-card",
+          "kind": "official-page",
+          "quote": "Offer ends 3/6/25",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/business-credit-cards/world-of-hyatt/hyatt-business-card"
+        },
+        {
+          "accessed": "2026-12-14",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://www.uscreditcardguide.com/chase-world-of-hyatt-business-credit-card/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "ends": "2025-03-06",
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 60000,
+                    "program": "global/programs/world-of-hyatt",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 500000,
+                  "currency": "USD"
+                }
+              },
+              {
+                "months": 6,
+                "rewards": [
+                  {
+                    "label": "1 free night at any category 1-4 Hyatt hotel",
+                    "type": "certificate"
+                  }
+                ],
+                "spend": {
+                  "amount": 1500000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 60000,
+                    "program": "global/programs/world-of-hyatt",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 500000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": "2025-03-07",
+      "key": "2025-03-offers-public",
+      "note": "Date from US Credit Card Guide's offer history. The Wayback capture of 20250321210431 shows this offer; the capture of 20250217212637 still showed the previous one.",
+      "sources": [
+        {
+          "accessed": "2026-12-14",
+          "archive_url": "https://web.archive.org/web/20250321210431/https://creditcards.chase.com/business-credit-cards/world-of-hyatt/hyatt-business-card",
+          "kind": "official-page",
+          "quote": "Earn 60,000 Bonus Points after you spend $5,000 on purchases within the first 3 months of account opening.",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/business-credit-cards/world-of-hyatt/hyatt-business-card"
+        },
+        {
+          "accessed": "2026-12-14",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://www.uscreditcardguide.com/chase-world-of-hyatt-business-credit-card/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 60000,
+                    "program": "global/programs/world-of-hyatt",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 500000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "ends": "2025-06-30",
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 60000,
+                    "program": "global/programs/world-of-hyatt",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 700000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": "2025-05-02",
+      "key": "2025-05-offers-public",
+      "note": "Date from US Credit Card Guide's offer history. The Wayback capture of 20250523211046 shows this offer; the capture of 20250430034449 still showed the previous one. The offer also gave World of Hyatt Explorist status through 2/28/26, which the offer format can't record.",
+      "sources": [
+        {
+          "accessed": "2026-12-14",
+          "archive_url": "https://web.archive.org/web/20250523211046/https://creditcards.chase.com/business-credit-cards/world-of-hyatt/hyatt-business-card",
+          "kind": "official-page",
+          "quote": "Earn 60,000 Bonus Points + Explorist Status through 2/28/26 after you spend $7,000 on purchases in the first 3 months of account opening.",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/business-credit-cards/world-of-hyatt/hyatt-business-card"
+        },
+        {
+          "accessed": "2026-12-14",
+          "archive_url": "https://web.archive.org/web/20250523211046/https://creditcards.chase.com/business-credit-cards/world-of-hyatt/hyatt-business-card",
+          "kind": "official-page",
+          "quote": "Offer ends 6/30/25",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/business-credit-cards/world-of-hyatt/hyatt-business-card"
+        },
+        {
+          "accessed": "2026-12-14",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://www.uscreditcardguide.com/chase-world-of-hyatt-business-credit-card/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "ends": "2025-06-30",
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 60000,
+                    "program": "global/programs/world-of-hyatt",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 700000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 60000,
+                    "program": "global/programs/world-of-hyatt",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 500000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": "2025-07-01",
+      "key": "2025-07-offers-public",
+      "note": "Date from US Credit Card Guide's offer history. The Wayback capture of 20250721121550 shows this offer; the capture of 20250607110919 still showed the previous one.",
+      "sources": [
+        {
+          "accessed": "2026-12-14",
+          "archive_url": "https://web.archive.org/web/20250721121550/https://creditcards.chase.com/business-credit-cards/world-of-hyatt/hyatt-business-card",
+          "kind": "official-page",
+          "quote": "Earn 60,000 Bonus Points after you spend $5,000 on purchases in the first 3 months of account opening.",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/business-credit-cards/world-of-hyatt/hyatt-business-card"
+        },
+        {
+          "accessed": "2026-12-14",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://www.uscreditcardguide.com/chase-world-of-hyatt-business-credit-card/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 60000,
+                    "program": "global/programs/world-of-hyatt",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 500000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 80000,
+                    "program": "global/programs/world-of-hyatt",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 1000000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": "2026-03-13",
+      "key": "2026-03-offers-public",
+      "note": "Date from US Credit Card Guide's offer history. The Wayback capture of 20260320211819 shows this offer; the capture of 20260207050519 still showed the previous one.",
+      "sources": [
+        {
+          "accessed": "2026-12-14",
+          "archive_url": "https://web.archive.org/web/20260320211819/https://creditcards.chase.com/business-credit-cards/world-of-hyatt/hyatt-business-card",
+          "kind": "official-page",
+          "quote": "Earn 80,000 Bonus Points after you spend $10,000 on purchases in the first 3 months of account opening.",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/business-credit-cards/world-of-hyatt/hyatt-business-card"
+        },
+        {
+          "accessed": "2026-12-14",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://www.uscreditcardguide.com/chase-world-of-hyatt-business-credit-card/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 80000,
+                    "program": "global/programs/world-of-hyatt",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 1000000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 60000,
+                    "program": "global/programs/world-of-hyatt",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 500000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": "2026-05-01",
+      "key": "2026-05-offers-public",
+      "note": "Date from US Credit Card Guide's offer history. The Wayback capture of 20260610191316 shows this offer; the capture of 20260320211819 still showed the previous one.",
+      "sources": [
+        {
+          "accessed": "2026-12-14",
+          "archive_url": "https://web.archive.org/web/20260610191316/https://creditcards.chase.com/business-credit-cards/world-of-hyatt/hyatt-business-card",
+          "kind": "official-page",
+          "quote": "Earn 60,000 Bonus Points after you spend $5,000 on purchases in the first 3 months of account opening.",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/business-credit-cards/world-of-hyatt/hyatt-business-card"
+        },
+        {
+          "accessed": "2026-12-14",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://www.uscreditcardguide.com/chase-world-of-hyatt-business-credit-card/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 60000,
+                    "program": "global/programs/world-of-hyatt",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 500000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
             "tiers": [
               {
                 "months": 3,
