@@ -101,3 +101,32 @@ test("flat offers that were all the same amount set no record, so the current on
   assert.deepEqual(standing([on("2022-10-01", 85000), upToOn("2025-01-01", 135000), on("2026-05-01", 85000)]), { kind: "usual", count: 2, since: "2022-10-01" });
   assert.deepEqual(standing([on("2019-01-01", 60000), on("2021-01-01", 60000), on("2026-01-01", 60000)]), { kind: "usual", count: 3, since: "2019-01-01" });
 });
+
+const withUnknownStretch = (unknownFirst = false): Timeline => {
+  const timeline = structuredClone(fixtureDataset().entities.get(PREMIER)?.json as Timeline);
+  const offers = timeline.initial.state.offers as { public: unknown };
+  const next = timeline.events.find((e) => e.key === "2021-01-offers-public")!;
+  const sixty = (next.changes[0] as { to: unknown }).to;
+  next.changes = [{ op: "set", path: "/offers", from: null, to: { ...offers, public: sixty } }];
+  if (unknownFirst) timeline.initial.state.offers = null;
+  else timeline.events.push({ ...next, key: "2020-01-offers", effective: "2020-01-01", changes: [{ op: "set", path: "/offers", from: offers, to: null }] });
+  return timeline;
+};
+
+test("a stretch where the offer isn't known is its own entry, so the offer before it doesn't seem to run on", () => {
+  assert.deepEqual(offerHistory(withUnknownStretch(), "2026-12-09"), [
+    on("2019-01-01", 50000),
+    { start: "2020-01-01", end: "2020-01-01", exact: true, points: null, upTo: false, extras: [], unknown: true },
+    on("2021-01-01", 60000),
+    on("2026-10-01", 125000),
+  ]);
+});
+
+test("an unknown offer before the first known one isn't listed", () => {
+  assert.deepEqual(offerHistory(withUnknownStretch(true), "2026-12-09").map((h) => h.points), [60000, 125000]);
+});
+
+test("an unknown stretch has no standing and doesn't count as an offer", () => {
+  const unknown = { start: "2020-01-01", end: "2020-01-01", exact: true, points: null, upTo: false, extras: [], unknown: true as const };
+  assert.deepEqual(standing([on("2019-01-01", 50000), unknown, on("2021-01-01", 60000)]), { kind: "highest", count: 2, since: "2019-01-01" });
+});

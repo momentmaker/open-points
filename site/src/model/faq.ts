@@ -19,17 +19,20 @@ export function gateLead(): string {
 
 const isHistorical = (v: CardView) => v.offer === null || (v.offer.points === null && v.offer.extras.length === 0);
 
+const knownOffers = (v: CardView) => v.offerSeries.filter((o) => !o.unknown);
+
 export function offerHistoryLead(v: CardView): string {
-  const [first] = v.offerSeries;
+  const series = knownOffers(v);
+  const [first] = series;
   if (!first) return "We haven't recorded a public welcome offer for this card.";
   const historical = isHistorical(v);
-  if (v.offerSeries.length === 1) {
+  if (series.length === 1) {
     const amount = `${seriesPoints(first)}${first.upTo ? ` ${VARIES}` : ""}`;
     if (!historical) return `We've recorded one public welcome offer: ${amount}, ${lowerFirst(seriesWhen(first, true).text)}.`;
     return `We recorded one public welcome offer for this card: ${amount}, ${lowerFirst(seriesWhen(first, false).text)}. It isn't current.`;
   }
-  if (historical) return `We recorded ${v.offerSeries.length} public welcome offers for this card, the first ${lowerFirst(seriesWhen(first, false).text)}. None of them is current.`;
-  return `We've recorded ${v.offerSeries.length} public welcome offers since ${date(inEffectBy(first))}; the last is today's.`;
+  if (historical) return `We recorded ${series.length} public welcome offers for this card, the first ${lowerFirst(seriesWhen(first, false).text)}. None of them is current.`;
+  return `We've recorded ${series.length} public welcome offers since ${date(inEffectBy(first))}; the last is today's.`;
 }
 
 function currentOfferAnswer(v: CardView): string {
@@ -60,14 +63,15 @@ function changedFrom(firstAmount: string, first: SeriesStamp, lastAmount: string
 }
 
 function offerChangeAnswer(v: CardView): string | null {
-  const [first] = v.offerSeries;
-  const last = v.offerSeries.at(-1);
-  if (v.offerSeries.length < 2 || !first || !last) return null;
+  const series = knownOffers(v);
+  const [first] = series;
+  const last = series.at(-1);
+  if (series.length < 2 || !first || !last) return null;
   const historical = isHistorical(v);
   const sentence = !historical && offerAmount(first) === offerAmount(last)
     ? backAt(offerAmount(last), last, first)
     : changedFrom(offerAmount(first), first, offerAmount(last), last, historical);
-  const between = inBetween(v.offerSeries);
+  const between = inBetween(series);
   return between === null ? sentence : `${sentence} ${between}`;
 }
 

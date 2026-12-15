@@ -130,7 +130,8 @@ export function offerReading(v: CardView): { value: string; sub: string | undefi
 
 const upToPrefix = (p: { upTo: boolean }) => (p.upTo ? "up to " : "");
 
-export function seriesPoints(p: { points: number | null; upTo: boolean; extras?: string[] }): string {
+export function seriesPoints(p: { points: number | null; upTo: boolean; extras?: string[]; unknown?: true }): string {
+  if (p.unknown) return "Not known";
   const parts = [...(p.points !== null ? [`${points(p.points)} points`] : []), ...(p.extras ?? [])];
   return `${upToPrefix(p)}${parts.join(" + ")}`;
 }

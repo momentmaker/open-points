@@ -52,7 +52,10 @@ export interface SeriesPoint {
   exact: boolean;
 }
 
-type OfferReading = { points: number | null; upTo: boolean; extras: string[] };
+// offers: null means the data doesn't know the offer; it gets its own entry so the offer before it doesn't seem to run on.
+type OfferReading = { points: number | null; upTo: boolean; extras: string[]; unknown?: true };
+
+const UNKNOWN_OFFER: OfferReading = { points: null, upTo: false, extras: [], unknown: true };
 
 export type OfferPoint = SeriesPoint & OfferReading;
 
@@ -84,6 +87,7 @@ export function valueHistory<T>(
 }
 
 function offerReading(state: State): OfferReading | null {
+  if (state.offers === null) return UNKNOWN_OFFER;
   const offer = publicOffer(state);
   const points = offerPoints(offer);
   const extras = offerExtras(offer);
@@ -91,8 +95,11 @@ function offerReading(state: State): OfferReading | null {
 }
 
 export function offerHistory(timeline: Timeline, today: string): OfferPoint[] {
-  const same = (a: OfferReading, b: OfferReading) => a.points === b.points && a.upTo === b.upTo && a.extras.join("\n") === b.extras.join("\n");
-  return valueHistory(timeline, today, offerReading, same).map(({ value, ...when }) => ({ ...when, ...value }));
+  const same = (a: OfferReading, b: OfferReading) =>
+    a.unknown === b.unknown && a.points === b.points && a.upTo === b.upTo && a.extras.join("\n") === b.extras.join("\n");
+  const history = valueHistory(timeline, today, offerReading, same).map(({ value, ...when }) => ({ ...when, ...value }));
+  const firstKnown = history.findIndex((o) => !o.unknown);
+  return firstKnown === -1 ? [] : history.slice(firstKnown);
 }
 
 // Ranks the current offer's points against earlier points offers; an offer of free nights alone has no rank.
