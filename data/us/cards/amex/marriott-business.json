@@ -49,6 +49,660 @@
       "audience": "new",
       "changes": [
         {
+          "from": null,
+          "op": "set",
+          "path": "/offers",
+          "to": {
+            "public": {
+              "eligibility_text": null,
+              "tiers": [
+                {
+                  "months": 6,
+                  "rewards": [
+                    {
+                      "label": "3 Free Night Awards, redeemable for up to 150K total points",
+                      "type": "certificate"
+                    }
+                  ],
+                  "spend": {
+                    "amount": 600000,
+                    "currency": "USD"
+                  }
+                }
+              ],
+              "via": null
+            }
+          }
+        }
+      ],
+      "effective": "2023-12-02",
+      "key": "2023-12-offers-public",
+      "note": "Our first record of this card's public offer: the Wayback capture of 20231202215257 of Marriott's credit card page. Earlier offers aren't recorded.",
+      "sources": [
+        {
+          "accessed": "2026-12-15",
+          "archive_url": "https://web.archive.org/web/20231202215257/https://www.marriott.com/credit-cards.mi",
+          "kind": "official-page",
+          "quote": "Earn 3 Free Night Awards, redeemable for up to 150K total points, after you use your new Card to make $6,000 in eligible purchases within the first 6 months of Card membership",
+          "type": "primary",
+          "url": "https://www.marriott.com/credit-cards.mi"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 6,
+                "rewards": [
+                  {
+                    "label": "3 Free Night Awards, redeemable for up to 150K total points",
+                    "type": "certificate"
+                  }
+                ],
+                "spend": {
+                  "amount": 600000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "ends": "2024-03-20",
+            "tiers": [
+              {
+                "months": 6,
+                "rewards": [
+                  {
+                    "label": "5 Free Night Awards, worth up to 250K total points",
+                    "type": "certificate"
+                  }
+                ],
+                "spend": {
+                  "amount": 800000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": "2024-02-15",
+      "key": "2024-02-offers-public",
+      "note": "Date from US Credit Card Guide's offer history. The Wayback capture of 20240220065107 of Marriott's credit card page shows this offer; the capture of 20240214235837 still showed the previous one.",
+      "sources": [
+        {
+          "accessed": "2026-12-15",
+          "archive_url": "https://web.archive.org/web/20240220065107/https://www.marriott.com/credit-cards.mi",
+          "kind": "official-page",
+          "quote": "Earn 5 Free Night Awards, worth up to 250K total points, after you use your new Card to make $8,000 in eligible purchases within the first 6 months of Card membership",
+          "type": "primary",
+          "url": "https://www.marriott.com/credit-cards.mi"
+        },
+        {
+          "accessed": "2026-12-15",
+          "archive_url": "https://web.archive.org/web/20240220065107/https://www.marriott.com/credit-cards.mi",
+          "kind": "official-page",
+          "quote": "Offer ends 03/20/2024",
+          "type": "primary",
+          "url": "https://www.marriott.com/credit-cards.mi"
+        },
+        {
+          "accessed": "2026-12-15",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://www.uscreditcardguide.com/amex-spg-business-credit-card/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "ends": "2024-03-20",
+            "tiers": [
+              {
+                "months": 6,
+                "rewards": [
+                  {
+                    "label": "5 Free Night Awards, worth up to 250K total points",
+                    "type": "certificate"
+                  }
+                ],
+                "spend": {
+                  "amount": 800000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 6,
+                "rewards": [
+                  {
+                    "label": "3 Free Night Awards",
+                    "type": "certificate"
+                  }
+                ],
+                "spend": {
+                  "amount": 600000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2024-05-01",
+        "not_before": "2024-03-03"
+      },
+      "key": "2024-03-offers-public",
+      "note": "First shown in the Wayback capture of 20240501194603 of Marriott's credit card page; the capture of 20240303100434 still showed the previous offer.",
+      "sources": [
+        {
+          "accessed": "2026-12-15",
+          "archive_url": "https://web.archive.org/web/20240501194603/https://www.marriott.com/credit-cards.mi",
+          "kind": "official-page",
+          "quote": "Earn 3 Free Night Awards, after you use your new Card to make $6,000 in eligible purchases within the first 6 months of Card Membership",
+          "type": "primary",
+          "url": "https://www.marriott.com/credit-cards.mi"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 6,
+                "rewards": [
+                  {
+                    "label": "3 Free Night Awards",
+                    "type": "certificate"
+                  }
+                ],
+                "spend": {
+                  "amount": 600000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 6,
+                "rewards": [
+                  {
+                    "label": "5 Free Night Awards",
+                    "type": "certificate"
+                  }
+                ],
+                "spend": {
+                  "amount": 800000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2024-05-23",
+        "not_before": "2024-05-18"
+      },
+      "key": "2024-05-offers-public",
+      "note": "First shown in the Wayback capture of 20240523204005 of Marriott's credit card page; the capture of 20240518080252 still showed the previous offer.",
+      "sources": [
+        {
+          "accessed": "2026-12-15",
+          "archive_url": "https://web.archive.org/web/20240523204005/https://www.marriott.com/credit-cards.mi",
+          "kind": "official-page",
+          "quote": "Earn 5 Free Night Awards, after you use your new Card to make $8,000 in eligible purchases within the first 6 months of Card Membership",
+          "type": "primary",
+          "url": "https://www.marriott.com/credit-cards.mi"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 6,
+                "rewards": [
+                  {
+                    "label": "5 Free Night Awards",
+                    "type": "certificate"
+                  }
+                ],
+                "spend": {
+                  "amount": 800000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 6,
+                "rewards": [
+                  {
+                    "label": "3 Free Night Awards",
+                    "type": "certificate"
+                  }
+                ],
+                "spend": {
+                  "amount": 600000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2024-07-25",
+        "not_before": "2024-07-11"
+      },
+      "key": "2024-07-offers-public",
+      "note": "First shown in the Wayback capture of 20240725102527 of Marriott's credit card page; the capture of 20240711080554 still showed the previous offer.",
+      "sources": [
+        {
+          "accessed": "2026-12-15",
+          "archive_url": "https://web.archive.org/web/20240725102527/https://www.marriott.com/credit-cards.mi",
+          "kind": "official-page",
+          "quote": "Earn 3 Free Night Awards, after you use your new Card to make $6,000 in eligible purchases within the first 6 months of Card Membership",
+          "type": "primary",
+          "url": "https://www.marriott.com/credit-cards.mi"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 6,
+                "rewards": [
+                  {
+                    "label": "3 Free Night Awards",
+                    "type": "certificate"
+                  }
+                ],
+                "spend": {
+                  "amount": 600000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 6,
+                "rewards": [
+                  {
+                    "label": "5 Free Night Awards",
+                    "type": "certificate"
+                  }
+                ],
+                "spend": {
+                  "amount": 800000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": "2024-09-12",
+      "key": "2024-09-offers-public",
+      "note": "Date from US Credit Card Guide's offer history. The Wayback capture of 20240912221649 of Marriott's credit card page shows this offer; the capture of 20240911203942 still showed the previous one.",
+      "sources": [
+        {
+          "accessed": "2026-12-15",
+          "archive_url": "https://web.archive.org/web/20240912221649/https://www.marriott.com/credit-cards.mi",
+          "kind": "official-page",
+          "quote": "Earn 5 Free Night Awards, after you use your new Card to make $8,000 in eligible purchases within the first 6 months of Card Membership",
+          "type": "primary",
+          "url": "https://www.marriott.com/credit-cards.mi"
+        },
+        {
+          "accessed": "2026-12-15",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://www.uscreditcardguide.com/amex-spg-business-credit-card/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 6,
+                "rewards": [
+                  {
+                    "label": "5 Free Night Awards",
+                    "type": "certificate"
+                  }
+                ],
+                "spend": {
+                  "amount": 800000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 6,
+                "rewards": [
+                  {
+                    "label": "3 Free Night Awards",
+                    "type": "certificate"
+                  }
+                ],
+                "spend": {
+                  "amount": 600000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": "2024-10-17",
+      "key": "2024-10-offers-public",
+      "note": "Date from US Credit Card Guide's offer history. The Wayback capture of 20241110000752 of Marriott's credit card page shows this offer; the capture of 20241013051958 still showed the previous one.",
+      "sources": [
+        {
+          "accessed": "2026-12-15",
+          "archive_url": "https://web.archive.org/web/20241110000752/https://www.marriott.com/credit-cards.mi",
+          "kind": "official-page",
+          "quote": "Earn 3 Free Night Awards, after you use your new Card to make $6,000 in eligible purchases within the first 6 months of Card Membership",
+          "type": "primary",
+          "url": "https://www.marriott.com/credit-cards.mi"
+        },
+        {
+          "accessed": "2026-12-15",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://www.uscreditcardguide.com/amex-spg-business-credit-card/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 6,
+                "rewards": [
+                  {
+                    "label": "3 Free Night Awards",
+                    "type": "certificate"
+                  }
+                ],
+                "spend": {
+                  "amount": 600000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 6,
+                "rewards": [
+                  {
+                    "points": 125000,
+                    "program": "global/programs/marriott-bonvoy",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 800000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2025-03-03",
+        "not_before": "2025-01-01"
+      },
+      "key": "2025-01-offers-public",
+      "note": "First shown in the Wayback capture of 20250303084159 of Marriott's credit card page; the capture of 20250101214839 still showed the previous offer.",
+      "sources": [
+        {
+          "accessed": "2026-12-15",
+          "archive_url": "https://web.archive.org/web/20250303084159/https://www.marriott.com/credit-cards.mi",
+          "kind": "official-page",
+          "quote": "Earn 125,000 Bonus Points, after you use your new Card to make $8,000 in eligible purchases within the first 6 months of Card Membership",
+          "type": "primary",
+          "url": "https://www.marriott.com/credit-cards.mi"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 6,
+                "rewards": [
+                  {
+                    "points": 125000,
+                    "program": "global/programs/marriott-bonvoy",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 800000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 6,
+                "rewards": [
+                  {
+                    "label": "3 Free Night Awards",
+                    "type": "certificate"
+                  }
+                ],
+                "spend": {
+                  "amount": 600000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2025-03-18",
+        "not_before": "2025-03-10"
+      },
+      "key": "2025-03-offers-public",
+      "note": "First shown in the Wayback capture of 20250318170307 of Marriott's credit card page; the capture of 20250310002833 still showed the previous offer.",
+      "sources": [
+        {
+          "accessed": "2026-12-15",
+          "archive_url": "https://web.archive.org/web/20250318170307/https://www.marriott.com/credit-cards.mi",
+          "kind": "official-page",
+          "quote": "Earn 3 Free Night Awards, after you use your new Card to make $6,000 in eligible purchases within the first 6 months of Card Membership",
+          "type": "primary",
+          "url": "https://www.marriott.com/credit-cards.mi"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 6,
+                "rewards": [
+                  {
+                    "label": "3 Free Night Awards",
+                    "type": "certificate"
+                  }
+                ],
+                "spend": {
+                  "amount": 600000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 6,
+                "rewards": [
+                  {
+                    "points": 125000,
+                    "program": "global/programs/marriott-bonvoy",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 800000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": "2025-08-01",
+      "key": "2025-08-offers-public",
+      "note": "Date from US Credit Card Guide's offer history. The Wayback capture of 20250801064249 of Marriott's credit card page shows this offer; the capture of 20250730225001 still showed the previous one.",
+      "sources": [
+        {
+          "accessed": "2026-12-15",
+          "archive_url": "https://web.archive.org/web/20250801064249/https://www.marriott.com/credit-cards.mi",
+          "kind": "official-page",
+          "quote": "Earn 125,000 Bonus Points, after you use your new Card to make $8,000 in eligible purchases within the first 6 months of Card Membership",
+          "type": "primary",
+          "url": "https://www.marriott.com/credit-cards.mi"
+        },
+        {
+          "accessed": "2026-12-15",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://www.uscreditcardguide.com/amex-spg-business-credit-card/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
           "op": "add",
           "path": "/earn/internet-cable-phone",
           "to": {
@@ -91,40 +745,412 @@
       "audience": "new",
       "changes": [
         {
-          "from": null,
-          "op": "set",
-          "path": "/offers",
-          "to": {
-            "public": {
-              "eligibility_text": null,
-              "tiers": [
-                {
-                  "months": 6,
-                  "rewards": [
-                    {
-                      "points": 75000,
-                      "program": "global/programs/marriott-bonvoy",
-                      "type": "points"
-                    }
-                  ],
-                  "spend": {
-                    "amount": 600000,
-                    "currency": "USD"
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 6,
+                "rewards": [
+                  {
+                    "points": 125000,
+                    "program": "global/programs/marriott-bonvoy",
+                    "type": "points"
                   }
+                ],
+                "spend": {
+                  "amount": 800000,
+                  "currency": "USD"
                 }
-              ],
-              "via": null
-            }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 6,
+                "rewards": [
+                  {
+                    "points": 75000,
+                    "program": "global/programs/marriott-bonvoy",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 600000,
+                  "currency": "USD"
+                }
+              },
+              {
+                "months": 6,
+                "rewards": [
+                  {
+                    "points": 50000,
+                    "program": "global/programs/marriott-bonvoy",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 900000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
           }
         }
       ],
       "effective": {
-        "not_after": "2026-12-07",
-        "not_before": "2025-11-25"
+        "not_after": "2025-12-27",
+        "not_before": "2025-10-06"
       },
-      "key": "2026-12-offers",
-      "note": "Seen by the watcher's first check on 2026-12-07; our data's last recorded date before that was 2025-11-25.",
+      "key": "2025-10-offers-public",
+      "note": "First shown in the Wayback capture of 20251227103535 of Marriott's credit card page; the capture of 20251006125548 still showed the previous offer.",
       "sources": [
+        {
+          "accessed": "2026-12-15",
+          "archive_url": "https://web.archive.org/web/20251227103535/https://www.marriott.com/credit-cards.mi",
+          "kind": "official-page",
+          "quote": "Earn 75,000 Bonus Points after you use your new Card to make $6,000 in eligible purchases and an extra 50,000 Bonus Points after you make an additional $3,000 in eligible purchases within the first 6",
+          "type": "primary",
+          "url": "https://www.marriott.com/credit-cards.mi"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 6,
+                "rewards": [
+                  {
+                    "points": 75000,
+                    "program": "global/programs/marriott-bonvoy",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 600000,
+                  "currency": "USD"
+                }
+              },
+              {
+                "months": 6,
+                "rewards": [
+                  {
+                    "points": 50000,
+                    "program": "global/programs/marriott-bonvoy",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 900000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 6,
+                "rewards": [
+                  {
+                    "label": "3 Free Night Awards",
+                    "type": "certificate"
+                  }
+                ],
+                "spend": {
+                  "amount": 600000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2026-03-11",
+        "not_before": "2025-12-27"
+      },
+      "key": "2025-12-offers-public",
+      "note": "First shown in the Wayback capture of 20260311041343 of Marriott's credit card page; the capture of 20251227103535 still showed the previous offer.",
+      "sources": [
+        {
+          "accessed": "2026-12-15",
+          "archive_url": "https://web.archive.org/web/20260311041343/https://www.marriott.com/credit-cards.mi",
+          "kind": "official-page",
+          "quote": "Earn 3 Free Night Awards After you use your new Card to make $6,000 in eligible purchases within the first 6 months of Card Membership",
+          "type": "primary",
+          "url": "https://www.marriott.com/credit-cards.mi"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 6,
+                "rewards": [
+                  {
+                    "label": "3 Free Night Awards",
+                    "type": "certificate"
+                  }
+                ],
+                "spend": {
+                  "amount": 600000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "ends": "2026-07-15",
+            "tiers": [
+              {
+                "months": 6,
+                "rewards": [
+                  {
+                    "points": 150000,
+                    "program": "global/programs/marriott-bonvoy",
+                    "type": "points"
+                  },
+                  {
+                    "amount": {
+                      "amount": 12500,
+                      "currency": "USD"
+                    },
+                    "type": "statement-credit"
+                  }
+                ],
+                "spend": {
+                  "amount": 800000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2026-05-19",
+        "not_before": "2026-05-14"
+      },
+      "key": "2026-05-offers-public",
+      "note": "First shown in the Wayback capture of 20260519100059 of Marriott's credit card page; the capture of 20260514080500 still showed the previous offer.",
+      "sources": [
+        {
+          "accessed": "2026-12-15",
+          "archive_url": "https://web.archive.org/web/20260519100059/https://www.marriott.com/credit-cards.mi",
+          "kind": "official-page",
+          "quote": "Earn 150,000 bonus points and a $125 statement credit after you use your new Card to make $8,000 in purchases within the first 6 months of Card Membership",
+          "type": "primary",
+          "url": "https://www.marriott.com/credit-cards.mi"
+        },
+        {
+          "accessed": "2026-12-15",
+          "archive_url": "https://web.archive.org/web/20260519100059/https://www.marriott.com/credit-cards.mi",
+          "kind": "official-page",
+          "quote": "Offer Ends 7/15/26",
+          "type": "primary",
+          "url": "https://www.marriott.com/credit-cards.mi"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "ends": "2026-07-15",
+            "tiers": [
+              {
+                "months": 6,
+                "rewards": [
+                  {
+                    "points": 150000,
+                    "program": "global/programs/marriott-bonvoy",
+                    "type": "points"
+                  },
+                  {
+                    "amount": {
+                      "amount": 12500,
+                      "currency": "USD"
+                    },
+                    "type": "statement-credit"
+                  }
+                ],
+                "spend": {
+                  "amount": 800000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 6,
+                "rewards": [
+                  {
+                    "points": 75000,
+                    "program": "global/programs/marriott-bonvoy",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 600000,
+                  "currency": "USD"
+                }
+              },
+              {
+                "months": 6,
+                "rewards": [
+                  {
+                    "points": 50000,
+                    "program": "global/programs/marriott-bonvoy",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 900000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": "2026-07-16",
+      "key": "2026-07-offers-public",
+      "note": "Date from US Credit Card Guide's offer history. The Wayback capture of 20260725015144 of Marriott's credit card page shows this offer; the capture of 20260624052912 still showed the previous one.",
+      "sources": [
+        {
+          "accessed": "2026-12-15",
+          "archive_url": "https://web.archive.org/web/20260725015144/https://www.marriott.com/credit-cards.mi",
+          "kind": "official-page",
+          "quote": "Earn 75,000 bonus points after you use your new Card to make $6,000 in eligible purchases and an extra 50,000 bonus points after you make an additional $3,000 in eligible purchases within the first 6",
+          "type": "primary",
+          "url": "https://www.marriott.com/credit-cards.mi"
+        },
+        {
+          "accessed": "2026-12-15",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://www.uscreditcardguide.com/amex-spg-business-credit-card/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 6,
+                "rewards": [
+                  {
+                    "points": 75000,
+                    "program": "global/programs/marriott-bonvoy",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 600000,
+                  "currency": "USD"
+                }
+              },
+              {
+                "months": 6,
+                "rewards": [
+                  {
+                    "points": 50000,
+                    "program": "global/programs/marriott-bonvoy",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 900000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 6,
+                "rewards": [
+                  {
+                    "points": 75000,
+                    "program": "global/programs/marriott-bonvoy",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 600000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2026-11-21",
+        "not_before": "2026-09-08"
+      },
+      "key": "2026-09-offers-public",
+      "note": "First shown in the Wayback capture of 20261121110328 of Marriott's credit card page; the capture of 20260908203740 still showed the previous offer.",
+      "sources": [
+        {
+          "accessed": "2026-12-15",
+          "archive_url": "https://web.archive.org/web/20261121110328/https://www.marriott.com/credit-cards.mi",
+          "kind": "official-page",
+          "quote": "Earn 75,000 Bonus Points After you use your new Card to make $6,000 in purchases within the first 6 months of Card Membership",
+          "type": "primary",
+          "url": "https://www.marriott.com/credit-cards.mi"
+        },
         {
           "accessed": "2026-12-07",
           "archive_url": null,
