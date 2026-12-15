@@ -139,12 +139,27 @@
           "path": "/offers/public",
           "to": {
             "eligibility_text": null,
+            "ends": "2017-01-25",
             "tiers": [
               {
                 "months": 3,
                 "rewards": [
                   {
-                    "points": 100000,
+                    "points": 50000,
+                    "program": "us/programs/amex-mr",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 500000,
+                  "currency": "USD"
+                }
+              },
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 50000,
                     "program": "us/programs/amex-mr",
                     "type": "points"
                   }
@@ -152,8 +167,7 @@
                 "spend": {
                   "amount": 1500000,
                   "currency": "USD"
-                },
-                "up_to": true
+                }
               }
             ],
             "via": null
@@ -162,7 +176,7 @@
       ],
       "effective": "2016-10-06",
       "key": "2016-11-offers-public",
-      "note": "First shown in the Wayback snapshot of 20160331052252; the snapshot of 20150920233640 still showed the previous value.",
+      "note": "Date from Doctor of Credit's post. The Wayback capture of 20161201205816 of Amex's page shows the offer's two tiers and its end date; an up-to-100,000 offer was also shown in the capture of 20160331052252.",
       "sources": [
         {
           "accessed": "2026-12-01",
@@ -179,6 +193,22 @@
           "quote": null,
           "type": "secondary",
           "url": "https://www.doctorofcredit.com/american-express-business-platinum-100000-point-offer/"
+        },
+        {
+          "accessed": "2026-12-15",
+          "archive_url": "https://web.archive.org/web/20161201205816/https://www.americanexpress.com/us/small-business/credit-cards/business-platinum/",
+          "kind": "official-page",
+          "quote": "Earn 50,000 Membership Rewards ® points after you spend $5,000 and an extra 50,000 points after you spend an additional $10,000",
+          "type": "primary",
+          "url": "https://www.americanexpress.com/us/small-business/credit-cards/business-platinum/"
+        },
+        {
+          "accessed": "2026-12-15",
+          "archive_url": "https://web.archive.org/web/20161201205816/https://www.americanexpress.com/us/small-business/credit-cards/business-platinum/",
+          "kind": "official-page",
+          "quote": "Offer expires January 25, 2017",
+          "type": "primary",
+          "url": "https://www.americanexpress.com/us/small-business/credit-cards/business-platinum/"
         }
       ]
     },
@@ -715,6 +745,472 @@
         {
           "from": {
             "eligibility_text": null,
+            "ends": "2017-01-25",
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 50000,
+                    "program": "us/programs/amex-mr",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 500000,
+                  "currency": "USD"
+                }
+              },
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 50000,
+                    "program": "us/programs/amex-mr",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 1500000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 50000,
+                    "program": "us/programs/amex-mr",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 1000000,
+                  "currency": "USD"
+                }
+              },
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 25000,
+                    "program": "us/programs/amex-mr",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 2000000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": "2017-01-26",
+      "key": "2017-01-offers-public",
+      "note": "The previous offer expired on January 25, 2017. The Wayback capture of 20170127071656 of Amex's page shows this offer; the capture of 20170125063029 still showed the previous one.",
+      "sources": [
+        {
+          "accessed": "2026-12-15",
+          "archive_url": "https://web.archive.org/web/20170127071656/https://www.americanexpress.com/us/small-business/credit-cards/business-platinum/",
+          "kind": "official-page",
+          "quote": "Earn 50,000 Membership Rewards ® points after you spend $10,000 and an extra 25,000 points after you spend an additional $10,000",
+          "type": "primary",
+          "url": "https://www.americanexpress.com/us/small-business/credit-cards/business-platinum/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 50000,
+                    "program": "us/programs/amex-mr",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 1000000,
+                  "currency": "USD"
+                }
+              },
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 25000,
+                    "program": "us/programs/amex-mr",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 2000000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 50000,
+                    "program": "us/programs/amex-mr",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 1000000,
+                  "currency": "USD"
+                }
+              },
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 50000,
+                    "program": "us/programs/amex-mr",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 2500000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": "2018-05-10",
+      "key": "2018-05-offers-public",
+      "note": "Date from US Credit Card Guide's offer history. Amex's card page showed the previous offer in the Wayback capture of 20180309220820, and Amex's offer terms show this one in the capture of 20180731011809.",
+      "sources": [
+        {
+          "accessed": "2026-12-15",
+          "archive_url": "https://web.archive.org/web/20180731011809/https://www.americanexpress.com/us/credit-cards/card-application/apply/prospect/terms/business-platinum-charge-card/42732-AJTnC-0",
+          "kind": "terms",
+          "quote": "You can earn 50,000 points after you spend $10,000 or more in eligible purchases or another 50,000 additional points (for a total of 100,000 points) after you spend $25,000 or more",
+          "type": "primary",
+          "url": "https://www.americanexpress.com/us/credit-cards/card-application/apply/prospect/terms/business-platinum-charge-card/42732-AJTnC-0"
+        },
+        {
+          "accessed": "2026-12-15",
+          "archive_url": "https://web.archive.org/web/20180309220820/https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/american-express-business-platinum-credit-card-amex/",
+          "kind": "official-page",
+          "quote": "Earn 50,000 Membership Rewards ® points after you spend $10,000 and an extra 25,000 points after you spend an additional $10,000",
+          "type": "primary",
+          "url": "https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/american-express-business-platinum-credit-card-amex/"
+        },
+        {
+          "accessed": "2026-12-15",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://www.uscreditcardguide.com/amex-business-platinum-card/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 50000,
+                    "program": "us/programs/amex-mr",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 1000000,
+                  "currency": "USD"
+                }
+              },
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 50000,
+                    "program": "us/programs/amex-mr",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 2500000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 50000,
+                    "program": "us/programs/amex-mr",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 1000000,
+                  "currency": "USD"
+                }
+              },
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 25000,
+                    "program": "us/programs/amex-mr",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 2000000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": "2018-08-19",
+      "key": "2018-08-offers-public",
+      "note": "Date from US Credit Card Guide's offer history. Amex's offer terms show this offer in the Wayback capture of 20190126004351; the capture of 20180731011809 still showed the previous one.",
+      "sources": [
+        {
+          "accessed": "2026-12-15",
+          "archive_url": "https://web.archive.org/web/20190126004351/https://www.americanexpress.com/us/credit-cards/card-application/apply/prospect/terms/business-platinum-charge-card/42732-AJTnC-0/?key=tncBody",
+          "kind": "terms",
+          "quote": "You can earn 50,000 points after you spend $10,000 or more in eligible purchases or another 25,000 additional points (for a total of 75,000 points) after you spend $20,000 or more",
+          "type": "primary",
+          "url": "https://www.americanexpress.com/us/credit-cards/card-application/apply/prospect/terms/business-platinum-charge-card/42732-AJTnC-0/?key=tncBody"
+        },
+        {
+          "accessed": "2026-12-15",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://www.uscreditcardguide.com/amex-business-platinum-card/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 50000,
+                    "program": "us/programs/amex-mr",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 1000000,
+                  "currency": "USD"
+                }
+              },
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 25000,
+                    "program": "us/programs/amex-mr",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 2000000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 75000,
+                    "program": "us/programs/amex-mr",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 1500000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2020-04-06",
+        "not_before": "2019-08-26"
+      },
+      "key": "2020-04-offers-public",
+      "note": "First shown in Amex's offer terms in the Wayback capture of 20200406232036; the capture of 20190826014028 still showed the previous one.",
+      "sources": [
+        {
+          "accessed": "2026-12-15",
+          "archive_url": "https://web.archive.org/web/20200406232036/https://www.americanexpress.com/us/credit-cards/card-application/apply/prospect/terms/business-platinum-charge-card/42732-AJTnC-0?rwdFlag=rwd/?rwdFlag=rwd",
+          "kind": "terms",
+          "quote": "You can earn 75,000 points after you spend $15,000 or more on eligible purchases on your Card within your first 3 months",
+          "type": "primary",
+          "url": "https://www.americanexpress.com/us/credit-cards/card-application/apply/prospect/terms/business-platinum-charge-card/42732-AJTnC-0?rwdFlag=rwd/?rwdFlag=rwd"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 75000,
+                    "program": "us/programs/amex-mr",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 1500000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 85000,
+                    "program": "us/programs/amex-mr",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 1500000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2021-01-27",
+        "not_before": "2021-01-03"
+      },
+      "key": "2021-01-offers-public",
+      "note": "First shown in Amex's offer terms in the Wayback capture of 20210127003242; the capture of 20210103024821 still showed the previous one.",
+      "sources": [
+        {
+          "accessed": "2026-12-15",
+          "archive_url": "https://web.archive.org/web/20210127003242/https://www.americanexpress.com/us/credit-cards/card-application/apply/prospect/terms/business-platinum-charge-card/42732-AJTnC-0?rwdFlag=rwd/?rwdFlag=rwd",
+          "kind": "terms",
+          "quote": "You can earn 85,000 points after you spend $15,000 or more on eligible purchases on your Card within your first 3 months",
+          "type": "primary",
+          "url": "https://www.americanexpress.com/us/credit-cards/card-application/apply/prospect/terms/business-platinum-charge-card/42732-AJTnC-0?rwdFlag=rwd/?rwdFlag=rwd"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 85000,
+                    "program": "us/programs/amex-mr",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 1500000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
             "tiers": [
               {
                 "months": 3,
@@ -728,8 +1224,246 @@
                 "spend": {
                   "amount": 1500000,
                   "currency": "USD"
-                },
-                "up_to": true
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2021-04-27",
+        "not_before": "2021-03-31"
+      },
+      "key": "2021-04-offers-public",
+      "note": "First shown in Amex's offer terms in the Wayback capture of 20210427102717; the capture of 20210331045356 still showed the previous one.",
+      "sources": [
+        {
+          "accessed": "2026-12-15",
+          "archive_url": "https://web.archive.org/web/20210427102717/https://www.americanexpress.com/us/credit-cards/card-application/apply/prospect/terms/business-platinum-charge-card/42732-AJTnC-0?rwdFlag=rwd/?rwdFlag=rwd",
+          "kind": "terms",
+          "quote": "You can earn 100,000 Membership Rewards points after you spend $15,000 or more on eligible purchases on your Card within your first 3 months",
+          "type": "primary",
+          "url": "https://www.americanexpress.com/us/credit-cards/card-application/apply/prospect/terms/business-platinum-charge-card/42732-AJTnC-0?rwdFlag=rwd/?rwdFlag=rwd"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 100000,
+                    "program": "us/programs/amex-mr",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 1500000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 120000,
+                    "program": "us/programs/amex-mr",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 1500000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2021-10-19",
+        "not_before": "2021-10-06"
+      },
+      "key": "2021-10-offers-public",
+      "note": "First shown in Amex's offer terms in the Wayback capture of 20211019100002; the capture of 20211006111548 still showed the previous one.",
+      "sources": [
+        {
+          "accessed": "2026-12-15",
+          "archive_url": "https://web.archive.org/web/20211019100002/https://www.americanexpress.com/us/credit-cards/card-application/apply/prospect/terms/business-platinum-charge-card/42732-AJTnC-0?rwdFlag=rwd/?rwdFlag=rwd",
+          "kind": "terms",
+          "quote": "You can earn 120,000 Membership Rewards points after you spend $15,000 or more on eligible purchases on your Card within your first 3 months",
+          "type": "primary",
+          "url": "https://www.americanexpress.com/us/credit-cards/card-application/apply/prospect/terms/business-platinum-charge-card/42732-AJTnC-0?rwdFlag=rwd/?rwdFlag=rwd"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 120000,
+                    "program": "us/programs/amex-mr",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 1500000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 150000,
+                    "program": "us/programs/amex-mr",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 2000000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": "2024-04-25",
+      "key": "2024-04-offers-public",
+      "note": "First shown in Amex's offer terms in the Wayback capture of 20240425163019; the capture of 20240425005341 still showed the previous one.",
+      "sources": [
+        {
+          "accessed": "2026-12-15",
+          "archive_url": "https://web.archive.org/web/20240425163019/https://www.americanexpress.com/us/credit-cards/card-application/apply/prospect/terms/business-platinum-charge-card/42732-AJTnC-0?rwdFlag=rwd/?rwdFlag=rwd",
+          "kind": "terms",
+          "quote": "You can earn 150,000 Membership Rewards ® points after you make $20,000 (the \"Threshold Amount\") or more of eligible purchases on your Business Platinum Card ® during the first 3 months",
+          "type": "primary",
+          "url": "https://www.americanexpress.com/us/credit-cards/card-application/apply/prospect/terms/business-platinum-charge-card/42732-AJTnC-0?rwdFlag=rwd/?rwdFlag=rwd"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 150000,
+                    "program": "us/programs/amex-mr",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 2000000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 200000,
+                    "program": "us/programs/amex-mr",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 2000000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2025-10-02",
+        "not_before": "2025-08-20"
+      },
+      "key": "2025-10-offers-public",
+      "note": "First shown in Amex's offer terms in the Wayback capture of 20251002142543; the capture of 20250820152536 still showed the previous one.",
+      "sources": [
+        {
+          "accessed": "2026-12-15",
+          "archive_url": "https://web.archive.org/web/20251002142543/https://www.americanexpress.com/us/credit-cards/card-application/apply/prospect/terms/business-platinum-charge-card/61468-AJTnC-0?rwdFlag=rwd/?rwdFlag=rwd",
+          "kind": "terms",
+          "quote": "You can earn 200,000 Membership Rewards ® points after you make $20,000 (the \"Threshold Amount\") or more of eligible purchases on your Business Platinum Card ® during the first 3 months",
+          "type": "primary",
+          "url": "https://www.americanexpress.com/us/credit-cards/card-application/apply/prospect/terms/business-platinum-charge-card/61468-AJTnC-0?rwdFlag=rwd/?rwdFlag=rwd"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 200000,
+                    "program": "us/programs/amex-mr",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 2000000,
+                  "currency": "USD"
+                }
               }
             ],
             "via": null
@@ -761,10 +1495,10 @@
       ],
       "effective": {
         "not_after": "2026-07-13",
-        "not_before": "2026-06-02"
+        "not_before": "2026-03-05"
       },
-      "key": "2026-12-offers-public",
-      "note": "Seen by the watcher's first check on 2026-12-02; our data's last recorded date before that was 2026-06-02. Doctor of Credit's update of July 13, 2026 says the up-to-300,000 offer was by then the standard offer on Amex's website.",
+      "key": "2026-07-offers-public",
+      "note": "Amex's offer terms still showed 200,000 points after $20,000 in the Wayback capture of 20260305071903. Doctor of Credit's update of July 13, 2026 says the up-to-300,000 offer was by then the standard offer on Amex's website. From April 2026 the archive also holds an A/B-test copy of the terms (oneXpVariant=elevatedOffer_variant) with this offer, and the terms under another offer code (64281-9-0) show it on 2026-04-21.",
       "sources": [
         {
           "accessed": "2026-12-02",
