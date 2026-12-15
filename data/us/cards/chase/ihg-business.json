@@ -230,10 +230,24 @@
             "eligibility_text": null,
             "tiers": [
               {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 140000,
+                    "program": "global/programs/ihg-one-rewards",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 400000,
+                  "currency": "USD"
+                }
+              },
+              {
                 "months": 6,
                 "rewards": [
                   {
-                    "points": 200000,
+                    "points": 60000,
                     "program": "global/programs/ihg-one-rewards",
                     "type": "points"
                   }
@@ -252,6 +266,14 @@
       "key": "2025-03-offers-public",
       "note": "First shown in the Wayback snapshot of 20250327155034; the snapshot of 20241006111505 still showed the previous value.",
       "sources": [
+        {
+          "accessed": "2026-12-14",
+          "archive_url": "https://web.archive.org/web/20250327155034/https://creditcards.chase.com/business-credit-cards/IHG/business-premier",
+          "kind": "official-page",
+          "quote": "Earn 140,000 Bonus Points after spending $4,000 in the first 3 months from account opening.",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/business-credit-cards/IHG/business-premier"
+        },
         {
           "accessed": "2026-12-04",
           "archive_url": "https://web.archive.org/web/20250327155034/https://creditcards.chase.com/business-credit-cards/IHG/business-premier",
@@ -309,6 +331,447 @@
           "quote": "Earn 5X points on travel, dining, select business purchases, and at gas stations.",
           "type": "primary",
           "url": "https://creditcards.chase.com/business-credit-cards/IHG/business-premier"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 140000,
+                    "program": "global/programs/ihg-one-rewards",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 400000,
+                  "currency": "USD"
+                }
+              },
+              {
+                "months": 6,
+                "rewards": [
+                  {
+                    "points": 60000,
+                    "program": "global/programs/ihg-one-rewards",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 900000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 140000,
+                    "program": "global/programs/ihg-one-rewards",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 400000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": "2025-05-02",
+      "key": "2025-05-offers-public",
+      "note": "Date from US Credit Card Guide's offer history. The Wayback capture of 20250603105237 shows this offer; the capture of 20250427011610 still showed the previous one.",
+      "sources": [
+        {
+          "accessed": "2026-12-14",
+          "archive_url": "https://web.archive.org/web/20250603105237/https://creditcards.chase.com/business-credit-cards/IHG/business-premier",
+          "kind": "official-page",
+          "quote": "Earn 140,000 Bonus Points after spending $4,000 in the first 3 months from account opening.",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/business-credit-cards/IHG/business-premier"
+        },
+        {
+          "accessed": "2026-12-14",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://www.uscreditcardguide.com/chase-ihg-premier-business-credit-card/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 140000,
+                    "program": "global/programs/ihg-one-rewards",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 400000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 140000,
+                    "program": "global/programs/ihg-one-rewards",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 400000,
+                  "currency": "USD"
+                }
+              },
+              {
+                "months": 6,
+                "rewards": [
+                  {
+                    "points": 60000,
+                    "program": "global/programs/ihg-one-rewards",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 900000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": "2025-09-02",
+      "key": "2025-09-offers-public",
+      "note": "Date from US Credit Card Guide's offer history. The Wayback capture of 20251011050112 shows this offer; the capture of 20250815222724 still showed the previous one. US Credit Card Guide gives the spend as $6,000 in 9 months; the page's terms are recorded.",
+      "sources": [
+        {
+          "accessed": "2026-12-14",
+          "archive_url": "https://web.archive.org/web/20251011050112/https://creditcards.chase.com/business-credit-cards/IHG/business-premier",
+          "kind": "official-page",
+          "quote": "Earn 140,000 Bonus Points after spending $4,000 in the first 3 months from account opening.",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/business-credit-cards/IHG/business-premier"
+        },
+        {
+          "accessed": "2026-12-14",
+          "archive_url": "https://web.archive.org/web/20251011050112/https://creditcards.chase.com/business-credit-cards/IHG/business-premier",
+          "kind": "official-page",
+          "quote": "Plus, earn 60,000 Bonus Points after spending a total of $9,000 in the first 6 months from account opening for a total of 200,000 Bonus Points",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/business-credit-cards/IHG/business-premier"
+        },
+        {
+          "accessed": "2026-12-14",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://www.uscreditcardguide.com/chase-ihg-premier-business-credit-card/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 140000,
+                    "program": "global/programs/ihg-one-rewards",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 400000,
+                  "currency": "USD"
+                }
+              },
+              {
+                "months": 6,
+                "rewards": [
+                  {
+                    "points": 60000,
+                    "program": "global/programs/ihg-one-rewards",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 900000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 140000,
+                    "program": "global/programs/ihg-one-rewards",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 400000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": "2025-10-24",
+      "key": "2025-10-offers-public",
+      "note": "Date from US Credit Card Guide's offer history. The Wayback capture of 20251122045550 shows this offer; the capture of 20251011050112 still showed the previous one.",
+      "sources": [
+        {
+          "accessed": "2026-12-14",
+          "archive_url": "https://web.archive.org/web/20251122045550/https://creditcards.chase.com/business-credit-cards/IHG/business-premier",
+          "kind": "official-page",
+          "quote": "Earn 140,000 Bonus Points after spending $4,000 in the first 3 months from account opening.",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/business-credit-cards/IHG/business-premier"
+        },
+        {
+          "accessed": "2026-12-14",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://www.uscreditcardguide.com/chase-ihg-premier-business-credit-card/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 140000,
+                    "program": "global/programs/ihg-one-rewards",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 400000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 140000,
+                    "program": "global/programs/ihg-one-rewards",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 400000,
+                  "currency": "USD"
+                }
+              },
+              {
+                "months": 6,
+                "rewards": [
+                  {
+                    "points": 60000,
+                    "program": "global/programs/ihg-one-rewards",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 900000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": "2026-03-17",
+      "key": "2026-03-offers-public",
+      "note": "Date from US Credit Card Guide's offer history. The Wayback capture of 20260402120920 shows this offer; the capture of 20260212114729 still showed the previous one.",
+      "sources": [
+        {
+          "accessed": "2026-12-14",
+          "archive_url": "https://web.archive.org/web/20260402120920/https://creditcards.chase.com/business-credit-cards/IHG/business-premier",
+          "kind": "official-page",
+          "quote": "Earn 140,000 Bonus Points after spending $4,000 in the first 3 months from account opening.",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/business-credit-cards/IHG/business-premier"
+        },
+        {
+          "accessed": "2026-12-14",
+          "archive_url": "https://web.archive.org/web/20260402120920/https://creditcards.chase.com/business-credit-cards/IHG/business-premier",
+          "kind": "official-page",
+          "quote": "Plus, earn 60,000 Bonus Points after spending a total of $9,000 in the first 6 months from accounts opening for a total of 200,000 Bonus Points",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/business-credit-cards/IHG/business-premier"
+        },
+        {
+          "accessed": "2026-12-14",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://www.uscreditcardguide.com/chase-ihg-premier-business-credit-card/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 140000,
+                    "program": "global/programs/ihg-one-rewards",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 400000,
+                  "currency": "USD"
+                }
+              },
+              {
+                "months": 6,
+                "rewards": [
+                  {
+                    "points": 60000,
+                    "program": "global/programs/ihg-one-rewards",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 900000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 140000,
+                    "program": "global/programs/ihg-one-rewards",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 400000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": "2026-05-01",
+      "key": "2026-05-offers-public",
+      "note": "Date from US Credit Card Guide's offer history. The Wayback capture of 20260618041140 shows this offer; the capture of 20260402120920 still showed the previous one.",
+      "sources": [
+        {
+          "accessed": "2026-12-14",
+          "archive_url": "https://web.archive.org/web/20260618041140/https://creditcards.chase.com/business-credit-cards/IHG/business-premier",
+          "kind": "official-page",
+          "quote": "Earn 140,000 Bonus Points after spending $4,000 in the first 3 months from account opening.",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/business-credit-cards/IHG/business-premier"
+        },
+        {
+          "accessed": "2026-12-14",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://www.uscreditcardguide.com/chase-ihg-premier-business-credit-card/"
         }
       ]
     },
@@ -405,16 +868,16 @@
             "eligibility_text": null,
             "tiers": [
               {
-                "months": 6,
+                "months": 3,
                 "rewards": [
                   {
-                    "points": 200000,
+                    "points": 140000,
                     "program": "global/programs/ihg-one-rewards",
                     "type": "points"
                   }
                 ],
                 "spend": {
-                  "amount": 900000,
+                  "amount": 400000,
                   "currency": "USD"
                 }
               }
@@ -641,43 +1104,6 @@
     },
     {
       "announced": null,
-      "audience": "all",
-      "changes": [
-        {
-          "from": null,
-          "op": "set",
-          "path": "/business",
-          "to": {
-            "personal_guarantee": true,
-            "reports_to_personal_credit": null,
-            "sole_proprietor_ok": true
-          }
-        }
-      ],
-      "effective": "2026-12-06",
-      "key": "2026-12-business-terms",
-      "note": "Recorded from the issuer's own pages as of this date; earlier terms aren't recorded.",
-      "sources": [
-        {
-          "accessed": "2026-12-06",
-          "archive_url": null,
-          "kind": "official-page",
-          "quote": "You, together with the business, are responsible for repaying all balances on the account.",
-          "type": "primary",
-          "url": "https://creditcards.chase.com/business-credit-cards/IHG/business"
-        },
-        {
-          "accessed": "2026-12-06",
-          "archive_url": null,
-          "kind": "official-page",
-          "quote": "Freelancers, sole proprietors and even gig workers can apply for business credit cards.",
-          "type": "primary",
-          "url": "https://www.chase.com/personal/credit-cards/education/basics/business-credit-card-faqs"
-        }
-      ]
-    },
-    {
-      "announced": null,
       "audience": "new",
       "changes": [
         {
@@ -725,12 +1151,9 @@
           }
         }
       ],
-      "effective": {
-        "not_after": "2026-12-07",
-        "not_before": "2026-12-06"
-      },
+      "effective": "2026-11-19",
       "key": "2026-12-offers-public",
-      "note": "Seen by the watcher's first check on 2026-12-07; our data's last recorded date before that was 2026-12-06.",
+      "note": "Date from US Credit Card Guide's offer history. The Wayback capture of 20261207182303 shows this offer; the capture of 20261019061723 still showed the previous one.",
       "sources": [
         {
           "accessed": "2026-12-07",
@@ -739,6 +1162,51 @@
           "quote": "Earn 150,000 Bonus Points after spending $4,000 on purchases in the first 3 months from account opening.",
           "type": "primary",
           "url": "https://creditcards.chase.com/business-credit-cards/IHG/business"
+        },
+        {
+          "accessed": "2026-12-14",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://www.uscreditcardguide.com/chase-ihg-premier-business-credit-card/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "all",
+      "changes": [
+        {
+          "from": null,
+          "op": "set",
+          "path": "/business",
+          "to": {
+            "personal_guarantee": true,
+            "reports_to_personal_credit": null,
+            "sole_proprietor_ok": true
+          }
+        }
+      ],
+      "effective": "2026-12-06",
+      "key": "2026-12-business-terms",
+      "note": "Recorded from the issuer's own pages as of this date; earlier terms aren't recorded.",
+      "sources": [
+        {
+          "accessed": "2026-12-06",
+          "archive_url": null,
+          "kind": "official-page",
+          "quote": "You, together with the business, are responsible for repaying all balances on the account.",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/business-credit-cards/IHG/business"
+        },
+        {
+          "accessed": "2026-12-06",
+          "archive_url": null,
+          "kind": "official-page",
+          "quote": "Freelancers, sole proprietors and even gig workers can apply for business credit cards.",
+          "type": "primary",
+          "url": "https://www.chase.com/personal/credit-cards/education/basics/business-credit-card-faqs"
         }
       ]
     }

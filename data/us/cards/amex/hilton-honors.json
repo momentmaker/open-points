@@ -110,6 +110,10 @@
                     "points": 70000,
                     "program": "global/programs/hilton-honors",
                     "type": "points"
+                  },
+                  {
+                    "label": "Free Night Reward",
+                    "type": "certificate"
                   }
                 ],
                 "spend": {
@@ -154,6 +158,10 @@
                     "points": 70000,
                     "program": "global/programs/hilton-honors",
                     "type": "points"
+                  },
+                  {
+                    "label": "Free Night Reward",
+                    "type": "certificate"
                   }
                 ],
                 "spend": {

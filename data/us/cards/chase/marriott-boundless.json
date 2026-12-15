@@ -266,7 +266,344 @@
                 "months": 3,
                 "rewards": [
                   {
+                    "label": "3 Free Night Awards (each valued up to 50,000 points)",
+                    "type": "certificate"
+                  }
+                ],
+                "spend": {
+                  "amount": 300000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2023-05-29",
+        "not_before": "2022-02-11"
+      },
+      "key": "2023-05-offers-public",
+      "note": "The Wayback capture of 20230529053144 shows this offer, and captures from then to 2024-01-25 show the same one. US Credit Card Guide lists other offers between 2022-02-11 and 2023 (75,000 points plus a gift card, and 3 or 5 free nights); the card's history before May 2023 wasn't checked against captures, so they aren't recorded.",
+      "sources": [
+        {
+          "accessed": "2026-12-14",
+          "archive_url": "https://web.archive.org/web/20230529053144/https://creditcards.chase.com/travel-credit-cards/marriott-bonvoy/boundless",
+          "kind": "official-page",
+          "quote": "Earn 3 Free Night Awards (each night valued up to 50,000 points) after you spend $3,000 on purchases in your first 3 months from your account opening.",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/travel-credit-cards/marriott-bonvoy/boundless"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "label": "3 Free Night Awards (each valued up to 50,000 points)",
+                    "type": "certificate"
+                  }
+                ],
+                "spend": {
+                  "amount": 300000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "label": "5 Free Night Awards (each valued up to 50,000 points)",
+                    "type": "certificate"
+                  }
+                ],
+                "spend": {
+                  "amount": 500000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": "2024-01-25",
+      "key": "2024-01-offers-public",
+      "note": "Date from US Credit Card Guide's offer history. The Wayback capture of 20240126044350 shows this offer; the capture of 20240125031318 still showed the previous one. US Credit Card Guide gives the spend as $3,000 from 2024-02-05; captures through 2024-03-21 still say $5,000.",
+      "sources": [
+        {
+          "accessed": "2026-12-14",
+          "archive_url": "https://web.archive.org/web/20240126044350/https://creditcards.chase.com/travel-credit-cards/marriott-bonvoy/boundless",
+          "kind": "official-page",
+          "quote": "Earn 5 Free Night Awards (each night valued up to 50,000 points) after you spend $5,000 on purchases in your first 3 months from your account opening.",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/travel-credit-cards/marriott-bonvoy/boundless"
+        },
+        {
+          "accessed": "2026-12-14",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://www.uscreditcardguide.com/chase-marriott-premier-plus-credit-card/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "label": "5 Free Night Awards (each valued up to 50,000 points)",
+                    "type": "certificate"
+                  }
+                ],
+                "spend": {
+                  "amount": 500000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "label": "3 Free Night Awards (each valued up to 50,000 points)",
+                    "type": "certificate"
+                  }
+                ],
+                "spend": {
+                  "amount": 300000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2024-03-22",
+        "not_before": "2024-03-21"
+      },
+      "key": "2024-03-offers-public",
+      "note": "Window from Wayback captures of the card's page: the capture of 20240322065432 shows this offer; the capture of 20240321155559 still showed the previous one. US Credit Card Guide dates this change 2024-03-31, after this capture.",
+      "sources": [
+        {
+          "accessed": "2026-12-14",
+          "archive_url": "https://web.archive.org/web/20240322065432/https://creditcards.chase.com/travel-credit-cards/marriott-bonvoy/boundless",
+          "kind": "official-page",
+          "quote": "Earn 3 Free Night Awards (each night valued up to 50,000 points) after you spend $3,000 on purchases in your first 3 months from your account opening.",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/travel-credit-cards/marriott-bonvoy/boundless"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "label": "3 Free Night Awards (each valued up to 50,000 points)",
+                    "type": "certificate"
+                  }
+                ],
+                "spend": {
+                  "amount": 300000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
                     "points": 125000,
+                    "program": "global/programs/marriott-bonvoy",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 500000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": "2024-09-12",
+      "key": "2024-09-offers-public",
+      "note": "Date from US Credit Card Guide's offer history. The Wayback capture of 20240912210344 shows this offer; the capture of 20240909103732 still showed the previous one.",
+      "sources": [
+        {
+          "accessed": "2026-12-14",
+          "archive_url": "https://web.archive.org/web/20240912210344/https://creditcards.chase.com/travel-credit-cards/marriott-bonvoy/boundless",
+          "kind": "official-page",
+          "quote": "Earn 125,000 Bonus Points after you spend $5,000 on purchases in your first 3 months from account opening.",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/travel-credit-cards/marriott-bonvoy/boundless"
+        },
+        {
+          "accessed": "2026-12-14",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://www.uscreditcardguide.com/chase-marriott-premier-plus-credit-card/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 125000,
+                    "program": "global/programs/marriott-bonvoy",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 500000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "label": "3 Free Night Awards (each valued up to 50,000 points)",
+                    "type": "certificate"
+                  }
+                ],
+                "spend": {
+                  "amount": 300000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": "2024-11-22",
+      "key": "2024-11-offers-public",
+      "note": "Date from US Credit Card Guide's offer history. The Wayback capture of 20241129141921 shows this offer; the capture of 20241106231048 still showed the previous one.",
+      "sources": [
+        {
+          "accessed": "2026-12-14",
+          "archive_url": "https://web.archive.org/web/20241129141921/https://creditcards.chase.com/travel-credit-cards/marriott-bonvoy/boundless",
+          "kind": "official-page",
+          "quote": "Earn 3 Free Night Awards (each night valued up to 50,000 points) after you spend $3,000 on purchases in your first 3 months from account opening.",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/travel-credit-cards/marriott-bonvoy/boundless"
+        },
+        {
+          "accessed": "2026-12-14",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://www.uscreditcardguide.com/chase-marriott-premier-plus-credit-card/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "label": "3 Free Night Awards (each valued up to 50,000 points)",
+                    "type": "certificate"
+                  }
+                ],
+                "spend": {
+                  "amount": 300000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 100000,
                     "program": "global/programs/marriott-bonvoy",
                     "type": "points"
                   }
@@ -281,10 +618,416 @@
           }
         }
       ],
+      "effective": "2025-01-23",
+      "key": "2025-01-offers-public",
+      "note": "Date from US Credit Card Guide's offer history. The Wayback capture of 20250124231917 shows this offer; the capture of 20250121014607 still showed the previous one. The offer also gave a $150 statement credit after the first purchase in the first 12 months, which isn't a spend tier.",
+      "sources": [
+        {
+          "accessed": "2026-12-14",
+          "archive_url": "https://web.archive.org/web/20250124231917/https://creditcards.chase.com/travel-credit-cards/marriott-bonvoy/boundless",
+          "kind": "official-page",
+          "quote": "plus earn 100,000 Bonus Points after you spend $3,000 on purchases in your first 3 months from account opening.",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/travel-credit-cards/marriott-bonvoy/boundless"
+        },
+        {
+          "accessed": "2026-12-14",
+          "archive_url": "https://web.archive.org/web/20250124231917/https://creditcards.chase.com/travel-credit-cards/marriott-bonvoy/boundless",
+          "kind": "official-page",
+          "quote": "Earn a $150 statement credit after you make your first purchase in your first 12 months from account opening",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/travel-credit-cards/marriott-bonvoy/boundless"
+        },
+        {
+          "accessed": "2026-12-14",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://www.uscreditcardguide.com/chase-marriott-premier-plus-credit-card/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 100000,
+                    "program": "global/programs/marriott-bonvoy",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 300000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "label": "3 Free Night Awards (each valued up to 50,000 points)",
+                    "type": "certificate"
+                  }
+                ],
+                "spend": {
+                  "amount": 300000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": "2025-03-07",
+      "key": "2025-03-offers-public",
+      "note": "Date from US Credit Card Guide's offer history. The Wayback capture of 20250401163917 shows this offer; the capture of 20250226055917 still showed the previous one.",
+      "sources": [
+        {
+          "accessed": "2026-12-14",
+          "archive_url": "https://web.archive.org/web/20250401163917/https://creditcards.chase.com/travel-credit-cards/marriott-bonvoy/boundless",
+          "kind": "official-page",
+          "quote": "Earn 3 Free Night Awards (each night valued up to 50,000 points) after spending $3,000 on purchases within the first 3 months from account opening.",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/travel-credit-cards/marriott-bonvoy/boundless"
+        },
+        {
+          "accessed": "2026-12-14",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://www.uscreditcardguide.com/chase-marriott-premier-plus-credit-card/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "label": "3 Free Night Awards (each valued up to 50,000 points)",
+                    "type": "certificate"
+                  }
+                ],
+                "spend": {
+                  "amount": 300000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "label": "3 Free Night Awards (each valued up to 50,000 points)",
+                    "type": "certificate"
+                  }
+                ],
+                "spend": {
+                  "amount": 300000,
+                  "currency": "USD"
+                }
+              },
+              {
+                "months": 6,
+                "rewards": [
+                  {
+                    "points": 50000,
+                    "program": "global/programs/marriott-bonvoy",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 600000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2025-04-15",
+        "not_before": "2025-04-02"
+      },
+      "key": "2025-04-offers-public",
+      "note": "Window from Wayback captures of the card's page: the capture of 20250415164648 shows this offer; the capture of 20250402170641 still showed the previous one. US Credit Card Guide dates this change 2025-04-17, after this capture.",
+      "sources": [
+        {
+          "accessed": "2026-12-14",
+          "archive_url": "https://web.archive.org/web/20250415164648/https://creditcards.chase.com/travel-credit-cards/marriott-bonvoy/boundless",
+          "kind": "official-page",
+          "quote": "Earn 3 Free Night Awards (each night valued up to 50,000 points) after spending $3,000 on purchases within the first 3 months from account opening.",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/travel-credit-cards/marriott-bonvoy/boundless"
+        },
+        {
+          "accessed": "2026-12-14",
+          "archive_url": "https://web.archive.org/web/20250415164648/https://creditcards.chase.com/travel-credit-cards/marriott-bonvoy/boundless",
+          "kind": "official-page",
+          "quote": "Plus, earn 50,000 bonus points after spending $6,000 total on eligible purchases within 6 months of account opening",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/travel-credit-cards/marriott-bonvoy/boundless"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "label": "3 Free Night Awards (each valued up to 50,000 points)",
+                    "type": "certificate"
+                  }
+                ],
+                "spend": {
+                  "amount": 300000,
+                  "currency": "USD"
+                }
+              },
+              {
+                "months": 6,
+                "rewards": [
+                  {
+                    "points": 50000,
+                    "program": "global/programs/marriott-bonvoy",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 600000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "label": "5 Free Night Awards (each valued up to 50,000 points)",
+                    "type": "certificate"
+                  }
+                ],
+                "spend": {
+                  "amount": 500000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": "2025-06-05",
+      "key": "2025-06-offers-public",
+      "note": "Date from US Credit Card Guide's offer history. The Wayback capture of 20250626095046 shows this offer; the capture of 20250529134147 still showed the previous one.",
+      "sources": [
+        {
+          "accessed": "2026-12-14",
+          "archive_url": "https://web.archive.org/web/20250626095046/https://creditcards.chase.com/travel-credit-cards/marriott-bonvoy/boundless",
+          "kind": "official-page",
+          "quote": "Earn 5 Free Night Awards after spending $5,000 on eligible purchases within 3 months of account opening.",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/travel-credit-cards/marriott-bonvoy/boundless"
+        },
+        {
+          "accessed": "2026-12-14",
+          "archive_url": "https://web.archive.org/web/20250626095046/https://creditcards.chase.com/travel-credit-cards/marriott-bonvoy/boundless",
+          "kind": "official-page",
+          "quote": "Each Free Night Award valued up to 50,000 points - that's a total value of up to 250,000 points!",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/travel-credit-cards/marriott-bonvoy/boundless"
+        },
+        {
+          "accessed": "2026-12-14",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://www.uscreditcardguide.com/chase-marriott-premier-plus-credit-card/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "label": "5 Free Night Awards (each valued up to 50,000 points)",
+                    "type": "certificate"
+                  }
+                ],
+                "spend": {
+                  "amount": 500000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "label": "3 Free Night Awards (each valued up to 50,000 points)",
+                    "type": "certificate"
+                  }
+                ],
+                "spend": {
+                  "amount": 300000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": "2025-07-18",
+      "key": "2025-07-offers-public",
+      "note": "Date from US Credit Card Guide's offer history. The Wayback capture of 20250721181530 shows this offer; the capture of 20250710030017 still showed the previous one.",
+      "sources": [
+        {
+          "accessed": "2026-12-14",
+          "archive_url": "https://web.archive.org/web/20250721181530/https://creditcards.chase.com/travel-credit-cards/marriott-bonvoy/boundless",
+          "kind": "official-page",
+          "quote": "Earn 3 Free Night Awards after spending $3,000 on eligible purchases within 3 months of account opening.",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/travel-credit-cards/marriott-bonvoy/boundless"
+        },
+        {
+          "accessed": "2026-12-14",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://www.uscreditcardguide.com/chase-marriott-premier-plus-credit-card/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "label": "3 Free Night Awards (each valued up to 50,000 points)",
+                    "type": "certificate"
+                  }
+                ],
+                "spend": {
+                  "amount": 300000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 125000,
+                    "program": "global/programs/marriott-bonvoy",
+                    "type": "points"
+                  },
+                  {
+                    "label": "1 Free Night Award (valued up to 50,000 points)",
+                    "type": "certificate"
+                  }
+                ],
+                "spend": {
+                  "amount": 300000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
       "effective": "2025-09-25",
       "key": "2025-10-offers-public",
-      "note": "First shown in the Wayback snapshot of 20251007024245; the snapshot of 20221011193813 still showed the previous value.",
+      "note": "The Wayback capture of 20251007024245 shows this offer; the capture of 20250815222212 still showed the previous one. Date from Miles to Memories; US Credit Card Guide gives 2025-09-26.",
       "sources": [
+        {
+          "accessed": "2026-12-14",
+          "archive_url": "https://web.archive.org/web/20251007024245/https://creditcards.chase.com/travel-credit-cards/marriott-bonvoy/boundless",
+          "kind": "official-page",
+          "quote": "Earn 125,000 Bonus Points + 1 Free Night Award after spending $3,000 on eligible purchases within 3 months of account opening.",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/travel-credit-cards/marriott-bonvoy/boundless"
+        },
         {
           "accessed": "2026-12-04",
           "archive_url": "https://web.archive.org/web/20251007024245/https://creditcards.chase.com/travel-credit-cards/marriott-bonvoy/boundless?",
@@ -300,6 +1043,612 @@
           "quote": null,
           "type": "secondary",
           "url": "https://milestomemories.com/marriott-bonvoy-boundless-card-offering-125k-points-and-free-night/"
+        },
+        {
+          "accessed": "2026-12-14",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://www.uscreditcardguide.com/chase-marriott-premier-plus-credit-card/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 125000,
+                    "program": "global/programs/marriott-bonvoy",
+                    "type": "points"
+                  },
+                  {
+                    "label": "1 Free Night Award (valued up to 50,000 points)",
+                    "type": "certificate"
+                  }
+                ],
+                "spend": {
+                  "amount": 300000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "label": "3 Free Night Awards (each valued up to 50,000 points)",
+                    "type": "certificate"
+                  }
+                ],
+                "spend": {
+                  "amount": 300000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2025-11-14",
+        "not_before": "2025-10-27"
+      },
+      "key": "2025-11-offers-public",
+      "note": "Window from Wayback captures of the card's page: the capture of 20251114032412 shows this offer; the capture of 20251027010507 still showed the previous one. US Credit Card Guide has 50,000 points plus 3 free nights from 2025-11-09; the page showed 3 free nights only.",
+      "sources": [
+        {
+          "accessed": "2026-12-14",
+          "archive_url": "https://web.archive.org/web/20251114032412/https://creditcards.chase.com/travel-credit-cards/marriott-bonvoy/boundless",
+          "kind": "official-page",
+          "quote": "Earn 3 Free Night Awards after spending $3,000 on eligible purchases within 3 months of account opening.",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/travel-credit-cards/marriott-bonvoy/boundless"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "label": "3 Free Night Awards (each valued up to 50,000 points)",
+                    "type": "certificate"
+                  }
+                ],
+                "spend": {
+                  "amount": 300000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "label": "5 Free Night Awards (each valued up to 50,000 points)",
+                    "type": "certificate"
+                  }
+                ],
+                "spend": {
+                  "amount": 300000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": "2026-01-08",
+      "key": "2026-01-offers-public",
+      "note": "Date from US Credit Card Guide's offer history. The Wayback capture of 20260112135626 shows this offer; the capture of 20260106001302 still showed the previous one.",
+      "sources": [
+        {
+          "accessed": "2026-12-14",
+          "archive_url": "https://web.archive.org/web/20260112135626/https://creditcards.chase.com/travel-credit-cards/marriott-bonvoy/boundless",
+          "kind": "official-page",
+          "quote": "Earn 3 strikethrough 5 Free Night Awards after spending $3,000 on eligible purchases within 3 months of account opening with the Marriott Bonvoy Boundless ® Credit Card .",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/travel-credit-cards/marriott-bonvoy/boundless"
+        },
+        {
+          "accessed": "2026-12-14",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://www.uscreditcardguide.com/chase-marriott-premier-plus-credit-card/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "label": "5 Free Night Awards (each valued up to 50,000 points)",
+                    "type": "certificate"
+                  }
+                ],
+                "spend": {
+                  "amount": 300000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "label": "3 Free Night Awards (each valued up to 50,000 points)",
+                    "type": "certificate"
+                  }
+                ],
+                "spend": {
+                  "amount": 300000,
+                  "currency": "USD"
+                }
+              },
+              {
+                "months": 4,
+                "rewards": [
+                  {
+                    "label": "1 Free Night Award (valued up to 50,000 points)",
+                    "type": "certificate"
+                  }
+                ],
+                "spend": {
+                  "amount": 400000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": "2026-03-14",
+      "key": "2026-03-offers-public",
+      "note": "Date from US Credit Card Guide's offer history. The Wayback capture of 20260401081101 shows this offer; the capture of 20260312091216 still showed the previous one.",
+      "sources": [
+        {
+          "accessed": "2026-12-14",
+          "archive_url": "https://web.archive.org/web/20260401081101/https://creditcards.chase.com/travel-credit-cards/marriott-bonvoy/boundless",
+          "kind": "official-page",
+          "quote": "Earn 3 Free Night Awards after spending $3,000 on eligible purchases within 3 months of account opening",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/travel-credit-cards/marriott-bonvoy/boundless"
+        },
+        {
+          "accessed": "2026-12-14",
+          "archive_url": "https://web.archive.org/web/20260401081101/https://creditcards.chase.com/travel-credit-cards/marriott-bonvoy/boundless",
+          "kind": "official-page",
+          "quote": "Earn 1 additional Free Night Award after spending $4,000 total on eligible purchases within 4 months of account opening.",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/travel-credit-cards/marriott-bonvoy/boundless"
+        },
+        {
+          "accessed": "2026-12-14",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://www.uscreditcardguide.com/chase-marriott-premier-plus-credit-card/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "label": "3 Free Night Awards (each valued up to 50,000 points)",
+                    "type": "certificate"
+                  }
+                ],
+                "spend": {
+                  "amount": 300000,
+                  "currency": "USD"
+                }
+              },
+              {
+                "months": 4,
+                "rewards": [
+                  {
+                    "label": "1 Free Night Award (valued up to 50,000 points)",
+                    "type": "certificate"
+                  }
+                ],
+                "spend": {
+                  "amount": 400000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 125000,
+                    "program": "global/programs/marriott-bonvoy",
+                    "type": "points"
+                  },
+                  {
+                    "label": "1 Free Night Award (valued up to 50,000 points)",
+                    "type": "certificate"
+                  }
+                ],
+                "spend": {
+                  "amount": 300000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": "2026-06-05",
+      "key": "2026-06-offers-public",
+      "note": "Date from US Credit Card Guide's offer history. The Wayback capture of 20260614003754 shows this offer; the capture of 20260521041750 still showed the previous one.",
+      "sources": [
+        {
+          "accessed": "2026-12-14",
+          "archive_url": "https://web.archive.org/web/20260614003754/https://creditcards.chase.com/travel-credit-cards/marriott-bonvoy/boundless",
+          "kind": "official-page",
+          "quote": "Earn 125,000 Bonus Points + 1 Free Night Award after spending $3,000 on eligible purchases within 3 months of account opening with the Marriott Bonvoy Boundless ® Credit Card .",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/travel-credit-cards/marriott-bonvoy/boundless"
+        },
+        {
+          "accessed": "2026-12-14",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://www.uscreditcardguide.com/chase-marriott-premier-plus-credit-card/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 125000,
+                    "program": "global/programs/marriott-bonvoy",
+                    "type": "points"
+                  },
+                  {
+                    "label": "1 Free Night Award (valued up to 50,000 points)",
+                    "type": "certificate"
+                  }
+                ],
+                "spend": {
+                  "amount": 300000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "label": "4 Free Night Awards (each valued up to 50,000 points)",
+                    "type": "certificate"
+                  }
+                ],
+                "spend": {
+                  "amount": 300000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": "2026-08-07",
+      "key": "2026-08-offers-public",
+      "note": "Date from US Credit Card Guide's offer history. The Wayback capture of 20260818001350 shows this offer; the capture of 20260727230329 still showed the previous one.",
+      "sources": [
+        {
+          "accessed": "2026-12-14",
+          "archive_url": "https://web.archive.org/web/20260818001350/https://creditcards.chase.com/travel-credit-cards/marriott-bonvoy/boundless",
+          "kind": "official-page",
+          "quote": "Earn 4 Free Night Awards after spending $3,000 on eligible purchases within 3 months of account opening with the Marriott Bonvoy Boundless ® Credit Card .",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/travel-credit-cards/marriott-bonvoy/boundless"
+        },
+        {
+          "accessed": "2026-12-14",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://www.uscreditcardguide.com/chase-marriott-premier-plus-credit-card/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "label": "4 Free Night Awards (each valued up to 50,000 points)",
+                    "type": "certificate"
+                  }
+                ],
+                "spend": {
+                  "amount": 300000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "label": "3 Free Night Awards (each valued up to 50,000 points)",
+                    "type": "certificate"
+                  }
+                ],
+                "spend": {
+                  "amount": 300000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": "2026-09-10",
+      "key": "2026-09-offers-public",
+      "note": "Date from US Credit Card Guide's offer history. The Wayback capture of 20261018222224 shows this offer; the capture of 20260907151643 still showed the previous one.",
+      "sources": [
+        {
+          "accessed": "2026-12-14",
+          "archive_url": "https://web.archive.org/web/20261018222224/https://creditcards.chase.com/travel-credit-cards/marriott-bonvoy/boundless",
+          "kind": "official-page",
+          "quote": "Earn 3 Free Night Awards after spending $3,000 on eligible purchases within 3 months of account opening with the Marriott Bonvoy Boundless ® Credit Card .",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/travel-credit-cards/marriott-bonvoy/boundless"
+        },
+        {
+          "accessed": "2026-12-14",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://www.uscreditcardguide.com/chase-marriott-premier-plus-credit-card/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "label": "3 Free Night Awards (each valued up to 50,000 points)",
+                    "type": "certificate"
+                  }
+                ],
+                "spend": {
+                  "amount": 300000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 200000,
+                    "program": "global/programs/marriott-bonvoy",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 300000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": "2026-11-05",
+      "key": "2026-11-offers-public",
+      "note": "Date from US Credit Card Guide's offer history. The Wayback capture of 20261107112216 shows this offer; the capture of 20261027105403 still showed the previous one.",
+      "sources": [
+        {
+          "accessed": "2026-12-14",
+          "archive_url": "https://web.archive.org/web/20261107112216/https://creditcards.chase.com/travel-credit-cards/marriott-bonvoy/boundless",
+          "kind": "official-page",
+          "quote": "This week only: Earn 200,000 Bonus Points after spending $3,000 on eligible purchases within 3 months of account opening with the Marriott Bonvoy Boundless ® Credit Card .",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/travel-credit-cards/marriott-bonvoy/boundless"
+        },
+        {
+          "accessed": "2026-12-14",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://www.uscreditcardguide.com/chase-marriott-premier-plus-credit-card/"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "points": 200000,
+                    "program": "global/programs/marriott-bonvoy",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 300000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 3,
+                "rewards": [
+                  {
+                    "label": "3 Free Night Awards (each valued up to 50,000 points)",
+                    "type": "certificate"
+                  }
+                ],
+                "spend": {
+                  "amount": 300000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": "2026-11-13",
+      "key": "2026-11-offers-public-2",
+      "note": "Date from US Credit Card Guide's offer history. The Wayback capture of 20261117140652 shows this offer; the capture of 20261107112216 still showed the previous one.",
+      "sources": [
+        {
+          "accessed": "2026-12-14",
+          "archive_url": "https://web.archive.org/web/20261117140652/https://creditcards.chase.com/travel-credit-cards/marriott-bonvoy/boundless",
+          "kind": "official-page",
+          "quote": "Earn 3 Free Night Awards after spending $3,000 on eligible purchases within 3 months of account opening with the Marriott Bonvoy Boundless ® Credit Card .",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/travel-credit-cards/marriott-bonvoy/boundless"
+        },
+        {
+          "accessed": "2026-12-14",
+          "archive_url": null,
+          "kind": "blog",
+          "quote": null,
+          "type": "secondary",
+          "url": "https://www.uscreditcardguide.com/chase-marriott-premier-plus-credit-card/"
         }
       ]
     }
