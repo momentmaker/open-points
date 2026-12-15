@@ -61,12 +61,6 @@
     <updated>2026-12-09T00:00:00Z</updated>
   </entry>
   <entry>
-    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/ihg-premier-select#2026-12-offers-public</id>
-    <title>IHG One Rewards Premier Select Credit Card: public welcome offer: 200,000 points after $5,000 in 3 months → 150,000 points after $4,000 in 3 months (new applicants)</title>
-    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/ihg-premier-select.json"/>
-    <updated>2026-12-09T00:00:00Z</updated>
-  </entry>
-  <entry>
     <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/citi/aadvantage-business#2026-offer-75k</id>
     <title>Citi / AAdvantage Business World Elite Mastercard: /offers changed</title>
     <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/citi/aadvantage-business.json"/>
@@ -196,24 +190,6 @@
     <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/capital-one/spark-miles#2026-12-offers-public</id>
     <title>Capital One Spark Miles for Business: public welcome offer: 50,000 points after $4,500 in 3 months → 100,000 points after $10,000 in 3 months (new applicants)</title>
     <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/capital-one/spark-miles.json"/>
-    <updated>2026-12-07T00:00:00Z</updated>
-  </entry>
-  <entry>
-    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/ihg-business#2026-12-offers-public</id>
-    <title>IHG One Rewards Premier Business Credit Card: public welcome offer: 190,000 points after $5,000 in 3 months → 150,000 points after $4,000 in 3 months (new applicants)</title>
-    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/ihg-business.json"/>
-    <updated>2026-12-07T00:00:00Z</updated>
-  </entry>
-  <entry>
-    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/ihg-one-rewards#2026-12-offers-public</id>
-    <title>IHG One Rewards Traveler Credit Card: public welcome offer: 125,000 points after $2,000 in 3 months → 80,000 points after $2,000 in 3 months (new applicants)</title>
-    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/ihg-one-rewards.json"/>
-    <updated>2026-12-07T00:00:00Z</updated>
-  </entry>
-  <entry>
-    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/ihg-premier#2026-12-offers-public</id>
-    <title>IHG One Rewards Premier Credit Card: public welcome offer: 180,000 points after $3,000 in 3 months → 140,000 points after $3,000 in 3 months (new applicants)</title>
-    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/ihg-premier.json"/>
     <updated>2026-12-07T00:00:00Z</updated>
   </entry>
   <entry>
@@ -383,6 +359,42 @@
     <title>Capital One Venture X Business: public welcome offer: 150,000 points after $30,000 in 3 months → 150,000 points after $40,000 in 4 months (new applicants)</title>
     <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/capital-one/venture-x-business.json"/>
     <updated>2026-12-02T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/ihg-business#2026-12-offers-public</id>
+    <title>IHG One Rewards Premier Business Credit Card: public welcome offer: 190,000 points after $5,000 in 3 months → 150,000 points after $4,000 in 3 months (new applicants)</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/ihg-business.json"/>
+    <updated>2026-11-19T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/ihg-one-rewards#2026-12-offers-public</id>
+    <title>IHG One Rewards Traveler Credit Card: public welcome offer: 125,000 points after $2,000 in 3 months → 80,000 points after $2,000 in 3 months (new applicants)</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/ihg-one-rewards.json"/>
+    <updated>2026-11-19T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/ihg-premier-select#2026-12-offers-public</id>
+    <title>IHG One Rewards Premier Select Credit Card: public welcome offer: 200,000 points after $5,000 in 3 months → 150,000 points after $4,000 in 3 months (new applicants)</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/ihg-premier-select.json"/>
+    <updated>2026-11-19T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/ihg-premier#2026-12-offers-public</id>
+    <title>IHG One Rewards Premier Credit Card: public welcome offer: 180,000 points after $3,000 in 3 months → 140,000 points after $3,000 in 3 months (new applicants)</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/ihg-premier.json"/>
+    <updated>2026-11-17T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/marriott-boundless#2026-11-offers-public-2</id>
+    <title>Marriott Bonvoy Boundless® Credit Card: public welcome offer: 200,000 points after $3,000 in 3 months → 3 Free Night Awards (each valued up to 50,000 points) after $3,000 in 3 months (new applicants)</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/marriott-boundless.json"/>
+    <updated>2026-11-13T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/marriott-boundless#2026-11-offers-public</id>
+    <title>Marriott Bonvoy Boundless® Credit Card: public welcome offer: 3 Free Night Awards (each valued up to 50,000 points) after $3,000 in 3 months → 200,000 points after $3,000 in 3 months (new applicants)</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/marriott-boundless.json"/>
+    <updated>2026-11-05T00:00:00Z</updated>
   </entry>
   <entry>
     <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/world-of-hyatt#2026-11-offers-public</id>
@@ -572,7 +584,7 @@
   </entry>
   <entry>
     <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/ihg-business#2026-10-offers-public</id>
-    <title>IHG One Rewards Premier Business Credit Card: public welcome offer: 200,000 points after $9,000 in 6 months → 190,000 points after $5,000 in 3 months (new applicants)</title>
+    <title>IHG One Rewards Premier Business Credit Card: public welcome offer: 140,000 points after $4,000 in 3 months → 190,000 points after $5,000 in 3 months (new applicants)</title>
     <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/ihg-business.json"/>
     <updated>2026-10-01T00:00:00Z</updated>
   </entry>
@@ -655,12 +667,6 @@
     <updated>2026-09-17T00:00:00Z</updated>
   </entry>
   <entry>
-    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/marriott-bold#2026-09-offers-public</id>
-    <title>Marriott Bonvoy Bold® Credit Card: public welcome offer: 30,000 points after $1,000 in 3 months → 45,000 points after $1,000 in 3 months (new applicants)</title>
-    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/marriott-bold.json"/>
-    <updated>2026-09-13T00:00:00Z</updated>
-  </entry>
-  <entry>
     <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/amex/hilton-honors-business#2026-12-offers</id>
     <title>Hilton Honors American Express Business Card: /offers changed</title>
     <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/hilton-honors-business.json"/>
@@ -676,6 +682,12 @@
     <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/amex/hilton-surpass#2026-09-offers-public</id>
     <title>Hilton Honors American Express Surpass® Card: public welcome offer: 130,000 points after $3,000 in 6 months → 130,000 points + Free Night Reward after $3,000 in 6 months (new applicants)</title>
     <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/hilton-surpass.json"/>
+    <updated>2026-09-10T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/marriott-boundless#2026-09-offers-public</id>
+    <title>Marriott Bonvoy Boundless® Credit Card: public welcome offer: 4 Free Night Awards (each valued up to 50,000 points) after $3,000 in 3 months → 3 Free Night Awards (each valued up to 50,000 points) after $3,000 in 3 months (new applicants)</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/marriott-boundless.json"/>
     <updated>2026-09-10T00:00:00Z</updated>
   </entry>
   <entry>
@@ -763,6 +775,18 @@
     <updated>2026-08-18T00:00:00Z</updated>
   </entry>
   <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/marriott-bold#2026-09-offers-public</id>
+    <title>Marriott Bonvoy Bold® Credit Card: public welcome offer: 60,000 points after $1,000 in 3 months → 45,000 points after $1,000 in 3 months (new applicants)</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/marriott-bold.json"/>
+    <updated>2026-08-07T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/marriott-boundless#2026-08-offers-public</id>
+    <title>Marriott Bonvoy Boundless® Credit Card: public welcome offer: 125,000 points + 1 Free Night Award (valued up to 50,000 points) after $3,000 in 3 months → 4 Free Night Awards (each valued up to 50,000 points) after $3,000 in 3 months (new applicants)</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/marriott-boundless.json"/>
+    <updated>2026-08-07T00:00:00Z</updated>
+  </entry>
+  <entry>
     <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/amex/green#2026-07-status</id>
     <title>American Express Green Card: /status changed [unverified]</title>
     <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/green.json"/>
@@ -805,6 +829,12 @@
     <updated>2026-06-30T00:00:00Z</updated>
   </entry>
   <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/ihg-premier#2026-06-offers-public</id>
+    <title>IHG One Rewards Premier Credit Card: public welcome offer: 150,000 points after $3,000 in 3 months, then 35,000 points after $6,000 in 6 months → 140,000 points after $3,000 in 3 months (new applicants)</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/ihg-premier.json"/>
+    <updated>2026-06-26T00:00:00Z</updated>
+  </entry>
+  <entry>
     <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/sapphire-preferred#2026-06-earn-gas</id>
     <title>Chase Sapphire Preferred: earn rate on gas: new, 3x (new applicants)</title>
     <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/sapphire-preferred.json"/>
@@ -833,6 +863,18 @@
     <title>American Express Gold Card: earn rate on car-rentals booked through the issuer's travel site: new, 2x (new applicants)</title>
     <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/gold.json"/>
     <updated>2026-06-09T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/marriott-bold#2026-06-offers-public</id>
+    <title>Marriott Bonvoy Bold® Credit Card: public welcome offer: 30,000 points after $1,000 in 3 months → 60,000 points after $1,000 in 3 months (new applicants)</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/marriott-bold.json"/>
+    <updated>2026-06-05T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/marriott-boundless#2026-06-offers-public</id>
+    <title>Marriott Bonvoy Boundless® Credit Card: public welcome offer: 3 Free Night Awards (each valued up to 50,000 points) after $3,000 in 3 months, then 1 Free Night Award (valued up to 50,000 points) after $4,000 in 4 months → 125,000 points + 1 Free Night Award (valued up to 50,000 points) after $3,000 in 3 months (new applicants)</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/marriott-boundless.json"/>
+    <updated>2026-06-05T00:00:00Z</updated>
   </entry>
   <entry>
     <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/amex/business-platinum#2026-06-annual-fee</id>
@@ -877,15 +919,33 @@
     <updated>2026-05-08T00:00:00Z</updated>
   </entry>
   <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/ihg-business#2026-05-offers-public</id>
+    <title>IHG One Rewards Premier Business Credit Card: public welcome offer: 140,000 points after $4,000 in 3 months, then 60,000 points after $9,000 in 6 months → 140,000 points after $4,000 in 3 months (new applicants)</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/ihg-business.json"/>
+    <updated>2026-05-01T00:00:00Z</updated>
+  </entry>
+  <entry>
     <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/southwest-plus#2026-05-offers-public</id>
     <title>Southwest Rapid Rewards® Plus Credit Card: public welcome offer: 50,000 points after $1,000 in 3 months → 80,000 points after $1,000 in 3 months (new applicants) [unverified]</title>
     <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/southwest-plus.json"/>
     <updated>2026-05-01T00:00:00Z</updated>
   </entry>
   <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/world-of-hyatt-business#2026-05-offers-public</id>
+    <title>World of Hyatt Business Credit Card: public welcome offer: 80,000 points after $10,000 in 3 months → 60,000 points after $5,000 in 3 months (new applicants)</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/world-of-hyatt-business.json"/>
+    <updated>2026-05-01T00:00:00Z</updated>
+  </entry>
+  <entry>
     <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/amex/gold#2026-06-earn-hotels-portal</id>
     <title>American Express Gold Card: earn rate on hotels booked through the issuer's travel site: 2x → 5x (new applicants)</title>
     <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/gold.json"/>
+    <updated>2026-04-30T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/ihg-premier#2026-04-offers-public</id>
+    <title>IHG One Rewards Premier Credit Card: public welcome offer: 140,000 points after $3,000 in 3 months → 150,000 points after $3,000 in 3 months, then 35,000 points after $6,000 in 6 months (new applicants)</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/ihg-premier.json"/>
     <updated>2026-04-30T00:00:00Z</updated>
   </entry>
   <entry>
@@ -896,7 +956,7 @@
   </entry>
   <entry>
     <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/amex/hilton-honors#2026-04-offers-public</id>
-    <title>Hilton Honors American Express Card: public welcome offer: 70,000 points after $2,000 in 6 months → 80,000 points after $2,000 in 6 months (new applicants) [unverified]</title>
+    <title>Hilton Honors American Express Card: public welcome offer: 70,000 points + Free Night Reward after $2,000 in 6 months → 80,000 points after $2,000 in 6 months (new applicants) [unverified]</title>
     <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/hilton-honors.json"/>
     <updated>2026-04-16T00:00:00Z</updated>
   </entry>
@@ -943,10 +1003,28 @@
     <updated>2026-04-01T00:00:00Z</updated>
   </entry>
   <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/ihg-one-rewards#2026-03-offers-public</id>
+    <title>IHG One Rewards Traveler Credit Card: public welcome offer: 90,000 points after $2,000 in 3 months → 80,000 points after $2,000 in 3 months (new applicants)</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/ihg-one-rewards.json"/>
+    <updated>2026-03-20T00:00:00Z</updated>
+  </entry>
+  <entry>
     <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/southwest-premier#2026-03-offers-public</id>
     <title>Southwest Rapid Rewards® Premier Credit Card: public welcome offer: 50,000 points after $1,000 in 3 months → 55,000 points after $1,500 in 3 months (new applicants)</title>
     <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/southwest-premier.json"/>
     <updated>2026-03-20T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/ihg-premier#2026-03-offers-public</id>
+    <title>IHG One Rewards Premier Credit Card: public welcome offer: 175,000 points after $5,000 in 3 months → 140,000 points after $3,000 in 3 months (new applicants)</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/ihg-premier.json"/>
+    <updated>2026-03-19T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/ihg-business#2026-03-offers-public</id>
+    <title>IHG One Rewards Premier Business Credit Card: public welcome offer: 140,000 points after $4,000 in 3 months → 140,000 points after $4,000 in 3 months, then 60,000 points after $9,000 in 6 months (new applicants)</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/ihg-business.json"/>
+    <updated>2026-03-17T00:00:00Z</updated>
   </entry>
   <entry>
     <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/aer-lingus#2026-03-offers-public</id>
@@ -965,6 +1043,24 @@
     <title>Iberia Visa Signature® Credit Card: public welcome offer: 90,000 points after $5,000 in 3 months → 75,000 points after $5,000 in 3 months (new applicants) [unverified]</title>
     <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/iberia.json"/>
     <updated>2026-03-15T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/marriott-bold#2026-03-offers-public</id>
+    <title>Marriott Bonvoy Bold® Credit Card: public welcome offer: 2 Free Night Awards (each for a one-night stay at a redemption level up to 50,000 points) after $1,000 in 3 months → 30,000 points after $1,000 in 3 months (new applicants)</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/marriott-bold.json"/>
+    <updated>2026-03-14T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/marriott-boundless#2026-03-offers-public</id>
+    <title>Marriott Bonvoy Boundless® Credit Card: public welcome offer: 5 Free Night Awards (each valued up to 50,000 points) after $3,000 in 3 months → 3 Free Night Awards (each valued up to 50,000 points) after $3,000 in 3 months, then 1 Free Night Award (valued up to 50,000 points) after $4,000 in 4 months (new applicants)</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/marriott-boundless.json"/>
+    <updated>2026-03-14T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/world-of-hyatt-business#2026-03-offers-public</id>
+    <title>World of Hyatt Business Credit Card: public welcome offer: 60,000 points after $5,000 in 3 months → 80,000 points after $10,000 in 3 months (new applicants)</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/world-of-hyatt-business.json"/>
+    <updated>2026-03-13T00:00:00Z</updated>
   </entry>
   <entry>
     <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/southwest-priority#2026-04-offers-public</id>
@@ -995,6 +1091,12 @@
     <title>United℠ Explorer Card: public welcome offer: 60,000 points after $3,000 in 3 months → 70,000 points after $3,000 in 3 months (new applicants)</title>
     <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/united-explorer.json"/>
     <updated>2026-02-08T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/marriott-bold#2026-02-offers-public</id>
+    <title>Marriott Bonvoy Bold® Credit Card: public welcome offer: 30,000 points after $1,000 in 3 months → 2 Free Night Awards (each for a one-night stay at a redemption level up to 50,000 points) after $1,000 in 3 months (new applicants)</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/marriott-bold.json"/>
+    <updated>2026-02-07T00:00:00Z</updated>
   </entry>
   <entry>
     <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/amex/platinum#2026-02-offers-public</id>
@@ -1031,6 +1133,18 @@
     <title>Citi / AAdvantage Platinum Select World Elite Mastercard: /offers changed</title>
     <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/citi/aadvantage-platinum-select.json"/>
     <updated>2026-01-26T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/ihg-one-rewards#2026-01-offers-public</id>
+    <title>IHG One Rewards Traveler Credit Card: public welcome offer: 80,000 points after $2,000 in 3 months → 90,000 points after $2,000 in 3 months (new applicants)</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/ihg-one-rewards.json"/>
+    <updated>2026-01-22T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/ihg-premier#2026-01-offers-public</id>
+    <title>IHG One Rewards Premier Credit Card: public welcome offer: 140,000 points after $3,000 in 3 months → 175,000 points after $5,000 in 3 months (new applicants)</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/ihg-premier.json"/>
+    <updated>2026-01-22T00:00:00Z</updated>
   </entry>
   <entry>
     <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/aer-lingus#2026-01-offers-public</id>
@@ -1075,6 +1189,12 @@
     <updated>2026-01-14T00:00:00Z</updated>
   </entry>
   <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/marriott-boundless#2026-01-offers-public</id>
+    <title>Marriott Bonvoy Boundless® Credit Card: public welcome offer: 3 Free Night Awards (each valued up to 50,000 points) after $3,000 in 3 months → 5 Free Night Awards (each valued up to 50,000 points) after $3,000 in 3 months (new applicants)</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/marriott-boundless.json"/>
+    <updated>2026-01-08T00:00:00Z</updated>
+  </entry>
+  <entry>
     <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/capital-one/venture-x#2026-01-offers-public</id>
     <title>Capital One Venture X Rewards Credit Card: public welcome offer: 100,000 points after $10,000 in 6 months → 75,000 points after $4,000 in 3 months (new applicants) [unverified]</title>
     <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/capital-one/venture-x.json"/>
@@ -1085,125 +1205,5 @@
     <title>The Platinum Card from American Express: annual fee: $695 → $895 (existing cardholders)</title>
     <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/platinum.json"/>
     <updated>2026-01-02T00:00:00Z</updated>
-  </entry>
-  <entry>
-    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/amex/delta-reserve#2025-12-annual-fee</id>
-    <title>Delta SkyMiles® Reserve American Express Card: annual fee: $550 → $650 (new applicants)</title>
-    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/delta-reserve.json"/>
-    <updated>2025-12-26T00:00:00Z</updated>
-  </entry>
-  <entry>
-    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/amex/delta-reserve#2025-12-offers-public</id>
-    <title>Delta SkyMiles® Reserve American Express Card: public welcome offer: 60,000 points after $5,000 in 6 months → up to 100,000 points after $5,000 in 6 months (new applicants)</title>
-    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/delta-reserve.json"/>
-    <updated>2025-12-26T00:00:00Z</updated>
-  </entry>
-  <entry>
-    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/amex/business-gold#2025-12-earn-flights</id>
-    <title>American Express Business Gold Card: earn rate on flights: removed (was 3x) (new applicants)</title>
-    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/business-gold.json"/>
-    <updated>2025-12-22T00:00:00Z</updated>
-  </entry>
-  <entry>
-    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/amex/business-gold#2025-12-earn-shipping</id>
-    <title>American Express Business Gold Card: earn rate on shipping: removed (was 3x) (new applicants)</title>
-    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/business-gold.json"/>
-    <updated>2025-12-22T00:00:00Z</updated>
-  </entry>
-  <entry>
-    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/southwest-plus#2025-12-offers-public</id>
-    <title>Southwest Rapid Rewards® Plus Credit Card: public welcome offer: 85,000 points after $3,000 in 3 months → 50,000 points after $1,000 in 3 months (new applicants) [unverified]</title>
-    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/southwest-plus.json"/>
-    <updated>2025-12-01T00:00:00Z</updated>
-  </entry>
-  <entry>
-    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/iberia#2025-11-offers-public</id>
-    <title>Iberia Visa Signature® Credit Card: public welcome offer: 85,000 points after $5,000 in 3 months → 75,000 points after $5,000 in 3 months (new applicants)</title>
-    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/iberia.json"/>
-    <updated>2025-11-29T00:00:00Z</updated>
-  </entry>
-  <entry>
-    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/amex/hilton-aspire#2025-11-offers-public</id>
-    <title>Hilton Honors American Express Aspire Card: public welcome offer: 175,000 points after $6,000 in 6 months → 150,000 points after $6,000 in 6 months (new applicants)</title>
-    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/hilton-aspire.json"/>
-    <updated>2025-11-28T00:00:00Z</updated>
-  </entry>
-  <entry>
-    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/amex/marriott-business#2025-11-earn-internet-cable-phone</id>
-    <title>Marriott Bonvoy Business® American Express® Card: earn rate on internet-cable-phone: new, 4x (new applicants)</title>
-    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/marriott-business.json"/>
-    <updated>2025-11-25T00:00:00Z</updated>
-  </entry>
-  <entry>
-    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/ink-business-cash#2025-11-offers-public</id>
-    <title>Ink Business Cash: public welcome offer: 75,000 points after $6,000 in 6 months → 75,000 points after $6,000 in 3 months (new applicants)</title>
-    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/ink-business-cash.json"/>
-    <updated>2025-11-21T00:00:00Z</updated>
-  </entry>
-  <entry>
-    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/ink-business-preferred#2025-12-offers-public</id>
-    <title>Ink Business Preferred: public welcome offer: 90,000 points after $8,000 in 3 months → 100,000 points after $8,000 in 3 months (new applicants)</title>
-    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/ink-business-preferred.json"/>
-    <updated>2025-11-21T00:00:00Z</updated>
-  </entry>
-  <entry>
-    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/ink-business-unlimited#2025-11-offers-public</id>
-    <title>Ink Business Unlimited: public welcome offer: 90,000 points after $6,000 in 3 months → 75,000 points after $6,000 in 3 months (new applicants) [unverified]</title>
-    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/ink-business-unlimited.json"/>
-    <updated>2025-11-13T00:00:00Z</updated>
-  </entry>
-  <entry>
-    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/capital-one/venture-x#2025-11-offers-public</id>
-    <title>Capital One Venture X Rewards Credit Card: public welcome offer: 75,000 points after $4,000 in 3 months → 100,000 points after $10,000 in 6 months (new applicants) [unverified]</title>
-    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/capital-one/venture-x.json"/>
-    <updated>2025-11-12T00:00:00Z</updated>
-  </entry>
-  <entry>
-    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/united-club-business#2025-11-offers-public</id>
-    <title>United Club℠ Business Card: public welcome offer: 50,000 points after $5,000 in 3 months → 100,000 points after $5,000 in 3 months (new applicants)</title>
-    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/united-club-business.json"/>
-    <updated>2025-11-04T00:00:00Z</updated>
-  </entry>
-  <entry>
-    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/british-airways#2025-11-offers-public</id>
-    <title>British Airways Visa Signature® Credit Card: public welcome offer: 100,000 points after $7,500 in 6 months → 75,000 points after $5,000 in 3 months (new applicants) [unverified]</title>
-    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/british-airways.json"/>
-    <updated>2025-11-01T00:00:00Z</updated>
-  </entry>
-  <entry>
-    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/sapphire-reserve#2025-10-annual-fee-existing</id>
-    <title>Chase Sapphire Reserve: annual fee: $550 → $795 (existing cardholders)</title>
-    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/sapphire-reserve.json"/>
-    <updated>2025-10-27T00:00:00Z</updated>
-  </entry>
-  <entry>
-    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/amex/green#2025-10-offers-public</id>
-    <title>American Express Green Card: public welcome offer: 60,000 points after $3,000 in 6 months → 40,000 points after $3,000 in 6 months (new applicants) [unverified]</title>
-    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/green.json"/>
-    <updated>2025-10-10T00:00:00Z</updated>
-  </entry>
-  <entry>
-    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/ihg-premier#2025-10-earn-hotels</id>
-    <title>IHG One Rewards Premier Credit Card: earn rate on hotels terms changed (new applicants)</title>
-    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/ihg-premier.json"/>
-    <updated>2025-10-04T00:00:00Z</updated>
-  </entry>
-  <entry>
-    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/sapphire-reserve#2025-10-offers-public</id>
-    <title>Chase Sapphire Reserve: public welcome offer: 60,000 points after $4,000 in 3 months → 125,000 points after $6,000 in 3 months (new applicants)</title>
-    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/sapphire-reserve.json"/>
-    <updated>2025-10-02T00:00:00Z</updated>
-  </entry>
-  <entry>
-    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/southwest-performance-business#2025-10-offers-public</id>
-    <title>Southwest Rapid Rewards® Performance Business Credit Card: public welcome offer: 120,000 points after $10,000 in 3 months → 80,000 points after $5,000 in 3 months (new applicants) [unverified]</title>
-    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/southwest-performance-business.json"/>
-    <updated>2025-10-01T00:00:00Z</updated>
-  </entry>
-  <entry>
-    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/southwest-plus#2025-10-offers-public</id>
-    <title>Southwest Rapid Rewards® Plus Credit Card: public welcome offer: 50,000 points after $1,000 in 3 months → 85,000 points after $3,000 in 3 months (new applicants) [unverified]</title>
-    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/southwest-plus.json"/>
-    <updated>2025-10-01T00:00:00Z</updated>
   </entry>
 </feed>
