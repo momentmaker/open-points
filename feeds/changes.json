@@ -25,6 +25,26 @@
       }
     },
     {
+      "id": "us/cards/bilt/obsidian#2027-01-credits",
+      "title": "Bilt Obsidian Card: /credits changed",
+      "content_text": "Bilt Obsidian Card: /credits changed",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/bilt/obsidian.json",
+      "date_published": "2027-01-01T00:00:00Z",
+      "_open_points": {
+        "verified": true
+      }
+    },
+    {
+      "id": "us/cards/bilt/palladium#2027-01-credits",
+      "title": "Bilt Palladium Card: /credits changed",
+      "content_text": "Bilt Palladium Card: /credits changed",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/bilt/palladium.json",
+      "date_published": "2027-01-01T00:00:00Z",
+      "_open_points": {
+        "verified": true
+      }
+    },
+    {
       "id": "us/transfers/bilt-rewards/world-of-hyatt#2027-01-ratio",
       "title": "us/transfers/bilt-rewards/world-of-hyatt: /ratio changed",
       "content_text": "us/transfers/bilt-rewards/world-of-hyatt: /ratio changed",
@@ -1980,26 +2000,6 @@
       "content_text": "Marriott Bonvoy Boundless® Credit Card: public welcome offer: 3 Free Night Awards (each valued up to 50,000 points) after $3,000 in 3 months → 5 Free Night Awards (each valued up to 50,000 points) after $3,000 in 3 months (new applicants)",
       "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/marriott-boundless.json",
       "date_published": "2026-01-08T00:00:00Z",
-      "_open_points": {
-        "verified": true
-      }
-    },
-    {
-      "id": "us/cards/capital-one/venture-x#2026-01-offers-public",
-      "title": "Capital One Venture X Rewards Credit Card: public welcome offer: 100,000 points after $10,000 in 6 months → 75,000 points after $4,000 in 3 months (new applicants)",
-      "content_text": "Capital One Venture X Rewards Credit Card: public welcome offer: 100,000 points after $10,000 in 6 months → 75,000 points after $4,000 in 3 months (new applicants) (unverified: secondary sources only)",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/capital-one/venture-x.json",
-      "date_published": "2026-01-06T00:00:00Z",
-      "_open_points": {
-        "verified": false
-      }
-    },
-    {
-      "id": "us/cards/amex/platinum#2026-01-annual-fee-existing",
-      "title": "The Platinum Card from American Express: annual fee: $695 → $895 (existing cardholders)",
-      "content_text": "The Platinum Card from American Express: annual fee: $695 → $895 (existing cardholders)",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/platinum.json",
-      "date_published": "2026-01-02T00:00:00Z",
       "_open_points": {
         "verified": true
       }
