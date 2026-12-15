@@ -1,4 +1,5 @@
 import { toWindow } from "../../../src/dates.js";
+import { money } from "../lib/format.js";
 import { replaySteps, type Timeline } from "../../../src/replay.js";
 
 export type Standing =
@@ -8,7 +9,7 @@ export type Standing =
   | null;
 
 type State = Record<string, unknown>;
-type Reward = { type: string; points?: number };
+type Reward = { type: string; points?: number; label?: string; amount?: { amount: number } };
 type Offer = { tiers?: { up_to?: boolean; rewards?: Reward[] }[] } | null | undefined;
 
 export function offerPoints(offer: unknown): number | null {
@@ -17,6 +18,17 @@ export function offerPoints(offer: unknown): number | null {
     .filter((r) => r.type === "points" && typeof r.points === "number")
     .reduce((sum, r) => sum + (r.points as number), 0);
   return total > 0 ? total : null;
+}
+
+// Rewards that aren't points, in the page's words: free nights, companion fares, statement credits.
+export function offerExtras(offer: unknown): string[] {
+  return ((offer as Offer)?.tiers ?? [])
+    .flatMap((t) => t.rewards ?? [])
+    .flatMap((r) => {
+      if (r.type === "certificate" && r.label) return [r.label];
+      if (r.type === "statement-credit" && r.amount) return [`${money(r.amount.amount)} statement credit`];
+      return [];
+    });
 }
 
 export function isUpTo(offer: unknown): boolean {
@@ -40,7 +52,7 @@ export interface SeriesPoint {
   exact: boolean;
 }
 
-type OfferReading = { points: number; upTo: boolean };
+type OfferReading = { points: number | null; upTo: boolean; extras: string[] };
 
 export type OfferPoint = SeriesPoint & OfferReading;
 
@@ -74,17 +86,20 @@ export function valueHistory<T>(
 function offerReading(state: State): OfferReading | null {
   const offer = publicOffer(state);
   const points = offerPoints(offer);
-  return points === null ? null : { points, upTo: isUpTo(offer) };
+  const extras = offerExtras(offer);
+  return points === null && extras.length === 0 ? null : { points, upTo: isUpTo(offer), extras };
 }
 
 export function offerHistory(timeline: Timeline, today: string): OfferPoint[] {
-  const same = (a: OfferReading, b: OfferReading) => a.points === b.points && a.upTo === b.upTo;
+  const same = (a: OfferReading, b: OfferReading) => a.points === b.points && a.upTo === b.upTo && a.extras.join("\n") === b.extras.join("\n");
   return valueHistory(timeline, today, offerReading, same).map(({ value, ...when }) => ({ ...when, ...value }));
 }
 
+// Ranks the current offer's points against earlier points offers; an offer of free nights alone has no rank.
 export function standing(offers: OfferPoint[]): Standing {
-  if (offers.at(-1)?.upTo) return null;
-  const history = offers.filter((o) => !o.upTo);
+  const last = offers.at(-1);
+  if (!last || last.upTo || last.points === null) return null;
+  const history = offers.filter((o): o is OfferPoint & { points: number } => !o.upTo && o.points !== null);
   if (history.length < 2) return null;
   const current = history[history.length - 1].points;
   const count = history.length;

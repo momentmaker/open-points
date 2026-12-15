@@ -1,6 +1,6 @@
 import { parsePointer, type Change } from "../../../src/pointer.js";
 import { money, points } from "../lib/format.js";
-import { offerPoints } from "./standing.js";
+import { offerExtras, offerPoints } from "./standing.js";
 
 const FIELD_NAMES: Record<string, string> = { fx_fee_bps: "foreign transaction fee", annual_fee: "annual fee" };
 
@@ -23,10 +23,22 @@ function arrow<T>(label: string, before: T | null, after: T | null, show: (v: T)
   return `${label}: ${show(before)} → ${show(after)}${unit}`;
 }
 
+// An offer with only points keeps the short form ("60,000 → 125,000 points"); one with free nights or
+// other rewards on either side names each side in full.
+function offerWords(offer: unknown): string | null {
+  const parts = [...(offerPoints(offer) !== null ? [`${points(offerPoints(offer) as number)} points`] : []), ...offerExtras(offer)];
+  return parts.length > 0 ? parts.join(" + ") : null;
+}
+
 function offerText(segments: string[], { before, after }: Values): string | null {
   const offerIn = (v: unknown) => (segments.length === 1 ? field(v, "public") : v);
-  const gone = offerIn(after) ? "no points" : "none recorded";
-  return arrow("Welcome offer", offerPoints(offerIn(before)), offerPoints(offerIn(after)), points, " points", gone) ?? (segments.length === 1 ? "Offers changed" : "Welcome offer changed");
+  const fallback = segments.length === 1 ? "Offers changed" : "Welcome offer changed";
+  const [was, now] = [offerIn(before), offerIn(after)];
+  if (offerExtras(was).length > 0 || offerExtras(now).length > 0) {
+    return arrow("Welcome offer", offerWords(was), offerWords(now), (text: string) => text) ?? fallback;
+  }
+  const gone = now ? "no points" : "none recorded";
+  return arrow("Welcome offer", offerPoints(was), offerPoints(now), points, " points", gone) ?? fallback;
 }
 
 function feeText(segments: string[], { before, after }: Values): string | null {

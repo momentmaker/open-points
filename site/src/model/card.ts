@@ -4,7 +4,7 @@ import { rulesGoverning } from "../../../src/rules.js";
 import { money } from "../lib/format.js";
 import { entityBasics, entityOf } from "./entity.js";
 import { entityName } from "./names.js";
-import { isUpTo, liveOffer, offerHistory, offerPoints, publicOffer, standing, valueHistory } from "./standing.js";
+import { isUpTo, liveOffer, offerExtras, offerHistory, offerPoints, publicOffer, standing, valueHistory } from "./standing.js";
 import { summarize } from "./summary.js";
 import { cardRatio, opensTo, transferLines } from "./transfers.js";
 import type { CardOffer, CardView } from "./view.js";
@@ -20,11 +20,7 @@ function offerOf(state: State): CardOffer | null {
   const offer = publicOffer(state) as { tiers?: Tier[]; ends?: string } | null;
   if (!offer) return null;
   const tiers = offer.tiers ?? [];
-  const extras = tiers.flatMap((t) => t.rewards ?? []).flatMap((r) => {
-    if (r.type === "certificate" && r.label) return [r.label];
-    if (r.type === "statement-credit" && r.amount) return [`${money(r.amount.amount)} statement credit`];
-    return [];
-  });
+  const extras = offerExtras(offer);
   const single = tiers.length === 1;
   return {
     points: offerPoints(offer),

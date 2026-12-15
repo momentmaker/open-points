@@ -258,3 +258,14 @@ test("an offer that is back where it started says so instead of repeating itself
 test("a fee that is back where it started says so", () => {
   assert.equal(backToStart()["How has the annual fee changed?"], "It's back at $550, since Jun 23, 2025, the same as it was from Jan 1, 2019.");
 });
+
+test("a current offer of free nights is current, and the change answer names it", () => {
+  const points = offer([pointsReward(30000)], 300000, 3);
+  const nights = offer([{ type: "certificate", label: "4 free nights at any Category 1-4 Test hotel" }], 500000, 3);
+  const ds = dataset([...baseEntities(), card(PREMIER, cardState({ offers: { public: points } }), [
+    event("2026-11-offers-public", "2026-11-05", [{ op: "set", path: "/offers/public", from: points, to: nights }]),
+  ])]);
+  const a = answers(cardFaq(knownCardView(ds, PREMIER, TODAY, null), CATEGORIES));
+  assert.equal(a["What's the welcome offer?"], "The current welcome offer is 4 free nights at any Category 1-4 Test hotel.");
+  assert.match(a["How has the welcome offer changed?"], /^It was 30,000 points, from .*; it's 4 free nights at any Category 1-4 Test hotel now, since Nov 5, 2026\.$/);
+});

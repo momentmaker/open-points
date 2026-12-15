@@ -25,7 +25,7 @@ test("the header names the version and the release date like the site", () => {
 test("a fee change and an offer change are worded exactly as the site words them, with links", () => {
   const notes = releaseNotes(boardDataset(), input());
   const fees = siteText("$795 → $895");
-  const offers = siteText("100,000 → 130,000");
+  const offers = siteText("100,000 points → 130,000 points");
   assert.ok(notes.includes(`- Took effect on Dec 5, 2026: ${fees.text} ([link](https://op.iexj.com${fees.path}))`), notes);
   assert.ok(notes.includes(`- Took effect on Dec 2, 2026: ${offers.text} ([link](https://op.iexj.com${offers.path}))`), notes);
 });
@@ -34,7 +34,7 @@ test("changes list newest first and only those after the previous release up to 
   const notes = releaseNotes(boardDataset(), input({ previousDate: "2026-12-02", date: "2026-12-05" }));
   assert.ok(notes.includes("$795 → $895"));
   assert.ok(notes.includes("$550 → $999 (existing cardholders)"));
-  assert.ok(!notes.includes("100,000 → 130,000"), "the Dec 2 offer belongs to the previous release");
+  assert.ok(!notes.includes("100,000 points → 130,000 points"), "the Dec 2 offer belongs to the previous release");
   assert.ok(notes.indexOf("$795 → $895") < notes.indexOf("$550 → $999"), "newest first");
 });
 

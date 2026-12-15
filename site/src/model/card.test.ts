@@ -220,7 +220,7 @@ test("an earn rate names its taxonomy category, not the key it's stored under", 
 
 test("an uncertain first record states the day it was in effect by, never the start of its window", () => {
   const view = cardView(fixtureDataset({ firstEffective: { not_before: "2009-10-08", not_after: "2018-12-31" } }), PREMIER, "2026-12-09", null);
-  assert.deepEqual(view.offerSeries[0], { start: "2009-10-08", end: "2018-12-31", exact: false, points: 50000, upTo: false });
+  assert.deepEqual(view.offerSeries[0], { start: "2009-10-08", end: "2018-12-31", exact: false, points: 50000, upTo: false, extras: [] });
   assert.deepEqual(view.feeSeries[0], { start: "2009-10-08", end: "2018-12-31", exact: false, cents: 55000 });
   assert.deepEqual(view.standing, { kind: "highest", count: 3, since: "2018-12-31" });
   assert.match(view.summary, /the highest of 3 offers we've recorded since Dec 31, 2018\./);
@@ -237,4 +237,32 @@ test("a name that starts with \"The\" doesn't get a second article", () => {
 test("a transfer with an empty list of required cards is open to every card", () => {
   const ds = dataset([...baseEntities().map((e) => (e.id === "us/transfers/test-points/test-air" ? entity(e.id, { ...(e.json as { initial: { state: Record<string, unknown> } }).initial.state, requires_any_card: [] }) : e)), premierCard()]);
   assert.deepEqual(cardView(ds, PREMIER, "2026-12-09", null).transfers.map((t) => t.programName), ["Test Air"]);
+});
+
+const NIGHTS = "4 free nights at any Category 1-4 Test hotel";
+function nightsDataset(): ReturnType<typeof dataset> {
+  const points = offer([pointsReward(30000)], 300000, 3);
+  const nights = offer([{ type: "certificate", label: NIGHTS }], 500000, 3);
+  return dataset([...baseEntities(), entity(PREMIER, cardState({ offers: { public: points } }), [
+    event("2026-11-offers-public", "2026-11-05", [{ op: "set", path: "/offers/public", from: points, to: nights }]),
+  ], "2019-01-01")]);
+}
+
+test("an offer of free nights reads without an article and keeps its spend", () => {
+  const view = cardView(nightsDataset(), PREMIER, "2026-12-09", null);
+  assert.match(view.summary, / and a welcome offer of 4 free nights at any Category 1-4 Test hotel after \$5,000 in 3 months/);
+});
+
+test("a free-night offer is in the offer history, after the points offers", () => {
+  const view = cardView(nightsDataset(), PREMIER, "2026-12-09", null);
+  assert.deepEqual(view.offerSeries.map(({ points, extras }) => ({ points, extras })), [
+    { points: 30000, extras: [] },
+    { points: null, extras: [NIGHTS] },
+  ]);
+  assert.equal(view.standing, null);
+});
+
+test("a change to a free-night offer names the nights", () => {
+  const view = cardView(nightsDataset(), PREMIER, "2026-12-09", null);
+  assert.deepEqual(view.timeline.map((t) => t.text), [`Welcome offer: 30,000 points → ${NIGHTS}`]);
 });

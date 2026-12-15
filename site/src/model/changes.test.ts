@@ -156,7 +156,7 @@ test("a month lists every listable change whose window ends in it, existing-card
   assert.deepEqual(december.days.flatMap((d) => d.items.map((i) => i.text)), [
     "Test Bank Premier: Annual fee: $795 → $895",
     "Test Bank Premier: Annual fee: $550 → $999 (existing cardholders)",
-    "Test Bank Hotel: Welcome offer: 100,000 → 130,000 points",
+    "Test Bank Hotel: Welcome offer: 100,000 points → 130,000 points + Free Night Reward",
   ]);
   assert.equal(december.lastChanged, "2026-12-05");
   assert.equal(december.existing, 1);
