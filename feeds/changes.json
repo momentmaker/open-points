@@ -635,6 +635,16 @@
       }
     },
     {
+      "id": "us/cards/chase/world-of-hyatt#2026-11-offers-public",
+      "title": "World of Hyatt Credit Card: public welcome offer: 30,000 points after $3,000 in 3 months → 4 free nights at any Category 1-4 Hyatt hotel after $5,000 in 3 months (new applicants)",
+      "content_text": "World of Hyatt Credit Card: public welcome offer: 30,000 points after $3,000 in 3 months → 4 free nights at any Category 1-4 Hyatt hotel after $5,000 in 3 months (new applicants)",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/world-of-hyatt.json",
+      "date_published": "2026-11-05T00:00:00Z",
+      "_open_points": {
+        "verified": true
+      }
+    },
+    {
       "id": "us/cards/chase/aer-lingus#2026-10-offers-public",
       "title": "Aer Lingus Visa Signature® Credit Card: public welcome offer: 90,000 points after $5,000 in 3 months → 75,000 points after $5,000 in 3 months (new applicants)",
       "content_text": "Aer Lingus Visa Signature® Credit Card: public welcome offer: 90,000 points after $5,000 in 3 months → 75,000 points after $5,000 in 3 months (new applicants) (unverified: secondary sources only)",
@@ -1096,8 +1106,8 @@
     },
     {
       "id": "us/cards/amex/hilton-honors#2026-09-offers-public",
-      "title": "Hilton Honors American Express Card: public welcome offer: 100,000 points after $2,000 in 6 months → 70,000 points after $2,000 in 6 months (new applicants)",
-      "content_text": "Hilton Honors American Express Card: public welcome offer: 100,000 points after $2,000 in 6 months → 70,000 points after $2,000 in 6 months (new applicants)",
+      "title": "Hilton Honors American Express Card: public welcome offer: 100,000 points after $2,000 in 6 months → 70,000 points + Free Night Reward after $2,000 in 6 months (new applicants)",
+      "content_text": "Hilton Honors American Express Card: public welcome offer: 100,000 points after $2,000 in 6 months → 70,000 points + Free Night Reward after $2,000 in 6 months (new applicants)",
       "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/hilton-honors.json",
       "date_published": "2026-09-10T00:00:00Z",
       "_open_points": {
@@ -1106,8 +1116,8 @@
     },
     {
       "id": "us/cards/amex/hilton-surpass#2026-09-offers-public",
-      "title": "Hilton Honors American Express Surpass® Card: public welcome offer terms changed (new applicants)",
-      "content_text": "Hilton Honors American Express Surpass® Card: public welcome offer terms changed (new applicants)",
+      "title": "Hilton Honors American Express Surpass® Card: public welcome offer: 130,000 points after $3,000 in 6 months → 130,000 points + Free Night Reward after $3,000 in 6 months (new applicants)",
+      "content_text": "Hilton Honors American Express Surpass® Card: public welcome offer: 130,000 points after $3,000 in 6 months → 130,000 points + Free Night Reward after $3,000 in 6 months (new applicants)",
       "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/hilton-surpass.json",
       "date_published": "2026-09-10T00:00:00Z",
       "_open_points": {
@@ -1215,6 +1225,16 @@
       }
     },
     {
+      "id": "us/cards/chase/world-of-hyatt#2026-08-offers-public",
+      "title": "World of Hyatt Credit Card: public welcome offer: 45,000 points after $5,000 in 3 months → 30,000 points after $3,000 in 3 months (new applicants)",
+      "content_text": "World of Hyatt Credit Card: public welcome offer: 45,000 points after $5,000 in 3 months → 30,000 points after $3,000 in 3 months (new applicants)",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/world-of-hyatt.json",
+      "date_published": "2026-08-21T00:00:00Z",
+      "_open_points": {
+        "verified": true
+      }
+    },
+    {
       "id": "us/cards/amex/green#2026-08-name",
       "title": "American Express Green Card: /name/en changed",
       "content_text": "American Express Green Card: /name/en changed (unverified: secondary sources only)",
@@ -1270,6 +1290,16 @@
       "content_text": "The Business Platinum Card from American Express: public welcome offer: up to 100,000 points after $15,000 in 3 months → up to 300,000 points after $20,000 in 3 months (new applicants)",
       "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/business-platinum.json",
       "date_published": "2026-07-13T00:00:00Z",
+      "_open_points": {
+        "verified": true
+      }
+    },
+    {
+      "id": "us/cards/chase/world-of-hyatt#2026-07-offers-public",
+      "title": "World of Hyatt Credit Card: public welcome offer: 30,000 points after $3,000 in 3 months → 45,000 points after $5,000 in 3 months (new applicants)",
+      "content_text": "World of Hyatt Credit Card: public welcome offer: 30,000 points after $3,000 in 3 months → 45,000 points after $5,000 in 3 months (new applicants)",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/world-of-hyatt.json",
+      "date_published": "2026-07-10T00:00:00Z",
       "_open_points": {
         "verified": true
       }
@@ -1585,6 +1615,16 @@
       }
     },
     {
+      "id": "us/cards/chase/world-of-hyatt#2026-02-offers-public",
+      "title": "World of Hyatt Credit Card: public welcome offer: 3 free nights at any Category 1-4 Hyatt hotel or resort after $5,000 in 3 months, then 2 free nights at any Category 1-4 Hyatt hotel or resort after $15,000 in 6 months → 30,000 points after $3,000 in 3 months (new applicants)",
+      "content_text": "World of Hyatt Credit Card: public welcome offer: 3 free nights at any Category 1-4 Hyatt hotel or resort after $5,000 in 3 months, then 2 free nights at any Category 1-4 Hyatt hotel or resort after $15,000 in 6 months → 30,000 points after $3,000 in 3 months (new applicants)",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/world-of-hyatt.json",
+      "date_published": "2026-02-26T00:00:00Z",
+      "_open_points": {
+        "verified": true
+      }
+    },
+    {
       "id": "us/cards/amex/delta-gold#2026-02-offers-public",
       "title": "Delta SkyMiles® Gold American Express Card: public welcome offer: 70,000 points after $2,000 in 3 months → 50,000 points after $2,000 in 6 months (new applicants)",
       "content_text": "Delta SkyMiles® Gold American Express Card: public welcome offer: 70,000 points after $2,000 in 3 months → 50,000 points after $2,000 in 6 months (new applicants)",
@@ -1702,6 +1742,16 @@
       "date_published": "2026-01-16T00:00:00Z",
       "_open_points": {
         "verified": false
+      }
+    },
+    {
+      "id": "us/cards/chase/world-of-hyatt#2026-01-offers-public",
+      "title": "World of Hyatt Credit Card: public welcome offer: 30,000 points after $3,000 in 3 months → 3 free nights at any Category 1-4 Hyatt hotel or resort after $5,000 in 3 months, then 2 free nights at any Category 1-4 Hyatt hotel or resort after $15,000 in 6 months (new applicants)",
+      "content_text": "World of Hyatt Credit Card: public welcome offer: 30,000 points after $3,000 in 3 months → 3 free nights at any Category 1-4 Hyatt hotel or resort after $5,000 in 3 months, then 2 free nights at any Category 1-4 Hyatt hotel or resort after $15,000 in 6 months (new applicants)",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/world-of-hyatt.json",
+      "date_published": "2026-01-15T00:00:00Z",
+      "_open_points": {
+        "verified": true
       }
     },
     {
@@ -1950,56 +2000,6 @@
       "content_text": "Southwest Rapid Rewards® Plus Credit Card: public welcome offer: 50,000 points after $1,000 in 3 months → 85,000 points after $3,000 in 3 months (new applicants) (unverified: secondary sources only)",
       "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/southwest-plus.json",
       "date_published": "2025-10-01T00:00:00Z",
-      "_open_points": {
-        "verified": false
-      }
-    },
-    {
-      "id": "us/cards/amex/green#2025-09-offers-public",
-      "title": "American Express Green Card: public welcome offer: 40,000 points after $3,000 in 6 months → 60,000 points after $3,000 in 6 months (new applicants)",
-      "content_text": "American Express Green Card: public welcome offer: 40,000 points after $3,000 in 6 months → 60,000 points after $3,000 in 6 months (new applicants) (unverified: secondary sources only)",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/green.json",
-      "date_published": "2025-09-26T00:00:00Z",
-      "_open_points": {
-        "verified": false
-      }
-    },
-    {
-      "id": "us/cards/chase/marriott-boundless#2025-10-offers-public",
-      "title": "Marriott Bonvoy Boundless® Credit Card: public welcome offer: 100,000 points after $3,000 in 3 months → 125,000 points after $3,000 in 3 months (new applicants)",
-      "content_text": "Marriott Bonvoy Boundless® Credit Card: public welcome offer: 100,000 points after $3,000 in 3 months → 125,000 points after $3,000 in 3 months (new applicants)",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/marriott-boundless.json",
-      "date_published": "2025-09-25T00:00:00Z",
-      "_open_points": {
-        "verified": true
-      }
-    },
-    {
-      "id": "us/cards/amex/business-platinum#2025-09-earn-construction-hardware",
-      "title": "The Business Platinum Card from American Express: earn rate on construction-hardware: new, 2x",
-      "content_text": "The Business Platinum Card from American Express: earn rate on construction-hardware: new, 2x (unverified: secondary sources only)",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/business-platinum.json",
-      "date_published": "2025-09-18T00:00:00Z",
-      "_open_points": {
-        "verified": false
-      }
-    },
-    {
-      "id": "us/cards/amex/business-platinum#2025-09-earn-electronics",
-      "title": "The Business Platinum Card from American Express: earn rate on electronics: new, 2x",
-      "content_text": "The Business Platinum Card from American Express: earn rate on electronics: new, 2x (unverified: secondary sources only)",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/business-platinum.json",
-      "date_published": "2025-09-18T00:00:00Z",
-      "_open_points": {
-        "verified": false
-      }
-    },
-    {
-      "id": "us/cards/amex/business-platinum#2025-09-earn-large-purchases",
-      "title": "The Business Platinum Card from American Express: earn rate on large-purchases: new, 2x",
-      "content_text": "The Business Platinum Card from American Express: earn rate on large-purchases: new, 2x (unverified: secondary sources only)",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/business-platinum.json",
-      "date_published": "2025-09-18T00:00:00Z",
       "_open_points": {
         "verified": false
       }
