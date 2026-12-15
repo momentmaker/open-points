@@ -1,7 +1,69 @@
 {
   "$schema": "https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0/schema/v0/card.schema.json",
   "id": "us/cards/bilt/obsidian",
-  "events": [],
+  "events": [
+    {
+      "announced": "2026-10-27",
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "hotel-credit": {
+              "amount": {
+                "amount": 5000,
+                "currency": "USD"
+              },
+              "enrollment_required": false,
+              "every_years": null,
+              "frequency": "semiannual",
+              "label": "$100 Bilt Travel Hotel Credit: up to $50 from January through June and up to $50 from July through December, on Bilt Travel stays of 2 nights or more",
+              "merchants": [
+                "Bilt Travel"
+              ],
+              "reset": "calendar"
+            }
+          },
+          "op": "set",
+          "path": "/credits",
+          "to": {
+            "bilt-cash": {
+              "amount": {
+                "amount": 10000,
+                "currency": "USD"
+              },
+              "enrollment_required": false,
+              "every_years": null,
+              "frequency": "annual",
+              "label": "$100 in Bilt Cash, at account opening and on each card anniversary",
+              "merchants": null,
+              "reset": "cardmember"
+            }
+          }
+        }
+      ],
+      "effective": "2027-01-01",
+      "key": "2027-01-credits",
+      "note": "For accounts opened on or after January 1, 2027. Bilt's terms move earlier cardholders to the same credit on their first card anniversary on or after January 1, 2027, unless they made a Legacy Election, so that change has no single date and isn't recorded here.",
+      "sources": [
+        {
+          "accessed": "2026-12-14",
+          "archive_url": "https://web.archive.org/web/20261206083913/https://www.bilt.com/terms/bilt-card-offer-terms",
+          "kind": "terms",
+          "quote": "You, as the Primary Cardholder, will receive $100 in Bilt Cash",
+          "type": "primary",
+          "url": "https://www.bilt.com/terms/bilt-card-offer-terms"
+        },
+        {
+          "accessed": "2026-12-14",
+          "archive_url": "https://web.archive.org/web/20261206083913/https://www.bilt.com/terms/bilt-card-offer-terms",
+          "kind": "terms",
+          "quote": "the $100 Bilt Travel Hotel Credit described below no longer applies to your Card Account",
+          "type": "primary",
+          "url": "https://www.bilt.com/terms/bilt-card-offer-terms"
+        }
+      ]
+    }
+  ],
   "initial": {
     "effective": "2026-07-20",
     "sources": [
@@ -108,6 +170,14 @@
         "quote": "Within 30 days of account opening, you can switch to grocery instead in the Bilt app",
         "type": "primary",
         "url": "https://www.bilt.com/card/obsidian"
+      },
+      {
+        "accessed": "2026-12-14",
+        "archive_url": "https://web.archive.org/web/20260720031353/https://www.bilt.com/card/obsidian",
+        "kind": "official-page",
+        "quote": "Annual credits: $100 Bilt Travel Hotel credit distributed as $50 semi-annually (2-night minimum stay at Bilt Travel Portal properties)",
+        "type": "primary",
+        "url": "https://www.bilt.com/card/obsidian"
       }
     ],
     "state": {
@@ -121,7 +191,22 @@
       "benefits": null,
       "business": "none",
       "card_type": "credit",
-      "credits": null,
+      "credits": {
+        "hotel-credit": {
+          "amount": {
+            "amount": 5000,
+            "currency": "USD"
+          },
+          "enrollment_required": false,
+          "every_years": null,
+          "frequency": "semiannual",
+          "label": "$100 Bilt Travel Hotel Credit: up to $50 from January through June and up to $50 from July through December, on Bilt Travel stays of 2 nights or more",
+          "merchants": [
+            "Bilt Travel"
+          ],
+          "reset": "calendar"
+        }
+      },
       "earn": {
         "dining": {
           "auto_top_category": false,
