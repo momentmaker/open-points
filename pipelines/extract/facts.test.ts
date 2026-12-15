@@ -190,3 +190,54 @@ test("an offer without an end date has no ends field", () => {
   extracted.public_offer.value = { points: 60000, spend_minor: 400000, currency: "USD", months: 3, ends: null };
   assert.equal("ends" in (toCardFacts(extracted, PROGRAM).offers?.public ?? {}), false);
 });
+
+const HYATT = "global/programs/world-of-hyatt";
+const nights = (count: number, label: string) => ({ count, label });
+
+test("an offer of free nights becomes a certificate reward", () => {
+  const extracted = sampleExtraction();
+  extracted.public_offer.value = { points: null, free_nights: nights(4, "4 free nights at any Category 1-4 Hyatt hotel"), spend_minor: 500000, currency: "USD", months: 3 };
+  assert.deepEqual(toCardFacts(extracted, HYATT).offers?.public.tiers, [
+    { spend: { amount: 500000, currency: "USD" }, months: 3, rewards: [{ type: "certificate", label: "4 free nights at any Category 1-4 Hyatt hotel" }] },
+  ]);
+});
+
+test("an offer of points and a free night lists both rewards", () => {
+  const extracted = sampleExtraction();
+  extracted.public_offer.value = { points: 130000, free_nights: nights(1, "Free Night Reward"), spend_minor: 300000, currency: "USD", months: 6 };
+  assert.deepEqual(toCardFacts(extracted, PROGRAM).offers?.public.tiers[0].rewards, [
+    { type: "points", points: 130000, program: PROGRAM },
+    { type: "certificate", label: "Free Night Reward" },
+  ]);
+});
+
+test("a free-night label without its count gets the count in front", () => {
+  const extracted = sampleExtraction();
+  extracted.public_offer.value = { points: null, free_nights: nights(3, "Free Night Awards"), spend_minor: 300000, currency: "USD", months: 3 };
+  assert.deepEqual(toCardFacts(extracted, PROGRAM).offers?.public.tiers[0].rewards, [{ type: "certificate", label: "3 × Free Night Awards" }]);
+});
+
+test("later tiers follow the first in the offer", () => {
+  const extracted = sampleExtraction();
+  extracted.public_offer.value = {
+    points: null,
+    free_nights: nights(3, "3 free nights"),
+    spend_minor: 500000,
+    currency: "USD",
+    months: 3,
+    later_tiers: [{ points: null, free_nights: nights(2, "2 free nights"), spend_minor: 1500000, months: 6 }],
+  };
+  const tiers = toCardFacts(extracted, HYATT).offers?.public.tiers ?? [];
+  assert.deepEqual(tiers.map((t) => [t.spend.amount, t.months, t.rewards]), [
+    [500000, 3, [{ type: "certificate", label: "3 free nights" }]],
+    [1500000, 6, [{ type: "certificate", label: "2 free nights" }]],
+  ]);
+});
+
+test("flattenFacts gives a free-night offer's night count", () => {
+  const extracted = sampleExtraction();
+  extracted.public_offer.value = { points: null, free_nights: { count: 4, label: "4 free nights" }, spend_minor: 500000, currency: "USD", months: 3 };
+  const flat = flattenFacts(toCardFacts(extracted, PROGRAM));
+  assert.equal(flat["offer.public.nights"], 4);
+  assert.equal("offer.public.points" in flat, false);
+});

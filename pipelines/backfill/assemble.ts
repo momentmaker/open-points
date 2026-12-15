@@ -87,7 +87,7 @@ function withCoreOf(path: string, archived: unknown, live: unknown): unknown {
         spend: liveTiers[i].spend,
         months: liveTiers[i].months,
         ...(liveTiers[i].up_to ? { up_to: true } : {}),
-        rewards: t.rewards.map((r, j) => ({ ...r, points: liveTiers[i].rewards[j].points })),
+        rewards: t.rewards.map((r, j) => (r.type === "points" && liveTiers[i].rewards[j].type === "points" ? { ...r, points: liveTiers[i].rewards[j].points } : r)),
       };
     }),
   };

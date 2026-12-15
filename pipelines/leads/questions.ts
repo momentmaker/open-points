@@ -20,12 +20,23 @@ export function fieldName(path: string): string {
   return FIELD_NAMES[path] ?? path;
 }
 
+type OfferTier = { spend: { amount: number }; months: number; up_to?: boolean; rewards: OfferReward[] };
+type OfferReward = { type: string; points?: number; label?: string; amount?: { amount: number } };
+
+function describeReward(reward: OfferReward): string {
+  if (reward.type === "points" && reward.points !== undefined) return `${reward.points.toLocaleString("en-US")} points`;
+  if (reward.type === "statement-credit" && reward.amount) return `${money(reward.amount.amount)} statement credit`;
+  return reward.label ?? reward.type;
+}
+
 export function describeValue(path: string, value: unknown): string {
   if (value === undefined || value === null) return "nothing";
   if (path === "/annual_fee") return money((value as { amount: number }).amount);
   if (path === "/offers/public") {
-    const tier = (value as { tiers: { spend: { amount: number }; months: number; up_to?: boolean; rewards: { points: number }[] }[] }).tiers[0];
-    return `${tier.up_to ? "up to " : ""}${tier.rewards[0].points.toLocaleString("en-US")} points after ${money(tier.spend.amount)} in ${tier.months} months`;
+    const tiers = (value as { tiers: OfferTier[] }).tiers;
+    return tiers
+      .map((tier) => `${tier.up_to ? "up to " : ""}${tier.rewards.map(describeReward).join(" + ")} after ${money(tier.spend.amount)} in ${tier.months} months`)
+      .join(", then ");
   }
   if (path === "/fx_fee_bps") return value === 0 ? "no foreign transaction fee" : `${(value as number) / 100}%`;
   return `${(value as { points: number }).points}x`;

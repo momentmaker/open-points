@@ -208,3 +208,72 @@ test("dates are recognized in the forms issuers print", () => {
   }
   assert.ok(!statesDate("Offer ends 1/14/2027.", "2027-01-13"));
 });
+
+const HYATT_PAGE = "NEW CARDMEMBER OFFER Earn 4 Free Nights Earn 4 free nights at any Category 1-4 Hyatt hotel after spending $5,000 within the first 3 months of account opening.";
+const hyattOffer = (count: number, quote: string, spend_minor = 500000) => ({
+  value: { points: null, free_nights: { count, label: "4 free nights at any Category 1-4 Hyatt hotel" }, spend_minor, currency: "USD", months: 3 },
+  quote,
+});
+const HYATT_QUOTE = "Earn 4 free nights at any Category 1-4 Hyatt hotel after spending $5,000 within the first 3 months of account opening";
+
+test("a free-night offer whose quote states the nights and the spend is kept", () => {
+  const extraction = sampleExtraction();
+  extraction.public_offer = hyattOffer(4, HYATT_QUOTE);
+  assert.equal(verifyQuotes(extraction, HYATT_PAGE).extracted.public_offer.value?.free_nights?.count, 4);
+});
+
+test("a free-night offer whose quote states a different number of nights is dropped", () => {
+  const extraction = sampleExtraction();
+  extraction.public_offer = hyattOffer(5, HYATT_QUOTE);
+  assert.equal(verifyQuotes(extraction, HYATT_PAGE).extracted.public_offer.value, null);
+});
+
+test("a single free night needs the words free night in the quote", () => {
+  const page = "Earn 130,000 Hilton Honors Bonus Points plus a Free Night Reward after you spend $3,000 in the first 6 months.";
+  const extraction = sampleExtraction();
+  const value = { points: 130000, free_nights: { count: 1, label: "Free Night Reward" }, spend_minor: 300000, currency: "USD", months: 6 };
+  extraction.public_offer = { value, quote: "Earn 130,000 Hilton Honors Bonus Points plus a Free Night Reward after you spend $3,000" };
+  assert.notEqual(verifyQuotes(extraction, page).extracted.public_offer.value, null);
+  extraction.public_offer = { value, quote: "Earn 130,000 Hilton Honors Bonus Points" + " after you spend $3,000" };
+  assert.equal(verifyQuotes(extraction, page.replace(" plus a Free Night Reward", "")).extracted.public_offer.value, null);
+});
+
+test("nights written as a word count", () => {
+  const page = "Earn two free nights after you spend $4,000 in the first 3 months.";
+  const extraction = sampleExtraction();
+  extraction.public_offer = { value: { points: null, free_nights: { count: 2, label: "two free nights" }, spend_minor: 400000, currency: "USD", months: 3 }, quote: "Earn two free nights after you spend $4,000" };
+  assert.notEqual(verifyQuotes(extraction, page).extracted.public_offer.value, null);
+});
+
+test("an offer with neither points nor free nights is dropped", () => {
+  const extraction = sampleExtraction();
+  extraction.public_offer = { value: { points: null, free_nights: null, spend_minor: 500000, currency: "USD", months: 3 }, quote: HYATT_QUOTE };
+  assert.equal(verifyQuotes(extraction, HYATT_PAGE).extracted.public_offer.value, null);
+});
+
+const TIERED_PAGE = "Earn 3 free nights after you spend $5,000 on purchases in the first 3 months of account opening. Plus, 2 free nights after you spend $15,000 on purchases in the first 6 months.";
+const tiered = (laterSpend: number) => ({
+  value: {
+    points: null,
+    free_nights: { count: 3, label: "3 free nights" },
+    spend_minor: 500000,
+    currency: "USD",
+    months: 3,
+    later_tiers: [{ points: null, free_nights: { count: 2, label: "2 free nights" }, spend_minor: laterSpend, months: 6 }],
+  },
+  quote: TIERED_PAGE,
+});
+
+test("a later tier the quote states is kept", () => {
+  const extraction = sampleExtraction();
+  extraction.public_offer = tiered(1500000);
+  assert.equal(verifyQuotes(extraction, TIERED_PAGE).extracted.public_offer.value?.later_tiers?.length, 1);
+});
+
+test("an offer whose later tier the quote doesn't state is dropped whole", () => {
+  const extraction = sampleExtraction();
+  extraction.public_offer = tiered(2000000);
+  const { extracted, dropped } = verifyQuotes(extraction, TIERED_PAGE);
+  assert.equal(extracted.public_offer.value, null);
+  assert.ok(dropped.includes("public_offer"));
+});

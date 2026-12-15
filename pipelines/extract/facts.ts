@@ -1,3 +1,4 @@
+import { nightCount } from "./nights.js";
 import type { ExtractedCard } from "./schema.js";
 
 type Money = { amount: number; currency: string };
@@ -17,7 +18,7 @@ export interface EarnState {
 }
 
 export interface OfferState {
-  tiers: { spend: Money; months: number; up_to?: true; rewards: { type: "points"; points: number; program: string }[] }[];
+  tiers: { spend: Money; months: number; up_to?: true; rewards: OfferReward[] }[];
   eligibility_text: null;
   via: null;
   ends?: string;
@@ -60,6 +61,19 @@ export function programTotalKeys(e: ExtractedCard): Set<string> {
 }
 
 const ISO_CURRENCIES = new Set(Intl.supportedValuesOf("currency"));
+
+type OfferReward = { type: "points"; points: number; program: string } | { type: "certificate"; label: string };
+
+function certificateLabel(nights: { count: number; label: string }): string {
+  return nightCount(nights.label) === nights.count ? nights.label : `${nights.count} × ${nights.label}`;
+}
+
+function tierRewards(tier: { points: number | null; free_nights?: { count: number; label: string } | null }, programId: string): OfferReward[] {
+  return [
+    ...(tier.points !== null ? [{ type: "points" as const, points: tier.points, program: programId }] : []),
+    ...(tier.free_nights ? [{ type: "certificate" as const, label: certificateLabel(tier.free_nights) }] : []),
+  ];
+}
 
 export function toCardFacts(e: ExtractedCard, programId: string, marketCurrency = "USD"): CardFacts {
   const money = (currency: string): string => (ISO_CURRENCIES.has(currency) ? currency : marketCurrency);
@@ -107,8 +121,13 @@ export function toCardFacts(e: ExtractedCard, programId: string, marketCurrency 
             spend: { amount: offer.spend_minor, currency: money(offer.currency) },
             months: offer.months,
             ...(offer.up_to ? { up_to: true as const } : {}),
-            rewards: [{ type: "points", points: offer.points, program: programId }],
+            rewards: tierRewards(offer, programId),
           },
+          ...(offer.later_tiers ?? []).map((tier) => ({
+            spend: { amount: tier.spend_minor, currency: money(offer.currency) },
+            months: tier.months,
+            rewards: tierRewards(tier, programId),
+          })),
         ],
         eligibility_text: null,
         via: null,
@@ -128,7 +147,10 @@ export function flattenFacts(f: CardFacts): Record<string, string | number> {
   for (const [key, rate] of Object.entries(f.earn ?? {})) flat[`earn.${key}`] = rate.points;
   const tier = f.offers?.public.tiers[0];
   if (tier) {
-    flat["offer.public.points"] = tier.rewards[0].points;
+    for (const reward of tier.rewards) {
+      if (reward.type === "points") flat["offer.public.points"] = reward.points;
+      else flat["offer.public.nights"] = nightCount(reward.label) ?? reward.label;
+    }
     flat["offer.public.spend"] = tier.spend.amount;
     flat["offer.public.months"] = tier.months;
   }

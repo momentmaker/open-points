@@ -2,6 +2,15 @@ import { z } from "zod";
 
 const quote = z.string().nullable().describe("The exact text from the page that states this value, or null if the page does not state it");
 
+const freeNights = z
+  .object({
+    count: z.number().int().describe("How many free nights: 'Earn 4 free nights' is 4; 'a Free Night Reward' is 1"),
+    label: z.string().describe("The page's wording for the free nights, including the count: '4 free nights at any Category 1-4 Hyatt hotel'"),
+  })
+  .nullable()
+  .optional()
+  .describe("Free night awards in this tier, or null when it pays none");
+
 export function extractedCardSchema(categories: [string, ...string[]]) {
   return z.object({
     is_card_page: z.boolean().describe("True if the page describes this card's terms"),
@@ -57,7 +66,8 @@ export function extractedCardSchema(categories: [string, ...string[]]) {
     public_offer: z.object({
       value: z
         .object({
-          points: z.number().int(),
+          points: z.number().int().nullable().describe("Bonus points in this tier, or null when the tier pays only free nights"),
+          free_nights: freeNights,
           spend_minor: z.number().int(),
           currency: z.string(),
           months: z.number().int(),
@@ -68,6 +78,17 @@ export function extractedCardSchema(categories: [string, ...string[]]) {
             .nullable()
             .optional()
             .describe("The last day to apply for this offer, YYYY-MM-DD, only when the page states it ('Offer ends 1/13/2027'); otherwise null"),
+          later_tiers: z
+            .array(
+              z.object({
+                points: z.number().int().nullable(),
+                free_nights: freeNights,
+                spend_minor: z.number().int(),
+                months: z.number().int(),
+              }),
+            )
+            .optional()
+            .describe("Further bonuses paid after a larger stated spend within stated months ('Plus, 2 free nights after you spend $15,000 in the first 6 months'); never bonus earning rates on everyday spend"),
         })
         .nullable(),
       quote,
