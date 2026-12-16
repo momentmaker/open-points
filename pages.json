@@ -331,12 +331,12 @@
     "saved": null
   },
   "https://creditcards.chase.com/cash-back-credit-cards/freedom/flex": {
-    "changed": "2026-12-07",
-    "checked": "2026-12-14",
+    "changed": "2026-12-16",
+    "checked": "2026-12-16",
     "failing": false,
-    "hash": "08b06ef508986a3392115fc3019186685a6fcd7c6416773831c12290a35fc8d3",
-    "okStreak": 3,
-    "saved": "2026-12-02"
+    "hash": "a8202a69381c3f96fac2a17d777fce7c1e82142dea81a0d2ad0a3fe1cb05d135",
+    "okStreak": 5,
+    "saved": "2026-12-16"
   },
   "https://creditcards.chase.com/cash-back-credit-cards/freedom/unlimited": {
     "changed": "2026-12-14",
