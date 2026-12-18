@@ -283,12 +283,12 @@
     "saved": "2026-12-02"
   },
   "https://creditcards.chase.com/business-credit-cards/sapphire/reserve": {
-    "changed": "2026-12-14",
-    "checked": "2026-12-14",
+    "changed": "2026-12-18",
+    "checked": "2026-12-18",
     "failing": false,
-    "hash": "9717d09fd457cb04e03e0a8e3e0f3a2e66129fc81482df9141abd2b2b472b518",
-    "okStreak": 3,
-    "saved": "2026-12-11"
+    "hash": "1095ac7f18487eab87d20fcfadba2fed47859b36733029099b4dd9625dcd07e8",
+    "okStreak": 4,
+    "saved": "2026-12-18"
   },
   "https://creditcards.chase.com/business-credit-cards/southwest/performance-business": {
     "changed": "2026-12-14",
@@ -323,12 +323,12 @@
     "saved": "2026-12-14"
   },
   "https://creditcards.chase.com/business-credit-cards/world-of-hyatt/hyatt-business-card": {
-    "changed": "2026-12-07",
-    "checked": "2026-12-14",
+    "changed": "2026-12-18",
+    "checked": "2026-12-18",
     "failing": false,
-    "hash": "9e6c9e4bc410a110b4e224bae6ec72481228242c6a8fe532f6159a8987393729",
-    "okStreak": 2,
-    "saved": null
+    "hash": "b538f5b7a6bb2685301839021770e509a5bad40070c3bfc2b2f7bb5264f9d84f",
+    "okStreak": 3,
+    "saved": "2026-12-18"
   },
   "https://creditcards.chase.com/cash-back-credit-cards/freedom/flex": {
     "changed": "2026-12-16",
@@ -499,12 +499,12 @@
     "saved": null
   },
   "https://creditcards.chase.com/travel-credit-cards/world-of-hyatt-credit-card": {
-    "changed": "2026-12-07",
-    "checked": "2026-12-14",
+    "changed": "2026-12-18",
+    "checked": "2026-12-18",
     "failing": false,
-    "hash": "cb8a7bc2010e6bf85a9ae133e3a82d834d739ca43feb132ee7802b6d1e294e01",
-    "okStreak": 3,
-    "saved": null
+    "hash": "5514e48dd3597f4295243aa28e8aef830f1724567c4d31bd75047f368c995218",
+    "okStreak": 5,
+    "saved": "2026-12-18"
   },
   "https://creditcards.wellsfargo.com/active-cash-credit-card/": {
     "changed": "2026-12-07",
