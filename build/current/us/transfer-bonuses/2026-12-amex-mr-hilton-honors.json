@@ -1,0 +1,39 @@
+{
+  "id": "us/transfer-bonuses/2026-12-amex-mr-hilton-honors",
+  "as_of": "2026-12-19",
+  "state": {
+    "$schema": "https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0/schema/v0/transfer-bonus.schema.json",
+    "id": "us/transfer-bonuses/2026-12-amex-mr-hilton-honors",
+    "end": "2026-12-31",
+    "percent": 30,
+    "sources": [
+      {
+        "accessed": "2026-12-14",
+        "archive_url": null,
+        "kind": "blog",
+        "quote": null,
+        "type": "secondary",
+        "url": "https://frequentmiler.com/amex-membership-rewards-hilton-honors-30-percent-transfer-bonus/"
+      },
+      {
+        "accessed": "2026-12-14",
+        "archive_url": null,
+        "kind": "blog",
+        "quote": null,
+        "type": "secondary",
+        "url": "https://onemileatatime.com/deals/amex-hilton-transfer-bonus/"
+      },
+      {
+        "accessed": "2026-12-14",
+        "archive_url": null,
+        "kind": "blog",
+        "quote": null,
+        "type": "secondary",
+        "url": "https://www.doctorofcredit.com/american-express-transfer-bonus-30-to-hilton-honors-12-6-7/"
+      }
+    ],
+    "start": "2026-12-14",
+    "targeted": false,
+    "transfer": "us/transfers/amex-mr/hilton-honors"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "id": "global/transfers/etihad-guest/world-of-hyatt",
+  "as_of": "2026-12-19",
+  "state": {
+    "annual_cap": null,
+    "block_bonus": null,
+    "fee": null,
+    "from": "global/programs/etihad-guest",
+    "increment": null,
+    "minimum": 5000,
+    "ratio": {
+      "from": 5,
+      "to": 2
+    },
+    "ratio_by_card": null,
+    "requires_any_card": [],
+    "status": "active",
+    "to": "global/programs/world-of-hyatt",
+    "transfer_time": null
+  },
+  "verified": true
+}
