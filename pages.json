@@ -1,683 +1,681 @@
 {
   "https://10xtravel.com/aegean-airlines-milesbonus-award-charts/": {
-    "changed": "2026-12-14",
-    "checked": "2026-12-14",
+    "changed": "2026-12-19",
+    "checked": "2026-12-19",
     "failing": false,
-    "hash": "cbc4637e523f9537e90f052e5a010de6f1d729e7dd3ffdf0883662b9c7c9d597",
-    "okStreak": 1,
+    "hash": "aa43256b220d04286d02afb6bfe57dad917fb261887fd7da2fb8eefab1b6eb04",
+    "okStreak": 2,
     "saved": null
   },
   "https://10xtravel.com/asiana-airlines-asiana-club-award-charts/": {
-    "changed": "2026-12-14",
-    "checked": "2026-12-14",
+    "changed": "2026-12-19",
+    "checked": "2026-12-19",
     "failing": false,
-    "hash": "106dff9c4c08275078db5069f9500b93ddb19f07517ca8b44fc7d2bec3e16e57",
-    "okStreak": 1,
-    "saved": null
+    "hash": "9646d822aeba41601e2c6d24d3fd0008310497eb439a332e725aca77db2a587f",
+    "okStreak": 2,
+    "saved": "2026-12-19"
   },
   "https://10xtravel.com/copa-airlines-connectmiles-award-charts/": {
-    "changed": "2026-12-14",
-    "checked": "2026-12-14",
+    "changed": "2026-12-19",
+    "checked": "2026-12-19",
     "failing": false,
-    "hash": "d127fc52d9850f343768618a14c1f8e43798ee7b3a76038a39e667f45ae62225",
-    "okStreak": 1,
-    "saved": null
+    "hash": "cdb58af69044abeb9bc18af225983b48341be81d7c1aab70ec2215c6a4ad671c",
+    "okStreak": 2,
+    "saved": "2026-12-19"
   },
   "https://10xtravel.com/etihad-guest-award-charts/": {
-    "changed": "2026-12-14",
-    "checked": "2026-12-14",
+    "changed": "2026-12-19",
+    "checked": "2026-12-19",
     "failing": false,
-    "hash": "6f99fa5d519c7f3eddb450847d93566d689b195dad4059b741d2b82e650a8d14",
-    "okStreak": 1,
+    "hash": "016f94419b6604d8a0fd5b605c8e52b6ae73f60203be660b32e980b0fb07f5b8",
+    "okStreak": 2,
     "saved": null
   },
   "https://10xtravel.com/eva-air-infinity-mileagelands-award-charts/": {
-    "changed": "2026-12-14",
-    "checked": "2026-12-14",
+    "changed": "2026-12-19",
+    "checked": "2026-12-19",
     "failing": false,
-    "hash": "8cb140cd6a478ac601c93b07bdc88add79a8be8adfc05d80332935d775f143d8",
-    "okStreak": 1,
+    "hash": "12d3104d9eb9cba6e9363c90d797c176180cd3cd7ebe246a8d77542c8fa2df9a",
+    "okStreak": 2,
     "saved": null
   },
   "https://10xtravel.com/jal-mileage-bank-award-charts/": {
-    "changed": "2026-12-14",
-    "checked": "2026-12-14",
+    "changed": "2026-12-19",
+    "checked": "2026-12-19",
     "failing": false,
-    "hash": "11a0bd44a53134dd7227f0e9ae404532ae3a723bddad3afcefb4c0325eec22a3",
-    "okStreak": 1,
-    "saved": null
+    "hash": "fc06d7d1439bc1e18c1b31f577b1c3041cd7e3fcff47e1066044123f7698a3ee",
+    "okStreak": 2,
+    "saved": "2026-12-19"
   },
   "https://10xtravel.com/turkish-airlines-award-charts/": {
-    "changed": "2026-12-14",
-    "checked": "2026-12-14",
+    "changed": "2026-12-19",
+    "checked": "2026-12-19",
     "failing": false,
-    "hash": "32e1083b6ffcfb4237339f2e9b75a923151bb6124643f93278724f988780cd07",
-    "okStreak": 1,
+    "hash": "60ccf69d9acad7556df68323164075825a4c2d1d7ba75eae12244bcfabd38b94",
+    "okStreak": 2,
     "saved": null
   },
   "https://10xtravel.com/vueling-club-program-guide/": {
-    "changed": "2026-12-14",
-    "checked": "2026-12-14",
+    "changed": "2026-12-19",
+    "checked": "2026-12-19",
     "failing": false,
-    "hash": "3ee0c586856a78ed23ef6de4b93e4c10faefde3c6c0bffc4fe7ca9d8de79eec4",
-    "okStreak": 1,
-    "saved": null
+    "hash": "9d97d9e560908925adfa45c5645c7d9ba0bee126b5786dbe5a002d1d6b2432d2",
+    "okStreak": 2,
+    "saved": "2026-12-19"
   },
   "https://aaronmileseng.com/en/aeroplan-guide-en/": {
-    "changed": "2026-12-14",
-    "checked": "2026-12-14",
+    "changed": "2026-12-19",
+    "checked": "2026-12-19",
     "failing": false,
-    "hash": "664133be6f4faaa7dfedd2af77978bc697466bfdd1270f770f19ec75b719155f",
-    "okStreak": 1,
-    "saved": null
+    "hash": "f53dd4a6108a8defbfb6f21a4464e85d6d67698783a51609ce5b0ad5d1085230",
+    "okStreak": 2,
+    "saved": "2026-12-19"
   },
   "https://aaronmileseng.com/en/eva-air-infinity-mileagelands-guide-en/": {
-    "changed": "2026-12-14",
-    "checked": "2026-12-14",
+    "changed": "2026-12-19",
+    "checked": "2026-12-19",
     "failing": false,
-    "hash": "64f850f369bc4b8d12c19d5e823c17c472ce7f253ccaa2b844e04af78cc78a1f",
-    "okStreak": 1,
+    "hash": "1eb02a637dc4f6a4e3b3fb7024ee6d636341bbe4c22802e852252f50a4b7dc8b",
+    "okStreak": 2,
     "saved": null
   },
   "https://all.accor.com/a/en/loyalty-program/legal/terms-and-conditions.html": {
     "changed": "2026-12-14",
-    "checked": "2026-12-14",
+    "checked": "2026-12-19",
     "failing": false,
     "hash": "e874888fdb5fec2d14c45f9f86a72a9f00991fb0421e156dee1b611387cc9a21",
-    "okStreak": 1,
+    "okStreak": 2,
     "saved": null
   },
   "https://all.accor.com/a/en/offers/meapac/save-with-reward-points.html": {
     "changed": "2026-12-14",
-    "checked": "2026-12-14",
+    "checked": "2026-12-19",
     "failing": false,
     "hash": "e5bf79929f90a194392ff104aa406977e4f10e79287f688b30326bda84fbc0fc",
-    "okStreak": 1,
+    "okStreak": 2,
     "saved": null
   },
   "https://awardfares.com/blog/aadvantage-guide/": {
-    "changed": "2026-12-14",
-    "checked": "2026-12-14",
+    "changed": "2026-12-19",
+    "checked": "2026-12-19",
     "failing": false,
-    "hash": "b551eb6ae8370e99e3666a55618bd2ca84eb0c7f75fcb77707e0a4d31dbe7253",
-    "okStreak": 1,
+    "hash": "41301b37b234ad987b9bd7940296ebe6141c25ed96ef1b1d70c5f1b3e1998fd6",
+    "okStreak": 2,
     "saved": null
   },
   "https://awardfares.com/blog/miles-and-smiles-guide/": {
-    "changed": "2026-12-14",
-    "checked": "2026-12-14",
+    "changed": "2026-12-19",
+    "checked": "2026-12-19",
     "failing": false,
-    "hash": "78fa700227cf1642235d10676fc7b383d4d1e2ae698417ab876d88e857c6302d",
-    "okStreak": 1,
+    "hash": "f914af6b4dd7e04a99119ea1d40b4ba1c29d88bb25a8acfd788841078690e265",
+    "okStreak": 2,
     "saved": null
   },
   "https://awardtravelfinder.com/award-charts/british-airways": {
-    "changed": "2026-12-14",
-    "checked": "2026-12-14",
+    "changed": "2026-12-19",
+    "checked": "2026-12-19",
     "failing": false,
-    "hash": "ca0763dd3883d72c6d6004c54e3ab2c6d46f9ccb5f40a5e3ba0d068fb4980458",
-    "okStreak": 1,
+    "hash": "64aa2aba81445e99655995e796675c09415ced8a55e6b68335121111290f8a59",
+    "okStreak": 2,
     "saved": null
   },
   "https://awardtravelfinder.com/award-charts/qantas": {
-    "changed": "2026-12-14",
-    "checked": "2026-12-14",
+    "changed": "2026-12-19",
+    "checked": "2026-12-19",
     "failing": false,
-    "hash": "f44b355d999181b2520b4485bcf1d3d88ec48bbe6cb070ff2265f7f447cd9c86",
-    "okStreak": 1,
+    "hash": "c9662279cab0bcf06227c8c92b2e89689045540bddf6b5b0414efe4eb2f8354a",
+    "okStreak": 2,
     "saved": null
   },
   "https://awardtravelfinder.com/singapore-krisflyer-guides": {
     "changed": "2026-12-14",
-    "checked": "2026-12-14",
+    "checked": "2026-12-19",
     "failing": false,
     "hash": "7b2cec8d55f8042eba8300516dec456b145e41d75078e2981ab8145f39e004f8",
-    "okStreak": 1,
+    "okStreak": 2,
     "saved": null
   },
   "https://awardwallet.com/airlines/american-aadvantage/aa-award-chart/": {
-    "changed": "2026-12-14",
-    "checked": "2026-12-14",
+    "changed": "2026-12-19",
+    "checked": "2026-12-19",
     "failing": false,
-    "hash": "286113815750b4b31039ec7e1d981a10e2493d3afd2fd144079c8db0e91aea1f",
-    "okStreak": 1,
+    "hash": "a146ba1d38070eee2da7fc50187cfd12b3f669d1c97cc8b95100674f1b1e619f",
+    "okStreak": 2,
     "saved": null
   },
   "https://awardwallet.com/airlines/asiana-award-stopover-routing-rules/": {
-    "changed": "2026-12-14",
-    "checked": "2026-12-14",
+    "changed": "2026-12-19",
+    "checked": "2026-12-19",
     "failing": false,
-    "hash": "88a27b622eba5ec6854fc168f585d2b86f0d55525153cb3b2e2f20291a5354b6",
-    "okStreak": 1,
-    "saved": null
+    "hash": "b2cce4e9dd62e928e468e95d31b1423f2677657fd12f81321ee5799b0379cd52",
+    "okStreak": 2,
+    "saved": "2026-12-19"
   },
   "https://awardwallet.com/airlines/korean-air-award-chart/": {
-    "changed": "2026-12-14",
-    "checked": "2026-12-14",
+    "changed": "2026-12-19",
+    "checked": "2026-12-19",
     "failing": false,
-    "hash": "19603df4be55d9265abb7a43cff00d01318fa242d546563e1f739f5159ddb2de",
-    "okStreak": 1,
+    "hash": "ec782bdc0c8c3f389fa41fa63c879c6501cf310e70ca5faadf88ba646c0b8541",
+    "okStreak": 2,
     "saved": null
   },
   "https://awardwallet.com/news/airlines/emirates-partner-award-chart-changes-2026": {
-    "changed": "2026-12-14",
-    "checked": "2026-12-14",
+    "changed": "2026-12-19",
+    "checked": "2026-12-19",
     "failing": false,
-    "hash": "c246044ed6cc568d0136b785b463c9fe29a664f8684ad1ffc735d7b417e9dd31",
-    "okStreak": 1,
+    "hash": "5e7ece5026b0507345f44d2db383a1a5ef76460267dd2183cdd65df0e6200b8c",
+    "okStreak": 2,
     "saved": null
   },
   "https://awardwallet.com/news/flying-blue/award-pricing-changes-2023/": {
-    "changed": "2026-12-14",
-    "checked": "2026-12-14",
+    "changed": "2026-12-19",
+    "checked": "2026-12-19",
     "failing": false,
-    "hash": "1028706684774e54050d503b39a700afbaa65a9aac25131f6f41525697818952",
-    "okStreak": 1,
-    "saved": null
+    "hash": "6920710c3b29fc039a12413a3ee1eb5b7c1d72a0ff70d3e629f00ea5fe09c0f2",
+    "okStreak": 2,
+    "saved": "2026-12-19"
   },
   "https://business.bankofamerica.com/en/credit-cards/atmos-rewards": {
-    "changed": null,
-    "checked": "2026-12-14",
+    "changed": "2026-12-19",
+    "checked": "2026-12-19",
     "failing": false,
-    "hash": null,
-    "okStreak": 1,
-    "pendingRemovals": [
-      "/earn/alaska-hawaiian"
-    ],
-    "saved": null
+    "hash": "c7da09d4bca1082879de43ff7ffabdc23268cac40001872d00133d6b7c94e68b",
+    "okStreak": 2,
+    "saved": "2026-12-19"
   },
   "https://cards.barclaycardus.com/banking/cards/emirates-skywards-premium-world-elite-mastercard/": {
     "changed": "2026-12-14",
-    "checked": "2026-12-14",
+    "checked": "2026-12-19",
     "failing": false,
     "hash": "ad97e6becb9e71e743979780c98e6dbcfa17a81feebfb3e14d27f795e26a6582",
-    "okStreak": 1,
+    "okStreak": 2,
     "saved": null
   },
   "https://cards.barclaycardus.com/banking/cards/emirates-skywards-rewards-world-elite-mastercard/": {
     "changed": "2026-12-14",
-    "checked": "2026-12-14",
+    "checked": "2026-12-19",
     "failing": false,
     "hash": "60301f4d997c2cce57a0f863b3fe797eb6aef4891e44aae7098849517ba03e9e",
-    "okStreak": 1,
+    "okStreak": 2,
     "saved": null
   },
   "https://cards.barclaycardus.com/banking/cards/frontier-airlines-world-mastercard/": {
     "changed": "2026-12-14",
-    "checked": "2026-12-14",
+    "checked": "2026-12-19",
     "failing": false,
     "hash": "f1cd34f0fc48059aaea0b0e7a84e17a9c10528305bf956d9549c4c26077f1229",
-    "okStreak": 1,
+    "okStreak": 2,
     "saved": null
   },
   "https://cards.barclaycardus.com/banking/cards/jetblue-business-card/": {
     "changed": "2026-12-14",
-    "checked": "2026-12-14",
+    "checked": "2026-12-19",
     "failing": false,
     "hash": "2d1e3fa83738d2e562db539052042bcaa5a26d69f983d5ece9f883ccd1be0a63",
-    "okStreak": 1,
+    "okStreak": 2,
     "saved": null
   },
   "https://cards.barclaycardus.com/banking/cards/jetblue-plus-card/": {
     "changed": "2026-12-14",
-    "checked": "2026-12-14",
+    "checked": "2026-12-19",
     "failing": false,
     "hash": "2597413926e7a83e843c6fd6a11e59c053458811819e827f58087c3437e7b72e",
-    "okStreak": 1,
+    "okStreak": 2,
     "saved": null
   },
   "https://cards.barclaycardus.com/banking/cards/jetblue-premier-card/": {
     "changed": "2026-12-14",
-    "checked": "2026-12-14",
+    "checked": "2026-12-19",
     "failing": false,
     "hash": "81b23c0399220db3d6b11a3ae7cfd0cce175502ab3eab94f69e31bc7ff31b6ad",
-    "okStreak": 1,
+    "okStreak": 2,
     "saved": null
   },
   "https://cards.barclaycardus.com/banking/cards/lufthansa-miles-more-world-elite-mastercard/": {
     "changed": "2026-12-14",
-    "checked": "2026-12-14",
+    "checked": "2026-12-19",
     "failing": false,
     "hash": "4f15188e04cc8ce3a9ff0c6408b908866b0ce91530a5c5deb42ed86e6ebe35ef",
-    "okStreak": 1,
+    "okStreak": 2,
     "saved": null
   },
   "https://cmsbusiness.aeromexicorewards.com/mx/corp/utiliza/boletos-rewards/boletos-rewards/": {
     "changed": "2026-12-14",
-    "checked": "2026-12-14",
+    "checked": "2026-12-19",
     "failing": false,
     "hash": "1202e268e732aa84623aa7d5c82b6fcdcb61a52c877189875be67c7938ac5c37",
-    "okStreak": 1,
+    "okStreak": 2,
     "saved": null
   },
   "https://creditcards.chase.com/business-credit-cards/IHG/business": {
     "changed": "2026-12-07",
-    "checked": "2026-12-14",
+    "checked": "2026-12-19",
     "failing": false,
     "hash": "ad58a7b4df6d32b860118afab8fc7cc9cc044db8db7bdb0970e5c1e929d05f64",
-    "okStreak": 2,
+    "okStreak": 3,
     "saved": "2026-12-07"
   },
   "https://creditcards.chase.com/business-credit-cards/ink/business-preferred": {
-    "changed": "2026-12-14",
-    "checked": "2026-12-14",
+    "changed": "2026-12-19",
+    "checked": "2026-12-19",
     "failing": false,
-    "hash": "1cabd31d4b81182c24481c885433affd98a10ad90198756b1971a7f0d63b9bd4",
-    "okStreak": 3,
+    "hash": "9295910c52a7b2c2596d38c9c30a1e057fd4b2ee11b3dad09d190d8d3f966d52",
+    "okStreak": 4,
     "saved": "2026-12-14"
   },
   "https://creditcards.chase.com/business-credit-cards/ink/cash": {
-    "changed": "2026-12-14",
-    "checked": "2026-12-14",
+    "changed": "2026-12-19",
+    "checked": "2026-12-19",
     "failing": false,
-    "hash": "773c8e8a23c9fa4d6ff22822e5db6f07e9d357f5b8b1fd3ce4d6def8365dd3f4",
-    "okStreak": 3,
+    "hash": "05b59db3b3a32e25023650c6a3897b3a42f82a59cf2da6228c4e3325edc84c54",
+    "okStreak": 4,
     "saved": "2026-12-14"
   },
   "https://creditcards.chase.com/business-credit-cards/ink/unlimited": {
     "changed": "2026-12-14",
-    "checked": "2026-12-14",
+    "checked": "2026-12-19",
     "failing": false,
     "hash": "6dc03182ed8900dd943da17e0e7a9e113a5de954a4dd36ddd787c132cc035aa9",
-    "okStreak": 3,
+    "okStreak": 4,
     "saved": "2026-12-02"
   },
   "https://creditcards.chase.com/business-credit-cards/sapphire/reserve": {
     "changed": "2026-12-18",
-    "checked": "2026-12-18",
+    "checked": "2026-12-19",
     "failing": false,
     "hash": "1095ac7f18487eab87d20fcfadba2fed47859b36733029099b4dd9625dcd07e8",
-    "okStreak": 4,
+    "okStreak": 5,
     "saved": "2026-12-18"
   },
   "https://creditcards.chase.com/business-credit-cards/southwest/performance-business": {
-    "changed": "2026-12-14",
-    "checked": "2026-12-14",
+    "changed": "2026-12-19",
+    "checked": "2026-12-19",
     "failing": false,
-    "hash": "b534fc1ee6e16d1d0524a9ad11380dff32b9979f2c0cdeee6011540aaddf7a68",
-    "okStreak": 3,
+    "hash": "e40ed79706e6b4da43b0863128fdea49474a60865047ba2bb0cf41a265d6f54d",
+    "okStreak": 4,
     "saved": null
   },
   "https://creditcards.chase.com/business-credit-cards/southwest/premier-business": {
-    "changed": "2026-12-07",
-    "checked": "2026-12-14",
+    "changed": "2026-12-19",
+    "checked": "2026-12-19",
     "failing": false,
-    "hash": "e78d7f76deaab487f61eb9f543e0cf715a160e9f2a48d4c2519e2e111ddbf2b0",
-    "okStreak": 3,
+    "hash": "b5d48880599cc411741d024edb88e6f7d182ea4e9455cb49539535ac22b50364",
+    "okStreak": 4,
     "saved": "2026-12-07"
   },
   "https://creditcards.chase.com/business-credit-cards/united/united-business-card": {
-    "changed": "2026-12-07",
-    "checked": "2026-12-14",
+    "changed": "2026-12-19",
+    "checked": "2026-12-19",
     "failing": false,
-    "hash": "e40ab76245b1f822102f61483fab7a187c4cae8d4c59f2e608826e565cdf2017",
-    "okStreak": 2,
+    "hash": "9ca06a2ee55e8c54eabf00b74f0a7b7f534fa10126f8f6db1f3754e700583066",
+    "okStreak": 3,
     "saved": null
   },
   "https://creditcards.chase.com/business-credit-cards/united/united-club-business": {
     "changed": "2026-12-14",
-    "checked": "2026-12-14",
+    "checked": "2026-12-19",
     "failing": false,
     "hash": "ae9bcf90acd504abb89e2cd7f422d02afe82176b0ae168423a0ed77cc34a666e",
-    "okStreak": 2,
+    "okStreak": 3,
     "saved": "2026-12-14"
   },
   "https://creditcards.chase.com/business-credit-cards/world-of-hyatt/hyatt-business-card": {
     "changed": "2026-12-18",
-    "checked": "2026-12-18",
+    "checked": "2026-12-19",
     "failing": false,
     "hash": "b538f5b7a6bb2685301839021770e509a5bad40070c3bfc2b2f7bb5264f9d84f",
-    "okStreak": 3,
+    "okStreak": 4,
     "saved": "2026-12-18"
   },
   "https://creditcards.chase.com/cash-back-credit-cards/freedom/flex": {
-    "changed": "2026-12-16",
-    "checked": "2026-12-16",
+    "changed": "2026-12-19",
+    "checked": "2026-12-19",
     "failing": false,
-    "hash": "a8202a69381c3f96fac2a17d777fce7c1e82142dea81a0d2ad0a3fe1cb05d135",
-    "okStreak": 5,
-    "saved": "2026-12-16"
+    "hash": "8015305505a4688907a061c4688ed0619e09b6c9e9e1765f7b9d0aea48a62dd9",
+    "okStreak": 6,
+    "saved": "2026-12-19"
   },
   "https://creditcards.chase.com/cash-back-credit-cards/freedom/unlimited": {
-    "changed": "2026-12-14",
-    "checked": "2026-12-14",
+    "changed": "2026-12-19",
+    "checked": "2026-12-19",
     "failing": false,
-    "hash": "61f89fe8125ee4f3582fa2acda10b505376b1004dc353ee21f90e0252c15e3e9",
-    "okStreak": 3,
+    "hash": "82d89df6348645a41afcb48a6afcec05d459fe6da5d48ca00ed8deedaa2e17e8",
+    "okStreak": 4,
     "saved": "2026-12-14"
   },
   "https://creditcards.chase.com/rewards-credit-cards/sapphire/preferred": {
-    "changed": "2026-12-14",
-    "checked": "2026-12-14",
+    "changed": "2026-12-19",
+    "checked": "2026-12-19",
     "failing": false,
-    "hash": "be7473dca1c6329f778a747e9f3b2b258630761cca1a22d2386f04c21dc395f9",
-    "okStreak": 5,
-    "saved": "2026-12-14"
+    "hash": "f4ea97f5555a2640f686a85e9f5f174a6ea1a7ea0e4a335a2b26af1d0985441a",
+    "okStreak": 6,
+    "saved": "2026-12-19"
   },
   "https://creditcards.chase.com/rewards-credit-cards/sapphire/reserve": {
-    "changed": "2026-12-14",
-    "checked": "2026-12-14",
+    "changed": "2026-12-19",
+    "checked": "2026-12-19",
     "failing": false,
-    "hash": "7082f98f143d4909b30b84396acf414c9732052b0d6771c6199884d676ba2f55",
-    "okStreak": 5,
-    "saved": null
+    "hash": "a12751bb55b1d3d24aab4725a5dfe5d8afd4fa2f0230e096f416aa5319bdc77a",
+    "okStreak": 6,
+    "saved": "2026-12-19"
   },
   "https://creditcards.chase.com/travel-credit-cards/aircanada/aeroplan": {
-    "changed": "2026-12-10",
-    "checked": "2026-12-14",
+    "changed": "2026-12-19",
+    "checked": "2026-12-19",
     "failing": false,
-    "hash": "48a29b1f60c2f2ca0a84bdec9cef83d505bd477673e339c1ed93d25f46c12b3d",
-    "okStreak": 2,
-    "saved": null
+    "hash": "9e74d330dd003bcbd6afb8109b8be201c9a95df07cae2d80353ef3463cdcbf39",
+    "okStreak": 3,
+    "saved": "2026-12-19"
   },
   "https://creditcards.chase.com/travel-credit-cards/avios/aer-lingus": {
-    "changed": "2026-12-14",
-    "checked": "2026-12-14",
+    "changed": "2026-12-19",
+    "checked": "2026-12-19",
     "failing": false,
-    "hash": "8a87fa97282bc5ca1dacfbdafb67d0451901d49d6042f9aec3241a35a9bb5a5f",
-    "okStreak": 2,
-    "saved": "2026-12-07"
+    "hash": "487abcc2491fc2fbea18bbb7b357c72841bc2fa4a41a7921241c3b48b73a3752",
+    "okStreak": 3,
+    "saved": "2026-12-19"
   },
   "https://creditcards.chase.com/travel-credit-cards/avios/british-airways": {
-    "changed": "2026-12-14",
-    "checked": "2026-12-14",
+    "changed": "2026-12-19",
+    "checked": "2026-12-19",
     "failing": false,
-    "hash": "80b13a511ba8d289743c6c86a3a3c6bcb78b2e13e1831920fe49cdf4935e838e",
-    "okStreak": 2,
-    "saved": null
+    "hash": "caafb4e1c71c31669b26cff52357cbe381daa31a656d20afa96bcba0104d0a2a",
+    "okStreak": 3,
+    "saved": "2026-12-19"
   },
   "https://creditcards.chase.com/travel-credit-cards/avios/iberia": {
-    "changed": "2026-12-07",
-    "checked": "2026-12-14",
+    "changed": "2026-12-19",
+    "checked": "2026-12-19",
     "failing": false,
-    "hash": "82ab00e49038c7ba1f0b6879090f1d1c9e651d8aff5c892bf39312406fce60c9",
-    "okStreak": 2,
-    "saved": "2026-12-07"
+    "hash": "c5ab8bbc023b894daa435b53ba97419e48b07596de4852dfad3ff46027764c52",
+    "okStreak": 3,
+    "saved": "2026-12-19"
   },
   "https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/one-rewards": {
-    "changed": "2026-12-07",
-    "checked": "2026-12-14",
+    "changed": "2026-12-19",
+    "checked": "2026-12-19",
     "failing": false,
-    "hash": "136f0f218d015ebe4f3f5726cc702bc2df0977cd6b32f6da8b803160dcbfe3c9",
-    "okStreak": 2,
+    "hash": "09800f5a1e71f968be7975d064e76baf15c1251cce1f5ec395585b446b676e17",
+    "okStreak": 3,
     "saved": null
   },
   "https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/premier": {
-    "changed": "2026-12-07",
-    "checked": "2026-12-14",
+    "changed": "2026-12-19",
+    "checked": "2026-12-19",
     "failing": false,
-    "hash": "601ee5ebe839490b27730f00c90938096b8c5563553a5e598524f96767195018",
-    "okStreak": 2,
+    "hash": "9a58095285996cd31b15cc126e0b6bb4f84d086f5f90c2d49499347a3a018a4c",
+    "okStreak": 3,
     "saved": null
   },
   "https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/premier-select": {
     "changed": "2026-12-14",
-    "checked": "2026-12-14",
+    "checked": "2026-12-19",
     "failing": false,
     "hash": "ed256ba438189599d87eda9c256821120749cfb6427a9d641fbb4003a1f877ed",
-    "okStreak": 1,
+    "okStreak": 2,
     "saved": null
   },
   "https://creditcards.chase.com/travel-credit-cards/marriott-bonvoy/bold": {
     "changed": "2026-12-07",
-    "checked": "2026-12-14",
+    "checked": "2026-12-19",
     "failing": false,
     "hash": "30583ea1040996a99cb80bfc49f7f3f35007321a75c424fe5ebcc040e40e207b",
-    "okStreak": 2,
+    "okStreak": 3,
     "saved": "2026-12-07"
   },
   "https://creditcards.chase.com/travel-credit-cards/marriott-bonvoy/boundless": {
-    "changed": "2026-12-07",
-    "checked": "2026-12-14",
+    "changed": "2026-12-19",
+    "checked": "2026-12-19",
     "failing": false,
-    "hash": "7be647125976f2375f344a4502c54006218431128f0bb9ec07bb8bae5b73df1d",
-    "okStreak": 2,
-    "saved": null
+    "hash": "b8f7555c480d64563a70a7965e3c3baee7340aed553cd8ef3fce294efa544ec6",
+    "okStreak": 3,
+    "saved": "2026-12-19"
   },
   "https://creditcards.chase.com/travel-credit-cards/marriott-bonvoy/bountiful": {
-    "changed": "2026-12-14",
-    "checked": "2026-12-14",
+    "changed": "2026-12-19",
+    "checked": "2026-12-19",
     "failing": false,
-    "hash": "26213ebddc1efff1d9d51dd4ed84e60d2b94e76146ee6c94131df3a948d86e9c",
-    "okStreak": 2,
-    "saved": null
+    "hash": "24c183792d6315d0232fb1643553f4199b068ca112e39ce17e6c1cdfb748202e",
+    "okStreak": 3,
+    "saved": "2026-12-19"
   },
   "https://creditcards.chase.com/travel-credit-cards/southwest/plus": {
-    "changed": "2026-12-14",
-    "checked": "2026-12-14",
+    "changed": "2026-12-19",
+    "checked": "2026-12-19",
     "failing": false,
-    "hash": "a5114772f19ebe4d438296e5157bd0cd70154102665de0dfe0acde84981eee31",
-    "okStreak": 4,
+    "hash": "ded216ba4ee7cb9bba59a11dfe2d437ec907304ab27bbbbe53326e7260bda6db",
+    "okStreak": 5,
     "saved": "2026-12-08"
   },
   "https://creditcards.chase.com/travel-credit-cards/southwest/premier": {
-    "changed": "2026-12-09",
-    "checked": "2026-12-14",
+    "changed": "2026-12-19",
+    "checked": "2026-12-19",
     "failing": false,
-    "hash": "b1f61d657516b5ae0c7090d5fb64ff8160c29c4133e0e277af4333f03b0dfffb",
-    "okStreak": 4,
+    "hash": "9278083ccd4eceb26a46e44684088652607bece7509506d7f177058d3baa7d57",
+    "okStreak": 5,
     "saved": "2026-12-09"
   },
   "https://creditcards.chase.com/travel-credit-cards/southwest/priority": {
-    "changed": "2026-12-07",
-    "checked": "2026-12-14",
+    "changed": "2026-12-19",
+    "checked": "2026-12-19",
     "failing": false,
-    "hash": "62ce0c76315ce8f00eaa9cdfd6028a35ac43f469e1429401e8e7e8c292a688e0",
-    "okStreak": 4,
+    "hash": "88c600645983c93c699e42dabfe321ba491e1b287beb6a96a67f4c1d7f09ab00",
+    "okStreak": 5,
     "saved": "2026-12-07"
   },
   "https://creditcards.chase.com/travel-credit-cards/united/club-infinite": {
     "changed": "2026-12-14",
-    "checked": "2026-12-14",
+    "checked": "2026-12-19",
     "failing": false,
     "hash": "68364af57e6bad73faf4e6070d6e90948a054665f6d013dbbe29fb352486a10e",
-    "okStreak": 2,
+    "okStreak": 3,
     "saved": null
   },
   "https://creditcards.chase.com/travel-credit-cards/united/united-explorer": {
-    "changed": "2026-12-07",
-    "checked": "2026-12-14",
+    "changed": "2026-12-19",
+    "checked": "2026-12-19",
     "failing": false,
-    "hash": "c9594468a0fa2f432af4c3404365aa9b118934000975201c875a4feac2ddd2f8",
-    "okStreak": 2,
+    "hash": "b13bdf8f780274ff897acb9f8106b7cf4813d6dd3ab89690906e890c3985cbb7",
+    "okStreak": 3,
     "saved": null
   },
   "https://creditcards.chase.com/travel-credit-cards/united/united-gateway": {
-    "changed": "2026-12-14",
-    "checked": "2026-12-14",
+    "changed": "2026-12-19",
+    "checked": "2026-12-19",
     "failing": false,
-    "hash": "20b1cc15524b41c53be82451f4cf02fcd5b66729735416f8bbe695b5c959e33e",
-    "okStreak": 2,
-    "saved": null
+    "hash": "ef3ce157bdefc259a443ece84361b0752e6631f03f0d020abfc598974b261350",
+    "okStreak": 3,
+    "saved": "2026-12-19"
   },
   "https://creditcards.chase.com/travel-credit-cards/united/united-quest": {
     "changed": "2026-12-07",
-    "checked": "2026-12-14",
+    "checked": "2026-12-19",
     "failing": false,
     "hash": "1576a89b3aa510a5fb357443fcb9e8ccfb71c25b0f2d3b30ceb9cf20481c3cc1",
-    "okStreak": 2,
+    "okStreak": 3,
     "saved": null
   },
   "https://creditcards.chase.com/travel-credit-cards/world-of-hyatt-credit-card": {
     "changed": "2026-12-18",
-    "checked": "2026-12-18",
+    "checked": "2026-12-19",
     "failing": false,
     "hash": "5514e48dd3597f4295243aa28e8aef830f1724567c4d31bd75047f368c995218",
-    "okStreak": 5,
+    "okStreak": 6,
     "saved": "2026-12-18"
   },
   "https://creditcards.wellsfargo.com/active-cash-credit-card/": {
-    "changed": "2026-12-07",
-    "checked": "2026-12-14",
+    "changed": "2026-12-19",
+    "checked": "2026-12-19",
     "failing": false,
-    "hash": "5e3025f412ace398b0c2da2accd7c787364be0bc6252a444634786bf85d951bc",
-    "okStreak": 2,
-    "saved": "2026-12-07"
+    "hash": "d17f26dcc3f75dd7e9d2926450cb02c07d4f398b9e3070b05189d884678edcb2",
+    "okStreak": 3,
+    "saved": "2026-12-19"
   },
   "https://creditcards.wellsfargo.com/autograph-journey-visa-credit-card/": {
     "changed": "2026-12-07",
-    "checked": "2026-12-14",
+    "checked": "2026-12-19",
     "failing": false,
     "hash": "7cd6ba4858661589e75e4df7eecdc0c25ead7401db7a444180b02c0790aec4e8",
-    "okStreak": 2,
+    "okStreak": 3,
     "saved": "2026-12-07"
   },
   "https://creditcards.wellsfargo.com/autograph-visa-credit-card/": {
-    "changed": "2026-12-14",
-    "checked": "2026-12-14",
+    "changed": "2026-12-19",
+    "checked": "2026-12-19",
     "failing": false,
-    "hash": "00b485a558b3b692799119c8ef04bd3dba9b3d4650ef26f5cb0f0698c6cd637e",
-    "okStreak": 2,
-    "saved": "2026-12-07"
+    "hash": "5e7b0dd5cc6ebd89497777c21d7fccf1199af26c16665a601be03b7b4b42b763",
+    "okStreak": 3,
+    "saved": "2026-12-19"
   },
   "https://creditcards.wellsfargo.com/business-credit-cards/signify-business-cash-credit-card/": {
-    "changed": "2026-12-07",
-    "checked": "2026-12-14",
+    "changed": "2026-12-19",
+    "checked": "2026-12-19",
     "failing": false,
-    "hash": "9225617ee5f62e795ce23809db53ac417b02df2c21dfae61531b95b837ab3764",
-    "okStreak": 2,
-    "saved": null
+    "hash": "b40532daced97214c3c6bc661b85ba2b1d8379880c69ad3f2863222bba55d673",
+    "okStreak": 3,
+    "saved": "2026-12-19"
   },
   "https://easternmiles.ceair.com/member/huiyuanshouce/app/US-jfdh/exchangeAviation.html?20200916=": {
     "changed": "2026-12-14",
-    "checked": "2026-12-14",
+    "checked": "2026-12-19",
     "failing": false,
     "hash": "15ad3c77dbe72ac940281a8d9a9114f0a9022a6787d6f9635b8e26fe289081ac",
-    "okStreak": 1,
+    "okStreak": 2,
     "saved": null
   },
   "https://falconflyer.gulfair.com/#/mileagecalculator?lang=en": {
     "changed": "2026-12-14",
-    "checked": "2026-12-14",
+    "checked": "2026-12-19",
     "failing": false,
     "hash": "3da0afbaf0910b72b3b93f0241432cce3a453bd1b8da47c8a5251ccb4a704bc1",
-    "okStreak": 1,
+    "okStreak": 2,
     "saved": null
   },
   "https://ffp.hnair.com/FFPClub/en/jpjh/jlbxw/201809/t20180913_25594.html": {
     "changed": "2026-12-14",
-    "checked": "2026-12-14",
+    "checked": "2026-12-19",
     "failing": false,
     "hash": "2cb0fae8ad650799c539dd014ad88d164de18a31604693b42c34fe1350fdeced",
-    "okStreak": 1,
+    "okStreak": 2,
     "saved": null
   },
   "https://ffp.hnair.com/FFPClub/en/xfjf/jfdhxz/index.html": {
     "changed": "2026-12-14",
-    "checked": "2026-12-14",
+    "checked": "2026-12-19",
     "failing": false,
     "hash": "c33b419e91c2432d664ab6fa8e7556d06c3b55df666c2d98646b2ca482954241",
-    "okStreak": 1,
+    "okStreak": 2,
     "saved": null
   },
   "https://frequentmiler.com/avianca-sucks-some-of-the-life-out-of-lifemiles/": {
-    "changed": "2026-12-14",
-    "checked": "2026-12-14",
+    "changed": "2026-12-19",
+    "checked": "2026-12-19",
     "failing": false,
-    "hash": "5def885e56e089bf9841cd6376b791fccf586b38bd47119b12202fb50d83d845",
-    "okStreak": 1,
+    "hash": "c8ce60ef55f5f280d9196ae798832036dfa98d614005fae4a1446e5d032346bf",
+    "okStreak": 2,
     "saved": null
   },
   "https://frequentmiler.com/choice-privileges-complete-guide/": {
-    "changed": "2026-12-14",
-    "checked": "2026-12-14",
+    "changed": "2026-12-19",
+    "checked": "2026-12-19",
     "failing": false,
-    "hash": "25079054e2abff2f7fd49e8c97908aa2d845540c1974270028d8c4c984ac8c58",
-    "okStreak": 1,
-    "saved": null
+    "hash": "bcc32ee658cecec0cb6128db7531d70fcb7297ae1fc71b6ed7457b16d9a94d79",
+    "okStreak": 2,
+    "saved": "2026-12-19"
   },
   "https://frequentmiler.com/emirates-makes-overnight-changes-to-partner-award-chart-for-the-better/": {
-    "changed": "2026-12-14",
-    "checked": "2026-12-14",
+    "changed": "2026-12-19",
+    "checked": "2026-12-19",
     "failing": false,
-    "hash": "487dfee1dc9eb4a20e6f1c55630779fbc818cce2d70b2f7400afce80436908fa",
-    "okStreak": 1,
+    "hash": "cc53c6cdb06a9281a80aa235f0855e658b80d532a8215ae0706a4f92505f2ccf",
+    "okStreak": 2,
     "saved": null
   },
   "https://ma-prod65.adobecqms.net/my/en/enrich/enrich/partners/airlines/mag/malaysia-airlines/redeem-point.html": {
     "changed": "2026-12-14",
-    "checked": "2026-12-14",
+    "checked": "2026-12-19",
     "failing": false,
     "hash": "adbe178fcb89faa05ee38157c515fa944e48d3fdd4167f09903ce5764c5663a8",
-    "okStreak": 1,
+    "okStreak": 2,
     "saved": null
   },
   "https://mainlymiles.com/2025/11/19/singapore-airlines-krisflyer-award-prices-by-route-2/": {
-    "changed": "2026-12-14",
-    "checked": "2026-12-14",
+    "changed": "2026-12-19",
+    "checked": "2026-12-19",
     "failing": false,
-    "hash": "ead2b11b3a7864de3c402d81e39c2d060144e6ef4068be73026ddc66cba5d23a",
-    "okStreak": 1,
-    "saved": null
+    "hash": "5e3a21e94b98164e5f79c53e8f8fd4736e979f8bd8dc263e6b6fb2fc81bbd68d",
+    "okStreak": 2,
+    "saved": "2026-12-19"
   },
   "https://onemileatatime.com/deals/buy-choice-privileges-points/": {
-    "changed": "2026-12-14",
-    "checked": "2026-12-14",
+    "changed": "2026-12-19",
+    "checked": "2026-12-19",
     "failing": false,
-    "hash": "0a4268db7e05dc93ad37311b4cb73e9984766f16ac024a754a1ba4ac7fed380f",
-    "okStreak": 1,
+    "hash": "a1f46a93b19296caabe42fde71c9e0c1526fa5e3707d91d8ef723d49d86da8e3",
+    "okStreak": 2,
     "saved": null
   },
   "https://onemileatatime.com/guides/hilton-honors-points/": {
-    "changed": "2026-12-14",
-    "checked": "2026-12-14",
+    "changed": "2026-12-19",
+    "checked": "2026-12-19",
     "failing": false,
-    "hash": "677c5fa9bfd632ba66d0c5605a2deba1cb3dfc6cf4294406264744456e2cb17f",
-    "okStreak": 1,
+    "hash": "43fe1874d17a2ea2769e2d64bd9c378b7fb91e4503e517c376f8bda0b05b4ed1",
+    "okStreak": 2,
     "saved": null
   },
   "https://onemileatatime.com/guides/leading-hotels-of-the-world-leaders-club/": {
-    "changed": "2026-12-14",
-    "checked": "2026-12-14",
+    "changed": "2026-12-19",
+    "checked": "2026-12-19",
     "failing": false,
-    "hash": "ad0b1b48881e522ea451eed54ca6e5325de3495d5d6165c2a5271c78d1a3e4c0",
-    "okStreak": 1,
+    "hash": "53ae45077da6d4c607311c3fb2529ddb37d149001eeefa0ed52d1fbbc30876b6",
+    "okStreak": 2,
     "saved": null
   },
   "https://onemileatatime.com/news/hilton-honors-increases-points-costs/": {
-    "changed": "2026-12-14",
-    "checked": "2026-12-14",
+    "changed": "2026-12-19",
+    "checked": "2026-12-19",
     "failing": false,
-    "hash": "dceb17662c67afd248f863f7dc52d235cc394fda37a12520ad2260ecf60c7aa9",
-    "okStreak": 1,
+    "hash": "45cb62ae1ee024c9503ad49e9e0a1871d73b4a6c6263e80fa6c654e228d00fb4",
+    "okStreak": 2,
     "saved": null
   },
   "https://pointsnav.com/reward-programs/latam-airlines": {
     "changed": "2026-12-14",
-    "checked": "2026-12-14",
+    "checked": "2026-12-19",
     "failing": false,
     "hash": "a308f71e386898d29722d55917e993751171cd680cfc892b9238f9467d75e435",
-    "okStreak": 1,
+    "okStreak": 2,
     "saved": null
   },
   "https://preferredhotels.com/offer/i-prefer-reward-nights": {
     "changed": "2026-12-14",
-    "checked": "2026-12-14",
+    "checked": "2026-12-19",
     "failing": false,
     "hash": "74898534827aaa3d9c8d9605d1b1be7ce9bced2fc6542ee9be1c59d0a1f50c89",
-    "okStreak": 1,
+    "okStreak": 2,
     "saved": null
   },
   "https://princeoftravel.com/deals/air-france-klm-flying-blue-promo-rewards/": {
-    "changed": "2026-12-14",
-    "checked": "2026-12-14",
+    "changed": "2026-12-19",
+    "checked": "2026-12-19",
     "failing": false,
-    "hash": "026d13e41819d0e0fb601b9de53a13ddc72b15cf00d8e382f447412256beb334",
-    "okStreak": 1,
-    "saved": null
+    "hash": "d48e308b6c32625f63758d4ac7cd258b064f319b3912137826fc5df8bea38863",
+    "okStreak": 2,
+    "saved": "2026-12-19"
   },
   "https://princeoftravel.com/news/aeroplan-flight-reward-chart-june-2026/": {
-    "changed": "2026-12-14",
-    "checked": "2026-12-14",
+    "changed": "2026-12-19",
+    "checked": "2026-12-19",
     "failing": false,
-    "hash": "b00e5dc466320374cd335103009a8c04427add56b9379da837f95b15e3f44e1c",
-    "okStreak": 1,
-    "saved": null
+    "hash": "4dc45721e8343f19d0437a01716c5ab44927b0c537dd60bb5308f2f06561121f",
+    "okStreak": 2,
+    "saved": "2026-12-19"
   },
   "https://shebamiles.ethiopianairlines.com/miles/spend-miles": {
     "changed": null,
     "checked": null,
     "failing": true,
+    "failure": "status 403",
     "hash": null,
     "okStreak": 0,
     "saved": null
@@ -686,166 +684,168 @@
     "changed": null,
     "checked": null,
     "failing": true,
+    "failure": "render failed: page returned HTTP 503 for https://shebamiles.ethiopianairlines.com/spend-miles/star-alliance-award-chart",
     "hash": null,
     "okStreak": 0,
     "saved": null
   },
   "https://skypearl.csair.com/en/redemption/ticket_cz.html": {
     "changed": "2026-12-14",
-    "checked": "2026-12-14",
+    "checked": "2026-12-19",
     "failing": false,
     "hash": "ecc926a812277f530176a0c0797fe0995ff510faa6b7ac3dff8bd50942bc6314",
-    "okStreak": 1,
+    "okStreak": 2,
     "saved": null
   },
   "https://skypearl.csair.com/en/redemption/upgrade_cz.html": {
     "changed": "2026-12-14",
-    "checked": "2026-12-14",
+    "checked": "2026-12-19",
     "failing": false,
     "hash": "f35d71d8b375a2164b446aeaeb29246f7c0a1585bda16df033f0cece2107fd2b",
-    "okStreak": 1,
+    "okStreak": 2,
     "saved": null
   },
   "https://static.airchina.com.cn/download/pdf/en_PDF/putong_EN.pdf": {
     "changed": "2026-12-14",
-    "checked": "2026-12-14",
+    "checked": "2026-12-19",
     "failing": false,
     "hash": "283ad1970d67a77e308c0d1335449cf1370fe68d609f4c01b820b182c60c1b02",
-    "okStreak": 1,
+    "okStreak": 2,
     "saved": null
   },
   "https://suitesmile.com/blog/2026/05/02/cathay-pacific-asia-miles-award-charts/": {
-    "changed": "2026-12-14",
-    "checked": "2026-12-14",
+    "changed": "2026-12-19",
+    "checked": "2026-12-19",
     "failing": false,
-    "hash": "5cbd463f57e4a0154fc14dfd6d42ad310cb70329c2db4ff2827d04a1cef433bb",
-    "okStreak": 1,
+    "hash": "be0d532374bff3df6a0b5db7adde8674113ca5f64f2d679b9ea077f4aa2ffd74",
+    "okStreak": 2,
     "saved": null
   },
   "https://support.airasia.com/s/article/Rewards-Malaysia-Redeem-with-airasia-points?language=en_GB": {
     "changed": "2026-12-14",
-    "checked": "2026-12-14",
+    "checked": "2026-12-19",
     "failing": false,
     "hash": "6978bebedf5fe81dc0f54a6e93f033de249e181e7ea29080cd3b30f614170a70",
-    "okStreak": 1,
+    "okStreak": 2,
     "saved": null
   },
   "https://support.airasia.com/s/article/rewards-thailand-points-booking-redemption-faqs?language=en_GB": {
     "changed": "2026-12-14",
-    "checked": "2026-12-14",
+    "checked": "2026-12-19",
     "failing": false,
     "hash": "f133b5c06128d7712a26937aab3b4d6f37904da508cd52d27f30958d3d24bd3c",
-    "okStreak": 1,
+    "okStreak": 2,
     "saved": null
   },
   "https://thepointsguy.com/loyalty-programs/qatar-airways-privilege-club": {
-    "changed": "2026-12-14",
-    "checked": "2026-12-14",
+    "changed": "2026-12-19",
+    "checked": "2026-12-19",
     "failing": false,
-    "hash": "d5fa5182cbcef7636c3f1a2ce78d594db3b4df1505342495ca970ea60dc685dd",
-    "okStreak": 1,
+    "hash": "529d9f2565f7e23ccef3e4e9413942cb7241e17dcf6f8ef588f39bfc231d1288",
+    "okStreak": 2,
     "saved": null
   },
   "https://thepointsguy.com/loyalty-programs/ultimate-guide-world-of-hyatt": {
-    "changed": "2026-12-14",
-    "checked": "2026-12-14",
+    "changed": "2026-12-19",
+    "checked": "2026-12-19",
     "failing": false,
-    "hash": "7092f949bba334a5d3d17eda99a5e7d5ed630cd51471b427c72c6ecb6b874627",
-    "okStreak": 1,
-    "saved": null
+    "hash": "a918b0cfcf1636040f6382e16abf0babf9f2cf4941183489a09c96771b4c9cb4",
+    "okStreak": 2,
+    "saved": "2026-12-19"
   },
   "https://thriftytraveler.com/guides/points/japan-airlines-mileage-bank/": {
-    "changed": "2026-12-14",
-    "checked": "2026-12-14",
+    "changed": "2026-12-19",
+    "checked": "2026-12-19",
     "failing": false,
-    "hash": "388762ac1558c2524bc8972c3c821b02f89844c00d110c6069aa818af5508c18",
-    "okStreak": 1,
+    "hash": "d10afe06336e750a36bb5394b48fc23fa2d9c114bdcb0477eb9b21ea0f5b149e",
+    "okStreak": 2,
     "saved": null
   },
   "https://upgradedpoints.com/news/lifemiles-award-chart-changes/": {
     "changed": "2026-12-14",
-    "checked": "2026-12-14",
+    "checked": "2026-12-19",
     "failing": false,
     "hash": "a81c1cd88e16107b6318c8774f615b0fa2c133c3a52ae2bb78ed18035892f522",
-    "okStreak": 1,
+    "okStreak": 2,
     "saved": null
   },
   "https://upgradedpoints.com/travel/airlines/airline-peak-and-off-peak-award-charts/": {
     "changed": "2026-12-14",
-    "checked": "2026-12-14",
+    "checked": "2026-12-19",
     "failing": false,
     "hash": "0f10415a2ecc1573f20d10bbf31d307db587d6e041a9c4fd6f8222b4a37d706a",
-    "okStreak": 1,
+    "okStreak": 2,
     "saved": null
   },
   "https://upgradedpoints.com/travel/airlines/best-ways-to-redeem-aegean-airlines-miles-bonus-miles/": {
     "changed": "2026-12-14",
-    "checked": "2026-12-14",
+    "checked": "2026-12-19",
     "failing": false,
     "hash": "cecc632b77757a0fdff86ab1baba4222759da82d28b0ab3056d150ac92519fb3",
-    "okStreak": 1,
+    "okStreak": 2,
     "saved": null
   },
   "https://upgradedpoints.com/travel/airlines/best-ways-to-redeem-iberia-club-avios/": {
-    "changed": "2026-12-14",
-    "checked": "2026-12-14",
+    "changed": "2026-12-19",
+    "checked": "2026-12-19",
     "failing": false,
-    "hash": "16f2cb24aff86cab9791f9a58dc18979ef392467b969612e8a86c29e0eea373b",
-    "okStreak": 1,
+    "hash": "88a701adf3b040ef05f916e51ec23607c66af3ba0feee7bf9921f0fb4cd7a97f",
+    "okStreak": 2,
     "saved": null
   },
   "https://upgradedpoints.com/travel/airlines/best-ways-to-redeem-latam-pass-miles/": {
     "changed": "2026-12-14",
-    "checked": "2026-12-14",
+    "checked": "2026-12-19",
     "failing": false,
     "hash": "bf4c35b3c921116c3e7de71963a210be150c65f2e2d5b2e278b2bf41700ae91b",
-    "okStreak": 1,
+    "okStreak": 2,
     "saved": null
   },
   "https://upgradedpoints.com/travel/airlines/best-ways-to-redeem-qatar-avios/": {
     "changed": "2026-12-14",
-    "checked": "2026-12-14",
+    "checked": "2026-12-19",
     "failing": false,
     "hash": "6d4faf34d09c8c6fdd4af1e9e213fde888633234245a1cf20d5b04713938184c",
-    "okStreak": 1,
+    "okStreak": 2,
     "saved": null
   },
   "https://upgradedpoints.com/travel/airlines/how-to-redeem-etihad-guest-miles/": {
-    "changed": "2026-12-14",
-    "checked": "2026-12-14",
+    "changed": "2026-12-19",
+    "checked": "2026-12-19",
     "failing": false,
-    "hash": "054ff22562f1065f9f1e42e22c3d298e6c54da0848bfb5ece392bba81114a802",
-    "okStreak": 1,
+    "hash": "ccc95cd02162de56d6aea31fd4ddedea30d86458b3b9dde754478d4deb747cc5",
+    "okStreak": 2,
     "saved": null
   },
   "https://viewfromthewing.com/united-airlines-raises-saver-business-class-awards-to-europe-even-cardholders-need-more-miles/": {
-    "changed": "2026-12-14",
-    "checked": "2026-12-14",
+    "changed": "2026-12-19",
+    "checked": "2026-12-19",
     "failing": false,
-    "hash": "1edd03df410b5475b82553d580ac36bf9c88ba6fb2025b442e5ebcfd6b3266ca",
-    "okStreak": 1,
+    "hash": "a4b26bd32b511716b2a9bfb633b082eeabcd70c31f6c35c7204d10aba3addd17",
+    "okStreak": 2,
     "saved": null
   },
   "https://voyager.flysaa.com/sa-dynamic-award": {
     "changed": "2026-12-14",
-    "checked": "2026-12-14",
+    "checked": "2026-12-19",
     "failing": false,
     "hash": "3820fb6a0660f53995b2ab37d17ebeea0725920ff5af6fff246b2b86cf5f3bce",
-    "okStreak": 1,
+    "okStreak": 2,
     "saved": null
   },
   "https://voyager.flysaa.com/saa-award": {
     "changed": "2026-12-14",
-    "checked": "2026-12-14",
+    "checked": "2026-12-19",
     "failing": false,
     "hash": "1279723544fa196d6dd51fcb588808cc29c05410e6d5eec2671510a89cbbaf89",
-    "okStreak": 1,
+    "okStreak": 2,
     "saved": null
   },
   "https://www.aerlingus.com/aerclub/spending-avios/buy-reward-flight/": {
     "changed": null,
     "checked": null,
     "failing": true,
+    "failure": "render failed: page returned HTTP 405 for https://www.aerlingus.com/aerclub/spending-avios/buy-reward-flight/",
     "hash": null,
     "okStreak": 0,
     "saved": null
@@ -854,30 +854,32 @@
     "changed": null,
     "checked": null,
     "failing": true,
+    "failure": "status 403",
     "hash": null,
     "okStreak": 0,
     "saved": null
   },
   "https://www.airnewzealand.com.au/airline-partner-reward-chart": {
     "changed": "2026-12-14",
-    "checked": "2026-12-14",
+    "checked": "2026-12-19",
     "failing": false,
     "hash": "d5d4fd891f2df8e62ee70d218e7b8bbd93776e6f82d44f7b8d9fbb8690f3ff62",
-    "okStreak": 1,
+    "okStreak": 2,
     "saved": null
   },
   "https://www.airnewzealand.com/en-nz/airline-partner-reward-chart": {
     "changed": "2026-12-14",
-    "checked": "2026-12-14",
+    "checked": "2026-12-19",
     "failing": false,
     "hash": "d117d93947ce5ed77358c1ab0e2f4c696b3b77200dde9b6420680c5a95dcdfb3",
-    "okStreak": 1,
+    "okStreak": 2,
     "saved": null
   },
   "https://www.alaskaair.com/atmosrewards/content/use-points/award-charts": {
     "changed": null,
     "checked": null,
     "failing": true,
+    "failure": "blank page",
     "hash": null,
     "okStreak": 0,
     "saved": null
@@ -886,6 +888,7 @@
     "changed": "2026-12-02",
     "checked": "2026-12-07",
     "failing": true,
+    "failure": "fetch failed: robots.txt unavailable (fetch failed)",
     "hash": "69227da4463d452cbf87f001140412eeb4419f9369fffb037e03a3a796f53dc9",
     "okStreak": 0,
     "saved": null
@@ -894,6 +897,7 @@
     "changed": "2026-12-07",
     "checked": "2026-12-07",
     "failing": true,
+    "failure": "fetch failed: robots.txt unavailable (fetch failed)",
     "hash": "5a67e59eaff53e91bc2c041b08334ce7f4329495c733f6ddb743fbd463f19915",
     "okStreak": 0,
     "saved": null
@@ -902,6 +906,7 @@
     "changed": "2026-12-07",
     "checked": "2026-12-07",
     "failing": true,
+    "failure": "fetch failed: robots.txt unavailable (fetch failed)",
     "hash": "f517fa7bae9827a706c9bce8c538e4b8c346bd77a67069fea9b7a2aa0379ee1c",
     "okStreak": 0,
     "saved": "2026-12-07"
@@ -910,6 +915,7 @@
     "changed": "2026-12-07",
     "checked": "2026-12-07",
     "failing": true,
+    "failure": "fetch failed: robots.txt unavailable (fetch failed)",
     "hash": "eca7effc41c4de2658651671c330ea66a3cc28729775b696a9f1eb8ed50a3105",
     "okStreak": 0,
     "saved": null
@@ -918,6 +924,7 @@
     "changed": "2026-12-02",
     "checked": "2026-12-07",
     "failing": true,
+    "failure": "fetch failed: robots.txt unavailable (fetch failed)",
     "hash": "0f06501df411019e57a6b719bab45d7b8a093b4c385d3cc8be19d3c08ed641de",
     "okStreak": 0,
     "saved": "2026-12-02"
@@ -935,6 +942,7 @@
     "changed": "2026-12-07",
     "checked": "2026-12-07",
     "failing": true,
+    "failure": "fetch failed: robots.txt unavailable (fetch failed)",
     "hash": "64a1a5cc0d889a8f6acde514d185887629bc4b298116f6ccc6fa8b48bc233253",
     "okStreak": 0,
     "saved": "2026-12-07"
@@ -943,6 +951,7 @@
     "changed": "2026-12-07",
     "checked": "2026-12-07",
     "failing": true,
+    "failure": "fetch failed: robots.txt unavailable (fetch failed)",
     "hash": "84af72d9eb30da98061791043293f695502738ea70b8db56cd16efbc2c3f626d",
     "okStreak": 0,
     "saved": null
@@ -951,6 +960,7 @@
     "changed": "2026-12-07",
     "checked": "2026-12-07",
     "failing": true,
+    "failure": "fetch failed: robots.txt unavailable (fetch failed)",
     "hash": "181db8341624378da4c04f8973689dc1670fefb331cf062bdd9aceed8d123c56",
     "okStreak": 0,
     "saved": "2026-12-07"
@@ -959,6 +969,7 @@
     "changed": "2026-12-05",
     "checked": "2026-12-07",
     "failing": true,
+    "failure": "fetch failed: robots.txt unavailable (fetch failed)",
     "hash": "8cc702fadc368df8baeaaf98d2daf7d4fb86bacb29183c70970f72a77a552913",
     "okStreak": 0,
     "saved": "2026-12-05"
@@ -967,6 +978,7 @@
     "changed": "2026-12-07",
     "checked": "2026-12-07",
     "failing": true,
+    "failure": "fetch failed: robots.txt unavailable (fetch failed)",
     "hash": "131154841eca7b428bec3b86f60872dd909bfd761dd5ca89f271ad1bef383e3e",
     "okStreak": 0,
     "saved": "2026-12-07"
@@ -975,6 +987,7 @@
     "changed": "2026-12-05",
     "checked": "2026-12-07",
     "failing": true,
+    "failure": "fetch failed: robots.txt unavailable (fetch failed)",
     "hash": "486cabc10511c1860a7e033e4ff160424fd9d44e3beb346a4ac0dea9f4cff38d",
     "okStreak": 0,
     "saved": "2026-12-05"
@@ -983,6 +996,7 @@
     "changed": "2026-12-05",
     "checked": "2026-12-07",
     "failing": true,
+    "failure": "fetch failed: robots.txt unavailable (fetch failed)",
     "hash": "e8ac02132c3525bb848b31a1fb703ab6e0d775ccfa72c4a1a4bbf7f4f052cdaf",
     "okStreak": 0,
     "saved": "2026-12-05"
@@ -991,6 +1005,7 @@
     "changed": "2026-12-02",
     "checked": "2026-12-07",
     "failing": true,
+    "failure": "fetch failed: robots.txt unavailable (fetch failed)",
     "hash": "17eeb1d1d8b670b3a8bd2036941bf961dd6f73105190d5d0878afa99737017c9",
     "okStreak": 0,
     "saved": null
@@ -999,6 +1014,7 @@
     "changed": "2026-12-07",
     "checked": "2026-12-07",
     "failing": true,
+    "failure": "fetch failed: robots.txt unavailable (fetch failed)",
     "hash": "89091f91c2e3ffc8f46c4451d01ffa82f4f45e2fa6791afc55ed4e775962253b",
     "okStreak": 0,
     "saved": "2026-12-07"
@@ -1007,6 +1023,7 @@
     "changed": "2026-12-07",
     "checked": "2026-12-07",
     "failing": true,
+    "failure": "fetch failed: robots.txt unavailable (fetch failed)",
     "hash": "02e47c7b84980cd9fdc10666756f8702fbd3be4f899d9756ddf6f0b887737948",
     "okStreak": 0,
     "saved": "2026-12-07"
@@ -1015,6 +1032,7 @@
     "changed": "2026-12-07",
     "checked": "2026-12-07",
     "failing": true,
+    "failure": "fetch failed: robots.txt unavailable (fetch failed)",
     "hash": "52c3271331510fd0e6c670c18b201b35ebf6ab1183fe38c537d7a1b94294bb6a",
     "okStreak": 0,
     "saved": null
@@ -1023,6 +1041,7 @@
     "changed": "2026-12-07",
     "checked": "2026-12-07",
     "failing": true,
+    "failure": "fetch failed: robots.txt unavailable (fetch failed)",
     "hash": "4b2035f0c0883070b5703f350ebf17840dd2de26ebb7fe8b89e4bb2a30c31921",
     "okStreak": 0,
     "saved": "2026-12-07"
@@ -1031,6 +1050,7 @@
     "changed": "2026-12-07",
     "checked": "2026-12-07",
     "failing": true,
+    "failure": "fetch failed: robots.txt unavailable (fetch failed)",
     "hash": "e2780c3daeaf6eb4f4ec5d369aa60ed3b7c4a9236a412cabaff51012d63a888d",
     "okStreak": 0,
     "saved": null
@@ -1039,6 +1059,7 @@
     "changed": "2026-12-02",
     "checked": "2026-12-07",
     "failing": true,
+    "failure": "fetch failed: robots.txt unavailable (fetch failed)",
     "hash": "ad9728dfd54952822549b73f4fdf7004b27772080018ffddd40165b38debb53d",
     "okStreak": 0,
     "saved": null
@@ -1046,287 +1067,293 @@
   "https://www.ana.co.jp/en/jp/guide/amc/award/international/terms/": {
     "changed": "2026-12-14",
     "checked": "2026-12-14",
-    "failing": false,
+    "failing": true,
+    "failure": "blank page",
     "hash": "319f217416ee1bc579b9d217136a09f96bdc41bf3024888f1a1e3fcaaa1c4761",
-    "okStreak": 1,
+    "okStreak": 0,
     "saved": null
   },
   "https://www.australianfrequentflyer.com.au/cathay-pacific-award-charts/": {
     "changed": "2026-12-14",
-    "checked": "2026-12-14",
+    "checked": "2026-12-19",
     "failing": false,
     "hash": "3cb7081711959e915d25afce10523fce4b2c43a4e8dcd4eee47becb6374702c5",
-    "okStreak": 1,
+    "okStreak": 2,
     "saved": null
   },
   "https://www.bankofamerica.com/credit-cards/products/air-france-credit-card/": {
     "changed": null,
     "checked": null,
     "failing": true,
+    "failure": "the page doesn't look like this card's page; the site may have served something else",
     "hash": null,
     "okStreak": 0,
-    "saved": null
+    "saved": "2026-12-19"
   },
   "https://www.bankofamerica.com/credit-cards/products/alaska-airlines-credit-card/": {
     "changed": null,
     "checked": null,
     "failing": true,
+    "failure": "the page doesn't look like this card's page; the site may have served something else",
     "hash": null,
     "okStreak": 0,
-    "saved": null
+    "saved": "2026-12-19"
   },
   "https://www.bankofamerica.com/credit-cards/products/alaska-airlines-infinite-credit-card/": {
     "changed": null,
     "checked": null,
     "failing": true,
+    "failure": "the page doesn't look like this card's page; the site may have served something else",
     "hash": null,
     "okStreak": 0,
-    "saved": null
+    "saved": "2026-12-19"
   },
   "https://www.bilt.com/card/blue": {
     "changed": "2026-12-07",
-    "checked": "2026-12-14",
+    "checked": "2026-12-19",
     "failing": false,
     "hash": "1f5a485cc129b312f69edc53b010aae3199388fe7debb16e4b6a0b540adcb103",
-    "okStreak": 2,
+    "okStreak": 3,
     "saved": null
   },
   "https://www.bilt.com/card/obsidian": {
     "changed": "2026-12-07",
-    "checked": "2026-12-14",
+    "checked": "2026-12-19",
     "failing": false,
     "hash": "b7a2c94a8e1e30cd56ff026a54b9186f9b4890b4d6b1b6e54060d5417e304caa",
-    "okStreak": 2,
+    "okStreak": 3,
     "saved": "2026-12-07"
   },
   "https://www.bilt.com/card/palladium": {
     "changed": "2026-12-07",
-    "checked": "2026-12-14",
+    "checked": "2026-12-19",
     "failing": false,
     "hash": "d4a510ee74e7b2418749e92b545ba6099514d754a46bca546509cfb1f845c6ee",
-    "okStreak": 3,
+    "okStreak": 4,
     "saved": "2026-12-07"
   },
   "https://www.bilt.com/rewards": {
-    "changed": "2026-12-14",
-    "checked": "2026-12-14",
+    "changed": "2026-12-19",
+    "checked": "2026-12-19",
     "failing": false,
-    "hash": "4ffc7c6bdc865aacb8419d05a97b9f82582a26367d566ac5d9e0fc6c41e0cfe1",
-    "okStreak": 2,
-    "saved": null
+    "hash": "0add741a7e3eb0ba6cca46bbc93fbda005a4f6e5d2f50767bf17b94128782afd",
+    "okStreak": 3,
+    "saved": "2026-12-19"
   },
   "https://www.capitalone.com/credit-cards/venture-x/": {
-    "changed": "2026-12-14",
-    "checked": "2026-12-14",
+    "changed": "2026-12-19",
+    "checked": "2026-12-19",
     "failing": false,
-    "hash": "53e9a6d760936f79bf0a5e20c6b6a868b4e1d6f9bfec57815746fb3981ce5149",
-    "okStreak": 3,
+    "hash": "e8a041ffdc67e5db6a851cda7beae14704b0c8895956a2bc65058485b3679c41",
+    "okStreak": 4,
     "saved": "2026-12-07"
   },
   "https://www.capitalone.com/credit-cards/venture/": {
-    "changed": "2026-12-14",
-    "checked": "2026-12-14",
+    "changed": "2026-12-19",
+    "checked": "2026-12-19",
     "failing": false,
-    "hash": "b0c31c4a27079b9646c0fe15190551f94d6fdd6a3bf8dccd14d69a8c39b17b22",
-    "okStreak": 4,
+    "hash": "d512f2dad059962b20bb188beaeea48761bb51e5603febd3cb4ecbbcd636fe11",
+    "okStreak": 5,
     "saved": null
   },
   "https://www.capitalone.com/credit-cards/ventureone/": {
     "changed": "2026-12-14",
-    "checked": "2026-12-14",
+    "checked": "2026-12-19",
     "failing": false,
     "hash": "12c64cffe8b48c26caf76a2db2fe5758a31fabdfebd5b3acec14f02a593841a5",
-    "okStreak": 3,
+    "okStreak": 4,
     "saved": "2026-12-14"
   },
   "https://www.capitalone.com/learn-grow/money-management/venture-miles-transfer-partnerships/": {
     "changed": "2026-12-02",
-    "checked": "2026-12-14",
+    "checked": "2026-12-19",
     "failing": false,
     "hash": "730bedb03280bf8cfe969dbe839e844253a542997f6b400d85902f58e3a5df86",
-    "okStreak": 3,
+    "okStreak": 4,
     "saved": null
   },
   "https://www.capitalone.com/small-business/credit-cards/venture-business/": {
-    "changed": "2026-12-14",
-    "checked": "2026-12-14",
+    "changed": "2026-12-19",
+    "checked": "2026-12-19",
     "failing": false,
-    "hash": "ea5555cbace9e22be819e6624a3e555060451eec784fdd7bc89f769c52e4b465",
-    "okStreak": 2,
-    "saved": "2026-12-14"
+    "hash": "383ead0954b23e5610a85a4fc3c7c2d75145bd620709e072f8213ddb8d079cd3",
+    "okStreak": 3,
+    "saved": "2026-12-19"
   },
   "https://www.capitalone.com/small-business/credit-cards/venture-x-business/": {
-    "changed": "2026-12-14",
-    "checked": "2026-12-14",
+    "changed": "2026-12-19",
+    "checked": "2026-12-19",
     "failing": false,
-    "hash": "2c042950ec7a999dfe3ce344e920d87ac5ae68fa41f191f5bc071eebfe2d0487",
-    "okStreak": 3,
-    "saved": null
+    "hash": "bd79891f241176a6a06643c2a0bd40b043f7ba24c8ca84c4162a5b037f35d174",
+    "okStreak": 4,
+    "saved": "2026-12-19"
   },
   "https://www.capitalone.com/small-business/credit-cards/ventureone-business/": {
-    "changed": "2026-12-14",
-    "checked": "2026-12-14",
+    "changed": "2026-12-19",
+    "checked": "2026-12-19",
     "failing": false,
-    "hash": "dafcc611df49b62f2999fded55566cea598f0604ea888b93d2162d43a526d05a",
-    "okStreak": 2,
+    "hash": "55f46a5fb146c74a82b172bfccee72cf222a61fbe9fa25834e56c2810163aedc",
+    "okStreak": 3,
     "saved": "2026-12-14"
   },
   "https://www.cardless.com/cards/avianca/lifemiles": {
     "changed": "2026-12-14",
-    "checked": "2026-12-14",
+    "checked": "2026-12-19",
     "failing": false,
     "hash": "55ddb8b8780555b9d7f6bb6bf3be308e0a11cb8edee6e23418606b6b354c9705",
-    "okStreak": 1,
+    "okStreak": 2,
     "saved": "2026-12-14"
   },
   "https://www.cardless.com/cards/avianca/lifemiles-elite": {
     "changed": "2026-12-14",
-    "checked": "2026-12-14",
+    "checked": "2026-12-19",
     "failing": false,
     "hash": "75a696dc47deeef18b524b65036f3c0784d6eca1ad34d606bd2bb39d6958034a",
-    "okStreak": 1,
+    "okStreak": 2,
     "saved": null
   },
   "https://www.cardless.com/cards/latam/world-elite": {
     "changed": "2026-12-14",
-    "checked": "2026-12-14",
+    "checked": "2026-12-19",
     "failing": false,
     "hash": "796fdfe8b42027698474964ea6782ae91ddff9c61beb2df1e5fbd4c8b91beb3a",
-    "okStreak": 1,
+    "okStreak": 2,
     "saved": null
   },
   "https://www.cardless.com/cards/qatar/compare": {
-    "changed": "2026-12-14",
-    "checked": "2026-12-14",
+    "changed": "2026-12-19",
+    "checked": "2026-12-19",
     "failing": false,
-    "hash": "50434056e84fde1be4b766576231d303f0a2f3ed670ae53a4d5ff35e41313b33",
-    "okStreak": 1,
+    "hash": "a3d3c62e4fcd3035b491ed84a779642663fbb1e0d555ae1feb442082a08579b4",
+    "okStreak": 2,
     "saved": null
   },
   "https://www.cardless.com/cards/qatar/premium": {
     "changed": "2026-12-14",
-    "checked": "2026-12-14",
+    "checked": "2026-12-19",
     "failing": false,
     "hash": "5b0bd3c53b0f3609608d1d22b44e52199dd7f6ac356df0177ef579326ac11837",
-    "okStreak": 1,
+    "okStreak": 2,
     "saved": null
   },
   "https://www.cardless.com/cards/tap-air-portugal": {
     "changed": "2026-12-14",
-    "checked": "2026-12-14",
+    "checked": "2026-12-19",
     "failing": false,
     "hash": "39d28fcc26f1ccc956b5805cb2e5c450f1c3cf4a0b1b0004f9b1eaed500153aa",
-    "okStreak": 1,
+    "okStreak": 2,
     "saved": null
   },
   "https://www.chase.com/personal/credit-cards/ultimate-rewards": {
     "changed": "2026-12-02",
-    "checked": "2026-12-14",
+    "checked": "2026-12-19",
     "failing": false,
     "hash": "331cbaa2d61634dcb4825a0b41b3f0d6bbb76dda31167fcdcc5ebb73cc82ea7d",
-    "okStreak": 3,
+    "okStreak": 4,
     "saved": null
   },
   "https://www.china-airlines.com/nz/en/about-china-airlines/media/news/20260506.html": {
     "changed": "2026-12-14",
-    "checked": "2026-12-14",
+    "checked": "2026-12-19",
     "failing": false,
     "hash": "2404d9d11dd8d3f852a346dfb873f0a539d0a430b673f1335c0a35497919e803",
-    "okStreak": 1,
+    "okStreak": 2,
     "saved": null
   },
   "https://www.china-airlines.com/us/en/member/miles/redeem/reward-ticket": {
     "changed": null,
     "checked": null,
     "failing": true,
+    "failure": "render failed: page returned HTTP 403 for https://www.china-airlines.com/us/en/member/miles/redeem/reward-ticket",
     "hash": null,
     "okStreak": 0,
     "saved": null
   },
   "https://www.citi.com/credit-cards/citi-aadvantage-business-credit-card": {
     "changed": "2026-12-09",
-    "checked": "2026-12-14",
+    "checked": "2026-12-19",
     "failing": false,
     "hash": "0a469ccee0613e528b646f8d189784b30db580e5b0eae2332cfba524a71b14e0",
-    "okStreak": 2,
+    "okStreak": 3,
     "saved": "2026-12-09"
   },
   "https://www.citi.com/credit-cards/citi-aadvantage-executive-world-legend-mastercard": {
     "changed": "2026-12-14",
-    "checked": "2026-12-14",
+    "checked": "2026-12-19",
     "failing": false,
     "hash": "4d3167707db79cad7c91cf43660f2c9dc73d83fe49a120f4eec84b199367a410",
-    "okStreak": 1,
+    "okStreak": 2,
     "saved": "2026-12-14"
   },
   "https://www.citi.com/credit-cards/citi-aadvantage-globe-mastercard": {
     "changed": "2026-12-14",
-    "checked": "2026-12-14",
+    "checked": "2026-12-19",
     "failing": false,
     "hash": "be5e5ceb7983d4dca811516381e08e064da4a40c8c3216f571b71f7d4702b616",
-    "okStreak": 1,
+    "okStreak": 2,
     "saved": "2026-12-14"
   },
   "https://www.citi.com/credit-cards/citi-aadvantage-platinum-select-world-elite-mastercard": {
     "changed": "2026-12-14",
-    "checked": "2026-12-14",
+    "checked": "2026-12-19",
     "failing": false,
     "hash": "5ebef8300533a7d290ac8a3222f93c6f8b52c19f43782b915ff3ca6da390b22d",
-    "okStreak": 1,
+    "okStreak": 2,
     "saved": null
   },
   "https://www.citi.com/credit-cards/citi-double-cash-credit-card": {
     "changed": "2026-12-14",
-    "checked": "2026-12-14",
+    "checked": "2026-12-19",
     "failing": false,
     "hash": "cc28e168a41c88211218a67cf085276205362b61b526ac520d67a7b712f65f91",
-    "okStreak": 2,
+    "okStreak": 3,
     "saved": null
   },
   "https://www.citi.com/credit-cards/citi-strata-credit-card": {
     "changed": "2026-12-07",
-    "checked": "2026-12-14",
+    "checked": "2026-12-19",
     "failing": false,
     "hash": "be3e79b87f77d68cf1ef3228ccfeba813751e38b2b48aaaa5b3fc91176c12ece",
-    "okStreak": 2,
+    "okStreak": 3,
     "saved": "2026-12-07"
   },
   "https://www.citi.com/credit-cards/citi-strata-elite-credit-card": {
     "changed": "2026-12-07",
-    "checked": "2026-12-17",
+    "checked": "2026-12-19",
     "failing": false,
     "hash": "57e6b204165dbb12574b3a8f251faa17e1f0c57be2709188d5ddff65f323b531",
-    "okStreak": 3,
+    "okStreak": 4,
     "saved": "2026-12-07"
   },
   "https://www.citi.com/credit-cards/citi-strata-premier-credit-card": {
     "changed": "2026-12-07",
-    "checked": "2026-12-14",
+    "checked": "2026-12-19",
     "failing": false,
     "hash": "d2d3ff4831615efa5faa5d61ce5d2293407c4f0b916eedad2a15eb5a9e7a72be",
-    "okStreak": 2,
+    "okStreak": 3,
     "saved": "2026-12-07"
   },
   "https://www.crazy4points.com/programs/copa": {
-    "changed": "2026-12-14",
-    "checked": "2026-12-14",
+    "changed": "2026-12-19",
+    "checked": "2026-12-19",
     "failing": false,
-    "hash": "0b80c9eaa2b637dc31a0d3910fca15310d077f3c99bc53ef9b7dee754807d229",
-    "okStreak": 1,
-    "saved": null
+    "hash": "513c03a8199507db0cc4d115e72f49083c4497ff5c6f1380d97a79d2b58383d2",
+    "okStreak": 2,
+    "saved": "2026-12-19"
   },
   "https://www.crazy4points.com/programs/leading-hotels": {
-    "changed": "2026-12-14",
-    "checked": "2026-12-14",
+    "changed": "2026-12-19",
+    "checked": "2026-12-19",
     "failing": false,
-    "hash": "ff8470b81f14ed435632f76a05130c7466d13ceda212103bd5265643bd4058ef",
-    "okStreak": 1,
+    "hash": "9e9ca1662d2936a7316f28c0b3206ed29b6bfce7117626fcc2b8190305f5ce19",
+    "okStreak": 2,
     "saved": null
   },
   "https://www.delta.com/us/en/skymiles/how-to-use-miles/travel-with-miles": {
     "changed": null,
     "checked": null,
     "failing": true,
+    "failure": "status 444",
     "hash": null,
     "okStreak": 0,
     "saved": null
@@ -1335,150 +1362,153 @@
     "changed": null,
     "checked": null,
     "failing": true,
+    "failure": "fetch failed: robots.txt unavailable (fetch failed)",
     "hash": null,
     "okStreak": 0,
     "saved": null
   },
   "https://www.finnair.com/en/finnair-plus/collect-and-use-avios/use-avios-on-finnair-award-flights": {
     "changed": "2026-12-14",
-    "checked": "2026-12-14",
+    "checked": "2026-12-19",
     "failing": false,
     "hash": "7bed136d626e4ebfb03588c04ced5dd8b376ea93f2e9f52662fc7249857d5545",
-    "okStreak": 1,
+    "okStreak": 2,
     "saved": null
   },
   "https://www.finnair.com/us-en/finnair-plus/collect-and-use-avios/use-avios-on-award-flights-with-partners": {
     "changed": "2026-12-14",
-    "checked": "2026-12-14",
+    "checked": "2026-12-19",
     "failing": false,
     "hash": "fc7080d54d1ec2dc2349b55fec133ed476583b7329508c8162b5cc6e7ac105d1",
-    "okStreak": 1,
+    "okStreak": 2,
     "saved": null
   },
   "https://www.flyfrontier.com/frontiermiles/how-to-use-miles/": {
     "changed": "2026-12-14",
-    "checked": "2026-12-14",
+    "checked": "2026-12-19",
     "failing": false,
     "hash": "a19b56106e2a07dc98d812cfa3a9ac85fa02384b181f6137034df1dc2b5b0cf2",
-    "okStreak": 1,
+    "okStreak": 2,
     "saved": null
   },
   "https://www.flyfrontier.com/myfrontier/frontier-miles/use-miles/": {
     "changed": "2026-12-14",
-    "checked": "2026-12-14",
+    "checked": "2026-12-19",
     "failing": false,
     "hash": "a19b56106e2a07dc98d812cfa3a9ac85fa02384b181f6137034df1dc2b5b0cf2",
-    "okStreak": 1,
+    "okStreak": 2,
     "saved": null
   },
   "https://www.flyroyalbrunei.com/brunei/en/royal-skies/mileage-calculator/how-many-miles-to-upgrade/": {
-    "changed": "2026-12-14",
-    "checked": "2026-12-14",
+    "changed": "2026-12-19",
+    "checked": "2026-12-19",
     "failing": false,
-    "hash": "b568ec271a7ebd7d97efe4c7e76d22aed3b826390ccbe387cb03cc78c297a9ea",
-    "okStreak": 1,
+    "hash": "ff38ebc6d44637c5f601b1d56f7fbb671c139d07922478406358c692589e5b3a",
+    "okStreak": 2,
     "saved": null
   },
   "https://www.flyroyalbrunei.com/brunei/en/royal-skies/mileage-calculator/show-me-where-i-can-fly-to/": {
-    "changed": "2026-12-14",
-    "checked": "2026-12-14",
+    "changed": "2026-12-19",
+    "checked": "2026-12-19",
     "failing": false,
-    "hash": "75686c2276b9314c1edaab20b9d4a10288e6dae5c409fd94fcc3b31b9f84bfe6",
-    "okStreak": 1,
+    "hash": "e2344397083ba3e2be29f48fbe8bd3179ebfcc81078f7521d09fa6664934a27a",
+    "okStreak": 2,
     "saved": null
   },
   "https://www.flyroyalbrunei.com/brunei/en/royal-skies/using-miles/flight-reward/": {
     "changed": "2026-12-14",
-    "checked": "2026-12-14",
+    "checked": "2026-12-19",
     "failing": false,
     "hash": "29c777da74086128b8437e6ed2355b31a6cdd8d9efe0c65517a9b191273bec6d",
-    "okStreak": 1,
+    "okStreak": 2,
     "saved": null
   },
   "https://www.flytap.com/en-it/terms-and-conditions-miles-and-go": {
-    "changed": "2026-12-14",
-    "checked": "2026-12-14",
+    "changed": "2026-12-19",
+    "checked": "2026-12-19",
     "failing": false,
-    "hash": "3034d2d5d2da339165933da296b60fccd97cdc31e5a3812ed73f683a33d03f58",
-    "okStreak": 1,
+    "hash": "8c47cef9ad29f2fda90263cd412eb970b289bec67c95f5d36fbdad6b029b686d",
+    "okStreak": 2,
     "saved": null
   },
   "https://www.flytap.com/en-us/miles-and-go/use-miles/buy-ticket": {
-    "changed": "2026-12-14",
-    "checked": "2026-12-14",
+    "changed": "2026-12-19",
+    "checked": "2026-12-19",
     "failing": false,
-    "hash": "1dce40dcc91afbad19374a5686a85ab810e2a9d19027db5778087c6a88331a74",
-    "okStreak": 1,
+    "hash": "b35d3b05e944c316c861b1f794f49646df0e1c50cffb6eb72ddb30e669cec077",
+    "okStreak": 2,
     "saved": null
   },
   "https://www.headforpoints.com/2025/06/23/iberia-devalues-avios-reward-chart/": {
-    "changed": "2026-12-14",
-    "checked": "2026-12-14",
+    "changed": "2026-12-19",
+    "checked": "2026-12-19",
     "failing": false,
-    "hash": "c39e2fc7af63587b9b765c8a2f2614af4578e3d210765e624213490c3c9e83be",
-    "okStreak": 1,
+    "hash": "8786a0500ac8903dc8a550355dcad33ab7f76daa9dfbec16e4eb5f729fa91e7d",
+    "okStreak": 2,
     "saved": null
   },
   "https://www.headforpoints.com/2025/10/27/how-to-earn-and-spend-avios-on-vueling-flights-3/": {
-    "changed": "2026-12-14",
-    "checked": "2026-12-14",
+    "changed": "2026-12-19",
+    "checked": "2026-12-19",
     "failing": false,
-    "hash": "5f86ce56c52527ce563b47a27e5bada8d959d4e9bd5754389166439985da3072",
-    "okStreak": 1,
-    "saved": null
+    "hash": "63701225b98869941754827fd60aad9fdcc516825efed417d1f94d64b4071415",
+    "okStreak": 2,
+    "saved": "2026-12-19"
   },
   "https://www.ihg.com/onerewards/content/us/en/reward-nights-pointsandcash": {
     "changed": "2026-12-14",
-    "checked": "2026-12-14",
+    "checked": "2026-12-19",
     "failing": false,
     "hash": "03f0da8c114af59e7005943fb5801baf55bd914262a989fd9e140956eda72e85",
-    "okStreak": 1,
+    "okStreak": 2,
     "saved": null
   },
   "https://www.jetblue.com/help/trueblue-basics": {
     "changed": "2026-12-14",
-    "checked": "2026-12-14",
+    "checked": "2026-12-19",
     "failing": false,
     "hash": "26675c61bda29beca9035b975dae56845bb4ac55cb034855f83d22dbfc507e38",
-    "okStreak": 1,
+    "okStreak": 2,
     "saved": null
   },
   "https://www.jetblue.com/trueblue/using-points": {
     "changed": "2026-12-14",
-    "checked": "2026-12-14",
+    "checked": "2026-12-19",
     "failing": false,
     "hash": "80bab5099fcfe332e77b52c52bf920f87bb120195d699fe32017ee6e3e84d7f9",
-    "okStreak": 1,
+    "okStreak": 2,
     "saved": null
   },
   "https://www.loyaltytip.com/airline/united-airlines/united-mileageplus-award-chart/": {
     "changed": "2026-12-14",
-    "checked": "2026-12-14",
+    "checked": "2026-12-19",
     "failing": false,
     "hash": "6450d8d9e2676f47631042f894075d07cb4a3b3b5f60cdd77fb6ec171e4f2d28",
-    "okStreak": 1,
+    "okStreak": 2,
     "saved": null
   },
   "https://www.marriott.com/loyalty/terms/default.mi": {
     "changed": null,
     "checked": null,
     "failing": true,
+    "failure": "status 403",
     "hash": null,
     "okStreak": 0,
     "saved": null
   },
   "https://www.pointhacks.com.au/news/qantas-new-reward-seat-tables-2025/": {
-    "changed": "2026-12-14",
-    "checked": "2026-12-14",
+    "changed": "2026-12-19",
+    "checked": "2026-12-19",
     "failing": false,
-    "hash": "d2956ae28018eac036ea22d32c5c679fa7179d373f6e62da31f3f3036a581837",
-    "okStreak": 1,
+    "hash": "216ca54ce021605dd0cc2c434aea9513d11feb13e34e41b9b5ac098e1b7f01f8",
+    "okStreak": 2,
     "saved": null
   },
   "https://www.saudia.com/loyalty-program/about-alfursan-program/alfursan-miles/miles-redemption": {
     "changed": null,
     "checked": null,
     "failing": true,
+    "failure": "blocked: the site served a bot challenge",
     "hash": null,
     "okStreak": 0,
     "saved": null
@@ -1487,90 +1517,88 @@
     "changed": null,
     "checked": null,
     "failing": true,
+    "failure": "blocked: the site served a bot challenge",
     "hash": null,
     "okStreak": 0,
     "saved": null
   },
   "https://www.skypassvisa.com/credit/visaBusinessCard.do": {
     "changed": "2026-12-14",
-    "checked": "2026-12-14",
+    "checked": "2026-12-19",
     "failing": false,
     "hash": "484ca154972bd1efe3387add9b4c3b93dec405570255e63edff6500bf19c22cb",
-    "okStreak": 1,
+    "okStreak": 2,
     "saved": null
   },
   "https://www.skypassvisa.com/credit/visaSelectCard.do": {
     "changed": "2026-12-14",
-    "checked": "2026-12-14",
+    "checked": "2026-12-19",
     "failing": false,
     "hash": "85ed1efa98e0ef5888f31b19b6b313c5b5b1f56b989d1acd4664e3fcbba6ed45",
-    "okStreak": 1,
+    "okStreak": 2,
     "saved": "2026-12-14"
   },
   "https://www.skypassvisa.com/credit/visaSignatureCard.do": {
-    "changed": null,
-    "checked": "2026-12-14",
+    "changed": "2026-12-19",
+    "checked": "2026-12-19",
     "failing": false,
-    "hash": null,
-    "okStreak": 1,
-    "pendingRemovals": [
-      "/earn/dining",
-      "/earn/hotels"
-    ],
-    "saved": null
+    "hash": "63d50a52a7a9f63e7dfe3f8b7c92a70c270bb8c17903fff0a6c68de68e91e0da",
+    "okStreak": 2,
+    "saved": "2026-12-19"
   },
   "https://www.southwest.com/rapidrewards/how-to-redeem": {
     "changed": "2026-12-14",
-    "checked": "2026-12-14",
+    "checked": "2026-12-19",
     "failing": false,
     "hash": "3b4b619304c471b90279dfb2182e8819e06bd26203217ed9a40153d051d9df7d",
-    "okStreak": 1,
+    "okStreak": 2,
     "saved": null
   },
   "https://www.synchrony.com/partner/virgin-red-rewards-card": {
     "changed": "2026-12-14",
-    "checked": "2026-12-14",
+    "checked": "2026-12-19",
     "failing": false,
     "hash": "a340fdc80cc52533437b0558bf087c2c1e9637b6183e0a2596e7420854adfe45",
-    "okStreak": 1,
+    "okStreak": 2,
     "saved": "2026-12-14"
   },
   "https://www.thaiairways.com/content/dam/thaiairways/pdf/THAI%20and%20Star%20Alliance%20Awards%20Chart%20-One%20way.pdf": {
     "changed": "2026-12-14",
-    "checked": "2026-12-14",
+    "checked": "2026-12-19",
     "failing": false,
     "hash": "8561c4f3f4e4ea0afeb3ed4947f336f37092f45389de199b220559e59ca268a0",
-    "okStreak": 1,
+    "okStreak": 2,
     "saved": null
   },
   "https://www.thaiairways.com/content/dam/thaiairways/pdf/THAI-and%20Star-Alliance-Award-Chart-with-Zones.pdf": {
     "changed": "2026-12-14",
-    "checked": "2026-12-14",
+    "checked": "2026-12-19",
     "failing": false,
     "hash": "1507fe8a26c2ebb1316231ff49185dc6ffc24976b660e40e6f5783dc23aab44a",
-    "okStreak": 1,
+    "okStreak": 2,
     "saved": null
   },
   "https://www.turningleftforless.com/british-airways-short-haul-award-chart/": {
-    "changed": "2026-12-14",
-    "checked": "2026-12-14",
+    "changed": "2026-12-19",
+    "checked": "2026-12-19",
     "failing": false,
-    "hash": "bda40c156c3278749b762d3a53c4a8ed3889e6340bee9720497ab278b266ace4",
-    "okStreak": 1,
+    "hash": "ea517eb448862979a329a6333afd692c6f80181746d9ca6fc1de6299d82ba351",
+    "okStreak": 2,
     "saved": null
   },
   "https://www.velocityfrequentflyer.com/flying-status/use-points-for-flights": {
     "changed": "2026-12-14",
-    "checked": "2026-12-14",
+    "checked": "2026-12-19",
     "failing": false,
     "hash": "09a56919d3c5634658baab1738c9918e5ac84d582b70315c6b7934c0875cd9c2",
-    "okStreak": 1,
+    "okStreak": 2,
     "saved": null
   },
   "https://www.virginatlantic.com/flying-club/airline-partners/air-france": {
     "changed": null,
     "checked": null,
     "failing": true,
+    "failure": "fetch failed: robots.txt unavailable (fetch failed)",
     "hash": null,
     "okStreak": 0,
     "saved": null
@@ -1579,6 +1607,7 @@
     "changed": null,
     "checked": null,
     "failing": true,
+    "failure": "fetch failed: robots.txt unavailable (fetch failed)",
     "hash": null,
     "okStreak": 0,
     "saved": null
@@ -1587,6 +1616,7 @@
     "changed": null,
     "checked": null,
     "failing": true,
+    "failure": "fetch failed: robots.txt unavailable (fetch failed)",
     "hash": null,
     "okStreak": 0,
     "saved": null
@@ -1595,6 +1625,7 @@
     "changed": null,
     "checked": null,
     "failing": true,
+    "failure": "fetch failed: robots.txt unavailable (fetch failed)",
     "hash": null,
     "okStreak": 0,
     "saved": null
@@ -1603,6 +1634,7 @@
     "changed": null,
     "checked": null,
     "failing": true,
+    "failure": "fetch failed: robots.txt unavailable (fetch failed)",
     "hash": null,
     "okStreak": 0,
     "saved": null
@@ -1611,24 +1643,25 @@
     "changed": null,
     "checked": null,
     "failing": true,
+    "failure": "fetch failed: robots.txt unavailable (fetch failed)",
     "hash": null,
     "okStreak": 0,
     "saved": null
   },
   "https://www.wellsfargo.com/rewards/": {
     "changed": "2026-12-07",
-    "checked": "2026-12-14",
+    "checked": "2026-12-19",
     "failing": false,
     "hash": "29a253e8263d24204dd4134753ceff82c5fbfdf61fe7de5f89868cbf06810474",
-    "okStreak": 2,
+    "okStreak": 3,
     "saved": null
   },
   "https://www.wyndhamhotels.com/wyndham-rewards/redeem": {
-    "changed": "2026-12-14",
-    "checked": "2026-12-14",
+    "changed": "2026-12-19",
+    "checked": "2026-12-19",
     "failing": false,
-    "hash": "753a2f42fff802099709bb4c1c419791617ecfc16c3aff641aadaa83344cea17",
-    "okStreak": 1,
-    "saved": null
+    "hash": "b889b7b5ec3362952f2d345690262ca71cb1496956196f9b3b537464de38353a",
+    "okStreak": 2,
+    "saved": "2026-12-19"
   }
 }
