@@ -210,3 +210,10 @@ test("the repo's skip list stops watching united.com and thankyou.com but keeps 
   assert.ok(!hostsOf(load.targets.map((t) => t.url)).some((h) => h === "www.united.com" || h === "www.thankyou.com"));
   assert.deepEqual(load.skipped.map((s) => s.target.id).sort(), ["global/programs/united-mileageplus", "us/programs/citi-thankyou"]);
 });
+
+test("the repo renders Bank of America's card pages, which load their offers by script", () => {
+  const root = join(import.meta.dirname, "../..");
+  const hosts = JSON.parse(readFileSync(join(root, "watch/hosts.json"), "utf-8")) as HostsConfig;
+  const ascent = loadWatchTargets(root, hosts).targets.find((t) => t.id === "us/cards/bank-of-america/atmos-rewards-ascent");
+  assert.equal(ascent?.render, true);
+});

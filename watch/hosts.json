@@ -1,5 +1,5 @@
 {
-  "render": ["www.americanexpress.com", "www.capitalone.com"],
+  "render": ["www.americanexpress.com", "www.bankofamerica.com", "www.capitalone.com"],
   "skip": [
     {
       "host": "www.united.com",

@@ -138,7 +138,7 @@ test("pages that fail on one site share one failure issue, named for the site", 
   assert.match(body, /^2026-12-07: 2 pages on www\.americanexpress\.com could not be checked\./);
   assert.equal(body.split("robots.txt unavailable").length - 1, 1);
   assert.match(body, /- us\/cards\/amex\/gold: https:\/\/www\.americanexpress\.com\/gold\//);
-  assert.match(body, /- us\/cards\/amex\/green: https:\/\/www\.americanexpress\.com\/green\//);
+  assert.match(body, /- us\/cards\/amex\/green: https:\/\/www\.americanexpress\.com\/green\//);  assert.doesNotMatch(body, /Page text/);
 });
 
 test("a site still failing on the next run gets a comment on its issue, not a new issue", async () => {
@@ -268,6 +268,24 @@ test("a page that isn't the card's page is a failure, not a verification", async
   await seen(d, OLD_PAGE);
   assert.equal(await checkPage(CARD, d), "failed");
   assert.match(d.status.pages[CARD.url].failure ?? "", /doesn't look like this card's page/);
+});
+
+test("the failure issue shows how a page that isn't the card's page began, in a code span with no backticks", async () => {
+  const text = "Interstitial   Link `menu` @someone\n" + "x".repeat(400);
+  const d = deps({ page: { ok: true, text }, extracted: extraction(null, false) });
+  await runPages([CARD], d, CONFIG, () => 0);
+  const body = d.forge.issues[0].body;
+  const excerpt = "Interstitial Link menu @someone " + "x".repeat(300 - "Interstitial Link menu @someone ".length);
+  assert.ok(body.includes(`  Page text (${text.length} characters) began: \`${excerpt}…\``), body);
+});
+
+test("a page that passes again drops the page text kept from its failure", async () => {
+  const d = deps({ page: { ok: true, text: OLD_PAGE }, extracted: extraction(null, false) });
+  assert.equal(await checkPage(CARD, d), "failed");
+  assert.ok(d.status.pages[CARD.url].pageStart);
+  const again = { ...d, extractor: { extract: async () => extraction(32500) } };
+  assert.equal(await checkPage(CARD, again), "baseline");
+  assert.equal(d.status.pages[CARD.url].pageStart, undefined);
 });
 
 test("the first run stores the baseline and checks it against our data", async () => {
