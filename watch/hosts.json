@@ -1,5 +1,5 @@
 {
-  "render": ["www.americanexpress.com", "www.bankofamerica.com", "www.capitalone.com"],
+  "render": ["www.americanexpress.com", "www.capitalone.com"],
   "skip": [
     {
       "host": "www.united.com",
@@ -10,6 +10,16 @@
       "host": "www.thankyou.com",
       "reason": "thankyou.com serves a blank self-submitting form to plain fetches and its robots.txt returns HTTP 500 (#219)",
       "since": "2026-12-09"
+    },
+    {
+      "host": "www.americanexpress.com",
+      "reason": "americanexpress.com refuses GitHub's runners: re-watching all 20 pages one at a time on 2026-12-20, 18 could not read robots.txt and 2 got HTTP 403, while robots.txt loads fine from a home connection (#521)",
+      "since": "2026-12-21"
+    },
+    {
+      "host": "www.bankofamerica.com",
+      "reason": "bankofamerica.com loads card offers by script and refuses the rendered page with HTTP 403 from GitHub's runners; a plain fetch gets only a shell with no offer (#522)",
+      "since": "2026-12-21"
     }
   ]
 }

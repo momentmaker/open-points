@@ -30,7 +30,7 @@ Spec: `docs/superpowers/specs/2026-11-29-open-points-v1-design.md`
 **Goal**: Weekly page watch and daily feed watch (pages went weekly on 2026-11-30, spec §5.3), Save Page Now, triage and extraction, draft PRs, RSS leads with a noise filter, `status` branch, change feeds.
 **Success Criteria**: Runs on schedule for 14 days with no unresolved staleness issues, counted from the first run that covers every card (2026-12-14), so 2026-12-28 at the earliest. Check with `npm run watch:report`.
 **Tests**: Normalizer, change classification, dry-run PRs; details in `docs/superpowers/plans/2026-12-01-open-points-watcher.md`.
-**Status**: Built and running (2026-12-09); waiting on the 14-day criterion. Sites that block non-browser clients or whose robots.txt can't be read (united.com, thankyou.com) aren't watched; the feeds cover them.
+**Status**: Built and running (2026-12-09); waiting on the 14-day criterion. Sites that block non-browser clients or whose robots.txt can't be read (united.com, thankyou.com; americanexpress.com and bankofamerica.com since 2026-12-21) aren't watched; the feeds cover them.
 
 ## Added along the way
 - Bulk backfill of every in-scope US card (97), plus hand-added cards where the live page blocked reads: `docs/superpowers/plans/2026-12-02-open-points-bulk-backfill.md`.

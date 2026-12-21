@@ -208,12 +208,19 @@ test("the repo's skip list stops watching united.com and thankyou.com but keeps 
   const load = loadWatchTargets(root, hosts);
   const hostsOf = (urls: string[]) => urls.map((u) => new URL(u).host);
   assert.ok(!hostsOf(load.targets.map((t) => t.url)).some((h) => h === "www.united.com" || h === "www.thankyou.com"));
-  assert.deepEqual(load.skipped.map((s) => s.target.id).sort(), ["global/programs/united-mileageplus", "us/programs/citi-thankyou"]);
+  const skippedOn = (host: string) => load.skipped.filter((s) => new URL(s.target.url).host === host).map((s) => s.target.id);
+  assert.deepEqual([...skippedOn("www.united.com"), ...skippedOn("www.thankyou.com")].sort(), ["global/programs/united-mileageplus", "us/programs/citi-thankyou"]);
 });
 
-test("the repo renders Bank of America's card pages, which load their offers by script", () => {
+test("the repo's skip list stops watching Amex and Bank of America's personal-card site, but not its business-card site", () => {
   const root = join(import.meta.dirname, "../..");
   const hosts = JSON.parse(readFileSync(join(root, "watch/hosts.json"), "utf-8")) as HostsConfig;
-  const ascent = loadWatchTargets(root, hosts).targets.find((t) => t.id === "us/cards/bank-of-america/atmos-rewards-ascent");
-  assert.equal(ascent?.render, true);
+  const load = loadWatchTargets(root, hosts);
+  const watchedHosts = new Set(load.targets.map((t) => new URL(t.url).host));
+  assert.ok(!watchedHosts.has("www.americanexpress.com"));
+  assert.ok(!watchedHosts.has("www.bankofamerica.com"));
+  assert.ok(watchedHosts.has("business.bankofamerica.com"));
+  const skippedIds = load.skipped.map((s) => s.target.id);
+  assert.ok(skippedIds.includes("us/cards/amex/gold"));
+  assert.ok(skippedIds.includes("us/cards/bank-of-america/atmos-rewards-ascent"));
 });

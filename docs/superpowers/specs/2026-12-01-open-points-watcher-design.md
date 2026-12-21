@@ -82,6 +82,8 @@ Pages that needed rendering in the backfill (Amex, Capital One) are rendered wit
 |---|---|---|
 | `www.united.com` | 2026-12-09 | Resets every non-browser connection, `robots.txt` included (#218) |
 | `www.thankyou.com` | 2026-12-09 | Serves a blank self-submitting form to plain fetches; `robots.txt` returns HTTP 500 (#219) |
+| `www.americanexpress.com` | 2026-12-21 | From GitHub's runners, `robots.txt` can't be read and rendered pages get HTTP 403 (#521) |
+| `www.bankofamerica.com` | 2026-12-21 | Offers load by script; rendered pages get HTTP 403 from GitHub's runners, and a plain fetch has no offer (#522) |
 
 The data keeps the programs' official links; only the watcher passes them over. A skipped page gets no page check, no failure issue and no staleness issue. The next page or feed run drops it from `pages.json` and closes its site's failure issue with the reason once no other page on that site is failing. `npm run watch:report` lists it as "not watched: <reason>", never as stale, failing or never verified. The daily blog feeds (§3.6) cover these programs: they stay in the tracked list the feed classifier sees, so a post about them still becomes a `lead` issue.
 
