@@ -39,7 +39,6 @@ function scripted(replies: (cmd: string, args: readonly string[], cwd: string) =
     codeChanged: false,
     changedEntityIds: [],
     previousIds: null,
-    repository: null,
     trace: () => undefined,
     runner: (cmd, args, cwd) => {
       ran.push(formatCommand([cmd, args]));
@@ -108,7 +107,7 @@ function retryOver(view: string): { code: number; ran: string[] } {
     ...real,
     tagExists: () => true,
     prepareRetry: () => PREPARED,
-    changelogPrExists: () => true,
+    changelogOnMain: () => true,
     closeReleaseIssue: () => undefined,
     runSiteWorkflow: () => undefined,
     cleanUp: () => undefined,
@@ -264,4 +263,60 @@ test("a dry run checks the package for real", () => {
   const fx = dryRunEffects(scripted(() => "").fx, plan, []);
   assert.match(fx.packageProblem(packageWorktree({ name: "open-points", version: "0.2.0" }, false)) ?? "", /no files or exports/);
   assert.deepEqual(plan, []);
+});
+
+const REJECTED = new Error("git push origin HEAD:refs/heads/main failed with exit 1:\n ! [rejected]        HEAD -> main (fetch first)");
+
+function changelogReplies(push: () => Reply, mainChangelog: string | null = null) {
+  return (_cmd: string, args: readonly string[]): Reply => {
+    if (args[0] === "worktree" && args[1] === "add" && mainChangelog !== null) writeFileSync(join(args[3]!, "CHANGELOG.md"), mainChangelog);
+    if (args[0] === "push") return push();
+    return "";
+  };
+}
+
+test("the changelog is committed straight to main, with no branch or PR", () => {
+  const { fx, ran } = scripted(changelogReplies(() => ""));
+  fx.commitChangelog(PREPARED);
+  assert.ok(ran.includes("git push origin HEAD:refs/heads/main"), ran.join("\n"));
+  assert.ok(ran.some((c) => c.includes("commit -q -m 'Changelog for v0.1.1'")), ran.join("\n"));
+  assert.ok(ran.every((c) => !c.startsWith("gh ") && !c.includes("changelog/")), ran.join("\n"));
+});
+
+test("a push rejected because main moved fetches again and rebuilds the commit on the new main", () => {
+  let pushes = 0;
+  const { fx, ran } = scripted(changelogReplies(() => (++pushes === 1 ? REJECTED : "")));
+  fx.commitChangelog(PREPARED);
+  assert.equal(ran.filter((c) => c.startsWith("git fetch")).length, 2);
+  assert.equal(ran.filter((c) => c.startsWith("git worktree add --detach") && c.endsWith(" origin/main")).length, 2);
+  assert.equal(pushes, 2);
+});
+
+test("a push rejected three times stops with an error that names the tag", () => {
+  const { fx, ran } = scripted(changelogReplies(() => REJECTED));
+  assert.throws(() => fx.commitChangelog(PREPARED), /Could not push v0\.1\.1's changelog to main after 3 tries/);
+  assert.equal(ran.filter((c) => c === "git push origin HEAD:refs/heads/main").length, 3);
+});
+
+test("a push that fails for another reason is not retried", () => {
+  const { fx, ran } = scripted(changelogReplies(() => new Error("git push failed: Permission denied")));
+  assert.throws(() => fx.commitChangelog(PREPARED), /Permission denied/);
+  assert.equal(ran.filter((c) => c.startsWith("git push")).length, 1);
+});
+
+test("a main that already has the tag's entry gets no commit", () => {
+  const { fx, ran } = scripted(changelogReplies(() => "", "# Changelog\n\n## v0.1.1 — Dec 14, 2026\n"));
+  fx.commitChangelog(PREPARED);
+  assert.ok(ran.every((c) => !c.includes("commit -q") && !c.startsWith("git push")), ran.join("\n"));
+});
+
+test("changelogOnMain reads CHANGELOG.md on origin/main, and only a missing file means no entry", () => {
+  const show = (reply: Reply) => scripted((_cmd, args) => (args[0] === "show" ? reply : ""));
+  const found = show("# Changelog\n\n## v0.1.1 — Dec 14, 2026\n");
+  assert.equal(found.fx.changelogOnMain("v0.1.1"), true);
+  assert.ok(found.ran.includes("git show origin/main:CHANGELOG.md"), found.ran.join("\n"));
+  assert.ok(found.ran[0]!.startsWith("git fetch"));
+  assert.equal(show("# Changelog\n\n## v0.1.0 — Dec 7, 2026\n").fx.changelogOnMain("v0.1.1"), false);
+  assert.equal(show(new Error("fatal: path 'CHANGELOG.md' does not exist in 'origin/main'")).fx.changelogOnMain("v0.1.1"), false);
+  assert.throws(() => show(new Error("fatal: unable to access")).fx.changelogOnMain("v0.1.1"), /unable to access/);
 });

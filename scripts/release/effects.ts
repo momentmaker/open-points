@@ -3,7 +3,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import type { BreakingReport } from "../../src/breaking.js";
 import { loadDataset } from "../../src/dataset.js";
-import { prependChangelog, tagMessageNotes, writeReleaseFiles } from "./files.js";
+import { hasChangelogEntry, prependChangelog, tagMessageNotes, writeReleaseFiles } from "./files.js";
 import { ISSUE_TITLE, type Effects, type Prepared, type ReleaseState } from "./flow.js";
 import { commitOf, committerDate, run, tagExists } from "./git.js";
 import { releaseNotes } from "./notes.js";
@@ -20,7 +20,6 @@ export interface ReleaseContext {
   codeChanged: boolean;
   changedEntityIds: string[];
   previousIds: ReadonlySet<string> | null;
-  repository: string | null;
   trace: (line: string) => void;
   runner?: Runner;
 }
@@ -40,8 +39,9 @@ const VERSION_FILES = ["package.json", "package-lock.json"];
 const RELEASE_LABEL = "release";
 const PACKAGE = "open-points";
 const PACKAGE_ENTRY = "dist/src/package/node.js";
-
-export const changelogBranch = (tag: string) => `changelog/${tag}`;
+const CHANGELOG_TRIES = 3;
+const PUSH_REJECTED = /\[rejected\]|non-fast-forward|fetch first/;
+const NO_CHANGELOG = /does not exist in|exists on disk, but not in/;
 
 export const commands = {
   worktreeAdd: (dir: string, ref: string): Command => ["git", ["worktree", "add", "--detach", dir, ref]],
@@ -60,15 +60,10 @@ export const commands = {
   releaseDelete: (tag: string): Command => ["gh", ["release", "delete", tag, "--yes"]],
   releaseCreate: (p: Prepared): Command => ["gh", ["release", "create", p.tag, "--verify-tag", "--title", p.tag, "--notes-file", p.notesFile, ...p.files]],
   fetchMain: (): Command => ["git", ["fetch", "--no-tags", "origin", "+refs/heads/main:refs/remotes/origin/main"]],
-  remoteBranch: (tag: string): Command => ["git", ["ls-remote", "--heads", "origin", `refs/heads/${changelogBranch(tag)}`]],
+  mainChangelog: (): Command => ["git", ["show", "origin/main:CHANGELOG.md"]],
   addChangelog: (): Command => ["git", ["add", "CHANGELOG.md", ...VERSION_FILES]],
   commitChangelog: (tag: string): Command => ["git", [...AS_BOT, "commit", "-q", "-m", `Changelog for ${tag}`]],
-  pushChangelog: (tag: string): Command => ["git", ["push", "origin", `HEAD:refs/heads/${changelogBranch(tag)}`]],
-  prList: (tag: string): Command => ["gh", ["pr", "list", "--head", changelogBranch(tag), "--state", "all", "--json", "number"]],
-  prCreate: (tag: string, bodyFile: string): Command => [
-    "gh",
-    ["pr", "create", "--base", "main", "--head", changelogBranch(tag), "--title", `Changelog for ${tag}`, "--body-file", bodyFile],
-  ],
+  pushChangelog: (): Command => ["git", ["push", "origin", "HEAD:refs/heads/main"]],
   labelList: (): Command => ["gh", ["label", "list", "--search", RELEASE_LABEL, "--json", "name", "--limit", "100"]],
   labelCreate: (): Command => ["gh", ["label", "create", RELEASE_LABEL, "--color", "B60205", "--description", "A release that needs a person"]],
   issueList: (): Command => ["gh", ["issue", "list", "--label", "release", "--state", "open", "--search", `in:title "${ISSUE_TITLE}"`, "--json", "number,title"]],
@@ -95,16 +90,6 @@ export function packedPaths(publishJson: string): string[] {
 export function formatCommand([cmd, args]: Command): string {
   const quote = (arg: string) => (/^[\w@%+=:,./-]+$/.test(arg) ? arg : `'${arg.replace(/'/g, `'\\''`)}'`);
   return [cmd, ...args].map(quote).join(" ");
-}
-
-function changelogPrBody(prepared: Prepared, repository: string | null): string {
-  const lines = [
-    `Adds ${prepared.tag}'s notes to \`CHANGELOG.md\` and sets \`package.json\`'s version to ${prepared.version}, so \`main\` shows the last release.`,
-    "",
-    "The release job opened this PR with its own token, so no CI runs on it. It changes only `CHANGELOG.md` and the version.",
-  ];
-  if (repository !== null) lines.push("", `Release: https://github.com/${repository}/releases/tag/${prepared.tag}`);
-  return `${lines.join("\n")}\n`;
 }
 
 export function gitHubEffects(ctx: ReleaseContext): ReleaseEffects {
@@ -225,21 +210,38 @@ export function gitHubEffects(ctx: ReleaseContext): ReleaseEffects {
 
     deleteDraftRelease: (tag) => void runCommand(commands.releaseDelete(tag), ctx.root),
 
-    changelogPrExists: (tag) => (JSON.parse(runCommand(commands.prList(tag), ctx.root)) as unknown[]).length > 0,
-
-    openChangelogPr(prepared) {
-      const { tag } = prepared;
+    changelogOnMain(tag) {
       runCommand(commands.fetchMain(), ctx.root);
-      if (runCommand(commands.remoteBranch(tag), ctx.root).trim() === "") {
+      try {
+        return hasChangelogEntry(runCommand(commands.mainChangelog(), ctx.root), tag);
+      } catch (e) {
+        if (NO_CHANGELOG.test((e as Error).message)) return false;
+        throw e;
+      }
+    },
+
+    commitChangelog(prepared) {
+      const { tag } = prepared;
+      let rejection = "";
+      for (let attempt = 1; attempt <= CHANGELOG_TRIES; attempt++) {
+        runCommand(commands.fetchMain(), ctx.root);
         const dir = newWorktree("origin/main");
         const path = join(dir, "CHANGELOG.md");
-        writeFileSync(path, prependChangelog(existsSync(path) ? readFileSync(path, "utf-8") : null, prepared.notes));
+        const current = existsSync(path) ? readFileSync(path, "utf-8") : null;
+        if (current !== null && hasChangelogEntry(current, tag)) return;
+        writeFileSync(path, prependChangelog(current, prepared.notes));
         runCommand(commands.setVersion(prepared.version), dir);
         runCommand(commands.addChangelog(), dir);
         runCommand(commands.commitChangelog(tag), dir);
-        runCommand(commands.pushChangelog(tag), dir);
+        try {
+          runCommand(commands.pushChangelog(), dir);
+          return;
+        } catch (e) {
+          if (!PUSH_REJECTED.test((e as Error).message)) throw e;
+          rejection = (e as Error).message;
+        }
       }
-      runCommand(commands.prCreate(tag, writeOut("changelog-pr.md", changelogPrBody(prepared, ctx.repository))), ctx.root);
+      throw new Error(`Could not push ${tag}'s changelog to main after ${CHANGELOG_TRIES} tries; main kept moving:\n${rejection}`);
     },
 
     closeReleaseIssue(tag) {
@@ -304,20 +306,20 @@ export function dryRunEffects(real: ReleaseEffects, plan: string[], packageFiles
     },
     createRelease: (prepared) => would(commands.releaseCreate(prepared)),
     deleteDraftRelease: (tag) => would(commands.releaseDelete(tag)),
-    changelogPrExists(tag) {
-      would(commands.prList(tag), "   # assumed none");
+    changelogOnMain(tag) {
+      would(commands.fetchMain());
+      would(commands.mainChangelog(), `   # assumed to have no ${tag} entry`);
       return false;
     },
-    openChangelogPr(prepared) {
+    commitChangelog(prepared) {
       const { tag } = prepared;
       would(commands.fetchMain());
-      would(commands.remoteBranch(tag), "   # the rest assumes the branch is missing");
       would(commands.worktreeAdd(CHANGELOG_WORKTREE, "origin/main"));
       plan.push(`would edit: ${CHANGELOG_WORKTREE}/CHANGELOG.md, prepending notes.md under the header`);
-      for (const command of [commands.setVersion(prepared.version), commands.addChangelog(), commands.commitChangelog(tag), commands.pushChangelog(tag)]) {
+      for (const command of [commands.setVersion(prepared.version), commands.addChangelog(), commands.commitChangelog(tag)]) {
         would(command, `   # in ${CHANGELOG_WORKTREE}`);
       }
-      would(commands.prCreate(tag, "<changelog-pr.md>"));
+      would(commands.pushChangelog(), `   # in ${CHANGELOG_WORKTREE}; if main moved, fetched and rebuilt on it, up to ${CHANGELOG_TRIES} tries`);
     },
     closeReleaseIssue(tag) {
       would(commands.issueList());
