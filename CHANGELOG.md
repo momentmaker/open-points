@@ -2,6 +2,18 @@
 
 Releases of open-points. Each entry lists what changed since the previous release.
 
+## v0.3.2 — Dec 19, 2026
+
+No format changes. Code changed: [v0.3.1...v0.3.2](https://github.com/momentmaker/open-points/compare/v0.3.1...v0.3.2)
+
+- Entities added: 1
+- Entities changed: 23
+- Changes: 1 (1 partner)
+
+### What changed
+
+- Took effect on Dec 16, 2026: Asiana Airlines leaves Star Alliance ([link](https://op.iexj.com/alliances/star-alliance/))
+
 ## v0.3.1 — Dec 12, 2026
 
 No format changes. Code changed: [v0.3.0...v0.3.1](https://github.com/momentmaker/open-points/compare/v0.3.0...v0.3.1)
