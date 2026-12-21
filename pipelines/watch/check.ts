@@ -46,7 +46,22 @@ export const chartTitle = (id: string, url: string): string => `Award chart page
 
 const SECONDARY_NOTE = "This page is a blog source (secondary), watched because the program has no official chart page we can read. Check the program's own site before changing the chart.";
 
-class PageProblem extends Error {}
+class PageProblem extends Error {
+  constructor(
+    message: string,
+    readonly pageText?: string,
+  ) {
+    super(message);
+  }
+}
+
+const PAGE_START_CHARS = 300;
+
+// Kept in the failure issue so a person can tell a block or an empty shell from a bad extraction.
+function pageStart(text: string): { length: number; text: string } {
+  const flat = text.replace(/`/g, "").replace(/\s+/g, " ").trim();
+  return { length: text.length, text: flat.length > PAGE_START_CHARS ? `${flat.slice(0, PAGE_START_CHARS)}…` : flat };
+}
 
 export async function currentTimeline(target: WatchTarget, deps: Pick<PageDeps, "forge" | "readMain">): Promise<Timeline> {
   const onPr = await deps.forge.openPrFile(branchFor(target.id, "watch"), target.file);
@@ -112,7 +127,7 @@ async function compareWithData(
   const timeline = await currentTimeline(target, deps);
   const state = replay(timeline, "new").state as Record<string, unknown>;
   const { extracted } = await deps.extractor.extract(text, { cardName: target.name, pageUrl: target.url, snapshotDate: deps.today, categories: deps.categories });
-  if (!extracted.is_card_page) throw new PageProblem("the page doesn't look like this card's page; the site may have served something else");
+  if (!extracted.is_card_page) throw new PageProblem("the page doesn't look like this card's page; the site may have served something else", text);
   const facts = toCardFacts(extracted, target.program ?? "");
   const page = pageStatus(deps.status, target.url);
   const confirmed = new Set(page.pendingRemovals ?? []);
@@ -170,6 +185,7 @@ function markOk(target: WatchTarget, deps: PageDeps): void {
   const page = pageStatus(deps.status, target.url);
   page.checked = deps.today;
   page.okStreak += 1;
+  delete page.pageStart;
   if (target.kind === "card") deps.status.lastVerified[target.id] = deps.today;
   if (page.failing && page.okStreak >= CLOSE_AFTER_SUCCESSES) {
     page.failing = false;
@@ -177,11 +193,13 @@ function markOk(target: WatchTarget, deps: PageDeps): void {
   }
 }
 
-function markFailed(target: WatchTarget, deps: PageDeps, reason: string): "failed" {
+function markFailed(target: WatchTarget, deps: PageDeps, reason: string, pageText?: string): "failed" {
   const page = pageStatus(deps.status, target.url);
   page.failing = true;
   page.okStreak = 0;
   page.failure = reason;
+  if (pageText === undefined) delete page.pageStart;
+  else page.pageStart = pageStart(pageText);
   return "failed";
 }
 
@@ -189,6 +207,12 @@ const hostOf = (url: string): string => new URL(url).host;
 
 function siteIsFailing(status: StatusData, host: string, except: Set<string> = new Set()): boolean {
   return Object.entries(status.pages).some(([url, page]) => page.failing && !except.has(url) && hostOf(url) === host);
+}
+
+function targetLines(target: WatchTarget, deps: PageDeps): string[] {
+  const start = deps.status.pages[target.url]?.pageStart;
+  const line = `- ${target.id}: ${target.url}`;
+  return start ? [line, `  Page text (${start.length} characters) began: \`${start.text}\``] : [line];
 }
 
 function failureBody(host: string, failed: WatchTarget[], deps: PageDeps): string {
@@ -200,7 +224,7 @@ function failureBody(host: string, failed: WatchTarget[], deps: PageDeps): strin
   const count = failed.length === 1 ? "1 page" : `${failed.length} pages`;
   return [
     `${deps.today}: ${count} on ${host} could not be checked.`,
-    ...[...byReason].flatMap(([reason, targets]) => ["", reason, ...targets.map((t) => `- ${t.id}: ${t.url}`)]),
+    ...[...byReason].flatMap(([reason, targets]) => ["", reason, ...targets.flatMap((t) => targetLines(t, deps))]),
   ].join("\n");
 }
 
@@ -283,7 +307,7 @@ export async function checkPage(target: WatchTarget, deps: PageDeps): Promise<Pa
       deps.log(`${target.url}: deferred (${error.message})`);
       return "deferred";
     }
-    return markFailed(target, deps, (error as Error).message);
+    return markFailed(target, deps, (error as Error).message, error instanceof PageProblem ? error.pageText : undefined);
   }
 }
 

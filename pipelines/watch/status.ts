@@ -12,6 +12,7 @@ export interface PageStatus {
   failing: boolean;
   okStreak: number;
   failure?: string;
+  pageStart?: { length: number; text: string };
   pendingRemovals?: string[];
 }
 
