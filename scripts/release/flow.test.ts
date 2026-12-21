@@ -8,7 +8,7 @@ interface FakeOptions {
   tagExists?: boolean;
   release?: ReleaseState | null;
   previous?: ReleaseState | null;
-  prExists?: boolean;
+  onMain?: boolean;
   onNpm?: boolean;
   packageProblem?: string | null;
   failOn?: keyof ReleaseEffects;
@@ -21,8 +21,8 @@ const OUTWARD: ReadonlySet<keyof Effects> = new Set([
   "previousReleaseState",
   "createRelease",
   "deleteDraftRelease",
-  "changelogPrExists",
-  "openChangelogPr",
+  "changelogOnMain",
+  "commitChangelog",
   "closeReleaseIssue",
   "updateReleaseIssue",
   "runSiteWorkflow",
@@ -52,8 +52,8 @@ function fake(options: FakeOptions = {}): { fx: ReleaseEffects; calls: string[] 
     previousReleaseState: () => call("previousReleaseState", options.previous === undefined ? COMPLETE : options.previous),
     createRelease: () => call("createRelease", undefined),
     deleteDraftRelease: () => call("deleteDraftRelease", undefined),
-    changelogPrExists: () => call("changelogPrExists", options.prExists ?? false),
-    openChangelogPr: () => call("openChangelogPr", undefined),
+    changelogOnMain: () => call("changelogOnMain", options.onMain ?? false),
+    commitChangelog: () => call("commitChangelog", undefined),
     closeReleaseIssue: () => call("closeReleaseIssue", undefined),
     updateReleaseIssue: () => call("updateReleaseIssue", undefined),
     runSiteWorkflow: () => call("runSiteWorkflow", undefined),
@@ -117,13 +117,13 @@ test("a weekly refusal before the first release opens no issue and exits 0", () 
   assert.deepEqual(calls, []);
 });
 
-test("a release tags, pushes, publishes, opens the changelog PR, closes the issue and rebuilds the site, in that order", () => {
+test("a release tags, pushes, publishes, commits the changelog to main, closes the issue and rebuilds the site, in that order", () => {
   const { fx, calls } = fake();
   const { code } = flow(RELEASE, fx);
   assert.equal(code, 0);
   assert.deepEqual(
-    calls.filter((c) => !["tagExists", "previousReleaseState", "releaseState", "changelogPrExists"].includes(c)),
-    ["prepareRelease", "tagRelease", "pushTag", "createRelease", "openChangelogPr", "closeReleaseIssue", "runSiteWorkflow", "cleanUp"],
+    calls.filter((c) => !["tagExists", "previousReleaseState", "releaseState", "changelogOnMain"].includes(c)),
+    ["prepareRelease", "tagRelease", "pushTag", "createRelease", "commitChangelog", "closeReleaseIssue", "runSiteWorkflow", "cleanUp"],
   );
 });
 
@@ -148,7 +148,7 @@ for (const failOn of ["prepareRelease", "tagRelease", "pushTag"] as const) {
 }
 
 test("a failure after the push keeps the tag and names the retry command", () => {
-  const { fx, calls } = fake({ failOn: "openChangelogPr" });
+  const { fx, calls } = fake({ failOn: "commitChangelog" });
   const { code, log } = flow(RELEASE, fx);
   assert.equal(code, 1);
   assert.ok(!calls.includes("abandon"));
@@ -165,14 +165,14 @@ test("a retry for an existing tag skips tagging and finishes what is missing", (
   assert.ok(!calls.includes("pushTag"));
   assert.ok(!calls.includes("createRelease"));
   assert.deepEqual(
-    calls.filter((c) => ["prepareRetry", "openChangelogPr", "closeReleaseIssue", "runSiteWorkflow"].includes(c)),
-    ["prepareRetry", "openChangelogPr", "closeReleaseIssue", "runSiteWorkflow"],
+    calls.filter((c) => ["prepareRetry", "commitChangelog", "closeReleaseIssue", "runSiteWorkflow"].includes(c)),
+    ["prepareRetry", "commitChangelog", "closeReleaseIssue", "runSiteWorkflow"],
   );
 });
 
 const uploaded = (name: string) => ({ name, state: "uploaded" });
 const published = (names: string[]): ReleaseState => ({ isDraft: false, assets: names.map(uploaded) });
-const WRITES = ["createRelease", "deleteDraftRelease", "openChangelogPr", "closeReleaseIssue", "runSiteWorkflow"];
+const WRITES = ["createRelease", "deleteDraftRelease", "commitChangelog", "closeReleaseIssue", "runSiteWorkflow"];
 
 test("a retry deletes a draft Release, whatever it holds, and creates it fresh with all three files", () => {
   for (const assets of [[uploaded("open-points.sqlite")], [uploaded("open-points.sqlite"), { name: "SHA256SUMS", state: "open" }]]) {
@@ -180,8 +180,8 @@ test("a retry deletes a draft Release, whatever it holds, and creates it fresh w
     const { code } = flow(RETRY, fx);
     assert.equal(code, 0);
     assert.deepEqual(
-      calls.filter((c) => ["deleteDraftRelease", "createRelease", "openChangelogPr"].includes(c)),
-      ["deleteDraftRelease", "createRelease", "openChangelogPr"],
+      calls.filter((c) => ["deleteDraftRelease", "createRelease", "commitChangelog"].includes(c)),
+      ["deleteDraftRelease", "createRelease", "commitChangelog"],
     );
   }
 });
@@ -214,11 +214,11 @@ test("a published Release with a file not fully uploaded is refused untouched", 
   assert.match(errors.join("\n"), /open-points-build\.tar\.gz \(open\)/);
 });
 
-test("a retry leaves an existing changelog PR alone", () => {
-  const { fx, calls } = fake({ tagExists: true, prExists: true });
+test("a retry leaves a changelog already on main alone", () => {
+  const { fx, calls } = fake({ tagExists: true, onMain: true });
   flow(RETRY, fx);
   assert.ok(calls.includes("createRelease"));
-  assert.ok(!calls.includes("openChangelogPr"));
+  assert.ok(!calls.includes("commitChangelog"));
 });
 
 test("a retry for a tag that does not exist stops before any effect", () => {
@@ -240,8 +240,8 @@ test("a dry run builds for real but makes no tag, push or gh call, and plans eac
   assert.match(text, /git .*tag -a v0\.1\.1/);
   assert.match(text, /git push origin refs\/tags\/v0\.1\.1:refs\/tags\/v0\.1\.1/);
   assert.match(text, /gh release create v0\.1\.1/);
-  assert.match(text, /git push origin HEAD:refs\/heads\/changelog\/v0\.1\.1/);
-  assert.match(text, /gh pr create --base main --head changelog\/v0\.1\.1/);
+  assert.match(text, /git push origin HEAD:refs\/heads\/main/);
+  assert.doesNotMatch(text, /gh pr /);
   assert.match(text, /gh issue close/);
   assert.match(text, /gh workflow run site\.yml --ref main/);
 });
@@ -347,28 +347,28 @@ test("with npm publishing on, a version already on npm is not published again", 
   assert.ok(log.includes("open-points@0.1.1 is already on npm."), log.join("\n"));
 });
 
-test("with npm publishing on, a missing version is published once, after the Release and before the changelog PR", () => {
+test("with npm publishing on, a missing version is published once, after the Release and before the changelog commit", () => {
   const { fx, calls } = fake();
   const { code } = flowNpm(RELEASE, fx);
   assert.equal(code, 0);
   assert.deepEqual(
-    calls.filter((c) => ["pushTag", "createRelease", "npmHasVersion", "publishPackage", "openChangelogPr"].includes(c)),
-    ["pushTag", "createRelease", "npmHasVersion", "publishPackage", "openChangelogPr"],
+    calls.filter((c) => ["pushTag", "createRelease", "npmHasVersion", "publishPackage", "commitChangelog"].includes(c)),
+    ["pushTag", "createRelease", "npmHasVersion", "publishPackage", "commitChangelog"],
   );
 });
 
-test("a failed npm publish exits 1 with the retry command and opens no changelog PR", () => {
+test("a failed npm publish exits 1 with the retry command and commits no changelog", () => {
   const { fx, calls } = fake({ failOn: "publishPackage" });
   const { code, errors } = flowNpm(RELEASE, fx);
   assert.equal(code, 1);
-  assert.ok(!calls.includes("openChangelogPr"));
+  assert.ok(!calls.includes("commitChangelog"));
   assert.ok(!calls.includes("abandon"));
   assert.match(errors.join("\n"), /v0\.1\.1 is tagged and pushed, but a later step failed:\npublishPackage failed/);
   assert.match(errors.join("\n"), /retry=v0\.1\.1/);
 });
 
 test("a retry with npm publishing on publishes a version npm doesn't have", () => {
-  const { fx, calls } = fake({ tagExists: true, prExists: true, release: COMPLETE });
+  const { fx, calls } = fake({ tagExists: true, onMain: true, release: COMPLETE });
   const { code } = flowNpm(RETRY, fx);
   assert.equal(code, 0);
   assert.equal(calls.filter((c) => c === "publishPackage").length, 1);
@@ -393,7 +393,7 @@ test("a tag from before the npm package is not published, and the release still 
   assert.equal(code, 0);
   assert.ok(!calls.includes("npmHasVersion"));
   assert.ok(!calls.includes("publishPackage"));
-  assert.ok(calls.includes("openChangelogPr"));
+  assert.ok(calls.includes("commitChangelog"));
   assert.ok(log.includes("v0.1.1 predates the npm package; not published."), log.join("\n"));
 });
 
@@ -402,7 +402,7 @@ test("a package.json whose version isn't the tag's fails the run before any publ
   const { code, errors } = flowNpm(RELEASE, fx);
   assert.equal(code, 1);
   assert.ok(!calls.includes("publishPackage"));
-  assert.ok(!calls.includes("openChangelogPr"));
+  assert.ok(!calls.includes("commitChangelog"));
   assert.match(errors.join("\n"), /v0\.1\.1 is tagged and pushed, but a later step failed:\npackageProblem failed/);
 });
 

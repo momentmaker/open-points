@@ -75,7 +75,6 @@ function main(): number {
     codeChanged: changed.codeChanged,
     changedEntityIds: changedEntityIds(before, after),
     previousIds: before?.ids ?? null,
-    repository: process.env.GITHUB_REPOSITORY ?? null,
     trace: (line) => (args.dryRun ? plan.push(`ran: ${line}`) : console.log(`$ ${line}`)),
   });
   const fx = args.dryRun ? dryRunEffects(real, plan, packageFiles) : real;

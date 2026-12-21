@@ -149,7 +149,7 @@ gh workflow run release.yml -f bump=minor -f dry_run=false
 A manual run refuses, and the run goes red (exit 1), when:
 
 - `check-breaking` needs a bigger bump than you chose (the message says which);
-- nothing a release ships changed since the latest tag: no path changed between `<tag>^` and HEAD outside `.github/`, `docs/`, `site/` and `*.md` files. A change only to `package.json`'s or `package-lock.json`'s version (what each changelog PR makes) doesn't count. So a code fix that changes `build/`, such as one in `src/build.ts`, can ship without a data change; the weekly job still releases data only;
+- nothing a release ships changed since the latest tag: no path changed between `<tag>^` and HEAD outside `.github/`, `docs/`, `site/` and `*.md` files. A change only to `package.json`'s or `package-lock.json`'s version (what each changelog commit makes) doesn't count. So a code fix that changes `build/`, such as one in `src/build.ts`, can ship without a data change; the weekly job still releases data only;
 - the version's tag already exists (use retry, below);
 - the latest tag's GitHub Release is missing or a draft (retry that tag first).
 
@@ -179,7 +179,7 @@ npm run release -- --dry-run --bump patch
 A dry run runs the gate (`npm test`, `npm run typecheck`, `npm run validate`), the breaking check and the version decision, and really builds the release files and notes in a temporary worktree. It creates no tag, pushes nothing and never calls `gh`. It writes `release-dry-run/` (git-ignored):
 
 - `notes.md`, `open-points.sqlite`, `open-points-build.tar.gz` and `SHA256SUMS`: what would be published;
-- `plan.txt`: the steps of the run. `ran: ...` lines are steps that really ran in the temporary worktree (worktree add, build, `npm version`, `git add`, commit). `would run: ...` lines are the tag, push, `gh` and changelog steps that were skipped, some with a `# assumed ...` note where the run assumed what `gh` would have answered (the previous tag's Release published and complete, no Release for the new tag, no changelog PR). `would edit: ...` is the `CHANGELOG.md` change;
+- `plan.txt`: the steps of the run. `ran: ...` lines are steps that really ran in the temporary worktree (worktree add, build, `npm version`, `git add`, commit). `would run: ...` lines are the tag, push, `gh` and changelog steps that were skipped, some with a `# assumed ...` note where the run assumed what `gh` would have answered (the previous tag's Release published and complete, no Release for the new tag, no changelog entry on `main`). `would edit: ...` is the `CHANGELOG.md` change;
 - `decision.json`: the decision, the trigger, the previous tag and the report;
 - `issue.md`: the issue text, only when the decision is to refuse.
 
@@ -187,7 +187,7 @@ In the workflow, a `workflow_dispatch` run with `dry_run` true (the default) doe
 
 ### Retry
 
-If a run tags and pushes `vX.Y.Z` and then fails (the Release upload, the changelog PR, the site run), the run's error says so and prints the command. Fix the cause, then run:
+If a run tags and pushes `vX.Y.Z` and then fails (the Release upload, the changelog commit, the site run), the run's error says so and prints the command. Fix the cause, then run:
 
 ```
 gh workflow run release.yml -f retry=vX.Y.Z -f dry_run=false
@@ -199,7 +199,7 @@ or locally `npm run release -- --retry vX.Y.Z`. The `retry` input beats `bump`. 
 - **A draft Release:** deletes it (the tag stays) and creates it again whole from one build. A retry never tops up a Release.
 - **A published Release that is complete:** leaves it.
 - **A published Release with a missing file, or a file that isn't `uploaded`:** refuses, exits 1 and names the bad files. Fix it by hand (delete the bad assets, upload the three files from one build), then retry. The runner never mixes builds.
-- **The changelog PR:** opens it unless one exists for the branch `changelog/vX.Y.Z` in any state. It reuses the branch if it's already pushed.
+- **The changelog:** commits it to `main` unless `CHANGELOG.md` on `main` already has a `## vX.Y.Z` entry.
 - **The `release` issue:** closes it if open. **The site:** starts the site workflow.
 
 A run that fails before the tag is pushed deletes its local tag and leaves nothing behind. An interrupted local run can leave a temporary worktree behind; `git worktree prune` removes it.
@@ -211,9 +211,9 @@ For a real release (`npm run release -- --bump <bump>` or `--weekly`, which the 
 1. Requires a clean working tree (a release packages HEAD exactly), then runs the gate.
 2. Compares the trees, decides the version, and stops if the decision is to skip or refuse. Stops too if the new tag exists, or if the latest tag's GitHub Release is missing or a draft.
 3. In a temporary worktree at HEAD: `npm run build -- --today <date>`, writes the three files and the notes, sets the version in `package.json` and `package-lock.json`, force-adds `build/`, and commits `release vX.Y.Z` as `github-actions[bot]`.
-4. Tags the commit `vX.Y.Z`, annotated, with the notes as the message. Pushes only the tag. It never pushes a branch and never force-pushes.
+4. Tags the commit `vX.Y.Z`, annotated, with the notes as the message, and pushes the tag. The release commit itself stays off every branch. Nothing is ever force-pushed.
 5. Creates the GitHub Release with the notes and the three files.
-6. Opens the changelog PR: branch `changelog/vX.Y.Z` cut from `main`, which prepends the notes to `CHANGELOG.md` and sets `package.json`'s version, titled "Changelog for vX.Y.Z". The release doesn't wait for it.
+6. Commits the changelog straight to `main`: in a worktree of `origin/main` it prepends the notes to `CHANGELOG.md`, sets the version in `package.json` and `package-lock.json`, commits "Changelog for vX.Y.Z" as `github-actions[bot]` and pushes to `main`. If `main` moved in the meantime, the push is rejected; it fetches and rebuilds the commit on the new `main`, up to 3 tries, then fails with the retry command. There is no PR to merge.
 7. Closes the `release` issue if one is open.
 8. Starts the site rebuild with `gh workflow run site.yml --ref main`. A release event can't start it, because GitHub doesn't run other workflows for events made with the job's own token (`workflow_dispatch` is the exception).
 
@@ -265,9 +265,8 @@ Then check it: `npm view open-points version` prints `0.2.1`, and in a scratch f
 
 ### Owner settings and caveats
 
-- **Turn on workflow pull requests.** In the repository, Settings, Actions, General, Workflow permissions, check "Allow GitHub Actions to create and approve pull requests". Without it, the changelog PR step fails after the tag and the Release exist. Turn the setting on and retry.
-- **The changelog PR has no CI run.** The workflow's token opened it, so `validate.yml` doesn't run on it. It changes only `CHANGELOG.md` and the version.
-- **Merge each changelog PR before the next Saturday.** Each is cut from `main`. If last week's is still open, the next one conflicts on `CHANGELOG.md` and the version. Merge them in order, or resolve by keeping both entries.
+- **The changelog commit goes to `main` without a PR.** `main` has no branch protection, and the job's token has `contents: write`. If `main` is ever protected, allow `github-actions[bot]` to push to it, or the changelog step fails after the tag and the Release exist (fix the setting and retry).
+- **The changelog commit has no CI run.** The job's own token pushed it, so `validate.yml` doesn't run on it. It changes only `CHANGELOG.md` and the version.
 - **The site may briefly show a tag before its files are up.** `site.yml` also runs on every push to `main` and daily, and reads the newest `vX.Y.Z` tag. A build between the tag push and the end of the Release upload can show the new version before the files exist. The run the release job starts after the upload corrects it.
 - **First release notes.** With no previous release, "What changed" covers the 30 days before the release; earlier history is in each entity's timeline.
 
@@ -276,7 +275,7 @@ Then check it: `npm view open-points version` prints `0.2.1`, and in a scratch f
 No tag exists yet, so the first release is `package.json`'s version, `v0.1.0`, whichever `bump` you choose. The weekly job does nothing until then. Do this once.
 
 0. **Merge the release workflow to `main` first**, so it can be dispatched from there.
-1. **Check the owner setting** above: "Allow GitHub Actions to create and approve pull requests".
+1. **Check that `main` accepts the job's push** (see the owner settings above).
 2. **Run a dry run.** Actions, release, Run workflow, `bump: patch`, `dry_run: true`. Or `gh workflow run release.yml -f bump=patch -f dry_run=true`. When it finishes, read the run summary (the decision should read `release v0.1.0`, with the notes) and download the `release-dry-run` artifact. Check `notes.md` and `plan.txt`. The dry run still runs the full gate and a real build, so it takes a few minutes.
 3. **Run it for real**, from `main`: `bump: patch`, `dry_run: false`, or `gh workflow run release.yml -f bump=patch -f dry_run=false`. With no tag, it releases `package.json`'s version, `v0.1.0`.
 4. **Check the result:**
@@ -284,8 +283,6 @@ No tag exists yet, so the first release is `package.json`'s version, `v0.1.0`, w
    - the GitHub Release has three files;
    - download them into one empty folder and run `shasum -a 256 -c SHA256SUMS` (or `sha256sum -c SHA256SUMS` on Linux);
    - `https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0.1.0/build/index.json` loads, and so does `https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0/build/index.json` (the floating one can take a few hours);
-   - the changelog PR "Changelog for v0.1.0" is open;
+   - `main` has the commit "Changelog for v0.1.0";
    - after the site run, the Data page at op.iexj.com/data/ shows v0.1.0.
-5. **Merge the changelog PR.**
-
 If a step after the tag fails, follow "Retry" above. Don't delete the tag.

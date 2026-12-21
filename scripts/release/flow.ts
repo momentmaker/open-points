@@ -33,8 +33,8 @@ export interface Effects {
   previousReleaseState(tag: string): ReleaseState | null;
   createRelease(prepared: Prepared): void;
   deleteDraftRelease(tag: string): void;
-  changelogPrExists(tag: string): boolean;
-  openChangelogPr(prepared: Prepared): void;
+  changelogOnMain(tag: string): boolean;
+  commitChangelog(prepared: Prepared): void;
   closeReleaseIssue(tag: string): void;
   updateReleaseIssue(body: string): void;
   runSiteWorkflow(): void;
@@ -139,8 +139,8 @@ function finish(prepared: Prepared, npm: boolean, fx: Effects, logs: Logs): numb
   try {
     ensureRelease(prepared, fx, logs);
     publishToNpm(prepared, npm, fx, logs);
-    if (fx.changelogPrExists(tag)) logs.info(`The changelog PR for ${tag} already exists.`);
-    else fx.openChangelogPr(prepared);
+    if (fx.changelogOnMain(tag)) logs.info(`CHANGELOG.md on main already has ${tag}.`);
+    else fx.commitChangelog(prepared);
     fx.closeReleaseIssue(tag);
     fx.runSiteWorkflow();
   } catch (e) {
@@ -160,7 +160,7 @@ function unfinishedPrevious(previousTag: string | null, fx: Effects): string | n
 
 function release(tag: string, version: string, input: FlowInput, fx: Effects, logs: Logs): number {
   if (fx.tagExists(tag)) {
-    logs.error(`${tag} already exists, so this run stops. To finish its Release or changelog PR, use retry. ${retryHint(tag, input.npm)}`);
+    logs.error(`${tag} already exists, so this run stops. To finish its Release or changelog, use retry. ${retryHint(tag, input.npm)}`);
     return 1;
   }
   const unfinished = unfinishedPrevious(input.previousTag, fx);
