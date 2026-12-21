@@ -996,7 +996,7 @@
     "changed": "2026-12-05",
     "checked": "2026-12-07",
     "failing": true,
-    "failure": "fetch failed: robots.txt unavailable (fetch failed)",
+    "failure": "render failed: page returned HTTP 403 for https://www.americanexpress.com/us/credit-cards/card/delta-skymiles-reserve-american-express-card/",
     "hash": "e8ac02132c3525bb848b31a1fb703ab6e0d775ccfa72c4a1a4bbf7f4f052cdaf",
     "okStreak": 0,
     "saved": "2026-12-05"
