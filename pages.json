@@ -1014,7 +1014,7 @@
     "changed": "2026-12-07",
     "checked": "2026-12-07",
     "failing": true,
-    "failure": "fetch failed: robots.txt unavailable (fetch failed)",
+    "failure": "render failed: page returned HTTP 403 for https://www.americanexpress.com/us/credit-cards/card/hilton-honors-aspire/",
     "hash": "89091f91c2e3ffc8f46c4451d01ffa82f4f45e2fa6791afc55ed4e775962253b",
     "okStreak": 0,
     "saved": "2026-12-07"
