@@ -1103,7 +1103,7 @@
     "changed": null,
     "checked": null,
     "failing": true,
-    "failure": "the page doesn't look like this card's page; the site may have served something else",
+    "failure": "render failed: page returned HTTP 403 for https://www.bankofamerica.com/credit-cards/products/alaska-airlines-infinite-credit-card/",
     "hash": null,
     "okStreak": 0,
     "saved": "2026-12-19"
