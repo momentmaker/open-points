@@ -904,15 +904,15 @@
         }
       ],
       "effective": {
-        "not_after": "2026-12-19",
+        "not_after": "2026-12-18",
         "not_before": "2026-12-14"
       },
       "key": "2026-12-offers-public-2",
-      "note": "Seen by the watcher on 2026-12-19; the page was unchanged when last checked on 2026-12-14.",
+      "note": "Seen by the watcher on 2026-12-19; the page was unchanged when last checked on 2026-12-14. First shown in the Wayback capture of 20261218140516; the capture of 20261213110525 still showed the previous offer.",
       "sources": [
         {
           "accessed": "2026-12-19",
-          "archive_url": null,
+          "archive_url": "https://web.archive.org/web/20261218140516/https://creditcards.chase.com/travel-credit-cards/southwest/premier",
           "kind": "official-page",
           "quote": "Earn 55,000 bonus points after you spend $1,500 on purchases in the first 3 months from account opening.",
           "type": "primary",
