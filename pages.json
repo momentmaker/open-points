@@ -1271,10 +1271,10 @@
   },
   "https://www.citi.com/credit-cards/citi-aadvantage-business-credit-card": {
     "changed": "2026-12-09",
-    "checked": "2026-12-19",
+    "checked": "2026-12-22",
     "failing": false,
     "hash": "0a469ccee0613e528b646f8d189784b30db580e5b0eae2332cfba524a71b14e0",
-    "okStreak": 3,
+    "okStreak": 4,
     "saved": "2026-12-09"
   },
   "https://www.citi.com/credit-cards/citi-aadvantage-executive-world-legend-mastercard": {
@@ -1319,10 +1319,10 @@
   },
   "https://www.citi.com/credit-cards/citi-strata-elite-credit-card": {
     "changed": "2026-12-07",
-    "checked": "2026-12-19",
+    "checked": "2026-12-22",
     "failing": false,
     "hash": "57e6b204165dbb12574b3a8f251faa17e1f0c57be2709188d5ddff65f323b531",
-    "okStreak": 4,
+    "okStreak": 5,
     "saved": "2026-12-07"
   },
   "https://www.citi.com/credit-cards/citi-strata-premier-credit-card": {
