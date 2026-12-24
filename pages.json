@@ -1122,12 +1122,12 @@
     "saved": "2026-12-24"
   },
   "https://www.citi.com/credit-cards/citi-strata-premier-credit-card": {
-    "changed": "2026-12-07",
-    "checked": "2026-12-19",
+    "changed": "2026-12-24",
+    "checked": "2026-12-24",
     "failing": false,
-    "hash": "d2d3ff4831615efa5faa5d61ce5d2293407c4f0b916eedad2a15eb5a9e7a72be",
-    "okStreak": 3,
-    "saved": "2026-12-07"
+    "hash": "6aedd5d2f6a253c38ae343f661341eb9a46478b83833c9d3ac13f74145e6661c",
+    "okStreak": 4,
+    "saved": "2026-12-24"
   },
   "https://www.crazy4points.com/programs/copa": {
     "changed": "2026-12-19",
