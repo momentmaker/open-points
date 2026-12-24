@@ -173,6 +173,40 @@
           "url": "https://upgradedpoints.com/news/citi-permanent-5x-earnings-double-cash-custom-cash/"
         }
       ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": null,
+          "op": "set",
+          "path": "/annual_fee",
+          "to": {
+            "amount": 0,
+            "currency": "USD",
+            "first_year_waived": false,
+            "tax_included": null,
+            "waiver_condition": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2026-12-24",
+        "not_before": "2025-05-18"
+      },
+      "key": "2026-12-annual-fee",
+      "note": "Seen by the watcher's first rendered check on 2026-12-24: Citi's page fills in its terms by script, so earlier checks read it without them. Our data's last recorded date before that was 2025-05-18.",
+      "sources": [
+        {
+          "accessed": "2026-12-24",
+          "archive_url": "https://web.archive.org/web/20261224183341/https://www.citi.com/credit-cards/citi-double-cash-credit-card",
+          "kind": "official-page",
+          "quote": "Annual Fee – $0 .",
+          "type": "primary",
+          "url": "https://www.citi.com/credit-cards/citi-double-cash-credit-card"
+        }
+      ]
     }
   ],
   "initial": {
