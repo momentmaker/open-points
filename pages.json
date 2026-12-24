@@ -1063,12 +1063,12 @@
     "saved": null
   },
   "https://www.citi.com/credit-cards/citi-aadvantage-business-credit-card": {
-    "changed": "2026-12-09",
-    "checked": "2026-12-22",
+    "changed": "2026-12-24",
+    "checked": "2026-12-24",
     "failing": false,
-    "hash": "0a469ccee0613e528b646f8d189784b30db580e5b0eae2332cfba524a71b14e0",
-    "okStreak": 4,
-    "saved": "2026-12-09"
+    "hash": "c81dc395a4bcb816b287e578696e8c444fadeafe137a77a2235b2b1e2675bcc0",
+    "okStreak": 5,
+    "saved": "2026-12-24"
   },
   "https://www.citi.com/credit-cards/citi-aadvantage-executive-world-legend-mastercard": {
     "changed": "2026-12-14",
