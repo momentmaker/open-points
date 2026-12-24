@@ -224,3 +224,10 @@ test("the repo's skip list stops watching Amex and Bank of America's personal-ca
   assert.ok(skippedIds.includes("us/cards/amex/gold"));
   assert.ok(skippedIds.includes("us/cards/bank-of-america/atmos-rewards-ascent"));
 });
+
+test("the repo renders Citi's card pages, which fill in their offers by script", () => {
+  const root = join(import.meta.dirname, "../..");
+  const hosts = JSON.parse(readFileSync(join(root, "watch/hosts.json"), "utf-8")) as HostsConfig;
+  const strataElite = loadWatchTargets(root, hosts).targets.find((t) => t.id === "us/cards/citi/strata-elite");
+  assert.equal(strataElite?.render, true);
+});
