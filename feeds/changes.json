@@ -55,6 +55,76 @@
       }
     },
     {
+      "id": "us/cards/citi/aadvantage-executive#2026-12-offers",
+      "title": "Citi / AAdvantage Executive World Elite Mastercard: /offers changed",
+      "content_text": "Citi / AAdvantage Executive World Elite Mastercard: /offers changed",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/citi/aadvantage-executive.json",
+      "date_published": "2026-12-24T00:00:00Z",
+      "_open_points": {
+        "verified": true
+      }
+    },
+    {
+      "id": "us/cards/citi/aadvantage-globe#2026-12-offers",
+      "title": "Citi / AAdvantage Globe Mastercard: /offers changed",
+      "content_text": "Citi / AAdvantage Globe Mastercard: /offers changed",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/citi/aadvantage-globe.json",
+      "date_published": "2026-12-24T00:00:00Z",
+      "_open_points": {
+        "verified": true
+      }
+    },
+    {
+      "id": "us/cards/citi/double-cash#2026-12-annual-fee",
+      "title": "Citi Double Cash® Card: annual fee: nothing → $0 (new applicants)",
+      "content_text": "Citi Double Cash® Card: annual fee: nothing → $0 (new applicants)",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/citi/double-cash.json",
+      "date_published": "2026-12-24T00:00:00Z",
+      "_open_points": {
+        "verified": true
+      }
+    },
+    {
+      "id": "us/cards/citi/strata-elite#2026-12-annual-fee",
+      "title": "Citi Strata Elite® Card: annual fee: nothing → $595 (new applicants)",
+      "content_text": "Citi Strata Elite® Card: annual fee: nothing → $595 (new applicants)",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/citi/strata-elite.json",
+      "date_published": "2026-12-24T00:00:00Z",
+      "_open_points": {
+        "verified": true
+      }
+    },
+    {
+      "id": "us/cards/citi/strata-elite#2026-12-offers",
+      "title": "Citi Strata Elite® Card: /offers changed",
+      "content_text": "Citi Strata Elite® Card: /offers changed",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/citi/strata-elite.json",
+      "date_published": "2026-12-24T00:00:00Z",
+      "_open_points": {
+        "verified": true
+      }
+    },
+    {
+      "id": "us/cards/citi/strata#2026-12-fx-fee-bps",
+      "title": "Citi Strata® Card: foreign transaction fee: nothing → 3% (new applicants)",
+      "content_text": "Citi Strata® Card: foreign transaction fee: nothing → 3% (new applicants)",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/citi/strata.json",
+      "date_published": "2026-12-24T00:00:00Z",
+      "_open_points": {
+        "verified": true
+      }
+    },
+    {
+      "id": "us/cards/citi/strata#2026-12-offers",
+      "title": "Citi Strata® Card: /offers changed",
+      "content_text": "Citi Strata® Card: /offers changed",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/citi/strata.json",
+      "date_published": "2026-12-24T00:00:00Z",
+      "_open_points": {
+        "verified": true
+      }
+    },
+    {
       "id": "us/cards/chase/southwest-premier#2026-12-offers-public-2",
       "title": "Southwest Rapid Rewards® Premier Credit Card: public welcome offer: 85,000 points after $2,000 in 3 months → 55,000 points after $1,500 in 3 months (new applicants)",
       "content_text": "Southwest Rapid Rewards® Premier Credit Card: public welcome offer: 85,000 points after $2,000 in 3 months → 55,000 points after $1,500 in 3 months (new applicants)",
@@ -1932,76 +2002,6 @@
       "date_published": "2026-03-15T00:00:00Z",
       "_open_points": {
         "verified": false
-      }
-    },
-    {
-      "id": "us/cards/chase/british-airways#2026-03-offers-public",
-      "title": "British Airways Visa Signature® Credit Card: public welcome offer: 90,000 points after $5,000 in 3 months → 75,000 points after $5,000 in 3 months (new applicants)",
-      "content_text": "British Airways Visa Signature® Credit Card: public welcome offer: 90,000 points after $5,000 in 3 months → 75,000 points after $5,000 in 3 months (new applicants) (unverified: secondary sources only)",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/british-airways.json",
-      "date_published": "2026-03-15T00:00:00Z",
-      "_open_points": {
-        "verified": false
-      }
-    },
-    {
-      "id": "us/cards/chase/iberia#2026-03-offers-public",
-      "title": "Iberia Visa Signature® Credit Card: public welcome offer: 90,000 points after $5,000 in 3 months → 75,000 points after $5,000 in 3 months (new applicants)",
-      "content_text": "Iberia Visa Signature® Credit Card: public welcome offer: 90,000 points after $5,000 in 3 months → 75,000 points after $5,000 in 3 months (new applicants) (unverified: secondary sources only)",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/iberia.json",
-      "date_published": "2026-03-15T00:00:00Z",
-      "_open_points": {
-        "verified": false
-      }
-    },
-    {
-      "id": "us/cards/chase/marriott-bold#2026-03-offers-public",
-      "title": "Marriott Bonvoy Bold® Credit Card: public welcome offer: 2 Free Night Awards (each for a one-night stay at a redemption level up to 50,000 points) after $1,000 in 3 months → 30,000 points after $1,000 in 3 months (new applicants)",
-      "content_text": "Marriott Bonvoy Bold® Credit Card: public welcome offer: 2 Free Night Awards (each for a one-night stay at a redemption level up to 50,000 points) after $1,000 in 3 months → 30,000 points after $1,000 in 3 months (new applicants)",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/marriott-bold.json",
-      "date_published": "2026-03-14T00:00:00Z",
-      "_open_points": {
-        "verified": true
-      }
-    },
-    {
-      "id": "us/cards/chase/marriott-boundless#2026-03-offers-public",
-      "title": "Marriott Bonvoy Boundless® Credit Card: public welcome offer: 5 Free Night Awards (each valued up to 50,000 points) after $3,000 in 3 months → 3 Free Night Awards (each valued up to 50,000 points) after $3,000 in 3 months, then 1 Free Night Award (valued up to 50,000 points) after $4,000 in 4 months (new applicants)",
-      "content_text": "Marriott Bonvoy Boundless® Credit Card: public welcome offer: 5 Free Night Awards (each valued up to 50,000 points) after $3,000 in 3 months → 3 Free Night Awards (each valued up to 50,000 points) after $3,000 in 3 months, then 1 Free Night Award (valued up to 50,000 points) after $4,000 in 4 months (new applicants)",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/marriott-boundless.json",
-      "date_published": "2026-03-14T00:00:00Z",
-      "_open_points": {
-        "verified": true
-      }
-    },
-    {
-      "id": "us/cards/chase/world-of-hyatt-business#2026-03-offers-public",
-      "title": "World of Hyatt Business Credit Card: public welcome offer: 60,000 points after $5,000 in 3 months → 80,000 points after $10,000 in 3 months (new applicants)",
-      "content_text": "World of Hyatt Business Credit Card: public welcome offer: 60,000 points after $5,000 in 3 months → 80,000 points after $10,000 in 3 months (new applicants)",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/world-of-hyatt-business.json",
-      "date_published": "2026-03-13T00:00:00Z",
-      "_open_points": {
-        "verified": true
-      }
-    },
-    {
-      "id": "us/cards/amex/marriott-business#2025-12-offers-public",
-      "title": "Marriott Bonvoy Business® American Express® Card: public welcome offer: 75,000 points after $6,000 in 6 months, then 50,000 points after $9,000 in 6 months → 3 Free Night Awards after $6,000 in 6 months (new applicants)",
-      "content_text": "Marriott Bonvoy Business® American Express® Card: public welcome offer: 75,000 points after $6,000 in 6 months, then 50,000 points after $9,000 in 6 months → 3 Free Night Awards after $6,000 in 6 months (new applicants)",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/marriott-business.json",
-      "date_published": "2026-03-11T00:00:00Z",
-      "_open_points": {
-        "verified": true
-      }
-    },
-    {
-      "id": "us/cards/chase/southwest-priority#2026-04-offers-public",
-      "title": "Southwest Rapid Rewards® Priority Credit Card: public welcome offer: 50,000 points after $1,000 in 3 months → 60,000 points after $2,000 in 3 months (new applicants)",
-      "content_text": "Southwest Rapid Rewards® Priority Credit Card: public welcome offer: 50,000 points after $1,000 in 3 months → 60,000 points after $2,000 in 3 months (new applicants)",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/southwest-priority.json",
-      "date_published": "2026-03-01T00:00:00Z",
-      "_open_points": {
-        "verified": true
       }
     }
   ]

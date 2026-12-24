@@ -37,6 +37,48 @@
     <updated>2027-01-01T00:00:00Z</updated>
   </entry>
   <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/citi/aadvantage-executive#2026-12-offers</id>
+    <title>Citi / AAdvantage Executive World Elite Mastercard: /offers changed</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/citi/aadvantage-executive.json"/>
+    <updated>2026-12-24T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/citi/aadvantage-globe#2026-12-offers</id>
+    <title>Citi / AAdvantage Globe Mastercard: /offers changed</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/citi/aadvantage-globe.json"/>
+    <updated>2026-12-24T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/citi/double-cash#2026-12-annual-fee</id>
+    <title>Citi Double Cash® Card: annual fee: nothing → $0 (new applicants)</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/citi/double-cash.json"/>
+    <updated>2026-12-24T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/citi/strata-elite#2026-12-annual-fee</id>
+    <title>Citi Strata Elite® Card: annual fee: nothing → $595 (new applicants)</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/citi/strata-elite.json"/>
+    <updated>2026-12-24T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/citi/strata-elite#2026-12-offers</id>
+    <title>Citi Strata Elite® Card: /offers changed</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/citi/strata-elite.json"/>
+    <updated>2026-12-24T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/citi/strata#2026-12-fx-fee-bps</id>
+    <title>Citi Strata® Card: foreign transaction fee: nothing → 3% (new applicants)</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/citi/strata.json"/>
+    <updated>2026-12-24T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/citi/strata#2026-12-offers</id>
+    <title>Citi Strata® Card: /offers changed</title>
+    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/citi/strata.json"/>
+    <updated>2026-12-24T00:00:00Z</updated>
+  </entry>
+  <entry>
     <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/southwest-premier#2026-12-offers-public-2</id>
     <title>Southwest Rapid Rewards® Premier Credit Card: public welcome offer: 85,000 points after $2,000 in 3 months → 55,000 points after $1,500 in 3 months (new applicants)</title>
     <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/southwest-premier.json"/>
@@ -1163,47 +1205,5 @@
     <title>Aer Lingus Visa Signature® Credit Card: public welcome offer: 90,000 points after $5,000 in 3 months → 75,000 points after $5,000 in 3 months (new applicants) [unverified]</title>
     <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/aer-lingus.json"/>
     <updated>2026-03-15T00:00:00Z</updated>
-  </entry>
-  <entry>
-    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/british-airways#2026-03-offers-public</id>
-    <title>British Airways Visa Signature® Credit Card: public welcome offer: 90,000 points after $5,000 in 3 months → 75,000 points after $5,000 in 3 months (new applicants) [unverified]</title>
-    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/british-airways.json"/>
-    <updated>2026-03-15T00:00:00Z</updated>
-  </entry>
-  <entry>
-    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/iberia#2026-03-offers-public</id>
-    <title>Iberia Visa Signature® Credit Card: public welcome offer: 90,000 points after $5,000 in 3 months → 75,000 points after $5,000 in 3 months (new applicants) [unverified]</title>
-    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/iberia.json"/>
-    <updated>2026-03-15T00:00:00Z</updated>
-  </entry>
-  <entry>
-    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/marriott-bold#2026-03-offers-public</id>
-    <title>Marriott Bonvoy Bold® Credit Card: public welcome offer: 2 Free Night Awards (each for a one-night stay at a redemption level up to 50,000 points) after $1,000 in 3 months → 30,000 points after $1,000 in 3 months (new applicants)</title>
-    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/marriott-bold.json"/>
-    <updated>2026-03-14T00:00:00Z</updated>
-  </entry>
-  <entry>
-    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/marriott-boundless#2026-03-offers-public</id>
-    <title>Marriott Bonvoy Boundless® Credit Card: public welcome offer: 5 Free Night Awards (each valued up to 50,000 points) after $3,000 in 3 months → 3 Free Night Awards (each valued up to 50,000 points) after $3,000 in 3 months, then 1 Free Night Award (valued up to 50,000 points) after $4,000 in 4 months (new applicants)</title>
-    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/marriott-boundless.json"/>
-    <updated>2026-03-14T00:00:00Z</updated>
-  </entry>
-  <entry>
-    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/world-of-hyatt-business#2026-03-offers-public</id>
-    <title>World of Hyatt Business Credit Card: public welcome offer: 60,000 points after $5,000 in 3 months → 80,000 points after $10,000 in 3 months (new applicants)</title>
-    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/world-of-hyatt-business.json"/>
-    <updated>2026-03-13T00:00:00Z</updated>
-  </entry>
-  <entry>
-    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/amex/marriott-business#2025-12-offers-public</id>
-    <title>Marriott Bonvoy Business® American Express® Card: public welcome offer: 75,000 points after $6,000 in 6 months, then 50,000 points after $9,000 in 6 months → 3 Free Night Awards after $6,000 in 6 months (new applicants)</title>
-    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/marriott-business.json"/>
-    <updated>2026-03-11T00:00:00Z</updated>
-  </entry>
-  <entry>
-    <id>https://github.com/momentmaker/open-points/feeds/changes/us/cards/chase/southwest-priority#2026-04-offers-public</id>
-    <title>Southwest Rapid Rewards® Priority Credit Card: public welcome offer: 50,000 points after $1,000 in 3 months → 60,000 points after $2,000 in 3 months (new applicants)</title>
-    <link rel="alternate" href="https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/southwest-priority.json"/>
-    <updated>2026-03-01T00:00:00Z</updated>
   </entry>
 </feed>
