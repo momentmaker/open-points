@@ -1090,12 +1090,12 @@
     "saved": "2026-12-24"
   },
   "https://www.citi.com/credit-cards/citi-aadvantage-platinum-select-world-elite-mastercard": {
-    "changed": "2026-12-14",
-    "checked": "2026-12-19",
+    "changed": "2026-12-24",
+    "checked": "2026-12-24",
     "failing": false,
-    "hash": "5ebef8300533a7d290ac8a3222f93c6f8b52c19f43782b915ff3ca6da390b22d",
-    "okStreak": 2,
-    "saved": null
+    "hash": "e3cebee35e5b210ea4408e6f45a939dfe739b041f9ba612dad46397f2d27a037",
+    "okStreak": 3,
+    "saved": "2026-12-24"
   },
   "https://www.citi.com/credit-cards/citi-double-cash-credit-card": {
     "changed": "2026-12-14",
