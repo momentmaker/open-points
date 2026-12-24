@@ -1080,11 +1080,14 @@
   },
   "https://www.citi.com/credit-cards/citi-aadvantage-globe-mastercard": {
     "changed": "2026-12-14",
-    "checked": "2026-12-19",
+    "checked": "2026-12-24",
     "failing": false,
     "hash": "be5e5ceb7983d4dca811516381e08e064da4a40c8c3216f571b71f7d4702b616",
-    "okStreak": 2,
-    "saved": "2026-12-14"
+    "okStreak": 3,
+    "pendingRemovals": [
+      "/earn/hotels-portal"
+    ],
+    "saved": "2026-12-24"
   },
   "https://www.citi.com/credit-cards/citi-aadvantage-platinum-select-world-elite-mastercard": {
     "changed": "2026-12-14",
