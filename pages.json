@@ -1106,12 +1106,12 @@
     "saved": "2026-12-24"
   },
   "https://www.citi.com/credit-cards/citi-strata-credit-card": {
-    "changed": "2026-12-07",
-    "checked": "2026-12-19",
+    "changed": "2026-12-24",
+    "checked": "2026-12-24",
     "failing": false,
-    "hash": "be3e79b87f77d68cf1ef3228ccfeba813751e38b2b48aaaa5b3fc91176c12ece",
-    "okStreak": 3,
-    "saved": "2026-12-07"
+    "hash": "880153828d202136e7b686931de8bdc11bc00b91542bc2e980bf0f45a7fff0e6",
+    "okStreak": 4,
+    "saved": "2026-12-24"
   },
   "https://www.citi.com/credit-cards/citi-strata-elite-credit-card": {
     "changed": "2026-12-24",
