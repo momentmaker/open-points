@@ -884,186 +884,6 @@
     "okStreak": 0,
     "saved": null
   },
-  "https://www.americanexpress.com/en-us/benefits/rewards/membership-rewards/": {
-    "changed": "2026-12-02",
-    "checked": "2026-12-07",
-    "failing": true,
-    "failure": "fetch failed: robots.txt unavailable (fetch failed)",
-    "hash": "69227da4463d452cbf87f001140412eeb4419f9369fffb037e03a3a796f53dc9",
-    "okStreak": 0,
-    "saved": null
-  },
-  "https://www.americanexpress.com/en-us/business/credit-cards/delta-skymiles-gold/": {
-    "changed": "2026-12-07",
-    "checked": "2026-12-07",
-    "failing": true,
-    "failure": "fetch failed: robots.txt unavailable (fetch failed)",
-    "hash": "5a67e59eaff53e91bc2c041b08334ce7f4329495c733f6ddb743fbd463f19915",
-    "okStreak": 0,
-    "saved": null
-  },
-  "https://www.americanexpress.com/en-us/business/credit-cards/delta-skymiles-platinum/": {
-    "changed": "2026-12-07",
-    "checked": "2026-12-07",
-    "failing": true,
-    "failure": "fetch failed: robots.txt unavailable (fetch failed)",
-    "hash": "f517fa7bae9827a706c9bce8c538e4b8c346bd77a67069fea9b7a2aa0379ee1c",
-    "okStreak": 0,
-    "saved": "2026-12-07"
-  },
-  "https://www.americanexpress.com/en-us/business/credit-cards/delta-skymiles-reserve/": {
-    "changed": "2026-12-07",
-    "checked": "2026-12-07",
-    "failing": true,
-    "failure": "fetch failed: robots.txt unavailable (fetch failed)",
-    "hash": "eca7effc41c4de2658651671c330ea66a3cc28729775b696a9f1eb8ed50a3105",
-    "okStreak": 0,
-    "saved": null
-  },
-  "https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/american-express-blue-business-plus-credit-card-amex/": {
-    "changed": "2026-12-02",
-    "checked": "2026-12-07",
-    "failing": true,
-    "failure": "fetch failed: robots.txt unavailable (fetch failed)",
-    "hash": "0f06501df411019e57a6b719bab45d7b8a093b4c385d3cc8be19d3c08ed641de",
-    "okStreak": 0,
-    "saved": "2026-12-02"
-  },
-  "https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/american-express-business-gold-card-amex/": {
-    "changed": "2026-12-07",
-    "checked": "2026-12-07",
-    "failing": true,
-    "failure": "fetch failed: robots.txt unavailable (fetch failed)",
-    "hash": "226f47da5ce9ec53d88e633c47049a9b933b152638b3cc8f1b50abe39bda24fb",
-    "okStreak": 0,
-    "saved": "2026-12-07"
-  },
-  "https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/american-express-business-platinum-credit-card-amex/": {
-    "changed": "2026-12-07",
-    "checked": "2026-12-07",
-    "failing": true,
-    "failure": "fetch failed: robots.txt unavailable (fetch failed)",
-    "hash": "64a1a5cc0d889a8f6acde514d185887629bc4b298116f6ccc6fa8b48bc233253",
-    "okStreak": 0,
-    "saved": "2026-12-07"
-  },
-  "https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/amex-marriott-bonvoy-business-credit-card/": {
-    "changed": "2026-12-07",
-    "checked": "2026-12-07",
-    "failing": true,
-    "failure": "fetch failed: robots.txt unavailable (fetch failed)",
-    "hash": "84af72d9eb30da98061791043293f695502738ea70b8db56cd16efbc2c3f626d",
-    "okStreak": 0,
-    "saved": null
-  },
-  "https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/hilton-honors/": {
-    "changed": "2026-12-07",
-    "checked": "2026-12-07",
-    "failing": true,
-    "failure": "fetch failed: robots.txt unavailable (fetch failed)",
-    "hash": "181db8341624378da4c04f8973689dc1670fefb331cf062bdd9aceed8d123c56",
-    "okStreak": 0,
-    "saved": "2026-12-07"
-  },
-  "https://www.americanexpress.com/us/credit-cards/card/delta-skymiles-blue-american-express-card/": {
-    "changed": "2026-12-05",
-    "checked": "2026-12-07",
-    "failing": true,
-    "failure": "fetch failed: robots.txt unavailable (fetch failed)",
-    "hash": "8cc702fadc368df8baeaaf98d2daf7d4fb86bacb29183c70970f72a77a552913",
-    "okStreak": 0,
-    "saved": "2026-12-05"
-  },
-  "https://www.americanexpress.com/us/credit-cards/card/delta-skymiles-gold-american-express-card/": {
-    "changed": "2026-12-07",
-    "checked": "2026-12-07",
-    "failing": true,
-    "failure": "fetch failed: robots.txt unavailable (fetch failed)",
-    "hash": "131154841eca7b428bec3b86f60872dd909bfd761dd5ca89f271ad1bef383e3e",
-    "okStreak": 0,
-    "saved": "2026-12-07"
-  },
-  "https://www.americanexpress.com/us/credit-cards/card/delta-skymiles-platinum-american-express-card/": {
-    "changed": "2026-12-05",
-    "checked": "2026-12-07",
-    "failing": true,
-    "failure": "fetch failed: robots.txt unavailable (fetch failed)",
-    "hash": "486cabc10511c1860a7e033e4ff160424fd9d44e3beb346a4ac0dea9f4cff38d",
-    "okStreak": 0,
-    "saved": "2026-12-05"
-  },
-  "https://www.americanexpress.com/us/credit-cards/card/delta-skymiles-reserve-american-express-card/": {
-    "changed": "2026-12-05",
-    "checked": "2026-12-07",
-    "failing": true,
-    "failure": "render failed: page returned HTTP 403 for https://www.americanexpress.com/us/credit-cards/card/delta-skymiles-reserve-american-express-card/",
-    "hash": "e8ac02132c3525bb848b31a1fb703ab6e0d775ccfa72c4a1a4bbf7f4f052cdaf",
-    "okStreak": 0,
-    "saved": "2026-12-05"
-  },
-  "https://www.americanexpress.com/us/credit-cards/card/gold-card/": {
-    "changed": "2026-12-02",
-    "checked": "2026-12-07",
-    "failing": true,
-    "failure": "fetch failed: robots.txt unavailable (fetch failed)",
-    "hash": "17eeb1d1d8b670b3a8bd2036941bf961dd6f73105190d5d0878afa99737017c9",
-    "okStreak": 0,
-    "saved": null
-  },
-  "https://www.americanexpress.com/us/credit-cards/card/hilton-honors-aspire/": {
-    "changed": "2026-12-07",
-    "checked": "2026-12-07",
-    "failing": true,
-    "failure": "render failed: page returned HTTP 403 for https://www.americanexpress.com/us/credit-cards/card/hilton-honors-aspire/",
-    "hash": "89091f91c2e3ffc8f46c4451d01ffa82f4f45e2fa6791afc55ed4e775962253b",
-    "okStreak": 0,
-    "saved": "2026-12-07"
-  },
-  "https://www.americanexpress.com/us/credit-cards/card/hilton-honors-surpass/": {
-    "changed": "2026-12-07",
-    "checked": "2026-12-07",
-    "failing": true,
-    "failure": "fetch failed: robots.txt unavailable (fetch failed)",
-    "hash": "02e47c7b84980cd9fdc10666756f8702fbd3be4f899d9756ddf6f0b887737948",
-    "okStreak": 0,
-    "saved": "2026-12-07"
-  },
-  "https://www.americanexpress.com/us/credit-cards/card/hilton-honors/": {
-    "changed": "2026-12-07",
-    "checked": "2026-12-07",
-    "failing": true,
-    "failure": "fetch failed: robots.txt unavailable (fetch failed)",
-    "hash": "52c3271331510fd0e6c670c18b201b35ebf6ab1183fe38c537d7a1b94294bb6a",
-    "okStreak": 0,
-    "saved": null
-  },
-  "https://www.americanexpress.com/us/credit-cards/card/marriott-bonvoy-bevy/": {
-    "changed": "2026-12-07",
-    "checked": "2026-12-07",
-    "failing": true,
-    "failure": "fetch failed: robots.txt unavailable (fetch failed)",
-    "hash": "4b2035f0c0883070b5703f350ebf17840dd2de26ebb7fe8b89e4bb2a30c31921",
-    "okStreak": 0,
-    "saved": "2026-12-07"
-  },
-  "https://www.americanexpress.com/us/credit-cards/card/marriott-bonvoy-brilliant/": {
-    "changed": "2026-12-07",
-    "checked": "2026-12-07",
-    "failing": true,
-    "failure": "fetch failed: robots.txt unavailable (fetch failed)",
-    "hash": "e2780c3daeaf6eb4f4ec5d369aa60ed3b7c4a9236a412cabaff51012d63a888d",
-    "okStreak": 0,
-    "saved": null
-  },
-  "https://www.americanexpress.com/us/credit-cards/card/platinum/": {
-    "changed": "2026-12-02",
-    "checked": "2026-12-07",
-    "failing": true,
-    "failure": "fetch failed: robots.txt unavailable (fetch failed)",
-    "hash": "ad9728dfd54952822549b73f4fdf7004b27772080018ffddd40165b38debb53d",
-    "okStreak": 0,
-    "saved": null
-  },
   "https://www.ana.co.jp/en/jp/guide/amc/award/international/terms/": {
     "changed": "2026-12-14",
     "checked": "2026-12-14",
@@ -1080,33 +900,6 @@
     "hash": "3cb7081711959e915d25afce10523fce4b2c43a4e8dcd4eee47becb6374702c5",
     "okStreak": 2,
     "saved": null
-  },
-  "https://www.bankofamerica.com/credit-cards/products/air-france-credit-card/": {
-    "changed": null,
-    "checked": null,
-    "failing": true,
-    "failure": "render failed: page returned HTTP 403 for https://www.bankofamerica.com/credit-cards/products/air-france-credit-card/",
-    "hash": null,
-    "okStreak": 0,
-    "saved": "2026-12-19"
-  },
-  "https://www.bankofamerica.com/credit-cards/products/alaska-airlines-credit-card/": {
-    "changed": null,
-    "checked": null,
-    "failing": true,
-    "failure": "render failed: page returned HTTP 403 for https://www.bankofamerica.com/credit-cards/products/alaska-airlines-credit-card/",
-    "hash": null,
-    "okStreak": 0,
-    "saved": "2026-12-21"
-  },
-  "https://www.bankofamerica.com/credit-cards/products/alaska-airlines-infinite-credit-card/": {
-    "changed": null,
-    "checked": null,
-    "failing": true,
-    "failure": "render failed: page returned HTTP 403 for https://www.bankofamerica.com/credit-cards/products/alaska-airlines-infinite-credit-card/",
-    "hash": null,
-    "okStreak": 0,
-    "saved": "2026-12-19"
   },
   "https://www.bilt.com/card/blue": {
     "changed": "2026-12-07",
@@ -1318,12 +1111,12 @@
     "saved": "2026-12-07"
   },
   "https://www.citi.com/credit-cards/citi-strata-elite-credit-card": {
-    "changed": "2026-12-07",
-    "checked": "2026-12-22",
+    "changed": "2026-12-24",
+    "checked": "2026-12-24",
     "failing": false,
-    "hash": "57e6b204165dbb12574b3a8f251faa17e1f0c57be2709188d5ddff65f323b531",
-    "okStreak": 5,
-    "saved": "2026-12-07"
+    "hash": "36c00e2a4ef0180dd37ffde1ff016fbf3cbc5f0eb324725273acfd2724321761",
+    "okStreak": 6,
+    "saved": "2026-12-24"
   },
   "https://www.citi.com/credit-cards/citi-strata-premier-credit-card": {
     "changed": "2026-12-07",
