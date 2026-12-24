@@ -1,7 +1,57 @@
 {
   "$schema": "https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0/schema/v0/card.schema.json",
   "id": "us/cards/citi/aadvantage-globe",
-  "events": [],
+  "events": [
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": null,
+          "op": "set",
+          "path": "/offers",
+          "to": {
+            "public": {
+              "eligibility_text": null,
+              "tiers": [
+                {
+                  "months": 3,
+                  "rewards": [
+                    {
+                      "points": 60000,
+                      "program": "global/programs/aadvantage",
+                      "type": "points"
+                    }
+                  ],
+                  "spend": {
+                    "amount": 400000,
+                    "currency": "USD"
+                  }
+                }
+              ],
+              "via": null
+            }
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2026-12-24",
+        "not_before": "2025-10-21"
+      },
+      "key": "2026-12-offers",
+      "note": "Seen by the watcher's first rendered check on 2026-12-24: Citi's page fills in its terms by script, so earlier checks read it without them. Our data's last recorded date before that was 2025-10-21.",
+      "sources": [
+        {
+          "accessed": "2026-12-24",
+          "archive_url": "https://web.archive.org/web/20261224182833/https://www.citi.com/credit-cards/citi-aadvantage-globe-mastercard",
+          "kind": "official-page",
+          "quote": "Earn 60,000 AAdvantage ® bonus miles after $ 4,000 in purchases in the first 3 months",
+          "type": "primary",
+          "url": "https://www.citi.com/credit-cards/citi-aadvantage-globe-mastercard"
+        }
+      ]
+    }
+  ],
   "initial": {
     "effective": "2025-10-21",
     "sources": [
