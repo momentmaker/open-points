@@ -9,7 +9,7 @@ import { programTotalKeys, toCardFacts } from "../extract/facts.js";
 import { describeValue } from "../leads/questions.js";
 import type { Change } from "../../src/pointer.js";
 import { blobKey, type BlobStore } from "./blob.js";
-import { diffState, watchEvents } from "./compare.js";
+import { diffState, READING_CHANGED, watchEvents } from "./compare.js";
 import { closeIssueTitled, upsertIssue, WATCH_LABEL, type Forge, type IssueRef } from "./forge.js";
 import type { LivePages } from "./live.js";
 import { diffExcerpt, hashText, lineDiff, normalizePage, type LineDiff, type NormalizeRules } from "./normalize.js";
@@ -101,9 +101,9 @@ function lastRecordedDate(timeline: Timeline): string {
   return [windowEnd(timeline.initial.effective), ...timeline.events.map((e) => windowEnd(e.effective))].sort().at(-1) as string;
 }
 
-function prBody(target: WatchTarget, ctx: { reason: string; diff: LineDiff | null; archiveUrl: string | null; lastChecked: string; today: string; changes: string[]; baseline: boolean; rules: string[] }): string {
+function prBody(target: WatchTarget, ctx: { reason: string; diff: LineDiff | null; archiveUrl: string | null; lastChecked: string; today: string; changes: string[]; baseline: boolean; readingChanged?: boolean; rules: string[] }): string {
   const opening = ctx.baseline
-    ? `The watcher's first check of ${target.url} on ${ctx.today} found the page differs from our data. The change happened after ${ctx.lastChecked}, the last date our data records; narrow it with a lead if you can.`
+    ? `The watcher's first check of ${target.url} on ${ctx.today}${ctx.readingChanged ? READING_CHANGED : ""} found the page differs from our data. The change happened after ${ctx.lastChecked}, the last date our data records; narrow it with a lead if you can.`
     : `The watcher saw a change on ${target.url} on ${ctx.today} (last unchanged check: ${ctx.lastChecked}).`;
   return [
     opening,
@@ -122,7 +122,7 @@ async function compareWithData(
   target: WatchTarget,
   text: string,
   deps: PageDeps,
-  ctx: { reason: string; diff: LineDiff | null; archiveUrl: string | null; lastChecked: string | null },
+  ctx: { reason: string; diff: LineDiff | null; archiveUrl: string | null; lastChecked: string | null; readingChanged?: boolean },
 ): Promise<{ outcome: "verified" | "changed"; removalsPending: boolean }> {
   const timeline = await currentTimeline(target, deps);
   const state = replay(timeline, "new").state as Record<string, unknown>;
@@ -155,7 +155,7 @@ async function compareWithData(
   }
   const baseline = ctx.lastChecked === null;
   const lastChecked = ctx.lastChecked ?? lastRecordedDate(timeline);
-  const updated = watchEvents(timeline, changes, { url: target.url, archiveUrl: ctx.archiveUrl, quotes: factQuotes(extracted), lastChecked, today: deps.today, firstCheck: baseline });
+  const updated = watchEvents(timeline, changes, { url: target.url, archiveUrl: ctx.archiveUrl, quotes: factQuotes(extracted), lastChecked, today: deps.today, firstCheck: baseline, readingChanged: ctx.readingChanged });
   const issues = checkTimeline(deps.validator, updated);
   if (issues.length > 0) throw new PageProblem(`the change would break the timeline: ${issues[0]}`);
   const touchesOffer = changes.some((c) => c.path.startsWith("/offers"));
@@ -185,6 +185,7 @@ function markOk(target: WatchTarget, deps: PageDeps): void {
   const page = pageStatus(deps.status, target.url);
   page.checked = deps.today;
   page.okStreak += 1;
+  page.rendered = target.render;
   delete page.pageStart;
   if (target.kind === "card") deps.status.lastVerified[target.id] = deps.today;
   if (page.failing && page.okStreak >= CLOSE_AFTER_SUCCESSES) {
@@ -267,11 +268,14 @@ export async function checkPage(target: WatchTarget, deps: PageDeps): Promise<Pa
       markOk(target, deps);
       return "unchanged";
     }
-    if (page.hash === null) {
+    // A page read a new way (rendered or not) shows text the old way missed, so it is dated like a first check.
+    const readingChanged = page.hash !== null && page.rendered !== undefined && page.rendered !== target.render;
+    if (page.hash === null || readingChanged) {
       if (target.kind === "card") {
         const archiveUrl = await deps.save(target.url);
         page.saved = archiveUrl ? deps.today : page.saved;
-        const { removalsPending } = await compareWithData(target, read.text, deps, { reason: "first check by the watcher", diff: null, archiveUrl, lastChecked: null });
+        const reason = readingChanged ? `first check by the watcher${READING_CHANGED}` : "first check by the watcher";
+        const { removalsPending } = await compareWithData(target, read.text, deps, { reason, diff: null, archiveUrl, lastChecked: null, readingChanged });
         if (removalsPending) {
           markOk(target, deps);
           return "baseline";

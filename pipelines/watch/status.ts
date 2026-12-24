@@ -14,6 +14,7 @@ export interface PageStatus {
   failure?: string;
   pageStart?: { length: number; text: string };
   pendingRemovals?: string[];
+  rendered?: boolean;
 }
 
 export interface SkippedPost {
