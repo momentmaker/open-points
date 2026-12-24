@@ -11,6 +11,7 @@ export interface WatchEventContext {
   lastChecked: string;
   today: string;
   firstCheck?: boolean;
+  readingChanged?: boolean;
 }
 
 const SCALARS = ["/network", "/annual_fee", "/fx_fee_bps"];
@@ -57,6 +58,8 @@ function quoteFor(quotes: Map<string, string>, path: string): string | null {
   return quote ? shortQuote(quote) : null;
 }
 
+export const READING_CHANGED = " since it changed how it reads the page";
+
 export function watchEvents(timeline: Timeline, changes: Change[], ctx: WatchEventContext): Timeline {
   const next = structuredClone(timeline);
   const used = new Set(next.events.map((e) => e.key));
@@ -71,7 +74,7 @@ export function watchEvents(timeline: Timeline, changes: Change[], ctx: WatchEve
       changes: [change],
       sources: [source],
       note: ctx.firstCheck
-        ? `Seen by the watcher's first check on ${ctx.today}; our data's last recorded date before that was ${ctx.lastChecked}.`
+        ? `Seen by the watcher's first check on ${ctx.today}${ctx.readingChanged ? READING_CHANGED : ""}; our data's last recorded date before that was ${ctx.lastChecked}.`
         : `Seen by the watcher on ${ctx.today}; the page was unchanged when last checked on ${ctx.lastChecked}.`,
     });
   }

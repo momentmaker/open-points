@@ -45,6 +45,34 @@ test("a substantive change with a new fee opens a draft PR with a watcher event"
   assert.match(pr?.bodies[0] ?? "", /\$325 → \$350/);
 });
 
+test("a check after the watcher changes how it reads a page is dated like a first check", async () => {
+  const d = deps();
+  await seen(d, OLD_PAGE);
+  d.status.pages[CARD.url].rendered = false;
+  assert.equal(await checkPage({ ...CARD, render: true }, d), "baseline");
+  const pr = d.forge.prs.get("watch/us-cards-amex-gold");
+  const timeline = JSON.parse(pr?.content ?? "{}") as Timeline;
+  assert.deepEqual(timeline.events[0].effective, { not_before: "2024-07-25", not_after: "2026-12-07" });
+  assert.equal(timeline.events[0].note, "Seen by the watcher's first check on 2026-12-07 since it changed how it reads the page; our data's last recorded date before that was 2024-07-25.");
+  assert.match(pr?.bodies[0] ?? "", /since it changed how it reads the page/);
+  assert.equal(d.status.pages[CARD.url].rendered, true);
+});
+
+test("a page status from before the watcher recorded how it read the page is checked as usual and starts the record", async () => {
+  const d = deps();
+  await seen(d, OLD_PAGE);
+  assert.equal(await checkPage(CARD, d), "changed");
+  assert.equal(d.status.pages[CARD.url].rendered, false);
+});
+
+test("a failed read after a reading change keeps the change pending", async () => {
+  const d = deps({ page: { ok: false, reason: "status 403" } });
+  await seen(d, OLD_PAGE);
+  d.status.pages[CARD.url].rendered = false;
+  assert.equal(await checkPage({ ...CARD, render: true }, d), "failed");
+  assert.equal(d.status.pages[CARD.url].rendered, false);
+});
+
 test("a substantive change whose facts match our data is just verified", async () => {
   const d = deps({ extracted: extraction(32500) });
   await seen(d, OLD_PAGE);
