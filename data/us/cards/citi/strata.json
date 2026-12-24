@@ -1,7 +1,85 @@
 {
   "$schema": "https://cdn.jsdelivr.net/gh/momentmaker/open-points@v0/schema/v0/card.schema.json",
   "id": "us/cards/citi/strata",
-  "events": [],
+  "events": [
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": null,
+          "op": "set",
+          "path": "/fx_fee_bps",
+          "to": 300
+        }
+      ],
+      "effective": {
+        "not_after": "2026-12-24",
+        "not_before": "2026-12-19"
+      },
+      "key": "2026-12-fx-fee-bps",
+      "note": "Seen by the watcher on 2026-12-24; the page was unchanged when last checked on 2026-12-19.",
+      "sources": [
+        {
+          "accessed": "2026-12-24",
+          "archive_url": "https://web.archive.org/web/20261224183759/https://www.citi.com/credit-cards/citi-strata-credit-card",
+          "kind": "official-page",
+          "quote": "Fee for foreign purchases - 3 % of the U.S. dollar amount of each purchase.",
+          "type": "primary",
+          "url": "https://www.citi.com/credit-cards/citi-strata-credit-card"
+        }
+      ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": null,
+          "op": "set",
+          "path": "/offers",
+          "to": {
+            "public": {
+              "eligibility_text": null,
+              "tiers": [
+                {
+                  "months": 3,
+                  "rewards": [
+                    {
+                      "points": 20000,
+                      "program": "us/programs/citi-thankyou",
+                      "type": "points"
+                    }
+                  ],
+                  "spend": {
+                    "amount": 100000,
+                    "currency": "USD"
+                  }
+                }
+              ],
+              "via": null
+            }
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2026-12-24",
+        "not_before": "2026-12-19"
+      },
+      "key": "2026-12-offers",
+      "note": "Seen by the watcher on 2026-12-24; the page was unchanged when last checked on 2026-12-19.",
+      "sources": [
+        {
+          "accessed": "2026-12-24",
+          "archive_url": "https://web.archive.org/web/20261224183759/https://www.citi.com/credit-cards/citi-strata-credit-card",
+          "kind": "official-page",
+          "quote": "Earn 20,000 bonus points after spending $ 1,000 in the first 3 months",
+          "type": "primary",
+          "url": "https://www.citi.com/credit-cards/citi-strata-credit-card"
+        }
+      ]
+    }
+  ],
   "initial": {
     "effective": "2025-07-29",
     "sources": [
