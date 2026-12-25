@@ -361,10 +361,11 @@
   },
   "https://creditcards.chase.com/travel-credit-cards/aircanada/aeroplan": {
     "changed": "2026-12-19",
-    "checked": "2026-12-19",
+    "checked": "2026-12-25",
     "failing": false,
     "hash": "9e74d330dd003bcbd6afb8109b8be201c9a95df07cae2d80353ef3463cdcbf39",
-    "okStreak": 3,
+    "okStreak": 4,
+    "rendered": false,
     "saved": "2026-12-19"
   },
   "https://creditcards.chase.com/travel-credit-cards/avios/aer-lingus": {
