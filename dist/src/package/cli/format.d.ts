@@ -1,0 +1,14 @@
+import type { AwardQuote } from "../../awards.js";
+import type { Eligibility } from "../../rules.js";
+import type { Route } from "../../routes.js";
+import type { Dataset } from "../../state.js";
+import { type QuoteRow } from "../../../site/src/model/award-tool.js";
+import { type ChangeItem, type Found, type SearchResult } from "../open-points.js";
+export declare function stateLines(state: unknown, uncertain: string[]): string[];
+export declare function foundLines(dataset: Dataset, found: Found<unknown>): string[];
+export declare function unknownToolLine(asOf: string, what: string): string;
+export declare function routeLines(dataset: Dataset, routes: Route[], asOf: string): string[];
+export declare function awardLines(row: QuoteRow, quote: AwardQuote): string[];
+export declare function eligibilityLines(dataset: Dataset, result: Eligibility, asOf: string): string[];
+export declare function searchLines(results: SearchResult[]): string[];
+export declare function changeLines(items: ChangeItem[]): string[];

@@ -1,0 +1,22 @@
+export declare function money(cents: number | null | undefined): string;
+export declare function points(n: number): string;
+export declare function pointsShort(n: number): string;
+export declare function date(iso: string): string;
+export declare function monthDay(iso: string): string;
+export declare function daysUntil(fromIso: string, toIso: string): number;
+export declare function shiftMonth(month: string, by: number): string;
+export declare function dateWindow(start: string, end: string): string;
+export declare function boardDate(iso: string, today: string): string;
+export declare function boardWindow(start: string, end: string, today: string): {
+    from: string;
+    to: string;
+    separator: string;
+};
+export declare function flapDate(iso: string): string;
+export declare function monthYear(month: string): string;
+export declare function monthName(month: string): string;
+export declare function daysShort(days: number): string;
+export declare function inDays(days: number): string;
+export declare function percentChange(pct: number): string;
+export declare function listText(parts: string[]): string;
+export declare function plural(n: number, word: string, pluralWord?: string): string;
