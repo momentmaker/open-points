@@ -369,6 +369,64 @@
           "url": "https://www.pointscrowd.com/blog/changes-to-the-united-mileageplus-program-starting-april-2-2026/"
         }
       ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "auto_top_category": false,
+            "cap": null,
+            "cap_group": null,
+            "category": "flights",
+            "channel": "direct",
+            "label": "10x total miles on eligible United flights",
+            "min_transaction": null,
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 10,
+            "rotating": false,
+            "rounding": null
+          },
+          "op": "set",
+          "path": "/earn/flights",
+          "to": {
+            "auto_top_category": false,
+            "cap": null,
+            "cap_group": null,
+            "category": "flights",
+            "channel": "direct",
+            "label": "4x miles on entire United purchase with United Quest Card (10x total miles on eligible United flights)",
+            "min_transaction": null,
+            "per": {
+              "amount": 100,
+              "currency": "USD"
+            },
+            "points": 4,
+            "rotating": false,
+            "rounding": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2026-12-26",
+        "not_before": "2026-12-19"
+      },
+      "key": "2026-12-earn-flights",
+      "note": "Seen by the watcher on 2026-12-26; the page was unchanged when last checked on 2026-12-19.",
+      "sources": [
+        {
+          "accessed": "2026-12-26",
+          "archive_url": null,
+          "kind": "official-page",
+          "quote": "10x total miles on eligible United flights - 6x miles on the Primary Cardmember's fare from United as a MileagePlus member, plus 4x miles on entire United purchase with United Quest Card.",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/travel-credit-cards/united/united-quest"
+        }
+      ]
     }
   ],
   "initial": {
