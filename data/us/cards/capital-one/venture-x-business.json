@@ -112,6 +112,86 @@
           "url": "https://www.capitalone.com/small-business/credit-cards/venture-x-business/"
         }
       ]
+    },
+    {
+      "announced": null,
+      "audience": "new",
+      "changes": [
+        {
+          "from": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 4,
+                "rewards": [
+                  {
+                    "points": 150000,
+                    "program": "us/programs/capital-one-miles",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 4000000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          },
+          "op": "set",
+          "path": "/offers/public",
+          "to": {
+            "eligibility_text": null,
+            "tiers": [
+              {
+                "months": 4,
+                "rewards": [
+                  {
+                    "points": 150000,
+                    "program": "us/programs/capital-one-miles",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 4000000,
+                  "currency": "USD"
+                }
+              },
+              {
+                "months": 4,
+                "rewards": [
+                  {
+                    "points": 150000,
+                    "program": "us/programs/capital-one-miles",
+                    "type": "points"
+                  }
+                ],
+                "spend": {
+                  "amount": 12000000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "via": null
+          }
+        }
+      ],
+      "effective": {
+        "not_after": "2026-12-26",
+        "not_before": "2026-12-19"
+      },
+      "key": "2026-12-offers-public-2",
+      "note": "Seen by the watcher on 2026-12-26; the page was unchanged when last checked on 2026-12-19.",
+      "sources": [
+        {
+          "accessed": "2026-12-26",
+          "archive_url": null,
+          "kind": "official-page",
+          "quote": "Spend $40,000 in the first four months and earn 150,000 miles. Spend $120,000 in the first four months and earn an additional 150,000 bonus miles",
+          "type": "primary",
+          "url": "https://www.capitalone.com/small-business/credit-cards/venture-x-business/"
+        }
+      ]
     }
   ],
   "initial": {
