@@ -176,13 +176,18 @@
           }
         }
       ],
-      "effective": {
-        "not_after": "2026-12-26",
-        "not_before": "2026-12-19"
-      },
+      "effective": "2026-12-19",
       "key": "2026-12-offers-public-2",
-      "note": "Seen by the watcher on 2026-12-26; the page was unchanged when last checked on 2026-12-19.",
+      "note": "Current-state correction from the issuer page read on 2026-12-19: it already offered the second tier, which our earlier readings missed. When that tier started isn't known.",
       "sources": [
+        {
+          "accessed": "2026-12-26",
+          "archive_url": "https://web.archive.org/web/20261219114430/https://www.capitalone.com/small-business/credit-cards/venture-x-business/",
+          "kind": "official-page",
+          "quote": "In your first 4 months: Earn 150K bonus miles when you spend $40K, plus another 150K miles when you spend $120K.",
+          "type": "primary",
+          "url": "https://www.capitalone.com/small-business/credit-cards/venture-x-business/"
+        },
         {
           "accessed": "2026-12-26",
           "archive_url": null,
