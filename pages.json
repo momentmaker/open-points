@@ -755,15 +755,6 @@
     "rendered": false,
     "saved": "2026-12-19"
   },
-  "https://shebamiles.ethiopianairlines.com/miles/spend-miles": {
-    "changed": null,
-    "checked": null,
-    "failing": true,
-    "failure": "status 403",
-    "hash": null,
-    "okStreak": 0,
-    "saved": null
-  },
   "https://shebamiles.ethiopianairlines.com/spend-miles/star-alliance-award-chart": {
     "changed": "2026-12-26",
     "checked": "2026-12-26",
@@ -945,24 +936,6 @@
     "rendered": false,
     "saved": null
   },
-  "https://www.aerlingus.com/aerclub/spending-avios/buy-reward-flight/": {
-    "changed": null,
-    "checked": null,
-    "failing": true,
-    "failure": "render failed: page returned HTTP 405 for https://www.aerlingus.com/aerclub/spending-avios/buy-reward-flight/",
-    "hash": null,
-    "okStreak": 0,
-    "saved": null
-  },
-  "https://www.aircanada.com/aeroplan": {
-    "changed": null,
-    "checked": null,
-    "failing": true,
-    "failure": "status 403",
-    "hash": null,
-    "okStreak": 0,
-    "saved": null
-  },
   "https://www.airnewzealand.com.au/airline-partner-reward-chart": {
     "changed": "2026-12-14",
     "checked": "2026-12-26",
@@ -979,24 +952,6 @@
     "hash": "22458186cd238152eac6c721a1eeccc6c876161dc3d6bbe1253c224b14c7cba9",
     "okStreak": 3,
     "rendered": false,
-    "saved": null
-  },
-  "https://www.alaskaair.com/atmosrewards/content/use-points/award-charts": {
-    "changed": null,
-    "checked": null,
-    "failing": true,
-    "failure": "blank page",
-    "hash": null,
-    "okStreak": 0,
-    "saved": null
-  },
-  "https://www.ana.co.jp/en/jp/guide/amc/award/international/terms/": {
-    "changed": "2026-12-14",
-    "checked": "2026-12-14",
-    "failing": true,
-    "failure": "blank page",
-    "hash": "319f217416ee1bc579b9d217136a09f96bdc41bf3024888f1a1e3fcaaa1c4761",
-    "okStreak": 0,
     "saved": null
   },
   "https://www.australianfrequentflyer.com.au/cathay-pacific-award-charts/": {
@@ -1170,24 +1125,6 @@
     "rendered": false,
     "saved": null
   },
-  "https://www.china-airlines.com/nz/en/about-china-airlines/media/news/20260506.html": {
-    "changed": "2026-12-14",
-    "checked": "2026-12-26",
-    "failing": false,
-    "hash": "2404d9d11dd8d3f852a346dfb873f0a539d0a430b673f1335c0a35497919e803",
-    "okStreak": 3,
-    "rendered": false,
-    "saved": null
-  },
-  "https://www.china-airlines.com/us/en/member/miles/redeem/reward-ticket": {
-    "changed": null,
-    "checked": null,
-    "failing": true,
-    "failure": "render failed: page returned HTTP 403 for https://www.china-airlines.com/us/en/member/miles/redeem/reward-ticket",
-    "hash": null,
-    "okStreak": 0,
-    "saved": null
-  },
   "https://www.citi.com/credit-cards/citi-aadvantage-business-credit-card": {
     "changed": "2026-12-24",
     "checked": "2026-12-26",
@@ -1277,24 +1214,6 @@
     "okStreak": 3,
     "rendered": false,
     "saved": "2026-12-26"
-  },
-  "https://www.delta.com/us/en/skymiles/how-to-use-miles/travel-with-miles": {
-    "changed": null,
-    "checked": null,
-    "failing": true,
-    "failure": "status 444",
-    "hash": null,
-    "okStreak": 0,
-    "saved": null
-  },
-  "https://www.etihad.com/en-us/etihadguest/our-partners/financial/uscard": {
-    "changed": null,
-    "checked": null,
-    "failing": true,
-    "failure": "fetch failed: robots.txt unavailable (fetch failed)",
-    "hash": null,
-    "okStreak": 0,
-    "saved": null
   },
   "https://www.finnair.com/en/finnair-plus/collect-and-use-avios/use-avios-on-finnair-award-flights": {
     "changed": "2026-12-14",
@@ -1431,15 +1350,6 @@
     "rendered": false,
     "saved": null
   },
-  "https://www.marriott.com/loyalty/terms/default.mi": {
-    "changed": null,
-    "checked": null,
-    "failing": true,
-    "failure": "status 403",
-    "hash": null,
-    "okStreak": 0,
-    "saved": null
-  },
   "https://www.pointhacks.com.au/news/qantas-new-reward-seat-tables-2025/": {
     "changed": "2026-12-26",
     "checked": "2026-12-26",
@@ -1447,24 +1357,6 @@
     "hash": "0222bf6f53d629a62252c5e02ccc86ae8369a2cfd7e9164705cc9511c9b3d86c",
     "okStreak": 3,
     "rendered": false,
-    "saved": null
-  },
-  "https://www.saudia.com/loyalty-program/about-alfursan-program/alfursan-miles/miles-redemption": {
-    "changed": null,
-    "checked": null,
-    "failing": true,
-    "failure": "blocked: the site served a bot challenge",
-    "hash": null,
-    "okStreak": 0,
-    "saved": null
-  },
-  "https://www.saudia.com/loyalty-program/about-alfursan-program/alfursan-miles/miles-redemption/skyteam-reward-table": {
-    "changed": null,
-    "checked": null,
-    "failing": true,
-    "failure": "blocked: the site served a bot challenge",
-    "hash": null,
-    "okStreak": 0,
     "saved": null
   },
   "https://www.skypassvisa.com/credit/visaBusinessCard.do": {
@@ -1546,60 +1438,6 @@
     "hash": "09a56919d3c5634658baab1738c9918e5ac84d582b70315c6b7934c0875cd9c2",
     "okStreak": 3,
     "rendered": false,
-    "saved": null
-  },
-  "https://www.virginatlantic.com/flying-club/airline-partners/air-france": {
-    "changed": null,
-    "checked": null,
-    "failing": true,
-    "failure": "fetch failed: robots.txt unavailable (fetch failed)",
-    "hash": null,
-    "okStreak": 0,
-    "saved": null
-  },
-  "https://www.virginatlantic.com/flying-club/airline-partners/all-nippon-airways": {
-    "changed": null,
-    "checked": null,
-    "failing": true,
-    "failure": "fetch failed: robots.txt unavailable (fetch failed)",
-    "hash": null,
-    "okStreak": 0,
-    "saved": null
-  },
-  "https://www.virginatlantic.com/flying-club/airline-partners/delta-air-lines": {
-    "changed": null,
-    "checked": null,
-    "failing": true,
-    "failure": "fetch failed: robots.txt unavailable (fetch failed)",
-    "hash": null,
-    "okStreak": 0,
-    "saved": null
-  },
-  "https://www.virginatlantic.com/flying-club/airline-partners/korean-air": {
-    "changed": null,
-    "checked": null,
-    "failing": true,
-    "failure": "fetch failed: robots.txt unavailable (fetch failed)",
-    "hash": null,
-    "okStreak": 0,
-    "saved": null
-  },
-  "https://www.virginatlantic.com/flying-club/spend-points/reward-seats": {
-    "changed": null,
-    "checked": null,
-    "failing": true,
-    "failure": "fetch failed: robots.txt unavailable (fetch failed)",
-    "hash": null,
-    "okStreak": 0,
-    "saved": null
-  },
-  "https://www.virginatlantic.com/flying-club/spend-points/reward-seats/saver-reward-seats": {
-    "changed": null,
-    "checked": null,
-    "failing": true,
-    "failure": "fetch failed: robots.txt unavailable (fetch failed)",
-    "hash": null,
-    "okStreak": 0,
     "saved": null
   },
   "https://www.wellsfargo.com/rewards/": {
