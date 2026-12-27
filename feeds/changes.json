@@ -125,6 +125,16 @@
       }
     },
     {
+      "id": "us/cards/capital-one/venture-x-business#2026-12-offers-public-2",
+      "title": "Capital One Venture X Business: public welcome offer: 150,000 points after $40,000 in 4 months → 150,000 points after $40,000 in 4 months, then 150,000 points after $120,000 in 4 months (new applicants)",
+      "content_text": "Capital One Venture X Business: public welcome offer: 150,000 points after $40,000 in 4 months → 150,000 points after $40,000 in 4 months, then 150,000 points after $120,000 in 4 months (new applicants)",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/capital-one/venture-x-business.json",
+      "date_published": "2026-12-19T00:00:00Z",
+      "_open_points": {
+        "verified": true
+      }
+    },
+    {
       "id": "us/cards/chase/southwest-premier#2026-12-offers-public-2",
       "title": "Southwest Rapid Rewards® Premier Credit Card: public welcome offer: 85,000 points after $2,000 in 3 months → 55,000 points after $1,500 in 3 months (new applicants)",
       "content_text": "Southwest Rapid Rewards® Premier Credit Card: public welcome offer: 85,000 points after $2,000 in 3 months → 55,000 points after $1,500 in 3 months (new applicants)",
@@ -805,16 +815,6 @@
       }
     },
     {
-      "id": "us/cards/chase/united-gateway#2026-10-earn-flights",
-      "title": "United Gateway℠ Card: earn rate on flights: 5x → 2x (new applicants)",
-      "content_text": "United Gateway℠ Card: earn rate on flights: 5x → 2x (new applicants)",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/united-gateway.json",
-      "date_published": "2026-10-22T00:00:00Z",
-      "_open_points": {
-        "verified": true
-      }
-    },
-    {
       "id": "us/cards/barclays/jetblue-plus#2026-10-offers-public",
       "title": "JetBlue Plus Card: public welcome offer: 60,000 points after $1,000 in 3 months → 70,000 points after $1,000 in 3 months (new applicants)",
       "content_text": "JetBlue Plus Card: public welcome offer: 60,000 points after $1,000 in 3 months → 70,000 points after $1,000 in 3 months (new applicants)",
@@ -885,31 +885,11 @@
       }
     },
     {
-      "id": "us/cards/chase/united-business#2026-10-earn-flights",
-      "title": "United℠ Business Card: earn rate on flights: 8x → 2x (new applicants)",
-      "content_text": "United℠ Business Card: earn rate on flights: 8x → 2x (new applicants)",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/united-business.json",
-      "date_published": "2026-10-13T00:00:00Z",
-      "_open_points": {
-        "verified": true
-      }
-    },
-    {
       "id": "us/cards/chase/united-business#2026-10-offers-public",
       "title": "United℠ Business Card: public welcome offer: 100,000 points after $5,000 in 3 months → 90,000 points after $5,000 in 3 months (new applicants)",
       "content_text": "United℠ Business Card: public welcome offer: 100,000 points after $5,000 in 3 months → 90,000 points after $5,000 in 3 months (new applicants)",
       "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/united-business.json",
       "date_published": "2026-10-13T00:00:00Z",
-      "_open_points": {
-        "verified": true
-      }
-    },
-    {
-      "id": "us/cards/chase/aeroplan#2026-10-annual-fee",
-      "title": "Chase Air Canada Aeroplan Card: annual fee: $95 → $195 (new applicants)",
-      "content_text": "Chase Air Canada Aeroplan Card: annual fee: $95 → $195 (new applicants)",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/aeroplan.json",
-      "date_published": "2026-10-11T00:00:00Z",
       "_open_points": {
         "verified": true
       }
@@ -948,16 +928,6 @@
       "id": "us/cards/chase/aeroplan#2026-10-earn-groceries",
       "title": "Chase Air Canada Aeroplan Card: earn rate on groceries: 3x → 2x (new applicants)",
       "content_text": "Chase Air Canada Aeroplan Card: earn rate on groceries: 3x → 2x (new applicants)",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/aeroplan.json",
-      "date_published": "2026-10-11T00:00:00Z",
-      "_open_points": {
-        "verified": true
-      }
-    },
-    {
-      "id": "us/cards/chase/aeroplan#2026-10-earn-travel",
-      "title": "Chase Air Canada Aeroplan Card: earn rate on travel: new, 3x (new applicants)",
-      "content_text": "Chase Air Canada Aeroplan Card: earn rate on travel: new, 3x (new applicants)",
       "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/aeroplan.json",
       "date_published": "2026-10-11T00:00:00Z",
       "_open_points": {
@@ -1259,6 +1229,26 @@
       "title": "Hilton Honors American Express Surpass® Card: public welcome offer: 130,000 points after $3,000 in 6 months → 130,000 points + Free Night Reward after $3,000 in 6 months (new applicants)",
       "content_text": "Hilton Honors American Express Surpass® Card: public welcome offer: 130,000 points after $3,000 in 6 months → 130,000 points + Free Night Reward after $3,000 in 6 months (new applicants)",
       "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/hilton-surpass.json",
+      "date_published": "2026-09-10T00:00:00Z",
+      "_open_points": {
+        "verified": true
+      }
+    },
+    {
+      "id": "us/cards/chase/aeroplan#2026-10-annual-fee",
+      "title": "Chase Air Canada Aeroplan Card: annual fee: $95 → $195 (new applicants)",
+      "content_text": "Chase Air Canada Aeroplan Card: annual fee: $95 → $195 (new applicants)",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/aeroplan.json",
+      "date_published": "2026-09-10T00:00:00Z",
+      "_open_points": {
+        "verified": true
+      }
+    },
+    {
+      "id": "us/cards/chase/aeroplan#2026-10-earn-travel",
+      "title": "Chase Air Canada Aeroplan Card: earn rate on travel: new, 3x (new applicants)",
+      "content_text": "Chase Air Canada Aeroplan Card: earn rate on travel: new, 3x (new applicants)",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/aeroplan.json",
       "date_published": "2026-09-10T00:00:00Z",
       "_open_points": {
         "verified": true
@@ -1745,16 +1735,6 @@
       }
     },
     {
-      "id": "us/cards/chase/united-gateway#2026-05-earn-flights",
-      "title": "United Gateway℠ Card: earn rate on flights: 2x → 5x (new applicants)",
-      "content_text": "United Gateway℠ Card: earn rate on flights: 2x → 5x (new applicants)",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/united-gateway.json",
-      "date_published": "2026-05-08T00:00:00Z",
-      "_open_points": {
-        "verified": true
-      }
-    },
-    {
       "id": "us/cards/chase/ihg-business#2026-05-offers-public",
       "title": "IHG One Rewards Premier Business Credit Card: public welcome offer: 140,000 points after $4,000 in 3 months, then 60,000 points after $9,000 in 6 months → 140,000 points after $4,000 in 3 months (new applicants)",
       "content_text": "IHG One Rewards Premier Business Credit Card: public welcome offer: 140,000 points after $4,000 in 3 months, then 60,000 points after $9,000 in 6 months → 140,000 points after $4,000 in 3 months (new applicants)",
@@ -1809,16 +1789,6 @@
       "title": "American Express Business Gold Card: public welcome offer: 100,000 points after $15,000 in 3 months → up to 200,000 points after $15,000 in 3 months (new applicants)",
       "content_text": "American Express Business Gold Card: public welcome offer: 100,000 points after $15,000 in 3 months → up to 200,000 points after $15,000 in 3 months (new applicants)",
       "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/amex/business-gold.json",
-      "date_published": "2026-04-17T00:00:00Z",
-      "_open_points": {
-        "verified": true
-      }
-    },
-    {
-      "id": "us/cards/chase/united-business#2026-04-earn-flights",
-      "title": "United℠ Business Card: earn rate on flights: 2x → 8x (new applicants)",
-      "content_text": "United℠ Business Card: earn rate on flights: 2x → 8x (new applicants)",
-      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/united-business.json",
       "date_published": "2026-04-17T00:00:00Z",
       "_open_points": {
         "verified": true
@@ -1926,8 +1896,8 @@
     },
     {
       "id": "us/cards/chase/united-quest#2026-04-earn-flights",
-      "title": "United Quest℠ Card: earn rate on flights: 3x → 10x (new applicants)",
-      "content_text": "United Quest℠ Card: earn rate on flights: 3x → 10x (new applicants)",
+      "title": "United Quest℠ Card: earn rate on flights: 3x → 4x (new applicants)",
+      "content_text": "United Quest℠ Card: earn rate on flights: 3x → 4x (new applicants)",
       "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/united-quest.json",
       "date_published": "2026-04-02T00:00:00Z",
       "_open_points": {
@@ -2002,6 +1972,36 @@
       "date_published": "2026-03-15T00:00:00Z",
       "_open_points": {
         "verified": false
+      }
+    },
+    {
+      "id": "us/cards/chase/british-airways#2026-03-offers-public",
+      "title": "British Airways Visa Signature® Credit Card: public welcome offer: 90,000 points after $5,000 in 3 months → 75,000 points after $5,000 in 3 months (new applicants)",
+      "content_text": "British Airways Visa Signature® Credit Card: public welcome offer: 90,000 points after $5,000 in 3 months → 75,000 points after $5,000 in 3 months (new applicants) (unverified: secondary sources only)",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/british-airways.json",
+      "date_published": "2026-03-15T00:00:00Z",
+      "_open_points": {
+        "verified": false
+      }
+    },
+    {
+      "id": "us/cards/chase/iberia#2026-03-offers-public",
+      "title": "Iberia Visa Signature® Credit Card: public welcome offer: 90,000 points after $5,000 in 3 months → 75,000 points after $5,000 in 3 months (new applicants)",
+      "content_text": "Iberia Visa Signature® Credit Card: public welcome offer: 90,000 points after $5,000 in 3 months → 75,000 points after $5,000 in 3 months (new applicants) (unverified: secondary sources only)",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/iberia.json",
+      "date_published": "2026-03-15T00:00:00Z",
+      "_open_points": {
+        "verified": false
+      }
+    },
+    {
+      "id": "us/cards/chase/marriott-bold#2026-03-offers-public",
+      "title": "Marriott Bonvoy Bold® Credit Card: public welcome offer: 2 Free Night Awards (each for a one-night stay at a redemption level up to 50,000 points) after $1,000 in 3 months → 30,000 points after $1,000 in 3 months (new applicants)",
+      "content_text": "Marriott Bonvoy Bold® Credit Card: public welcome offer: 2 Free Night Awards (each for a one-night stay at a redemption level up to 50,000 points) after $1,000 in 3 months → 30,000 points after $1,000 in 3 months (new applicants)",
+      "url": "https://github.com/momentmaker/open-points/blob/main/data/us/cards/chase/marriott-bold.json",
+      "date_published": "2026-03-14T00:00:00Z",
+      "_open_points": {
+        "verified": true
       }
     }
   ]
