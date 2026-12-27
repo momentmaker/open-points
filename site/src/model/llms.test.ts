@@ -121,7 +121,7 @@ test("the real dataset: every page once, no placeholders, under 2 MB", () => {
   assert.deepEqual(blocks(full).map((b) => b.split("\n")[1]), pages.map((p) => `${SITE_URL}${p.path}`).sort());
   assert.doesNotMatch(full, BROKEN);
   assert.ok(Buffer.byteLength(full) < 2 * 1024 * 1024);
-  const upTo = blocks(full).filter((b) => /Welcome offer: Up to/.test(b));
+  const upTo = blocks(full).filter((b) => /Welcome offer: Up to .*\(varies by applicant\)/.test(b));
   assert.ok(upTo.length > 0);
   assert.ok(upTo.every((b) => !/highest/i.test(b)));
 });
