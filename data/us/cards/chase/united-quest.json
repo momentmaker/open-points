@@ -336,13 +336,13 @@
             "cap_group": null,
             "category": "flights",
             "channel": "direct",
-            "label": "10x total miles on eligible United flights",
+            "label": "4x miles on United purchases (10x total miles on eligible United flights, counting the 6x a cardmember earns as a MileagePlus member)",
             "min_transaction": null,
             "per": {
               "amount": 100,
               "currency": "USD"
             },
-            "points": 10,
+            "points": 4,
             "rotating": false,
             "rounding": null
           }
@@ -350,7 +350,7 @@
       ],
       "effective": "2026-04-02",
       "key": "2026-04-earn-flights",
-      "note": "First shown in the Wayback snapshot of 20260417064618; the snapshot of 20260319190425 still showed the previous value.",
+      "note": "First shown in the Wayback snapshot of 20260417064618; the snapshot of 20260319190425 still showed the previous value. The page's 10x is a total: a primary cardmember's 6x from MileagePlus plus the card's own 4x, which the page spelled out when read on 2026-12-26.",
       "sources": [
         {
           "accessed": "2026-12-03",
@@ -367,6 +367,14 @@
           "quote": null,
           "type": "secondary",
           "url": "https://www.pointscrowd.com/blog/changes-to-the-united-mileageplus-program-starting-april-2-2026/"
+        },
+        {
+          "accessed": "2026-12-26",
+          "archive_url": null,
+          "kind": "official-page",
+          "quote": "10x total miles on eligible United flights - 6x miles on the Primary Cardmember's fare from United as a MileagePlus member, plus 4x miles on entire United purchase with United Quest Card.",
+          "type": "primary",
+          "url": "https://creditcards.chase.com/travel-credit-cards/united/united-quest"
         }
       ]
     }
