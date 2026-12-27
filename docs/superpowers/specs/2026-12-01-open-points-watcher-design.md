@@ -84,8 +84,19 @@ Pages that needed rendering in the backfill (Amex, Capital One), and Citi, whose
 | `www.thankyou.com` | 2026-12-09 | Serves a blank self-submitting form to plain fetches; `robots.txt` returns HTTP 500 (#219) |
 | `www.americanexpress.com` | 2026-12-21 | From GitHub's runners, `robots.txt` can't be read and rendered pages get HTTP 403 (#521) |
 | `www.bankofamerica.com` | 2026-12-21 | Offers load by script; rendered pages get HTTP 403 from GitHub's runners, and a plain fetch has no offer (#522) |
+| `www.aircanada.com` | 2026-12-27 | HTTP 403 from GitHub's runners (#524) |
+| `www.aerlingus.com` | 2026-12-27 | Rendered page refused with HTTP 405 (#525) |
+| `www.alaskaair.com` | 2026-12-27 | Serves an HTTP 406 error page to non-browser clients, from a home connection too (#527) |
+| `www.ana.co.jp` | 2026-12-27 | Serves a "heavy traffic or maintenance" page to non-browser clients, `robots.txt` included (#526) |
+| `www.china-airlines.com` | 2026-12-27 | Rendered page refused with HTTP 403 (#528) |
+| `www.delta.com` | 2026-12-27 | HTTP 444 from GitHub's runners (#529) |
+| `shebamiles.ethiopianairlines.com/miles/spend-miles` (one page) | 2026-12-27 | HTTP 403 from GitHub's runners; the site's chart page still loads (#530) |
+| `www.etihad.com` | 2026-12-27 | `robots.txt` can't be fetched from GitHub's runners (#523) |
+| `www.marriott.com` | 2026-12-27 | HTTP 403 from GitHub's runners (#531) |
+| `www.saudia.com` | 2026-12-27 | Serves a bot challenge (#532) |
+| `www.virginatlantic.com` | 2026-12-27 | `robots.txt` can't be fetched from GitHub's runners (#533) |
 
-The data keeps the programs' official links; only the watcher passes them over. A skipped page gets no page check, no failure issue and no staleness issue. The next page or feed run drops it from `pages.json` and closes its site's failure issue with the reason once no other page on that site is failing. `npm run watch:report` lists it as "not watched: <reason>", never as stale, failing or never verified. The daily blog feeds (§3.6) cover these programs: they stay in the tracked list the feed classifier sees, so a post about them still becomes a `lead` issue.
+The 2026-12-27 entries each failed both weekly page runs, on 2026-12-19 and 2026-12-26, the same way. The data keeps the programs' official links; only the watcher passes them over. A chart whose official pages are all skipped is watched through its blog pages instead (up to two, as secondary), as if it had no official page. A skipped page gets no page check, no failure issue and no staleness issue. The next page or feed run drops it from `pages.json` and closes its site's failure issue with the reason once no other page on that site is failing. `npm run watch:report` lists it as "not watched: <reason>", never as stale, failing or never verified. The daily blog feeds (§3.6) cover these programs: they stay in the tracked list the feed classifier sees, so a post about them still becomes a `lead` issue.
 
 **GitHub Actions access.** Issuer sites may block datacenter IPs. The first plan task renders every watched page from an Actions runner. Any host that fails moves to Cloudflare Browser Rendering, behind the existing `PageSource` interface. Only the render step changes.
 

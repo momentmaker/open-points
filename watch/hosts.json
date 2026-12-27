@@ -20,6 +20,61 @@
       "host": "www.bankofamerica.com",
       "reason": "bankofamerica.com loads card offers by script and refuses the rendered page with HTTP 403 from GitHub's runners; a plain fetch gets only a shell with no offer (#522)",
       "since": "2026-12-21"
+    },
+    {
+      "host": "www.aircanada.com",
+      "reason": "aircanada.com answers GitHub's runners with HTTP 403; failed both weekly page runs, 2026-12-19 and 2026-12-26 (#524)",
+      "since": "2026-12-27"
+    },
+    {
+      "host": "www.aerlingus.com",
+      "reason": "aerlingus.com refuses the rendered page with HTTP 405; failed both weekly page runs, 2026-12-19 and 2026-12-26 (#525)",
+      "since": "2026-12-27"
+    },
+    {
+      "host": "www.alaskaair.com",
+      "reason": "alaskaair.com serves a 'Looks like we hit some turbulence' page with HTTP 406 to non-browser clients, from a home connection too; failed both weekly page runs, 2026-12-19 and 2026-12-26 as a blank page (#527)",
+      "since": "2026-12-27"
+    },
+    {
+      "host": "www.ana.co.jp",
+      "reason": "ana.co.jp serves a 'heavy traffic or server maintenance' page to non-browser clients, robots.txt included, from a home connection too; failed both weekly page runs, 2026-12-19 and 2026-12-26 as a blank page (#526)",
+      "since": "2026-12-27"
+    },
+    {
+      "host": "www.china-airlines.com",
+      "reason": "china-airlines.com refuses the rendered page with HTTP 403; failed both weekly page runs, 2026-12-19 and 2026-12-26 (#528)",
+      "since": "2026-12-27"
+    },
+    {
+      "host": "www.delta.com",
+      "reason": "delta.com drops GitHub's runners with HTTP 444; failed both weekly page runs, 2026-12-19 and 2026-12-26 (#529)",
+      "since": "2026-12-27"
+    },
+    {
+      "url": "https://shebamiles.ethiopianairlines.com/miles/spend-miles",
+      "reason": "this page answers GitHub's runners with HTTP 403 while the site's chart page still loads; failed both weekly page runs, 2026-12-19 and 2026-12-26 (#530)",
+      "since": "2026-12-27"
+    },
+    {
+      "host": "www.etihad.com",
+      "reason": "etihad.com's robots.txt can't be fetched from GitHub's runners; failed both weekly page runs, 2026-12-19 and 2026-12-26 (#523)",
+      "since": "2026-12-27"
+    },
+    {
+      "host": "www.marriott.com",
+      "reason": "marriott.com answers GitHub's runners with HTTP 403; failed both weekly page runs, 2026-12-19 and 2026-12-26 (#531)",
+      "since": "2026-12-27"
+    },
+    {
+      "host": "www.saudia.com",
+      "reason": "saudia.com serves a bot challenge; failed both weekly page runs, 2026-12-19 and 2026-12-26 (#532)",
+      "since": "2026-12-27"
+    },
+    {
+      "host": "www.virginatlantic.com",
+      "reason": "virginatlantic.com's robots.txt can't be fetched from GitHub's runners; failed both weekly page runs, 2026-12-19 and 2026-12-26 (#533)",
+      "since": "2026-12-27"
     }
   ]
 }

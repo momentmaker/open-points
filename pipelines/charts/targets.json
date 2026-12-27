@@ -663,6 +663,11 @@
         "url": "https://www.ana.co.jp/en/jp/guide/amc/award/international/terms/",
         "kind": "official-page",
         "render": false
+      },
+      {
+        "url": "https://awardfares.com/programs/ana-mileage-club",
+        "kind": "blog",
+        "render": false
       }
     ]
   },

@@ -72,7 +72,7 @@ function parseablePages(targetsFile: string, program: string, pages: ChartPageEn
   });
 }
 
-function chartTargets(root: string, hosts: HostsConfig): ChartLoad {
+function chartTargets(root: string, hosts: HostsConfig, skips: SkipEntry[]): ChartLoad {
   const targetsFile = join(root, "pipelines/charts/targets.json");
   if (!existsSync(targetsFile)) return { charts: [], complete: true, keep: [] };
   let entries: ChartTargetsFile;
@@ -98,9 +98,10 @@ function chartTargets(root: string, hosts: HostsConfig): ChartLoad {
       continue;
     }
     const official = parseablePages(targetsFile, program, entry.pages.filter((p) => p.kind === "official-page"));
-    const watched = official.length > 0 ? official : parseablePages(targetsFile, program, entry.pages.filter((p) => p.kind === "blog")).slice(0, MAX_BLOGS_PER_CHART);
-    const secondary = official.length === 0;
-    for (const { page, host } of watched) {
+    const readableOfficial = official.filter(({ page }) => !skipFor(page.url, skips));
+    const blogs = readableOfficial.length > 0 ? [] : parseablePages(targetsFile, program, entry.pages.filter((p) => p.kind === "blog")).slice(0, MAX_BLOGS_PER_CHART);
+    for (const { page, host } of [...official, ...blogs]) {
+      const secondary = page.kind === "blog";
       charts.push({
         kind: "chart",
         id: file.slice("data/".length, -".json".length),
@@ -157,7 +158,7 @@ export function loadWatchTargets(root: string, hosts: HostsConfig): TargetLoad {
     }
   }
   const earnedInto = new Set(cards.map((c) => c.program));
-  const { charts, complete, keep } = chartTargets(root, hosts);
+  const { charts, complete, keep } = chartTargets(root, hosts, skips);
   const targets: WatchTarget[] = [];
   const skipped: SkippedTarget[] = [];
   for (const target of [...cards, ...programs.filter((p) => earnedInto.has(p.id)), ...charts]) {

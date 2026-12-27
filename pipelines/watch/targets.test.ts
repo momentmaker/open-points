@@ -109,6 +109,18 @@ test("a chart page with an unparseable URL is skipped with a warning", (t) => {
   assert.equal(warn.mock.callCount(), 1);
 });
 
+test("a chart whose only official page is skipped is watched through its blog pages instead", () => {
+  const root = chartRoot(JSON.stringify({
+    "global/programs/aeroplan": { name: "Aeroplan", pages: [
+      { url: "https://www.aircanada.com/chart", kind: "official-page", render: false },
+      { url: "https://blog.example/aeroplan", kind: "blog", render: false },
+    ] },
+  }));
+  const load = loadWatchTargets(root, { render: [], skip: [{ host: "www.aircanada.com", reason: "blocks the runners", since: "2026-12-27" }] });
+  assert.deepEqual(load.targets.filter((t) => t.kind === "chart").map((t) => [t.url, t.secondary]), [["https://blog.example/aeroplan", true]]);
+  assert.deepEqual(load.skipped.map((s) => s.target.url), ["https://www.aircanada.com/chart"]);
+});
+
 test("a malformed targets file leaves card and program targets intact", (t) => {
   const warn = t.mock.method(console, "warn", () => {});
   const targets = watchTargets(chartRoot("{ not json"), { render: [] });
@@ -230,4 +242,15 @@ test("the repo renders Citi's card pages, which fill in their offers by script",
   const hosts = JSON.parse(readFileSync(join(root, "watch/hosts.json"), "utf-8")) as HostsConfig;
   const strataElite = loadWatchTargets(root, hosts).targets.find((t) => t.id === "us/cards/citi/strata-elite");
   assert.equal(strataElite?.render, true);
+});
+
+test("the repo's skip list passes over one blocked Ethiopian page but keeps its chart page, and ANA keeps a watched page", () => {
+  const root = join(import.meta.dirname, "../..");
+  const hosts = JSON.parse(readFileSync(join(root, "watch/hosts.json"), "utf-8")) as HostsConfig;
+  const load = loadWatchTargets(root, hosts);
+  const watchedUrls = new Set(load.targets.map((t) => t.url));
+  assert.ok(!watchedUrls.has("https://shebamiles.ethiopianairlines.com/miles/spend-miles"));
+  assert.ok(watchedUrls.has("https://shebamiles.ethiopianairlines.com/spend-miles/star-alliance-award-chart"));
+  assert.ok(!load.targets.some((t) => new URL(t.url).host === "www.ana.co.jp"));
+  assert.ok(load.targets.some((t) => t.id === "global/award-charts/ana-mileage-club" || t.url.includes("ana-mileage-club")));
 });
